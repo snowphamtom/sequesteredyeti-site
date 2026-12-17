@@ -1,0 +1,41 @@
+/* Monsters Ink design system: type.css
+   Inter variable (SIL OFL 1.1, see /assets/fonts/LICENSE-Inter.txt), Latin subset, self-hosted.
+   "Inter Fallback" is Arial metric-matched to Inter so the swap does not move layout (CLS). */
+@font-face{
+  font-family:"Inter";
+  src:url("/assets/fonts/InterVariable-latin.woff2") format("woff2");
+  font-weight:100 900; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Inter Fallback";
+  src:local("Arial"),local("Helvetica"),local("Liberation Sans");
+  size-adjust:107.4%; ascent-override:90%; descent-override:22.4%; line-gap-override:0%;
+}
+/* Fluid scale: ~1.2 on small screens to ~1.333 on wide, interpolated 360px -> 1440px */
+:root{
+  --step--2:clamp(.72rem,.70rem + .10vw,.78rem);
+  --step--1:clamp(.84rem,.81rem + .15vw,.94rem);
+  --step-0: clamp(1rem,.96rem + .20vw,1.125rem);
+  --step-1: clamp(1.2rem,1.12rem + .40vw,1.5rem);
+  --step-2: clamp(1.44rem,1.29rem + .74vw,2rem);
+  --step-3: clamp(1.73rem,1.46rem + 1.33vw,2.67rem);
+  --step-4: clamp(2.07rem,1.62rem + 2.27vw,3.55rem);
+  --step-5: clamp(2.49rem,1.74rem + 3.73vw,4.74rem);
+  --step-6: clamp(2.99rem,1.79rem + 5.98vw,6.31rem);
+  --step-7: clamp(3.58rem,1.62rem + 9.80vw,9.4rem);
+  --lh-tight:1.0; --lh-snug:1.12; --lh-body:1.6;
+  --track-tight:-.035em; --track-snug:-.02em; --track-caps:.18em;
+}
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body{
+  font-family:var(--font-sans);
+  font-size:var(--step-0); line-height:var(--lh-body);
+  font-feature-settings:"cv11","ss01","calt";
+  font-optical-sizing:auto;
+  text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{ text-wrap:balance; font-feature-settings:"ss01","cv11","calt","case"; }
+p,li,.lede{ text-wrap:pretty; }
+.num,.tnum,[data-num]{ font-variant-numeric:tabular-nums slashed-zero; font-feature-settings:"tnum","zero"; }
+.mono,code,kbd,samp{ font-family:var(--font-mono); font-variant-ligatures:none; }
+.caps{ text-transform:uppercase; letter-spacing:var(--track-caps); font-size:var(--step--2); font-weight:650; }

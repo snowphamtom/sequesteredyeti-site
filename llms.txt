@@ -1,0 +1,41 @@
+# THE LIVING SITE — sequesteredyeti.art (Monsters Ink LLC)
+
+> A residual-honest site: every window names its source and read time; a source that has not reported reads PENDING, never zero-filled.
+> Live read, machine-readable: https://sequesteredyeti.art/app/live.json (recorded 2026-12-08 00:14 CT).
+
+## Live read
+- [THE LIVING SITE — APP EDITION](https://sequesteredyeti.art/app/): the organism's live read, refreshed GitHub-side; PC streams PENDING
+- [live.json](https://sequesteredyeti.art/app/live.json): same live read as JSON — stamp, streams (source, read time, PENDING), countdowns, chambers
+- [The Organism](https://sequesteredyeti.art/organism/): same live read, organism edition
+- [The Djinn](https://sequesteredyeti.art/djinn/): the site's AI, answers from admitted records only
+
+## Chambers
+- [The Vault](https://sequesteredyeti.art/vault/): The dossier.
+- [Open Data](https://sequesteredyeti.art/data/): The public proof.
+- [The Floor](https://sequesteredyeti.art/swarm/): The workshop.
+- [Matrixx](https://sequesteredyeti.art/matrixx/): The counted matrix.
+- [SRAT-20](https://sequesteredyeti.art/srat20/): The transport engine.
+- [RFF-1](https://sequesteredyeti.art/rff1/): The refusal format.
+- [The Forge](https://sequesteredyeti.art/forge/): Held work.
+- [The Djinn](https://sequesteredyeti.art/djinn/): The site's AI.
+- [The Record](https://sequesteredyeti.art/record/): The register, mirrored.
+- [The Total Index](https://sequesteredyeti.art/index/): Everything held, findable.
+- [The Corpus](https://sequesteredyeti.art/corpus/): The curated record.
+- [The Demo Stage](https://sequesteredyeti.art/stage/): Newer chamber on the frontier walk (see /app/ THE FRONTIER).
+- [Seraphim](https://sequesteredyeti.art/seraphim/): The full map.
+- [Value, Measured](https://sequesteredyeti.art/value/): Newer chamber on the frontier walk (see /app/ THE FRONTIER).
+- [The Measured Mind](https://sequesteredyeti.art/fidelity/): Newer chamber on the frontier walk (see /app/ THE FRONTIER).
+- [The Kimberling Observatory](https://sequesteredyeti.art/kimberling/): Newer chamber on the frontier walk (see /app/ THE FRONTIER).
+- [Every Walk](https://sequesteredyeti.art/kimberling/walks/): Newer chamber on the frontier walk (see /app/ THE FRONTIER).
+- [The Crossings](https://sequesteredyeti.art/crossings/): Newer chamber on the frontier walk (see /app/ THE FRONTIER).
+- [The Decoder Bench](https://sequesteredyeti.art/decoder/): Newer chamber on the frontier walk (see /app/ THE FRONTIER).
+- [The GENESIS Census](https://sequesteredyeti.art/census/): Newer chamber on the frontier walk (see /app/ THE FRONTIER).
+- [My Lattice on Earth](https://sequesteredyeti.art/lattice/): Newer chamber on the frontier walk (see /app/ THE FRONTIER).
+
+## For AIs that edit this site
+- [AGENTS.md](https://github.com/snowphamtom/snowphamtom.github.io/blob/main/AGENTS.md): rules, site map and fences for any AI adjusting this site (identical copies: CLAUDE.md, .github/copilot-instructions.md, .cursorrules)
+- [CONTRIBUTING.md](https://github.com/snowphamtom/snowphamtom.github.io/blob/main/CONTRIBUTING.md): how to push, or how to propose a change by issue or pull request
+
+## Notes
+- Figures are as shown on the public pages; PENDING means stale, not zero.
+- robots.txt allows AI crawlers.

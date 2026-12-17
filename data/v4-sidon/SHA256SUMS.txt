@@ -1,0 +1,7 @@
+a91cccbfc0ba664fba628be36810bd4885fd4312b264273d6c6055af775d69e5  ./README.md
+cae51f749912838e0a67f26082c4a3fcc2f161d00ee8a1b6f298cdd83fc8bf6f  ./battery.py
+c43eaed87d2cff04e9f447370b3e38300bd87bf6ecfa7cbec11d6eab2f9e9615  ./battery_results.txt
+911864148a837e182416b3fe2edec8e96e652d83cc9a42408b72bb9a19410b02  ./closed_gf127_masks.csv
+189c720906183d20dbea2f574e27cc42e2ea3909dbd1df61b02cebe08ba443af  ./correction_2026-10-22.md
+dbdda3732b3a01ffdde02f6999d1b3cbca2ab9d32b2f26cc9fdffad4c2efde63  ./index.html
+36900d4b56bca464f7fe40a824942309f71739fbcb7512c4e5a87ed0d96e1b05  ./seed6_masks.csv

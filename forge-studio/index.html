@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none';">
+<title>Forge Studio — Living Residual Paradigm · sequesteredyeti.art</title>
+<style>
+body { margin:0; background:#020b0a; color:#e8e4d8; font-family: ui-sans-serif, system-ui, sans-serif; overflow:hidden; }
+canvas { display:block; width:100vw; height:100vh; }
+#hud { position:fixed; top:12px; left:12px; font-size:11px; letter-spacing:.04em; background:rgba(2,11,10,.72); padding:8px 10px; border:1px solid #c9a227; pointer-events:none; }
+#hud b { color:#c9a227; }
+#controls { position:fixed; bottom:12px; left:12px; font-size:12px; }
+button { background:#0d1b2e; color:#e8e4d8; border:1px solid #c9a227; padding:6px 12px; margin-right:6px; cursor:pointer; }
+#status { position:fixed; bottom:12px; right:12px; font-size:10px; color:#7a5c1e; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+<b>FORGE STUDIO</b> · living residual paradigm<br>
+density <span id="d">0.42</span> · CYC 0.420 s · SZ 192<br>
+seats visible: <span id="s">3</span> · residuals open: <span id="r">4</span><br>
+claimed ≤ interior · HERO LOCK ACK held
+</div>
+<div id="controls">
+<button id="raise">raise density</button>
+<button id="cryst">crystallize</button>
+<button id="reset">reset</button>
+</div>
+<div id="status">living · residual math · locked baseline</div>
+<script>
+const c = document.getElementById('c');
+const gl = c.getContext('webgl2', {antialias:true, preserveDrawingBuffer:true});
+if (!gl) { document.body.innerHTML = '<p style="padding:2em">WebGL2 required</p>'; throw 0; }
+
+const seats = [
+  {name:'Cartographer', thr:0.35},
+  {name:'Explorer', thr:0.40},
+  {name:'Mathematician', thr:0.45},
+  {name:'Builder', thr:0.50},
+  {name:'Destroyer', thr:0.55},
+  {name:'Judge', thr:0.60},
+  {name:'Mutator', thr:0.65},
+  {name:'Synthesizer', thr:0.70},
+  {name:'Physicist', thr:0.72},
+  {name:'Experimentalist', thr:0.75},
+  {name:'Historian', thr:0.78},
+  {name:'Cryptographer', thr:0.80}
+];
+
+let density = 0.42;
+let t = 0;
+const CYC = 0.420;
+const ASPECT = 393.0 / 852.0; // measured phone frustum
+
+function resize() {
+  c.width = innerWidth * devicePixelRatio;
+  c.height = innerHeight * devicePixelRatio;
+  gl.viewport(0, 0, c.width, c.height);
+}
+addEventListener('resize', resize); resize();
+
+const vs = `#version 300 es
+in vec2 p; out vec2 uv;
+void main(){ uv=p*0.5+0.5; gl_Position=vec4(p,0,1); }`;
+const fs = `#version 300 es
+precision highp float;
+in vec2 uv; out vec4 o;
+uniform float t, density, cyc, aspect;
+uniform vec2 res;
+
+// residual leftover measurement (claimed <= interior)
+float residual(float d){ return smoothstep(0.42, 0.90, d); }
+
+void main(){
+  vec2 p = (uv-0.5)*2.0*vec2(aspect, 1.0);
+  float ang = atan(p.y, p.x);
+  float r = length(p);
+  float breath = 0.5 + 0.5 * sin(t / cyc * 6.28318530718);
+  float egg = smoothstep(0.38 + 0.04*breath, 0.32, r);
+  vec3 col = mix(vec3(0.02,0.05,0.04), vec3(0.85,0.78,0.92), egg);
+
+  // density-gated GRIMM rings
+  for(int i=0; i<12; i++){
+    float a = float(i) * 0.5235987756;
+    float thr = 0.35 + float(i)*0.04;
+    if(density < thr) continue;
+    float d = abs(mod(ang - a + 3.14159265, 6.2831853) - 3.14159265);
+    float ring = smoothstep(0.12, 0.08, d) * smoothstep(0.62, 0.55, r) * smoothstep(0.48, 0.55, r);
+    col += ring * vec3(0.79, 0.63, 0.15) * (0.35 + 0.35*breath) * residual(density);
+  }
+
+  // nacre skin (thin angular modulation)
+  float nacre = 0.015 * sin(ang * 12.0 + t * 0.4) * residual(density);
+  col += nacre * vec3(0.9, 0.85, 0.75);
+
+  // air-disc residual layer
+  float air = smoothstep(0.55, 0.62, r) * (0.4 + 0.3*sin(t / cyc)) * residual(density);
+  col += air * vec3(0.6, 0.75, 0.85);
+
+  // door hinge (density threshold)
+  float door = smoothstep(0.5, 0.52, density) * smoothstep(0.15, 0.05, abs(ang));
+  col = mix(col, vec3(0.9, 0.85, 0.7), door * 0.55);
+
+  // living residual field
+  col *= 0.85 + 0.15 * residual(density);
+  o = vec4(col, 1.0);
+}`;
+function compile(type, src){
+  const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+  return s;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+gl.linkProgram(prog); gl.useProgram(prog);
+
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, 'p');
+gl.enableVertexAttribArray(loc);
+gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+const uT = gl.getUniformLocation(prog, 't');
+const uD = gl.getUniformLocation(prog, 'density');
+const uC = gl.getUniformLocation(prog, 'cyc');
+const uA = gl.getUniformLocation(prog, 'aspect');
+const uR = gl.getUniformLocation(prog, 'res');
+
+function draw(){
+  t += 0.016;
+  gl.uniform1f(uT, t);
+  gl.uniform1f(uD, density);
+  gl.uniform1f(uC, CYC);
+  gl.uniform1f(uA, ASPECT);
+  gl.uniform2f(uR, c.width, c.height);
+  gl.drawArrays(gl.TRIANGLES, 0, 6);
+  document.getElementById('d').textContent = density.toFixed(2);
+  const vis = seats.filter(s => density >= s.thr).length;
+  document.getElementById('s').textContent = vis;
+  document.getElementById('r').textContent = Math.max(0, 4 - Math.floor((density - 0.42) / 0.1));
+  requestAnimationFrame(draw);
+}
+draw();
+
+document.getElementById('raise').onclick = () => { density = Math.min(0.95, density + 0.07); };
+document.getElementById('reset').onclick = () => { density = 0.42; };
+document.getElementById('cryst').onclick = () => {
+  const receipt = { density, cyc: CYC, sz: 192, aspect: ASPECT, seats: seats.filter(s => density >= s.thr).map(s => s.name), ts: Date.now() };
+  document.getElementById('status').textContent = 'crystallized · living residual · open residuals remain open';
+  console.log('Frost receipt', receipt);
+};
+c.addEventListener('click', e => {
+  const x = (e.clientX / innerWidth) * 2 - 1;
+  if (Math.abs(x) < 0.15) density = Math.min(0.95, density + 0.07);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+/* Monsters Ink design system: viewer.css
+   A full-screen image viewer for a set of stills (native <dialog>, top layer, inert page behind).
+   Triggers are plain links to the image file, so without JavaScript the link still opens the picture. */
+a[data-viewer]{ position:relative; display:block; cursor:zoom-in; color:inherit; }
+a[data-viewer]::after{ content:""; position:absolute; right:12px; top:12px; width:40px; height:40px; border-radius:50%;
+  background:rgb(0 0 0 / .5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23eef2f7' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9'/%3E%3C/svg%3E") center/16px no-repeat;
+  border:1px solid rgb(255 255 255 / .14); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  opacity:0; transform:scale(.86); transition:opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-spring); pointer-events:none; }
+a[data-viewer]:hover::after, a[data-viewer]:focus-visible::after{ opacity:1; transform:none; }
+@media (hover:none){ a[data-viewer]::after{ opacity:.85; transform:none; } }
+
+.ds-viewer{ position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0;
+  background:color-mix(in oklab, #000 97%, transparent); color:var(--fg); overscroll-behavior:contain; }
+.ds-viewer::backdrop{ background:rgb(0 0 0 / .6); backdrop-filter:blur(6px); }
+.ds-viewer__stage{ --pad-b:clamp(56px,7vh,88px); --pad-i:clamp(8px,6vw,96px); position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:var(--pad-b) var(--pad-i); touch-action:pan-y; }
+.ds-viewer__stage picture{ display:block; max-width:100%; }
+.ds-viewer__stage img{ max-width:100%; max-height:calc(100dvh - 2 * var(--pad-b)); width:auto; height:auto; object-fit:contain; border-radius:clamp(4px,.6vw,10px); box-shadow:0 40px 120px -40px rgb(0 0 0 / .9); }
+.ds-viewer__count{ position:absolute; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%); margin:0;
+  font-size:var(--step--2); letter-spacing:var(--track-caps, .14em); color:var(--fg-2); font-variant-numeric:tabular-nums; }
+.ds-viewer__btn{ position:absolute; z-index:2; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; cursor:pointer;
+  border:1px solid rgb(255 255 255 / .14); background:rgb(255 255 255 / .06); color:var(--fg); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  transition:background var(--t-fast) var(--ease-out), transform var(--t-base) var(--ease-spring); }
+.ds-viewer__btn:hover{ background:rgb(255 255 255 / .14); }
+.ds-viewer__btn:active{ transform:scale(.92); }
+.ds-viewer__btn:focus-visible{ outline:2px solid var(--signal, #6fd6d3); outline-offset:3px; }
+.ds-viewer__btn svg{ width:18px; height:18px; }
+.ds-viewer__close{ right:calc(14px + env(safe-area-inset-right)); top:calc(14px + env(safe-area-inset-top)); }
+.ds-viewer__prev{ left:calc(14px + env(safe-area-inset-left)); top:50%; translate:0 -50%; }
+.ds-viewer__next{ right:calc(14px + env(safe-area-inset-right)); top:50%; translate:0 -50%; }
+.ds-viewer[data-single] .ds-viewer__prev, .ds-viewer[data-single] .ds-viewer__next, .ds-viewer[data-single] .ds-viewer__count{ display:none; }
+@media (max-width:759px){ .ds-viewer__prev,.ds-viewer__next{ top:auto; bottom:calc(8px + env(safe-area-inset-bottom)); translate:none; } }
+
+/* open/close: the still grows out of its thumbnail (view transition) or, without that, the viewer fades in */
+@media (prefers-reduced-motion:no-preference){
+  .ds-viewer[open]{ animation:dsv-in var(--t-slow) var(--ease-out); }
+  ::view-transition-group(ds-viewer-img){ animation-duration:var(--t-slow); animation-timing-function:var(--ease-out); }
+}
+@keyframes dsv-in{ from{ opacity:0; } }
+@media (forced-colors:active){ .ds-viewer__btn{ border-color:ButtonText; } }

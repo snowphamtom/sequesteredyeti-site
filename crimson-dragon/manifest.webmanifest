@@ -1,0 +1,17 @@
+{
+  "name": "Crimson Dragon",
+  "short_name": "Crimson Dragon",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#0a1028",
+  "background_color": "#0a1028",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

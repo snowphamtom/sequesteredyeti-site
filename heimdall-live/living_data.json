@@ -1,0 +1,824 @@
+{
+  "gen": 479,
+  "entities": [
+    {
+      "name": "theorem",
+      "energy": 74247,
+      "docs": 4015,
+      "sources": {
+        "github": 14,
+        "pc": 70638,
+        "drive": 3537,
+        "public": 46
+      },
+      "complement": "anti-theorem",
+      "angle_deg": 302.4,
+      "depth": 59.875,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 146
+    },
+    {
+      "name": "fun",
+      "energy": 58517,
+      "docs": 4117,
+      "sources": {
+        "pc": 58511,
+        "drive": 6
+      },
+      "complement": "anti-fun",
+      "angle_deg": 309.9,
+      "depth": 60.0,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 196
+    },
+    {
+      "name": "simp",
+      "energy": 47651,
+      "docs": 4173,
+      "sources": {
+        "pc": 47403,
+        "drive": 248
+      },
+      "complement": "anti-simp",
+      "angle_deg": 317.4,
+      "depth": 60.125,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 307
+    },
+    {
+      "name": "set",
+      "energy": 36150,
+      "docs": 2671,
+      "sources": {
+        "site": 37,
+        "github": 213,
+        "pc": 34374,
+        "drive": 1516,
+        "public": 10
+      },
+      "complement": "anti-set",
+      "angle_deg": 324.9,
+      "depth": 60.25,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 304
+    },
+    {
+      "name": "pdf",
+      "energy": 35606,
+      "docs": 311,
+      "sources": {
+        "site": 1,
+        "drive": 30521,
+        "designs": 3604,
+        "github": 56,
+        "pc": 387,
+        "public": 1013
+      },
+      "complement": "anti-pdf",
+      "angle_deg": 332.4,
+      "depth": 60.375,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 331
+    },
+    {
+      "name": "mathlib",
+      "energy": 33652,
+      "docs": 5688,
+      "sources": {
+        "pc": 29959,
+        "drive": 3691,
+        "public": 2
+      },
+      "complement": "anti-mathlib",
+      "angle_deg": 339.9,
+      "depth": 60.5,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 122
+    },
+    {
+      "name": "lean",
+      "energy": 33589,
+      "docs": 1369,
+      "sources": {
+        "github": 36,
+        "pc": 3589,
+        "drive": 29905,
+        "public": 59
+      },
+      "complement": "anti-lean",
+      "angle_deg": 347.4,
+      "depth": 60.625,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 168
+    },
+    {
+      "name": "exact",
+      "energy": 31309,
+      "docs": 4001,
+      "sources": {
+        "drive": 3186,
+        "github": 32,
+        "pc": 28091
+      },
+      "complement": "anti-exact",
+      "angle_deg": 354.9,
+      "depth": 60.75,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 41
+    },
+    {
+      "name": "type",
+      "energy": 30437,
+      "docs": 4589,
+      "sources": {
+        "drive": 276,
+        "github": 155,
+        "pc": 29983,
+        "public": 23
+      },
+      "complement": "anti-type",
+      "angle_deg": 2.4,
+      "depth": 60.875,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 187
+    },
+    {
+      "name": "layer",
+      "energy": 29463,
+      "docs": 218,
+      "sources": {
+        "site": 14,
+        "drive": 29403,
+        "github": 6,
+        "pc": 32,
+        "public": 8
+      },
+      "complement": "anti-layer",
+      "angle_deg": 9.9,
+      "depth": 61.0,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 201
+    },
+    {
+      "name": "import",
+      "energy": 27821,
+      "docs": 5891,
+      "sources": {
+        "drive": 743,
+        "github": 156,
+        "pc": 26922
+      },
+      "complement": "anti-import",
+      "angle_deg": 17.4,
+      "depth": 61.125,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 178
+    },
+    {
+      "name": "com",
+      "energy": 26604,
+      "docs": 28,
+      "sources": {
+        "pc": 26590,
+        "drive": 8,
+        "public": 6
+      },
+      "complement": "anti-com",
+      "angle_deg": 24.9,
+      "depth": 61.25,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 308
+    },
+    {
+      "name": "return",
+      "energy": 25502,
+      "docs": 957,
+      "sources": {
+        "site": 40,
+        "drive": 1438,
+        "github": 478,
+        "pc": 23546
+      },
+      "complement": "anti-return",
+      "angle_deg": 32.4,
+      "depth": 61.375,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 263
+    },
+    {
+      "name": "lemma",
+      "energy": 25276,
+      "docs": 2567,
+      "sources": {
+        "drive": 75,
+        "github": 4,
+        "pc": 25197
+      },
+      "complement": "anti-lemma",
+      "angle_deg": 39.9,
+      "depth": 61.5,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 15
+    },
+    {
+      "name": "rfl",
+      "energy": 23129,
+      "docs": 3040,
+      "sources": {
+        "github": 2,
+        "pc": 22903,
+        "drive": 224
+      },
+      "complement": "anti-rfl",
+      "angle_deg": 47.4,
+      "depth": 61.625,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 99
+    },
+    {
+      "name": "new",
+      "energy": 23064,
+      "docs": 912,
+      "sources": {
+        "site": 62,
+        "drive": 16035,
+        "designs": 132,
+        "github": 101,
+        "pc": 6666,
+        "public": 44
+      },
+      "complement": "anti-new",
+      "angle_deg": 54.9,
+      "depth": 61.75,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 112
+    },
+    {
+      "name": "function",
+      "energy": 22782,
+      "docs": 2005,
+      "sources": {
+        "site": 26,
+        "github": 209,
+        "pc": 22423,
+        "drive": 115,
+        "public": 9
+      },
+      "complement": "anti-function",
+      "angle_deg": 62.4,
+      "depth": 61.875,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 9
+    },
+    {
+      "name": "def",
+      "energy": 22615,
+      "docs": 3506,
+      "sources": {
+        "drive": 1798,
+        "github": 77,
+        "pc": 20740
+      },
+      "complement": "anti-def",
+      "angle_deg": 69.9,
+      "depth": 62.0,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 259
+    },
+    {
+      "name": "open",
+      "energy": 21661,
+      "docs": 3767,
+      "sources": {
+        "site": 77,
+        "drive": 12096,
+        "github": 115,
+        "pc": 9331,
+        "public": 15,
+        "internet": 3
+      },
+      "complement": "anti-open",
+      "angle_deg": 77.4,
+      "depth": 62.125,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 32
+    },
+    {
+      "name": "map",
+      "energy": 21295,
+      "docs": 2199,
+      "sources": {
+        "site": 2,
+        "drive": 125,
+        "github": 55,
+        "pc": 21106,
+        "public": 7
+      },
+      "complement": "anti-map",
+      "angle_deg": 84.9,
+      "depth": 62.25,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 286
+    },
+    {
+      "name": "public",
+      "energy": 21159,
+      "docs": 3007,
+      "sources": {
+        "site": 20,
+        "drive": 334,
+        "github": 74,
+        "pc": 20727,
+        "public": 4
+      },
+      "complement": "anti-public",
+      "angle_deg": 92.4,
+      "depth": 62.375,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 145
+    },
+    {
+      "name": "variable",
+      "energy": 20696,
+      "docs": 4048,
+      "sources": {
+        "drive": 11,
+        "pc": 20685
+      },
+      "complement": "anti-variable",
+      "angle_deg": 99.9,
+      "depth": 62.5,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 34
+    },
+    {
+      "name": "name",
+      "energy": 20116,
+      "docs": 831,
+      "sources": {
+        "site": 6,
+        "drive": 14341,
+        "github": 284,
+        "pc": 5416,
+        "public": 9,
+        "internet": 36
+      },
+      "complement": "anti-name",
+      "angle_deg": 107.4,
+      "depth": 62.625,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 323
+    },
+    {
+      "name": "false",
+      "energy": 19525,
+      "docs": 983,
+      "sources": {
+        "site": 4,
+        "drive": 16065,
+        "github": 159,
+        "pc": 2960,
+        "public": 337
+      },
+      "complement": "anti-false",
+      "angle_deg": 114.9,
+      "depth": 62.75,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 260
+    },
+    {
+      "name": "hour",
+      "energy": 18894,
+      "docs": 185,
+      "sources": {
+        "drive": 18891,
+        "github": 1,
+        "pc": 2
+      },
+      "complement": "anti-hour",
+      "angle_deg": 122.4,
+      "depth": 62.875,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 16
+    },
+    {
+      "name": "true",
+      "energy": 17333,
+      "docs": 1631,
+      "sources": {
+        "site": 9,
+        "drive": 3871,
+        "github": 246,
+        "pc": 13179,
+        "public": 28
+      },
+      "complement": "anti-true",
+      "angle_deg": 129.9,
+      "depth": 63.0,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 86
+    },
+    {
+      "name": "instance",
+      "energy": 16698,
+      "docs": 2290,
+      "sources": {
+        "site": 6,
+        "github": 6,
+        "pc": 16653,
+        "drive": 30,
+        "public": 3
+      },
+      "complement": "anti-instance",
+      "angle_deg": 137.4,
+      "depth": 63.125,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 84
+    },
+    {
+      "name": "algebra",
+      "energy": 16375,
+      "docs": 2020,
+      "sources": {
+        "drive": 342,
+        "pc": 16032,
+        "public": 1
+      },
+      "complement": "anti-algebra",
+      "angle_deg": 144.9,
+      "depth": 63.25,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 53
+    },
+    {
+      "name": "claim",
+      "energy": 16277,
+      "docs": 565,
+      "sources": {
+        "site": 12,
+        "drive": 15862,
+        "github": 91,
+        "pc": 310,
+        "public": 2
+      },
+      "complement": "anti-claim",
+      "angle_deg": 152.4,
+      "depth": 63.375,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 83
+    },
+    {
+      "name": "folder",
+      "energy": 15476,
+      "docs": 287,
+      "sources": {
+        "github": 25,
+        "pc": 195,
+        "drive": 15256
+      },
+      "complement": "anti-folder",
+      "angle_deg": 159.9,
+      "depth": 63.5,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 122
+    },
+    {
+      "name": "let",
+      "energy": 15173,
+      "docs": 1622,
+      "sources": {
+        "site": 7,
+        "drive": 197,
+        "github": 109,
+        "pc": 14860
+      },
+      "complement": "anti-let",
+      "angle_deg": 167.4,
+      "depth": 63.625,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 140
+    },
+    {
+      "name": "end",
+      "energy": 15171,
+      "docs": 3565,
+      "sources": {
+        "site": 2,
+        "github": 8,
+        "pc": 15041,
+        "drive": 120
+      },
+      "complement": "anti-end",
+      "angle_deg": 174.9,
+      "depth": 63.75,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 174
+    },
+    {
+      "name": "listed",
+      "energy": 14857,
+      "docs": 99,
+      "sources": {
+        "site": 9,
+        "pc": 21,
+        "drive": 14827
+      },
+      "complement": "anti-listed",
+      "angle_deg": 182.4,
+      "depth": 63.875,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 140
+    },
+    {
+      "name": "symm",
+      "energy": 14845,
+      "docs": 2181,
+      "sources": {
+        "pc": 14825,
+        "drive": 20
+      },
+      "complement": "anti-symm",
+      "angle_deg": 189.9,
+      "depth": 64.0,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 139
+    },
+    {
+      "name": "drive",
+      "energy": 14739,
+      "docs": 587,
+      "sources": {
+        "site": 35,
+        "drive": 6616,
+        "designs": 7392,
+        "github": 50,
+        "pc": 646
+      },
+      "complement": "anti-drive",
+      "angle_deg": 197.4,
+      "depth": 64.125,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 330
+    },
+    {
+      "name": "finset",
+      "energy": 14056,
+      "docs": 1119,
+      "sources": {
+        "pc": 14056
+      },
+      "complement": "anti-finset",
+      "angle_deg": 204.9,
+      "depth": 64.25,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 251
+    },
+    {
+      "name": "magpie",
+      "energy": 13791,
+      "docs": 322,
+      "sources": {
+        "drive": 13487,
+        "github": 36,
+        "pc": 268
+      },
+      "complement": "anti-magpie",
+      "angle_deg": 212.4,
+      "depth": 64.375,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 184
+    },
+    {
+      "name": "users",
+      "energy": 13752,
+      "docs": 279,
+      "sources": {
+        "designs": 7039,
+        "github": 7,
+        "pc": 6442,
+        "drive": 253,
+        "public": 11
+      },
+      "complement": "anti-users",
+      "angle_deg": 219.9,
+      "depth": 64.5,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 211
+    },
+    {
+      "name": "residual",
+      "energy": 13678,
+      "docs": 786,
+      "sources": {
+        "site": 10,
+        "drive": 12449,
+        "github": 56,
+        "pc": 1163
+      },
+      "complement": "anti-residual",
+      "angle_deg": 227.4,
+      "depth": 64.625,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 178
+    },
+    {
+      "name": "user",
+      "energy": 13673,
+      "docs": 266,
+      "sources": {
+        "designs": 7039,
+        "pc": 6388,
+        "drive": 240,
+        "github": 6
+      },
+      "complement": "anti-user",
+      "angle_deg": 234.9,
+      "depth": 64.75,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 137
+    },
+    {
+      "name": "module",
+      "energy": 13406,
+      "docs": 2529,
+      "sources": {
+        "site": 4,
+        "github": 15,
+        "pc": 12719,
+        "drive": 666,
+        "public": 2
+      },
+      "complement": "anti-module",
+      "angle_deg": 242.4,
+      "depth": 64.875,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 297
+    },
+    {
+      "name": "one",
+      "energy": 13149,
+      "docs": 1281,
+      "sources": {
+        "site": 178,
+        "drive": 9432,
+        "designs": 164,
+        "github": 199,
+        "pc": 3132,
+        "public": 20
+      },
+      "complement": "anti-one",
+      "angle_deg": 249.9,
+      "depth": 65.0,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 114
+    },
+    {
+      "name": "const",
+      "energy": 12736,
+      "docs": 260,
+      "sources": {
+        "site": 25,
+        "drive": 97,
+        "github": 943,
+        "pc": 11671
+      },
+      "complement": "anti-const",
+      "angle_deg": 257.4,
+      "depth": 65.125,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 324
+    },
+    {
+      "name": "var",
+      "energy": 12629,
+      "docs": 81,
+      "sources": {
+        "site": 29,
+        "github": 68,
+        "pc": 12371,
+        "drive": 161
+      },
+      "complement": "anti-var",
+      "angle_deg": 264.9,
+      "depth": 65.25,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 184
+    },
+    {
+      "name": "bytes",
+      "energy": 12536,
+      "docs": 629,
+      "sources": {
+        "site": 12,
+        "github": 26,
+        "pc": 3185,
+        "drive": 9312,
+        "public": 1
+      },
+      "complement": "anti-bytes",
+      "angle_deg": 272.4,
+      "depth": 65.375,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 16
+    },
+    {
+      "name": "file",
+      "energy": 12111,
+      "docs": 4952,
+      "sources": {
+        "site": 24,
+        "drive": 933,
+        "github": 82,
+        "pc": 11068,
+        "public": 4
+      },
+      "complement": "anti-file",
+      "angle_deg": 279.9,
+      "depth": 65.5,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 140
+    },
+    {
+      "name": "same",
+      "energy": 12036,
+      "docs": 614,
+      "sources": {
+        "site": 48,
+        "drive": 10850,
+        "github": 47,
+        "pc": 1087,
+        "public": 4
+      },
+      "complement": "anti-same",
+      "angle_deg": 287.4,
+      "depth": 65.625,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 247
+    },
+    {
+      "name": "json",
+      "energy": 11898,
+      "docs": 1100,
+      "sources": {
+        "site": 27,
+        "drive": 6694,
+        "github": 177,
+        "pc": 4999,
+        "public": 1
+      },
+      "complement": "anti-json",
+      "angle_deg": 294.9,
+      "depth": 65.75,
+      "radius": 2.5,
+      "heartbeat_s": 0.125,
+      "hue": 341
+    }
+  ]
+}

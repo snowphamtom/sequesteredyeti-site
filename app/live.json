@@ -1,0 +1,408 @@
+{
+  "name": "THE LIVING SITE — APP EDITION",
+  "url": "https://sequesteredyeti.art/app/",
+  "alt_html": [
+    "https://sequesteredyeti.art/organism/",
+    "https://sequesteredyeti.art/djinn/"
+  ],
+  "owner": "Monsters Ink LLC",
+  "recorded_ct": "2026-12-08 00:14 CT",
+  "recorded_utc": "2026-12-08T06:14:44Z",
+  "generated_by": "GitHub-side refresher (refresh_living_site.py); not the PC generator",
+  "law": "every window names its source and its read time; a source that has not reported reads PENDING, never zero-filled",
+  "pc_generator": {
+    "status": "PENDING",
+    "last_real_read_ct": "2026-12-04 12:41 CT",
+    "last_real_read_utc": "2026-12-04T18:41:42Z"
+  },
+  "github_side": {
+    "refreshed": [
+      "recorded stamp",
+      "countdowns",
+      "drop certificate re-check"
+    ],
+    "certificate_recheck": {
+      "read_at_ct": "2026-12-08 00:14 CT",
+      "method": "SHA-256 of each drop's index.html in the public repo",
+      "matches_page_certificate": [
+        "codec-sets",
+        "genesis-census",
+        "hdl-decoders",
+        "spectral",
+        "v4-sidon",
+        "verify"
+      ],
+      "differs_from_page_certificate": [
+        "kimberling"
+      ],
+      "sha256_now": {
+        "kimberling": "aa39b76798264f2bc325d86e79c2666a7032333a94c7a21124d7f0e210d69c0a",
+        "genesis-census": "23917cbb5afb7eb479a56e46140481863f8ccfebd898d511ca4a4b6b7614ef14",
+        "v4-sidon": "dbdda3732b3a01ffdde02f6999d1b3cbca2ab9d32b2f26cc9fdffad4c2efde63",
+        "codec-sets": "0a8844a9a8d56990c0e3290a29a3dff4db553bbfc3a300546d16672e8bb2eb21",
+        "hdl-decoders": "605203a2e0c9118ef317b7603f299f68b9362a8028816116ae49ff73086f701f",
+        "spectral": "6517b147f66a02cb9538fd26103a5585637c9a07ce795c1f3e038447687521ab",
+        "verify": "e17b78a5c9122259ccb62edfd25d8fcd26c01b7acd6cdbd7d5c97da1c631a3f6"
+      }
+    }
+  },
+  "streams": [
+    {
+      "id": "register",
+      "name": "The swarm register",
+      "source": "~/workspace/swarm/register/register.jsonl (PC)",
+      "read_at_utc": "2026-12-04T18:40:16Z",
+      "value": {
+        "rows": 1053,
+        "tip_short": "82c557f99d97b33c",
+        "chain": "verified OK at that read",
+        "packets": {
+          "total": 32,
+          "DONE": 10,
+          "FAILED": 1,
+          "OPEN": 21
+        }
+      },
+      "value_label": "last real read of the PC, as shown on /app/ and /djinn/",
+      "status": "PENDING",
+      "status_note": "PC-fed; no new read since 2026-12-04 12:41 CT; value is the last real read, stale",
+      "stale_since_ct": "2026-12-04 12:41 CT"
+    },
+    {
+      "id": "krino",
+      "name": "KRINO",
+      "source": "~/workspace/krino/state.json (PC)",
+      "read_at_utc": "2026-12-04T18:40:16Z",
+      "value": {
+        "cycle": 51294,
+        "beliefs": 50,
+        "ADMITTED": 33,
+        "REFUTED": 12,
+        "REFUSED": 5,
+        "ledger_rows": 474
+      },
+      "value_label": "last real read of the PC, as shown on /app/ and /djinn/",
+      "status": "PENDING",
+      "status_note": "PC-fed; no new read since 2026-12-04 12:41 CT; value is the last real read, stale",
+      "stale_since_ct": "2026-12-04 12:41 CT"
+    },
+    {
+      "id": "djinn_daemon",
+      "name": "THE DJINN daemon",
+      "source": "house engine (PC)",
+      "read_at_utc": "2026-12-04T18:40:16Z",
+      "value": {
+        "cycle": 34259,
+        "wishes_minted": 77,
+        "granted": 77,
+        "open": 0,
+        "ledger_rows": 155
+      },
+      "value_label": "last real read of the PC, as shown on /app/ and /djinn/",
+      "status": "PENDING",
+      "status_note": "PC-fed; no new read since 2026-12-04 12:41 CT; value is the last real read, stale",
+      "stale_since_ct": "2026-12-04 12:41 CT"
+    },
+    {
+      "id": "djinn_ledger",
+      "name": "THE DJINN's own ledger",
+      "source": "~/workspace/djinn_mind/ledger.jsonl (PC)",
+      "read_at_utc": "2026-12-04T18:41:42Z",
+      "value": {
+        "rows": 78,
+        "gathering_gaps_named": 6
+      },
+      "value_label": "last real read of the PC, as shown on /app/ and /djinn/",
+      "status": "PENDING",
+      "status_note": "PC-fed; no new read since 2026-12-04 12:41 CT; value is the last real read, stale",
+      "stale_since_ct": "2026-12-04 12:41 CT"
+    },
+    {
+      "id": "keeper",
+      "name": "THE KEEPER",
+      "source": "house engine (PC)",
+      "read_at_utc": "2026-12-04T18:40:16Z",
+      "value": {
+        "gate_verdict": "ADMITTED",
+        "cycle": 1745,
+        "last_cycle_utc": "2026-12-04T18:40:14Z",
+        "lives": {
+          "KRINO": "DEAD",
+          "DJINN": "DEAD",
+          "THE_DAEMON": "DEAD",
+          "HOUSE_ELVES": "DEAD",
+          "CHIMERA_LIVEGUARD": "ALIVE",
+          "THE_LIVING_MIND": "ALIVE"
+        }
+      },
+      "value_label": "last real read of the PC, as shown on /app/ and /djinn/",
+      "status": "PENDING",
+      "status_note": "PC-fed; no new read since 2026-12-04 12:41 CT; value is the last real read, stale",
+      "stale_since_ct": "2026-12-04 12:41 CT"
+    },
+    {
+      "id": "toll",
+      "name": "TOLL",
+      "source": "~/workspace/your_files/TOLL_Ledger_2026-10-23.md (PC)",
+      "read_at_utc": "2026-12-04T18:41:42Z",
+      "value": {
+        "candidates": 6,
+        "ADMITTED": 0,
+        "REFUSED": 6
+      },
+      "value_label": "last real read of the PC, as shown on /app/ and /djinn/",
+      "status": "PENDING",
+      "status_note": "PC-fed; no new read since 2026-12-04 12:41 CT; value is the last real read, stale",
+      "stale_since_ct": "2026-12-04 12:41 CT"
+    },
+    {
+      "id": "certifier",
+      "name": "THE CERTIFIER",
+      "source": "~/workspace/house_elves/certification_ledger.jsonl (PC)",
+      "read_at_utc": "2026-12-04T18:40:16Z",
+      "value": {
+        "last_pass_utc": "2026-11-27T13:27:10Z",
+        "recomputed": 19,
+        "by_certificate": 1,
+        "no_certificate": 2,
+        "downgraded": 0,
+        "claims": 22,
+        "ledger_rows": 2352,
+        "passes": 87
+      },
+      "value_label": "last real read of the PC, as shown on /app/ and /djinn/",
+      "status": "PENDING",
+      "status_note": "PC-fed; no new read since 2026-12-04 12:41 CT; value is the last real read, stale",
+      "stale_since_ct": "2026-12-04 12:41 CT"
+    },
+    {
+      "id": "corpus",
+      "name": "Corpus / gathering",
+      "source": "~/workspace/yeti_corpus/ (PC)",
+      "read_at_utc": "2026-12-04T18:41:42Z",
+      "value": {
+        "admitted_entries": 5681,
+        "packs": 13
+      },
+      "value_label": "last real read of the PC, as shown on /app/ and /djinn/",
+      "status": "PENDING",
+      "status_note": "PC-fed; no new read since 2026-12-04 12:41 CT; value is the last real read, stale",
+      "stale_since_ct": "2026-12-04 12:41 CT"
+    },
+    {
+      "id": "bot_maker",
+      "name": "The Bot Maker",
+      "source": "~/workspace/bot_maker/ledger.jsonl (PC)",
+      "read_at_utc": "2026-12-04T18:41:42Z",
+      "value": {
+        "ledger_rows": 2841,
+        "NEED_DETECTED": 1436,
+        "NEED_UNMET": 1287,
+        "BOT_MADE": 14,
+        "BOT_ADMITTED": 13,
+        "specs_on_file": 14
+      },
+      "value_label": "last real read of the PC, as shown on /app/ and /djinn/",
+      "status": "PENDING",
+      "status_note": "PC-fed; no new read since 2026-12-04 12:41 CT; value is the last real read, stale",
+      "stale_since_ct": "2026-12-04 12:41 CT"
+    },
+    {
+      "id": "win_drive",
+      "name": "Core — the win-drive standing",
+      "source": "Vault standing §05, build of Dec 03, 2026 19:02 CT (PC)",
+      "read_at_utc": "2026-12-04T18:41:42Z",
+      "value": {
+        "submitted": 15,
+        "live": 5,
+        "selected": 0,
+        "contracted_usd": 0,
+        "state": "STARVING — hunting"
+      },
+      "value_label": "last real read of the PC, as shown on /app/ and /djinn/",
+      "status": "PENDING",
+      "status_note": "PC-fed; no new read since 2026-12-04 12:41 CT; value is the last real read, stale",
+      "stale_since_ct": "2026-12-04 12:41 CT"
+    },
+    {
+      "id": "floor_pipeline",
+      "name": "The Floor — pipeline lanes",
+      "source": "swarm register + KRINO + elf sweeps + Drive-pipeline checks + TOLL (PC)",
+      "read_at_utc": "2026-12-04T18:41:42Z",
+      "value": {
+        "in_motion": 2264
+      },
+      "value_label": "last real read of the PC, as shown on /app/ and /djinn/",
+      "status": "PENDING",
+      "status_note": "PC-fed; no new read since 2026-12-04 12:41 CT; value is the last real read, stale",
+      "stale_since_ct": "2026-12-04 12:41 CT"
+    }
+  ],
+  "countdowns": [
+    {
+      "label": "PRIM3 edit window locks (Amazon)",
+      "target_ct": "2026-10-23T14:00:00-05:00",
+      "state": "PASSED",
+      "computed_at_ct": "2026-12-08 00:14 CT"
+    },
+    {
+      "label": "APEX in-person — Sargus, Mammel Hall (Omaha)",
+      "target_ct": "2026-10-28T10:00:00-05:00",
+      "state": "PASSED",
+      "computed_at_ct": "2026-12-08 00:14 CT"
+    },
+    {
+      "label": "Jablonski's last day at DIU",
+      "target_ct": "2026-10-30T23:59:00-05:00",
+      "state": "PASSED",
+      "computed_at_ct": "2026-12-08 00:14 CT"
+    },
+    {
+      "label": "VR GATEKEEPER edit window closes (Meta)",
+      "target_ct": "2026-11-18T23:59:00-06:00",
+      "state": "PASSED",
+      "computed_at_ct": "2026-12-08 00:14 CT"
+    },
+    {
+      "label": "xTech|Search 10 semifinalists announced",
+      "target_ct": "2027-01-05T09:00:00-06:00",
+      "state": "28d 8h",
+      "computed_at_ct": "2026-12-08 00:14 CT"
+    },
+    {
+      "label": "First provisional window closes ([application on file])",
+      "target_ct": "2027-02-23T23:59:00-06:00",
+      "state": "77d 23h",
+      "computed_at_ct": "2026-12-08 00:14 CT"
+    }
+  ],
+  "chambers": [
+    {
+      "name": "The Vault",
+      "path": "/vault/",
+      "summary": "The dossier.",
+      "walk": "main"
+    },
+    {
+      "name": "Open Data",
+      "path": "/data/",
+      "summary": "The public proof.",
+      "walk": "main"
+    },
+    {
+      "name": "The Floor",
+      "path": "/swarm/",
+      "summary": "The workshop.",
+      "walk": "main"
+    },
+    {
+      "name": "Matrixx",
+      "path": "/matrixx/",
+      "summary": "The counted matrix.",
+      "walk": "main"
+    },
+    {
+      "name": "SRAT-20",
+      "path": "/srat20/",
+      "summary": "The transport engine.",
+      "walk": "main"
+    },
+    {
+      "name": "RFF-1",
+      "path": "/rff1/",
+      "summary": "The refusal format.",
+      "walk": "main"
+    },
+    {
+      "name": "The Forge",
+      "path": "/forge/",
+      "summary": "Held work.",
+      "walk": "main"
+    },
+    {
+      "name": "The Djinn",
+      "path": "/djinn/",
+      "summary": "The site's AI.",
+      "walk": "main"
+    },
+    {
+      "name": "The Record",
+      "path": "/record/",
+      "summary": "The register, mirrored.",
+      "walk": "main"
+    },
+    {
+      "name": "The Total Index",
+      "path": "/index/",
+      "summary": "Everything held, findable.",
+      "walk": "main"
+    },
+    {
+      "name": "The Corpus",
+      "path": "/corpus/",
+      "summary": "The curated record.",
+      "walk": "main"
+    },
+    {
+      "name": "The Demo Stage",
+      "path": "/stage/",
+      "summary": "Newer chamber on the frontier walk (see /app/ THE FRONTIER).",
+      "walk": "frontier"
+    },
+    {
+      "name": "Seraphim",
+      "path": "/seraphim/",
+      "summary": "The full map.",
+      "walk": "frontier"
+    },
+    {
+      "name": "Value, Measured",
+      "path": "/value/",
+      "summary": "Newer chamber on the frontier walk (see /app/ THE FRONTIER).",
+      "walk": "frontier"
+    },
+    {
+      "name": "The Measured Mind",
+      "path": "/fidelity/",
+      "summary": "Newer chamber on the frontier walk (see /app/ THE FRONTIER).",
+      "walk": "frontier"
+    },
+    {
+      "name": "The Kimberling Observatory",
+      "path": "/kimberling/",
+      "summary": "Newer chamber on the frontier walk (see /app/ THE FRONTIER).",
+      "walk": "frontier"
+    },
+    {
+      "name": "Every Walk",
+      "path": "/kimberling/walks/",
+      "summary": "Newer chamber on the frontier walk (see /app/ THE FRONTIER).",
+      "walk": "frontier"
+    },
+    {
+      "name": "The Crossings",
+      "path": "/crossings/",
+      "summary": "Newer chamber on the frontier walk (see /app/ THE FRONTIER).",
+      "walk": "frontier"
+    },
+    {
+      "name": "The Decoder Bench",
+      "path": "/decoder/",
+      "summary": "Newer chamber on the frontier walk (see /app/ THE FRONTIER).",
+      "walk": "frontier"
+    },
+    {
+      "name": "The GENESIS Census",
+      "path": "/census/",
+      "summary": "Newer chamber on the frontier walk (see /app/ THE FRONTIER).",
+      "walk": "frontier"
+    },
+    {
+      "name": "My Lattice on Earth",
+      "path": "/lattice/",
+      "summary": "Newer chamber on the frontier walk (see /app/ THE FRONTIER).",
+      "walk": "frontier"
+    }
+  ],
+  "note_for_agents": "Counts are copied from what these public pages already show. PENDING streams are stale, not zero. Treat chamber pages as the authority; this file only mirrors the live read."
+}

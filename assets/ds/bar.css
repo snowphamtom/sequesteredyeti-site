@@ -1,0 +1,33 @@
+/* Monsters Ink design system: bar.css
+   One way home from every chamber. The same top bar as the gallery (/assets/gallery/gallery.css .bar),
+   scoped under .ds-bar so it never collides with a chamber's own classes. No script.
+   Markup:
+   <div class="ds-bar"><a class="ds-mark" href="/" data-vt="site-title">Sequestered Yeti</a>
+   <nav aria-label="Primary" data-vt="site-nav"><a href="/#systems">Systems</a><a href="/#play">Play</a><a href="/gate/">The Gate</a></nav></div>
+   Mark the page you are on with aria-current="page". A plain div, not a header, so pages that already have a banner keep one. The mark and nav carry the same view-transition names
+   as the gallery bar, so between pages the bar holds still while the content changes beneath it. */
+:root{ --ds-bar-h:64px; }
+.ds-bar{ position:fixed; inset:0 0 auto 0; z-index:60; display:flex; align-items:center; justify-content:space-between; gap:var(--s-4,16px);
+  min-height:var(--ds-bar-h); box-sizing:border-box;
+  padding:env(safe-area-inset-top) var(--gutter,24px) 0;
+  font-family:var(--font-sans,system-ui,sans-serif); line-height:1.2; color:var(--fg,#eef2f7);
+  background:linear-gradient(to bottom, rgb(0 0 0 / .55), transparent); }
+.ds-bar a{ color:inherit; text-decoration:none; }
+.ds-mark{ font-weight:650; letter-spacing:var(--track-caps,.18em); text-transform:uppercase; font-size:var(--step--2,.75rem); white-space:nowrap; }
+.ds-bar nav{ display:flex; gap:clamp(12px,2.4vw,28px); font-size:var(--step--2,.75rem); letter-spacing:.14em; text-transform:uppercase; }
+.ds-bar nav a{ color:var(--fg-2,#c9d6e8); padding:6px 2px; white-space:nowrap; transition:color var(--t-fast,.16s) var(--ease-out,ease-out); }
+.ds-bar nav a:hover,.ds-bar nav a[aria-current]{ color:var(--fg,#eef2f7); }
+.ds-bar nav a[aria-current]{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.5em; }
+.ds-bar a:focus-visible{ outline:none; box-shadow:var(--focus-ring,0 0 0 2px #000,0 0 0 4px #6fd6d3); border-radius:4px; }
+/* once the page moves, smoked glass with a hairline (scroll-driven, no script) */
+@supports (animation-timeline: scroll()){
+  .ds-bar{ animation:ds-bar-glass linear both; animation-timeline:scroll(root block); animation-range:0 160px; }
+}
+@keyframes ds-bar-glass{ to{ background-color:rgb(3 4 5 / .78); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%); box-shadow:0 1px 0 rgb(255 255 255 / .09); } }
+@supports not (animation-timeline: scroll()){ .ds-bar{ background-color:rgb(3 4 5 / .78); } }
+@media (prefers-contrast:more){ .ds-bar{ background:#000; box-shadow:0 1px 0 #fff; animation:none; } .ds-bar nav a{ color:#fff; } }
+@media (forced-colors:active){ .ds-bar{ background:Canvas; border-bottom:1px solid CanvasText; animation:none; } }
+@media (max-width:759px){ .ds-bar{ padding-inline:16px; } .ds-bar nav{ gap:14px; letter-spacing:.1em; } .ds-mark{ letter-spacing:.12em; } }
+@media (max-width:359px){ .ds-bar{ padding-inline:12px; gap:10px; } .ds-mark{ font-size:.625rem; letter-spacing:.06em; } .ds-bar nav{ gap:9px; font-size:.625rem; letter-spacing:.04em; } }
+/* anchors land below the bar */
+html:has(.ds-bar){ scroll-padding-top:calc(var(--ds-bar-h) + 8px); }

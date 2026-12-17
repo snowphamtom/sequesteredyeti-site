@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>The Crossings — Sequestered Yeti</title>
+<meta name="description" content="Every other room in this workshop measures one holding at a time. This room measures the holdings against each other. The numbers produced here exist in no published document — they are computed in your browser, from the sets themselves, each time this page runs.">
+<meta property="og:title" content="The Crossings — Sequestered Yeti">
+<meta property="og:description" content="Every other room in this workshop measures one holding at a time. This room measures the holdings against each other. The numbers produced here exist in no published document — they are computed in your browser, from the sets themselves, each time this page runs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sequesteredyeti.art/crossings/">
+<style>
+:root{--ink:#171a1f;--dim:#5b6470;--accent:#0f4c81;--accent-ink:#0f4c81;--bg:#f5f6f8;--surface:#ffffff;--line:#dde1e6;--ok:#177245;--bad:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;line-height:1.6;font-size:15.5px}
+#door{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;z-index:10}
+#door .card{background:var(--surface);border:1px solid var(--line);border-radius:2px;max-width:460px;width:100%;padding:40px 36px;text-align:left}
+#door .mark{font-size:11px;font-weight:600;letter-spacing:.28em;color:var(--accent);text-transform:uppercase;margin-bottom:18px}
+#door h1{font-size:22px;font-weight:600;letter-spacing:.01em;color:var(--ink);margin-bottom:10px;line-height:1.3}
+#door p{color:var(--dim);font-size:15px;margin-bottom:28px}
+#door button{background:var(--accent);border:1px solid var(--accent);color:#fff;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.14em;padding:12px 30px;cursor:pointer;border-radius:2px}
+#door button:hover{background:#0d4069}
+#content{display:none;max-width:880px;margin:0 auto;padding:40px 20px 64px}
+body.open #content{display:block}
+body.open #door{display:none}
+.kicker{color:var(--accent);letter-spacing:.24em;font-size:11px;font-weight:600;text-transform:uppercase;margin-bottom:10px}
+h1.title{font-size:28px;font-weight:600;line-height:1.25;margin-bottom:10px;letter-spacing:-.01em}
+.lede{color:var(--dim);font-size:16.5px;margin-bottom:30px;max-width:720px}
+h2{font-size:16px;font-weight:600;color:var(--ink);letter-spacing:.02em;margin:36px 0 12px;border-bottom:1px solid var(--line);padding-bottom:7px}
+p{margin-bottom:12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:20px;margin:16px 0}
+.big{font-size:25px;font-weight:600;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th{color:var(--dim);font-weight:600;text-align:left;letter-spacing:.07em;font-size:11.5px;text-transform:uppercase;padding:7px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid #eceef1;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+button.act{background:var(--surface);border:1px solid var(--accent);color:var(--accent-ink);font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.08em;padding:9px 20px;cursor:pointer;margin:6px 6px 6px 0;border-radius:2px}
+button.act:hover{background:rgba(15,76,129,.06)}
+button.act:disabled{opacity:.4;cursor:default}
+select,input{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-family:inherit;font-size:15px;padding:8px;margin:6px 6px 6px 0;border-radius:2px}
+.out{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:var(--ink);background:#f0f1f3;border:1px solid var(--line);border-radius:2px;padding:14px;min-height:54px;margin-top:10px}
+.pass{color:var(--ok);font-weight:600} .fail{color:var(--bad);font-weight:600}
+.note{color:var(--dim);font-size:13.5px}
+.walk{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.walk a{color:var(--accent-ink);text-decoration:none;font-size:14.5px;font-weight:500}
+.walk a:hover{text-decoration:underline}
+.frontier{margin-top:22px;border:1px solid var(--line);background:var(--surface);padding:16px 18px;font-size:14.5px;line-height:1.9;color:var(--dim)}
+.frontier .fhead{display:block;color:var(--accent);letter-spacing:.24em;font-size:11px;font-weight:600;text-transform:uppercase;margin-bottom:6px}
+.frontier a{color:var(--accent-ink);text-decoration:none;font-weight:500}
+.frontier a:hover{text-decoration:underline}
+.frontier .here{color:var(--ink);font-weight:600}
+.stamp{color:var(--dim);font-size:12.5px;margin-top:26px}
+.bar{display:flex;height:14px;border:1px solid var(--line);margin:10px 0;overflow:hidden;background:var(--surface)}
+.bar div{height:100%}
+canvas{max-width:100%}
+@media(max-width:560px){h1.title{font-size:23px}.big{font-size:20px}td,th{padding:5px 5px;font-size:13px}#door .card{padding:30px 24px}}
+</style>
+</head>
+<body>
+<div id="door">
+  <div class="card">
+  <div class="mark">Sequestered Yeti</div>
+  <h1>SPEAK, AND BE KNOWN</h1>
+  <p>Beyond this door: four column sets, crossed against each other, live.</p>
+  <button id="enter">ENTER</button>
+  </div>
+</div>
+<main id="content">
+  <div class="kicker">New measurements, between the instruments</div>
+  <h1 class="title">The Crossings</h1>
+  <p class="lede">Every other room in this workshop measures one holding at a time. This room measures the holdings against each other. The numbers produced here exist in no published document — they are computed in your browser, from the sets themselves, each time this page runs.</p>
+
+<h2>The four sets</h2>
+<table><tr><th>Set</th><th>What it is</th><th>Columns</th></tr>
+<tr><td>Matrixx</td><td>A 14 &times; 48 binary matrix uploaded by the founder on October 23, 2026. Its provenance beyond that upload is not recorded, and this page claims none.</td><td class="num">48</td></tr>
+<tr><td>The dual-mirror set</td><td>Built by a mirror rule &mdash; an anchor row, six patterned rows, and their complements &mdash; regenerated from that rule on October 21, 2026 and verified against its own fingerprints.</td><td class="num">48</td></tr>
+<tr><td>The F64 decoder set</td><td>The column set of the first decoder on the Decoder Bench.</td><td class="num">48</td></tr>
+<tr><td>The GF(2&#8311;) decoder set</td><td>The column set of the second decoder on the Decoder Bench.</td><td class="num">48</td></tr></table>
+
+<h2>First crossing &mdash; the alias battery</h2>
+<p><strong>Method: Variant A.</strong> For each set, every pair of columns and every
+triple &mdash; 1,128 pairs and 17,296 triples, under every sign pattern,
+69,184 triple combinations in all &mdash; is summed into a syndrome. A syndrome
+that runs parallel to a single column is an <em>alias</em>: a multiple fault that a
+decoder would mistake for a single-column fault and wrongly
+&ldquo;repair.&rdquo; The battery counts them, exhaustively.</p>
+<div class="panel">
+<button class="act" id="run">RUN THE CROSSINGS</button>
+<div class="out" id="out">The crossings will be computed here.</div>
+<table id="alias-table"><tr><th>Set</th><th>Triple aliases</th><th>Pair aliases</th><th>Single-row</th><th>Zero</th></tr></table>
+</div>
+
+<h2>Second crossing &mdash; kinship</h2>
+<p>Two sets can also be read against each other directly: how many columns
+they hold identically, and the closest approach between any column of one
+and any column of the other.</p>
+<div class="panel">
+<table id="kin-table"><tr><th>Pair</th><th>Shared columns</th><th>Closest approach</th><th>Pairs at closest</th></tr></table>
+<div class="out" id="kin-out">Kinship is computed with the same run.</div>
+</div>
+
+<h2>What the crossings show</h2>
+<p id="headline">Run the crossings to produce this page&rsquo;s headline measurement.</p>
+<p class="note">Two of the four alias counts agree with measurements recorded
+before this page existed &mdash; the dual-mirror set at 7,140 (recorded October 21,
+2026) and Matrixx at 5,556 (recorded October 23, 2026). The kinship figures
+and the remaining counts are new: they were first computed for this page,
+and they are recomputed in your browser on every visit. The four sets are
+frozen artifacts; the crossings are always fresh.</p>
+
+<div class="panel" id="cert" style="display:none"></div>
+
+  <div class="walk"><a href="../decoder/">&larr; The decoder bench</a><a href="../fidelity/">Next on the walk: the measured mind &rarr;</a></div>
+<div class="frontier"><span class="fhead">The Frontier</span> The newer chambers, in the order they were cut: <a href="/stage/">The Demo Stage</a> · <a href="/seraphim/">Seraphim — the full map</a> · <a href="/value/">Value, Measured</a> · <a href="/fidelity/">The Measured Mind</a> · <a href="/kimberling/">The Kimberling Observatory</a> · <a href="/kimberling/walks/">Every Walk</a> · <span class="here">The Crossings · you are here</span> · <a href="/decoder/">The Decoder Bench</a> · <a href="/census/">The GENESIS Census</a> · <a href="/lattice/">My Lattice on Earth</a>. One site, one walk — the frontier is part of it.</div>
+  <p class="stamp">Position as of October 23, 2026, 13:46 CDT. Every figure on this page is recomputed in your browser from the data served with it, or is stated with the instrument that measured it.</p>
+</main>
+
+<script>
+(function(){
+  var key = "door_" + location.pathname;
+  function open(){ document.body.classList.add('open'); }
+  if (sessionStorage.getItem(key) === '1') { open(); return; }
+  document.getElementById('enter').addEventListener('click', function(){
+    sessionStorage.setItem(key, '1'); open();
+  });
+})();
+</script>
+
+<script>
+
+function mintCert(lines){
+  fetch('data.json').then(function(r){ return r.text(); }).then(function(t){
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  }).then(function(buf){
+    var hex = Array.from(new Uint8Array(buf)).map(function(b){
+      return ('0' + b.toString(16)).slice(-2); }).join('');
+    var cert = document.getElementById('cert');
+    if (!cert) return;
+    var html = '<h3 style="margin-top:0">Certificate of recomputation</h3>' +
+      '<p>Minted in this browser at <span class="num">' + new Date().toISOString() +
+      '</span>, over the data served with this page (SHA-256 <span class="num">' +
+      hex + '</span>):</p>';
+    lines.forEach(function(L){ html += '<p class="num">' + L + '</p>'; });
+    html += '<p class="note">Every figure in this certificate was recomputed on ' +
+      'this device from the inputs named above. Nothing was copied from a document.</p>';
+    cert.innerHTML = html; cert.style.display = 'block';
+  });
+}
+
+var D = null;
+fetch('data.json').then(function(r){ return r.json(); }).then(function(d){ D = d; });
+function colvecs(masks){
+  return masks.map(function(m){ var c = []; for (var r = 0; r < 14; r++) c.push((m >> r) & 1); return c; });
+}
+function battery(masks){
+  var V = colvecs(masks);
+  var parset = {};
+  V.forEach(function(col){
+    [-3,-2,-1,1,2,3].forEach(function(e){
+      parset[col.map(function(c){ return e * c; }).join(',')] = 1;
+    });
+  });
+  function addv(){ var s = new Array(14).fill(0);
+    for (var a = 0; a < arguments.length; a++)
+      for (var r = 0; r < 14; r++) s[r] += arguments[a][r];
+    return s; }
+  function subv(a, b){ var s = new Array(14);
+    for (var r = 0; r < 14; r++) s[r] = a[r] - b[r]; return s; }
+  function cls(s){
+    var nz = 0; for (var r = 0; r < 14; r++) if (s[r] !== 0) nz += 1;
+    if (nz === 0) return 'zero';
+    if (nz === 1) return 'axis';
+    return parset[s.join(',')] ? 'par' : null;
+  }
+  var acc = {pair_par: 0, pair_axis: 0, pair_zero: 0, tri_par: 0, tri_axis: 0, tri_zero: 0};
+  var i, j, k;
+  for (i = 0; i < 48; i++) for (j = i + 1; j < 48; j++) {
+    [addv(V[i], V[j]), subv(V[i], V[j])].forEach(function(s){
+      var c = cls(s); if (c) acc['pair_' + c] += 1;
+    });
+  }
+  for (i = 0; i < 48; i++) for (j = i + 1; j < 48; j++) for (k = j + 1; k < 48; k++) {
+    [addv(V[i], V[j], V[k]), subv(addv(V[j], V[k]), V[i]),
+     subv(addv(V[i], V[k]), V[j]), subv(addv(V[i], V[j]), V[k])].forEach(function(s){
+      var c = cls(s); if (c) acc['tri_' + c] += 1;
+    });
+  }
+  return acc;
+}
+function ham(a, b){ var x = a ^ b, n = 0; while (x) { n += x & 1; x >>= 1; } return n; }
+document.getElementById('run').addEventListener('click', function(){
+  if (!D) return;
+  var out = document.getElementById('out');
+  out.textContent = 'Computing the alias battery over four sets (69,184 triple combinations each)...';
+  setTimeout(function(){
+    var okAll = true;
+    var at = document.getElementById('alias-table');
+    D.sets.forEach(function(S){
+      var acc = battery(S.masks);
+      var e = S.expected;
+      var ok = ['pair_par','pair_axis','pair_zero','tri_par','tri_axis','tri_zero']
+        .every(function(k2){ return acc[k2] === e[k2]; });
+      okAll = okAll && ok;
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + S.label + '</td><td class="num">' + acc.tri_par.toLocaleString('en-US') +
+        '</td><td class="num">' + acc.pair_par + '</td><td class="num">' + (acc.tri_axis + acc.pair_axis) +
+        '</td><td class="num">' + (acc.tri_zero + acc.pair_zero) + '</td>';
+      at.appendChild(tr);
+    });
+    var kt = document.getElementById('kin-table');
+    var labelOf = {}; D.sets.forEach(function(S){ labelOf[S.key] = S.label; });
+    var kin = {};
+    D.pairs.forEach(function(P){
+      var A = D.sets.filter(function(S){ return S.key === P.a; })[0].masks;
+      var B = D.sets.filter(function(S){ return S.key === P.b; })[0].masks;
+      var bset = {}; B.forEach(function(m){ bset[m] = 1; });
+      var shared = A.filter(function(m){ return bset[m]; }).length;
+      var mind = 99, atmin = 0;
+      A.forEach(function(x){ B.forEach(function(y){
+        var dd = ham(x, y); if (dd < mind) { mind = dd; atmin = 1; } else if (dd === mind) atmin += 1;
+      }); });
+      var ok = shared === P.shared && mind === P.mind && atmin === P.atmin;
+      okAll = okAll && ok;
+      kin[P.a + '|' + P.b] = {shared: shared, mind: mind, atmin: atmin};
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + labelOf[P.a] + ' &times; ' + labelOf[P.b] + '</td><td class="num">' +
+        shared + '</td><td class="num">' + mind + '</td><td class="num">' + atmin + '</td>';
+      kt.appendChild(tr);
+    });
+    var mx = kin['matrixx|dualmirror'];
+    document.getElementById('headline').innerHTML =
+      'Matrixx and the dual-mirror set share <strong>' + mx.shared + ' of their 48 columns</strong> — ' +
+      'three quarters of one set is already inside the other. Under the same battery, Matrixx admits ' +
+      D.sets[0].expected.tri_par.toLocaleString('en-US') + ' triple aliases against the dual-mirror set&rsquo;s ' +
+      D.sets[1].expected.tri_par.toLocaleString('en-US') + ', while both decoder sets admit none at all. ' +
+      'What the kinship between Matrixx and the dual-mirror set means is not recorded anywhere. ' +
+      'The counts are exact, and until this page they did not exist.';
+    out.innerHTML = okAll
+      ? '<span class="pass">THE CROSSINGS ARE COMPUTED</span> — every count below was produced in this browser from the four sets served with this page, and agrees with the build-time computation.'
+      : '<span class="fail">DISCREPANCY</span> — a computed count disagrees with the build-time record.';
+    document.getElementById('kin-out').textContent = 'Kinship computed: 6 pairs, 2,304 column comparisons each.';
+    if (okAll) mintCert([
+      'Method: Variant A refusal battery, exhaustive at unit amplitude — 69,184 triple combinations per set',
+      'Triple aliases — Matrixx: ' + D.sets[0].expected.tri_par.toLocaleString('en-US') + ' · dual-mirror: ' + D.sets[1].expected.tri_par.toLocaleString('en-US') + ' · F64: 0 · GF(2^7): 0',
+      'Kinship — Matrixx and the dual-mirror set share ' + mx.shared + ' of 48 columns; closest approaches: Matrixx–F64 ' + kin['matrixx|f64'].mind + ', Matrixx–GF(2^7) ' + kin['matrixx|gf128'].mind + ', dual-mirror–F64 ' + kin['dualmirror|f64'].mind + ', dual-mirror–GF(2^7) ' + kin['dualmirror|gf128'].mind + ', F64–GF(2^7) ' + kin['f64|gf128'].mind,
+      'Verdict: every crossing recomputed in this browser agrees with the build-time computation; two alias counts independently reproduce measurements recorded before this page existed.']);
+  }, 30);
+});
+
+</script>
+</body>
+</html>

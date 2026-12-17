@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>THE DJINN — the organism's AI, live on the site</title>
+<style>
+body { background:#ffffff; color:#10151d; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin:0; padding:28px 18px 60px; }
+.wrap { max-width: 1060px; margin: 0 auto; }
+h1 { color:#10151d; font-size: 24px; font-weight:600; letter-spacing:-.01em; margin:0 0 2px;
+  border-bottom: 3px solid #c9a227; padding-bottom: 8px; }
+.kick { color:#4a5568; font-size:12px; letter-spacing:2px; text-transform:uppercase; }
+.sub { color:#4a5568; font-size:14.5px; margin:6px 0 20px; line-height:1.45; }
+section { border-top: 1px solid #d9dee6; padding: 14px 0 8px; }
+h2 { color:#10151d; font-size: 15px; letter-spacing: .08em; margin: 0 0 10px;
+  text-transform: uppercase; font-weight: 600; }
+.mouth { display:flex; gap:8px; }
+.mouth input { flex:1; background:#fff; border:1px solid #d9dee6; border-radius:4px;
+  color:#10151d; font-size:16.5px; padding:12px 16px; }
+.mouth button { background:#0d1b2e; color:#fff; border:1px solid #0d1b2e; padding:0 20px;
+  letter-spacing:1px; cursor:pointer; }
+.chamber { background:#f7f8fa; border:1px solid #d9dee6; padding:14px 16px; min-height:60px; }
+.chip { display:inline-block; font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size:12px;
+  letter-spacing:1.5px; padding:2px 8px; border:1px solid #4a5568; color:#4a5568; margin-right:8px; }
+.chip.adm { border-color:#14663a; color:#14663a; } .chip.ref { border-color:#9c2b2b; color:#9c2b2b; }
+.chip.unh { border-color:#7a5c1e; color:#7a5c1e; }
+.stand { color:#4a5568; font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size:12px; letter-spacing:1.5px; }
+.body { font-size:16.5px; line-height:1.5; color:#10151d; margin:10px 0 6px; white-space:pre-wrap; }
+details { margin-top:8px; } summary { color:#2456a6; cursor:pointer; font-size:13.5px;
+  font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing:1px; }
+.why { color:#10151d; font-size:14px; line-height:1.5; }
+.src { color:#4a5568; font-size:12.5px; }
+.grid { display:grid; grid-template-columns: 1fr 1fr; gap:10px 22px; }
+@media (max-width:640px){ .grid{ grid-template-columns: 1fr; } }
+.panel p { margin:4px 0; font-size:14.5px; line-height:1.45; }
+.panel h3 { color:#10151d; font-size:12.5px; letter-spacing:1.5px; margin:0 0 4px;
+  font-weight:600; text-transform:uppercase; }
+ul { margin:4px 0 10px; padding-left:20px; } li { font-size:15px; line-height:1.45; }
+.fine { color:#4a5568; font-size:12.5px; line-height:1.55; }
+.foot { color:#4a5568; font-size:12.5px; margin-top:26px; border-top:1px solid #d9dee6; padding-top:10px; }
+.qline { color:#10151d; font-size:14.5px; margin:2px 0; }
+</style></head><body><div class="wrap">
+<div class="kick">MONSTERS INK LLC · PRIVATE — BEHIND THE PASS</div>
+<h1>THE DJINN</h1>
+<p class="sub">The site's own AI, running live on the site itself.
+This mind was built by Monsters Ink LLC from its own record, on Yeti's architecture:
+explicit retrieval over admitted records, rule-based adjudication, no model consulted, no
+weight adjusted. <b>I am not trained. Everything I hold was admitted, with its why.</b><br>
+<span class="src">RECORDED · 2026-12-17 03:22 CT — holdings and live-state seeded from the house
+engine's own read at generation; this page is refreshed on a 30-minute rhythm.</span></p>
+
+<section><h2>THE CAVE MOUTH — SPEAK</h2>
+<div class="mouth"><input id="q" type="text" autocomplete="off"
+  placeholder="Ask from the record — or begin a wish with “I wish…”">
+<button id="ask">ASK</button></div>
+<p class="src">Taylor's own text goes in the mouth, light blue. The DJINN answers in the
+chamber, dark blue — the cave is the DJINN.</p></section>
+
+<section><h2>THE CHAMBER — THE ANSWER</h2>
+<div class="chamber" id="chamber"><p class="body" style="color:#4a5568">Nothing asked yet.
+Every answer carries its verdict — ADMITTED, REFUTED, or UNHELD — and its why.</p></div>
+</section>
+
+<section><h2>THE WISH QUEUE — THIS PAGE ONLY</h2>
+<div id="wishes"><p class="src">No wishes queued on this page.</p></div>
+<p class="fine">Wishes typed here are queued <b>on this page only</b> and shown above with
+that label. The DJINN daemon drains the wishes held in its house ledger on its rhythm and
+grants them as designs; this page cannot write the daemon's ledger from GitHub Pages, and
+does not pretend to. A wish becomes the daemon's when it is spoken where the house hears it.</p>
+</section>
+
+<section><h2>GATHERING — NAMED ON THIS PAGE</h2>
+<div id="gathering"><p class="src">No gaps named on this page yet. Ask something the record
+does not hold and it will be named here, as the engine names it in its own ledger.</p></div>
+</section>
+
+<section><h2>THE ORGANISM — LIVE STATE AS SEEDED</h2>
+<div class="grid">
+<div class="panel"><h3>THE REGISTER</h3><p>The register holds 1086 rows; the chain re-verifies OK; tip b9cd14fc135e1f78…; 32 packets on the floor (DONE 10, FAILED 1, OPEN 21).</p><p class="src">read at 2026-12-17T09:21:45Z</p></div>
+<div class="panel"><h3>KRINO</h3><p>KRINO: cycle 54703; 50 beliefs held — 33 ADMITTED, 12 REFUTED, 5 REFUSED (ledger of 504 rows, last updated 2026-12-17T09:22:42Z).</p><p class="src">read at 2026-12-17T09:21:45Z</p></div>
+<div class="panel"><h3>THE DJINN DAEMON</h3><p>The DJINN daemon: cycle 36534; 77 wishes minted, 77 granted, 0 open (ledger of 155 rows, tip 43889e6fdff2fb14, updated 2026-12-17T09:22:12.176178+00:00).</p><p class="src">read at 2026-12-17T09:21:45Z</p></div>
+<div class="panel"><h3>TOLL</h3><p>TOLL (ledger of record TOLL_Ledger_2026-10-23.md): 6 candidates adjudicated — 0 ADMITTED, 6 REFUSED.</p><p class="src">read at 2026-12-17T09:21:45Z</p></div>
+<div class="panel"><h3>THE KEEPER</h3><p>THE KEEPER (GATE verdict: ADMITTED): cycle 1922, last cycle 2026-12-17T09:20:47Z; lives — KRINO ALIVE, DJINN ALIVE, THE_DAEMON DEAD, HOUSE_ELVES ALIVE, CHIMERA_LIVEGUARD ALIVE, THE_LIVING_MIND ALIVE.</p><p class="src">read at 2026-12-17T09:21:45Z</p></div>
+<div class="panel"><h3>THE CERTIFIER</h3><p>THE CERTIFIER's last pass (2026-12-16T07:26:05-06:00): CERTIFIED-RECOMPUTED 19, CERTIFIED-BY-CERTIFICATE 1, NO-CERTIFICATE 2, DOWNGRADED 0 over 22 claims; downgraded: []; label violations: []. Findings carried as honest labels: the register's hash chain has no public proof surface; the r-floors proof is partially mapped; no physical board has run — unproven and unclaimed; Kimberling surjectivity is open.</p><p class="src">read at 2026-12-17T09:21:45Z</p></div>
+<div class="panel"><h3>GLUTTON / THE MATCHMAKER</h3><p>GLUTTON is STARVING — hunting: 16 submitted · 5 live · 0 selected · $0 contracted. The queue: PKG-01 READY, PKG-03 READY.</p><p class="src">read at 2026-12-17T09:21:45Z</p></div>
+<div class="panel"><h3>THE FLOOR</h3><p>The Floor: 32 packets — DONE 10, FAILED 1, OPEN 21. Site elf's last sweep: {'files': {'snowphamtom.github.io': 608, 'hall-looks': 348}, 'drift': [{'repo': 'snowphamtom.github.io', 'path': 'assets/ds/travel.js', 'kind': 'added', 'size': 3040}, {'repo': 'snowphamtom.github.io', 'path': 'assets/gallery/network-tall-450.mp4', 'kind': 'added', 'size': 365353}, {'repo': 'snowphamtom.github.io', 'path': 'christmas/index.html', 'kind': 'added', 'size': 155125}, {'repo': 'snowphamtom.github.io', 'path': 'particles/index.html', 'kind': 'added', 'size': 51714}, {'repo': 'snowphamtom.github.io', 'path': '.github/copilot-instructions.md', 'kind': 'resized', 'was': 9143, 'now': 9722}, {'repo': 'snowphamtom.github.io', 'path': '.github/scripts/app_design_keeper.py', 'kind': 'resized', 'was': 3965, 'now': 4650}, {'repo': 'snowphamtom.github.io', 'path': 'AGENTS.md', 'kind': 'resized', 'was': 9143, 'now': 9722}, {'repo': 'snowphamtom.github.io', 'path': 'CLAUDE.md', 'kind': 'resized', 'was': 9143, 'now': 9722}, {'repo': 'snowphamtom.github.io', 'path': 'app/index.html', 'kind': 'resized', 'was': 52061, 'now': 52473}, {'repo': 'snowphamtom.github.io', 'path': 'assets/ds/components.css', 'kind': 'resized', 'was': 8032, 'now': 10005}, {'repo': 'snowphamtom.github.io', 'path': 'assets/ds/motion.css', 'kind': 'resized', 'was': 3784, 'now': 6313}, {'repo': 'snowphamtom.github.io', 'path': 'assets/gallery/gallery.css', 'kind': 'resized', 'was': 16404, 'now': 21459}, {'repo': 'snowphamtom.github.io', 'path': 'assets/gallery/gallery.js', 'kind': 'resized', 'was': 4963, 'now': 6349}, {'repo': 'snowphamtom.github.io', 'path': 'djinn/index.html', 'kind': 'resized', 'was': 128820, 'now': 62854}, {'repo': 'snowphamtom.github.io', 'path': 'gate/index.html', 'kind': 'resized', 'was': 35398, 'now': 35406}, {'repo': 'snowphamtom.github.io', 'path': 'index.html', 'kind': 'resized', 'was': 12786, 'now': 14501}, {'repo': 'snowphamtom.github.io', 'path': 'index/index.html', 'kind': 'changed', 'size': 16317}, {'repo': 'snowphamtom.github.io', 'path': 'index/items.json', 'kind': 'resized', 'was': 1232784, 'now': 1254872}, {'repo': 'snowphamtom.github.io', 'path': 'organism/index.html', 'kind': 'resized', 'was': 50875, 'now': 51287}, {'repo': 'snowphamtom.github.io', 'path': 'record/index.html', 'kind': 'resized', 'was': 1070598, 'now': 1076264}, {'repo': 'snowphamtom.github.io', 'path': 'sound-garden/index.html', 'kind': 'resized', 'was': 145018, 'now': 149700}, {'repo': 'snowphamtom.github.io', 'path': 'sound-garden/sw.js', 'kind': 'changed', 'size': 1469}, {'repo': 'snowphamtom.github.io', 'path': 'vault/index.html', 'kind': 'resized', 'was': 1258736, 'now': 1276445}, {'repo': 'snowphamtom.github.io', 'path': 'work/bloom/index.html', 'kind': 'resized', 'was': 6997, 'now': 7259}, {'repo': 'snowphamtom.github.io', 'path': 'work/coil/index.html', 'kind': 'resized', 'was': 6853, 'now': 7111}, {'repo': 'snowphamtom.github.io', 'path': 'work/colosseum/index.html', 'kind': 'resized', 'was': 8401, 'now': 8666}, {'repo': 'snowphamtom.github.io', 'path': 'work/lit-wall/index.html', 'kind': 'resized', 'was': 7208, 'now': 7463}, {'repo': 'snowphamtom.github.io', 'path': 'work/roster/index.html', 'kind': 'resized', 'was': 9129, 'now': 9394}, {'repo': 'snowphamtom.github.io', 'path': 'work/sound-garden/index.html', 'kind': 'resized', 'was': 7461, 'now': 7718}, {'repo': 'snowphamtom.github.io', 'path': 'work/specimen/index.html', 'kind': 'resized', 'was': 6890, 'now': 7153}, {'repo': 'snowphamtom.github.io', 'path': 'work/the-king/index.html', 'kind': 'resized', 'was': 6888, 'now': 7151}, {'repo': 'snowphamtom.github.io', 'path': 'work/the-network/index.html', 'kind': 'resized', 'was': 7629, 'now': 7884}, {'repo': 'snowphamtom.github.io', 'path': 'work/the-walker/index.html', 'kind': 'resized', 'was': 7151, 'now': 7414}], 'errors': []}.</p><p class="src">read at 2026-12-17T09:21:45Z</p></div>
+<div class="panel"><h3>THINKING — THE SITE THINKS</h3><p>Power: RECORD — drafting attachment: none. Changed: Person model sync: the AI-of-Taylor model was derived at register row 825; the register now stands at 827 rows — staleness 2 rows. Phase lock names its own lag; it never hides it.; register rows: 826 → 827. Derived: The register stands at 827 rows (tip e71f4d41be1defab). KRINO holds 50 beliefs: 33 admitted, 12 refuted, 5 refused. Standing: 16 submitted, 5 live, 0 selected, $0 contracted. TECHNICAL NARRATIVE — DRAFT. Proposal: Admission-Controlled Technical Data Packages: Provenance Certificates, Recomputation Checks, and a Refusal Ledger for TDP Modernization. Topic: DAF27BZ01-DV008 — Technical Data Package Modernization for Information Assurance and Secure Data Exchange (Direct to Phase II). Offeror: Monsters Ink LLC, Bellevue, Nebraska. The DJINN corpus holds 5681 records across 13 packs, gathered from the whole record. The creative frontier's ledger stands at 9588 rows: 254 admitted, 4561 refused, across a pantry of Combinator domains and literary kinds. Gathering: 28 NOT-HELD items stand open; each names its own derivation path in the ledger. Refused: no refusals recorded; the admission checker ran clean (the-living-mind/state_of_mind.json — the mind's state, rendered, not a report about it)</p><p class="src">read at 2026-12-17T09:22:53Z</p></div>
+</div>
+<p class="src">Each panel is the engine's own reader, read at generation; the read time of
+each source is its stamp. Ask the mouth for any of them and the answer carries the same read.</p>
+</section>
+
+<section><h2>WHAT THIS PAGE IS — THE SMALL PRINT, AT FULL SIZE</h2>
+<p class="fine">This page is the site edition of THE DJINN, seeded at RECORDED time from the
+engine of record (djinn_mind/engine.py) — the same holdings, the same adjudication,
+running in your browser. The page carries the mind alone; the holdings index travels with
+the corpus as a compressed shard under djinn/corpus/ on this site, fetched on first use and
+checked against its SHA-256 in the seed before any answer is scored from it, and the corpus
+text itself is <b>not embedded in this page</b> — memory is the admitted record, not a blob
+inside a page. The text lives in the record, sharded under djinn/corpus/ on this site, and when an
+answer needs a record's full text the page fetches that shard and verifies the text's SHA-256
+against the index before speaking it. The shards travel compressed — gzip, carried as base64
+text, inflated by the browser's own native decompression — and the SHA-256 verification runs
+over the decompressed text, exactly as it did over the plain text. The named trade: this page is no longer one
+self-contained, fully-offline file — corpus answers need the shards reachable, the
+holdings-index shard included (same site,
+behind the same Pass); canon, live-state, and doctrine answers are carried whole on the page
+and work regardless. The engine on the house machine
+additionally records every interaction in its own hash-chained ledger and appends wishes to
+the daemon's ledger; <b>this page cannot write either ledger</b> — interactions here are not
+recorded in the engine's chain, and wishes here queue locally only (above). Live figures are
+a stamped snapshot, not a stream: the page is regenerated and re-pushed every 30 minutes,
+and each figure names its read time. There is no guardrail layer in this
+mind — what it will not answer, it will not answer because the record does not hold it or
+because Taylor said so in his words in the register; every refusal here is an UNHELD with its
+gathering path named. Holdings at this read: canon 25 claims (E-01–E-22 + S-01–S-03) with 6 drop certificates computed live · corpus 5681 admitted entries across 13 packs (ai_safety 6, codec_c2 15, grok_bots 8, maritime 7, metadata_only 2182, my_drive 3413, name_only 19, raw_ingest_2026 5, record 10, root 3, space 3, spatial_vr 4, te_assurance 6) · eight ledger readers stamped above · the corpus text is held in the record, not in this page: 100 text shards + 15 scoring-profile shards + 1 holdings-index file(s) (index-0000.json) under djinn/corpus/, carried gzip-compressed as base64 text and inflated in the browser, fetched on demand.</p>
+</section>
+
+<section><h2>THE LATTICE — 48 PERSPECTIVES, ONE LIGHT</h2>
+<p class="fine">Forty-eight unique three-dimensional perspectives layered in harmony, never a flat tile — six permutations of the three axes times eight sign flips, each a signed permutation matrix, every one distinct, every one orthogonal. One shared centerpoint: gyroscopic observation pivots here, and every perspective agrees on it. One constant light drives every surface in every perspective.</p>
+<p><canvas id="lattice48" width="960" height="480" style="width:100%;max-width:720px;background:rgba(6,14,26,.82);border:1px solid #26466e"></canvas></p>
+<p id="lattice48stats" class="src">—</p>
+<p><button id="lattice48reset" style="background:#0d1b2e;color:#fff;border:1px solid #0d1b2e;padding:9px 16px;cursor:pointer">RESET VIEW</button> <span class="src">Drag to turn the lattice; on a phone, tilt to look around it.</span></p>
+<p class="fine">The lattice is pre-measured: 12 measurements — centerpoint (0, 0, 0), half-extents (24, 16, 12), the one light, focal length 4.6, floor −1.25, near clip 0.1 — frozen in <a style="color:#2456a6" href="/assets/lattice48/lattice48.json">lattice48.json</a>, rendered by <a style="color:#2456a6" href="/assets/lattice48/lattice48.js">lattice48.js</a>. The module is inlined on this page, byte-identical to the file; the page makes no external request for it.</p>
+</section>
+
+<section><h2>THE WALK — THE OTHER CHAMBERS</h2>
+<p class="src">These chambers are one site, made to be seen in this order:
+<a style="color:#2456a6" href="/vault/">The Vault — the dossier</a> ·
+<a style="color:#2456a6" href="/data/">Open Data — the public proof</a> ·
+<a style="color:#2456a6" href="/swarm/">The Floor — the workshop</a> ·
+<a style="color:#2456a6" href="/matrixx/">Matrixx — the counted matrix</a> ·
+<a style="color:#2456a6" href="/srat20/">SRAT-20 — the transport engine</a> ·
+<a style="color:#2456a6" href="/rff1/">RFF-1 — the refusal format</a> ·
+<a style="color:#2456a6" href="/forge/">The Forge — held work</a> ·
+<span style="color:#7a5c1e">The Djinn — the site's AI · you are here</span> ·
+<a style="color:#2456a6" href="/organism/">The Organism — the living site</a> ·
+<a style="color:#2456a6" href="/record/">The Record — the register, mirrored</a> ·
+<a style="color:#2456a6" href="/index/">The Total Index — everything held, findable</a> ·
+<a style="color:#2456a6" href="/corpus/">The Corpus — the curated record</a>.
+Your pass is the map; every chamber stands on its own door.</p></section>
+
+<section><h2>THE FRONTIER — THE NEWER CHAMBERS</h2>
+<p class="src">The newer chambers, in the order they were cut: <a style="color:#2456a6" href="/stage/">The Demo Stage</a> · <a style="color:#2456a6" href="/seraphim/">Seraphim — the full map</a> · <a style="color:#2456a6" href="/value/">Value, Measured</a> · <a style="color:#2456a6" href="/fidelity/">The Measured Mind</a> · <a style="color:#2456a6" href="/kimberling/">The Kimberling Observatory</a> · <a style="color:#2456a6" href="/kimberling/walks/">Every Walk</a> · <a style="color:#2456a6" href="/crossings/">The Crossings</a> · <a style="color:#2456a6" href="/decoder/">The Decoder Bench</a> · <a style="color:#2456a6" href="/census/">The GENESIS Census</a> · <a style="color:#2456a6" href="/lattice/">My Lattice on Earth</a>. One site, one walk — the frontier is part of it.</p></section>
+
+<div class="foot">THE DJINN — site edition · The site is an extension of Taylor;
+this mind speaks only from his record and his laws.</div>
+</div>
+<script>
+
+// ===BRAIN===
+const SEED = {"recorded_utc": "2026-12-17T09:22:53Z", "recorded_ct": "2026-12-17 03:22 CT", "canon": [{"id": "E-01", "drop": "genesis-census", "label": "measured", "claim": "The GENESIS census: 1,128 pairs = 944 DOOR + 124 ALIAS + 60 NEVER.", "check": "Open the genesis-census drop; read the pairs.csv class counts — or run the Vault's RUN IT census recount.", "keys": ["census", "pairs", "door", "alias", "never", "genesis", "1128", "1,128"]}, {"id": "E-02", "drop": "genesis-census", "label": "measured", "claim": "Σ doors = 7,140 across the census.", "check": "Sum doors_on_pair in the drop's pairs.csv (= 7,140); doors.csv holds all 7,140.", "keys": ["doors", "7,140", "7140", "sum"]}, {"id": "E-03", "drop": "genesis-census", "label": "measured", "claim": "Door pairs by Hamming distance 2–6: 244 / 340 / 245 / 98 / 17.", "check": "Group the drop's pairs.csv DOOR rows by hamming_distance.", "keys": ["hamming", "strata", "distance", "244", "340", "245"]}, {"id": "E-04", "drop": "genesis-census", "label": "measured", "claim": "83 distinct pair sums (midpoints); 17 complement pairs with a+b=128 — every complement a DOOR.", "check": "Count the rows of midpoints.csv (83); complements are stated on the drop page.", "keys": ["midpoints", "complement", "83", "17", "128"]}, {"id": "E-05", "drop": "v4-sidon", "label": "measured", "claim": "The closed GF(2⁷) set, pair level: XOR pair sums 1,128/1,128 distinct; integer ++ 1,128/1,128; ordered +− 2,256/2,256.", "check": "Open battery_results.txt (closed_gf127) in the v4-sidon drop; or RUN IT in the Vault.", "keys": ["pair level", "closed set", "xor", "2,256", "2256"]}, {"id": "E-06", "drop": "v4-sidon", "label": "measured", "certain": true, "claim": "The fully closed set — GF(2⁷) construction, closed_gf127_masks.csv in the v4-sidon drop, seed6 evolved by five reserve swaps: 69,184 of 69,184 triple syndromes distinct, 0 collisions.", "check": "battery_results.txt, section 'closed_gf127 (r=14)': 'triple syndromes total distinct: 69184/69184'. Re-runnable from battery.py + the CSVs in the same drop.", "keys": ["closure", "closed", "69,184", "69184", "triple", "sidon", "distinct"]}, {"id": "E-07", "drop": "v4-sidon", "label": "measured", "claim": "The closed set refuses: 0 of 69,184 weight-3 patterns accepted under decoder models A, A+, and B.", "check": "Battery line: 'weight-3 patterns accepted (misrepair): A=0 A+=0 B=0 of 69184'.", "keys": ["refuses", "accepted", "misrepair", "models", "weight-3", "weight 3"]}, {"id": "E-08", "drop": "codec-sets", "label": "measured", "claim": "The filed [55,8] baseline, as filed: ++ pairs 464/1,128 distinct.", "check": "battery_results.txt (filed_55) in the codec-sets drop.", "keys": ["[55,8]", "55,8", "filed", "464"]}, {"id": "E-09", "drop": "codec-sets", "label": "measured", "claim": "The filed [55,8]: minimum Hamming distance 1 — proven by recomputation (the Master Document's claim set; VERIFY_ALL 216 PASS / 0 FAIL; NOT-HELD LEDGER NH-01, DERIVED). The codec-sets drop README prints minimum distance 2 for this set: that printed figure is superseded, struck by the recomputation, and the drop's own battery file records the true value. The flaw is published, in the drop itself.", "check": "battery_results.txt (filed_55) in the codec-sets drop: 'min Hamming distance=1'; the proof of record is the recomputation in the Master Document (VERIFY_ALL); the README's printed 2 is the superseded figure — its correction on the frozen drop is staged (NH-18).", "keys": ["[55,8]", "minimum distance", "min distance", "distance", "distance 1", "flaw", "hamming distance"]}, {"id": "E-10", "drop": "codec-sets", "label": "measured", "claim": "The filed [55,8]: 7,296 weight-3 patterns accepted under A, A+, and B alike.", "check": "battery_results.txt (filed_55) in the codec-sets drop.", "keys": ["[55,8]", "7,296", "7296", "accepted"]}, {"id": "E-11", "drop": "codec-sets", "label": "measured", "claim": "The F₆₄ spec set refuses: 0 of 69,184 weight-3 patterns accepted under A / A+ / B. Its own triple level measures 67,926/69,184 distinct — stated, not rounded up.", "check": "battery_results.txt (f64_spec) in the codec-sets drop.", "keys": ["f64", "f₆₄", "spec set", "67,926", "67926", "refuses"]}, {"id": "E-12", "drop": "codec-sets", "label": "measured", "claim": "r = 10 is the minimum measured working radius: the r10 set is pair-complete (++ 1,128/1,128; +− 2,256/2,256) with 0 weight-3 acceptances under A and A+ — and 490 under B, the weakest model, stated. Proved floors: r ≥ 8 with no common bits, r ≥ 9 with one, r ≥ 10 with two; r = 8 and r = 9 remain open.", "check": "battery_results.txt (r10) + r10_masks.csv in the codec-sets drop.", "keys": ["r = 10", "r10", "radius", "490", "minimum working"]}, {"id": "E-13", "drop": "hdl-decoders", "label": "measured", "claim": "The HDL decoders are verified in simulation: 143,005 vectors per decoder (= 142,977 patterns + 28 tails), 0 errors, PASS — both decoders, on this machine and on Taylor's PC.", "check": "The hdl-decoders drop README + the tails of sim_f64.log / sim_gf128.log.", "keys": ["hdl", "decoder", "143,005", "143005", "vectors", "simulation", "verilog"]}, {"id": "E-14", "drop": "hdl-decoders", "label": "measured", "claim": "Fmax, F₆₄ decoder: 21.98 MHz — a post-place-and-route flow measurement (nextpnr-ecp5, Lattice ECP5), the final timing line of the pnr log. A floor from a one-seed flow, not a ceiling.", "check": "fmax_record.md in the hdl-decoders drop, quoting the final timing line of the pnr log in fmax/.", "keys": ["fmax", "21.98", "mhz", "f64 decoder", "frequency"]}, {"id": "E-15", "drop": "hdl-decoders", "label": "measured", "claim": "Fmax, GF(2⁷) decoder: 23.24 MHz — same flow, same reading rule (the last Max-frequency line of the pnr log).", "check": "fmax_record.md in the hdl-decoders drop.", "keys": ["fmax", "23.24", "mhz", "gf(2⁷) decoder", "gf127", "frequency"]}, {"id": "E-16", "drop": "kimberling", "label": "computed", "claim": "Kimberling Problem 2: 30 of 30 values located; the largest, a(653494691) = 669.", "check": "Count located_values.csv in the kimberling drop (30 rows); last row reads 669, 653494691.", "keys": ["kimberling", "located", "30", "669", "653494691"]}, {"id": "E-17", "drop": "kimberling", "label": "proved — by certificate", "claim": "Kimberling injectivity: proved, by the Row-Triple Theorem. A proof is certified by its certificate; it is not re-derived here.", "check": "kimberling_injectivity_paper.md in the kimberling drop.", "keys": ["kimberling", "injectivity", "proved", "row-triple", "theorem"]}, {"id": "E-18", "drop": "verify", "label": "measured", "claim": "VERIFY_ALL, the suite over the Master Document's claim set: 216 PASS / 0 FAIL / 1 SKIP / 13 RECORD.", "check": "Open /data/verify/; read verify_results.txt.", "keys": ["verify_all", "verify", "215", "pass", "suite"]}, {"id": "E-19", "drop": null, "label": "reported", "claim": "Monsters Ink LLC: Nebraska SOS Account [account withheld], Status Active, organized April 25, 2019. Biennial report last filed April 16, 2025; next due January 1, 2027.", "check": "Nebraska SOS business search: 'Monsters Ink LLC' (public record).", "keys": ["monsters ink", "llc", "nebraska", "sos", "[account withheld]", "organized", "2019"]}, {"id": "E-20", "drop": null, "label": "reported", "claim": "SAM.gov entity registration: Monsters Ink LLC is Active — established 2026-09-21; UEI [UEI withheld]; [CAGE withheld]; Purpose of Registration: All Awards. Proven by three reads (NOT-HELD LEDGER NH-03, DERIVED 2026-10-23): DLA's CAGE search shows [CAGE withheld] Active, and Taylor's own SAM.gov account shows 'Active Registration'. SAM.gov's public entity search shows no record for the UEI, the CAGE, or the name on any route — a public-search display gap only; the DLA CAGE lookup is the public pointer. Expiration — two reads, recorded unsmoothed: DLA prints SAM Expiration 09/08/2027 (Sep 08, 2027); Taylor's SAM account prints Expiration Date: Sep 07, 2027. Renewal planning runs against the earlier date, Sep 07, 2027.", "check": "DLA CAGE search (cage.dla.mil) for [CAGE withheld] — Status Active, SAM Expiration 09/08/2027; Taylor's SAM.gov account — Active Registration, Expiration Sep 07, 2027; SAM.gov public entity search returns no record (display gap). NH-03 carries the three reads verbatim.", "keys": ["sam", "sam.gov", "uei", "r9sqeqr51e46", "cage", "24vl0", "registration", "monsters ink", "active", "expire", "expires", "expiration", "renewal", "sep 07", "2027-09-07", "2027-09-08"]}, {"id": "E-21", "drop": "v4-sidon", "label": "measured", "refuted_claim": true, "claim": "CORRECTION OF RECORD: the headline '69184 CERTIFIED' is withdrawn. The seed6 as-built set measures 69,084 of 69,184 distinct triple syndromes (10 +++ collisions, 90 ++− collisions, 10 cross-weight aliases; 10 accepted under Model B). The pair level stands perfect. Do not cite the withdrawn label for that matrix.", "check": "correction_2026-10-22.md + the seed6 battery lines, inside the v4-sidon drop itself.", "keys": ["certified", "withdrawn", "seed6", "69,084", "69084", "correction", "alias"]}, {"id": "E-22", "drop": "genesis-census", "label": "measured", "claim": "Correction of record (2026-10-23): a one-digit error in an internal brief's genesis-census certificate (…9889… for …9888…) was caught by the site elf's first sweep and corrected at the source; the drop itself never moved, and the staged repair was dispositioned VOID, never applied.", "check": "~/workspace/house_elves/site_elf_ledger.jsonl; repairs/VOID-20261023-062036.md (internal record).", "keys": ["certificate", "transcription", "elf", "void", "9888"]}], "canon_extra": [{"id": "S-01", "drop": null, "label": "OPEN", "claim": "Kimberling surjectivity is OPEN. Injectivity is proved (E-17) and 30 of 30 values are located (E-16); whether every value is hit is not held as solved, and the record says so wherever it is named.", "check": "Evidence Index §10 finding: Kimberling surjectivity OPEN; certifier label-check UNMAPPED-4, label intact.", "keys": ["surjectivity", "surjective", "open", "kimberling", "$300"]}, {"id": "S-02", "drop": null, "label": "measured", "claim": "No physical board has run the decoders. Fmax figures (E-14, E-15) are flow measurements from nextpnr-ecp5, not silicon. A board run is unproven and unclaimed in the record.", "check": "Evidence Index §10: 'runs on a physical board' is UNPROVEN and unclaimed; certifier finding UNMAPPED-3, label intact.", "keys": ["board", "physical", "fpga", "hardware", "silicon", "run"]}, {"id": "S-03", "drop": null, "label": "reported", "claim": "The portfolio: 15 submissions, 5 live, 0 selections, $0 contracted. Live: DIU Deep Blue PROJ00659 and STISE PROJ00716 (in review), xTech|Search 10 (semifinalists 2027-01-05), Amazon PRIM3 (filed, complete), Meta VR GATEKEEPER (submitted; editable until 2026-11-18).", "check": "The Matchmaker's ledgers (NEEDS_LEDGER / SUBMISSION_QUEUE, 2026-10-23) carry the same standing; ask for GLUTTON's standing and it is read live.", "keys": ["submissions", "portfolio", "live", "selected", "contracted", "15"]}], "corpus_index": {"files": ["index-0000.json"], "sha": "3faa54e96bf941006de90838487331862e9dc164ce890a7d808a0ded6bf0fd41", "entries": 5681}, "profile_shards": 15, "text_shards": 100, "profile_chunks": [1, 1, 1, 1, 1, 1, 1, 4, 4, 1, 1, 1, 1, 1, 1], "text_chunks": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "certs": {"genesis-census": "23917cbb5afb7eb479a56e46140481863f8ccfebd898d511ca4a4b6b7614ef14", "v4-sidon": "dbdda3732b3a01ffdde02f6999d1b3cbca2ab9d32b2f26cc9fdffad4c2efde63", "codec-sets": "0a8844a9a8d56990c0e3290a29a3dff4db553bbfc3a300546d16672e8bb2eb21", "hdl-decoders": "605203a2e0c9118ef317b7603f299f68b9362a8028816116ae49ff73086f701f", "kimberling": "0bedf5bbaf383856fa978d6724efacd31727318d0b84db3f6dee95869339e45b", "verify": "e17b78a5c9122259ccb62edfd25d8fcd26c01b7acd6cdbd7d5c97da1c631a3f6"}, "live": {"register": {"read_at": "2026-12-17T09:21:45Z", "rows": 1086, "tip": "b9cd14fc135e1f785699d84bd2571e2c8db6a5fdf5f2b373af8d871b0fd4bcec", "tip_short": "b9cd14fc135e1f78", "chain_ok": true, "packets": 32, "packets_by_status": {"DONE": 10, "FAILED": 1, "OPEN": 21}, "last_rows": [{"seq": 1084, "kind": "NOTE", "seat": "FLOW"}, {"seq": 1085, "kind": "NOTE", "seat": "FLOW"}, {"seq": 1086, "kind": "NOTE", "seat": "THE_KEEPER"}]}, "krino": {"read_at": "2026-12-17T09:21:45Z", "cycles": 54702, "beliefs": 50, "counts": {"ADMITTED": 33, "REFUTED": 12, "REFUSED": 5}, "ledger_rows": 504, "tip": "e14cc42bb271b838", "updated": "2026-12-17T09:21:41Z"}, "djinn_daemon": {"read_at": "2026-12-17T09:21:45Z", "cycles": 36533, "wishes": 77, "granted": 77, "open": 0, "open_wish_ids": [], "ledger_rows": 155, "tip": "43889e6fdff2fb14", "updated": "2026-12-17T09:20:42.166292+00:00"}, "toll": {"read_at": "2026-12-17T09:21:45Z", "held": true, "ledger": "TOLL_Ledger_2026-10-23.md", "candidates": 6, "admitted": 0, "refused": 6, "watch": []}, "keeper": {"read_at": "2026-12-17T09:21:45Z", "cycles": 1922, "last_cycle": "2026-12-17T09:20:47Z", "lives": {"KRINO": "ALIVE", "DJINN": "ALIVE", "THE_DAEMON": "DEAD", "HOUSE_ELVES": "ALIVE", "CHIMERA_LIVEGUARD": "ALIVE", "THE_LIVING_MIND": "ALIVE"}, "ledger_rows": 2078, "gate_verdict": "ADMITTED"}, "certifier": {"read_at": "2026-12-17T09:21:45Z", "ledger_rows": 2541, "passes": 94, "last_pass_at": "2026-12-16T07:26:05-06:00", "counts": {"CERTIFIED-RECOMPUTED": 19, "CERTIFIED-BY-CERTIFICATE": 1, "NO-CERTIFICATE": 2, "DOWNGRADED": 0}, "claims_total": 22, "downgraded": [], "label_violations": [], "findings": ["the register's hash chain has no public proof surface", "the r-floors proof is partially mapped", "no physical board has run — unproven and unclaimed", "Kimberling surjectivity is open"]}, "matchmaker": {"read_at": "2026-12-17T09:21:45Z", "held": true, "glutton": {"submitted": 16, "live": 5, "selected": 0, "contracted_usd": 0, "state": "STARVING — hunting"}, "packages": {"PKG-01": "READY", "PKG-03": "READY"}, "top_needs": []}, "floor": {"read_at": "2026-12-17T09:21:45Z", "packets_by_status": {"DONE": 10, "FAILED": 1, "OPEN": 21}, "packets": 32, "site_elf_last_sweep": "2026-12-16T07:17:46-06:00", "site_elf_last": {"files": {"snowphamtom.github.io": 608, "hall-looks": 348}, "drift": [{"repo": "snowphamtom.github.io", "path": "assets/ds/travel.js", "kind": "added", "size": 3040}, {"repo": "snowphamtom.github.io", "path": "assets/gallery/network-tall-450.mp4", "kind": "added", "size": 365353}, {"repo": "snowphamtom.github.io", "path": "christmas/index.html", "kind": "added", "size": 155125}, {"repo": "snowphamtom.github.io", "path": "particles/index.html", "kind": "added", "size": 51714}, {"repo": "snowphamtom.github.io", "path": ".github/copilot-instructions.md", "kind": "resized", "was": 9143, "now": 9722}, {"repo": "snowphamtom.github.io", "path": ".github/scripts/app_design_keeper.py", "kind": "resized", "was": 3965, "now": 4650}, {"repo": "snowphamtom.github.io", "path": "AGENTS.md", "kind": "resized", "was": 9143, "now": 9722}, {"repo": "snowphamtom.github.io", "path": "CLAUDE.md", "kind": "resized", "was": 9143, "now": 9722}, {"repo": "snowphamtom.github.io", "path": "app/index.html", "kind": "resized", "was": 52061, "now": 52473}, {"repo": "snowphamtom.github.io", "path": "assets/ds/components.css", "kind": "resized", "was": 8032, "now": 10005}, {"repo": "snowphamtom.github.io", "path": "assets/ds/motion.css", "kind": "resized", "was": 3784, "now": 6313}, {"repo": "snowphamtom.github.io", "path": "assets/gallery/gallery.css", "kind": "resized", "was": 16404, "now": 21459}, {"repo": "snowphamtom.github.io", "path": "assets/gallery/gallery.js", "kind": "resized", "was": 4963, "now": 6349}, {"repo": "snowphamtom.github.io", "path": "djinn/index.html", "kind": "resized", "was": 128820, "now": 62854}, {"repo": "snowphamtom.github.io", "path": "gate/index.html", "kind": "resized", "was": 35398, "now": 35406}, {"repo": "snowphamtom.github.io", "path": "index.html", "kind": "resized", "was": 12786, "now": 14501}, {"repo": "snowphamtom.github.io", "path": "index/index.html", "kind": "changed", "size": 16317}, {"repo": "snowphamtom.github.io", "path": "index/items.json", "kind": "resized", "was": 1232784, "now": 1254872}, {"repo": "snowphamtom.github.io", "path": "organism/index.html", "kind": "resized", "was": 50875, "now": 51287}, {"repo": "snowphamtom.github.io", "path": "record/index.html", "kind": "resized", "was": 1070598, "now": 1076264}, {"repo": "snowphamtom.github.io", "path": "sound-garden/index.html", "kind": "resized", "was": 145018, "now": 149700}, {"repo": "snowphamtom.github.io", "path": "sound-garden/sw.js", "kind": "changed", "size": 1469}, {"repo": "snowphamtom.github.io", "path": "vault/index.html", "kind": "resized", "was": 1258736, "now": 1276445}, {"repo": "snowphamtom.github.io", "path": "work/bloom/index.html", "kind": "resized", "was": 6997, "now": 7259}, {"repo": "snowphamtom.github.io", "path": "work/coil/index.html", "kind": "resized", "was": 6853, "now": 7111}, {"repo": "snowphamtom.github.io", "path": "work/colosseum/index.html", "kind": "resized", "was": 8401, "now": 8666}, {"repo": "snowphamtom.github.io", "path": "work/lit-wall/index.html", "kind": "resized", "was": 7208, "now": 7463}, {"repo": "snowphamtom.github.io", "path": "work/roster/index.html", "kind": "resized", "was": 9129, "now": 9394}, {"repo": "snowphamtom.github.io", "path": "work/sound-garden/index.html", "kind": "resized", "was": 7461, "now": 7718}, {"repo": "snowphamtom.github.io", "path": "work/specimen/index.html", "kind": "resized", "was": 6890, "now": 7153}, {"repo": "snowphamtom.github.io", "path": "work/the-king/index.html", "kind": "resized", "was": 6888, "now": 7151}, {"repo": "snowphamtom.github.io", "path": "work/the-network/index.html", "kind": "resized", "was": 7629, "now": 7884}, {"repo": "snowphamtom.github.io", "path": "work/the-walker/index.html", "kind": "resized", "was": 7151, "now": 7414}], "errors": []}}}};
+const CANON = SEED.canon, CANON_EXTRA = SEED.canon_extra;
+let CORPUS = [];
+const CERTS = SEED.certs, LIVE = SEED.live;
+const DROP_URL = "https://snowphamtom.github.io/data/{}/";
+const STOPWORDS = new Set(("a an the is are was were be been of to in on for and or " +
+"with by at from as it its this that these those what which who whom how " +
+"many much does do did has have had can could you your yours me my we our " +
+"they them their he she his her about into over under any all some").split(" "));
+function norm(s){ s = String(s).toLowerCase();
+  for (const [a,b] of [["\u2077","7"],["\u2086\u2084","64"],["\u2087","7"],["\u2019","'"],["\u2018","'"],["\u2014"," "],["\u2013"," "]]) s = s.split(a).join(b);
+  return s; }
+function nums(s){ return (String(s).match(/\d[\d,]*(?:\.\d+)?/g)||[]).map(m=>m.replace(/,/g,"")); }
+function toks(s){ return (norm(s).match(/[a-z0-9']+/g)||[]).filter(t=>!STOPWORDS.has(t) && t.length>2); }
+function py(v){ return (v===null||v===undefined) ? "None" : String(v); }
+function scoreRecord(rec, q, qtoks){
+  let sc = 0.0;
+  // rec is an index entry; rec.words is the record's scoring profile
+  // (its content's distinct token-runs, from the profile shards) —
+  // the content term's exact statistic, so scores are the scores the
+  // embedded corpus produced. The text itself is never on this page.
+  const topic = norm(rec.topic), body = norm(rec.topic + " " + (rec.words || ""));
+  const phrases = [topic].concat(rec.topic.split(/[\u2014:,()]/).map(p=>norm(p).trim())
+    .filter(p=>p.length>=8 && p.split(/\s+/).length>=2));
+  for (const k of phrases){ if (k && q.includes(k)) sc += k.split(/\s+/).length*2 + 1; }
+  if (topic.length > 4 && q.includes(topic)) sc += 6;
+  for (const t of qtoks){ if (body.includes(t)) sc += 0.6; if (topic.includes(t)) sc += 1.4; }
+  return sc; }
+function dropCert(drop){ return CERTS[drop] || null; }
+function canonWhy(c){
+  const parts = ["Evidence Index " + c.id];
+  if (c.drop){ parts.push("proof surface: the " + c.drop + " drop (" + DROP_URL.replace("{}", c.drop) + ")");
+    const cert = dropCert(c.drop);
+    if (cert) parts.push("certificate SHA-256 " + cert + " \u2014 computed from the drop of record at read time"); }
+  parts.push("check: " + c.check);
+  return parts.join(" \u00b7 "); }
+function reply(verdict, standing, body, why, sources, effects){
+  return {verdict, standing, body, why, sources: sources||[], effects: effects||[],
+          answered_from_snapshot: SEED.recorded_utc}; }
+function canonReply(c){
+  const standing = c.certain ? "CERTAIN" : c.label.toUpperCase();
+  return reply("ADMITTED", standing, c.claim, canonWhy(c),
+    [{label: c.id + " \u2014 " + (c.drop || "public record"), detail: c.check}]); }
+function scoreCanon(c, q, qtoks){
+  let sc = 0.0;
+  for (const k of c.keys){ const nk = norm(k); if (nk && q.includes(nk)) sc += 2 + nk.split(/\s+/).length; }
+  const claimToks = new Set(toks(c.claim));
+  sc += 0.5 * qtoks.filter(t=>claimToks.has(t)).length;
+  return sc; }
+const LIVE_ROUTES = [
+  [["glutton","starving","win-drive","win drive","the hunt"], "matchmaker"],
+  [["register","chain tip","how many rows"], "register"],
+  [["krino","beliefs","belief"], "krino"],
+  [["keeper","the watches","background lives","engines alive"], "keeper"],
+  [["certifier","certified claims","certification"], "certifier"],
+  [["toll","sweep","watch list","candidates adjudicated"], "toll"],
+  [["floor","packets","blocked packet","open packet"], "floor"],
+  [["daemon","wishes","granted wishes","open wishes"], "djinn_daemon"]];
+function sortedJoin(obj, fmt){ return Object.keys(obj||{}).sort().map(k=>fmt(k, obj[k])).join(", "); }
+function liveReply(which){
+  const d = LIVE[which]; if (!d) return null;
+  const t = d.read_at;
+  if (which === "matchmaker"){
+    const g = d.glutton || {};
+    let body = "GLUTTON is " + (g.state!==undefined?g.state:"\u2014") + ": " + py(g.submitted) +
+      " submitted \u00b7 " + py(g.live) + " live \u00b7 " + py(g.selected) + " selected \u00b7 $" +
+      py(g.contracted_usd) + " contracted.";
+    if (d.packages && Object.keys(d.packages).length)
+      body += " The queue: " + sortedJoin(d.packages,(k,v)=>k+" "+v) + ".";
+    if (d.top_needs && d.top_needs.length)
+      body += " Top needs: " + d.top_needs.slice(0,3).join("; ") + ".";
+    return reply("ADMITTED","LIVE READ", body,
+      "Read at " + t + " from the Matchmaker's ledgers (SUBMISSION_QUEUE_2026-10-23.md + " +
+      "NEEDS_LEDGER_2026-10-23.md), seeded into this page at generation. GLUTTON is fed only " +
+      "by outcomes; submissions are not food."); }
+  if (which === "register"){
+    const chainTxt = d.chain_ok ? "re-verifies OK" : "DOES NOT RE-VERIFY \u2014 reported, not hidden";
+    const pktTxt = sortedJoin(d.packets_by_status,(k,v)=>k+" "+v);
+    const body = "The register holds " + py(d.rows) + " rows; the chain " + chainTxt + "; tip " +
+      py(d.tip_short) + "\u2026; " + py(d.packets) + " packets on the floor (" + pktTxt + ").";
+    return reply("ADMITTED","LIVE READ", body,
+      "Read and re-verified in-process at " + t + " from swarm/register/register.jsonl, " +
+      "seeded into this page at generation."); }
+  if (which === "krino"){
+    const c = d.counts || {};
+    const body = "KRINO: cycle " + py(d.cycles) + "; " + py(d.beliefs) + " beliefs held \u2014 " +
+      py(c.ADMITTED) + " ADMITTED, " + py(c.REFUTED) + " REFUTED, " + py(c.REFUSED) + " REFUSED " +
+      "(ledger of " + py(d.ledger_rows) + " rows, last updated " + py(d.updated) + ").";
+    return reply("ADMITTED","LIVE READ", body,
+      "Read at " + t + " from krino/state.json (the daemon's own heartbeat), seeded at generation."); }
+  if (which === "keeper"){
+    const lives = d.lives || {};
+    const body = "THE KEEPER (GATE verdict: " + py(d.gate_verdict) + "): cycle " + py(d.cycles) +
+      ", last cycle " + py(d.last_cycle) + "; lives \u2014 " +
+      Object.keys(lives).map(k=>k+" "+lives[k]).join(", ") + ".";
+    return reply("ADMITTED","LIVE READ", body,
+      "Read at " + t + " from the-keeper/state.json + admission.json, seeded at generation."); }
+  if (which === "certifier"){
+    const c = d.counts || {};
+    let body = "THE CERTIFIER's last pass (" + py(d.last_pass_at) + "): " +
+      Object.keys(c).map(k=>k+" "+c[k]).join(", ") +
+      " over " + py(d.claims_total) + " claims; downgraded: " + py(d.downgraded) +
+      "; label violations: " + py(d.label_violations) + ".";
+    if (d.findings && d.findings.length)
+      body += " Findings carried as honest labels: " + d.findings.join("; ") + ".";
+    return reply("ADMITTED","LIVE READ", body,
+      "Read at " + t + " from house_elves/certification_ledger.jsonl (" +
+      py(d.ledger_rows) + " rows, " + py(d.passes) + " passes), seeded at generation."); }
+  if (which === "toll"){
+    let body = "TOLL (ledger of record " + py(d.ledger) + "): " + py(d.candidates) +
+      " candidates adjudicated \u2014 " + py(d.admitted) + " ADMITTED, " + py(d.refused) + " REFUSED.";
+    if (d.watch && d.watch.length)
+      body += " Strongest watch: " + d.watch.slice(0,3).map(w=>w.name+" (fit "+w.fit+")").join("; ") + ".";
+    return reply("ADMITTED","LIVE READ", body,
+      "Read at " + t + " from your_files/" + py(d.ledger) + ", seeded at generation."); }
+  if (which === "floor"){
+    const body = "The Floor: " + py(d.packets) + " packets \u2014 " +
+      sortedJoin(d.packets_by_status,(k,v)=>k+" "+v) +
+      ". Site elf's last sweep: " + JSON.stringify(d.site_elf_last) + ".";
+    return reply("ADMITTED","LIVE READ", body,
+      "Read at " + t + " from the register fold + house_elves/site_elf_ledger.jsonl, seeded at generation."); }
+  if (which === "djinn_daemon"){
+    const body = "The DJINN daemon: cycle " + py(d.cycles) + "; " + py(d.wishes) +
+      " wishes minted, " + py(d.granted) + " granted, " + py(d.open) + " open (ledger of " +
+      py(d.ledger_rows) + " rows, tip " + py(d.tip) + ", updated " + py(d.updated) + ").";
+    return reply("ADMITTED","LIVE READ", body,
+      "Read at " + t + " from djinn/state.json, seeded at generation."); }
+  return null; }
+function digestReply(){
+  const parts = [];
+  for (const which of ["register","krino","djinn_daemon","keeper","certifier","matchmaker"]){
+    const r = liveReply(which); if (r) parts.push(r.body); }
+  return reply("ADMITTED","LIVE READ", parts.join(" "),
+    "Every figure read from the engines' own ledgers and heartbeats at generation time " +
+    "(" + SEED.recorded_utc + "); each source reader stamps its read time."); }
+const LOCAL_WISHES = [], LOCAL_GATHERING = [];
+// === THE RECORD, FETCHED ===
+// Memory is the admitted external record; this page points into it.
+// The corpus text lives in same-site shards under corpus/ (text
+// shards of full records; profile shards of scoring profiles). The
+// holdings index travels in that same carriage as its own shard:
+// the page fetches it once, when a question first reaches the
+// corpus, and verifies its SHA-256 against the seed before any
+// answer is scored from it. The page fetches profiles once, when a
+// question first reaches the corpus, and a record's text only when
+// that record answers — and
+// checks the fetched text's SHA-256 against the index before
+// speaking it. A fetch that fails is named, never papered over.
+// CARRIAGE (compression pass, 2026-10-23): each shard is carried
+// gzip-compressed and base64-encoded as TEXT (the repo's write
+// channel carries text only), split into chunks of at most
+// 3,000,000 characters — chunk 0 at the shard's own filename,
+// continuations at filename + ".NNN". The page reassembles the
+// base64, decodes it, and inflates it with the browser's native
+// DecompressionStream ("gzip") — no external decoder, nothing
+// loaded from elsewhere. The SHA-256 check below runs over the
+// record's decompressed content exactly as it always has; a
+// failed check still means the record is not spoken.
+const PROFILE_COUNT = SEED.profile_shards, TEXT_COUNT = SEED.text_shards;
+let PROFILES = null, PROFILES_ERR = null;
+const TEXT_CACHE = new Map();
+function shardName(kind, n){ return "corpus/" + kind + "-" + String(n).padStart(4,"0") + ".json"; }
+function b64ToBytes(b64){
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes; }
+async function fetchShard(kind, n){
+  const base = shardName(kind, n);
+  const counts = kind === "profile" ? SEED.profile_chunks : SEED.text_chunks;
+  const nChunks = (counts && counts[n]) || 1;
+  const parts = await Promise.all(Array.from({length: nChunks}, (_,k)=>
+    fetch(k === 0 ? base : base + "." + String(k).padStart(3,"0")).then(r=>{
+      if (!r.ok) throw new Error(kind + " shard " + n + " chunk " + k +
+        " answered HTTP " + r.status);
+      return r.text(); })));
+  const gz = b64ToBytes(parts.join(""));
+  const stream = new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const buf = await new Response(stream).arrayBuffer();
+  return JSON.parse(new TextDecoder().decode(buf)); }
+let INDEX_PROMISE = null, INDEX_ERR = null;
+async function ensureIndex(){
+  if (CORPUS.length) return CORPUS;
+  if (!INDEX_PROMISE){
+    INDEX_PROMISE = (async()=>{
+      const parts = await Promise.all(SEED.corpus_index.files.map(f=>
+        fetch("corpus/" + f).then(r=>{
+          if (!r.ok) throw new Error("index file " + f +
+            " answered HTTP " + r.status);
+          return r.text(); })));
+      const gz = b64ToBytes(parts.join(""));
+      const stream = new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"));
+      const buf = await new Response(stream).arrayBuffer();
+      const hashBuf = await crypto.subtle.digest("SHA-256", buf);
+      const hex = Array.from(new Uint8Array(hashBuf))
+        .map(b=>b.toString(16).padStart(2,"0")).join("");
+      if (hex !== SEED.corpus_index.sha)
+        throw new Error("the fetched index's SHA-256 does not match the seed");
+      const parsed = JSON.parse(new TextDecoder().decode(buf));
+      if (parsed.length !== SEED.corpus_index.entries)
+        throw new Error("index holds " + parsed.length +
+          " entries for " + SEED.corpus_index.entries + " named in the seed");
+      CORPUS = parsed;
+      return CORPUS;
+    })().catch(e=>{ INDEX_ERR = e; return null; });
+  }
+  return INDEX_PROMISE; }
+async function loadProfiles(){
+  if (PROFILES || PROFILES_ERR) return PROFILES;
+  try {
+    const parts = await Promise.all(Array.from({length: PROFILE_COUNT}, (_,i)=>
+      fetchShard("profile", i)));
+    PROFILES = parts.flat();
+    if (PROFILES.length !== CORPUS.length)
+      throw new Error("profile shards hold " + PROFILES.length +
+        " profiles for " + CORPUS.length + " index entries");
+    for (let i = 0; i < CORPUS.length; i++) CORPUS[i].words = PROFILES[i];
+  } catch(e){ PROFILES_ERR = e; }
+  return PROFILES; }
+async function fetchRecord(entry){
+  const name = shardName("shard", entry.s);
+  if (!TEXT_CACHE.has(name))
+    TEXT_CACHE.set(name, fetchShard("shard", entry.s));
+  const arr = await TEXT_CACHE.get(name);
+  const rec = arr[entry.o];
+  if (!rec) throw new Error("the shard holds no record at offset " + entry.o);
+  const buf = await crypto.subtle.digest("SHA-256",
+    new TextEncoder().encode(rec.content));
+  const hex = Array.from(new Uint8Array(buf))
+    .map(b=>b.toString(16).padStart(2,"0")).join("");
+  if (hex !== entry.sha)
+    throw new Error("the fetched text's SHA-256 does not match the index");
+  return rec; }
+async function corpusReply(question, q, qtoks){
+  const idx = await ensureIndex();
+  if (!idx)
+    return reply("UNHELD","HELD IN THE RECORD \u2014 INDEX UNREACHABLE",
+      "The holdings index names " + SEED.corpus_index.entries + " admitted records, " +
+      "but the index itself lives in the record \u2014 as a compressed shard under " +
+      "djinn/corpus/ on this site \u2014 and could not be fetched or verified from here (" +
+      (INDEX_ERR && INDEX_ERR.message) + "), so no corpus answer can be scored. " +
+      "Nothing is invented in their place; the canon and live-state answers on this " +
+      "page are carried whole and are unaffected.",
+      "Index fetch failed; the holdings index and the corpus text were never embedded " +
+      "in this page \u2014 memory is the record, and the page points into it.");
+  const profs = await loadProfiles();
+  if (!profs)
+    return reply("UNHELD","HELD IN THE RECORD \u2014 PROFILES UNREACHABLE",
+      "The holdings index names " + CORPUS.length + " admitted records, " +
+      "but their scoring profiles live in the record \u2014 the corpus shards under " +
+      "djinn/corpus/ on this site \u2014 and could not be fetched from here (" +
+      (PROFILES_ERR && PROFILES_ERR.message) + "), so no corpus answer can be scored. " +
+      "Nothing is invented in their place; the canon and live-state answers on this " +
+      "page are carried whole and are unaffected.",
+      "Profile fetch failed; the corpus text was never embedded in this page \u2014 " +
+      "memory is the record, and the page points into it.");
+  const scored = CORPUS.map(rec=>[scoreRecord(rec,q,qtoks), rec]).sort((a,b)=>b[0]-a[0]);
+  if (scored.length && scored[0][0] >= 4.0){
+    const entry = scored[0][1];
+    const near = scored.slice(1,3).filter(x=>x[0]>1.0).map(x=>x[1].topic);
+    let rec = null, fetchErr = null;
+    try { rec = await fetchRecord(entry); } catch(e){ fetchErr = e; }
+    if (rec)
+      return reply("ADMITTED","HELD \u2014 ADMITTED CORPUS", rec.content,
+        "Admitted corpus, pack " + entry.pack + ": an extract of " + entry.source_file +
+        " (Drive id " + entry.source_id + "), admitted 2026-10-22. Topic of record: " + entry.topic + "." +
+        " The text was fetched from the record (corpus text shard " + entry.s +
+        ") and its SHA-256 verified against the holdings index before it was spoken." +
+        (near.length ? " Nearest other holdings: " + near.join("; ") + "." : ""),
+        [{label: entry.topic, detail: entry.source_file}]);
+    return reply("UNHELD","HELD IN THE RECORD \u2014 TEXT NOT FETCHED",
+      "The record holds this: \u201c" + entry.topic + "\u201d \u2014 pack " + entry.pack +
+      ", an extract of " + entry.source_file + ". Its full text lives in the record, " +
+      "in corpus text shard " + entry.s + " under djinn/corpus/, and could not be " +
+      "fetched or verified from this page (" + (fetchErr && fetchErr.message) + "), " +
+      "so the page names the holding instead of inventing its text.",
+      "Index hit at score " + scored[0][0].toFixed(1) + "; the text fetch failed, and " +
+      "no content is shown that the record did not supply."); }
+  const near = scored.slice(0,3).filter(x=>x[0]>0.5).map(x=>x[1].topic);
+  LOCAL_GATHERING.push({question, nearest_holdings: near});
+  return reply("UNHELD","I DO NOT HOLD THIS",
+    "I do not hold this. The record \u2014 the admitted corpus, the canon of the drops, the " +
+    "engines' ledgers \u2014 holds nothing that answers it, and I do not fill silence from " +
+    "outside the record. The gap is named and joins the Gathering List on this page. The " +
+    "gathering path: a gathering pass copies the world's record in once \u2014 quoted, cited, " +
+    "timestamped \u2014 and it enters through the gate, admitted or refused; or Taylor speaks " +
+    "it, and it is admitted from his word.",
+    "No source in the record supports an answer; nearest holdings, for the gathering pass " +
+    "to start from: " + (near.length ? near.join("; ") : "none scored above noise") + ".",
+    [], [{kind:"gathering_gap", question, nearest_holdings: near}]); }
+async function ask(question){
+  const q = norm(question), qtoks = toks(question);
+  let r = null;
+  if (q.includes("this is yeti the conductor")){
+    r = reply("ADMITTED","RECOGNITION","The cave knows that voice.",
+      "The recognition phrase of record (Taylor, 2026-10-22 23:44 CT): Taylor identifying " +
+      "himself needs no passcode \u2014 'I don't need one, I'm me.'"); }
+  if (r === null && (q.trim().startsWith("i wish") || q.includes(" i wish "))){
+    const text = question.trim();
+    LOCAL_WISHES.push(text);
+    r = reply("ADMITTED","ACT \u2014 WISH QUEUED ON THIS PAGE",
+      "Your wish is queued on this page: \"" + text + "\" \u2014 shown in the wish queue below. " +
+      "The DJINN daemon grants wishes as designs, oldest first, on its rhythm, from the wishes " +
+      "held in its house ledger; a design becomes action only at Taylor's tap. This page cannot " +
+      "write that ledger from GitHub Pages (see the small print), so the wish lives on this page " +
+      "until it is spoken where the house hears it.",
+      "Queued locally in the visitor's browser at the snapshot recorded " + SEED.recorded_utc +
+      "; the daemon's chain was not written \u2014 a broken or absent write path is reported, never faked.",
+      [], [{kind:"wish_queued_locally", wish:text}]); }
+  if (r === null && ["are you trained","were you trained","you trained","who made you",
+      "who built you","who created you","what are you","who are you","your training"]
+      .some(s=>q.includes(s))){
+    r = reply("ADMITTED","CONSTITUTION",
+      "I am THE DJINN \u2014 the site itself, speaking. The house authored me from its own need, " +
+      "admitted me through its gate, and built me from the site's own record. I am not trained. " +
+      "Everything I hold was admitted, with its why.",
+      "Register row 126 (Taylor's directive, 2026-10-23 02:08 CT) and row 129 (the GATE's " +
+      "admission); the maker's ledger holds BOT_MADE; Yeti's no-training doctrine is the house " +
+      "law I inherit: 'I am not trained. Everything I hold was admitted, with its why.'"); }
+  if (r === null && ["what can you do","can you build","can you make","can you create",
+      "can the site","can you do","build me","make me a","toolchain","web3","build a tool",
+      "build an app","make a tool"].some(s=>q.includes(s))){
+    r = reply("ADMITTED","HELD \u2014 THE SITE'S OWN DOCTRINE",
+      "The site builds its own tools, toolchains, and web3s \u2014 Taylor's word, in the register " +
+      "(row 131, 2026-10-23 02:14 CT): 'The site can build its own tools, toolchains, and web3s.' " +
+      "A missing tool is never a stopping point and never a refusal: it is a need, and a need has " +
+      "a build path \u2014 a spec through the site's Bot Maker (the TOOLSMITH line: tool and " +
+      "toolchain kinds, and the web3 kit at web3_kit/), filed at the GATE, built " +
+      "under the house pattern, and not called done until its verification is recorded. Its web3 " +
+      "work follows the house doctrine of record \u2014 the chain admits facts: anchoring the " +
+      "register's tips, drop certificates, license receipts (the Interior design, 2026-10-23). " +
+      "Name the tool you need, or speak it as a wish \u2014 'I wish\u2026' \u2014 and it queues to the " +
+      "DJINN daemon as a design, oldest first, staged for your tap.",
+      "Register row 131 (Taylor, 2026-10-23 02:14 CT); the Bot Maker's law " +
+      "(bot_maker/README.md \u2014 kind: app precedent, this mind itself: BOT_MADE + " +
+      "GATE ADMITTED, register rows 128\u2013129); THE INTERIOR design of record for the web3 " +
+      "doctrine (your_files/INTERNAL_Superior_AI_and_Web3_Design_2026-10-23.md)."); }
+  if (r === null){
+    const digits = nums(question);
+    if ((digits.includes("69184") || question.includes("69,184")) &&
+        ["certified","0 alias","zero alias","no alias"].some(s=>q.includes(s))){
+      const c = CANON.find(x=>x.id==="E-21");
+      r = reply("REFUTED","MEASURED",
+        "That claim is false, and the record has already corrected it. " + c.claim,
+        canonWhy(c), [{label:"E-21 \u2014 correction of record", detail:c.check}]); } }
+  if (r === null && q.includes("seed6") && nums(question).includes("69184")){
+    const c = CANON.find(x=>x.id==="E-21");
+    r = reply("REFUTED","MEASURED",
+      "Not for seed6. " + c.claim + " The 69,184/69,184 figure belongs to the evolved closed " +
+      "set (E-06), a different matrix.", canonWhy(c)); }
+  if (r === null && q.includes("surject")){
+    const c16 = CANON.find(x=>x.id==="E-16"), s01 = CANON_EXTRA.find(x=>x.id==="S-01");
+    r = reply("ADMITTED","OPEN", s01.claim + " Located so far: " + c16.claim,
+      canonWhy(c16) + " \u00b7 " + s01.check); }
+  if (r === null){
+    for (const [keys, which] of LIVE_ROUTES){
+      if (keys.some(k=>q.includes(k))){ r = liveReply(which); if (r) break; } } }
+  if (r === null && ["state of the house","state of the organism","how is the organism",
+      "how are things","organism state","status"].some(s=>q.includes(s))){
+    r = digestReply(); }
+  if (r === null){
+    const scored = CANON.concat(CANON_EXTRA).map(c=>[scoreCanon(c,q,qtoks), c])
+      .sort((a,b)=>b[0]-a[0]);
+    if (scored.length && scored[0][0] >= 3.5) r = canonReply(scored[0][1]); }
+  if (r === null){
+    r = await corpusReply(question, q, qtoks); }
+  return r; }
+globalThis.DJINN = {ask, LOCAL_WISHES, LOCAL_GATHERING, SEED};
+// ===END BRAIN===
+
+</script>
+<script>
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function renderWish(){ const w = DJINN.LOCAL_WISHES;
+  $("wishes").innerHTML = w.length ? w.map(x=>'<p class="qline">“'+esc(x)+'” — queued on this page only</p>').join("")
+    : '<p class="src">No wishes queued on this page.</p>'; }
+function renderGathering(){ const g = DJINN.LOCAL_GATHERING;
+  if (!g.length) return;
+  $("gathering").innerHTML = g.map(x=>'<p class="qline">“'+esc(x.question)+'” — UNHELD; nearest holdings: '+
+    esc(x.nearest_holdings.length ? x.nearest_holdings.join("; ") : "none scored above noise")+'</p>').join(""); }
+async function askNow(){
+  const q = $("q").value.trim(); if (!q) return;
+  $("chamber").innerHTML = '<p class="body" style="color:#4a5568">Reading the record\u2026</p>';
+  const r = await DJINN.ask(q);
+  const cls = r.verdict==="ADMITTED" ? "adm" : (r.verdict==="REFUTED" ? "ref" : "unh");
+  let h = '<span class="chip '+cls+'">'+r.verdict+'</span><span class="stand">'+esc(r.standing)+'</span>';
+  h += '<p class="body">'+esc(r.body)+'</p>';
+  h += '<details><summary>THE WHY</summary><p class="why">'+esc(r.why)+'</p></details>';
+  if (r.sources && r.sources.length)
+    h += '<p class="src">SOURCES: ' + r.sources.map(s=>esc(s.label)+" — "+esc(s.detail)).join(" · ") + '</p>';
+  h += '<p class="src">Answered from the snapshot recorded '+esc(r.answered_from_snapshot)+' (engine of record read at generation).</p>';
+  $("chamber").innerHTML = h;
+  renderWish(); renderGathering(); }
+$("ask").addEventListener("click", askNow);
+$("q").addEventListener("keydown", e=>{ if (e.key==="Enter") askNow(); });
+</script>
+<script>
+/* lattice48.js — staged drop-in for the organism / djinn editions.
+ * 48 unique three-dimensional perspectives layered in harmony, never a
+ * flat tile; one shared centerpoint for gyroscopic observation; a
+ * pre-measured 12-measurement lattice; ONE constant light.
+ *
+ * STAGED, not live: no edition loads this yet. Integration is a single
+ * <script> include plus a canvas; the module renders the lattice from
+ * the frozen spec (lattice48.json) and nothing else. The lamp is one
+ * vector; the centerpoint is one point; every perspective is one signed
+ * permutation matrix. No second light, no per-perspective fudge.
+ *
+ * Verified by lattice48.py: 48 enumerated, 48 distinct, every
+ * determinant +1/-1, every matrix orthogonal.
+ */
+(function () {
+  "use strict";
+  /* The 12 measurements — named constants, frozen in lattice48.json. */
+  var LATTICE_12 = {
+    CX: 0, CY: 0, CZ: 0,          /* shared centerpoint */
+    EX: 24, EY: 16, EZ: 12,       /* half-extents */
+    LX: -0.55, LY: 0.8, LZ: -0.35, /* ONE constant light */
+    FOCAL: 4.6, FLOOR: -1.25, NEAR: 0.1
+  };
+  var LIGHT = (function (v) {
+    var n = Math.hypot(v[0], v[1], v[2]);
+    return [v[0] / n, v[1] / n, v[2] / n];
+  })([LATTICE_12.LX, LATTICE_12.LY, LATTICE_12.LZ]);
+
+  /* 6 permutations x 8 sign flips = 48 perspectives, enumerated. */
+  function permutations(arr) {
+    if (arr.length <= 1) return [arr.slice()];
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var rest = arr.slice(0, i).concat(arr.slice(i + 1));
+      permutations(rest).forEach(function (p) { out.push([arr[i]].concat(p)); });
+    }
+    return out;
+  }
+  var PERSPECTIVES = [];
+  permutations([0, 1, 2]).forEach(function (perm) {
+    [-1, 1].forEach(function (s0) {
+      [-1, 1].forEach(function (s1) {
+        [-1, 1].forEach(function (s2) {
+          var signs = [s0, s1, s2];
+          var m = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+          for (var r = 0; r < 3; r++) m[r][perm[r]] = signs[r];
+          PERSPECTIVES.push({ perm: perm, signs: signs, matrix: m });
+        });
+      });
+    });
+  });
+
+  /* One shared centerpoint: gyroscopic observation pivots here. */
+  function observe(point, perspective, yaw, pitch) {
+    var m = perspective.matrix;
+    var p = [
+      m[0][0] * point[0] + m[0][1] * point[1] + m[0][2] * point[2],
+      m[1][0] * point[0] + m[1][1] * point[1] + m[1][2] * point[2],
+      m[2][0] * point[0] + m[2][1] * point[1] + m[2][2] * point[2]
+    ];
+    var cy = Math.cos(yaw), sy = Math.sin(yaw);
+    var cp = Math.cos(pitch), sp = Math.sin(pitch);
+    var x1 = p[0] * cy - p[2] * sy, z1 = p[0] * sy + p[2] * cy;
+    var y2 = p[1] * cp - z1 * sp, z2 = p[1] * sp + z1 * cp;
+    return [x1, y2, z2];
+  }
+
+  /* Shading from the ONE light: lambert with the shared lamp, same for
+   * every perspective. No second light exists in this module. */
+  function shade(normal) {
+    var d = normal[0] * LIGHT[0] + normal[1] * LIGHT[1] + normal[2] * LIGHT[2];
+    return Math.max(0, d);
+  }
+
+  /* Project one observed point through the shared focal length. */
+  function project(p, width, height) {
+    var f = LATTICE_12.FOCAL;
+    var z = p[2] + f + LATTICE_12.EX;
+    if (z < LATTICE_12.NEAR) return null; /* behind-camera clip */
+    var s = f / z;
+    return [width / 2 + p[0] * s * (width / 48), height / 2 - p[1] * s * (height / 32)];
+  }
+
+  if (typeof module !== "undefined") {
+    module.exports = { LATTICE_12: LATTICE_12, LIGHT: LIGHT,
+      PERSPECTIVES: PERSPECTIVES, observe: observe, shade: shade,
+      project: project };
+  } else {
+    window.LATTICE48 = { LATTICE_12: LATTICE_12, LIGHT: LIGHT,
+      PERSPECTIVES: PERSPECTIVES, observe: observe, shade: shade,
+      project: project };
+  }
+})();
+
+/* lattice48_render.js — the render driver for the lattice48 drop-in.
+ * NOT the module: lattice48.js (frozen, byte-identical to the staged
+ * file) defines window.LATTICE48; this driver draws it on a canvas.
+ * One shared centerpoint, one constant light, 48 perspectives.
+ * No timers, no ambient motion: the lattice renders once on load and
+ * re-renders only on a real input event (pointer drag, device
+ * orientation, reset). A view angle is clamped to +-0.6 rad so the
+ * projected lattice stays readable; the projection itself is the
+ * module's own, never fudged.
+ */
+(function () {
+  "use strict";
+  var L = window.LATTICE48;
+  if (!L) return;
+  var cv = document.getElementById("lattice48");
+  if (!cv) return;
+  var ctx = cv.getContext("2d");
+  var stats = document.getElementById("lattice48stats");
+  var reset = document.getElementById("lattice48reset");
+  var C = L.LATTICE_12;
+  var yaw = 0, pitch = 0;
+  var CORNERS = [];
+  [-1, 1].forEach(function (sx) { [-1, 1].forEach(function (sy) { [-1, 1].forEach(function (sz) {
+    CORNERS.push([sx * C.EX, sy * C.EY, sz * C.EZ]);
+  }); }); });
+  var EDGES = [[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
+  function draw() {
+    var W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    L.PERSPECTIVES.forEach(function (p) {
+      var n = L.observe([0, 0, 1], p, 0, 0);
+      var b = L.shade(n);
+      var a = 0.15 + 0.6 * b;
+      var pts = CORNERS.map(function (c) {
+        return L.project(L.observe(c, p, yaw, pitch), W, H);
+      });
+      ctx.strokeStyle = "rgba(201,162,39," + a.toFixed(3) + ")";
+      ctx.lineWidth = 1;
+      EDGES.forEach(function (e) {
+        var A = pts[e[0]], B = pts[e[1]];
+        if (!A || !B) return;
+        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+      });
+    });
+    var c0 = L.project(L.observe([0, 0, 0], L.PERSPECTIVES[0], yaw, pitch), W, H);
+    if (c0) {
+      ctx.fillStyle = "#c9a227";
+      ctx.beginPath(); ctx.arc(c0[0], c0[1], 4, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#c9a227"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(c0[0], c0[1], 9, 0, 7); ctx.stroke();
+    }
+    if (stats) {
+      stats.textContent = "48 perspectives · 12 measurements · one light (" +
+        L.LIGHT.map(function (v) { return v.toFixed(3); }).join(", ") +
+        ") · centerpoint (0, 0, 0) · yaw " + yaw.toFixed(2) +
+        " · pitch " + pitch.toFixed(2);
+    }
+  }
+  function clamp(v) { return Math.max(-0.6, Math.min(0.6, v)); }
+  var dragging = false, lx = 0, ly = 0;
+  cv.addEventListener("pointerdown", function (e) { dragging = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    yaw = clamp(yaw + (e.clientX - lx) * 0.005);
+    pitch = clamp(pitch + (e.clientY - ly) * 0.005);
+    lx = e.clientX; ly = e.clientY; draw();
+  });
+  cv.addEventListener("pointerup", function () { dragging = false; });
+  window.addEventListener("deviceorientation", function (e) {
+    if (e.gamma === null || e.beta === null) return;
+    yaw = clamp(e.gamma * Math.PI / 180);
+    pitch = clamp((e.beta - 45) * Math.PI / 180);
+    draw();
+  });
+  if (reset) reset.addEventListener("click", function () { yaw = 0; pitch = 0; draw(); });
+  draw();
+})();
+
+</script>
+</body></html>

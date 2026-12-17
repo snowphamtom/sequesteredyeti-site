@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+"""
+swarm_clairvoyance.py — SWARM OF CLAIRVOYANCE
+
+To most it's luck.
+To them, it was the obvious choice after assessing.
+
+Not prediction. Not guessing. Assessment.
+
+Every node looks at the SAME choice from a different angle.
+Every angle gets a certainty label. Only certain angles eat.
+The choice with the most certain, most unique support wins.
+When it wins by a wide margin, it looks like luck to anyone
+who didn't watch the assessment happen.
+
+Law, carried from HEIMDALL / 【entity-YETI¦canonical_name=YETI】:
+  EXACT / PROVED / MEASURED may act.
+  OPEN / WRONG never act.
+  OPEN -> PROVED / EXACT needs a Judge line.
+
+Run:
+  python swarm_clairvoyance.py
+  python swarm_clairvoyance.py --choices "attack,hold,retreat" --question "which move?"
+"""
+
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import math
+import time
+
+# [STRIPPED 66 bytes]
+# CARRIED CONSTANTS — do not re-measure, do not change
+# [STRIPPED 66 bytes]
+TAU = 0.3657693076046773
+S11 = 3.877083590023
+CONTACTS = 14
+CLOSURE_GAP = 0.0
+STONES = 180
+
+CERTAINTY_WEIGHT = {
+    "EXACT": 1.00,
+    "PROVED": 0.95,
+    "MEASURED": 0.80,
+    "OPEN": 0.0,
+    "WRONG": -1.0,
+}
+CAN_ACT = {"EXACT", "PROVED", "MEASURED"}
+VALID_LABELS = set(CERTAINTY_WEIGHT)
+
+# 7 nodes, 1 shared knowledge store. When one learns, all learn.
+BUNDLES = ["GRAIL", "CORE", "INNER", "MID", "OUTER", "RIM", "EDGE"]
+SPECIALTIES = {
+    "GRAIL": "TAU + closure — does the math close?",
+    "CORE": "s(11) + packing — does it fit without overlap?",
+    "INNER": "stones + folds — does the structure hold?",
+    "MID": "reality + light — what is actually happening right now?",
+    "OUTER": "serpent + scales — what is changing, and how fast?",
+    "RIM": "cube + dimension — what does this choice build?",
+    "EDGE": "control + confirm — what are we allowed to do?",
+}
+
+def sha(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()
+
+def now() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+def words_of(text: str) -> set:
+    """Words that carry meaning. Short words are noise."""
+    return {w for w in text.lower().split() if len(w) > 3}
+
+# [STRIPPED 66 bytes]
+# 1. ONE CLAIRVOYANT NODE — one angle, one assessment
+# [STRIPPED 66 bytes]
+class ClairvoyantNode:
+    """
+    One perspective. Not a voter. A witness.
+
+    It does NOT say what it likes. It says:
+      - what it saw,
+      - how certain it is,
+      - why,
+      - and what would prove it wrong.
+    """
+
+    def __init__(self, name: str):
+        self.name = name
+        self.specialty = SPECIALTIES[name]
+        self.seen: list[str] = []
+
+    def assess(self, choice: str, question: str, evidence: str) -> dict:
+        """
+        Assess ONE choice from this node's angle.
+
+        Returns a scored assessment, never just an opinion.
+        """
+        label, why = self._judge(choice, question, evidence)
+        cert = CERTAINTY_WEIGHT[label]
+
+        # Uniqueness: fresh angle weighs more than a repeated angle.
+        # 1 - similarity to what this node already ate.
+        if not self.seen:
+            uniqueness = 1.0
+        else:
+            w = words_of(evidence)
+            best = 0.0
+            for old in self.seen:
+                ow = words_of(old)
+                sim = len(w & ow) / max(1, max(len(w), len(ow)))
+                best = max(best, sim)
+            uniqueness = max(0.05, 1.0 - best)
+
+        weight = max(0.0, cert * uniqueness)
+        eaten = label in CAN_ACT
+
+        if eaten:
+            self.seen.append(evidence)
+
+        return {
+            "node": self.name,
+            "specialty": self.specialty,
+            "choice": choice,
+            "label": label,
+            "certainty": cert,
+            "uniqueness": round(uniqueness, 4),
+            "weight": round(weight, 4),
+            "eaten": eaten,
+            "why": why,
+            "falsify": self._falsify(choice, label),
+            "where": (
+                "materialized — grows the choice"
+                if eaten
+                else "reflection of possibility — faint, not eaten"
+            ),
+        }
+
+    def _judge(self, choice: str, question: str, evidence: str) -> tuple[str, str]:
+        """
+        The judging rule. Kept deliberately strict.
+
+        EXACT    = literal match to a closed rule.
+        PROVED   = code-checked, numbers match.
+        MEASURED = recorded hash / count / header — it happened.
+        OPEN     = observed only, not decided.
+        WRONG    = contradicts a measured fact.
+        """
+        e = evidence.lower()
+        c = choice.lower()
+
+        # WRONG first: contradiction blocks everything.
+        if "contradicts" in e or "impossible" in e or "violates" in e:
+            return ("WRONG", f"{self.name}: evidence contradicts a measured fact — blocked, never acts.")
+
+        # EXACT: literal match to a closed rule.
+        if "exact:" in e or "literal match" in e:
+            return ("EXACT", f"{self.name}: literal match to a closed rule — no interpretation needed.")
+
+        # PROVED: code-checked, numbers match.
+        if "proved" in e or "verified" in e or "code-checked" in e:
+            return ("PROVED", f"{self.name}: code-checked, no-sorry — measured numbers match.")
+
+        # MEASURED: it happened, it was counted.
+        if "measured" in e or "recorded" in e or "counted" in e or "hash:" in e:
+            return ("MEASURED", f"{self.name}: recorded hash / count / header — it happened, it was counted.")
+
+        # Nothing certain yet. Stay curious, do not pretend.
+        return ("OPEN", f"{self.name}: observed only for '{c}' — not yet decided, never acts until Judge + proof.")
+
+    def _falsify(self, choice: str, label: str) -> str:
+        if label == "EXACT":
+            return "Break it by showing the rule does not literally apply."
+        if label == "PROVED":
+            return "Break it by showing the check fails, or the numbers move."
+        if label == "MEASURED":
+            return "Break it by showing the record / hash / count is wrong."
+        if label == "WRONG":
+            return "Already broken — it contradicts a measured fact."
+        return "Close it by bringing a measurement, a check, or a Judge line."
+
+# [STRIPPED 66 bytes]
+# 2. THE SWARM — 7 nodes assess every choice, together
+# [STRIPPED 66 bytes]
+class SwarmOfClairvoyance:
+    """
+    The swarm does not vote. It assesses.
+
+    For every choice:
+      - every node assesses it from its own angle,
+      - certain assessments eat and add weight,
+      - OPEN assessments stay faint, never solid,
+      - WRONG assessments subtract and block.
+
+    The obvious choice is the one with:
+      1. the most total certain weight,
+      2. the most nodes agreeing,
+      3. the widest margin over the runner-up.
+
+    A wide margin is what outsiders call luck.
+    """
+
+    def __init__(self):
+        self.nodes = [ClairvoyantNode(name) for name in BUNDLES]
+        # Shared knowledge. All nodes read the same dict. That IS the lattice.
+        self.knowledge: dict = {
+            "proved": {"TAU": TAU, "s(11)": S11, "contacts": CONTACTS, "closure": CLOSURE_GAP, "stones": STONES},
+            "assessments": [],
+            "choices_seen": [],
+        }
+
+    def assess_all(
+        self,
+        choices: list[str],
+        question: str,
+        evidence_by_choice: dict[str, list[str]] | None = None,
+    ) -> dict:
+        evidence_by_choice = evidence_by_choice or {}
+        results: dict[str, dict] = {}
+
+        for choice in choices:
+            # One evidence string per node, in node order.
+            # If the caller gives fewer, the remaining nodes observe with no evidence = OPEN.
+            evidences = evidence_by_choice.get(choice, [])
+            assessments = []
+            for i, node in enumerate(self.nodes):
+                ev = evidences[i] if i < len(evidences) else f"observed {choice} — no measurement given"
+                assessments.append(node.assess(choice, question, ev))
+
+            certain = [a for a in assessments if a["eaten"]]
+            wrong = [a for a in assessments if a["label"] == "WRONG"]
+            total_weight = round(sum(a["weight"] for a in assessments), 4)
+
+            results[choice] = {
+                "choice": choice,
+                "total_weight": total_weight,
+                "certain_nodes": len(certain),
+                "wrong_nodes": len(wrong),
+                "blocked": len(wrong) > 0,
+                "assessments": assessments,
+            }
+            self.knowledge["assessments"].extend(assessments)
+
+        self.knowledge["choices_seen"].extend(choices)
+        return results
+
+    def obvious_choice(self, results: dict[str, dict]) -> dict:
+        """Pick the obvious choice. Never pick a blocked or OPEN-only choice."""
+        viable = [r for r in results.values() if not r["blocked"] and r["certain_nodes"] > 0]
+        if not viable:
+            return {
+                "choice": None,
+                "label": "OPEN",
+                "verdict": "No choice earned action. All OPEN or WRONG. Do not act. Gather a measurement.",
+                "margin": 0.0,
+                "looks_like": "confusion — not luck, not clairvoyance",
+            }
+
+        ranked = sorted(viable, key=lambda r: (r["total_weight"], r["certain_nodes"]), reverse=True)
+        winner = ranked[0]
+        runner_up_weight = ranked[1]["total_weight"] if len(ranked) > 1 else 0.0
+        margin = round(winner["total_weight"] - runner_up_weight, 4)
+
+        # How obvious was it? Margin over total certain weight.
+        total = sum(r["total_weight"] for r in ranked) or 1.0
+        obviousness = round(margin / total, 4)
+
+        if obviousness >= 0.40:
+            looks_like = "luck — to anyone who didn't watch the assessment"
+        elif obviousness >= 0.15:
+            looks_like = "a strong lean — most would still hesitate"
+        else:
+            looks_like = "a close call — assess again with fresh evidence"
+
+        return {
+            "choice": winner["choice"],
+            "label": "OBVIOUS" if margin > 0 else "TIE",
+            "total_weight": winner["total_weight"],
+            "certain_nodes": winner["certain_nodes"],
+            "runner_up": ranked[1]["choice"] if len(ranked) > 1 else None,
+            "runner_up_weight": runner_up_weight,
+            "margin": margin,
+            "obviousness": obviousness,
+            "verdict": (
+                f"Obvious choice: {winner['choice']}. "
+                f"{winner['certain_nodes']}/7 nodes certain, "
+                f"weight {winner['total_weight']}, margin {margin} over {ranked[1]['choice'] if len(ranked) > 1 else 'nothing'}."
+            ),
+            "looks_like": looks_like,
+            "ranking": [
+                {"choice": r["choice"], "weight": r["total_weight"], "certain": r["certain_nodes"]}
+                for r in ranked
+            ],
+        }
+
+    def run(
+        self,
+        choices: list[str],
+        question: str,
+        evidence_by_choice: dict[str, list[str]] | None = None,
+        judge: str | None = None,
+    ) -> dict:
+        """
+        One full cycle: assess everything, pick the obvious choice, log it.
+
+        OPEN -> PROVED / EXACT still needs a Judge line. This function
+        never promotes on its own. If judge is given, it is recorded,
+        not used to inflate weights.
+        """
+        results = self.assess_all(choices, question, evidence_by_choice)
+        pick = self.obvious_choice(results)
+        out = {
+            "swarm": "CLAIRVOYANCE",
+            "ts": now(),
+            "question": question,
+            "question_hash": sha(question)[:16],
+            "choices": choices,
+            "results": results,
+            "pick": pick,
+            "judge": judge,
+            "rule": "OPEN/WRONG never act. OPEN->PROVED needs a Judge line.",
+        }
+        return out
+
+# [STRIPPED 66 bytes]
+# 3. CLI — run it, read the verdict in 60 seconds
+# [STRIPPED 66 bytes]
+def demo() -> dict:
+    """The demo that makes the name make sense."""
+    swarm = SwarmOfClairvoyance()
+    return swarm.run(
+        choices=["go left", "go right", "wait"],
+        question="which move?",
+        evidence_by_choice={
+            # 7 evidences, one per node, in GRAIL / CORE / INNER / MID / OUTER / RIM / EDGE order.
+            "go left": [
+                "measured: path closes 0.0, no overlap",
+                "proved: packing verified, contacts 14",
+                "measured: structure holds, 180 stones",
+                "measured: light shows clear ground ahead",
+                "measured: movement slowing on this side, safe",
+                "proved: this builds the dimension we want",
+                "exact: allowed — confirm gate passed",
+            ],
+            "go right": [
+                "observed: path looks open",
+                "observed: might fit",
+                "observed: structure unknown",
+                "measured: light shows movement ahead",
+                "observed: changing fast",
+                "observed: might build something",
+                "observed: permission unclear",
+            ],
+            "wait": [
+                "observed: waiting closes nothing",
+                "observed: waiting fits anywhere",
+                "observed: structure unchanged",
+                "measured: nothing moving right now",
+                "observed: change is coming",
+                "observed: waiting builds nothing",
+                "observed: allowed, but pointless",
+            ],
+        },
+    )
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="swarm_clairvoyance.py", description="Swarm of clairvoyance — assess, then the obvious choice.")
+    ap.add_argument("--choices", default="", help='comma-separated, e.g. "attack,hold,retreat"')
+    ap.add_argument("--question", default="which choice?", help="the question being assessed")
+    ap.add_argument("--judge", default=None, help='Judge line, e.g. \'I, Taylor, reviewed P-001 on 2026-12-04\'')
+    ap.add_argument("--demo", action="store_true", help="run the built-in demo")
+    args = ap.parse_args(argv)
+
+    if args.demo or not args.choices:
+        out = demo()
+    else:
+        choices = [c.strip() for c in args.choices.split(",") if c.strip()]
+        swarm = SwarmOfClairvoyance()
+        out = swarm.run(choices, args.question, judge=args.judge)
+
+    pick = out["pick"]
+    print(f"Question: {out['question']}")
+    print(f"Verdict:  {pick.get('verdict', pick)}")
+    print(f"Looks like: {pick.get('looks_like', '')}")
+    print()
+    for r in out["results"].values():
+        flag = "BLOCKED" if r["blocked"] else f"{r['certain_nodes']}/7 certain"
+        print(f"  {r['choice']:<12} weight={r['total_weight']:<6} {flag}")
+        for a in r["assessments"]:
+            if a["eaten"] or a["label"] == "WRONG":
+                print(f"    [{a['label']:<8}] {a['node']:<6} w={a['weight']:<5} {a['why']}")
+    print()
+    print(json.dumps({"pick": pick, "judge": out["judge"]}, indent=2, default=str))
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,23 @@
+{
+  "name": "48x48 Christmas Tree Light Studio",
+  "short_name": "Christmas",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#062818",
+  "theme_color": "#062818",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png?v=icon2",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg?v=icon2",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

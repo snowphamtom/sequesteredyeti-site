@@ -1,0 +1,119 @@
+/* Monsters Ink design system: components.css
+   Base, focus, buttons, cards (container queries), link grids (:has()), status chips, the "measure it yourself" reveal. */
+*,*::before,*::after{ box-sizing:border-box; }
+body{ margin:0; background:var(--ink-0); color:var(--fg); }
+img,picture,canvas,svg{ display:block; max-width:100%; }
+::selection{ background:color-mix(in oklab, var(--signal) 40%, transparent); color:var(--fg); }
+
+/* Focus: always visible for keyboard, never for mouse. */
+:focus{ outline:none; }
+:focus-visible{ outline:2px solid var(--signal); outline-offset:3px; border-radius:var(--r-1); }
+@media (forced-colors: active){ :focus-visible{ outline:3px solid CanvasText; } }
+
+.skip{ position:absolute; left:var(--s-4); top:-60px; z-index:100; padding:var(--s-3) var(--s-4);
+  background:var(--signal); color:var(--signal-ink); border-radius:var(--r-2); font-weight:700; }
+.skip:focus{ top:var(--s-4); }
+.sr-only{ position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* Links inside prose are underlined so they are not told apart by color alone. */
+.prose a,.lede a,p a{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em;
+  text-decoration-color:color-mix(in oklab, currentColor 45%, transparent);
+  transition:text-decoration-color var(--t-fast) var(--ease-out); }
+.prose a:hover,.lede a:hover,p a:hover{ text-decoration-color:currentColor; }
+
+/* Buttons */
+.btn{ --b:var(--signal);
+  position:relative; display:inline-flex; align-items:center; gap:.5em; min-height:48px;
+  padding:0 var(--s-5); border-radius:var(--r-pill); border:1px solid var(--b);
+  font:650 var(--step--1)/1 var(--font-sans); letter-spacing:-.005em; text-decoration:none!important;
+  transition:transform var(--t-base) var(--ease-spring), background-color var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out), border-color var(--t-base); }
+.btn:hover{ transform:translateY(-2px); box-shadow:var(--glow); }
+.btn:active{ transform:translateY(0) scale(.98); transition-duration:var(--t-fast); }
+.btn.solid{ background:var(--signal); color:var(--signal-ink); }
+.btn.ghost{ color:var(--fg); --b:color-mix(in oklab, var(--fg) 45%, transparent);
+  background:color-mix(in oklab, var(--ink-0) 35%, transparent); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+.btn.ghost:hover{ --b:var(--signal); }
+@media (prefers-reduced-motion: reduce){ .btn:hover{ transform:none; } }
+
+/* Cards: their insides respond to the card's own width (container queries), not the screen. */
+.ds-card{ container-type:inline-size; position:relative; border:1px solid var(--line); border-radius:var(--r-3);
+  background:linear-gradient(180deg, color-mix(in oklab, var(--ink-3) 92%, white 8%), var(--ink-3));
+  box-shadow:var(--shadow-1); transition:border-color var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out); }
+/* Spotlight that follows the pointer (set --mx/--my from JS; harmless without it). */
+.ds-card::after{ content:""; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none; opacity:0;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%), color-mix(in oklab, var(--signal) 16%, transparent), transparent 60%);
+  transition:opacity var(--t-base) var(--ease-out); }
+.ds-card:hover::after{ opacity:1; }
+
+/* Link grids: hovering one cell quietly dims the others (:has()). */
+.ds-linkgrid:has(> a:hover, > a:focus-visible) > a:not(:hover):not(:focus-visible){ opacity:.55; }
+.ds-linkgrid > a{ transition:opacity var(--t-base) var(--ease-out), border-color var(--t-base), transform var(--t-base) var(--ease-out); }
+.ds-linkgrid > a:hover{ transform:translateY(-2px); border-color:var(--signal); }
+@media (prefers-reduced-motion: reduce){ .ds-linkgrid > a:hover{ transform:none; } }
+
+/* Status chips: color carries meaning, the shape backs it up, the word says it outright.
+   held = green circle-check, broke = red square-cross, near = amber triangle with a pulse. */
+.st{ --c:var(--fg-3); display:inline-flex; align-items:center; gap:.45em; vertical-align:.08em;
+  padding:.2em .6em .2em .45em; border-radius:var(--r-pill);
+  border:1px solid color-mix(in oklab, var(--c) 55%, transparent);
+  background:color-mix(in oklab, var(--c) 14%, transparent); color:var(--c);
+  font:700 .72em/1.2 var(--font-sans); letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; }
+.st::before{ content:""; inline-size:.95em; block-size:.95em; flex:none; background:currentColor; border-radius:50%;
+  -webkit-mask:var(--glyph) center/contain no-repeat; mask:var(--glyph) center/contain no-repeat; }
+.st[data-st="held"]{ --c:var(--held);
+  --glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0a8 8 0 100 16A8 8 0 008 0zm3.7 5.3L7 10.7 4.3 8l1.1-1.1L7 8.5l3.6-4.3z'/%3E%3C/svg%3E"); }
+.st[data-st="broke"]{ --c:var(--broke); border-radius:var(--r-1);
+  --glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 1h14v14H1zm4.2 3L4 5.2 6.8 8 4 10.8 5.2 12 8 9.2l2.8 2.8 1.2-1.2L9.2 8 12 5.2 10.8 4 8 6.8z'/%3E%3C/svg%3E"); }
+.st[data-st="near"]{ --c:var(--near);
+  --glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0l8 15H0zm-1 5v5h2V5zm0 6v2h2v-2z'/%3E%3C/svg%3E"); }
+.st[data-st="near"]::before{ border-radius:2px; }
+.on-paper .st[data-st="held"]{ --c:var(--held-on-paper); }
+.on-paper .st[data-st="broke"]{ --c:var(--broke-on-paper); }
+@media (forced-colors: active){ .st{ border-color:CanvasText; color:CanvasText; } .st::before{ background:CanvasText; } }
+
+/* "Measure it yourself": the raw arithmetic sits one tap away, never hidden from search or screen readers. */
+details.measure{ margin-top:var(--s-2); }
+details.measure > summary{ list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:.5em;
+  font:600 var(--step--2)/1 var(--font-sans); letter-spacing:.12em; text-transform:uppercase; color:var(--fg-3);
+  padding:.55em .8em; min-height:32px; border:1px dashed var(--line-2); border-radius:var(--r-pill);
+  transition:color var(--t-fast), border-color var(--t-fast), background-color var(--t-fast); }
+details.measure > summary::-webkit-details-marker{ display:none; }
+details.measure > summary::before{ content:"+"; font:600 1.2em/1 var(--font-mono); transition:transform var(--t-base) var(--ease-spring); }
+details.measure[open] > summary::before{ transform:rotate(45deg); }
+details.measure > summary:hover{ color:var(--signal); border-color:var(--signal); }
+details.measure > .measure-body{ margin-top:var(--s-2); padding:var(--s-3) var(--s-4); border-left:2px solid var(--signal);
+  background:color-mix(in oklab, var(--ink-0) 50%, transparent); border-radius:0 var(--r-2) var(--r-2) 0;
+  font-family:var(--font-mono); font-size:var(--step--1); color:var(--fg-2); font-variant-numeric:tabular-nums; }
+@supports (interpolate-size: allow-keywords){
+  :root{ interpolate-size:allow-keywords; }
+  details.measure::details-content{ block-size:0; overflow:clip; transition:block-size var(--t-slow) var(--ease-out), content-visibility var(--t-slow) allow-discrete; }
+  details.measure[open]::details-content{ block-size:auto; }
+}
+
+/* Grain: a whisper of film texture on dark surfaces (pure CSS, no image request). */
+.ds-grain{ position:relative; isolation:isolate; }
+.ds-grain::before{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@media (prefers-contrast: more){ .ds-grain::before{ display:none; } .btn.ghost{ backdrop-filter:none; background:var(--ink-0); } }
+
+/* ds:over-media:start
+   Text over media (POLISH_LOG passes 15-16). Words that sit on a photo, film or live canvas stay readable in every frame
+   without dimming the picture: a tight-to-soft text halo, and a soft pool of shade behind the copy only.
+   - .ds-over-media  halo + shade pool (::before). Put it on the block that holds the copy; give that block a position
+                     (it gets position:relative only if it has none). Tune with --scrim-a (pool strength, default .66)
+                     and --scrim-inset (how far the pool reaches past the copy).
+   - .ds-halo        halo only, for a single small line where a pool would read as a smudge.
+   Buttons and pills inside keep a clean edge (no halo). prefers-contrast: more firms both up; forced colours drop the
+   pool and the halo (the system colours already carry the contrast).
+   Measure it: the rendered-glyph method in POLISH_LOG pass 15 (text vs. the same frame with the text transparent). */
+:where(.ds-over-media){ position:relative; }
+.ds-over-media{ isolation:isolate; --scrim-a:.66;
+  text-shadow:0 0 2px rgb(0 0 0 / .6), 0 0 16px rgb(0 0 0 / .62), 0 2px 36px rgb(0 0 0 / .55); }
+.ds-over-media::before{ content:""; position:absolute; z-index:-1; inset:var(--scrim-inset, -14% -22% -18% -12%); pointer-events:none;
+  background:radial-gradient(closest-side, rgb(0 0 0 / var(--scrim-a)), rgb(0 0 0 / calc(var(--scrim-a) * .73)) 50%, rgb(0 0 0 / calc(var(--scrim-a) * .27)) 80%, transparent); }
+.ds-halo{ text-shadow:0 0 1px rgb(0 0 0 / .9), 0 0 3px rgb(0 0 0 / .85), 0 0 10px rgb(0 0 0 / .6); }
+.ds-over-media :is(.btn, .pill, button){ text-shadow:none; }
+@media (prefers-contrast: more){ .ds-over-media::before{ background:rgb(0 0 0 / .72); filter:blur(24px); }
+  .ds-halo{ text-shadow:0 0 1px #000, 0 0 3px #000, 0 0 12px rgb(0 0 0 / .85); } }
+@media (forced-colors: active){ .ds-over-media::before{ display:none; } .ds-over-media, .ds-halo{ text-shadow:none; } }
+/* ds:over-media:end */

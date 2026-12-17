@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>The Measured Mind — Sequestered Yeti</title>
+<meta name="description" content="This workshop is tended by an artificial intelligence modeled on its founder&#x27;s recorded judgment. Its fidelity to that judgment is not a promise — it is a battery of 64 tests, re-run in full whenever the model changes, and its failures are published next to its score.">
+<meta property="og:title" content="The Measured Mind — Sequestered Yeti">
+<meta property="og:description" content="This workshop is tended by an artificial intelligence modeled on its founder&#x27;s recorded judgment. Its fidelity to that judgment is not a promise — it is a battery of 64 tests, re-run in full whenever the model changes, and its failures are published next to its score.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sequesteredyeti.art/fidelity/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/ds/tokens.css">
+<link rel="stylesheet" href="/assets/ds/type.css">
+<link rel="stylesheet" href="/assets/ds/motion.css">
+<link rel="stylesheet" href="/assets/ds/frontier.css">
+<meta name="theme-color" content="#020b0a">
+<style>
+  /* /fidelity/ on the shared design system (/assets/ds/): tokens, type scale, motion. Content unchanged. */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--ink-0);}
+  body{color:var(--fg);min-height:100vh;}
+  #door{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:var(--s-5);z-index:10;
+    background:radial-gradient(120% 80% at 50% 0%,var(--ink-2),var(--ink-0) 70%);}
+  #door .card{position:relative;overflow:hidden;background:var(--ink-1);border:1px solid var(--line);border-radius:var(--r-3);
+    max-width:480px;width:100%;padding:var(--s-7) var(--s-6);box-shadow:var(--shadow-2);}
+  #door .card::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+  #door .mark{font-size:var(--step--2);font-weight:650;letter-spacing:var(--track-caps);color:var(--gold);text-transform:uppercase;margin-bottom:var(--s-4);}
+  #door h1{font-size:var(--step-3);font-weight:700;letter-spacing:var(--track-tight);line-height:var(--lh-snug);margin-bottom:var(--s-3);font-variation-settings:"opsz" 32;}
+  #door p{color:var(--fg-2);font-size:var(--step-0);margin-bottom:var(--s-6);max-width:var(--measure);}
+  button{font:inherit;cursor:pointer;min-height:44px;border-radius:var(--r-pill);
+    transition:transform var(--t-base) var(--ease-out),box-shadow var(--t-base) var(--ease-out),background var(--t-base),border-color var(--t-base);}
+  #door button{background:var(--signal);border:1px solid var(--signal);color:var(--signal-ink);font-size:var(--step--1);font-weight:650;
+    letter-spacing:var(--track-caps);padding:var(--s-2) var(--s-6);}
+  button:hover:not(:disabled){transform:translateY(-2px);box-shadow:var(--glow);}
+  button:active:not(:disabled){transform:translateY(0) scale(.98);transition-duration:var(--t-fast);}
+  button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:none;box-shadow:var(--focus-ring);}
+  #content{display:none;max-width:var(--page);margin:0 auto;padding:var(--s-7) var(--gutter) var(--s-8);}
+  body.open #content{display:block}
+  body.open #door{display:none}
+  .kicker{color:var(--gold);letter-spacing:var(--track-caps);font-size:var(--step--2);font-weight:650;text-transform:uppercase;margin-bottom:var(--s-3);}
+  h1.title{font-size:var(--step-5);font-weight:700;line-height:var(--lh-snug);letter-spacing:var(--track-tight);margin-bottom:var(--s-3);font-variation-settings:"opsz" 32;}
+  .lede{color:var(--fg-2);font-size:var(--step-1);margin-bottom:var(--s-6);max-width:var(--measure);}
+  h2{font-size:var(--step-1);font-weight:700;letter-spacing:var(--track-snug);margin:var(--s-7) 0 var(--s-4);
+    border-bottom:1px solid var(--line);padding-bottom:var(--s-2);}
+  h2::before{content:"";display:inline-block;inline-size:.5em;block-size:.5em;margin-right:.55em;vertical-align:.12em;background:var(--gold);border-radius:2px;}
+  h3{font-size:var(--step--2);font-weight:650;text-transform:uppercase;letter-spacing:var(--track-caps);color:var(--signal);margin-bottom:var(--s-3);}
+  p{margin-bottom:var(--s-3);color:var(--fg-2);max-width:var(--measure);}
+  strong{color:var(--fg);font-weight:650;}
+  .panel{container-type:inline-size;background:var(--ink-1);border:1px solid var(--line);border-radius:var(--r-3);padding:var(--s-5);
+    margin:var(--s-4) 0;box-shadow:var(--shadow-1);transition:border-color var(--t-base) var(--ease-out);}
+  .panel:hover{border-color:var(--line-2);}
+  .big{font-size:var(--step-3);font-weight:700;letter-spacing:var(--track-tight);color:var(--fg);margin-bottom:var(--s-3);}
+  @container (max-width:420px){.big{font-size:var(--step-2);}}
+  .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums slashed-zero;overflow-wrap:anywhere;}
+  .big.num{font-family:inherit;font-variant-numeric:tabular-nums;}
+  #fid-bars p{margin:var(--s-3) 0 var(--s-1);font-size:var(--step--1);}
+  .bar{display:flex;height:10px;border:1px solid var(--line);border-radius:var(--r-pill);margin:0 0 var(--s-2);overflow:hidden;background:var(--ink-0);}
+  .bar div{height:100%;border-radius:inherit;}
+  .out{font-family:var(--font-mono);font-size:var(--step--1);white-space:pre-wrap;word-break:break-word;color:var(--fg);
+    background:var(--ink-0);border:1px solid var(--line);border-radius:var(--r-2);padding:var(--s-4);min-height:54px;margin-top:var(--s-3);}
+  .pass{color:var(--held);font-weight:650;}
+  .pass::before{content:"\25CF\00a0";}
+  .fail{color:var(--broke);font-weight:650;}
+  .fail::before{content:"\2715\00a0";}
+  .note{color:var(--fg-3);font-size:var(--step--1);}
+  a{color:var(--signal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;
+    text-decoration-color:color-mix(in oklab,var(--signal) 40%,transparent);transition:text-decoration-color var(--t-base);}
+  a:hover{text-decoration-color:currentColor;}
+  .walk{margin-top:var(--s-7);border-top:1px solid var(--line);padding-top:var(--s-4);display:flex;justify-content:space-between;gap:var(--s-3);flex-wrap:wrap;font-size:var(--step--1);}
+  .stamp{color:var(--fg-3);font-size:var(--step--2);margin-top:var(--s-6);}
+  canvas{max-width:100%}
+  @media (prefers-contrast: more){
+    .note,.stamp,#door p,.lede{color:var(--fg-2);}
+    .panel,.out,.frontier,#door .card,.bar{border-color:var(--fg-3);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{transition:none!important;}
+  }
+</style>
+</head>
+<body>
+<main>
+<div id="door">
+  <div class="card">
+  <div class="mark">Sequestered Yeti</div>
+  <h1 data-vt="site-title">SPEAK, AND BE KNOWN</h1>
+  <p>Beyond this door: an AI whose faithfulness is a measured number, failures included.</p>
+  <button id="enter">ENTER</button>
+  </div>
+</div>
+<section id="content" aria-labelledby="fid-title">
+  <div class="kicker">An AI that scores its own fidelity</div>
+  <h1 class="title" id="fid-title" data-vt="site-title">The Measured Mind</h1>
+  <p class="lede">This workshop is tended by an artificial intelligence modeled on its founder's recorded judgment. Its fidelity to that judgment is not a promise — it is a battery of 64 tests, re-run in full whenever the model changes, and its failures are published next to its score.</p>
+
+<h2>What was tested</h2>
+<p>The site you are standing in is run, in part, by an artificial intelligence
+built to act as its founder acts — his second brain, phase-locked to his own
+record of decisions. That claim is not asserted. It is tested.</p>
+<p>The test is a <strong>rule-application battery</strong>: 64 scenarios, drawn from real
+decisions the founder has on record, are put to the model's encoded judgment
+rules. Each scenario has a correct answer — the ruling the founder actually
+gave. The battery measures agreement with those rulings. It does not measure,
+and this page does not claim, cognition or personhood.</p>
+<div class="panel">
+<div class="big num" id="fid-big"></div>
+<div id="fid-bars"></div>
+<p class="note">Recomputed below from the battery's own tally, served with this page.
+The run whose tally this is: <strong>2026-10-23T14:04:50Z</strong>, taken against the
+register at <strong>345 rows</strong> (tip 9c48a0fb0946a866). An earlier full run the
+same day (09:28:21Z, against the register at 251 rows) scored identically, 64 of 64;
+this page's figures are the later run's.</p>
+<div class="out" id="out">The tally will be recomputed here.</div>
+</div>
+<h2>The first run failed — and that is on the record too</h2>
+<p>The first full run of this battery scored <strong>59 of 64</strong>. All five failures
+shared one root, and it was not the judgment: when the engine answered a
+question, it sometimes drew on neighboring records instead of the record the
+question was actually about. The defect was found, fixed at the source, and
+the entire battery was re-run from the top. The re-run is the score above:
+64 of 64, in full, on October 23, 2026.</p>
+<p class="note">The scenarios themselves are the founder's working papers and are
+not reproduced here. What travels is the score, the method, and the failure —
+because a measurement you are not shown the failures of is not a measurement.</p>
+
+<div class="panel" id="cert" style="display:none"></div>
+
+  <div class="walk"><a href="../crossings/">&larr; The crossings</a></div>
+<nav class="frontier" aria-label="The Frontier"><span class="fhead">The Frontier</span> The newer chambers, in the order they were cut: <a href="/stage/">The Demo Stage</a> · <a href="/seraphim/">Seraphim — the full map</a> · <a href="/value/">Value, Measured</a> · <span class="here" aria-current="page">The Measured Mind · you are here</span> · <a href="/kimberling/">The Kimberling Observatory</a> · <a href="/kimberling/walks/">Every Walk</a> · <a href="/crossings/">The Crossings</a> · <a href="/decoder/">The Decoder Bench</a> · <a href="/census/">The GENESIS Census</a> · <a href="/lattice/">My Lattice on Earth</a>. One site, one walk — the frontier is part of it.</nav>
+  <p class="stamp">Position as of October 23, 2026, 13:46 CDT. Every figure on this page is recomputed in your browser from the data served with it, or is stated with the instrument that measured it.</p>
+</section>
+</main>
+
+<script>
+(function(){
+  var key = "door_" + location.pathname;
+  function open(){ document.body.classList.add('open'); }
+  if (sessionStorage.getItem(key) === '1') { open(); return; }
+  document.getElementById('enter').addEventListener('click', function(){
+    sessionStorage.setItem(key, '1'); open();
+  });
+})();
+</script>
+
+<script>
+
+function mintCert(lines){
+  fetch('data.json').then(function(r){ return r.text(); }).then(function(t){
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  }).then(function(buf){
+    var hex = Array.from(new Uint8Array(buf)).map(function(b){
+      return ('0' + b.toString(16)).slice(-2); }).join('');
+    var cert = document.getElementById('cert');
+    if (!cert) return;
+    var html = '<h3 style="margin-top:0">Certificate of recomputation</h3>' +
+      '<p>Minted in this browser at <span class="num">' + new Date().toISOString() +
+      '</span>, over the data served with this page (SHA-256 <span class="num">' +
+      hex + '</span>):</p>';
+    lines.forEach(function(L){ html += '<p class="num">' + L + '</p>'; });
+    html += '<p class="note">Every figure in this certificate was recomputed on ' +
+      'this device from the inputs named above. Nothing was copied from a document.</p>';
+    cert.innerHTML = html; cert.style.display = 'block';
+  });
+}
+
+fetch('data.json').then(function(r){ return r.json(); }).then(function(d){
+  var tp = 0, tt = 0;
+  var bars = document.getElementById('fid-bars');
+  d.sections.forEach(function(s){
+    tp += s.passed; tt += s.total;
+    var row = document.createElement('p');
+    row.innerHTML = s.label + ': <span class="num">' + s.passed + ' / ' + s.total + '</span>';
+    var bar = document.createElement('div'); bar.className = 'bar';
+    var fill = document.createElement('div');
+    fill.style.background = 'var(--held)'; fill.style.width = (100 * s.passed / s.total) + '%';
+    bar.appendChild(fill); bars.appendChild(row); bars.appendChild(bar);
+  });
+  document.getElementById('fid-big').textContent = tp + ' of ' + tt + ' rulings reproduced exactly';
+  var ok = (tp === d.total_passed && tt === d.total && tp === tt);
+  document.getElementById('out').innerHTML = ok
+    ? '<span class="pass">TALLY VERIFIED</span> — the four sections sum to ' + tp + ' of ' + tt +
+      ', run in full on ' + d.run_date + ' at ' + d.run_at +
+      ', against the register at ' + d.register_rows + ' rows (tip ' + d.register_tip16 + ').'
+    : '<span class="fail">TALLY MISMATCH</span>';
+  if (ok) mintCert([
+    'Battery tally recomputed: ' + tp + ' of ' + tt,
+    d.sections.map(function(s){ return s.label + ' ' + s.passed + ' of ' + s.total; }).join(' · '),
+    'Run: ' + d.run_at + ' · register ' + d.register_rows + ' rows · tip ' + d.register_tip16,
+    'Verdict: the four sections sum exactly to the recorded battery total.']);
+});
+
+</script>
+</body>
+</html>

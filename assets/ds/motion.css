@@ -1,0 +1,107 @@
+/* Monsters Ink design system: motion.css
+   Motion explains, it does not decorate. Everything here is off under prefers-reduced-motion,
+   and every scroll effect sits behind @supports, so content is always visible without it. */
+
+/* Cross-document view transitions (Chrome 126+, Safari 18.2+). Pages that link this file morph into each other. */
+@view-transition{ navigation:auto; }
+::view-transition-old(root){ animation:vt-out var(--t-base) var(--ease-in-out) both; }
+::view-transition-new(root){ animation:vt-in var(--t-slow) var(--ease-out) both; }
+::view-transition-group(site-title){ animation-duration:var(--t-slow); animation-timing-function:var(--ease-out); }
+@keyframes vt-out{ to{ opacity:0; transform:translateY(-8px) scale(.995); filter:blur(2px); } }
+@keyframes vt-in{ from{ opacity:0; transform:translateY(12px); } }
+[data-vt="site-title"]{ view-transition-name:site-title; }
+[data-vt="site-nav"]{ view-transition-name:site-nav; }
+
+/* Status pulse for "near the limit" (amber) and live dots. */
+@keyframes ds-pulse{ 0%,100%{ box-shadow:0 0 0 0 color-mix(in oklab, currentColor 55%, transparent); } 60%{ box-shadow:0 0 0 7px transparent; } }
+@keyframes ds-breathe{ 0%,100%{ opacity:1 } 50%{ opacity:.45 } }
+
+@media (prefers-reduced-motion: no-preference){
+  html{ scroll-behavior:smooth; }
+
+  /* Scroll-driven reveals: element rises in as it enters the viewport. */
+  @supports (animation-timeline: view()){
+    [data-reveal]{
+      animation:ds-reveal linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 55%;
+    }
+    [data-reveal="stagger"] > *{
+      animation:ds-reveal linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 70%;
+    }
+    /* Bars measure themselves out as they cross the viewport. */
+    [data-grow]{
+      transform-origin:left center;
+      animation:ds-grow linear both;
+      animation-timeline:view();
+      animation-range:entry 10% cover 40%;
+    }
+    /* Reading progress hairline across the top of the page. */
+    .ds-progress{
+      position:fixed; inset:0 0 auto 0; height:2px; z-index:50; pointer-events:none;
+      background:linear-gradient(90deg, var(--signal), var(--held));
+      transform-origin:0 50%; transform:scaleX(0);
+      animation:ds-grow linear both; animation-timeline:scroll(root block);
+    }
+    /* Hero image drifts slower than the page (parallax without JS). */
+    [data-parallax]{
+      animation:ds-parallax linear both;
+      animation-timeline:scroll(root block);
+      animation-range:0 100svh;
+    }
+  }
+  @keyframes ds-reveal{ from{ opacity:0; transform:translateY(28px); filter:blur(6px); } to{ opacity:1; transform:none; filter:none; } }
+  @keyframes ds-grow{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+  @keyframes ds-parallax{ to{ transform:translateY(18svh) scale(1.06); } }
+
+  .st[data-st="near"]::before{ animation:ds-pulse 1.8s var(--ease-in-out) infinite; }
+  .live-dot{ animation:ds-breathe 2.4s var(--ease-in-out) infinite; }
+}
+@supports not (animation-timeline: view()){ .ds-progress{ display:none; } }
+
+@media (prefers-reduced-motion: reduce){
+  @view-transition{ navigation:none; }
+  *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+  .ds-progress{ display:none; }
+}
+
+/* Registered custom properties (CSS @property): the browser can interpolate them, so light and position
+   ease instead of snapping. Browsers without @property keep the plain values; nothing breaks. */
+@property --lit{ syntax:'<number>'; inherits:true; initial-value:0; }
+@property --mx{ syntax:'<percentage>'; inherits:true; initial-value:50%; }
+@property --my{ syntax:'<percentage>'; inherits:true; initial-value:35%; }
+
+/* Directional travel between neighbours (travel.js adds the type). The bar and title stay put; the page and its
+   piece slide the way you moved. Off under reduced motion, because motion.css turns view transitions off there. */
+@media (prefers-reduced-motion: no-preference){
+  html:active-view-transition-type(ds-fwd)::view-transition-old(root),
+  html:active-view-transition-type(ds-fwd)::view-transition-old(.ds-piece){ animation:ds-slide-out-l var(--t-base) var(--ease-in-out) both; }
+  html:active-view-transition-type(ds-fwd)::view-transition-new(root),
+  html:active-view-transition-type(ds-fwd)::view-transition-new(.ds-piece){ animation:ds-slide-in-r var(--t-slow) var(--ease-out) both; }
+  html:active-view-transition-type(ds-back)::view-transition-old(root),
+  html:active-view-transition-type(ds-back)::view-transition-old(.ds-piece){ animation:ds-slide-out-r var(--t-base) var(--ease-in-out) both; }
+  html:active-view-transition-type(ds-back)::view-transition-new(root),
+  html:active-view-transition-type(ds-back)::view-transition-new(.ds-piece){ animation:ds-slide-in-l var(--t-slow) var(--ease-out) both; }
+}
+@keyframes ds-slide-out-l{ to{ opacity:0; transform:translateX(-7%); filter:blur(2px); } }
+@keyframes ds-slide-out-r{ to{ opacity:0; transform:translateX(7%); filter:blur(2px); } }
+@keyframes ds-slide-in-r{ from{ opacity:0; transform:translateX(9%); } }
+@keyframes ds-slide-in-l{ from{ opacity:0; transform:translateX(-9%); } }
+
+/* Ambient light (pass 14): a stage lit by its own piece. Set --glow (a colour) and --glow-a (0 to .3) on the element.
+   Static under reduced motion; where scroll-driven animations exist the light settles as the reader scrolls on. */
+.ds-ambient{ position:relative; isolation:isolate; }
+.ds-ambient::before{ content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:radial-gradient(82% 74% at 50% 46%, rgb(from var(--glow, #fff) r g b / var(--glow-a, 0)), transparent 72%); }
+@supports not (color:rgb(from red r g b)){
+  .ds-ambient::before{ background:radial-gradient(82% 74% at 50% 46%, var(--glow, transparent), transparent 72%); opacity:calc(var(--glow-a, 0) * 1); }
+}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .ds-ambient::before{ animation:ds-ambient-settle linear both; animation-timeline:scroll(root); animation-range:0 80vh; }
+    @keyframes ds-ambient-settle{ to{ opacity:.35; } }
+  }
+}
+@media (prefers-contrast:more), (forced-colors:active){ .ds-ambient::before{ display:none; } }

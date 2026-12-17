@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>EVERY WALK · THE KIMBERLING CAMPAIGN</title>
+<meta name="description" content="EVERY WALK Speak, and be known. This page is a confidence. Accept it, and the door will listen for your voice.">
+<meta property="og:title" content="EVERY WALK · THE KIMBERLING CAMPAIGN">
+<meta property="og:description" content="EVERY WALK Speak, and be known. This page is a confidence. Accept it, and the door will listen for your voice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sequesteredyeti.art/kimberling/walks/">
+<style>
+:root{
+  --gold:#d9a83e; --gold-dim:rgba(217,168,62,.55); --gold-faint:rgba(217,168,62,.16);
+  --blue:#8fb6dd; --violet:#b9a7e6; --ink:#e9e5da; --dim:#97917f;
+  --panel:#0a0c12; --line:#232838; --chipbg:rgba(5,6,10,.86);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#05060a;color:var(--ink);
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+/* ---------- the door ---------- */
+.legal{max-width:72ch;margin:0 auto;padding:18px 16px 0;text-align:center;
+  font-size:10.5px;letter-spacing:.14em;color:var(--gold-dim);line-height:1.9}
+.cave-wrap{width:170px;margin:16px auto 0}
+.cave-wrap svg{width:100%;height:auto;display:block}
+h1.title{text-align:center;color:var(--gold);font-size:26px;letter-spacing:.34em;
+  margin:14px 0 4px;font-weight:600;text-indent:.34em}
+.sub{text-align:center;color:var(--dim);font-size:12.5px;letter-spacing:.22em;margin:0 0 8px}
+.gate{max-width:420px;margin:22px auto 0;text-align:center;padding:0 16px}
+.accept-note{font-size:12.5px;color:var(--dim);letter-spacing:.04em;margin:0 auto 12px;max-width:38ch;line-height:1.7}
+#accept{background:#0a0c12;color:var(--gold);border:1px solid var(--gold-dim);
+  font:inherit;font-size:13px;letter-spacing:.12em;padding:11px 22px;cursor:pointer}
+#accept:hover{border-color:var(--gold)}
+#accepted{font-size:12px;color:var(--gold);letter-spacing:.1em;min-height:18px;margin-top:10px}
+#gateform{margin-top:20px}
+#gateform label{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.voicebox{border:1px solid var(--gold-dim);background:#07080d;padding:2px}
+#voice{width:100%;background:transparent;border:0;outline:0;color:var(--ink);
+  font:inherit;font-size:16px;text-align:center;padding:11px 8px;letter-spacing:.06em}
+#enter{margin-top:14px;background:#0a0c12;color:var(--gold);border:1px solid var(--gold-dim);
+  font:inherit;font-size:13px;letter-spacing:.14em;padding:10px 30px;cursor:pointer}
+#enter:hover{border-color:var(--gold)}
+#enter:disabled,#voice:disabled{opacity:.45;cursor:default}
+.voice{font-size:12.5px;color:var(--gold);letter-spacing:.08em;min-height:18px;margin-top:12px}
+body.open #gateform,body.open #accept,body.open .accept-note{display:none}
+/* ---------- the walks ---------- */
+#walks{display:none}
+body.open #walks{display:block}
+.wrap{max-width:880px;margin:0 auto;padding:0 14px 30px}
+.chips{text-align:center;padding:26px 0 4px}
+.chip{display:inline-block;margin:0 4px 8px;padding:7px 15px;font-size:12.5px;
+  letter-spacing:.18em;background:var(--chipbg);border:1px solid var(--gold-dim);color:var(--gold)}
+.chip.mode{border-color:#3a3f4d;color:var(--ink)}
+.chip.stamp{border-color:rgba(120,160,220,.55);color:var(--blue);letter-spacing:.1em}
+.chip.def{border-color:rgba(185,167,230,.55);color:var(--violet)}
+.chip.prog{border-color:#3a3f4d;color:var(--blue);letter-spacing:.1em}
+.feedline{text-align:center;font-size:11px;color:var(--dim);letter-spacing:.08em;min-height:15px;margin:2px 0 0}
+.field{position:relative;height:430px;margin:16px 0 0;border:1px solid var(--line);
+  background:
+   radial-gradient(120% 60% at 50% 0%,rgba(120,90,220,.13),transparent 60%),
+   radial-gradient(90% 55% at 50% 108%,rgba(217,168,62,.16),transparent 62%),
+   #06070c;overflow:hidden}
+.field canvas{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);background:var(--chipbg);
+  border:1px solid #3a3f4d;color:var(--ink);font-size:11px;letter-spacing:.14em;
+  padding:5px 10px;white-space:nowrap;z-index:2}
+.node.gold{color:var(--gold);border-color:var(--gold-dim)}
+.node.blue{color:var(--blue)}
+.node.violet{color:var(--violet)}
+.fieldcap{max-width:880px;margin:8px auto 0;font-size:11px;color:var(--dim);
+  letter-spacing:.06em;text-align:center;line-height:1.8}
+.freqline{max-width:880px;margin:10px auto 0;text-align:center;font-size:11px;
+  letter-spacing:.08em;line-height:1.9;color:var(--violet);
+  border:1px solid rgba(185,167,230,.4);background:var(--chipbg);padding:8px 12px}
+.pathstrip{margin:18px auto 0;max-width:880px;text-align:center}
+.pathstrip .chip{letter-spacing:.12em}
+.pathstrip .sub2{display:block;margin-top:2px;font-size:11px;color:var(--violet);letter-spacing:.14em}
+h2.group{color:var(--gold);font-size:13px;letter-spacing:.26em;font-weight:600;
+  margin:30px 0 4px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+h2.group .cnt{color:var(--dim);letter-spacing:.1em}
+.walk{padding:11px 2px 9px;border-bottom:1px solid #12151f}
+.wtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wchip{color:var(--gold);font-size:13px;letter-spacing:.05em;white-space:nowrap}
+.wchip .cc{color:var(--dim)}
+canvas.thread{flex:1 1 140px;height:26px;min-width:120px}
+.wstate{font-size:12.5px;letter-spacing:.03em;line-height:1.65}
+.wstate .st-verified{color:var(--gold)}
+.wstate .st-hit{color:var(--violet)}
+.wstate .st-walking{color:var(--blue)}
+.wstate .st-queued{color:var(--dim)}
+.wstate .st-nowalk{color:#c96a5a}
+.wsrc{font-size:10.5px;color:var(--dim);letter-spacing:.03em;margin-top:2px;line-height:1.7}
+.wsrc .live{color:var(--blue)}
+.logpanel{margin:30px auto 0;max-width:880px;border:1px solid var(--gold-dim);
+  background:var(--panel);padding:14px 16px;height:196px;overflow:hidden}
+.logpanel .lp-head{font-size:11px;letter-spacing:.24em;color:var(--dim);margin-bottom:9px}
+.logline{font-size:12px;line-height:1.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logline .lt{color:var(--gold)}
+.logline.end{color:var(--dim);letter-spacing:.05em}
+.summary{margin:22px auto 0;max-width:880px;border:1px solid var(--gold-dim);
+  background:var(--panel);padding:20px 20px 16px}
+.summary .sline{font-size:12.5px;line-height:2.05;letter-spacing:.03em}
+.summary .g{color:var(--gold)} .summary .b{color:var(--blue)}
+.summary .v{color:var(--violet)} .summary .d{color:var(--dim)}
+.summary .hd{color:var(--gold);letter-spacing:.2em;font-size:13px;margin-bottom:6px}
+footer{margin:34px 0 0;text-align:center;font-size:10.5px;letter-spacing:.2em;
+  color:var(--dim);line-height:2.1}
+@media (max-width:560px){
+  .field{height:380px}
+  .logline{font-size:11px}
+  .summary .sline{font-size:11.5px}
+  h1.title{font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<div class="legal">PRIVATE — CONFIDENTIAL · ACCESS BY INVITATION ONLY<br>
+EVERYTHING BEYOND THIS DOOR IS THE CONFIDENTIAL PROPERTY OF MONSTERS INK LLC AND IS SUBJECT TO NON-DISCLOSURE</div>
+
+<div class="cave-wrap" aria-hidden="true">
+  <svg viewBox="0 0 200 130" role="img">
+    <path d="M18 118 L18 74 Q18 22 100 22 Q182 22 182 74 L182 118" fill="none" stroke="#d9a83e" stroke-width="2"/>
+    <path d="M34 118 L34 78 Q34 38 100 38 Q166 38 166 78 L166 118" fill="none" stroke="#6b5518" stroke-width="1.5"/>
+    <path d="M100 22 L100 118" fill="none" stroke="#d9a83e" stroke-width="1.2" opacity=".55"/>
+  </svg>
+</div>
+
+<h1 class="title">EVERY WALK</h1>
+<div class="sub">Speak, and be known.</div>
+
+<div class="gate">
+  <p class="accept-note">This page is a confidence. Accept it, and the door will listen for your voice.</p>
+  <button type="button" id="accept">I accept the confidence</button>
+  <div id="accepted"></div>
+  <form id="gateform" autocomplete="off">
+    <label for="voice">Say who you are</label>
+    <div class="voicebox">
+      <input id="voice" type="text" placeholder="Speak"
+             autocapitalize="sentences" autocorrect="off" spellcheck="false"
+             enterkeyhint="go" aria-label="Say who you are" disabled />
+    </div>
+    <button type="submit" id="enter" disabled>Enter</button>
+    <div class="voice" id="reply" role="status"></div>
+  </form>
+</div>
+
+<main id="walks">
+ <div class="wrap">
+  <div class="chips">
+    <span class="chip">KIMBERLING · EVERY WALK</span><br>
+    <span class="chip mode">EVERY WALK · 26 CAPPED TARGETS OF THE SWEEP, THREADED END TO END</span><br>
+    <span class="chip stamp">2026-10-23 · REAL LOGS ONLY · FIGURES READ 2026-10-23T15:27:07Z · CORRECTED 2026-10-23T15:44:48Z</span><br>
+    <span class="chip def">FREQUENCY · HOW OFTEN A PATTERN REPEATS</span><br>
+    <span class="chip prog">SWEEP CLOSED · i* 4–10,000 · 29,965 / 29,991 HIT · 0 STUCK</span>
+    <div class="feedline" id="feedline"></div>
+  </div>
+
+  <div class="field" id="fieldbox">
+    <canvas id="field"></canvas>
+    <span class="node gold" style="left:16%;top:12%">TARGET · i* 4–10,000</span>
+    <span class="node" style="left:56%;top:26%">REVERSE WALK</span>
+    <span class="node gold" style="left:38%;top:48%">THE DIAGONAL</span>
+    <span class="node" style="left:70%;top:66%">FORWARD VERIFY</span>
+    <span class="node gold" style="left:44%;top:88%">VERIFIED</span>
+    <span class="node violet" style="left:79%;top:10%">CAPPED ×26 &gt; RELAUNCHED · 10^12 ×4</span>
+    <span class="node blue" style="left:20%;top:74%">ANCHOR · 669 = a(653,494,691)</span>
+  </div>
+  <p class="fieldcap">THE FIELD · the sweep's 29,965 hits, drawn as threads. The count is measured; the density, the glow and the haze are decorative.</p>
+  <div class="freqline" id="fieldfreq">FIELD FREQUENCY · counting — this page measures its own depth cycle in counted frames · PAGE MEASUREMENT, NOT CAMPAIGN DATA</div>
+
+  <div class="pathstrip">
+    <span class="chip">TARGET &gt; REVERSE WALK &gt; DIAGONAL &gt; FORWARD VERIFY &gt; VERIFIED</span>
+    <span class="sub2">SIDE ROUTE · CAPPED &gt; DEEP WALK &gt; RELAUNCHED · CAP 10^12</span>
+  </div>
+
+  <div id="groups"></div>
+
+  <div class="logpanel" id="logpanel">
+    <div class="lp-head">CAMPAIGN LOG · 2026-10-23 · REAL EVENTS ONLY</div>
+    <div id="loglines"></div>
+  </div>
+
+  <div class="summary">
+    <div class="hd">EVERY WALK · THE FILTER CARD</div>
+    <div class="sline g">SWEEP · i* = 4..10,000 · 29,991 targets · 29,965 HIT · 26 capped · 0 STUCK</div>
+    <div class="sline">TOTAL REVERSE STEPS · 278,075,290,444 <span class="d">— CLAIM_PACKET.md §2 · logs/phase2_computation_log.md</span></div>
+    <div class="sline v">FREQUENCY · how often a pattern repeats <span class="d">— the word is used on this page in that sense only</span></div>
+    <div class="sline">MOST FREQUENT OUTCOME · HIT — <span class="g">29,965</span> of 29,991 targets · CAPPED ×26 · STUCK ×0 <span class="d">— CLAIM_PACKET.md §2</span></div>
+    <div class="sline">FREQUENCY OF CLASS AMONG THE CAPPED · c=7 ×13 · c=9 ×7 · c=5 ×5 <span class="d">— of the 25 classed capped targets; v=19853's class is not stated in the campaign logs</span></div>
+    <div class="sline">DEEP-WALK OUTCOMES · HIT ×13 · WALKING ×5 · QUEUED ×7 · NO WALK ×1 <span class="d">— of the 26 capped</span></div>
+    <div class="sline g">RESOLVED + FORWARD-VERIFIED · 10 — 3807 · 5910 · 6859 · 9756 · 13182 · 16268 · 18738 · 20152 · 20499 · 23060</div>
+    <div class="sline">HIT · VERIFICATION RUNNING · 16094 (n = 212,855,519,126) · 24882 (n = 38,087,814,378) · 3330 (n = 267,793,599,431)</div>
+    <div class="sline b">PHASE-1 ANCHOR · 669 = a(653,494,691) · 591/591 targets · two implementations · exact agreement</div>
+    <div class="sline d">threads = logged walks only · glow, haze, thread flow = decorative · the one pattern this page measures is its own depth cycle — its frequency and the frame rate, counted in-page at the field above · those measure this page's rendering, not the campaign</div>
+    <div class="sline d">this page shows the walks, not a proof · (BRIDGE) is unproved · surjectivity is still open · the $300 prize is unclaimed · the claim packet stands PARTIAL</div>
+    <div class="sline d">every figure: CLAIM_PACKET.md §2–§3 · the campaign logs · the results/ file named on each walk's own line · figures read 2026-10-23T15:27:07Z, corrected 2026-10-23T15:44:48Z (3330 HIT · 24882 FORWARD VERIFICATION RUNNING) — the fleet is still walking</div>
+  </div>
+
+  <footer>SEQUESTERED&nbsp;YETI&nbsp;·&nbsp;BELLEVUE,&nbsp;NEBRASKA<br>
+  LINKED FROM NOWHERE · FOUND ONLY BY THOSE WHO WERE TOLD</footer>
+ </div>
+<div style="margin-top:22px;border-top:1px solid #2a3242;padding-top:16px;font-size:13px;line-height:2;color:#8fb6dd"><span style="display:block;letter-spacing:.22em;font-size:11px;font-weight:600;text-transform:uppercase;margin-bottom:6px;color:var(--gold)">The Frontier</span> The newer chambers, in the order they were cut: <a style="color:#2456a6;text-decoration:none" href="/stage/">The Demo Stage</a> · <a style="color:#2456a6;text-decoration:none" href="/seraphim/">Seraphim — the full map</a> · <a style="color:#2456a6;text-decoration:none" href="/value/">Value, Measured</a> · <a style="color:#2456a6;text-decoration:none" href="/fidelity/">The Measured Mind</a> · <a style="color:#2456a6;text-decoration:none" href="/kimberling/">The Kimberling Observatory</a> · <span style="color:var(--gold)">Every Walk · you are here</span> · <a style="color:#2456a6;text-decoration:none" href="/crossings/">The Crossings</a> · <a style="color:#2456a6;text-decoration:none" href="/decoder/">The Decoder Bench</a> · <a style="color:#2456a6;text-decoration:none" href="/census/">The GENESIS Census</a> · <a style="color:#2456a6;text-decoration:none" href="/lattice/">My Lattice on Earth</a>. One site, one walk — the frontier is part of it.</div>
+</main>
+
+<script>
+(function(){
+  // The recognition phrase, as the conductor set it — the same voice the
+  // cave's door knows. This page conducts no one anywhere: no redirect,
+  // nothing is transmitted; there is no server.
+  var PHRASE = "this is yeti the conductor";
+  var wrong = 0;
+  var locked = false;
+  var form = document.getElementById('gateform');
+  var input = document.getElementById('voice');
+  var reply = document.getElementById('reply');
+  var button = document.getElementById('enter');
+  var acceptBtn = document.getElementById('accept');
+  var acceptedEl = document.getElementById('accepted');
+
+  // Click-to-accept: the box stays shut until the confidence is accepted.
+  // The acceptance is kept only in this browser's own local storage.
+  var acceptedAt = null;
+  try { acceptedAt = window.localStorage.getItem('walks-accepted'); } catch (e) { acceptedAt = null; }
+
+  function showAccepted(ts){
+    acceptedEl.textContent = "Accepted: " + new Date(ts).toLocaleString();
+    acceptBtn.style.display = 'none';
+    input.disabled = false;
+    button.disabled = false;
+  }
+  if (acceptedAt) { showAccepted(isNaN(+acceptedAt) ? acceptedAt : +acceptedAt); }
+  acceptBtn.addEventListener('click', function(){
+    var ts = Date.now();
+    try { window.localStorage.setItem('walks-accepted', String(ts)); } catch (e) {}
+    showAccepted(ts);
+    input.focus();
+  });
+
+  function normalize(s){
+    return (s || "")
+      .toLowerCase()
+      .replace(/[‘’]/g, "'")
+      .replace(/[“”]/g, '"')
+      .replace(/[^a-z0-9' ]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function lockout(){
+    locked = true;
+    input.disabled = true;
+    button.disabled = true;
+    setTimeout(function(){
+      input.disabled = false;
+      button.disabled = false;
+      locked = false;
+      wrong = 0;
+    }, 60000);
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (locked || input.disabled) { return; }
+    var said = normalize(input.value);
+    if (said === PHRASE) {
+      reply.textContent = "The cave knows that voice.";
+      document.body.classList.add('open');
+      startWalks();
+      document.getElementById('walks').scrollIntoView({behavior:'smooth'});
+    } else {
+      // Silence. No message, no count, no change — the seam stays dark.
+      // After five wrong voices the box rests, silently, for a minute.
+      wrong += 1;
+      if (wrong >= 5) { lockout(); }
+    }
+  });
+
+  /* ---------------- the walks ---------------- */
+  var WALKS = [{"v": 3807, "istar": 1270, "c": 7, "g": "verified", "n": 6172570365, "steps": 6172569094, "state": "DIAGONAL n = 6,172,570,365 \u00b7 VERIFIED BOTH DIRECTIONS", "src": "reverse steps 6,172,569,094 \u00b7 results/deep_v3807.txt \u00b7 forward check in logs/ADDENDUM_deep_walks.md"}, {"v": 5910, "istar": 1971, "c": 7, "g": "verified", "n": 8919080271, "steps": 8919078299, "state": "DIAGONAL n = 8,919,080,271 \u00b7 VERIFIED BOTH DIRECTIONS", "src": "reverse steps 8,919,078,299 \u00b7 results/deep_v5910.txt \u00b7 results/verify_6859_5910.txt"}, {"v": 6859, "istar": 2287, "c": 5, "g": "verified", "n": 8629373155, "steps": 8629370867, "state": "DIAGONAL n = 8,629,373,155 \u00b7 VERIFIED BOTH DIRECTIONS", "src": "reverse steps 8,629,370,867 \u00b7 results/deep_v6859.txt \u00b7 results/verify_6859_5910.txt"}, {"v": 9756, "istar": 3253, "c": 7, "g": "verified", "n": 113896793310, "steps": 113896790056, "state": "DIAGONAL n = 113,896,793,310 \u00b7 VERIFIED BOTH DIRECTIONS", "src": "reverse steps 113,896,790,056 \u00b7 results/deep_v9756.txt \u00b7 results/verify_9756.txt"}, {"v": 13182, "istar": 4395, "c": 7, "g": "verified", "n": 21252701068, "steps": 21252696672, "state": "DIAGONAL n = 21,252,701,068 \u00b7 VERIFIED BOTH DIRECTIONS", "src": "reverse steps 21,252,696,672 \u00b7 results/deep_v13182.txt \u00b7 results/verify_13182.txt"}, {"v": 16268, "istar": 5424, "c": 9, "g": "verified", "n": 5479609390, "steps": 5479603965, "state": "DIAGONAL n = 5,479,609,390 \u00b7 VERIFIED BOTH DIRECTIONS", "src": "reverse steps 5,479,603,965 \u00b7 results/deep_v16268.txt \u00b7 results/verify_16268.txt"}, {"v": 18738, "istar": 6247, "c": 7, "g": "verified", "n": 43936298148, "steps": 43936291900, "state": "DIAGONAL n = 43,936,298,148 \u00b7 VERIFIED BOTH DIRECTIONS", "src": "reverse steps 43,936,291,900 \u00b7 results/deep_v18738.txt \u00b7 results/verify_18738.txt"}, {"v": 20152, "istar": 6718, "c": 5, "g": "verified", "n": 6561391348, "steps": 6561384629, "state": "DIAGONAL n = 6,561,391,348 \u00b7 VERIFIED BOTH DIRECTIONS", "src": "reverse steps 6,561,384,629 \u00b7 results/deep_v20152.txt \u00b7 results/verify_20152.txt"}, {"v": 20499, "istar": 6834, "c": 7, "g": "verified", "n": 7338890611, "steps": 7338883776, "state": "DIAGONAL n = 7,338,890,611 \u00b7 VERIFIED BOTH DIRECTIONS", "src": "reverse steps 7,338,883,776 \u00b7 results/deep_v20499.txt \u00b7 results/verify_20499.txt"}, {"v": 23060, "istar": 7688, "c": 9, "g": "verified", "n": 9827672855, "steps": 9827665166, "state": "DIAGONAL n = 9,827,672,855 \u00b7 VERIFIED BOTH DIRECTIONS", "src": "reverse steps 9,827,665,166 \u00b7 results/deep_v23060.txt \u00b7 results/verify_23060.txt"}, {"v": 16094, "istar": 5366, "c": 9, "g": "hit", "n": 212855519126, "steps": 212855513759, "state": "DIAGONAL n = 212,855,519,126 \u00b7 HIT AT THE 10^12 CAP \u00b7 FORWARD VERIFICATION RUNNING", "src": "reverse steps 212,855,513,759 \u00b7 results/deep_v16094.txt \u00b7 forward check at 28,800,000,000 of 212,855,519,126 steps \u00b7 results/ck_verify_16094.txt"}, {"v": 24882, "istar": 8295, "c": 7, "g": "hit", "n": 38087814378, "steps": 38087806082, "state": "DIAGONAL n = 38,087,814,378 \u00b7 HIT \u00b7 FORWARD VERIFICATION RUNNING", "src": "reverse steps 38,087,806,082 \u00b7 results/deep_v24882.txt \u00b7 forward verification launched 2026-10-23T15:43Z \u00b7 results/ck_verify_24882.txt"}, {"v": 3330, "istar": 1111, "c": 7, "g": "hit", "n": 267793599431, "steps": 267793598319, "state": "DIAGONAL n = 267,793,599,431 \u00b7 HIT AT THE 10^12 CAP \u00b7 FORWARD VERIFICATION RUNNING", "src": "reverse steps 267,793,598,319 \u00b7 results/deep_v3330.txt \u00b7 forward verification launched 2026-10-23T15:40Z \u00b7 results/ck_verify_3330.txt"}, {"v": 12339, "istar": 4114, "c": 7, "g": "walking", "n": null, "steps": 265200000000, "state": "WALKING \u00b7 CAP 10^12 \u00b7 capped at 2\u00d710^11, relaunched at 10^12 on Taylor's 2026-10-23 decision", "src": "265,200,000,000 steps at last checkpoint \u00b7 results/ck_v12339.txt"}, {"v": 13294, "istar": 4432, "c": 5, "g": "walking", "n": null, "steps": 266000000000, "state": "WALKING \u00b7 CAP 10^12 \u00b7 capped at 2\u00d710^11, relaunched at 10^12 on Taylor's 2026-10-23 decision", "src": "266,000,000,000 steps at last checkpoint \u00b7 results/ck_v13294.txt"}, {"v": 20652, "istar": 6885, "c": 7, "g": "walking", "n": null, "steps": 59800000000, "state": "WALKING \u00b7 DEEP WALK \u00b7 CAP 2\u00d710^11", "src": "59,800,000,000 steps at last checkpoint \u00b7 results/ck_v20652.txt"}, {"v": 24810, "istar": 8271, "c": 7, "g": "walking", "n": null, "steps": 52400000000, "state": "WALKING \u00b7 DEEP WALK \u00b7 CAP 2\u00d710^11", "src": "52,400,000,000 steps at last checkpoint \u00b7 results/ck_v24810.txt"}, {"v": 24959, "istar": 8321, "c": 9, "g": "walking", "n": null, "steps": 9800000000, "state": "WALKING \u00b7 DEEP WALK \u00b7 CAP 2\u00d710^11 \u00b7 launched by the wave 2026-10-23T15:15:11Z", "src": "9,800,000,000 steps at last checkpoint \u00b7 results/ck_v24959.txt \u00b7 results/wave_queue.log"}, {"v": 25945, "istar": 8649, "c": 5, "g": "queued", "n": null, "steps": null, "state": "QUEUED \u00b7 the wave launches it as a slot frees \u00b7 CAP 2\u00d710^11", "src": "logs/ADDENDUM_deep_walks.md \u00b7 results/wave_queue.log"}, {"v": 27227, "istar": 9077, "c": 9, "g": "queued", "n": null, "steps": null, "state": "QUEUED \u00b7 the wave launches it as a slot frees \u00b7 CAP 2\u00d710^11", "src": "logs/ADDENDUM_deep_walks.md \u00b7 results/wave_queue.log"}, {"v": 28346, "istar": 9450, "c": 9, "g": "queued", "n": null, "steps": null, "state": "QUEUED \u00b7 the wave launches it as a slot frees \u00b7 CAP 2\u00d710^11", "src": "logs/ADDENDUM_deep_walks.md \u00b7 results/wave_queue.log"}, {"v": 28501, "istar": 9501, "c": 5, "g": "queued", "n": null, "steps": null, "state": "QUEUED \u00b7 the wave launches it as a slot frees \u00b7 CAP 2\u00d710^11", "src": "logs/ADDENDUM_deep_walks.md \u00b7 results/wave_queue.log"}, {"v": 29040, "istar": 9681, "c": 7, "g": "queued", "n": null, "steps": null, "state": "QUEUED \u00b7 the wave launches it as a slot frees \u00b7 CAP 2\u00d710^11", "src": "logs/ADDENDUM_deep_walks.md \u00b7 results/wave_queue.log"}, {"v": 29384, "istar": 9796, "c": 9, "g": "queued", "n": null, "steps": null, "state": "QUEUED \u00b7 the wave launches it as a slot frees \u00b7 CAP 2\u00d710^11", "src": "logs/ADDENDUM_deep_walks.md \u00b7 results/wave_queue.log"}, {"v": 29691, "istar": 9898, "c": 7, "g": "queued", "n": null, "steps": null, "state": "QUEUED \u00b7 the wave launches it as a slot frees \u00b7 CAP 2\u00d710^11", "src": "logs/ADDENDUM_deep_walks.md \u00b7 results/wave_queue.log"}, {"v": 19853, "istar": 6619, "c": null, "g": "nowalk", "n": null, "steps": null, "state": "CAPPED AT THE SWEEP CAP \u00b7 NO DEEP WALK LAUNCHED \u2014 flagged in the record, not dropped", "src": "sweep row 6619 \u00b7 results/phase2_impl_b_6232_10000.part1.csv \u00b7 logs/phase2_computation_log.md"}];
+  var EVENTS = [{"t": "2026-10-23T12:11:30Z", "x": "v=16268 \u00b7 HIT \u00b7 n = 5,479,609,390"}, {"t": "2026-10-23T12:54:15Z", "x": "v=16268 \u00b7 FORWARD-VERIFIED \u00b7 a(5,479,609,390) = 16268"}, {"t": "2026-10-23T12:59:25Z", "x": "v=3330 \u00b7 CAPPED at 2\u00d710^11"}, {"t": "2026-10-23T13:00:21Z", "x": "v=12339 \u00b7 CAPPED at 2\u00d710^11"}, {"t": "2026-10-23T13:13:23Z", "x": "v=18738 \u00b7 HIT \u00b7 n = 43,936,298,148"}, {"t": "2026-10-23 13:59\u201314:17Z", "x": "SWEEP CLOSED \u00b7 i* = 4..10,000 \u00b7 29,965 HIT \u00b7 26 capped \u00b7 0 STUCK"}, {"t": "2026-10-23T13:59:47Z", "x": "v=9756 \u00b7 FORWARD-VERIFIED \u00b7 a(113,896,793,310) = 9756"}, {"t": "2026-10-23T14:09:38Z", "x": "v=13294 \u00b7 CAPPED at 2\u00d710^11"}, {"t": "2026-10-23T14:09:49Z", "x": "v=16094 \u00b7 CAPPED at 2\u00d710^11"}, {"t": "2026-10-23 ~14:13Z", "x": "FOUR CAPPED WALKS RELAUNCHED AT CAP 10^12 \u00b7 Taylor's decision, 09:11 CT"}, {"t": "2026-10-23T14:20:18Z", "x": "v=20152 \u00b7 HIT \u00b7 n = 6,561,391,348"}, {"t": "2026-10-23T14:20:53Z", "x": "v=20499 \u00b7 HIT \u00b7 n = 7,338,890,611"}, {"t": "2026-10-23T14:26:14Z", "x": "v=16094 \u00b7 HIT AT THE 10^12 CAP \u00b7 n = 212,855,519,126"}, {"t": "2026-10-23T14:26:51Z", "x": "VM RESTART \u00b7 THE FLEET DIED \u00b7 NOTHING WAS LOST \u2014 EVERY WALKER HAD CHECKPOINTED"}, {"t": "2026-10-23T14:32:25Z", "x": "v=23060 \u00b7 HIT \u00b7 n = 9,827,672,855"}, {"t": "2026-10-23T14:32:52Z", "x": "WAVE \u00b7 LAUNCHED v=24882"}, {"t": "2026-10-23T14:44:03Z", "x": "v=20152 \u00b7 FORWARD-VERIFIED \u00b7 a(6,561,391,348) = 20152"}, {"t": "2026-10-23T14:45:24Z", "x": "v=20499 \u00b7 FORWARD-VERIFIED \u00b7 a(7,338,890,611) = 20499"}, {"t": "2026-10-23T14:55:58Z", "x": "v=23060 \u00b7 FORWARD-VERIFIED \u00b7 a(9,827,672,855) = 23060"}, {"t": "2026-10-23T15:14:57Z", "x": "v=24882 \u00b7 HIT \u00b7 n = 38,087,814,378"}, {"t": "2026-10-23T15:15:11Z", "x": "WAVE \u00b7 LAUNCHED v=24959"}, {"t": "2026-10-23T15:22:25Z", "x": "v=18738 \u00b7 FORWARD-VERIFIED \u00b7 a(43,936,298,148) = 18738"}, {"t": "2026-10-23 ~15:36Z", "x": "VM RESTART \u00b7 THE FLEET DIED AGAIN \u00b7 NOTHING WAS LOST \u2014 EVERY WALKER HAD CHECKPOINTED"}, {"t": "2026-10-23T15:39:14Z", "x": "v=3330 \u00b7 HIT \u00b7 n = 267,793,599,431"}, {"t": "2026-10-23T15:43:16Z", "x": "v=24882 \u00b7 FORWARD VERIFICATION LAUNCHED"}];
+  var started = false;
+
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  var GROUPS = [
+    ["verified","RESOLVED + FORWARD-VERIFIED"],
+    ["hit","HIT · ON THE DIAGONAL"],
+    ["walking","STILL WALKING"],
+    ["queued","QUEUED IN THE WAVE"],
+    ["nowalk","CAPPED · NO DEEP WALK"]
+  ];
+  var STCLASS = {verified:"st-verified",hit:"st-hit",walking:"st-walking",queued:"st-queued",nowalk:"st-nowalk"};
+
+  function buildRows(){
+    var host = document.getElementById('groups');
+    GROUPS.forEach(function(g){
+      var rows = WALKS.filter(function(w){ return w.g === g[0]; });
+      if (!rows.length) return;
+      var h = document.createElement('h2');
+      h.className = 'group';
+      h.innerHTML = g[1] + ' <span class="cnt">· ' + rows.length + '</span>';
+      host.appendChild(h);
+      rows.forEach(function(w){
+        var div = document.createElement('div');
+        div.className = 'walk';
+        div.setAttribute('data-v', w.v);
+        var cc = (w.c === null) ? ' · <span class="cc">class not stated in the logs</span>'
+                                : ' · <span class="cc">c=' + w.c + '</span>';
+        div.innerHTML =
+          '<div class="wtop"><span class="wchip">v=' + w.v + ' · i*=' + fmt(w.istar) + cc + '</span>' +
+          '<canvas class="thread" data-state="' + w.g + '"></canvas></div>' +
+          '<div class="wstate"><span class="' + STCLASS[w.g] + '">' + w.state + '</span></div>' +
+          '<div class="wsrc">' + w.src + '</div>';
+        host.appendChild(div);
+      });
+    });
+  }
+
+  /* seeded rng so the field is the same drawing on every load */
+  function rng(seed){ return function(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }; }
+
+  /* The field's depth cycle: the threads' convergence breathes with a
+   * period of CYCLE rendered frames. Frequency is Taylor's word in
+   * Taylor's sense — how often a pattern repeats — calculated in frame
+   * rates: the page counts its own rendered frames between repetitions
+   * of the depth pattern, and the frames it actually renders per
+   * second. Both are measurements of this page's own rendering, counted
+   * in-page, per visit — never campaign data. */
+  var CYCLE = 432;
+  var frameCount = 0, cycleStart = null, cyclesDone = 0, periodMeasured = null;
+  var fpsMeasured = null, fpsBlockStart = null, fpsBlockCount = 0;
+
+  var fieldCurves = [], particles = [], dust = [];
+  function buildField(){
+    var box = document.getElementById('fieldbox');
+    var cv = document.getElementById('field');
+    var W = box.clientWidth, H = box.clientHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr;
+    var ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+    var R = rng(20261023);
+    fieldCurves = [];
+    for (var i = 0; i < 130; i++){
+      var top = (i % 3 !== 0);
+      var x0 = R() * W, y0 = top ? -10 : R() * H * 0.5;
+      var x3 = W * (0.30 + R() * 0.4), y3 = H + 10;
+      var c = {
+        x0:x0, y0:y0,
+        x1:x0 + (R() - 0.5) * W * 0.7, y1:H * (0.25 + R() * 0.2),
+        x2:x3 + (R() - 0.5) * W * 0.8, y2:H * (0.55 + R() * 0.25),
+        x3:x3, y3:y3,
+        gold: R() < 0.62,
+        a: 0.04 + R() * 0.11,
+        wdt: R() < 0.12 ? 1.6 : 1,
+        dw: 0.4 + R() * 0.6
+      };
+      fieldCurves.push(c);
+    }
+    particles = [];
+    for (var p = 0; p < 26; p++){
+      particles.push({c: fieldCurves[(R() * fieldCurves.length) | 0], t: R(), sp: 0.0006 + R() * 0.0011});
+    }
+    dust = [];
+    for (var d = 0; d < 90; d++){ dust.push({x: R() * W, y: R() * H, r: R() * 1.3 + 0.3, ph: R() * 6.28}); }
+    cv._ctx = ctx; cv._W = W; cv._H = H;
+  }
+  function bez(c, t){
+    var u = 1 - t;
+    return {
+      x: u*u*u*c.x0 + 3*u*u*t*c.x1 + 3*u*t*t*c.x2 + t*t*t*c.x3,
+      y: u*u*u*c.y0 + 3*u*u*t*c.y1 + 3*u*t*t*c.y2 + t*t*t*c.y3
+    };
+  }
+  function drawField(now, phase){
+    var cv = document.getElementById('field');
+    if (!cv._ctx) return;
+    var ctx = cv._ctx, W = cv._W, H = cv._H;
+    ctx.clearRect(0, 0, W, H);
+    var dz = Math.sin(6.2831853 * (phase || 0) / CYCLE);
+    fieldCurves.forEach(function(c){
+      var yo = dz * 7 * c.dw;
+      var aa = c.a * (1 + 0.28 * dz * c.dw);
+      if (aa < 0.01) aa = 0.01;
+      ctx.beginPath();
+      ctx.moveTo(c.x0, c.y0 + yo);
+      ctx.bezierCurveTo(c.x1, c.y1 + yo, c.x2, c.y2 + yo, c.x3, c.y3 + yo);
+      ctx.strokeStyle = c.gold ? 'rgba(217,168,62,' + aa + ')' : 'rgba(150,120,230,' + aa + ')';
+      ctx.lineWidth = c.wdt;
+      ctx.stroke();
+    });
+    dust.forEach(function(d){
+      var tw = 0.25 + 0.2 * Math.sin(now / 900 + d.ph);
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.29);
+      ctx.fillStyle = 'rgba(233,229,218,' + tw + ')'; ctx.fill();
+    });
+    particles.forEach(function(p){
+      p.t += p.sp; if (p.t > 1) p.t = 0;
+      var pt = bez(p.c, p.t);
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, 1.7 * (1 + 0.35 * dz), 0, 6.29);
+      ctx.fillStyle = p.c.gold ? 'rgba(240,196,92,.9)' : 'rgba(200,182,255,.9)';
+      ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 7; ctx.fill(); ctx.shadowBlur = 0;
+    });
+  }
+
+  function drawThread(cv, now){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = cv.clientWidth, H = 26;
+    if (!W) return;
+    if (cv.width !== W * dpr){ cv.width = W * dpr; cv.height = H * dpr; }
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var st = cv.getAttribute('data-state');
+    var y = H / 2;
+    ctx.lineWidth = 1.6;
+    if (st === 'verified'){
+      var gr = ctx.createLinearGradient(0, 0, W, 0);
+      gr.addColorStop(0, 'rgba(217,168,62,.25)'); gr.addColorStop(1, 'rgba(240,196,92,.95)');
+      ctx.strokeStyle = gr;
+      ctx.beginPath(); ctx.moveTo(0, y + 5);
+      ctx.quadraticCurveTo(W * 0.5, y - 7, W - 4, y); ctx.stroke();
+      ctx.beginPath(); ctx.arc(W - 4, y, 3, 0, 6.29);
+      ctx.fillStyle = '#f0c45c'; ctx.shadowColor = '#f0c45c'; ctx.shadowBlur = 9; ctx.fill(); ctx.shadowBlur = 0;
+    } else if (st === 'hit'){
+      var gr2 = ctx.createLinearGradient(0, 0, W, 0);
+      gr2.addColorStop(0, 'rgba(150,120,230,.3)'); gr2.addColorStop(1, 'rgba(217,168,62,.9)');
+      ctx.strokeStyle = gr2;
+      ctx.beginPath(); ctx.moveTo(0, y + 5);
+      ctx.quadraticCurveTo(W * 0.5, y - 7, W - 4, y); ctx.stroke();
+      ctx.beginPath(); ctx.arc(W - 4, y, 3, 0, 6.29);
+      ctx.fillStyle = '#d9a83e'; ctx.shadowColor = '#b9a7e6'; ctx.shadowBlur = 8; ctx.fill(); ctx.shadowBlur = 0;
+    } else if (st === 'walking'){
+      ctx.strokeStyle = 'rgba(143,182,221,.75)';
+      ctx.setLineDash([7, 6]);
+      ctx.lineDashOffset = -now / 28;
+      ctx.beginPath(); ctx.moveTo(0, y + 4);
+      ctx.quadraticCurveTo(W * 0.5, y - 6, W - 2, y); ctx.stroke();
+      ctx.setLineDash([]);
+      var t = (now / 2600) % 1, u = 1 - t;
+      var px = u*u*0 + 2*u*t*(W*0.5) + t*t*(W-2);
+      var py = u*u*(y+4) + 2*u*t*(y-6) + t*t*y;
+      ctx.beginPath(); ctx.arc(px, py, 2.1, 0, 6.29);
+      ctx.fillStyle = '#cfe2f7'; ctx.shadowColor = '#8fb6dd'; ctx.shadowBlur = 8; ctx.fill(); ctx.shadowBlur = 0;
+    } else if (st === 'queued'){
+      ctx.strokeStyle = 'rgba(151,145,127,.5)';
+      ctx.setLineDash([2.5, 5]);
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W * 0.14, y); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(2, y, 2, 0, 6.29); ctx.fillStyle = 'rgba(151,145,127,.8)'; ctx.fill();
+    } else { /* nowalk */
+      ctx.strokeStyle = 'rgba(201,106,90,.55)';
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(0, y + 3); ctx.lineTo(W * 0.3, y - 2); ctx.stroke();
+      ctx.setLineDash([]);
+      var ex = W * 0.3, ey = y - 2;
+      ctx.strokeStyle = 'rgba(201,106,90,.85)'; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(ex - 3.5, ey - 3.5); ctx.lineTo(ex + 3.5, ey + 3.5);
+      ctx.moveTo(ex + 3.5, ey - 3.5); ctx.lineTo(ex - 3.5, ey + 3.5);
+      ctx.stroke();
+    }
+  }
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function updateFreqLine(){
+    var el = document.getElementById('fieldfreq');
+    if (!el) return;
+    var fps = (fpsMeasured === null) ? 'counting' : (fpsMeasured.toFixed(1) + ' frames/s over the last 60 frames');
+    if (reduceMotion){
+      el.textContent = 'FIELD FREQUENCY · no cycle runs this visit (reduced motion) — frames per repetition uncounted · FRAME RATE · a single still frame · PAGE MEASUREMENT — this page\u2019s own rendering, not campaign data';
+      return;
+    }
+    if (periodMeasured === null){
+      el.textContent = 'FIELD FREQUENCY · the depth cycle has not completed one repetition yet this visit — frames per repetition uncounted so far · FRAME RATE · ' + fps + ' · PAGE MEASUREMENT — counted in-page, this visit · this page\u2019s own rendering, not campaign data';
+    } else {
+      el.textContent = 'FIELD FREQUENCY · the depth pattern repeats once per ' + periodMeasured + ' counted frames · ' + cyclesDone + (cyclesDone === 1 ? ' repetition' : ' repetitions') + ' counted this visit · FRAME RATE · ' + fps + ' · PAGE MEASUREMENT — counted in-page, this visit · this page\u2019s own rendering, not campaign data';
+    }
+  }
+  function loop(now){
+    frameCount += 1;
+    var phase = frameCount % CYCLE;
+    if (phase === 0){
+      if (cycleStart !== null){ periodMeasured = frameCount - cycleStart; cyclesDone += 1; }
+      cycleStart = frameCount;
+    }
+    if (fpsBlockStart === null){ fpsBlockStart = now; fpsBlockCount = 0; }
+    fpsBlockCount += 1;
+    if (fpsBlockCount >= 60){
+      var secs = (now - fpsBlockStart) / 1000;
+      if (secs > 0){ fpsMeasured = fpsBlockCount / secs; }
+      fpsBlockStart = now; fpsBlockCount = 0;
+    }
+    if (frameCount % 30 === 0 || phase === 0) updateFreqLine();
+    drawField(now, phase);
+    var cvs = document.querySelectorAll('canvas.thread');
+    for (var i = 0; i < cvs.length; i++){ drawThread(cvs[i], now); }
+    if (!reduceMotion) requestAnimationFrame(loop);
+    else updateFreqLine();
+  }
+
+  function streamLog(){
+    var host = document.getElementById('loglines');
+    var i = 0;
+    function next(){
+      if (i < EVENTS.length){
+        var e = EVENTS[i++];
+        var d = document.createElement('div');
+        d.className = 'logline';
+        d.innerHTML = '<span class="lt">' + e.t + '</span>  ' + e.x;
+        host.appendChild(d);
+        while (host.children.length > 7) host.removeChild(host.firstChild);
+        setTimeout(next, reduceMotion ? 60 : 780);
+      } else {
+        var end = document.createElement('div');
+        end.className = 'logline end';
+        end.textContent = '— the record to 2026-10-23T15:43:16Z · figures corrected 2026-10-23T15:44:48Z · the fleet is still walking —';
+        host.appendChild(end);
+        while (host.children.length > 7) host.removeChild(host.firstChild);
+      }
+    }
+    next();
+  }
+
+  function liveRefresh(){
+    // Step counts only ever grow: where the Observatory feed reports a
+    // later checkpoint for a walk still walking, the row takes the later
+    // measured value and says so. Statuses never change from the feed.
+    fetch('/kimberling/data.json').then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if (!d) return;
+      var fl = document.getElementById('feedline');
+      fl.textContent = 'OBSERVATORY FEED · generated ' + d.generated + ' · read live by this page';
+      (d.deep || []).forEach(function(e){
+        var row = document.querySelector('.walk[data-v="' + e.v + '"]');
+        if (!row) return;
+        var w = null;
+        WALKS.forEach(function(x){ if (x.v === e.v) w = x; });
+        if (!w || (w.g !== 'walking' && w.v !== 16094)) return;
+        var m = /([\d,]+) steps and advancing/.exec(e.detail || '');
+        var m2 = /forward check at ([\d,]+) of/.exec(e.detail || '');
+        var src = row.querySelector('.wsrc');
+        if (m && w.g === 'walking'){
+          var live = parseInt(m[1].replace(/,/g, ''), 10);
+          if (live > w.steps){
+            src.innerHTML = fmt(live) + ' steps at last checkpoint · <span class="live">live · /kimberling/data.json</span> · build-time record ' + fmt(w.steps) + ' steps · results/ck_v' + w.v + '.txt';
+          }
+        }
+        if (m2 && w.v === 16094){
+          var lv = parseInt(m2[1].replace(/,/g, ''), 10);
+          if (lv > 28800000000){
+            src.innerHTML = 'reverse steps 212,855,513,759 · results/deep_v16094.txt · forward check at ' + fmt(lv) + ' of 212,855,519,126 steps · <span class="live">live · /kimberling/data.json</span>';
+          }
+        }
+      });
+    }).catch(function(){});
+  }
+
+  var resizeT = null;
+  window.addEventListener('resize', function(){
+    if (!started) return;
+    clearTimeout(resizeT);
+    resizeT = setTimeout(function(){ buildField(); if (reduceMotion) loop(0); }, 180);
+  });
+
+  function startWalks(){
+    if (started) return;
+    started = true;
+    buildRows();
+    buildField();
+    requestAnimationFrame(loop);
+    streamLog();
+    liveRefresh();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* ds:frontier — the Frontier strip shared by the chambers (/stage/, /fidelity/, ...).
+   One component, tokens only. Grown in polish pass 22 (2026-12-16). */
+.frontier{margin-top:var(--s-6);border:1px solid var(--line);background:var(--ink-1);border-radius:var(--r-3);
+  padding:var(--s-4) var(--s-5);font-size:var(--step--1);line-height:1.9;color:var(--fg-2);
+  view-transition-name:ds-frontier;container-type:inline-size;}
+.frontier :is(.fhead,.frontier-k){display:block;color:var(--signal);letter-spacing:var(--track-caps);
+  font-size:var(--step--2);font-weight:650;text-transform:uppercase;margin-bottom:var(--s-2);}
+.frontier a{text-decoration:underline;text-decoration-color:color-mix(in oklch, currentColor 35%, transparent);
+  text-underline-offset:.22em;text-decoration-thickness:1px;border-radius:var(--r-1);white-space:nowrap;
+  transition:color var(--t-base) var(--ease-out), text-decoration-color var(--t-base) var(--ease-out), background-color var(--t-base) var(--ease-out);}
+.frontier a:hover{color:var(--signal);text-decoration-color:currentColor;}
+.frontier a:focus-visible{outline:2px solid var(--signal);outline-offset:3px;}
+.frontier .here{color:var(--fg);font-weight:650;white-space:nowrap;}
+.frontier .here::before{content:"\25B8\00A0";color:var(--signal);}
+@container (max-width: 34rem){ .frontier{line-height:2.1;} }
+@media (prefers-contrast: more){ .frontier{border-color:var(--fg-3);} .frontier a{text-decoration-color:currentColor;} }
+@media (prefers-reduced-motion: reduce){ .frontier a{transition:none;} }
+@media (forced-colors: active){ .frontier .here::before{color:CanvasText;} }
+/* ds:frontier:end */

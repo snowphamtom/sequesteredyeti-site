@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index, follow">
+<meta name="description" content="Monsters Ink LLC — The Ground Gate. A refusal that saves $368.8M for the 55th Wing. The open dossier, the live engine, and the whole site, open.">
+<title>Monsters Ink — The Ground Gate · The Refusal That Saves $368.8M</title>
+<meta name="theme-color" content="#020b0a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/img/hero-rc135-960.avif" imagesrcset="/assets/img/hero-rc135-640.avif 640w, /assets/img/hero-rc135-960.avif 960w, /assets/img/hero-rc135-1600.avif 1600w, /assets/img/hero-rc135-2560.avif 2560w" imagesizes="100vw" type="image/avif" fetchpriority="high">
+<link rel="stylesheet" href="/assets/ds/tokens.css">
+<link rel="stylesheet" href="/assets/ds/type.css">
+<link rel="stylesheet" href="/assets/ds/motion.css">
+<link rel="stylesheet" href="/assets/ds/components.css">
+<link rel="stylesheet" href="/assets/ds/bar.css">
+<script src="/assets/ds/hero-gate.js" defer></script>
+<style>
+  /* Page layer for the homepage. Tokens, type, motion and components live in /assets/ds/. */
+  body{background:var(--ink-0)}
+  a{color:var(--signal)}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink-2);isolation:isolate}
+  .hero picture,.hero img.bg{position:absolute;inset:0;width:100%;height:100%}
+  .hero img.bg{object-fit:cover;transform:scale(1.12);transform-origin:50% 40%}
+  @keyframes hero-par{from{transform:scale(1.12)}to{transform:translateY(5%) scale(1.12)}}
+  @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:scroll()){.hero img.bg{animation:hero-par linear both;animation-timeline:scroll(root block);animation-range:0 100svh}}}
+  .hero canvas[data-hero-gate]{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity 1.6s var(--ease-out)}
+  .hero canvas.is-live{opacity:.75}
+  .hero .shade{position:absolute;inset:0;z-index:2;background:
+     radial-gradient(120% 80% at 15% 100%,color-mix(in oklab,var(--ink-0) 92%,transparent) 0%,transparent 60%),
+     linear-gradient(to bottom,rgb(2 11 10 / .15) 0%,rgb(2 11 10 / .45) 45%,var(--ink-0) 100%)}
+  .hero .in{position:relative;z-index:3;max-width:var(--page);width:100%;margin:0 auto;padding:0 var(--gutter) var(--s-8)}
+  .kicker{display:inline-flex;align-items:center;gap:.6em;font-size:var(--step--2);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--signal);font-weight:650;margin:0 0 var(--s-4)}
+  .kicker::before{content:"";inline-size:28px;block-size:1px;background:currentColor}
+  .hero h1{font-size:var(--step-6);line-height:.94;font-weight:800;letter-spacing:var(--track-tight);margin:0 0 var(--s-3);color:#fff}
+  .hero h1 .cy{color:var(--signal)}
+  .hero .bignum{font-size:var(--step-7);font-weight:800;line-height:.9;letter-spacing:-.05em;margin:var(--s-2) 0 var(--s-4);font-variant-numeric:tabular-nums;
+     color:var(--signal);background:linear-gradient(100deg,var(--signal) 10%,var(--held) 55%,var(--signal) 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero .bignum .cur{font-size:.42em;vertical-align:.95em;letter-spacing:0;margin-right:.04em}
+  .hero .sub{font-size:var(--step-1);color:var(--fg-2);line-height:1.5;max-width:46ch;margin:0 0 var(--s-6);font-weight:420}
+  .hero .sub b{color:#fff;font-weight:650}
+  .cta-row{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+  @media (prefers-contrast:more){.hero .bignum{-webkit-text-fill-color:currentColor;background:none}.hero canvas{display:none}}
+
+  .live-strip{position:sticky;top:var(--ds-bar-h,0);z-index:20;background:color-mix(in oklab,var(--ink-0) 82%,transparent);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-block:1px solid var(--line)}
+  .live-strip .in{max-width:var(--page);margin:0 auto;padding:var(--s-3) var(--gutter);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-6);font-family:var(--font-mono);font-size:var(--step--2);color:var(--fg-3)}
+  .live-strip b{color:var(--signal);font-weight:600}
+  .live-strip .st{font-family:var(--font-mono);letter-spacing:.02em;text-transform:none;font-size:1em}
+  @media (max-width:640px){.live-strip{position:static}}
+
+  section{padding:var(--s-8) var(--gutter)}
+  .wrap{max-width:var(--page);margin:0 auto}
+  h2{font-size:var(--step-5);line-height:1.02;font-weight:780;letter-spacing:var(--track-tight);color:#fff;margin:0 0 var(--s-3)}
+  h2 .cy{color:var(--signal)}
+  h2 .gd{color:var(--gold)}
+  .lede{font-size:var(--step-1);color:var(--fg-2);line-height:1.55;max-width:var(--measure);margin:0 0 var(--s-7);font-weight:400}
+  .lede b{color:#fff;font-weight:650}
+  .dark{background:var(--ink-1)}
+  .light{background:var(--paper);color:var(--paper-fg-2)}
+  .light h2{color:var(--paper-fg)}
+  .light h2 .cy{color:var(--signal-on-paper)}
+  .light .lede{color:var(--paper-fg-3)}
+  .light .lede b{color:var(--paper-fg)}
+  .light a{color:var(--signal-on-paper)}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s-4)}
+  .card{padding:var(--s-5)}
+  .card .n{font-size:var(--step-4);font-weight:780;letter-spacing:-.04em;color:var(--signal);line-height:1;font-variant-numeric:tabular-nums}
+  .card .c{font-size:var(--step--1);color:var(--fg-3);margin-top:var(--s-3);line-height:1.5}
+  .card .c b{color:var(--fg)}
+  @container (min-width:300px){.card .n{font-size:var(--step-5)}}
+
+  .bars{max-width:900px}
+  .bar-row{margin-bottom:var(--s-6)}
+  .bar-row .lbl{font-size:var(--step-0);font-weight:650;color:#fff;margin-bottom:var(--s-2)}
+  .bar-row .lbl span{font-weight:400;color:var(--fg-3);font-size:var(--step--1)}
+  .bar{height:52px;border-radius:var(--r-2);position:relative;background:linear-gradient(90deg,color-mix(in oklab,var(--signal) 70%,var(--ink-3)),var(--signal));box-shadow:0 0 0 1px color-mix(in oklab,var(--signal) 40%,transparent) inset,0 10px 30px -14px var(--signal)}
+  .bar.gold{background:linear-gradient(90deg,color-mix(in oklab,var(--gold) 70%,var(--ink-3)),var(--gold));box-shadow:0 10px 30px -14px var(--gold)}
+  .bar.green{background:linear-gradient(90deg,color-mix(in oklab,var(--held) 70%,var(--ink-3)),var(--held));box-shadow:0 10px 30px -14px var(--held);min-width:6.5em}
+  .bar .val{position:absolute;right:var(--s-4);top:50%;translate:0 -50%;font-size:var(--step-1);font-weight:780;letter-spacing:-.02em;color:var(--signal-ink);font-variant-numeric:tabular-nums}
+  .total{border-top:1px solid var(--line);padding-top:var(--s-5);margin-top:var(--s-2);container-type:inline-size}
+  .total .n{font-size:min(var(--step-6),14.5cqi);font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+  .total .n .cy{color:var(--signal)}
+  .total .c{font-size:var(--step--1);color:var(--fg-3);margin-top:var(--s-3)}
+
+  .formula{background:var(--navy);border-radius:var(--r-3);padding:var(--s-5) var(--s-6);font-size:var(--step-2);font-weight:700;letter-spacing:-.01em;color:#fff;text-align:center;margin-bottom:var(--s-5);overflow-x:auto;font-variant-numeric:tabular-nums}
+  .formula .cy{color:var(--signal)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--s-3)}
+  .light .ds-card{background:var(--paper-2);border-color:var(--paper-line);box-shadow:0 1px 2px rgb(15 34 64 / .06),0 8px 24px -16px rgb(15 34 64 / .25)}
+  .light .ds-card:hover{border-color:var(--signal-on-paper)}
+  .gcell{padding:var(--s-4) var(--s-5);min-height:150px}
+  .gcell .t{font-size:var(--step-0);font-weight:720;color:var(--paper-fg);margin-bottom:var(--s-2);display:flex;flex-wrap:wrap;align-items:center;gap:.4em .6em;letter-spacing:-.01em}
+  .gcell .v{font-size:var(--step--1);color:var(--paper-fg-2);line-height:1.55}
+  .gcell .v b{color:var(--paper-fg)}
+  .gatefoot{margin-top:var(--s-6);font-size:var(--step-1);font-weight:700;color:var(--paper-fg);text-align:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--s-3)}
+  .gatefoot .st{font-size:.8em}
+  .gatefoot .sep{color:var(--paper-line)}
+
+  .split{display:grid;grid-template-columns:1fr 1.25fr;gap:var(--s-7);align-items:start}
+  @media(max-width:820px){.split{grid-template-columns:1fr}}
+  .split picture{position:sticky;top:80px}
+  .split img{width:100%;height:auto;border-radius:var(--r-4);display:block;box-shadow:var(--shadow-2)}
+  @media(max-width:820px){.split picture{position:static}}
+  .prow{border-bottom:1px solid var(--line);padding-bottom:var(--s-5);margin-bottom:var(--s-5)}
+  .prow:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+  .prow .ph{font-size:var(--step--2);letter-spacing:var(--track-caps);text-transform:uppercase;font-weight:700;display:inline-flex;align-items:center;gap:.5em}
+  .prow .ph.p{color:var(--broke)}
+  .prow .ph.s{color:var(--held)}
+  .prow .ph.p::before,.prow .ph.s::before{content:"";inline-size:.7em;block-size:.7em;background:currentColor}
+  .prow .ph.p::before{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border-radius:1px}
+  .prow .ph.s::before{border-radius:50%}
+  .prow .pt{font-size:var(--step-2);font-weight:720;letter-spacing:var(--track-snug);color:#fff;line-height:1.2;margin:var(--s-2) 0 var(--s-2)}
+  .prow .pd{font-size:var(--step-0);color:var(--fg-2);line-height:1.55}
+  .prow .rule-chip{display:inline-block;background:var(--navy);border:1px solid var(--line-2);color:#fff;border-radius:var(--r-2);padding:var(--s-2) var(--s-4);font-size:var(--step--1);font-weight:650;margin-top:var(--s-3);font-variant-numeric:tabular-nums}
+  .prow .rule-chip .cy{color:var(--signal)}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5)}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}}
+  .panel{padding:var(--s-5) var(--s-6)}
+  .panel h3{color:#fff;font-size:var(--step-1);letter-spacing:-.01em;margin:0 0 var(--s-3)}
+  .panel p,.panel li{font-size:var(--step--1);color:var(--fg-2);line-height:1.65}
+  .panel b{color:#fff}
+  .panel .mono{font-family:var(--font-mono);font-size:.92em;color:var(--signal)}
+  .light .panel h3{color:var(--paper-fg)}
+  .light .panel p{color:var(--paper-fg-2)}
+  .light .panel b{color:var(--paper-fg)}
+  .light .panel .mono{color:var(--held-on-paper)}
+  .verify{border:1px solid var(--held);border-radius:var(--r-3);padding:var(--s-5) var(--s-6);margin-top:var(--s-5);
+     background:radial-gradient(120% 140% at 0% 0%,color-mix(in oklab,var(--held) 14%,var(--ink-1)),var(--ink-1) 60%);box-shadow:0 0 0 1px color-mix(in oklab,var(--held) 25%,transparent),0 24px 48px -28px var(--held)}
+  .verify h3{color:var(--held);margin:0 0 var(--s-3);font-size:var(--step-0);letter-spacing:.08em;display:flex;align-items:center;gap:.6em}
+  .verify ol{margin:0;padding-left:1.3em;color:var(--fg);font-size:var(--step-0);line-height:1.8}
+  .verify .mono{font-family:var(--font-mono);color:var(--signal)}
+  .clocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:var(--s-3)}
+  .clock{padding:var(--s-4) var(--s-5)}
+  .clock .nm{font-size:var(--step--1);font-weight:700;color:#fff}
+  .clock .dt{font-size:var(--step--2);color:var(--fg-3);margin:var(--s-1) 0 var(--s-3)}
+  .clock .cd{font-family:var(--font-mono);font-size:var(--step-2);font-weight:700;color:var(--signal);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .clock .cd small{font-size:.5em;color:var(--fg-3);font-weight:400}
+  .clock[data-state="near"]{border-color:color-mix(in oklab,var(--near) 60%,transparent)}
+  .clock[data-state="near"] .cd{color:var(--near)}
+  .clock[data-state="closed"]{opacity:.62}
+  .clock[data-state="closed"] .cd{color:var(--fg-3)}
+  .navgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--s-3)}
+  .navcell{padding:var(--s-5);display:block;text-decoration:none!important}
+  .navcell .t{font-size:var(--step-1);font-weight:720;letter-spacing:-.015em;color:#fff;display:flex;justify-content:space-between;gap:var(--s-3)}
+  .navcell .t::after{content:"\2197";color:var(--signal);transition:transform var(--t-base) var(--ease-spring)}
+  .navcell:hover .t::after{transform:translate(3px,-3px)}
+  .navcell .d{font-size:var(--step--1);color:var(--fg-3);margin-top:var(--s-2);line-height:1.5}
+  .frontier a{white-space:nowrap}
+  .ask{border:1px solid var(--gold);border-radius:var(--r-4);padding:var(--s-6) var(--s-6);background:radial-gradient(140% 120% at 100% 0%,color-mix(in oklab,var(--gold) 12%,var(--ink-3)),var(--ink-3) 55%)}
+  .ask p{font-size:var(--step-0);color:var(--fg);line-height:1.6;margin:0 0 var(--s-3)}
+  .ask b{color:#fff}
+  .light .ask{color:var(--fg)}
+  .light .ask a{color:var(--signal)}
+  footer{padding:var(--s-7) var(--gutter) var(--s-8);background:var(--ink-0);color:var(--fg-3);font-size:var(--step--1);line-height:1.8;border-top:1px solid var(--line)}
+  footer .in{max-width:var(--page);margin:0 auto}
+  footer b{color:var(--fg-2)}
+  footer a{text-decoration:underline;text-underline-offset:.2em}
+  .light .ask.ds-card{background:radial-gradient(140% 120% at 100% 0%,color-mix(in oklab,var(--gold) 14%,var(--ink-3)),var(--ink-3) 55%);border-color:var(--gold)}
+  .light .ask.ds-card b{color:#fff}
+  section[id],[id]{scroll-margin-top:72px}
+  @media(max-width:640px){.gcell{min-height:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ds-bar"><a class="ds-mark" href="/" data-vt="site-title">Sequestered Yeti</a>
+<nav aria-label="Primary" data-vt="site-nav"><a href="/#systems">Systems</a><a href="/#play">Play</a><a href="/gate/" aria-current="page">The Gate</a></nav></div>
+<div class="ds-progress" aria-hidden="true"></div>
+
+<header class="hero ds-grain">
+  <picture><source type="image/avif" srcset="/assets/img/hero-rc135-640.avif 640w, /assets/img/hero-rc135-960.avif 960w, /assets/img/hero-rc135-1600.avif 1600w, /assets/img/hero-rc135-2560.avif 2560w" sizes="100vw"><source type="image/webp" srcset="/assets/img/hero-rc135-640.webp 640w, /assets/img/hero-rc135-960.webp 960w, /assets/img/hero-rc135-1600.webp 1600w, /assets/img/hero-rc135-2560.webp 2560w" sizes="100vw"><img class="bg" src="/assets/img/hero-rc135-1600.jpg" width="1600" height="900" alt="RC-135 at sunset, Offutt Air Force Base" fetchpriority="high" decoding="async"></picture>
+  <canvas data-hero-gate aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div class="in">
+    <p class="kicker ds-halo">Monsters Ink LLC &middot; 55th Wing &middot; Offutt AFB</p>
+    <h1>JET ONLY FLIES<br>WHAT <span class="cy">PASSED</span>.</h1>
+    <div class="bignum"><span class="cur">$</span>368.8M</div>
+    <p class="sub">The refusal that saves <b>$368.8M</b>. A ground gate that refuses to fly failures &mdash; eight checks, <b>PASS 8/8 = FLY</b>, any FAIL = HOLD on the ground. No new hardware in the jet. No flight-cert change. Every dollar below is re-mathed in 30 seconds.</p>
+    <div class="cta-row">
+      <a class="btn solid" href="/ground-gate/sargus-brief.html">Read the 9-slide brief &darr;</a>
+      <a class="btn ghost" href="/vault/">Open the Vault</a>
+      <a class="btn ghost" href="#gate">See the gate</a>
+    </div>
+  </div>
+</header>
+
+<div class="live-strip"><div class="in">
+  <span>REGISTER <b>926 rows</b> &middot; tip <b>4ad19dec&hellip;</b></span>
+  <span>KRINO <b>36,499 cycles</b> &middot; ledger <b>352</b></span>
+  <span>VERIFY_ALL <b class="st" data-st="held">216 PASS / 0 FAIL</b></span>
+  <span>RECORDED <b>2026-11-17 21:49 CT</b></span>
+</div></div>
+
+<main id="main">
+<section class="dark"><div class="wrap">
+  <h2 data-reveal>The cost, <span class="cy">re-mathed</span>.</h2>
+  <p data-reveal class="lede">Three lines, one rate: <b>$95,339 per RC-135 flight hour</b> (GAO-23-106217). Nothing here is estimated &mdash; multiply it yourself.</p>
+  <div class="bars">
+    <div class="bar-row"><div class="lbl">Abort waste <span>&mdash; aborts in flight</span></div>
+      <div class="bar" style="width:86%" data-grow><span class="val">$158.9M</span></div>
+      <details class="measure"><summary>Measure it yourself</summary><div class="measure-body">500 aborts &times; 3.334 hr = 1,667 hr &times; $95,339 = $158,930,113</div></details></div>
+    <div class="bar-row"><div class="lbl">The gap <span>&mdash; the near-year hiatus</span></div>
+      <div class="bar gold" style="width:100%" data-grow><span class="val">$185.9M</span></div>
+      <details class="measure"><summary>Measure it yourself</summary><div class="measure-body">130 missions &times; 15 hr = 1,950 hr &times; $95,339 = $185,911,050</div></details></div>
+    <div class="bar-row"><div class="lbl">PNT <span>&mdash; Congressional appropriation</span></div>
+      <div class="bar green" style="width:13%" data-grow><span class="val">$24.0M</span></div>
+      <details class="measure"><summary>Measure it yourself</summary><div class="measure-body">FY26 appropriation: $24,000,000 for resilient PNT</div></details></div>
+    <div class="total"><div class="n"><span class="cy">$</span>368,841,163</div>
+      <div class="c">Total exposure: $158,930,113 + $185,911,050 + $24,000,000 &mdash; <b style="color:#fff">$368.8M</b></div></div>
+  </div>
+  <div style="height:34px"></div>
+  <div class="cards" data-reveal="stagger">
+    <div class="card ds-card"><div class="n">$477M+</div><div class="c">Annual budget &mdash; largest wing in Air Combat Command</div></div>
+    <div class="card ds-card"><div class="n">45 / 31</div><div class="c">Aircraft / squadrons &mdash; 7,000+ people, 1,100 maintainers &amp; aircrew</div></div>
+    <div class="card ds-card"><div class="n">29</div><div class="c">Combat-ready C-135 variants &mdash; Rivet Joint V/W, Combat Sent U, Cobra Ball S, Constant Phoenix, Trainer</div></div>
+    <div class="card ds-card"><div class="n">1 in 12</div><div class="c">Abort rate since 2015 &mdash; 8.33%. 500 sorties cut short since 2016.</div></div>
+  </div>
+</div></section>
+
+<section class="light on-paper" id="gate"><div class="wrap">
+  <h2 data-reveal>The gate. <span class="cy">Eight checks.</span></h2>
+  <p data-reveal class="lede">One formula, run on the ground before every flight. Two PASSes do not rescue one FAIL.</p>
+  <div class="formula" data-reveal>GATE = P1 &and; P2 &and; P3 &and; P4 &and; P5 &and; P6 &and; LEDGER &and; STABILITY</div>
+  <div class="grid" data-reveal="stagger">
+    <div class="gcell ds-card"><div class="t">P1 &middot; Hydraulic sensor lie <span class="st" data-st="held">PASS</span></div><div class="v">&Delta; = 0 &and; XOR = 0 &and; Alias = 96 &and; Doors = <b>7,140</b>. The lie is refused, not repaired.</div></div>
+    <div class="gcell ds-card"><div class="t">P2 &middot; Bleed / electrical + gear <span class="st" data-st="held">PASS</span></div><div class="v">DEC 1600 / 6864 / 8000 + GearBus at all three. Two PASSes do not rescue one FAIL.</div></div>
+    <div class="gcell ds-card"><div class="t">P3 &middot; PNT resilient <span class="st" data-st="held">PASS</span></div><div class="v">&gamma; = 0.829787 &rarr; retention <b>82.98%</b> when GPS is denied.</div></div>
+    <div class="gcell ds-card"><div class="t">P4 &middot; Mission computers disagree <span class="st" data-st="held">PASS</span></div><div class="v">ZK P257, Gate 47 VERIFIED, &alpha; 121, &beta; 218, &gamma; 229 &mdash; agreement proved without exposing mission data.</div></div>
+    <div class="gcell ds-card"><div class="t">P5 &middot; Human error <span class="st" data-st="held">PASS</span></div><div class="v">48 independent perspectives, golden-angle 137.5&deg; spacing, Shamir threshold t = 3.</div></div>
+    <div class="gcell ds-card"><div class="t">P6 &middot; Early warning <span class="st" data-st="held">PASS</span></div><div class="v">Photonic, 9&times; earlier than BITE. r = 0.999959 (residual 41 ppm). Precursor 0.45&ndash;0.85 ms vs BITE 4.05&ndash;7.65 ms &mdash; <b>3.60&ndash;6.80 ms</b> of extra decision time.</div></div>
+    <div class="gcell ds-card"><div class="t">LEDGER <span class="st" data-st="held">PASS</span></div><div class="v">25 entries, DEBT 0, DRIFT 0, G3, SEQ 94. Every refusal recorded, nothing hidden.</div></div>
+    <div class="gcell ds-card"><div class="t">STABILITY <span class="st" data-st="held">PASS</span></div><div class="v">Cond 236.8 &middot; Howard 27.171 &middot; Residual 1.09119. The math holds.</div></div>
+  </div>
+  <div class="gatefoot"><span class="st" data-st="held">PASS 8/8 = FLY</span> <span class="sep" aria-hidden="true">|</span> <span class="st" data-st="broke">Any FAIL = HOLD</span> on the ground, fix it there.</div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <h2 data-reveal>The problem. <span class="cy">The solution.</span></h2>
+  <p data-reveal class="lede">Six faults the Wing already pays for &mdash; each with a gate check that refuses it on the ground.</p>
+  <div class="split">
+    <div><picture><source type="image/avif" srcset="/assets/img/flightline-480.avif 480w, /assets/img/flightline-800.avif 800w, /assets/img/flightline-1290.avif 1290w" sizes="(max-width: 820px) 92vw, 470px"><source type="image/webp" srcset="/assets/img/flightline-480.webp 480w, /assets/img/flightline-800.webp 800w, /assets/img/flightline-1290.webp 1290w" sizes="(max-width: 820px) 92vw, 470px"><img src="/assets/img/flightline-800.jpg" width="800" height="814" alt="Maintainers on the flight line" loading="lazy" decoding="async"></picture></div>
+    <div>
+      <div class="prow"><div class="ph p">Problem &mdash; P1</div><div class="pt">A hydraulic sensor lies. The jet flies anyway.</div><div class="pd">The sensor says fine; the hydraulics are not. The abort comes in flight, at $95,339 an hour.</div><div class="ph s" style="margin-top:10px">Solution</div><div class="pd">P1 checks &Delta;, XOR, alias and doors before engine start. A lie is a HOLD.</div><div class="rule-chip">PASS = (&Delta;=0) &and; (XOR=0) &and; (Alias=96) &and; (Doors=<span class="cy">7,140</span>)</div></div>
+      <div class="prow"><div class="ph p">Problem &mdash; P2</div><div class="pt">Bleed, electrical and gear faults hide behind each other.</div><div class="pd">Three systems, one symptom. The fault that matters is the one nobody isolated.</div><div class="ph s" style="margin-top:10px">Solution</div><div class="pd">P2 reads DEC at 1600 / 6864 / 8000 plus the GearBus. All three must pass.</div><div class="rule-chip">Two PASSes do not rescue <span class="cy">one FAIL</span></div></div>
+      <div class="prow"><div class="ph p">Problem &mdash; P3</div><div class="pt">GPS denied, PNT lost, the mission degrades.</div><div class="pd">A $24M appropriation says the Wing needs resilient PNT. The gate proves it before takeoff.</div><div class="ph s" style="margin-top:10px">Solution</div><div class="pd">P3 holds &gamma; = 0.829787 &mdash; 82.98% retention with GPS denied.</div><div class="rule-chip">&gamma; = <span class="cy">0.829787</span> &rarr; 82.98%</div></div>
+      <div class="prow"><div class="ph p">Problem &mdash; P4</div><div class="pt">Mission computers disagree &mdash; and nobody can prove which is right without exposing the data.</div><div class="pd">Disagreement grounds the jet or, worse, gets argued in the air.</div><div class="ph s" style="margin-top:10px">Solution</div><div class="pd">P4 proves agreement with zero-knowledge checks: ZK P257, Gate 47 VERIFIED.</div><div class="rule-chip">ZK P257 &middot; Gate 47 <span class="cy">VERIFIED</span></div></div>
+      <div class="prow"><div class="ph p">Problem &mdash; P5</div><div class="pt">One tired maintainer signs off the jet.</div><div class="pd">Human error is the fault no sensor catches.</div><div class="ph s" style="margin-top:10px">Solution</div><div class="pd">P5 takes 48 independent perspectives at golden-angle spacing, Shamir threshold t = 3.</div><div class="rule-chip">48 perspectives &middot; 137.5&deg; &middot; t = <span class="cy">3</span></div></div>
+      <div class="prow"><div class="ph p">Problem &mdash; P6</div><div class="pt">BITE finds the fault after it matters.</div><div class="pd">Built-in test is late by design. The warning arrives when the decision is already made.</div><div class="ph s" style="margin-top:10px">Solution</div><div class="pd">P6 sees it photonically, 9&times; earlier &mdash; 3.60&ndash;6.80 ms of extra decision time.</div><div class="rule-chip">r = <span class="cy">0.999959</span> &middot; +3.60&ndash;6.80 ms</div></div>
+    </div>
+  </div>
+  <div style="height:30px"></div>
+  <div class="panel ds-card"><h3>What one refusal is worth</h3>
+    <p>One prevented abort: 3.334 hr &times; $95,339 = <b>$317,861</b>. Prevent 100 such aborts: 100 &times; $317,861 = <b>$31.8M</b> &mdash; <b>3.3&times; the $9.54M annual fee</b>.</p>
+    <p>All savings = % &times; $368.8M total exposure. Fee = 2% &times; $477M wing budget.</p>
+    <p><b>70% captured</b> &middot; 0.70 &times; $368,841,163 = <b>$258.2M &middot; 27.1&times;</b><br>
+    <b>85% captured</b> &middot; 0.85 &times; $368,841,163 = <b>$313.5M &middot; 32.9&times;</b><br>
+    <b>92% captured</b> &middot; 0.92 &times; $368,841,163 = <b>$339.3M &middot; 35.6&times;</b></p>
+    <p>The fee, at the same scale: <b>$9.54M / yr &middot; $28.6M over 3 years</b>.</p>
+  </div>
+</div></section>
+
+<section class="light on-paper"><div class="wrap">
+  <h2 data-reveal>The mathematics. <span class="cy">Engineer-grade.</span></h2>
+  <p data-reveal class="lede">The gate is one math, proved end to end. Nothing here is asserted &mdash; it is recomputed, in the browser, from the published data.</p>
+  <div class="cols" data-reveal="stagger">
+    <div class="panel ds-card"><h3>The gate law</h3>
+      <p>Arrival &#9733; &rarr; residual measured &rarr; <span class="mono">S_H = S_solv &middot; R_H</span> &rarr; comparison against &epsilon;_H &rarr; admit and settle, or refuse and record the refusal.</p>
+      <p><b>H14 code [48, 41, 4]</b> &mdash; parity-check 14&times;48, rank 7, 3,265 weight-4 codewords, dual [48, 7, 16].</p>
+      <p><b>Perfected [60, 53, 4]</b> &mdash; rank 7, 7,994 weight-4 codewords, dual [60, 7, 28].</p>
+      <p><b>GENESIS census</b> &mdash; 48 masks (odd 3&ndash;97), 1,128 pairs = 944 door + 124 alias + 60 never, 7,140 doors.</p>
+    </div>
+    <div class="panel ds-card"><h3>The proof, in this browser</h3>
+      <p>The Vault recomputes the census live on your device: 1,128 pairs classified, 69,184 / 69,184 triple syndromes distinct, 0 misrepairs. <a href="/vault/">Run it yourself &rarr;</a></p>
+      <p>The data drops carry the evidence with SHA-256 certificates: <a href="/data/">the seven drops &rarr;</a></p>
+      <p>VERIFY_ALL: <b>216 PASS / 0 FAIL / 1 SKIP / 13 RECORD</b> &mdash; fresh on every master rebuild.</p>
+    </div>
+  </div>
+  <div class="verify" data-reveal><h3>30-SECOND VERIFICATION &mdash; FOR THE CONTRACTING OFFICER</h3>
+    <ol>
+      <li>Ledger: 25 entries, DEBT 0, DRIFT 0, G3, SEQ 94.</li>
+      <li>Stability: Cond 236.8, Howard 27.171, Residual 1.09119.</li>
+      <li>Gatekeeper: <span class="mono">8 / 8</span>.</li>
+      <li>Re-math one dollar line: <span class="mono">1,667 &times; $95,339 = $158,930,113</span>.</li>
+    </ol>
+  </div>
+  <div style="height:30px"></div>
+  <div class="ask ds-card"><p><b>The ask &mdash; for the 55th Wing only.</b> 3-year exclusive, field-limited to the Wing&rsquo;s aircraft: RC-135 Rivet Joint V/W, Combat Sent U, Cobra Ball S, Constant Phoenix, Trainer.</p>
+  <p><b>Day 30</b> integrate &nbsp;|&nbsp; <b>Day 90</b> live gate &nbsp;|&nbsp; <b>12 months:</b> abort down, measured.</p>
+  <p style="margin-bottom:0">Full brief (9 slides): <a href="/ground-gate/sargus-brief.html">the 9-slide brief, as a web page</a> (the exact PDF is downloadable from that page) &nbsp;&middot;&nbsp; Contact: <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#109;&#111;&#110;&#115;&#116;&#101;&#114;&#115;&#105;&#110;&#107;&#46;&#98;&#117;&#115;&#105;&#110;&#101;&#115;&#115;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#109;&#111;&#110;&#115;&#116;&#101;&#114;&#115;&#105;&#110;&#107;&#46;&#98;&#117;&#115;&#105;&#110;&#101;&#115;&#115;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></p></div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <h2 data-reveal>Live clocks.</h2>
+  <p data-reveal class="lede">What is open, and when it closes. Counted down live, in your browser.</p>
+  <div class="clocks" data-reveal="stagger">
+    <div class="clock ds-card"><div class="nm">Meta VR Start &mdash; entry lock</div><div class="dt">Nov 18, 2026 &middot; already entered</div><div class="cd" data-deadline="2026-11-18T23:59:00-06:00">&mdash;</div></div>
+    <div class="clock ds-card"><div class="nm">Marine Corps info session</div><div class="dt">Nov 19, 2026 &middot; 1:00 PM ET</div><div class="cd" data-deadline="2026-11-19T13:00:00-05:00">&mdash;</div></div>
+    <div class="clock ds-card"><div class="nm">SDA RMWT</div><div class="dt">Nov 23, 2026</div><div class="cd" data-deadline="2026-11-23T23:59:00-06:00">&mdash;</div></div>
+    <div class="clock ds-card"><div class="nm">xTech Live at CES</div><div class="dt">Nov 24, 2026</div><div class="cd" data-deadline="2026-11-24T23:59:00-06:00">&mdash;</div></div>
+    <div class="clock ds-card"><div class="nm">DV008 decision point</div><div class="dt">Nov 25, 2026 &middot; 12:00 PM ET</div><div class="cd" data-deadline="2026-11-25T12:00:00-05:00">&mdash;</div></div>
+    <div class="clock ds-card"><div class="nm">Homiens</div><div class="dt">Nov 27, 2026</div><div class="cd" data-deadline="2026-11-27T23:59:00-06:00">&mdash;</div></div>
+    <div class="clock ds-card"><div class="nm">xTech semifinalists</div><div class="dt">Jan 5, 2027</div><div class="cd" data-deadline="2027-01-05T23:59:00-06:00">&mdash;</div></div>
+    <div class="clock ds-card"><div class="nm">Marine Corps Wargaming</div><div class="dt">Mar 1, 2027 &middot; 11:59 PM ET</div><div class="cd" data-deadline="2027-03-01T23:59:00-05:00">&mdash;</div></div>
+    <div class="clock ds-card"><div class="nm">SAM.gov renewal</div><div class="dt">Sep 8, 2027</div><div class="cd" data-deadline="2027-09-08T23:59:00-05:00">&mdash;</div></div>
+  </div>
+</div></section>
+
+<section class="dark" style="padding-top:0"><div class="wrap">
+  <h2 data-reveal>The whole site, <span class="cy">open</span>.</h2>
+  <p data-reveal class="lede">No gate. No pass. Everything below is live and linked &mdash; the dossier, the engine, the record, the corpus, the boards, the observatory.</p>
+  <div class="navgrid ds-linkgrid" data-reveal="stagger">
+    <a class="navcell ds-card" href="/vault/"><div class="t">The Vault</div><div class="d">The open dossier. The figures recompute in your browser from the published data. 216 PASS / 0 FAIL.</div></a>
+    <a class="navcell ds-card" href="/djinn/"><div class="t">The Djinn</div><div class="d">The retrieval mind. Ask it anything in the record &mdash; every answer carries its source and its SHA-256.</div></a>
+    <a class="navcell ds-card" href="/organism/"><div class="t">The Organism</div><div class="d">The living site, as it stands right now.</div></a>
+    <a class="navcell ds-card" href="/app/"><div class="t">The App</div><div class="d">The app edition of the organism.</div></a>
+    <a class="navcell ds-card" href="/record/"><div class="t">The Record</div><div class="d">The register mirror &mdash; 926 rows, hash-chained, tip 4ad19dec&hellip;</div></a>
+    <a class="navcell ds-card" href="/index/"><div class="t">The Total Index</div><div class="d">Every file in the house, indexed and searchable.</div></a>
+    <a class="navcell ds-card" href="/corpus/"><div class="t">The Corpus</div><div class="d">The admitted corpus &mdash; every entry, with its source.</div></a>
+    <a class="navcell ds-card" href="/yeti/"><div class="t">Yeti</div><div class="d">The snapshot &mdash; the house, stated plainly.</div></a>
+    <a class="navcell ds-card" href="/boards/"><div class="t">Working Boards</div><div class="d">DIU status, monetization derivation and odds, position examination, data biography &mdash; generated from the record.</div></a>
+    <a class="navcell ds-card" href="/kimberling/"><div class="t">The Kimberling Observatory</div><div class="d">29,991 targets, 29,965 hits. Two capped, not proved absent.</div></a>
+    <a class="navcell ds-card" href="/perspectives/"><div class="t">Perspectives</div><div class="d">The doctrine &mdash; every perspective, one core.</div></a>
+    <a class="navcell ds-card" href="/data/"><div class="t">Data Drops</div><div class="d">The seven published drops, with SHA-256 certificates.</div></a>
+  </div>
+  <div style="height:26px"></div>
+  <p data-reveal class="lede" style="margin-bottom:14px">The frontier, in the order it was cut:</p>
+  <p class="frontier" style="font-size:var(--step-0);line-height:2.1;color:var(--fg-2);margin:0">
+    <a href="/stage/">The Demo Stage</a> &middot; <a href="/seraphim/">Seraphim &mdash; the full map</a> &middot; <a href="/value/">Value, Measured</a> &middot; <a href="/fidelity/">The Measured Mind</a> &middot; <a href="/kimberling/">The Kimberling Observatory</a> &middot; <a href="/kimberling/walks/">Every Walk</a> &middot; <a href="/crossings/">The Crossings</a> &middot; <a href="/decoder/">The Decoder Bench</a> &middot; <a href="/census/">The GENESIS Census</a> &middot; <a href="/lattice/">My Lattice on Earth</a>
+  </p>
+  <div style="height:26px"></div>
+  <p data-reveal class="lede" style="margin-bottom:0">Buyer access to the data drops still runs under the <a href="/pass/">Site-Entry NDA v1.0</a> &mdash; the instrument is a document now, not a wall. Everything else on this site is open.</p>
+</div></section>
+
+</main>
+
+<footer><div class="in">
+  <b>Monsters Ink LLC</b> &middot; Taylor Heller, Founder &middot; Bellevue, Nebraska<br>
+  Contact: <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#109;&#111;&#110;&#115;&#116;&#101;&#114;&#115;&#105;&#110;&#107;&#46;&#98;&#117;&#115;&#105;&#110;&#101;&#115;&#115;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#109;&#111;&#110;&#115;&#116;&#101;&#114;&#115;&#105;&#110;&#107;&#46;&#98;&#117;&#115;&#105;&#110;&#101;&#115;&#115;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a><br>
+  SAM.gov Active &middot; 8 patent applications filed &middot; 15 submissions &middot; 5 live &middot; 0 selected &middot; $0 contracted &mdash; printed plainly.<br>
+  RECORDED 2026-11-17 21:49 CT &middot; Register 926 rows &middot; tip 4ad19dec99c960d0 &middot; KRINO 36,499 cycles &middot; ledger 352 rows.
+</div></footer>
+
+<script>
+(function(){
+  function pad(n){return (n<10?"0":"")+n;}
+  function tick(){
+    var now=new Date();
+    document.querySelectorAll("[data-deadline]").forEach(function(el){
+      var t=new Date(el.getAttribute("data-deadline"));
+      var ms=t-now;
+      var card=el.closest(".clock");
+      if(ms<=0){el.innerHTML="CLOSED";if(card)card.setAttribute("data-state","closed");return;}
+      if(card)card.setAttribute("data-state",ms<7*86400000?"near":"open");
+      var d=Math.floor(ms/86400000), h=Math.floor(ms%86400000/3600000), m=Math.floor(ms%3600000/60000);
+      el.innerHTML=d+"d "+pad(h)+"h "+pad(m)+"m <small>left</small>";
+    });
+  }
+  tick(); setInterval(tick, 30000);
+  // pointer spotlight on cards (decorative; skipped for coarse pointers)
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+    document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".ds-card");if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");},{passive:true});
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{
+ "exported_at": "2026-10-23T17:24:28Z",
+ "exporter": "djinn_mind/engine.py via export_for_living_site.py",
+ "canon": 25,
+ "corpus": 5486,
+ "raw_bytes": 109516343,
+ "raw_sha256": "9632df00b9107aa9c1cf20749151cb993344408a2650e01496cdd2cfdc6db6c1",
+ "codec": "zstd",
+ "encoding": "base64",
+ "compressed_bytes": 30786292,
+ "slice_bytes": 3000000,
+ "chunk_size": 3000000,
+ "chunk_count": 11,
+ "chunks": [
+  {
+   "index": 0,
+   "name": "seed-0000.b64",
+   "bytes": 4000000,
+   "sha256": "6db9b9c941c40347c82a8072e309338edc8c4c970b436d858275af13cd3e7a54",
+   "slice_bytes": 3000000
+  },
+  {
+   "index": 1,
+   "name": "seed-0001.b64",
+   "bytes": 4000000,
+   "sha256": "e1683e33a3ee6b233ffeaebb7df471b688ecd5c84bda23db4baa489952d8fa22",
+   "slice_bytes": 3000000
+  },
+  {
+   "index": 2,
+   "name": "seed-0002.b64",
+   "bytes": 4000000,
+   "sha256": "b7f4286e79a975a05121630eb91ac41ff0b0e5c6a0562d567f5b95f21f3fa8d3",
+   "slice_bytes": 3000000
+  },
+  {
+   "index": 3,
+   "name": "seed-0003.b64",
+   "bytes": 4000000,
+   "sha256": "e11cb0ea6a980f7f072249b3681445dc93129b7aef3532c082e0fd3ef7f91911",
+   "slice_bytes": 3000000
+  },
+  {
+   "index": 4,
+   "name": "seed-0004.b64",
+   "bytes": 4000000,
+   "sha256": "5f7242c0f6d72ef3cf7c88286198f175ff4f02d95a730b074de5806b94db928e",
+   "slice_bytes": 3000000
+  },
+  {
+   "index": 5,
+   "name": "seed-0005.b64",
+   "bytes": 4000000,
+   "sha256": "c96789142b487660181ab10bdf080d3f22751122f085425277634702637cc5f3",
+   "slice_bytes": 3000000
+  },
+  {
+   "index": 6,
+   "name": "seed-0006.b64",
+   "bytes": 4000000,
+   "sha256": "8630d8d704f694c0f85a53248845cebfab68937a82bc55b09afce918b00e261b",
+   "slice_bytes": 3000000
+  },
+  {
+   "index": 7,
+   "name": "seed-0007.b64",
+   "bytes": 4000000,
+   "sha256": "d2ed1dc281111ac13b0cd17d9e49e4351179bc153fc117fe36f34bd491f85134",
+   "slice_bytes": 3000000
+  },
+  {
+   "index": 8,
+   "name": "seed-0008.b64",
+   "bytes": 4000000,
+   "sha256": "b70a0021ddd527f96784314545276768229e978fbc228f8ea770400b14170a96",
+   "slice_bytes": 3000000
+  },
+  {
+   "index": 9,
+   "name": "seed-0009.b64",
+   "bytes": 4000000,
+   "sha256": "ba1260824f47a6f15cccc760ec48b208ad00f0f5d836a7d27ab9f0372d680aa4",
+   "slice_bytes": 3000000
+  },
+  {
+   "index": 10,
+   "name": "seed-0010.b64",
+   "bytes": 1048392,
+   "sha256": "ab1ec7fd4eba671ab3349c2976bb2e82e500fe0371960b0a3d2a64e9905527b9",
+   "slice_bytes": 786292
+  }
+ ],
+ "site_base": "https://sequesteredyeti.art/djinn/seed/",
+ "engine_ledger": {
+  "rows": 78,
+  "tip": "6e0f2358a1f702d0",
+  "chain": {
+   "ok": true,
+   "rows": 78,
+   "tip": "6e0f2358a1f702d0"
+  }
+ }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Web of 48</title>
+<meta name="claude:search" content="A Halloween web-shooting toy. Drag your finger across a dark stage and 48 mirrored builders, the 48 symmetries of a cube, shoot silk inward that always meets at your fingertip, then sags, twangs and links into a symmetric three-dimensional web. One fixed lamp lights every thread with calculated highlights, casts exact shadows onto a glossy floor and mirrors the web in it. Iridescent orange one-pixel silk.">
+<style>
+/* VOICE: a dark stage, one lamp, silk that catches it.
+   IDEA: web-shooting from your fingertip, filmed like a macro shot of real silk.
+   PICTURE: the web, its shadow and its reflection on a glossy floor, full screen; nothing drawn over them.
+   COLOUR and TYPE: black stage, warm lamp pool, iridescent orange silk with white-hot glints; quiet system sans.
+   LAYOUT: canvas fills the screen; one slim strip below with the strand count and two buttons. */
+:root{--bar:#0b0705;--line:#2a1a10;--ink:#f6e7d8;--mute:#a98d76;--or:#ff7a1a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.stage{position:relative;overflow:hidden;background:#000}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.hint{position:absolute;left:0;right:0;top:42%;text-align:center;color:#c9a283;font-size:16px;pointer-events:none;transition:opacity .8s}
+.hint small{display:block;color:#7d6450;font-size:13px;margin-top:6px}
+.bar{background:var(--bar);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+.st{flex:1;font-size:13px;color:var(--mute)}.st b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+button{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#160d07;color:var(--ink);font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--or);background:#3a1d08;color:#fff}
+button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="c" role="img" aria-label="Silk strands shooting into 3D space from your finger"></canvas>
+    <div class="hint" id="hint">Drag to spin silk<small>48 mirrored builders shoot it to your pointer</small><small>Right-drag or Shift-drag to turn · two fingers on touch</small></div>
+  </div>
+  <div class="bar">
+    <div class="st"><b id="count">0</b> strands</div>
+    <button id="snd" aria-pressed="true">Sound</button>
+    <button id="turn" aria-pressed="true">Slow turn</button>
+    <button id="clear">Clear</button>
+  </div>
+</div>
+<script>
+{
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
+const glow=document.createElement('canvas'),gx=glow.getContext('2d');
+let W=0,H=0,DPR=1,F=1;
+function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h||(w===W&&h===H))return;W=w;H=h;DPR=Math.min(devicePixelRatio||1,3);
+  cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);glow.width=Math.ceil(w/4);glow.height=Math.ceil(h/4);F=Math.min(W*1.5,H*.95)}
+
+/* ---------- one constant lamp; every highlight, shadow and reflection is computed from it ---------- */
+const norm=v=>{const n=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/n,v[1]/n,v[2]/n]};
+const L=norm([-.55,.8,-.35]);              // direction toward the lamp: upper left, slightly toward you
+const FLOOR=-1.25;                          // a glossy floor the web stands over
+const D=4.6;let yaw=.35,pitch=-.3,spinOn=true,time=0;
+
+/* camera: world -> screen, and screen -> world at a chosen depth */
+let cy,sy,cp,sp,camPos;
+function setCam(){cy=Math.cos(yaw);sy=Math.sin(yaw);cp=Math.cos(pitch);sp=Math.sin(pitch);
+  camPos=inv(0,0,-D)}                        // the eye, in world space
+function toCam(p){const x1=p[0]*cy+p[2]*sy,z1=-p[0]*sy+p[2]*cy,y1=p[1]*cp-z1*sp,z2=p[1]*sp+z1*cp;return[x1,y1,z2+D]}
+function inv(x1,y1,z2){const y=y1*cp+z2*sp,z1=-y1*sp+z2*cp;return[x1*cy-z1*sy,y,x1*sy+z1*cy]}
+function proj(p,o){const c=toCam(p);o[0]=W/2+c[0]*F/c[2];o[1]=H*.46-c[1]*F/c[2];o[2]=c[2];return o}
+function unproj(sx,sy_,zz){return inv((sx-W/2)*zz/F,-(sy_-H*.46)*zz/F,zz-D)}
+
+/* ---------- silk: nodes joined by strands that fly, land, sag and twang ---------- */
+let nodes=[],strands=[],shot=0;
+let MAXS=1150,ema=16;
+function addStrand(a,b,kind){const len=Math.hypot(b.p[0]-a.p[0],b.p[1]-a.p[1],b.p[2]-a.p[2]);if(len<.02)return;
+  strands.push({a,b,len,born:time,fly:Math.min(.32,.06+len*.16),kind,sag:.035+len*.05,ph:Math.random()*6.28,tw:.5+Math.random()*.5,fade:1});
+  if(strands.length>MAXS){for(let i=0;i<strands.length-MAXS;i++)strands[i].dying=true}}
+function node(p,kind){const n={p,kind,t:time};nodes.push(n);if(nodes.length>2400)nodes.shift();return n}
+
+/* 48 reflections: every way a cube can be turned or mirrored onto itself (3 axes in 6 orders x 8 sign flips).
+   Each burst picks one direction and all 48 mirror images of it build at once, every one converging on your fingertip. */
+const MIRRORS=[];
+for(const o of [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]])for(let s=0;s<8;s++)MIRRORS.push([o,[s&1?-1:1,s&2?-1:1,s&4?-1:1]]);
+const mirror=(v,[o,g])=>[v[o[0]]*g[0],v[o[1]]*g[1],v[o[2]]*g[2]];
+let finger=null,lastNode=null,acc=0,prevRing=null,step=0,fingerZ=D-.9;
+function fire(sx,sy_){
+  fingerZ=D-.9+Math.sin(time*1.7)*.25;const tip=node(unproj(sx,sy_,fingerZ),'tip');
+  if(lastNode&&time-lastNode.t<.5)addStrand(lastNode,tip,'trail');                    // the line your finger draws
+  if(step++%4===0){                                                                     // a burst: 48 builders, one meeting point
+    const r=.32+Math.random()*.5,u=norm([Math.random()+.15,Math.random()*.9+.05,Math.random()*.6+.02]).map(x=>x*r);
+    const ring=MIRRORS.map((M,k)=>{const d=mirror(u,M),a=node([tip.p[0]+d[0],tip.p[1]+d[1],tip.p[2]+d[2]],'anchor');
+      addStrand(a,tip,'shot');                                                          // shoots inward, landing on your finger
+      if(prevRing&&time-prevRing.t<.8)addStrand(prevRing.n[k],a,'link');               // each mirror image keeps its own thread as you drag
+      return a});
+    prevRing={n:ring,t:time}}
+  lastNode=tip;shot++}
+
+
+/* ---------- sound: every strand twangs as it lands, pitched by its length ---------- */
+let ac=null,bus=null,soundOn=true,lastTw=0;const ksCache=new Map();
+const SCALE=[0,3,5,7,10];                                     // minor pentatonic: any mix of notes stays in tune
+function unlock(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!ac){try{ac=new AC({latencyHint:'interactive'})}catch(e){return}
+    const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.attack.value=.003;comp.release.value=.25;
+    bus=ac.createGain();bus.gain.value=.75;const dry=ac.createGain();dry.gain.value=1;
+    const rev=ac.createConvolver(),sr=ac.sampleRate,n=Math.floor(sr*2.2),b=ac.createBuffer(2,n,sr);   // a dark hall
+    for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let lp=0;for(let i=0;i<n;i++){const t=i/n,k=.25+.7*t;lp=lp*k+(Math.random()*2-1)*(1-k);d[i]=lp*Math.pow(1-t,3)}}
+    rev.buffer=b;const wet=ac.createGain();wet.gain.value=.6;
+    bus.connect(dry);dry.connect(comp);bus.connect(rev);rev.connect(wet);wet.connect(comp);comp.connect(ac.destination)}
+  if(ac.state!=='running')ac.resume().catch(()=>{})}
+function ks(f){const id=f.toFixed(2);if(ksCache.has(id))return ksCache.get(id);       // a plucked string, rendered once per pitch
+  const sr=ac.sampleRate,n=Math.floor(sr*2.6),P=Math.max(2,Math.round(sr/f)),buf=ac.createBuffer(1,n,sr),d=buf.getChannelData(0),line=new Float32Array(P);
+  let lp=0;for(let i=0;i<P;i++){lp=lp*.6+(Math.random()*2-1)*.4;line[i]=lp}                       // a soft finger, not a pick: the pluck starts mellow
+  let lp2=0;for(let i=0;i<P;i++){lp2=lp2*.5+line[i]*.5;line[i]=lp2}let idx=0,pk=0;
+  for(let i=0;i<n;i++){const j=idx+1===P?0:idx+1;d[i]=line[idx];line[idx]=.9982*.5*(line[idx]+line[j]);idx=j;pk=Math.max(pk,Math.abs(d[i]))}
+  const fade=Math.floor(sr*.05);for(let i=0;i<fade;i++)d[n-1-i]*=i/fade;for(let i=0;i<n;i++)d[i]/=pk||1;
+  const o={buf,rate:f*P/sr};ksCache.set(id,o);return o}
+function noteFor(len){const k=Math.max(0,Math.min(14,Math.round(14-len*9)));return 146.83*Math.pow(2,Math.floor(k/5)+SCALE[k%5]/12)}   // harp register: D3 up to about A5   // short strands sing high, long ones low
+function twang(list){if(!soundOn||!ac||ac.state!=='running'||!list.length||time-lastTw<.045)return;lastTw=time;
+  const seen=new Set();let played=0;
+  for(const s of list){if(played>=2)break;const f=noteFor(s.len);if(seen.has(f))continue;seen.add(f);played++;
+    const k=ks(f),src=ac.createBufferSource(),g=ac.createGain(),pan=ac.createStereoPanner?ac.createStereoPanner():null,o=[0,0,0];
+    proj(s.b.p,o);src.buffer=k.buf;src.playbackRate.value=k.rate;
+    const t=ac.currentTime,amp=(s.kind==='shot'?.26:.16),lp=ac.createBiquadFilter();
+    lp.type='lowpass';lp.Q.value=.4;lp.frequency.setValueAtTime(Math.min(f*6,2600),t);lp.frequency.exponentialRampToValueAtTime(Math.min(f*2.5,1200),t+1.2);   // warm, and warmer as it rings
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(amp,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+2.5);src.connect(lp);lp.connect(g);   // no click at the start
+    const body=ac.createOscillator(),bg=ac.createGain();body.frequency.value=f;bg.gain.setValueAtTime(.0001,t);bg.gain.linearRampToValueAtTime(amp*.18,t+.02);bg.gain.exponentialRampToValueAtTime(.0001,t+1.8);
+    body.connect(bg);bg.connect(bus);body.start(t);body.stop(t+1.85);   // a quiet pure tone under it: the harp's round body
+    if(pan){pan.pan.value=Math.max(-.8,Math.min(.8,(o[0]/W-.5)*1.6));g.connect(pan);pan.connect(bus)}else g.connect(bus);
+    src.start(t);src.stop(t+2.6)}}
+
+/* ---------- shading ---------- */
+function shade(T,P){                         // Kajiya-Kay thread shading with a thin-film tint
+  const V=norm([camPos[0]-P[0],camPos[1]-P[1],camPos[2]-P[2]]),Hh=norm([L[0]+V[0],L[1]+V[1],L[2]+V[2]]);
+  const tl=T[0]*L[0]+T[1]*L[1]+T[2]*L[2],th=T[0]*Hh[0]+T[1]*Hh[1]+T[2]*Hh[2];
+  const dif=Math.sqrt(Math.max(0,1-tl*tl)),spec=Math.pow(Math.sqrt(Math.max(0,1-th*th)),90),u=(th*.5+.5);
+  const film=[255,120+80*Math.cos(u*9),25+45*Math.max(0,Math.cos(u*9+2.4))];                // amber to gold, a breath of rose
+  return[film[0]*(.08+.42*dif)+255*spec,film[1]*(.08+.42*dif)+235*spec,film[2]*(.08+.42*dif)+210*spec,spec]}
+
+const pts=new Array(13).fill(0).map(()=>[0,0,0]),scr=new Array(13).fill(0).map(()=>[0,0,0]);
+function samples(s){const a=s.a.p,b=s.b.p,age=time-s.born,pr=Math.min(1,age/s.fly),N=s.len<.3?4:s.len<.8?8:12;
+  const land=Math.max(0,age-s.fly),settle=1-Math.exp(-land*6),tw=Math.exp(-land*3.2)*Math.sin(land*26+s.ph)*.6*s.tw;
+  const sw=Math.sin(time*1.3+a[0]*2+b[2]*1.7)*.008*s.len;
+  for(let i=0;i<=N;i++){const t=i/N*pr,bell=4*t*(1-t)/(pr*pr||1)*(pr>=1?1:0);
+    const sg=(s.sag*settle+s.sag*tw)*bell;pts[i][0]=a[0]+(b[0]-a[0])*t+sw*bell;pts[i][1]=a[1]+(b[1]-a[1])*t-sg;pts[i][2]=a[2]+(b[2]-a[2])*t+sw*bell*.6}
+  return N}
+
+function frame(now){requestAnimationFrame(frame);size();const dt=Math.min(.05,(now-(frame.l||now))/1000);frame.l=now;time+=dt;
+  ema=ema*.95+dt*1000*.05;if(ema>24&&MAXS>450)MAXS-=10;else if(ema<17&&MAXS<1150)MAXS+=2;      // keep it smooth on slower machines: fewer strands, not fewer frames
+  const landed=[];for(const s of strands)if(!s.rang&&time-s.born>=s.fly){s.rang=true;if(s.kind!=='trail'&&!s.dying)landed.push(s)}twang(landed);
+  if(spinOn&&!two)yaw+=dt*.12*Math.sin(time*.18+.4);setCam();
+  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation='source-over';ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  // the floor: lit by the same lamp, brightest under it, fading into the dark
+  const o=[0,0,0],c0=proj([-L[0]*.6,FLOOR,-L[2]*.6],[0,0,0]);
+  ctx.save();ctx.beginPath();const fc=Array.from({length:64},(_,i)=>{const a=i/64*6.2832;return proj([Math.cos(a)*3.6,FLOOR,Math.sin(a)*3.6],[0,0,0])});  // a round floor that never reaches behind the eye
+  if(fc.every(q=>q[2]>.1)){fc.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();
+    const g=ctx.createRadialGradient(c0[0],c0[1],0,c0[0],c0[1],Math.min(W,H)*.75);g.addColorStop(0,'#3a1c0b');g.addColorStop(.45,'#160904');g.addColorStop(1,'#000');ctx.fillStyle=g;ctx.fill()}
+  ctx.restore();
+  gx.setTransform(1,0,0,1,0,0);gx.globalCompositeOperation='source-over';gx.fillStyle='#000';gx.fillRect(0,0,glow.width,glow.height);gx.setTransform(.25,0,0,.25,0,0);gx.globalCompositeOperation='lighter';
+  const px=Math.max(1/DPR,.75);                                                                // about one device pixel, never fainter than 3/4 of a CSS pixel
+  let live=0;
+  // pass 1: exact shadows on the floor, softer the higher the thread hangs; pass 2: the floor's mirror image
+  for(const s of strands){if(s.dying){s.fade-=dt*1.5;if(s.fade<=0)continue}const N=samples(s);
+    ctx.beginPath();let hsum=0;for(let i=0;i<=N;i++){const P=pts[i],k=(P[1]-FLOOR)/L[1];hsum+=k;proj([P[0]-L[0]*k,FLOOR,P[2]-L[2]*k],o);i?ctx.lineTo(o[0],o[1]):ctx.moveTo(o[0],o[1])}
+    const h=hsum/(N+1);ctx.strokeStyle=`rgba(0,0,0,${Math.min(.75,.9/(1+h*.9))*s.fade})`;ctx.lineWidth=px+h*.9;ctx.stroke();
+    ctx.beginPath();for(let i=0;i<=N;i++){const P=pts[i];proj([P[0],2*FLOOR-P[1],P[2]],o);i?ctx.lineTo(o[0],o[1]):ctx.moveTo(o[0],o[1])}
+    ctx.strokeStyle=`rgba(255,120,40,${.10*s.fade/(1+h*.6)})`;ctx.lineWidth=px;ctx.stroke()}
+  // pass 3: the silk itself, one device pixel wide, every segment lit by the lamp
+  ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+  for(const s of strands){if(s.fade<=0)continue;live++;const N=samples(s);for(let i=0;i<=N;i++)proj(pts[i],scr[i]);
+    for(let i=1;i<=N;i++){const A=pts[i-1],B=pts[i],T=norm([B[0]-A[0],B[1]-A[1],B[2]-A[2]]),[r,g,b,spc]=shade(T,B);
+      const depth=(scr[i][2]+scr[i-1][2])/2,fog=Math.min(1,4.2/depth)**2*s.fade*(s.kind==='shot'?.72:1),wpx=F*.0035/depth;
+      ctx.strokeStyle=`rgb(${Math.min(255,r*fog)|0},${Math.min(255,g*fog)|0},${Math.min(255,b*fog)|0})`;ctx.lineWidth=Math.max(px,Math.min(wpx,2.2));
+      ctx.beginPath();ctx.moveTo(scr[i-1][0],scr[i-1][1]);ctx.lineTo(scr[i][0],scr[i][1]);ctx.stroke();
+      if(wpx>1.4){const dx=scr[i][0]-scr[i-1][0],dy=scr[i][1]-scr[i-1][1],l=Math.hypot(dx,dy)||1,nx=-dy/l*wpx*.55,ny=dx/l*wpx*.55,tw=Math.sin(i*1.9+s.ph);  // near threads show their twisted fibres
+        ctx.strokeStyle=`rgba(${r*fog*.5|0},${g*fog*.5|0},${b*fog*.5|0},1)`;ctx.lineWidth=px;ctx.beginPath();ctx.moveTo(scr[i-1][0]+nx*tw,scr[i-1][1]+ny*tw);ctx.lineTo(scr[i][0]-nx*tw,scr[i][1]-ny*tw);ctx.stroke()}
+      if(spc>.35){gx.strokeStyle=`rgba(255,200,140,${(spc-.35)*fog*.4})`;gx.lineWidth=3;gx.beginPath();gx.moveTo(scr[i-1][0],scr[i-1][1]);gx.lineTo(scr[i][0],scr[i][1]);gx.stroke()}}}
+  strands=strands.filter(s=>s.fade>0);
+  // anchor beads where silk is cemented
+  const held=new Set();for(const s of strands){held.add(s.a);held.add(s.b)}
+  for(const n of nodes){if(n.kind!=='anchor'||!held.has(n))continue;proj(n.p,o);const r=Math.max(px,F*.006/o[2]);const[cr,cg,cb]=shade(norm([1,0,0]),n.p);ctx.fillStyle=`rgba(${Math.min(255,cr*1.4)|0},${Math.min(255,cg*1.4)|0},${Math.min(255,cb*1.2)|0},.9)`;ctx.beginPath();ctx.arc(o[0],o[1],r,0,6.283);ctx.fill()}
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=.8;ctx.drawImage(glow,0,0,cv.width,cv.height);ctx.globalAlpha=1;ctx.setTransform(DPR,0,0,DPR,0,0);
+  if(finger){const g=ctx.createRadialGradient(finger.x,finger.y,0,finger.x,finger.y,26);g.addColorStop(0,'rgba(255,190,120,.55)');g.addColorStop(1,'rgba(255,90,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(finger.x,finger.y,26,0,6.283);ctx.fill()}
+  ctx.globalCompositeOperation='source-over';
+  document.getElementById('count').textContent=live;
+}
+
+/* ---------- input: one finger shoots, two fingers turn ---------- */
+const hint=document.getElementById('hint'),touches=new Map();let two=null;
+cv.addEventListener('pointerdown',e=>{unlock();cv.setPointerCapture(e.pointerId);const r=cv.getBoundingClientRect();touches.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});hint.style.opacity=0;
+  if(touches.size===2){finger=null;const v=[...touches.values()];two={x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2}}
+  else if(touches.size===1){if(e.button===2||e.shiftKey){two={x:e.clientX-r.left,y:e.clientY-r.top};return}finger={x:e.clientX-r.left,y:e.clientY-r.top};acc=0;lastNode=null;fire(finger.x,finger.y)}});
+cv.addEventListener('pointermove',e=>{if(!touches.has(e.pointerId))return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;touches.set(e.pointerId,{x,y});
+  if(two){const v=[...touches.values()],mx=touches.size>1?(v[0].x+v[1].x)/2:x,my=touches.size>1?(v[0].y+v[1].y)/2:y;yaw+=(mx-two.x)*.008;pitch=Math.max(-1.1,Math.min(.15,pitch+(my-two.y)*.006));two={x:mx,y:my};return}
+  if(finger){acc+=Math.hypot(x-finger.x,y-finger.y);finger.x=x;finger.y=y;
+    if(lastNode)lastNode.p=unproj(x,y,fingerZ);                                        // the meeting point rides under your finger
+    while(acc>16){acc-=16;fire(x,y)}}});
+const end=e=>{touches.delete(e.pointerId);if(touches.size<2)two=null;if(!touches.size)finger=null};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('contextmenu',e=>e.preventDefault());
+const sb=document.getElementById('snd');sb.onclick=()=>{soundOn=!soundOn;sb.setAttribute('aria-pressed',soundOn);if(soundOn)unlock()};
+const tb=document.getElementById('turn');tb.onclick=()=>{spinOn=!spinOn;tb.setAttribute('aria-pressed',spinOn)};
+document.getElementById('clear').onclick=()=>{for(const s of strands)s.dying=true;nodes=[];lastNode=null;prevRing=null;step=0};
+new ResizeObserver(size).observe(stage);size();setCam();requestAnimationFrame(frame);
+window.__fire=(x,y)=>fire(x,y);
+}
+</script>
+</body>
+</html>

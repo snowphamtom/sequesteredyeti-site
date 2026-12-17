@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Games · Sequestered Yeti</title>
+<meta name="description" content="Four small games that run in the browser: Cube 48 · Horizon, Pool, Sound Garden 48×48 and Web of 48.">
+<link rel="stylesheet" href="/assets/ds/tokens.css">
+<link rel="stylesheet" href="/assets/ds/type.css">
+<link rel="stylesheet" href="/assets/ds/motion.css">
+<link rel="stylesheet" href="/assets/ds/components.css">
+<link rel="stylesheet" href="/assets/ds/bar.css">
+<style>
+body{margin:0;background:var(--ink-0,#0b0f18);color:var(--paper,#f4efe8)}
+main{max-width:1040px;margin:0 auto;padding:calc(var(--ds-bar-h,64px) + 40px) 20px 64px}
+h1{margin:0 0 6px;font-size:var(--step-4,2.4rem);line-height:1.1}
+.lede{margin:0 0 32px;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.grid a{display:block;color:inherit;text-decoration:none;border:1px solid var(--line,#ffffff1f);border-radius:14px;overflow:hidden;background:#ffffff08;transition:border-color .2s}
+.grid a:hover,.grid a:focus-visible{border-color:#f0b35a}
+.grid img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.grid div{padding:12px 14px 14px}
+.grid b{display:block;font-size:1.05rem}
+.grid span{opacity:.72;font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="ds-bar"><a class="ds-mark" href="/" data-vt="site-title">Sequestered Yeti</a>
+<nav aria-label="Primary" data-vt="site-nav"><a href="/#systems">Systems</a><a href="/#play">Play</a><a href="/games/" aria-current="page">Games</a></nav></div>
+<main>
+<h1>Games</h1>
+<p class="lede">Small pieces that run in your browser. Nothing to install.</p>
+<ul class="grid">
+<li><a href="cube48/"><img src="/assets/img/games-cube48-640.webp" width="640" height="360" alt="Sunset over open ocean, seen from a fixed point"><div><b>Cube 48 · Horizon</b><span>One whole day over the open ocean, from a single fixed point.</span></div></a></li>
+<li><a href="pool/"><img src="/assets/img/games-pool-640.webp" width="640" height="360" alt="Rippling light around a spinning gyroscope" loading="lazy"><div><b>Pool</b><span>Ripple the water, drag the light, flick the gyroscope.</span></div></a></li>
+<li><a href="sound-garden/"><img src="/assets/img/games-sound-garden-640.webp" width="640" height="360" alt="A small musical garden of animals and water" loading="lazy"><div><b>Sound Garden 48×48</b><span>Drag the animals into the water to make soft music.</span></div></a></li>
+<li><a href="web-of-48/"><img src="/assets/img/games-web-of-48-640.webp" width="640" height="360" alt="A glowing spider web" loading="lazy"><div><b>Web of 48</b><span>Spin a web strand by strand; each one plucks a harp note.</span></div></a></li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Living software</title>
+<link rel="stylesheet" href="/assets/ds/tokens.css">
+<link rel="stylesheet" href="/assets/ds/type.css">
+<link rel="stylesheet" href="/assets/ds/bar.css">
+<style>
+main{max-width:1040px;margin:0 auto;padding:calc(var(--ds-bar-h,64px) + 28px) 20px 48px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px}
+p{max-width:68ch}
+iframe{width:100%;height:min(70vh,640px);border:0;border-radius:8px;background:#0b0a10;margin:18px 0}
+ul{list-style:none;padding:0;display:grid;gap:8px}
+li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+li em{font-style:normal;opacity:.7;font-size:13px}
+@media(max-width:640px){li{grid-template-columns:1fr}}
+code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="ds-bar"><a class="ds-mark" href="/" data-vt="site-title">Sequestered Yeti</a><nav aria-label="Primary" data-vt="site-nav"><a href="/altyerr/">Altyerr</a></nav></div>
+<main>
+<h1>Living software S55</h1>
+<p>The admission gate below runs live in your browser on the same code you can download. Every tool is a single Python file with no dependencies. The two scanners only copy, skip any folder named private, and keep their outputs on your own disk.</p>
+<iframe src="gate.html" title="Origin admission gate, live"></iframe>
+<h2>Downloads</h2>
+<ul>
+<li><a href="living-software-s55.zip" download>living-software-s55.zip</a><span>Everything below in one archive</span><em>24,354 bytes</em></li>
+<li><a href="living_ecosystem.py" download>living_ecosystem.py</a><span>Progressive frequency cycle with residual admission gate and sha256 ledger</span><em>2,059 bytes</em></li>
+<li><a href="chioni_omega.py" download>chioni_omega.py</a><span>Chioni OMEGA measured world engine</span><em>7,485 bytes</em></li>
+<li><a href="omega_swarm.py" download>omega_swarm.py</a><span>Seven verifier genomes and an adversary, unanimous judge</span><em>5,652 bytes</em></li>
+<li><a href="claude_push_live.py" download>claude_push_live.py</a><span>Gated push that never forces and never drops a live line</span><em>8,027 bytes</em></li>
+<li><a href="ENTIRE_SOFTWARE.py" download>ENTIRE_SOFTWARE.py</a><span>Local scan and canonical merge. Copies only, never deletes</span><em>8,060 bytes</em></li>
+<li><a href="GATHER_CYCLE_ORGANIZE.py" download>GATHER_CYCLE_ORGANIZE.py</a><span>Gather, cycle to a fixed point, organize. Copies only</span><em>8,181 bytes</em></li>
+<li><a href="gate.html" download>gate.html</a><span>Origin to admission gate to live, running in your browser</span><em>9,466 bytes</em></li>
+<li><a href="SHA256SUMS" download>SHA256SUMS</a><span>Checksums for every file</span><em>663 bytes</em></li>
+<li><a href="README.md" download>README.md</a><span>How to run and check each tool</span><em>1,441 bytes</em></li>
+</ul>
+<p>Check a download with <code>sha256sum -c SHA256SUMS</code>. Each tool's self-check is listed in README.md.</p>
+</main>
+</body>
+</html>

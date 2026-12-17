@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Particle Obstruction Flow</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  body {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color: #e8e8e8;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  #stage { position: fixed; inset: 0; touch-action: none; cursor: grab; }
+  #stage.dragging { cursor: grabbing; }
+  #stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+  .hud {
+    position: fixed; top: max(14px, env(safe-area-inset-top, 0px)); left: 16px;
+    z-index: 5; pointer-events: none; user-select: none;
+    font-size: 11px; letter-spacing: .14em; line-height: 1.7;
+    color: rgba(255,255,255,.5); text-transform: uppercase;
+    text-shadow: 0 1px 8px #000;
+  }
+  .hud b { color: rgba(255,255,255,.72); font-weight: 600; }
+  .hud .dim { color: rgba(255,255,255,.3); }
+
+  #hint {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(86px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    z-index: 5; pointer-events: none; user-select: none; white-space: nowrap;
+    font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    color: rgba(255,255,255,.85);
+    background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.22);
+    border-radius: 999px; padding: 9px 16px;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    transition: opacity .8s ease;
+  }
+  #hint.gone { opacity: 0; }
+
+  #panelBtn {
+    position: fixed; right: 16px;
+    bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    z-index: 7; width: 44px; height: 44px; border-radius: 50%;
+    font: inherit; font-size: 16px; letter-spacing: 2px;
+    color: rgba(255,255,255,.8); background: rgba(8,8,8,.5);
+    border: 1px solid rgba(255,255,255,.22); cursor: pointer; opacity: .55;
+  }
+  #panelBtn:active { opacity: 1; }
+  #panel {
+    position: fixed; right: 16px;
+    bottom: calc(70px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    z-index: 7; display: none; align-items: center; gap: 14px;
+    max-width: calc(100vw - 32px); flex-wrap: wrap; justify-content: center;
+    background: rgba(8,8,8,.68); border: 1px solid rgba(255,255,255,.16);
+    border-radius: 16px; padding: 6px 14px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  #panel.open { display: flex; }
+  .ctl { display: flex; align-items: center; gap: 9px; min-height: 44px; }
+  .ctl label {
+    font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+    color: rgba(255,255,255,.55); user-select: none;
+  }
+  .ctl output { font-size: 11px; color: #fff; min-width: 38px; }
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 124px; height: 44px; background: transparent; margin: 0; cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 2px; background: rgba(255,255,255,.35); border-radius: 2px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #fff; border: none; margin-top: -10px;
+    box-shadow: 0 0 10px rgba(255,255,255,.55);
+  }
+  input[type="range"]::-moz-range-track { height: 2px; background: rgba(255,255,255,.35); }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 50%; background: #fff; border: none;
+  }
+  #panel button {
+    min-height: 44px; min-width: 44px; padding: 6px 14px;
+    font: inherit; font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+    color: rgba(255,255,255,.85); background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.22); border-radius: 999px; cursor: pointer;
+  }
+  #panel button:active { background: rgba(255,255,255,.2); }
+  #perf {
+    position: fixed; left: 16px;
+    bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    z-index: 7; display: none; pointer-events: none; user-select: none;
+    font-size: 10px; letter-spacing: .1em; line-height: 1.7; white-space: pre;
+    color: rgba(255,255,255,.75); background: rgba(0,0,0,.62);
+    padding: 7px 10px; border-radius: 10px;
+  }
+  @media (max-width: 560px) {
+    .hud { font-size: 10px; }
+    #hint {
+      bottom: calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      font-size: 10px; letter-spacing: .12em; max-width: calc(100vw - 24px);
+      white-space: normal; text-align: center;
+    }
+    input[type="range"] { width: 120px; }
+  }
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Particle obstruction flow. Drag the solid sphere left and right; grains of sand stream past it toward the vanishing point under one fixed light, leaving a residual wake and trail.">
+  <canvas id="trailSwath"></canvas>
+  <canvas id="trailRim"></canvas>
+  <canvas id="flow"></canvas>
+</div>
+
+<div class="hud" aria-hidden="true">
+  <div><b>Particle Obstruction</b> <span class="dim">★ residual</span></div>
+  <div class="dim">one light · fixed · SW front above</div>
+</div>
+
+<div id="hint">Drag the sphere — left · right · anywhere</div>
+<div id="perf" aria-hidden="true"></div>
+
+<button id="panelBtn" type="button" aria-label="Controls" aria-expanded="false">···</button>
+<div id="panel">
+  <div class="ctl">
+    <label for="speed">Flow</label>
+    <input id="speed" type="range" min="0.4" max="1.8" step="0.05" value="1" aria-label="Flow speed">
+    <output id="speedOut">1.00×</output>
+  </div>
+  <button id="clear" type="button">Clear trail</button>
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var stage = document.getElementById("stage");
+  var canvas = document.getElementById("flow");
+  var ctx = canvas.getContext("2d");
+  var swathCanvas = document.getElementById("trailSwath");
+  var rimCanvas = document.getElementById("trailRim");
+  var swathCtx = swathCanvas.getContext("2d");
+  var rimCtx = rimCanvas.getContext("2d");
+  var hint = document.getElementById("hint");
+  var perfEl = document.getElementById("perf");
+  var speedInput = document.getElementById("speed");
+  var speedOut = document.getElementById("speedOut");
+  var PERF = /[?&]perf=1/.test(window.location.search);
+  if (PERF) perfEl.style.display = "block";
+  var REDUCED = !!(window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  var W = 0, H = 0, DPR = 1;
+
+  /* ================================================================
+     SWARM BRIEF CONSTANTS. [M] measured from reference GIF ·
+     [C] configured target · [D] derived. Geometry/density/brightness
+     are [M]; every speed/decay is [C] (the GIF has no translation).
+
+     World: X right, Y along ground toward viewer (down-screen),
+     Z up. Camera orthographic, squash s = 0.66:
+       screen(dx,dy) of (x,y,z): dx = x, dy = s·y − c·z, c = 0.7513
+       V = (0, c, s) view direction surface→camera.        [D]
+
+     THE SOLID IS A SPHERE radius r resting on the grain plane:
+     centre (0,0,r) over its contact point (the anchor dome.x/y),
+     so the silhouette is a full circle radius r whose screen
+     centre sits c·r above the contact — top −1.751r, bottom
+     +0.249r relative to contact. No squash, no cut at the plane.
+
+     ONE CONSTANT LIGHT, directional, fixed forever — dragging the
+     sphere does not move it, flow speed does not dim it:
+       L = normalize(−0.48, 0.62, 0.78)
+         = (−0.4340, 0.5606, 0.7053)   SW, front, above   [C to M:
+           bright crescent SW rim, dark lobe cast NE]
+       elevation 44.9°, azimuth 37.7° W of front.
+       H = normalize(L+V) = (−0.2234, 0.6753, 0.7028)    [D]
+
+     ONE SHADING EQUATION (sphere, grains, pile, trail — same law):
+       I = ρ·[A_amb·(0.5+0.5·n_z)·ao + vis·max(n·L,0)]
+         + vis·[k_s·pow(max(n·H,0),p) + k_r·F(n)·max(n·L,0)]
+       F(n) = 0.04 + 0.96·(1−max(n·V,0))^5
+     Worked: sphere top I=0.0682 (gray 17), highlight n=H I=0.2089
+     (gray 53) at (−0.223r,−0.082r) from centre, W rim I=0.2071,
+     SW rim I=0.0926, NE rim I=0.0048, flat grain
+     I=0.6603, facet glint n=H I=1.4662, shadowed flat grain 0.0820.
+     ================================================================ */
+  var S = 0.66;                                    // squash [M code]
+  var C = Math.sqrt(1 - S * S);                    // 0.7513
+  var INV_S = 1 / S;
+  var L = (function () {                           // the one light
+    var m = Math.hypot(-0.48, 0.62, 0.78);
+    return { x: -0.48 / m, y: 0.62 / m, z: 0.78 / m };
+  })();                                            // (−0.4340, 0.5606, 0.7053)
+  var V = { x: 0, y: C, z: S };                    // view
+  var HV = (function () {                          // half-vector [D]
+    var hx = L.x + V.x, hy = L.y + V.y, hz = L.z + V.z;
+    var m = Math.hypot(hx, hy, hz);
+    return { x: hx / m, y: hy / m, z: hz / m };
+  })();                                            // (−0.2234, 0.6753, 0.7028)
+  // Materials [C]: rho, A_amb, k_s, p, k_r
+  var MAT_SPHERE = { rho: 0.07, amb: 0.09, ks: 0.12, p: 72, kr: 0.40 };
+  var MAT_GRAIN = { rho: 0.82, amb: 0.10, ks: 0.60, p: 96, kr: 0 };
+
+  function shade(nx, ny, nz, mat, vis, ao) {
+    var ndl = nx * L.x + ny * L.y + nz * L.z;
+    if (ndl < 0) ndl = 0;
+    var ndh = nx * HV.x + ny * HV.y + nz * HV.z;
+    var spec = (ndh > 0.86) ? mat.ks * Math.pow(ndh, mat.p) : 0;
+    var rim = 0;
+    if (mat.kr > 0 && ndl > 0) {
+      var ndv = ny * V.y + nz * V.z;
+      if (ndv < 0) ndv = 0;
+      var f = 0.04 + 0.96 * Math.pow(1 - ndv, 5);
+      rim = mat.kr * f * ndl;
+    }
+    return mat.rho * (mat.amb * (0.5 + 0.5 * nz) * ao + vis * ndl) +
+           vis * (spec + rim);
+  }
+
+  // Cast shadow: exact projection of the sphere along L onto the
+  // grain plane. Ground ellipse semi-axes 1.4179r × 1.0000r; on
+  // screen (squash s) 1.2285r × 0.7618r, rotation −22.0°. Centre =
+  // sphere centre projected along −L: ground (0.6154r, −0.7949r)
+  // from contact, screen (+0.6154r, −0.5246r) — NE of contact,
+  // (+0.6154r, +0.2267r) from the sphere's screen centre. [D]
+  // Penumbra full width w_p = 2·(r/Lz)·tan(1.25°) = 0.0619r. [D/C]
+  var SH_A = 1.2285, SH_B = 0.7618, SH_ROT = -22.0 * Math.PI / 180;
+  var SH_CX = 0.6154, SH_CY = -0.5246;  // shadow centre rel. contact
+  var SH_COS = 0.9271, SH_SIN = -0.3749;  // major axis unit (cos, sin) of −22°
+  var PENUMBRA = 0.0619;                  // full width, units of r
+
+  // View attenuation (measured field falloff, NOT light falloff):
+  // F_view(y) = min(1.60, (0.15+0.85·exp(−3.595·y/H))/0.439),
+  // = 1 at y=0.30H, 1.60 cap top, 0.394 bottom. Exponent [M].
+  var FVIEW_LUT = new Float32Array(256);
+  (function () {
+    for (var i = 0; i < 256; i++) {
+      var f = (0.15 + 0.85 * Math.exp(-3.595 * (i / 255))) / 0.439;
+      FVIEW_LUT[i] = Math.min(1.60, f);
+    }
+  })();
+  function fView(y) {
+    var t = (y / H) * 255;
+    if (t < 0) t = 0; else if (t > 255) t = 255;
+    return FVIEW_LUT[t | 0];
+  }
+
+  // Flow field [M]: streamlines converge on vanishing point
+  // (0.996W, −0.108H); flow sign SW→NE toward VP [D from dark NE
+  // wedge + bright SW pile]. Screen speed ∝ 1/depth [C law].
+  var VP_FX = 0.996, VP_FY = -0.108;
+  var vpX = 0, vpY = 0;
+
+  var flowSpeed = REDUCED ? 0.45 : 1;
+  if (REDUCED) { speedInput.value = "0.45"; speedOut.textContent = "0.45×"; }
+  var paused = false;
+  var time = 0;
+  var frameNo = 0;
+
+  // ---- The solid: sphere radius r resting on the grain plane ----
+  // dome.x/y anchor the contact point under the sphere centre.
+  // Home contact (0.512W, 0.179H) [M]. Bounds x [0.55r, W−0.55r],
+  // y [0.16H, 0.62H] [C feel].
+  var dome = {
+    x: 0, y: 0, vx: 0, vy: 0,
+    tx: 0, ty: 0,                 // spring target
+    r: 64,
+    mode: "idle",                 // idle|drag|pending|summon|glide|settle|drift
+    anchorX: 0, anchorY: 0,
+    lastStampX: 0, lastStampY: 0,
+    reflections: 0
+  };
+  function domeHomeX() { return W * 0.512; }
+  function domeHomeY() { return H * 0.179; }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function smoothstep01(t) {
+    t = clamp(t, 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+  function clampTarget() {
+    dome.tx = clamp(dome.tx, dome.r * 0.55, W - dome.r * 0.55);
+    dome.ty = clamp(dome.ty, H * 0.16, H * 0.62);
+  }
+
+  // ---- Grains: SoA typed arrays, allocated once ----
+  var MAX = 28000;
+  var px = new Float32Array(MAX), py = new Float32Array(MAX);
+  var pvx = new Float32Array(MAX), pvy = new Float32Array(MAX);
+  var pSeed = new Float32Array(MAX);     // speed variance 0.75–1.25 [C]
+  var pFx = new Float32Array(MAX), pFy = new Float32Array(MAX); // facet tilt
+  var pH0 = new Float32Array(MAX);       // micro-relief height 0.5–1.5px
+  var pPhase = new Float32Array(MAX);    // flicker phase
+  var pBucket = new Uint8Array(MAX);
+  var dX = new Float32Array(MAX), dY = new Float32Array(MAX);
+  var dTX = new Float32Array(MAX), dTY = new Float32Array(MAX);
+  var drawXY = new Float32Array(MAX * 4);
+  var bucketCounts = new Uint16Array(8);
+  var bucketCursor = new Uint16Array(8);
+  var active = 0;
+  var spawnCounter = 0;
+
+  // Noise table: diffusion without per-grain Math.random [perf spec].
+  var NOISE = new Float32Array(4096);
+  (function () {
+    var seed = 22222;
+    for (var i = 0; i < 4096; i++) {
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      NOISE[i] = (seed / 0x40000000) - 1;
+    }
+  })();
+  function hash01(n) {
+    var s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+    return s - Math.floor(s);
+  }
+
+  function grainTarget() {
+    // Count verified exact: clamp(W·H/24, 1200, 28000) — 13,715 phone.
+    return Math.max(1200, Math.min(MAX, Math.round((W * H) / 24)));
+  }
+
+  function spawn(i, anywhere) {
+    spawnCounter++;
+    var h1 = hash01(spawnCounter * 3 + i);
+    var h2 = hash01(spawnCounter * 7 + i * 13);
+    var h3 = hash01(spawnCounter * 11 + i * 29);
+    if (anywhere) {
+      // Depth-weighted initial fill: acceptance ∝ F_view so the top
+      // field packs dense, foreground sparse [M occupancy ratio].
+      var x = 0, y = 0, tries = 0;
+      do {
+        x = Math.random() * W;
+        y = Math.random() * H;
+        tries++;
+      } while (tries < 6 && Math.random() > fView(y) / 1.60);
+      px[i] = x; py[i] = y;
+    } else if (Math.random() < 0.62) {
+      // Upstream: bottom edge (flow runs SW→NE toward VP).
+      px[i] = Math.random() * W * 0.92;
+      py[i] = H + 6 + Math.random() * 24;
+    } else {
+      // Upstream: left edge, full height (top-left streamlines run
+      // near-horizontal toward the VP [M streak axes]).
+      px[i] = -6 - Math.random() * 24;
+      py[i] = H * (0.02 + Math.random() * 0.98);
+    }
+    pvx[i] = 0; pvy[i] = 0;
+    pSeed[i] = 0.75 + h1 * 0.5;
+    var phi = h2 * Math.PI * 2;
+    pFx[i] = 0.55 * Math.cos(phi);
+    pFy[i] = 0.55 * Math.sin(phi);
+    pH0[i] = 0.5 + h3;
+    pPhase[i] = h1 * Math.PI * 2;
+  }
+
+  function seedAll() {
+    active = Math.round(grainTarget() * tierScale());
+    for (var i = 0; i < active; i++) spawn(i, true);
+  }
+
+  /* ================================================================
+     Sphere sprite: full circle, exact inverse-projection normals
+     (normal z runs negative on the underside — shaded, not cut),
+     shaded once per resize with the one equation; pile grains baked
+     in (light constant ⇒ pile invariant under translation).
+     Sprite bounds rel. sphere centre: x ∈ [−1.18r, 1.18r],
+     y ∈ [−1.04r, +1.52r] (circle ±r; contact at +0.751r; front
+     pile ring at +1.411r).
+     ================================================================ */
+  var sphereSprite = document.createElement("canvas");
+  var SPRITE_X = 1.18, SPRITE_TOP = 1.04, SPRITE_H = 2.56;
+
+  function shadowVis(x, y, h) {
+    // Per-grain visibility: ellipse-frame signed distance + penumbra
+    // smoothstep, height-corrected, ray-gated (a grain whose ray
+    // toward L misses the sphere cannot be shadowed).
+    var r = dome.r;
+    var qx = x + h * 0.6154 - dome.x - SH_CX * r;  // grain shadow pt
+    var qy = y - h * 0.5246 - dome.y - SH_CY * r;  // rel. shadow centre
+    var u = SH_COS * qx + SH_SIN * qy;       // into ellipse frame
+    var v = -SH_SIN * qx + SH_COS * qy;
+    var rho = Math.sqrt((u / (SH_A * r)) * (u / (SH_A * r)) +
+                        (v / (SH_B * r)) * (v / (SH_B * r)));
+    if (rho >= 1.15) return 1;
+    // Ray gate: ray from grain toward L must reach the sphere,
+    // whose centre is r above the contact point.
+    var gx = x - dome.x, gy = (y - dome.y) * INV_S, gz = h - r;
+    var B = gx * L.x + gy * L.y + gz * L.z;
+    var Cq = gx * gx + gy * gy + gz * gz - r * r;
+    var disc = B * B - Cq;
+    if (disc <= 0) return 1;
+    if (-B + Math.sqrt(disc) <= 0) return 1;  // intersection behind grain
+    var distC = Math.sqrt(qx * qx + qy * qy);
+    var d = distC * (1 - 1 / Math.max(rho, 0.001)); // signed, <0 inside
+    var half = PENUMBRA * r * 0.5;
+    return smoothstep01((d + half) / (2 * half));
+  }
+
+  function shadeSphereSprite() {
+    var r = dome.r;
+    var wpx = Math.max(2, Math.round(2 * SPRITE_X * r * DPR));
+    var hpx = Math.max(2, Math.round(SPRITE_H * r * DPR));
+    sphereSprite.width = wpx; sphereSprite.height = hpx;
+    var sctx = sphereSprite.getContext("2d");
+    var img = sctx.createImageData(wpx, hpx);
+    var data = img.data;
+    for (var j = 0; j < hpx; j++) {
+      var dy = (j + 0.5) / DPR - SPRITE_TOP * r;
+      for (var i = 0; i < wpx; i++) {
+        var dx = (i + 0.5) / DPR - SPRITE_X * r;
+        var rad = r * r - dx * dx - dy * dy;
+        var idx = (j * wpx + i) * 4;
+        if (rad < 0) { data[idx + 3] = 0; continue; }
+        var w = Math.sqrt(rad);
+        var wy = S * dy + C * w;
+        var wz = -C * dy + S * w;   // <0 on underside: still sphere
+        var I = shade(dx / r, wy / r, wz / r, MAT_SPHERE, 1, 1);
+        var g = Math.round(255 * clamp(I, 0, 1));
+        data[idx] = g; data[idx + 1] = g; data[idx + 2] = g;
+        data[idx + 3] = 255;
+      }
+    }
+    sctx.putImageData(img, 0, 0);
+
+    // Pile grains ring the contact footprint (centre +0.751r below
+    // sphere centre in sprite space), same equation, radial
+    // normals, per-grain shadow visibility. Bright SW, dark NE —
+    // from L. The back arc falls inside the silhouette: occluded
+    // by the sphere, skipped.
+    sctx.setTransform(DPR, 0, 0, DPR, SPRITE_X * r * DPR, SPRITE_TOP * r * DPR);
+    for (var q = 0; q < 760; q++) {
+      var a = hash01(q + 900) * Math.PI * 2;
+      // Ring at the footprint plus the front wedge under the
+      // underside, where sand mounds against the ball.
+      var rr = r * (0.52 + hash01(q + 1200) * 0.57);
+      var gx = Math.cos(a) * rr;
+      var gyC = Math.sin(a) * rr * S + hash01(q + 1500) * 3;
+      var gy = C * r + gyC;
+      if (gx * gx + gy * gy < 0.96 * r * r) continue; // behind sphere
+      var nx = Math.cos(a) * 0.55, ny = Math.sin(a) * 0.55, nz = 1;
+      var nm = Math.hypot(nx, ny, nz);
+      var vis = shadowVis(dome.x + gx, dome.y + gyC, 1);
+      var I2 = shade(nx / nm, ny / nm, nz / nm, MAT_GRAIN, vis, 1);
+      var alpha = clamp(I2 * fView(dome.y + gyC) *
+        (0.35 + 0.65 * (rr / r)), 0.02, 0.95);
+      sctx.fillStyle = "rgba(255,255,255," + alpha.toFixed(3) + ")";
+      sctx.fillRect(gx, gy, 1.6, 1.6);
+    }
+    sctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  function drawCastShadow() {
+    // Three nested ellipse fills compounding to ≈0.56 core: the
+    // ground keeps its ambient — missing key light, not black paint.
+    var r = dome.r;
+    var wp = PENUMBRA * r;
+    var layerAlpha = (dome.mode === "drag" || dome.mode === "pending")
+      ? "rgba(0,0,0,0.28)" : "rgba(0,0,0,0.24)";
+    ctx.fillStyle = layerAlpha;
+    for (var k = 1; k >= -1; k--) {
+      ctx.beginPath();
+      ctx.ellipse(dome.x + SH_CX * r, dome.y + SH_CY * r,
+                  SH_A * r + k * wp, SH_B * r + k * wp,
+                  SH_ROT, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  /* ================================================================
+     Residual trail: two components, two decays [brief §1].
+     Bright rim grains τ=2.8 s, dark cleared swath τ=14 s.
+     Half-resolution DOM layers; fade batched at 15 Hz with
+     alpha = 1−exp(−dt/τ) (frame-rate exact).
+     ================================================================ */
+  var TRAIL_SCALE = 0.5;
+  var fadeAccum = 0;
+  function fadeTrail(dt) {
+    fadeAccum += dt;
+    if (fadeAccum < 1 / 15) return;
+    var aRim = 1 - Math.exp(-fadeAccum / 2.8);
+    var aSwath = 1 - Math.exp(-fadeAccum / 14);
+    fadeAccum = 0;
+    rimCtx.save();
+    rimCtx.globalCompositeOperation = "destination-out";
+    rimCtx.fillStyle = "rgba(0,0,0," + aRim.toFixed(4) + ")";
+    rimCtx.fillRect(0, 0, W, H);
+    rimCtx.restore();
+    swathCtx.save();
+    swathCtx.globalCompositeOperation = "destination-out";
+    swathCtx.fillStyle = "rgba(0,0,0," + aSwath.toFixed(4) + ")";
+    swathCtx.fillRect(0, 0, W, H);
+    swathCtx.restore();
+  }
+
+  function stampTrail(x, y, s) {
+    // s = bow-wave strength 0..1 from sphere speed [feel §5/§6].
+    var r = dome.r;
+    var swathAlpha = 0.10 + 0.10 * s;
+    swathCtx.save();
+    swathCtx.translate(x, y);
+    swathCtx.scale(1, S);
+    var g = swathCtx.createRadialGradient(0, 0, r * 0.15, 0, 0, r * 1.02);
+    g.addColorStop(0, "rgba(0,0,0," + swathAlpha.toFixed(3) + ")");
+    g.addColorStop(0.78, "rgba(0,0,0," + (swathAlpha * 0.8).toFixed(3) + ")");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    swathCtx.fillStyle = g;
+    swathCtx.beginPath(); swathCtx.arc(0, 0, r * 1.02, 0, Math.PI * 2); swathCtx.fill();
+    swathCtx.restore();
+
+    // Rim grains stamped with the one equation at stamp position:
+    // normal radial tilt, vis from shadow, alpha ∝ I·F_view·0.85.
+    var n = Math.round(8 + 38 * s);
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var rr = r * (0.94 + Math.random() * 0.16);
+      var gx = x + Math.cos(a) * rr;
+      var gy = y + Math.sin(a) * rr * S;
+      var nx = 0.55 * Math.cos(a), ny = 0.55 * Math.sin(a) * INV_S, nz = 1;
+      var nm = Math.hypot(nx, ny, nz);
+      var vis = shadowVis(gx, gy, 1);
+      var I = shade(nx / nm, ny / nm, nz / nm, MAT_GRAIN, vis, 1);
+      var alpha = clamp(I * fView(gy), 0, 1) * 0.85;
+      if (alpha < 0.02) continue;
+      rimCtx.fillStyle = "rgba(255,255,255," + alpha.toFixed(3) + ")";
+      var sz = Math.random() < 0.18 ? 2 : 1;
+      rimCtx.fillRect(gx, gy, sz, sz);
+    }
+  }
+
+  /* ================================================================
+     Grain step: VP free stream + sphere potential flow (flank
+     1.50U, stagnation 0, dipole decay (R/r)³) + narrowing wake +
+     entrainment + OU diffusion + one-equation lighting.
+     Analytic zones: candidate box in sphere flow frame; FAR grains
+     pay free-stream + lighting only.
+     ================================================================ */
+  function stepGrains(dt) {
+    var r = dome.r;
+    var minWH = Math.min(W, H);
+    var uSphereBase = 0.22 * minWH * flowSpeed;      // U at sphere depth [C]
+    var dDome = Math.hypot(vpX - dome.x, vpY - dome.y) || 1;
+    // Sphere-local flow frame (ground coords) for zone/wake tests.
+    var fdx = vpX - dome.x, fdy = (vpY - dome.y) * INV_S;
+    var fdl = Math.hypot(fdx, fdy) || 1;
+    var fgx = fdx / fdl, fgy = fdy / fdl;          // toward VP, ground
+    var pgx = -fgy, pgy = fgx;                     // perp, + = SE side
+    var domeSpeed = Math.hypot(dome.vx, dome.vy);
+    var bowS = smoothstep01((domeSpeed - 40) / 1060);
+    var bowRadius = (1.55 + 0.75 * bowS) * r;
+    var bowCoeff = 0.25 + 0.85 * bowS;
+    var wakeWidthMul = 1 + 0.35 * bowS;
+    var velDirX = domeSpeed > 1 ? dome.vx / domeSpeed : 0;
+    var velDirY = domeSpeed > 1 ? dome.vy / domeSpeed : 0;
+    var shCX = dome.x + SH_CX * r, shCY = dome.y + SH_CY * r;
+    var ouK = 1 - Math.exp(-dt / 0.12);            // OU τ=0.12 s
+    var ouNoise = Math.sqrt(2 * dt / 0.12);
+    var flickerAmp = REDUCED ? 0 : 1;
+    bucketCounts.fill(0);
+
+    for (var i = 0; i < active; i++) {
+      var x = px[i], y = py[i];
+
+      // Free stream toward VP, screen speed ∝ 1/depth.
+      var toVpX = vpX - x, toVpY = vpY - y;
+      var dVp = Math.sqrt(toVpX * toVpX + toVpY * toVpY) || 1;
+      var fx = toVpX / dVp, fy = toVpY / dVp;
+      var depthFac = clamp(dDome / dVp, 0.35, 2.2);
+      var U = uSphereBase * depthFac * pSeed[i];
+      var ux = fx * U, uy = fy * U;
+
+      // Contact-relative ground coords + zone test.
+      var dx = x - dome.x;
+      var dyG = (y - dome.y) * INV_S;
+      var along = dx * fgx + dyG * fgy;            // >0 downstream (NE)
+      var across = dx * pgx + dyG * pgy;           // + = SE
+      var stag = 0, deficit = 0, pushBow = 0, collision = 0;
+      var nx = 0, ny = 0;
+
+      if (along > -4.2 * r && along < 6 * r && Math.abs(across) < 3 * r) {
+        var dist = Math.sqrt(dx * dx + dyG * dyG) || 0.001;
+        nx = dx / dist; ny = dyG / dist;
+
+        // Sphere potential flow about the equatorial cross-section:
+        // u = U[f − (R³/2r³)(3(f·r̂)r̂ − f)] in ground coords; flank
+        // exactly 1.50U, stagnation 0. Blend to free stream 3R→4R;
+        // cap 1.5U; sand friction inside 1.15R.
+        if (dist < 4 * r) {
+          var fgl2 = Math.hypot(fx, fy * INV_S) || 1;
+          var lgx = fx / fgl2, lgy = (fy * INV_S) / fgl2;
+          var rr3 = r / Math.max(dist, r * 0.98);
+          rr3 = 0.5 * rr3 * rr3 * rr3;
+          var fdotr = lgx * nx + lgy * ny;
+          var ugx = U * (lgx - rr3 * (3 * fdotr * nx - lgx));
+          var ugy = U * (lgy - rr3 * (3 * fdotr * ny - lgy));
+          var umag = Math.hypot(ugx, ugy);
+          var cap = 1.5 * U;
+          if (umag > cap) { ugx *= cap / umag; ugy *= cap / umag; }
+          if (dist < 1.15 * r) {
+            var un = ugx * nx + ugy * ny;
+            var txv = ugx - un * nx, tyv = ugy - un * ny;
+            ugx = txv * 0.82 + (un > 0 ? un * nx : 0);
+            ugy = tyv * 0.82 + (un > 0 ? un * ny : 0);
+          }
+          var blend = dist <= 3 * r ? 1 : 1 - smoothstep01((dist - 3 * r) / r);
+          ux = ux * (1 - blend) + ugx * blend;
+          uy = uy * (1 - blend) + (ugy * S) * blend;
+        }
+
+        // Bow pile: thin rim gaussian on upstream (SW) face [M side].
+        var pileS = (along + 1.30 * r) / (0.50 * r);
+        var pileN = across / (0.80 * r);
+        stag = Math.exp(-pileS * pileS - pileN * pileN);
+        // Lateral parting creep around the pile.
+        ux += pgx * (across >= 0 ? 1 : -1) * 0.06 * U * stag;
+        uy += pgy * S * (across >= 0 ? 1 : -1) * 0.06 * U * stag;
+
+        // Wake deficit: narrowing core, offset +0.30R SE [M-fit].
+        if (along > 0.35 * r) {
+          var sR = along / r;
+          var A = 1 / (1 + Math.pow(sR / 3.2, 1.6));
+          var sigma = r * Math.max(0.20, 0.36 - 0.045 * sR) * wakeWidthMul;
+          var dn = across - 0.30 * r;
+          var gauss = Math.exp(-(dn * dn) / (2 * sigma * sigma));
+          deficit = A * gauss;
+          var slow = 1 - 0.62 * deficit;
+          ux *= slow; uy *= slow;
+          // Entrainment refill toward the core, τ≈1.5 s near sphere.
+          var entrain = -0.18 * U * (dn / sigma) * gauss *
+                        Math.exp(-along / (4 * r));
+          ux += pgx * entrain;
+          uy += pgy * S * entrain;
+          // Residual shedding ≤0.05U (none measured; kept faint).
+          var swirl = 0.04 * U * Math.sin(time * 2.4) * deficit *
+                      (dn >= 0 ? 1 : -1);
+          ux += pgx * swirl;
+          uy += pgy * S * swirl;
+        }
+
+        // Drag bow wave: leading half only, saturating [feel §5].
+        if (domeSpeed > 12 && dist < bowRadius) {
+          var lead = nx * velDirX + ny * velDirY;
+          if (lead > -0.15) {
+            var fall = 1 - dist / bowRadius;
+            var push = bowCoeff * Math.pow(fall, 1.5);
+            var addX = dome.vx * push, addY = dome.vy * push;
+            var addMag = Math.hypot(addX, addY);
+            if (addMag > 950) { addX *= 950 / addMag; addY *= 950 / addMag; }
+            ux += addX; uy += addY;
+            pushBow = bowS * fall;
+          }
+        }
+
+        // Hard collision: grains never enter the footprint.
+        if (dist < r) {
+          collision = 1;
+          x = dome.x + nx * r;
+          y = dome.y + ny * r * S;
+          px[i] = x; py[i] = y;
+        }
+      }
+
+      // OU diffusion in flow frame (noise table, no random in loop).
+      var nIdx = (i * 7 + frameNo * 13) & 4095;
+      var gAlong = (NOISE[nIdx] + NOISE[(nIdx + 1024) & 4095]) * 0.85;
+      var gPerp = (NOISE[(nIdx + 2048) & 4095] + NOISE[(nIdx + 3072) & 4095]) * 0.85;
+      pvx[i] += (ux - pvx[i]) * ouK + fx * 0.09 * U * ouNoise * gAlong * 0.5 +
+                (-fy) * 0.06 * U * ouNoise * gPerp * 0.5;
+      pvy[i] += (uy - pvy[i]) * ouK + fy * 0.09 * U * ouNoise * gAlong * 0.5 +
+                fx * 0.06 * U * ouNoise * gPerp * 0.5;
+
+      x += pvx[i] * dt;
+      y += pvy[i] * dt;
+      px[i] = x; py[i] = y;
+
+      // Kill at VP / past top-right edges; respawn upstream SW.
+      var killDx = vpX - x, killDy = vpY - y;
+      if (killDx * killDx + killDy * killDy < Math.pow(0.06 * W, 2) ||
+          x > W + 20 || y < -20 || x < -40 || y > H + 40) {
+        spawn(i, false);
+        x = px[i]; y = py[i];
+      }
+
+      /* ---------- Lighting: one equation, geometry only ---------- */
+      // Height replaces brightness bonuses: pile/bow/collision lift
+      // grains; wake grains settle. Screen lift −c·h.
+      var h = pH0[i] + 0.35 * r * stag + 0.18 * r * pushBow +
+              0.10 * r * collision;
+      h *= (1 - 0.55 * deficit);
+      var aoH = clamp(0.55 + 0.45 * h / (0.35 * r), 0.55, 1);
+      var ao = aoH * (1 - 0.38 * deficit);
+
+      // Facet normal: spawn-fixed tilt, heading-tilted, pile slope.
+      var hvx = pvx[i], hvy = pvy[i] * INV_S;
+      var hvl = Math.hypot(hvx, hvy) || 1;
+      var fnx = pFx[i] + 0.45 * (hvx / hvl) + 0.50 * stag * nx;
+      var fny = pFy[i] + 0.45 * (hvy / hvl) + 0.50 * stag * ny;
+      var fnz = 1;
+      var fnm = Math.sqrt(fnx * fnx + fny * fny + fnz * fnz);
+      fnx /= fnm; fny /= fnm; fnz /= fnm;
+
+      // Shadow visibility, bbox-gated; vis=1 exact elsewhere.
+      var vis = 1;
+      if (Math.abs(x - shCX) < 1.35 * r && Math.abs(y - shCY) < 1.00 * r) {
+        vis = shadowVis(x, y, h);
+      }
+
+      var I = shade(fnx, fny, fnz, MAT_GRAIN, vis, ao);
+      // Measured flicker shimmer [M amplitude/rate], depth-scaled.
+      var flick = 1 + flickerAmp *
+        (0.05 + 0.15 * (1 - clamp(y / H, 0, 1))) *
+        Math.sin(2 * Math.PI * 6.25 * time + pPhase[i]);
+      // Wake occupancy deficit [M]: core grains are missing, not dimmed
+      // by a second light — alpha carries the measured deficit.
+      var alpha = clamp(I * fView(y), 0, 1) * (1 - 0.80 * deficit) * flick;
+      var bucket = alpha >= 1 ? 7 : Math.max(0, (alpha * 8) | 0);
+      pBucket[i] = bucket;
+      bucketCounts[bucket]++;
+
+      // Draw segment: head lifted by height, streak ∝ speed [M 3–5px].
+      var speed = Math.hypot(pvx[i], pvy[i]);
+      var streak = clamp(speed * 0.045, 1, 7);
+      var inv = speed > 1 ? streak / speed : 0;
+      dX[i] = x;
+      dY[i] = y - C * h;
+      dTX[i] = x - pvx[i] * inv;
+      dTY[i] = y - C * h - pvy[i] * inv;
+    }
+  }
+
+  var BUCKET_STYLE = [
+    "rgba(255,255,255,0.06)", "rgba(255,255,255,0.16)",
+    "rgba(255,255,255,0.28)", "rgba(255,255,255,0.42)",
+    "rgba(255,255,255,0.56)", "rgba(255,255,255,0.70)",
+    "rgba(255,255,255,0.85)", "rgba(255,255,255,0.97)"
+  ];
+  var BUCKET_WIDTH = [1, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.7];
+
+  function drawGrains() {
+    // Counting scatter into bucket segments, one stroke per bucket.
+    var sum = 0;
+    for (var b = 0; b < 8; b++) {
+      bucketCursor[b] = sum;
+      sum += bucketCounts[b];
+    }
+    for (var i = 0; i < active; i++) {
+      var o = bucketCursor[pBucket[i]]++ * 4;
+      drawXY[o] = dTX[i]; drawXY[o + 1] = dTY[i];
+      drawXY[o + 2] = dX[i]; drawXY[o + 3] = dY[i];
+    }
+    var start = 0;
+    for (var b2 = 0; b2 < 8; b2++) {
+      var count = bucketCounts[b2];
+      if (count > 0) {
+        ctx.strokeStyle = BUCKET_STYLE[b2];
+        ctx.lineWidth = BUCKET_WIDTH[b2];
+        ctx.beginPath();
+        var end = (start + count) * 4;
+        for (var o2 = start * 4; o2 < end; o2 += 4) {
+          ctx.moveTo(drawXY[o2], drawXY[o2 + 1]);
+          ctx.lineTo(drawXY[o2 + 2], drawXY[o2 + 3]);
+        }
+        ctx.stroke();
+      }
+      start += count;
+    }
+  }
+
+  var grabGlow = 0;   // press feedback, decays over ~180 ms
+  function drawSphere() {
+    var r = dome.r;
+    // True circle at every speed: no squash, no stretch. Sprite
+    // origin is the sphere centre, c·r above the contact anchor.
+    var w = 2 * SPRITE_X * r;
+    var hgt = SPRITE_H * r;
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(sphereSprite, dome.x - w / 2,
+                  dome.y - C * r - SPRITE_TOP * r, w, hgt);
+    if (grabGlow > 0.01) {
+      // Grab ring 1.08r→1.18r around the sphere, expanding, fading.
+      var ringR = r * (1.18 - 0.10 * grabGlow);
+      ctx.strokeStyle = "rgba(255,255,255," + (0.35 * grabGlow).toFixed(3) + ")";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(dome.x, dome.y - C * r, ringR, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+
+  /* ================================================================
+     Performance: DPR ladder + adaptive tiers with hysteresis.
+     Start T1 (full count, DPR≤1.75); degrade DPR before count;
+     downgrade work EMA>11ms sustained 45f, upgrade <6.5ms 240f,
+     never above T1 automatically. Budgets, not claimed results —
+     ?perf=1 shows the measured numbers.
+     ================================================================ */
+  var TIERS = [
+    { scale: 1.00, dpr: 2.00 }, { scale: 1.00, dpr: 1.75 },
+    { scale: 0.80, dpr: 1.50 }, { scale: 0.62, dpr: 1.25 },
+    { scale: 0.45, dpr: 1.25 }, { scale: 0.32, dpr: 1.00 }
+  ];
+  var tier = 1;
+  function tierScale() { return TIERS[tier].scale; }
+  function budgetDPR() {
+    var byPixels = Math.sqrt(4.2e6 / Math.max(1, W * H));
+    var ladder = [2.0, 1.75, 1.5, 1.25, 1.0];
+    var cap = Math.min(1.75, byPixels, window.devicePixelRatio || 1);
+    for (var i = 0; i < ladder.length; i++) {
+      if (ladder[i] <= cap + 0.001) return ladder[i];
+    }
+    return 1.0;
+  }
+  var workEMA = 0, intervalEMA = 16.7, warmup = 0;
+  var downStreak = 0, upStreak = 0, tierCooldownUntil = 0;
+  var pendingTier = -1;
+  var droppedFrames = 0;
+
+  function applyTier(newTier) {
+    tier = newTier;
+    var want = Math.round(grainTarget() * tierScale());
+    if (want < active) active = want;   // truncate: uniform thinning
+    // Growth ramps +300/frame in frame loop (no pop-in).
+    var newDPR = Math.min(TIERS[tier].dpr, budgetDPR() === 1.75 && tier === 0
+      ? 2.0 : budgetDPR());
+    if (tier === 0) newDPR = Math.min(2.0, window.devicePixelRatio || 1);
+    if (Math.abs(newDPR - DPR) > 0.001) {
+      DPR = newDPR;
+      sizeCanvas();
+      shadeSphereSprite();
+    }
+  }
+
+  function adaptTier(now) {
+    if (warmup < 30) { warmup++; return; }
+    if (now < tierCooldownUntil) return;
+    if (dome.mode === "drag" && pendingTier >= 0) return; // defer realloc
+    if (pendingTier >= 0) {
+      var pt = pendingTier; pendingTier = -1;
+      applyTier(pt);
+      tierCooldownUntil = now + 2000;
+      return;
+    }
+    if ((workEMA > 11 || intervalEMA > 17.5) && tier < 5) {
+      downStreak++; upStreak = 0;
+      if (downStreak >= 45) {
+        downStreak = 0;
+        if (dome.mode === "drag") pendingTier = tier + 1;
+        else { applyTier(tier + 1); tierCooldownUntil = now + 2000; }
+      }
+    } else if (workEMA < 6.5 && intervalEMA < 16.9 && tier > 1) {
+      upStreak++; downStreak = 0;
+      if (upStreak >= 240) {
+        upStreak = 0;
+        applyTier(tier - 1);
+        tierCooldownUntil = now + 4000;
+      }
+    } else {
+      downStreak = 0; upStreak = 0;
+    }
+  }
+
+  function sizeCanvas() {
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+
+  function resize() {
+    W = window.innerWidth; H = window.innerHeight;
+    vpX = VP_FX * W; vpY = VP_FY * H;
+    if (frameNo === 0) DPR = Math.min(TIERS[tier].dpr, budgetDPR());
+    sizeCanvas();
+
+    // Background: B(y)=0.012+0.075·exp(−3.595·y/H) [C, exponent M],
+    // 8-stop CSS gradient — kills a full-screen canvas pass.
+    var stops = [];
+    for (var s2 = 0; s2 <= 7; s2++) {
+      var yy = s2 / 7;
+      var B = 0.012 + 0.075 * Math.exp(-3.595 * yy);
+      var g = Math.round(255 * B);
+      stops.push("rgb(" + g + "," + g + "," + g + ") " + (yy * 100).toFixed(1) + "%");
+    }
+    document.body.style.background =
+      "linear-gradient(to bottom," + stops.join(",") + ")";
+
+    // Trail layers half-res, preserved across resize where possible.
+    [swathCanvas, rimCanvas].forEach(function (cv) {
+      var old = null;
+      if (cv.width > 0) {
+        old = document.createElement("canvas");
+        old.width = cv.width; old.height = cv.height;
+        old.getContext("2d").drawImage(cv, 0, 0);
+      }
+      cv.width = Math.max(2, Math.round(W * TRAIL_SCALE));
+      cv.height = Math.max(2, Math.round(H * TRAIL_SCALE));
+      var c2 = cv.getContext("2d");
+      c2.setTransform(TRAIL_SCALE, 0, 0, TRAIL_SCALE, 0, 0);
+      if (old) c2.drawImage(old, 0, 0, old.width / TRAIL_SCALE,
+                            old.height / TRAIL_SCALE);
+    });
+    swathCtx.setTransform(TRAIL_SCALE, 0, 0, TRAIL_SCALE, 0, 0);
+    rimCtx.setTransform(TRAIL_SCALE, 0, 0, TRAIL_SCALE, 0, 0);
+
+    var newR = Math.max(44, Math.min(84, Math.min(W, H) * 0.105));
+    var first = !dome.x && !dome.y;
+    dome.r = newR;
+    if (first) {
+      dome.x = dome.tx = dome.anchorX = domeHomeX();
+      dome.y = dome.ty = dome.anchorY = domeHomeY();
+      dome.lastStampX = dome.x; dome.lastStampY = dome.y;
+    }
+    dome.x = clamp(dome.x, dome.r * 0.55, W - dome.r * 0.55);
+    dome.y = clamp(dome.y, H * 0.16, H * 0.62);
+    dome.tx = dome.x; dome.ty = dome.y;
+    shadeSphereSprite();
+
+    var want = Math.round(grainTarget() * tierScale());
+    if (want > active) {
+      for (var i = active; i < want; i++) spawn(i, true);
+      active = want;
+    } else {
+      active = want;
+    }
+  }
+
+  /* ================================================================
+     Feel: heavy solid on a stiff spring. Drag ω=32 ζ=0.95
+     (k=1024, c=60.8) + 28 ms finger-velocity feedforward (cap
+     42 px) → felt lag ≈31 ms. Release glide ×0.82, τ=280 ms,
+     restitution 0.18. Press zones: grab <1.6r / relative delta /
+     hold 220 ms summon ω=9. Idle Lissajous drift after 4.0 s.
+     ================================================================ */
+  var pointerId = null;
+  var press = {
+    x: 0, y: 0, domeX: 0, domeY: 0, time: 0,
+    gainX: 1, gainY: 0.55, moved: 0, summoned: false
+  };
+  var fingerVelX = 0, fingerVelY = 0, lastPointerT = 0, lastPointerX = 0, lastPointerY = 0;
+  var lastTouchEnd = performance.now();
+  var driftGain = 0, driftStart = 0;
+  var hintDone = false;
+  var hintTimer = setTimeout(function () { hint.classList.add("gone"); }, 6000);
+
+  function springStep(dt, omega, zeta) {
+    var k = omega * omega, c = 2 * zeta * omega;
+    var steps = Math.min(8, Math.max(1, Math.ceil(dt / (1 / 240))));
+    var h = dt / steps;
+    for (var i = 0; i < steps; i++) {
+      var ax = k * (dome.tx - dome.x) - c * dome.vx;
+      var ay = k * (dome.ty - dome.y) - c * dome.vy;
+      dome.vx += ax * h; dome.vy += ay * h;
+      dome.x += dome.vx * h; dome.y += dome.vy * h;
+    }
+  }
+
+  function stepDome(dt, now) {
+    var prevX = dome.x, prevY = dome.y;
+    if (dome.mode === "drag" || dome.mode === "pending") {
+      springStep(dt, 32, 0.95);
+    } else if (dome.mode === "summon") {
+      springStep(dt, 9, 1.0);
+      if (Math.hypot(dome.tx - dome.x, dome.ty - dome.y) < 2 &&
+          Math.hypot(dome.vx, dome.vy) < 18) {
+        dome.mode = "idle";
+        dome.anchorX = dome.x; dome.anchorY = dome.y;
+        lastTouchEnd = now;
+      }
+    } else if (dome.mode === "settle") {
+      springStep(dt, 14, 1.0);
+      if (Math.hypot(dome.vx, dome.vy) < 18 &&
+          Math.hypot(dome.tx - dome.x, dome.ty - dome.y) < 2) {
+        dome.mode = "idle";
+        dome.anchorX = dome.x; dome.anchorY = dome.y;
+        lastTouchEnd = now;
+      }
+    } else if (dome.mode === "glide") {
+      var decay = Math.exp(-dt / 0.28);
+      dome.vx *= decay; dome.vy *= decay;
+      dome.x += dome.vx * dt; dome.y += dome.vy * dt;
+      // Bounds: one dull thud, restitution 0.18, tangential ×0.85.
+      var minX = dome.r * 0.55, maxX = W - dome.r * 0.55;
+      var minY = H * 0.16, maxY = H * 0.62;
+      if (dome.x < minX || dome.x > maxX) {
+        dome.x = clamp(dome.x, minX, maxX);
+        if (dome.reflections < 1) {
+          dome.vx = -dome.vx * 0.18; dome.vy *= 0.85; dome.reflections++;
+        } else dome.vx = 0;
+      }
+      if (dome.y < minY || dome.y > maxY) {
+        dome.y = clamp(dome.y, minY, maxY);
+        if (dome.reflections < 1) {
+          dome.vy = -dome.vy * 0.18; dome.vx *= 0.85; dome.reflections++;
+        } else dome.vy = 0;
+      }
+      if (Math.hypot(dome.vx, dome.vy) < 18) {
+        dome.vx = 0; dome.vy = 0;
+        dome.mode = "idle";
+        dome.anchorX = dome.x; dome.anchorY = dome.y;
+        lastTouchEnd = now;
+      }
+    } else {
+      // Idle: Lissajous drift arms 4.0 s after last touch, fades in
+      // over 2.5 s; max 26 px/s — under bow/stamp thresholds.
+      var idleFor = (now - lastTouchEnd) / 1000;
+      var targetGain = (!REDUCED && idleFor > 4.0)
+        ? smoothstep01((idleFor - 4.0) / 2.5) : 0;
+      driftGain += (targetGain - driftGain) * Math.min(1, dt * 2);
+      if (driftGain > 0.001) {
+        if (!driftStart) driftStart = now;
+        var t = (now - driftStart) / 1000;
+        var ampX = Math.min(46, 0.07 * W);
+        dome.x = dome.anchorX + ampX * Math.sin(2 * Math.PI * t / 11.0) * driftGain;
+        dome.y = dome.anchorY + 10 * Math.sin(2 * Math.PI * t / 7.3 + 1.9) * driftGain;
+        dome.x = clamp(dome.x, dome.r * 0.55, W - dome.r * 0.55);
+        dome.y = clamp(dome.y, H * 0.16, H * 0.62);
+      } else {
+        driftStart = 0;
+      }
+      dome.vx = dt > 0 ? (dome.x - prevX) / dt : 0;
+      dome.vy = dt > 0 ? (dome.y - prevY) / dt : 0;
+      dome.tx = dome.x; dome.ty = dome.y;
+      return;
+    }
+    // Keep inside bounds in spring modes too.
+    dome.x = clamp(dome.x, dome.r * 0.55, W - dome.r * 0.55);
+    dome.y = clamp(dome.y, H * 0.16, H * 0.62);
+    void prevX; void prevY;
+  }
+
+  stage.addEventListener("pointerdown", function (e) {
+    if (pointerId !== null) return;
+    pointerId = e.pointerId;
+    stage.setPointerCapture(e.pointerId);
+    stage.classList.add("dragging");
+    closePanel();
+    driftGain = 0; driftStart = 0;
+    grabGlow = 1;
+    var dx = e.clientX - dome.x, dy = (e.clientY - dome.y) * INV_S;
+    var dyS = e.clientY - (dome.y - C * dome.r);  // rel. sphere centre
+    var direct = Math.hypot(dx, dyS) < dome.r * 1.6 ||
+                 Math.hypot(dx, dy) < dome.r * 1.6;
+    press.x = e.clientX; press.y = e.clientY;
+    press.domeX = dome.x; press.domeY = dome.y;
+    press.time = performance.now();
+    press.moved = 0;
+    press.summoned = false;
+    press.gainX = 1.0;
+    press.gainY = direct ? 0.80 : 0.55;
+    dome.mode = direct ? "drag" : "pending";
+    dome.tx = dome.x; dome.ty = dome.y;
+    fingerVelX = 0; fingerVelY = 0;
+    lastPointerT = performance.now();
+    lastPointerX = e.clientX; lastPointerY = e.clientY;
+    e.preventDefault();
+  });
+
+  stage.addEventListener("pointermove", function (e) {
+    if (e.pointerId !== pointerId) return;
+    var now = performance.now();
+    var ev = e;
+    if (e.getCoalescedEvents) {
+      var coal = e.getCoalescedEvents();
+      if (coal && coal.length) ev = coal[coal.length - 1];
+    }
+    var dtMs = Math.max(1, now - lastPointerT);
+    var ivx = (ev.clientX - lastPointerX) / dtMs * 1000;
+    var ivy = (ev.clientY - lastPointerY) / dtMs * 1000;
+    fingerVelX += (clamp(ivx, -1800, 1800) - fingerVelX) * 0.35;
+    fingerVelY += (clamp(ivy, -1800, 1800) - fingerVelY) * 0.35;
+    lastPointerT = now;
+    lastPointerX = ev.clientX; lastPointerY = ev.clientY;
+
+    press.moved = Math.hypot(ev.clientX - press.x, ev.clientY - press.y);
+    if (dome.mode === "pending" && press.moved > 10) dome.mode = "drag";
+    if (dome.mode !== "drag") return;
+
+    var ntx = press.domeX + (ev.clientX - press.x) * press.gainX;
+    var nty = press.domeY + (ev.clientY - press.y) * press.gainY;
+    // Velocity feedforward: predict 28 ms ahead, capped 42 px.
+    var ffX = fingerVelX * 0.028, ffY = fingerVelY * 0.028;
+    var ffMag = Math.hypot(ffX, ffY);
+    if (ffMag > 42) { ffX *= 42 / ffMag; ffY *= 42 / ffMag; }
+    ntx += ffX; nty += ffY;
+    // Deadband 1.5 px kills touch jitter.
+    if (Math.hypot(ntx - dome.tx, nty - dome.ty) >= 1.5) {
+      dome.tx = ntx; dome.ty = nty;
+      clampTarget();
+    }
+  });
+
+  function endDrag(e) {
+    if (e.pointerId !== pointerId) return;
+    pointerId = null;
+    stage.classList.remove("dragging");
+    if (!hintDone) {
+      hintDone = true;
+      clearTimeout(hintTimer);
+      hint.classList.add("gone");
+    }
+    var speed = Math.hypot(dome.vx, dome.vy);
+    if ((dome.mode === "drag" || dome.mode === "pending") && speed >= 120) {
+      // Release inertia: carry ×0.82, cap 1400 px/s, glide τ=280 ms.
+      dome.vx *= 0.82; dome.vy *= 0.82;
+      var sp2 = Math.hypot(dome.vx, dome.vy);
+      if (sp2 > 1400) { dome.vx *= 1400 / sp2; dome.vy *= 1400 / sp2; }
+      dome.reflections = 0;
+      dome.mode = "glide";
+    } else if (dome.mode === "drag" || dome.mode === "pending") {
+      dome.mode = "settle";
+      dome.tx = dome.x; dome.ty = dome.y;
+    }
+    // Summon glide continues after release.
+  }
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+
+  stage.addEventListener("dblclick", function () {
+    dome.tx = domeHomeX(); dome.ty = domeHomeY();
+    clampTarget();
+    dome.mode = "summon";
+  });
+
+  window.addEventListener("keydown", function (e) {
+    var step = Math.min(W, H) * 0.09;
+    var used = true;
+    if (e.key === "ArrowLeft") dome.tx -= step;
+    else if (e.key === "ArrowRight") dome.tx += step;
+    else if (e.key === "ArrowUp") dome.ty -= step;
+    else if (e.key === "ArrowDown") dome.ty += step;
+    else used = false;
+    if (used) {
+      clampTarget();
+      dome.mode = "summon";
+      hint.classList.add("gone");
+      e.preventDefault();
+    }
+  });
+
+  // ---- Minimal control panel [feel §8] ----
+  var panel = document.getElementById("panel");
+  var panelBtn = document.getElementById("panelBtn");
+  var panelTimer = 0;
+  function closePanel() {
+    panel.classList.remove("open");
+    panelBtn.setAttribute("aria-expanded", "false");
+    clearTimeout(panelTimer);
+  }
+  function armPanelTimer() {
+    clearTimeout(panelTimer);
+    panelTimer = setTimeout(closePanel, 4000);
+  }
+  panelBtn.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+  panel.addEventListener("pointerdown", function (e) {
+    e.stopPropagation();
+    armPanelTimer();
+  });
+  panelBtn.addEventListener("click", function () {
+    if (panel.classList.contains("open")) closePanel();
+    else {
+      panel.classList.add("open");
+      panelBtn.setAttribute("aria-expanded", "true");
+      armPanelTimer();
+    }
+  });
+  speedInput.addEventListener("input", function () {
+    flowSpeed = parseFloat(speedInput.value);
+    speedOut.textContent = flowSpeed.toFixed(2) + "×";
+    armPanelTimer();
+  });
+  document.getElementById("clear").addEventListener("click", function () {
+    [swathCtx, rimCtx].forEach(function (c2) {
+      c2.save();
+      c2.setTransform(1, 0, 0, 1, 0, 0);
+      c2.clearRect(0, 0, W, H);
+      c2.restore();
+    });
+    armPanelTimer();
+  });
+  var pauseBtn = document.getElementById("pause");
+  pauseBtn.addEventListener("click", function () {
+    paused = !paused;
+    pauseBtn.textContent = paused ? "Play" : "Pause";
+    pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+    last = performance.now();
+    armPanelTimer();
+  });
+
+  // ---- Main loop ----
+  var last = performance.now();
+  var lastFrameT = last;
+  var perfTimer = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    var workStart = performance.now();
+    var interval = now - lastFrameT;
+    lastFrameT = now;
+    if (interval > 25 && frameNo > 30) droppedFrames++;
+    intervalEMA += (Math.min(interval, 100) - intervalEMA) * 0.05;
+
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (paused) dt = 0;
+    time += dt;
+    frameNo++;
+
+    // Finger velocity decays if held still (no stale prediction).
+    if (pointerId !== null && now - lastPointerT > 90) {
+      fingerVelX = 0; fingerVelY = 0;
+    }
+    // Summon: press-hold 220 ms, <10 px movement [feel §4].
+    if (dome.mode === "pending" && pointerId !== null &&
+        now - press.time > 220 && press.moved < 10) {
+      press.summoned = true;
+      dome.tx = press.x; dome.ty = press.y;
+      clampTarget();
+      dome.mode = "summon";
+    }
+
+    if (dt > 0) {
+      stepDome(dt, now);
+      grabGlow *= Math.exp(-dt / 0.09);
+
+      // Trail stamp: only above 60 px/s, every 4 px of travel,
+      // interpolated, capped stamps per frame.
+      var domeSpeed = Math.hypot(dome.vx, dome.vy);
+      var moved = Math.hypot(dome.x - dome.lastStampX, dome.y - dome.lastStampY);
+      if (domeSpeed > 60 && moved >= 4) {
+        var s = smoothstep01((domeSpeed - 40) / 1060);
+        var steps = Math.min(6, Math.floor(moved / 4));
+        for (var si = 1; si <= steps; si++) {
+          stampTrail(
+            dome.lastStampX + (dome.x - dome.lastStampX) * (si / steps),
+            dome.lastStampY + (dome.y - dome.lastStampY) * (si / steps),
+            s
+          );
+        }
+        dome.lastStampX = dome.x; dome.lastStampY = dome.y;
+      } else if (moved >= 4) {
+        dome.lastStampX = dome.x; dome.lastStampY = dome.y;
+      }
+      fadeTrail(dt);
+
+      // Adaptive count growth ramp +300/frame.
+      var want = Math.round(grainTarget() * tierScale());
+      if (want > active) {
+        var add = Math.min(300, want - active);
+        for (var gi = 0; gi < add; gi++) spawn(active + gi, false);
+        active += add;
+      }
+
+      stepGrains(dt);
+    }
+
+    ctx.clearRect(0, 0, W, H);
+    drawCastShadow();
+    drawGrains();
+    drawSphere();
+
+    var work = performance.now() - workStart;
+    workEMA += (work - workEMA) * 0.05;
+    adaptTier(now);
+
+    if (PERF) {
+      perfTimer -= dt;
+      if (perfTimer <= 0) {
+        perfTimer = 0.5;
+        perfEl.textContent =
+          "work " + workEMA.toFixed(2) + "ms  interval " +
+          intervalEMA.toFixed(2) + "ms\n" +
+          "grains " + active.toLocaleString("en-US") +
+          "  tier T" + tier + "  dpr " + DPR.toFixed(2) + "\n" +
+          "dropped>25ms " + droppedFrames + "  mode " + dome.mode;
+      }
+    }
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  seedAll();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

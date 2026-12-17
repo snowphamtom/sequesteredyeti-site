@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""
+residual_compare.py
+-------------------
+Residual-honest comparison of local data against a public historic series.
+
+Claimed ≤ Interior. trl_claim is null.
+Absolute residual remains residual. No certainty is produced.
+
+Usage
+-----
+  python residual_compare.py --local my_data.csv --series global_series.csv
+  python residual_compare.py --local my_data.json --series https://example.com/series.csv
+
+Outputs
+-------
+  residual_compare.jsonl   # one residual per aligned point
+  residual_summary.json    # closed residual counts only
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
+from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterable
+from urllib.request import urlopen
+
+
+# ---------------------------------------------------------------------------
+# Residual types
+# ---------------------------------------------------------------------------
+
+@dataclass
+class ResidualPoint:
+    index: int | str
+    local: float | None
+    historic: float | None
+    difference: float | None
+    residual: str          # MEASURED | OPEN | WRONG
+    note: str
+    timestamp: str
+
+
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _residual(local: float | None, historic: float | None) -> tuple[float | None, str, str]:
+    """Score the closed difference. Absence is residual until measured."""
+    if local is None and historic is None:
+        return None, "OPEN", "both absent"
+    if local is None:
+        return None, "OPEN", "local absent"
+    if historic is None:
+        return None, "OPEN", "historic absent"
+    diff = local - historic
+    if abs(diff) < 1e-12:
+        return 0.0, "MEASURED", "difference below epsilon"
+    return diff, "MEASURED", "difference scored"
+
+
+# ---------------------------------------------------------------------------
+# Loaders
+# ---------------------------------------------------------------------------
+
+def _load_csv(path_or_url: str) -> list[dict[str, Any]]:
+    if path_or_url.startswith(("http://", "https://")):
+        with urlopen(path_or_url) as resp:
+            text = resp.read().decode("utf-8")
+        return list(csv.DictReader(text.splitlines()))
+    with open(path_or_url, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def _load_json(path_or_url: str) -> list[dict[str, Any]]:
+    if path_or_url.startswith(("http://", "https://")):
+        with urlopen(path_or_url) as resp:
+            data = json.load(resp)
+    else:
+        with open(path_or_url, encoding="utf-8") as f:
+            data = json.load(f)
+    if isinstance(data, list):
+        return data
+    if isinstance(data, dict) and "points" in data:
+        return data["points"]
+    raise ValueError("JSON must be a list of records or {'points': [...]}")
+
+
+def load_series(path_or_url: str) -> list[dict[str, Any]]:
+    p = Path(path_or_url)
+    suffix = p.suffix.lower() if not path_or_url.startswith("http") else Path(path_or_url.split("?")[0]).suffix.lower()
+    if suffix == ".json":
+        return _load_json(path_or_url)
+    return _load_csv(path_or_url)
+
+
+def _to_float(v: Any) -> float | None:
+    if v is None or v == "":
+        return None
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+# ---------------------------------------------------------------------------
+# Alignment
+# ---------------------------------------------------------------------------
+
+def align(
+    local_rows: list[dict[str, Any]],
+    historic_rows: list[dict[str, Any]],
+    key: str = "index",
+    local_value: str = "value",
+    historic_value: str = "value",
+) -> list[ResidualPoint]:
+    """Align on key. Missing keys remain OPEN residual."""
+    historic_map = {str(r.get(key, i)): r for i, r in enumerate(historic_rows)}
+    points: list[ResidualPoint] = []
+
+    seen = set()
+    for i, row in enumerate(local_rows):
+        k = str(row.get(key, i))
+        seen.add(k)
+        h = historic_map.get(k, {})
+        loc = _to_float(row.get(local_value))
+        his = _to_float(h.get(historic_value))
+        diff, tag, note = _residual(loc, his)
+        points.append(
+            ResidualPoint(
+                index=k,
+                local=loc,
+                historic=his,
+                difference=diff,
+                residual=tag,
+                note=note,
+                timestamp=_utc_now(),
+            )
+        )
+
+    # Historic keys with no local counterpart stay OPEN
+    for k, h in historic_map.items():
+        if k not in seen:
+            his = _to_float(h.get(historic_value))
+            points.append(
+                ResidualPoint(
+                    index=k,
+                    local=None,
+                    historic=his,
+                    difference=None,
+                    residual="OPEN",
+                    note="local absent",
+                    timestamp=_utc_now(),
+                )
+            )
+    return points
+
+
+# ---------------------------------------------------------------------------
+# Output
+# ---------------------------------------------------------------------------
+
+def write_jsonl(points: Iterable[ResidualPoint], path: Path) -> None:
+    with path.open("w", encoding="utf-8") as f:
+        for p in points:
+            f.write(json.dumps(asdict(p), separators=(",", ":")) + "\n")
+
+
+def summary(points: list[ResidualPoint]) -> dict[str, Any]:
+    counts = {"MEASURED": 0, "OPEN": 0, "WRONG": 0}
+    for p in points:
+        counts[p.residual] = counts.get(p.residual, 0) + 1
+    payload = {
+        "generated": _utc_now(),
+        "points": len(points),
+        "residual_counts": counts,
+        "trl_claim": None,
+        "note": "Absolute residual remains residual. No certainty is produced.",
+    }
+    # Self-describing digest of the closed summary
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    payload["sha256"] = hashlib.sha256(canonical.encode()).hexdigest()
+    return payload
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Residual-honest local vs historic comparison")
+    parser.add_argument("--local", required=True, help="Local CSV or JSON")
+    parser.add_argument("--series", required=True, help="Historic CSV/JSON path or URL")
+    parser.add_argument("--key", default="index", help="Alignment key column")
+    parser.add_argument("--local-value", default="value", help="Local value column")
+    parser.add_argument("--historic-value", default="value", help="Historic value column")
+    parser.add_argument("--out", default="residual_compare.jsonl", help="JSONL output")
+    args = parser.parse_args(argv)
+
+    local_rows = load_series(args.local)
+    historic_rows = load_series(args.series)
+    points = align(
+        local_rows,
+        historic_rows,
+        key=args.key,
+        local_value=args.local_value,
+        historic_value=args.historic_value,
+    )
+
+    out_path = Path(args.out)
+    write_jsonl(points, out_path)
+
+    summ = summary(points)
+    Path("residual_summary.json").write_text(json.dumps(summ, indent=2), encoding="utf-8")
+
+    print(json.dumps(summ, indent=2))
+    print(f"wrote {out_path} ({len(points)} points)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

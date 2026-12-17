@@ -1,0 +1,1 @@
+{"run_date": "October 23, 2026", "run_at": "2026-10-23T14:04:50Z", "register_rows": 345, "register_tip16": "9c48a0fb0946a866", "sections": [{"label": "Decisions", "passed": 30, "total": 30}, {"label": "Vocabulary", "passed": 21, "total": 21}, {"label": "Refusals", "passed": 7, "total": 7}, {"label": "Persistence", "passed": 6, "total": 6}], "total_passed": 64, "total": 64}

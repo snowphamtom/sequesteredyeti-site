@@ -1,0 +1,15 @@
+{
+  "name": "Halloween Web Builder",
+  "short_name": "Halloween",
+  "description": "Drag your finger and 48 mirrored builders shoot silk that meets at your fingertip.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#140820",
+  "theme_color": "#140820",
+  "icons": [
+    { "src": "apple-touch-icon.png?v=icon2", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "icon.svg?v=icon2", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

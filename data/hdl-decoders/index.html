@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V4 Sidon — Verilog Decoders (Both Matrices)</title>
+<meta name="description" content="Taylor Heller / Monsters Ink LLC. Two synthesizable repair-or-refuse decoders — the F₆₄ spec set and the fully closed GF(2⁷) set — sharing one…">
+<meta property="og:title" content="V4 Sidon — Verilog Decoders (Both Matrices)">
+<meta property="og:description" content="Taylor Heller / Monsters Ink LLC. Two synthesizable repair-or-refuse decoders — the F₆₄ spec set and the fully closed GF(2⁷) set — sharing one…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sequesteredyeti.art/data/hdl-decoders/">
+<style>body{background:#16130D;color:#F3E9C8;font-family:Georgia,serif;max-width:42em;margin:2em auto;padding:0 1em;line-height:1.55}
+h1{color:#C9A227;font-size:1.5em} a{color:#C9A227} code{color:#e8d9a0} li{margin:.35em 0}</style></head>
+<body>
+<h1>V4 Sidon — Verilog Decoders (Both Matrices)</h1>
+<p>Taylor Heller / Monsters Ink LLC. Two synthesizable repair-or-refuse
+decoders — the F₆₄ spec set and the fully closed GF(2⁷) set — sharing one
+architecture: syndrome calculator + admission classifier
+(0 → CLEAN, ±column → REPAIR, ±axis → TAIL, anything else → REFUSE).</p>
+<p><b>Verified:</b> exhaustive RTL simulation against an independent golden
+model — 143,005 vectors per decoder (every signed pattern of weight ≤ 3,
+plus tails): <b>PASS, 0 errors, both decoders</b>. Yosys generic synthesis:
+5,055 and 5,236 cells. <b>Measured Fmax</b> (Lattice ECP5 LFE5U-85F, post-place-and-route,
+2026-10-22): F₆₄ <b>21.98 MHz</b>, GF(2⁷) <b>23.24 MHz</b> — see
+<a href="fmax_record.md">fmax_record.md</a> for the flow and its caveat.</p>
+<ul>
+<li><a href="README.md">README.md</a> — architecture, verification, scope</li>
+<li><a href="rtl/decoder_f64.v">rtl/decoder_f64.v</a> · <a href="rtl/decoder_gf128.v">rtl/decoder_gf128.v</a> · <a href="rtl/sidon_classifier.v">rtl/sidon_classifier.v</a> · <a href="rtl/syndrome_calc.v">rtl/syndrome_calc.v</a></li>
+<li><a href="tb/tb_decoder.v">tb/tb_decoder.v</a> · <a href="gen_vectors.py">gen_vectors.py</a> — testbench and golden model</li>
+<li><a href="sim_f64.log">sim_f64.log</a> · <a href="sim_gf128.log">sim_gf128.log</a> — PASS receipts</li>
+<li><a href="fmax_record.md">fmax_record.md</a> · <a href="fmax/v7_wrap_f64_pnr.log">fmax/v7_wrap_f64_pnr.log</a> · <a href="fmax/v7_wrap_gf128_pnr.log">fmax/v7_wrap_gf128_pnr.log</a> — the Fmax measurement</li>
+<li><a href="SHA256SUMS.txt">SHA256SUMS.txt</a></li>
+</ul></body></html>

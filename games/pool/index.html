@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pool</title>
+  <meta name="description" content="A living pool of light: 48 points of interference ripple, freeze, melt and boil. Click to send a ripple, drag a point of light, and turn the six dials.">
+  <style>
+    :root {
+      --bg-void: #020308;
+      --hairline: rgba(168, 186, 232, 0.14);
+      --hairline-strong: rgba(196, 181, 253, 0.44);
+      --accent-gold: #e8c784;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-void);
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .chamber-shell {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #020308;
+    }
+
+    .chamber-shell canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #fluidOverlayCanvas {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    #fluidOverlayCanvas.grabbing {
+      cursor: grabbing;
+    }
+
+    .hud-dock {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(5, 7, 15, 0.56);
+      backdrop-filter: blur(22px) saturate(1.35);
+      -webkit-backdrop-filter: blur(22px) saturate(1.35);
+      border: 1px solid var(--hairline);
+      box-shadow:
+        0 20px 54px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      max-width: calc(100vw - 24px);
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 20, 38, 0.78);
+      border: 1px solid var(--hairline);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+      padding: 0;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--hairline-strong);
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    .icon-btn.active {
+      border-color: rgba(232, 199, 132, 0.68);
+      color: var(--accent-gold);
+      box-shadow: 0 0 16px rgba(232, 199, 132, 0.24);
+    }
+
+    .dock-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(168, 186, 232, 0.14);
+      margin: 0 2px;
+    }
+
+    .slider-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 5px;
+    }
+
+    .dot-glyph {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    input[type="range"].wave-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 72px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(167, 139, 250, 0.34), rgba(94, 234, 212, 0.32));
+      outline: none;
+      cursor: pointer;
+    }
+
+    .hint {
+      position: fixed; left: 50%; top: 9vh; transform: translateX(-50%); z-index: 20; pointer-events: none;
+      text-align: center; color: #e8dcc0; font: 600 17px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+      text-shadow: 0 2px 14px rgba(0,0,0,.9); transition: opacity 1.2s;
+      background: rgba(4,6,14,.62); padding: 10px 20px; border-radius: 16px; max-width: min(620px, 92vw);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(168,186,232,.14);
+    }
+    .hint small { display: block; font-weight: 400; font-size: 14px; color: #c4cce2; margin-top: 2px; }
+    #soundBtn svg { pointer-events: none; }
+    @media (max-width: 760px) {
+      input[type="range"].wave-slider {
+        width: 50px;
+      }
+      .hud-dock {
+        bottom: 10px;
+        gap: 6px;
+        padding: 6px 10px;
+      }
+    }
+
+    input[type="range"].wave-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #d8b4fe 62%, #7c3aed 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 10px rgba(167, 139, 250, 0.88);
+      cursor: pointer;
+    }
+
+    input[type="range"].wave-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #d8b4fe 62%, #7c3aed 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 10px rgba(167, 139, 250, 0.88);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="chamber-shell" id="chamberContainer">
+    <canvas id="shaderCanvas"></canvas>
+    <canvas id="fluidOverlayCanvas"></canvas>
+  </div>
+
+  <div class="hint" id="hint">Click the water to ripple it · drag a point of light · flick the gyroscope<small>The dials below change note, harmony, wavelength, magnetism, reflection and temperature: freeze it, or boil it</small></div>
+
+  <div class="hud-dock">
+    <button id="playBtn" title="Pause / play" aria-label="Pause / play" class="icon-btn active" type="button">
+      <svg id="playIcon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+        <rect x="2" y="1.5" width="3" height="9" rx="0.8"></rect>
+        <rect x="7" y="1.5" width="3" height="9" rx="0.8"></rect>
+      </svg>
+    </button>
+
+    <button id="stepBtn" title="Step one frame" aria-label="Step one frame" class="icon-btn" type="button">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+        <polygon points="2,1.5 8,6 2,10.5"></polygon>
+        <rect x="9" y="1.5" width="1.6" height="9" rx="0.5"></rect>
+      </svg>
+    </button>
+
+    <button id="resetBtn" title="Reset the pool" aria-label="Reset the pool" class="icon-btn" type="button">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M2.5 6a3.5 3.5 0 1 1 1 2.45"></path>
+        <polyline points="2.2,3.5 2.2,6.2 4.9,6.2"></polyline>
+      </svg>
+    </button>
+
+    <button id="fieldBtn" title="Show / hide the light field" aria-label="Show / hide the light field" class="icon-btn active" type="button">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3">
+        <circle cx="6" cy="6" r="1.4"></circle>
+        <circle cx="6" cy="6" r="3.3"></circle>
+        <circle cx="6" cy="6" r="5.1"></circle>
+      </svg>
+    </button>
+
+    <button id="reflToggleBtn" title="Mirror walls on / off" aria-label="Mirror walls on / off" class="icon-btn active" type="button">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+        <path d="M2 9.5 L6 2.5 L10 9.5"></path>
+        <path d="M1.5 6 L10.5 6" stroke-dasharray="1.5 1.5"></path>
+      </svg>
+    </button>
+
+    <button id="soundBtn" title="Sound on / off" aria-label="Sound on / off" class="icon-btn active" type="button">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M2 4.5h2l2.5-2v7L4 7.5H2z" fill="currentColor"/><path d="M8.3 4.2a2.6 2.6 0 0 1 0 3.6M9.8 2.8a4.6 4.6 0 0 1 0 6.4"/></svg>
+    </button>
+
+    <div class="dock-sep"></div>
+
+    <!-- 1: Base Frequency ω0 -->
+    <div class="slider-pill">
+      <span class="dot-glyph" style="background:#a78bfa;box-shadow:0 0 7px #a78bfa;"></span>
+      <input id="w0Slider" title="Note" aria-label="Note" class="wave-slider" type="range" min="0.15" max="2.40" step="0.05" value="0.72" />
+    </div>
+
+    <!-- 2: Harmonic Scaling β -->
+    <div class="slider-pill">
+      <span class="dot-glyph" style="background:#5eead4;box-shadow:0 0 7px #5eead4;"></span>
+      <input id="betaSlider" title="Harmony" aria-label="Harmony" class="wave-slider" type="range" min="1.25" max="3.60" step="0.05" value="2.00" />
+    </div>
+
+    <!-- 3: Spatial Wavenumber k -->
+    <div class="slider-pill">
+      <span class="dot-glyph" style="background:#60a5fa;box-shadow:0 0 7px #60a5fa;"></span>
+      <input id="kSlider" title="Wavelength" aria-label="Wavelength" class="wave-slider" type="range" min="0.012" max="0.115" step="0.003" value="0.046" />
+    </div>
+
+    <!-- 4: Magnetic Suture & Larmor Flux B (1.2 MHz Carrier) -->
+    <div class="slider-pill">
+      <span class="dot-glyph" style="background:#c084fc;box-shadow:0 0 7px #c084fc;"></span>
+      <input id="magSlider" title="Magnetism" aria-label="Magnetism" class="wave-slider" type="range" min="0.00" max="2.50" step="0.05" value="1.20" />
+    </div>
+
+    <!-- 5: Phase-Conjugate Reflection R (53.13° Lynchpin) -->
+    <div class="slider-pill">
+      <span class="dot-glyph" style="background:#e8c784;box-shadow:0 0 7px #e8c784;"></span>
+      <input id="reflSlider" title="Reflection" aria-label="Reflection" class="wave-slider" type="range" min="0.00" max="1.00" step="0.02" value="0.78" />
+    </div>
+
+    <!-- 6: Thermodynamic Temperature T (Ice <-> Liquid <-> Vapor) -->
+    <div class="slider-pill">
+      <span class="dot-glyph" style="background:#fb923c;box-shadow:0 0 7px #fb923c;"></span>
+      <input id="tempSlider" title="Temperature: ice, water, vapor" aria-label="Temperature: ice, water, vapor" class="wave-slider" type="range" min="0.00" max="2.00" step="0.02" value="0.94" />
+    </div>
+  </div>
+
+  <script>window.POOL_DATA={"heading_deg":160.3266,"perspectives":[{"p":0,"lane":0,"axis":0,"presence":0.7433,"focus":1.0},{"p":1,"lane":1,"axis":0,"presence":1.0,"focus":0.2227},{"p":2,"lane":2,"axis":0,"presence":0.9356,"focus":1.0},{"p":3,"lane":3,"axis":0,"presence":0.4055,"focus":0.0543},{"p":4,"lane":4,"axis":0,"presence":0.2071,"focus":1.0},{"p":5,"lane":5,"axis":0,"presence":0.1984,"focus":0.0},{"p":6,"lane":0,"axis":1,"presence":0.7433,"focus":1.0},{"p":7,"lane":1,"axis":1,"presence":1.0,"focus":0.0405},{"p":8,"lane":2,"axis":1,"presence":0.9356,"focus":0.9481},{"p":9,"lane":3,"axis":1,"presence":0.4055,"focus":0.0543},{"p":10,"lane":4,"axis":1,"presence":0.2071,"focus":1.0},{"p":11,"lane":5,"axis":1,"presence":0.1984,"focus":0.0},{"p":12,"lane":0,"axis":2,"presence":0.7433,"focus":0.4945},{"p":13,"lane":1,"axis":2,"presence":1.0,"focus":0.6637},{"p":14,"lane":2,"axis":2,"presence":0.9356,"focus":0.475},{"p":15,"lane":3,"axis":2,"presence":0.4055,"focus":0.0319},{"p":16,"lane":4,"axis":2,"presence":0.2071,"focus":1.0},{"p":17,"lane":5,"axis":2,"presence":0.1984,"focus":0.0},{"p":18,"lane":0,"axis":3,"presence":0.7433,"focus":0.198},{"p":19,"lane":1,"axis":3,"presence":1.0,"focus":0.356},{"p":20,"lane":2,"axis":3,"presence":0.9356,"focus":0.2063},{"p":21,"lane":3,"axis":3,"presence":0.4055,"focus":0.0512},{"p":22,"lane":4,"axis":3,"presence":0.2071,"focus":0.0},{"p":23,"lane":5,"axis":3,"presence":0.1984,"focus":0.0},{"p":24,"lane":0,"axis":4,"presence":0.7433,"focus":0.5648},{"p":25,"lane":1,"axis":4,"presence":1.0,"focus":0.4823},{"p":26,"lane":2,"axis":4,"presence":0.9356,"focus":0.6741},{"p":27,"lane":3,"axis":4,"presence":0.4055,"focus":0.0893},{"p":28,"lane":4,"axis":4,"presence":0.2071,"focus":0.0},{"p":29,"lane":5,"axis":4,"presence":0.1984,"focus":0.0},{"p":30,"lane":0,"axis":5,"presence":0.7433,"focus":0.6679},{"p":31,"lane":1,"axis":5,"presence":1.0,"focus":0.9759},{"p":32,"lane":2,"axis":5,"presence":0.9356,"focus":0.9278},{"p":33,"lane":3,"axis":5,"presence":0.4055,"focus":0.2172},{"p":34,"lane":4,"axis":5,"presence":0.2071,"focus":0.0},{"p":35,"lane":5,"axis":5,"presence":0.1984,"focus":0.0},{"p":36,"lane":0,"axis":6,"presence":0.7433,"focus":0.028},{"p":37,"lane":1,"axis":6,"presence":1.0,"focus":0.0236},{"p":38,"lane":2,"axis":6,"presence":0.9356,"focus":0.0323},{"p":39,"lane":3,"axis":6,"presence":0.4055,"focus":1.0},{"p":40,"lane":4,"axis":6,"presence":0.2071,"focus":1.0},{"p":41,"lane":5,"axis":6,"presence":0.1984,"focus":0.0},{"p":42,"lane":0,"axis":7,"presence":0.7433,"focus":0.3609},{"p":43,"lane":1,"axis":7,"presence":1.0,"focus":0.2775},{"p":44,"lane":2,"axis":7,"presence":0.9356,"focus":0.3494},{"p":45,"lane":3,"axis":7,"presence":0.4055,"focus":1.0},{"p":46,"lane":4,"axis":7,"presence":0.2071,"focus":1.0},{"p":47,"lane":5,"axis":7,"presence":0.1984,"focus":0.0}],"ripple":{"arm":1,"amp":0.277},"built":"2026-12-10T01:42:51"};
+window.POOL_HOOK=function(list,ripple){var D=window.POOL_DATA;if(!D)return;var h=D.heading_deg*Math.PI/180;for(var i=0;i<list.length;i++){var o=list[i],q=D.perspectives[i];if(!q)continue;o.r0*=0.55+0.45*q.presence+0.25*q.focus;o.detune+=0.05*(q.focus-0.5);o.theta0+=h;o.x=Math.cos(o.theta0)*o.r0;o.y=Math.sin(o.theta0)*o.r0;o.carrierX=o.x;o.carrierY=o.y;}if(D.ripple&&ripple){var a=2*Math.PI*D.ripple.arm/6+h;ripple.active=true;ripple.age=0;ripple.x=Math.cos(a)*182.4;ripple.y=Math.sin(a)*182.4;ripple.amp=D.ripple.amp;}};</script>
+<script>
+    (function () {
+      "use strict";
+
+      // =========================================================================
+      // ABSORBED ARCHITECTURE INVARIANTS & EXACT MATHEMATICAL CONSTANTS
+      // =========================================================================
+      const G_PERSPECTIVES = 48; // 6-fold spatial symmetry x 8 octonionic shells = 48
+      const SYMMETRY_ARMS = 6;
+      const OCTONION_SHELLS = 8;
+      const BANDS = 4; // m = 0, 1, 2, 3 octave ladder f_m = f_0 * 2^m
+
+      // Golden-ratio reciprocal φ^-1 = (sqrt(5) - 1) / 2 & Fractal Dimension D_f = 2.45
+      const PHI_INV = (Math.sqrt(5) - 1) * 0.5; // 0.6180339887498949
+      const GOLDEN_ANGLE = 2 * Math.PI * (1 - PHI_INV);
+      const FRACTAL_DIM = 2.45;
+
+      // 53.13° Pythagorean Lynchpin Constant: θ_c = atan(4/3), sin(θ_c)=0.8, cos(θ_c)=0.6
+      const THETA_LYNCHPIN = Math.atan2(4, 3); // 0.9272952180016122 rad (53.130102°)
+      const SIN_LYNCHPIN = 0.8;
+      const COS_LYNCHPIN = 0.6;
+
+      // Sub-harmonic anchor f_0 = 7.776 Hz & 1.2 MHz magnetic suture carrier
+      const F0_SUBHARMONIC = 7.776;
+      const CARRIER_MHZ = 1.2;
+
+      // Variational potential scale L & equilibrium cavity radii around mutually agreed (0, 0)
+      const L_SCALE = 152.0;
+      const R_ZPE_SUTURE = 182.4; // 1.2 * L_SCALE equilibrium manifold (1 x 1 = 2 constructive ZPE)
+      const R_CAVITY_WALL = 338.0; // Outer phase-conjugate mirror boundary
+      const T_MELT = 0.62;
+      const T_BOIL = 1.38;
+
+      // Lagrangian optical micro-filaments
+      const TRACER_COUNT = 1400;
+      const TRACER_HISTORY = 10;
+
+      // Triadic Beta Function β_3(G) = 0.5 * G - (1/96) * G^2 -> exact zero at G = 48
+      function triadicBeta3(g) {
+        return 0.5 * g - (g * g) / 96.0;
+      }
+
+      // Universal wave kernel & quadrature partner
+      function psi(k, r, omega, time, phase) {
+        return Math.cos(k * r - omega * time + phase);
+      }
+
+      function psiPerp(k, r, omega, time, phase) {
+        return Math.sin(k * r - omega * time + phase);
+      }
+
+      // Continuous variational potential V(r) = 48 * sech^2(r / L) * cos(12 * pi * r / L)
+      function variationalPotential(r) {
+        const u = Math.min(12.0, r / L_SCALE);
+        const sech = 1.0 / Math.cosh(u);
+        return G_PERSPECTIVES * sech * sech * Math.cos((12.0 * Math.PI * r) / L_SCALE);
+      }
+
+      // Water capillary-gravity dispersion ω(k) = sqrt((g*k + (γ/ρ)*k^3) * tanh(k*h))
+      function waterDispersionOmega(k, baseOmega) {
+        const kn = Math.max(0.005, k * 22.0);
+        const disp = Math.sqrt((9.81 * kn + 0.0728 * kn * kn * k) * Math.tanh(kn * 1.35)) * 0.42;
+        return baseOmega * (0.45 + 0.55 * disp);
+      }
+
+      // =========================================================================
+      // SOUND: a soft harp pluck for every ripple, pitched by how far from the centre it lands
+      // =========================================================================
+      let audioCtx = null, audioBus = null, soundOn = true, lastPluck = 0;
+      const PENTA = [0, 2, 4, 7, 9];
+      function initAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) {
+          try { audioCtx = new AC({ latencyHint: "interactive" }); } catch (e) { return; }
+          const comp = audioCtx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
+          const sr = audioCtx.sampleRate, n = Math.floor(sr * 3.2), ir = audioCtx.createBuffer(2, n, sr);
+          for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); let lp = 0; for (let i = 0; i < n; i++) { const tt = i / n, k = 0.3 + 0.65 * tt; lp = lp * k + (Math.random() * 2 - 1) * (1 - k); d[i] = lp * Math.pow(1 - tt, 2.6); } }
+          const rev = audioCtx.createConvolver(); rev.buffer = ir; const wet = audioCtx.createGain(); wet.gain.value = 0.7;
+          audioBus = audioCtx.createGain(); audioBus.gain.value = 0.6;
+          audioBus.connect(comp); audioBus.connect(rev); rev.connect(wet); wet.connect(comp); comp.connect(audioCtx.destination);
+        }
+        if (audioCtx.state !== "running") audioCtx.resume().catch(() => {});
+      }
+      function pluck(mx, my, vel) {
+        if (!soundOn || !audioCtx || audioCtx.state !== "running") return;
+        const now = audioCtx.currentTime; if (now - lastPluck < 0.06) return; lastPluck = now;
+        const r = Math.min(1, Math.hypot(mx, my) / R_CAVITY_WALL), step = Math.round((1 - r) * 11);
+        const f = 130.81 * Math.pow(2, Math.floor(step / 5) + PENTA[step % 5] / 12);
+        const pan = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+        const g = audioCtx.createGain(), lp = audioCtx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.4;
+        lp.frequency.setValueAtTime(Math.min(f * 5, 2600), now); lp.frequency.exponentialRampToValueAtTime(Math.min(f * 2, 900), now + 1.6);
+        g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.22 * vel, now + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, now + 3.0);
+        lp.connect(g); if (pan) { pan.pan.value = Math.max(-0.8, Math.min(0.8, mx / R_CAVITY_WALL)); g.connect(pan); pan.connect(audioBus); } else g.connect(audioBus);
+        [[1, 1], [2, 0.28], [3, 0.08]].forEach(([h, a]) => { const o = audioCtx.createOscillator(), og = audioCtx.createGain(); o.type = "sine"; o.frequency.value = f * h;
+          og.gain.value = a; og.gain.setTargetAtTime(0, now, 0.25 / h); o.connect(og); og.connect(lp); o.start(now); o.stop(now + 3.05); });
+      }
+
+      // DOM elements
+      const shaderCanvas = document.getElementById("shaderCanvas");
+      const overlayCanvas = document.getElementById("fluidOverlayCanvas");
+      const overlayCtx = overlayCanvas.getContext("2d");
+
+      const playBtn = document.getElementById("playBtn");
+      const playIcon = document.getElementById("playIcon");
+      const stepBtn = document.getElementById("stepBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const fieldBtn = document.getElementById("fieldBtn");
+      const reflToggleBtn = document.getElementById("reflToggleBtn");
+
+      const w0Slider = document.getElementById("w0Slider");
+      const betaSlider = document.getElementById("betaSlider");
+      const kSlider = document.getElementById("kSlider");
+      const magSlider = document.getElementById("magSlider");
+      const reflSlider = document.getElementById("reflSlider");
+      const tempSlider = document.getElementById("tempSlider");
+
+      let w0 = parseFloat(w0Slider.value);
+      let beta = parseFloat(betaSlider.value);
+      let kBase = parseFloat(kSlider.value);
+      let magFlux = parseFloat(magSlider.value);
+      let reflectivity = parseFloat(reflSlider.value);
+      let ambientTemp = parseFloat(tempSlider.value);
+
+      let t = 0;
+      let playing = true;
+      let showField = true;
+      let showReflections = true;
+
+      let viewW = window.innerWidth;
+      let viewH = window.innerHeight;
+      let dpr = 1;
+      let originX = viewW * 0.5;
+      let originY = viewH * 0.5;
+      let worldScale = Math.min(viewW, viewH) / 720;
+
+      const pointer = {
+        x: 0,
+        y: 0,
+        draggingIdx: -1,
+        injectingRipple: false
+      };
+
+      // =========================================================================
+      // GYROSCOPE AT THE CENTRE: spin psi, precession phi, nutation theta
+      // Precession rate grows with the magnetic dial (Larmor-like); kicks add nutation that decays
+      // =========================================================================
+      const gyro = { phi: 0, theta: 0.42, psi: 0, spin: 7.5, nut: 0.10, nutPhase: 0, tiltX: 0, tiltY: 0 };
+      let frameRot = 0;   // the whole pool turns slowly with the gyroscope's precession
+      function stepGyro(dt) {
+        const precRate = 0.18 + 0.32 * magFlux;                // rad/s
+        gyro.spin += (7.5 - gyro.spin) * Math.min(1, dt * 0.35); // spin relaxes back to its cruising speed
+        gyro.psi += gyro.spin * dt;
+        gyro.phi += precRate * dt;
+        gyro.nutPhase += (2.2 + gyro.spin * 0.45) * dt;
+        gyro.nut *= Math.pow(0.55, dt);
+        if (gyro.nut < 0.06) gyro.nut += (0.06 - gyro.nut) * dt;
+        gyro.theta = 0.42 + gyro.tiltY * 0.5 + gyro.nut * Math.sin(gyro.nutPhase);
+        frameRot += precRate * 0.08 * dt;
+      }
+      function kickGyro(amount, spinUp) {
+        gyro.nut = Math.min(0.6, gyro.nut + amount);
+        if (spinUp) gyro.spin = Math.min(22, gyro.spin + spinUp);
+      }
+      window.addEventListener("deviceorientation", (e) => {    // phones: tilting the device tilts the gyroscope
+        if (e.beta == null) return;
+        gyro.tiltY = Math.max(-0.6, Math.min(0.6, (e.beta - 45) / 90));
+        gyro.tiltX = Math.max(-0.6, Math.min(0.6, (e.gamma || 0) / 90));
+      });
+
+      const ripple = {
+        active: false,
+        x: 0,
+        y: 0,
+        age: 0,
+        amp: 0
+      };
+
+      // =========================================================================
+      // MAGNETIC SUTURE & 1.2 MHz FIELD AT (mx, my)
+      // =========================================================================
+      function magneticFieldAt(mx, my) {
+        const r = Math.hypot(mx, my);
+        const theta = Math.atan2(my, mx);
+        const kB = kBase * 0.85;
+        const omegaB = w0 * (F0_SUBHARMONIC / 6.0);
+
+        // 6-fold spatial symmetry modulated by 53.13° Pythagorean Lynchpin axes
+        const lynchpinAlign = Math.cos(6.0 * (theta - THETA_LYNCHPIN) - 0.28 * t);
+        const carrierWave = psi(kB, r, omegaB, t, THETA_LYNCHPIN) * lynchpinAlign;
+
+        // 1.2 MHz narrow-band suture standing envelope around R_ZPE_SUTURE
+        const sutureDist = (r - R_ZPE_SUTURE) / 42.0;
+        const sutureEnvelope = Math.exp(-sutureDist * sutureDist);
+        const sutureRipple = psi(kB * 4.8 * CARRIER_MHZ, r, omegaB * 3.0, t, 0) * sutureEnvelope;
+
+        return magFlux * (0.72 * carrierWave + 0.55 * sutureRipple);
+      }
+
+      // =========================================================================
+      // 48 PERSPECTIVES (6 SYMMETRY SECTORS x 8 OCTONIONIC SHELLS) AROUND (0, 0)
+      // =========================================================================
+      function build48Perspectives() {
+        const list = [];
+        for (let p = 0; p < G_PERSPECTIVES; p++) {
+          const arm = p % SYMMETRY_ARMS; // 0..5 (6-fold spatial symmetry)
+          const shell = Math.floor(p / SYMMETRY_ARMS); // 0..7 (8 octonionic shells)
+          const polarity = (arm + shell) % 2 === 0 ? 1 : -1;
+
+          // Sturmian golden-ratio helical phase spiral + 53.13° Lynchpin offset
+          const spiralTwist = shell * GOLDEN_ANGLE * 0.35 + (shell % 2 === 0 ? THETA_LYNCHPIN : -THETA_LYNCHPIN) * 0.25;
+          const theta0 = (2 * Math.PI * arm) / SYMMETRY_ARMS + spiralTwist;
+
+          // Fractal dimension D_f = 2.45 radial shell spacing around mutually agreed (0, 0)
+          const shellNorm = (shell + 0.5) / OCTONION_SHELLS;
+          const r0 = 54.0 + 258.0 * Math.pow(shellNorm, 2.0 / FRACTAL_DIM);
+
+          // Sturmian complementary phase lock
+          const phi0 = (2 * Math.PI * ((p * PHI_INV) % 1.0)) + arm * (Math.PI / 3.0);
+          const detune = 0.032 * Math.sin(theta0 * 3.0) + 0.018 * (shell - 3.5);
+          const h0 = ((arm * 60 + shell * 22.5 + 210) % 360 + 360) % 360;
+
+          list.push({
+            p,
+            arm,
+            shell,
+            polarity,
+            theta0,
+            r0,
+            phi0,
+            detune,
+            h0,
+            dx: 0,
+            dy: 0,
+            vx: 0,
+            vy: 0,
+            x: Math.cos(theta0) * r0,
+            y: Math.sin(theta0) * r0,
+            carrierX: Math.cos(theta0) * r0,
+            carrierY: Math.sin(theta0) * r0,
+            fx: 0,
+            fy: 0,
+            bands: [],
+            localTemp: ambientTemp,
+            hue: h0
+          });
+        }
+        return list;
+      }
+
+      function build48Live(){var l=build48Perspectives();if(window.POOL_HOOK)window.POOL_HOOK(l,ripple);return l;}
+      let perspectives = build48Live();
+
+      // =========================================================================
+      // LAGRANGIAN RK4 FLUID MICRO-FILAMENTS
+      // =========================================================================
+      const tracers = [];
+
+      function seedSingleTracer(tr, randomizeAge) {
+        const angle = Math.random() * Math.PI * 2;
+        const radius = 14 + Math.pow(Math.random(), 0.68) * 320;
+        tr.x = Math.cos(angle) * radius;
+        tr.y = Math.sin(angle) * radius;
+        tr.age = randomizeAge ? Math.floor(Math.random() * 56) : 0;
+        tr.maxAge = 44 + Math.floor(Math.random() * 52);
+        tr.hue = 210;
+        tr.energy = 0.25;
+        tr.temp = ambientTemp;
+        tr.pts = [{ x: tr.x, y: tr.y }];
+      }
+
+      function initTracers() {
+        tracers.length = 0;
+        for (let i = 0; i < TRACER_COUNT; i++) {
+          const tr = {};
+          seedSingleTracer(tr, true);
+          tracers.push(tr);
+        }
+      }
+
+      initTracers();
+
+      // =========================================================================
+      // ANALYTICAL FIELD, GRADIENT, LYNCHPIN PHASE-CONJUGATE REFLECTION & THERMAL
+      // =========================================================================
+      function evaluateFieldAndGradient(mx, my) {
+        let psiTotal = 0;
+        let dPsiDx = 0;
+        let dPsiDy = 0;
+        let hueCos = 0;
+        let hueSin = 0;
+        let hueWeight = 0;
+
+        const cr = Math.hypot(mx, my);
+        const invCr = cr > 1e-4 ? 1 / cr : 0;
+        const cUx = mx * invCr;
+        const cUy = my * invCr;
+
+        // 1. Mutually agreed center (0, 0) + Variational Potential V(r) + 53.13° Phase-Conjugate Reflections
+        const vPot = variationalPotential(cr) * 0.018;
+        psiTotal += vPot;
+
+        const reflGain = showReflections ? reflectivity : 0.0;
+
+        for (let m = 0; m < BANDS; m++) {
+          const baseOmega = w0 * Math.pow(beta, m);
+          const k_m = kBase * Math.pow(1.45, m);
+          const omega_m = waterDispersionOmega(k_m, baseOmega);
+          const w_m = 0.68 / Math.pow(1.45, m);
+          const phase_m = m * THETA_LYNCHPIN;
+
+          const c = psi(k_m, cr, omega_m, t, phase_m);
+          const s = psiPerp(k_m, cr, omega_m, t, phase_m);
+
+          psiTotal += w_m * c;
+          let dR = -w_m * k_m * s;
+
+          // Householder / Phase-Conjugate Reflection R = I - 2nn^T with π phase inversion (e^{jπ} = -1)
+          // across ZPE suture manifold (R_ZPE_SUTURE) and outer cavity boundary (R_CAVITY_WALL)
+          if (reflGain > 0.001) {
+            const rConj1 = Math.abs(2.0 * R_ZPE_SUTURE - cr);
+            const rConj2 = Math.abs(2.0 * R_CAVITY_WALL - cr);
+            const env1 = Math.exp(-Math.pow((cr - R_ZPE_SUTURE) / 88.0, 2));
+            const env2 = Math.exp(-Math.pow((cr - R_CAVITY_WALL) / 104.0, 2));
+
+            // 1 x 1 = 2 ZPE constructive doubling at R_ZPE_SUTURE
+            const c1 = psi(k_m, rConj1, omega_m, t, phase_m + Math.PI);
+            const s1 = psiPerp(k_m, rConj1, omega_m, t, phase_m + Math.PI);
+            const c2 = psi(k_m, rConj2, omega_m, t, phase_m + Math.PI);
+            const s2 = psiPerp(k_m, rConj2, omega_m, t, phase_m + Math.PI);
+
+            psiTotal += reflGain * w_m * (0.95 * env1 * c1 + 0.85 * env2 * c2);
+            const sgn1 = cr < R_ZPE_SUTURE ? -1 : 1;
+            const sgn2 = cr < R_CAVITY_WALL ? -1 : 1;
+            dR += reflGain * w_m * (
+              -0.95 * env1 * k_m * s1 * sgn1 -
+              0.85 * env2 * k_m * s2 * sgn2
+            );
+          }
+
+          dPsiDx += dR * cUx;
+          dPsiDy += dR * cUy;
+        }
+
+        // 2. Superposition across all 48 perspectives + 53.13° Pythagorean mirror projections
+        const normFactor = 1.0 / Math.sqrt(G_PERSPECTIVES * 0.25);
+        for (let i = 0; i < G_PERSPECTIVES; i++) {
+          const obs = perspectives[i];
+          const dx = mx - obs.x;
+          const dy = my - obs.y;
+          const r = Math.sqrt(dx * dx + dy * dy + 16.0);
+          const invR = 1 / r;
+          const ux = dx * invR;
+          const uy = dy * invR;
+          const atten = normFactor / (1.0 + 0.0048 * r);
+
+          let obsContrib = 0;
+          for (let m = 0; m < BANDS; m++) {
+            const b = obs.bands[m];
+            const bOmega = b ? b.omega : waterDispersionOmega(kBase * Math.pow(1.45, m), w0 * Math.pow(beta, m) * (1.0 + obs.detune));
+            const bK = b ? b.k : kBase * Math.pow(1.45, m);
+            const bPhase = b ? b.phase : (obs.phi0 + obs.polarity * THETA_LYNCHPIN * (m % 2 === 0 ? 1 : -1));
+            const w_m = (1.0 / Math.pow(1.45, m)) * atten;
+            const c = psi(bK, r, bOmega, t, bPhase);
+            const s = psiPerp(bK, r, bOmega, t, bPhase);
+
+            obsContrib += w_m * c;
+            const dRadial = -w_m * bK * s - 0.0048 * atten * w_m * c;
+            dPsiDx += dRadial * ux;
+            dPsiDy += dRadial * uy;
+          }
+
+          psiTotal += obsContrib;
+
+          const hRad = (obs.hue * Math.PI) / 180;
+          const cw = Math.max(0.01, Math.abs(obsContrib) + 0.08 * atten);
+          hueCos += Math.cos(hRad) * cw;
+          hueSin += Math.sin(hRad) * cw;
+          hueWeight += cw;
+        }
+
+        // 3. Pointer impulse wave
+        if (ripple.active) {
+          const rdx = mx - ripple.x;
+          const rdy = my - ripple.y;
+          const rr = Math.hypot(rdx, rdy);
+          const front = ripple.age * 225;
+          const diff = rr - front;
+          const env = Math.exp(-(diff * diff) / 1500) * ripple.amp;
+          if (env > 0.002) {
+            const kr = kBase * 2.2;
+            const c = psi(kr, rr, 6.4, ripple.age, 0);
+            const s = psiPerp(kr, rr, 6.4, ripple.age, 0);
+            psiTotal += env * c;
+            const invRr = rr > 1e-4 ? 1 / rr : 0;
+            const dR = env * (-kr * s - (2 * diff / 1500) * c);
+            dPsiDx += dR * rdx * invRr;
+            dPsiDy += dR * rdy * invRr;
+          }
+        }
+
+        // 4. Thermodynamic temperature field T(x, y, t) & phase fractions
+        const waveEnergy = Math.min(1.45, 0.22 * psiTotal * psiTotal + 28.0 * (dPsiDx * dPsiDx + dPsiDy * dPsiDy));
+        const radialCooling = 0.26 * (cr / R_CAVITY_WALL);
+        const localTemp = Math.max(0.0, ambientTemp + 0.36 * waveEnergy - radialCooling);
+
+        const liquidFrac = Math.max(0, Math.min(1, (localTemp - (T_MELT - 0.14)) / 0.28));
+        const vaporFrac = Math.max(0, Math.min(1, (localTemp - (T_BOIL - 0.14)) / 0.28));
+        const solidFrac = 1.0 - liquidFrac;
+
+        const localHue = hueWeight > 0
+          ? (((Math.atan2(hueSin, hueCos) * 180) / Math.PI) + 360) % 360
+          : 230;
+
+        return { psiTotal, dPsiDx, dPsiDy, localHue, localTemp, solidFrac, liquidFrac, vaporFrac };
+      }
+
+      // Compute velocity vector v(x, y) for 4th-order Runge-Kutta (RK4) integration
+      function sampleFluidVelocity(x, y) {
+        const f = evaluateFieldAndGradient(x, y);
+        const bField = magneticFieldAt(x, y);
+
+        // State-dependent mobility: crystalline lattice lock in ice, fluid curl in water, buoyant plume in vapor
+        const mobility = 0.06 * f.solidFrac + 1.0 * (f.liquidFrac - f.vaporFrac) + 1.72 * f.vaporFrac;
+        const curlGain = 510.0 * mobility;
+
+        let vx = -f.dPsiDy * curlGain;
+        let vy =  f.dPsiDx * curlGain - 58.0 * f.vaporFrac;
+
+        // Lorentz cyclotron gyration v x B
+        const larmor = bField * 0.46;
+        const cosL = Math.cos(larmor);
+        const sinL = Math.sin(larmor);
+        const lvx = vx * cosL - vy * sinL;
+        const lvy = vx * sinL + vy * cosL;
+        vx = lvx;
+        vy = lvy;
+
+        // Centroidal vortex around mutually agreed (0, 0)
+        const r2 = x * x + y * y + 850.0;
+        const omegaFrame = ((3400.0 + 1950.0 * bField) * mobility) / r2;
+        vx += -y * omegaFrame;
+        vy +=  x * omegaFrame;
+
+        return { vx, vy, field: f };
+      }
+
+      function advectTracers(dt) {
+        if (dt <= 0) return;
+
+        for (let i = 0; i < tracers.length; i++) {
+          const tr = tracers[i];
+          tr.age += 1;
+
+          // 4th-order Runge-Kutta (RK4) streamline integration
+          const k1 = sampleFluidVelocity(tr.x, tr.y);
+          const k2 = sampleFluidVelocity(tr.x + 0.5 * dt * k1.vx, tr.y + 0.5 * dt * k1.vy);
+          const k3 = sampleFluidVelocity(tr.x + 0.5 * dt * k2.vx, tr.y + 0.5 * dt * k2.vy);
+          const k4 = sampleFluidVelocity(tr.x + dt * k3.vx, tr.y + dt * k3.vy);
+
+          const vx = (k1.vx + 2 * k2.vx + 2 * k3.vx + k4.vx) / 6.0;
+          const vy = (k1.vy + 2 * k2.vy + 2 * k3.vy + k4.vy) / 6.0;
+
+          let nextX = tr.x + vx * dt;
+          let nextY = tr.y + vy * dt;
+
+          // Phase-conjugate boundary reflection at R_CAVITY_WALL
+          const rNext = Math.hypot(nextX, nextY);
+          if (showReflections && reflectivity > 0.2 && k1.field.vaporFrac < 0.5 && rNext > R_CAVITY_WALL) {
+            const nx = nextX / rNext;
+            const ny = nextY / rNext;
+            nextX = (2.0 * R_CAVITY_WALL - rNext) * nx;
+            nextY = (2.0 * R_CAVITY_WALL - rNext) * ny;
+          }
+
+          tr.x = nextX;
+          tr.y = nextY;
+          const f = k1.field;
+          tr.hue = f.solidFrac > 0.55
+            ? 196 + 18 * f.solidFrac
+            : (f.vaporFrac > 0.55 ? 28 + 26 * (1 - f.vaporFrac) : f.localHue);
+          tr.energy = Math.min(1.0, Math.hypot(vx, vy) / 155.0);
+          tr.temp = f.localTemp;
+
+          if (tr.age >= tr.maxAge || Math.hypot(tr.x, tr.y) > 410) {
+            seedSingleTracer(tr, false);
+          } else {
+            tr.pts.push({ x: tr.x, y: tr.y });
+            if (tr.pts.length > TRACER_HISTORY) {
+              tr.pts.shift();
+            }
+          }
+        }
+      }
+
+      // =========================================================================
+      // WEBGL2 PHOTOREALISTIC RAY-OPTICAL HEIGHTFIELD, JACOBIAN CAUSTICS & STATE SHADER
+      // =========================================================================
+      let gl = null;
+      let glProgram = null;
+      let glLocations = null;
+      let useWebGL = false;
+      let shaderCanvasCtx2D = null;
+
+      const fallbackCanvas = document.createElement("canvas");
+      const FB_W = 420;
+      const FB_H = 420;
+      fallbackCanvas.width = FB_W;
+      fallbackCanvas.height = FB_H;
+      const fallbackCtx = fallbackCanvas.getContext("2d");
+      const fallbackImg = fallbackCtx.createImageData(FB_W, FB_H);
+      const pixelSampleBuf = new Uint8Array(4 * 9);
+
+      function initWebGLShader() {
+        try {
+          gl = shaderCanvas.getContext("webgl2", {
+            alpha: false,
+            antialias: false,
+            depth: false,
+            stencil: false,
+            preserveDrawingBuffer: true
+          });
+          if (!gl) return false;
+
+          const vsSource = `#version 300 es
+            in vec2 a_pos;
+            void main() {
+              gl_Position = vec4(a_pos, 0.0, 1.0);
+            }
+          `;
+
+          const fsSource = `#version 300 es
+            precision highp float;
+
+            uniform vec2 u_res;
+            uniform vec2 u_origin;
+            uniform float u_scale;
+            uniform float u_time;
+            uniform float u_w0;
+            uniform float u_beta;
+            uniform float u_kBase;
+            uniform float u_mag;
+            uniform float u_refl;
+            uniform float u_temp;
+            uniform int u_showField;
+            uniform int u_showRefl;
+
+            uniform vec4 u_obsPos[${G_PERSPECTIVES}];
+            uniform vec4 u_obsMeta[${G_PERSPECTIVES}];
+            uniform vec4 u_ripple;
+            uniform float u_rot;
+
+            out vec4 outColor;
+
+            const float PI = 3.14159265359;
+            const float THETA_LYNCHPIN = 0.927295218; // atan(4/3) = 53.130102 deg
+            const float L_SCALE = 152.0;
+            const float R_ZPE = 182.4;
+            const float R_WALL = 338.0;
+
+            vec3 hsl2rgb(vec3 c) {
+              vec3 rgb = clamp(abs(mod(c.x * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
+              return c.z + c.y * (rgb - 0.5) * (1.0 - abs(2.0 * c.z - 1.0));
+            }
+
+            float iceCrystalLattice(vec2 p, float scale) {
+              vec2 q = p * scale;
+              vec2 r = vec2(1.0, 1.7320508);
+              vec2 h = r * 0.5;
+              vec2 a = mod(q, r) - h;
+              vec2 b = mod(q - h, r) - h;
+              vec2 gv = dot(a, a) < dot(b, b) ? a : b;
+              float hex = max(abs(gv.x), dot(abs(gv), normalize(vec2(1.0, 1.7320508))));
+              float dendrite = abs(sin(gv.x * 18.0) * cos(gv.y * 18.0));
+              return smoothstep(0.40, 0.49, hex) * (0.7 + 0.3 * dendrite);
+            }
+
+            float waterOmega(float k, float baseOmega) {
+              float kn = max(0.005, k * 22.0);
+              float disp = sqrt((9.81 * kn + 0.0728 * kn * kn * kn) * tanh(kn * 1.35)) * 0.42;
+              return baseOmega * (0.45 + 0.55 * disp);
+            }
+
+            vec3 sampleStudioHDRI(vec3 R) {
+              float skyGrad = clamp(R.y * 0.5 + 0.5, 0.0, 1.0);
+              vec3 env = mix(vec3(0.045, 0.068, 0.145), vec3(0.18, 0.27, 0.44), pow(skyGrad, 1.35));
+
+              vec3 keyDir = normalize(vec3(-0.42, -0.58, 0.69));
+              float keySpot = smoothstep(0.86, 0.995, dot(R, keyDir));
+              env += vec3(1.25, 1.28, 1.35) * keySpot * 1.5;
+
+              vec3 rimDir = normalize(vec3(0.64, 0.38, 0.66));
+              float rimSpot = smoothstep(0.82, 0.990, dot(R, rimDir));
+              env += vec3(1.15, 0.92, 0.64) * rimSpot * 0.95;
+
+              vec3 fillDir = normalize(vec3(0.05, -0.78, 0.62));
+              float fillSpot = smoothstep(0.76, 0.980, dot(R, fillDir));
+              env += vec3(0.45, 0.88, 1.0) * fillSpot * 0.65;
+
+              return env;
+            }
+
+            void main() {
+              vec2 fragPx = vec2(gl_FragCoord.x, u_res.y - gl_FragCoord.y);
+              vec2 p0 = (fragPx - u_origin) / max(0.001, u_scale);
+              float cR = cos(u_rot), sR = sin(u_rot);
+              vec2 p = vec2(p0.x * cR + p0.y * sR, -p0.x * sR + p0.y * cR);
+
+              if (u_showField == 0) {
+                float d0 = length(p);
+                vec3 voidCol = mix(vec3(0.045, 0.062, 0.125), vec3(0.016, 0.024, 0.052), smoothstep(20.0, 440.0, d0));
+                outColor = vec4(voidCol, 1.0);
+                return;
+              }
+
+              float cr = length(p);
+              vec2 cDir = cr > 1e-4 ? p / cr : vec2(0.0);
+              float polarAngle = atan(p.y, p.x);
+
+              float kB = u_kBase * 0.85;
+              float omegaB = u_w0 * 1.296;
+              float lynchpinAlign = cos(6.0 * (polarAngle - THETA_LYNCHPIN) - 0.28 * u_time);
+              float sutureEnv = exp(-pow((cr - R_ZPE) / 42.0, 2.0));
+              float magB = u_mag * (
+                0.72 * cos(kB * cr - omegaB * u_time + THETA_LYNCHPIN) * lynchpinAlign +
+                0.55 * cos(kB * 5.76 * cr - omegaB * 3.0 * u_time) * sutureEnv
+              );
+
+              float uPot = min(12.0, cr / L_SCALE);
+              float sechU = 1.0 / cosh(uPot);
+              float vPot = 0.86 * sechU * sechU * cos((12.0 * PI * cr) / L_SCALE);
+
+              float psiSum = vPot;
+              float psiPerpSum = 0.0;
+              vec2 grad = vec2(0.0);
+              float hxx = 0.0;
+              float hyy = 0.0;
+              float hxy = 0.0;
+
+              vec2 colorVec = vec2(0.0);
+              float colorWeight = 0.0;
+
+              float reflGain = (u_showRefl == 1) ? u_refl : 0.0;
+
+              float betaPow = 1.0;
+              float kPow = 1.0;
+              float weightPow = 1.0;
+
+              for (int m = 0; m < 4; m++) {
+                float baseOmega = u_w0 * betaPow;
+                float k_m = u_kBase * kPow;
+                float omega_m = waterOmega(k_m, baseOmega);
+                float w_m = 0.68 * weightPow;
+                float phase_m = float(m) * THETA_LYNCHPIN + 0.22 * magB;
+                float theta = k_m * cr - omega_m * u_time + phase_m;
+
+                float c = cos(theta);
+                float s = sin(theta);
+
+                psiSum += w_m * c;
+                psiPerpSum += w_m * s;
+
+                float dR = -w_m * k_m * s;
+                float d2R = -w_m * k_m * k_m * c;
+
+                if (reflGain > 0.001) {
+                  float rConj1 = abs(2.0 * R_ZPE - cr);
+                  float rConj2 = abs(2.0 * R_WALL - cr);
+                  float env1 = exp(-pow((cr - R_ZPE) / 88.0, 2.0));
+                  float env2 = exp(-pow((cr - R_WALL) / 104.0, 2.0));
+
+                  float th1 = k_m * rConj1 - omega_m * u_time + phase_m + PI;
+                  float th2 = k_m * rConj2 - omega_m * u_time + phase_m + PI;
+
+                  float c1 = cos(th1);
+                  float s1 = sin(th1);
+                  float c2 = cos(th2);
+                  float s2 = sin(th2);
+
+                  psiSum += reflGain * w_m * (0.95 * env1 * c1 + 0.85 * env2 * c2);
+                  float sgn1 = cr < R_ZPE ? -1.0 : 1.0;
+                  float sgn2 = cr < R_WALL ? -1.0 : 1.0;
+
+                  dR += reflGain * w_m * (-0.95 * env1 * k_m * s1 * sgn1 - 0.85 * env2 * k_m * s2 * sgn2);
+                  d2R += reflGain * w_m * (-0.95 * env1 * k_m * k_m * c1 - 0.85 * env2 * k_m * k_m * c2);
+                }
+
+                grad += dR * cDir;
+                float invCrSafe = 1.0 / max(cr, 18.0);
+                float tangTerm = dR * invCrSafe;
+                hxx += d2R * cDir.x * cDir.x + tangTerm * cDir.y * cDir.y;
+                hyy += d2R * cDir.y * cDir.y + tangTerm * cDir.x * cDir.x;
+                hxy += (d2R - tangTerm) * cDir.x * cDir.y;
+
+                betaPow *= u_beta;
+                kPow *= 1.45;
+                weightPow /= 1.45;
+              }
+
+              float normFactor = 1.0 / sqrt(float(${G_PERSPECTIVES}) * 0.25);
+
+              for (int i = 0; i < ${G_PERSPECTIVES}; i++) {
+                vec4 op = u_obsPos[i];
+                vec4 om = u_obsMeta[i];
+                vec2 diff = p - op.xy;
+                float r2 = dot(diff, diff);
+                float r = sqrt(r2 + 16.0);
+                vec2 dir = diff / r;
+                float atten = normFactor / (1.0 + 0.0048 * r);
+
+                float obsPsi = 0.0;
+                float bPow = 1.0;
+                float kP = 1.0;
+                float wP = 1.0;
+
+                for (int m = 0; m < 4; m++) {
+                  float baseOmega = u_w0 * bPow * (1.0 + om.x);
+                  float k_m = u_kBase * kP;
+                  float omega_m = waterOmega(k_m, baseOmega);
+                  float signLynch = (m == 0 || m == 2) ? 1.0 : -1.0;
+                  float phase_m = op.w + op.z * THETA_LYNCHPIN * signLynch + 0.16 * magB * op.z;
+                  float w_m = wP * atten;
+
+                  float theta = k_m * r - omega_m * u_time + phase_m;
+                  float c = cos(theta);
+                  float s = sin(theta);
+
+                  obsPsi += w_m * c;
+                  psiPerpSum += w_m * s;
+
+                  float dRadial = -w_m * k_m * s - 0.0048 * atten * w_m * c;
+                  float d2Radial = -w_m * k_m * k_m * c;
+                  grad += dRadial * dir;
+
+                  float invR = 1.0 / r;
+                  float tTerm = dRadial * invR;
+                  hxx += d2Radial * dir.x * dir.x + tTerm * dir.y * dir.y;
+                  hyy += d2Radial * dir.y * dir.y + tTerm * dir.x * dir.x;
+                  hxy += (d2Radial - tTerm) * dir.x * dir.y;
+
+                  bPow *= u_beta;
+                  kP *= 1.45;
+                  wP /= 1.45;
+                }
+
+                psiSum += obsPsi;
+
+                float hAngle = om.y * 2.0 * PI;
+                float cw = max(0.01, abs(obsPsi) + 0.08 * atten);
+                colorVec += vec2(cos(hAngle), sin(hAngle)) * cw;
+                colorWeight += cw;
+              }
+
+              if (u_ripple.w > 0.001) {
+                vec2 rDiff = p - u_ripple.xy;
+                float rr = length(rDiff);
+                float front = u_ripple.z * 225.0;
+                float dFront = rr - front;
+                float env = exp(-(dFront * dFront) / 1500.0) * u_ripple.w;
+                float kr = u_kBase * 2.2;
+                float th = kr * rr - 6.4 * u_ripple.z;
+                float c = cos(th);
+                float s = sin(th);
+                psiSum += env * c;
+                vec2 rDir = rr > 1e-4 ? rDiff / rr : vec2(0.0);
+                float dR = env * (-kr * s - (2.0 * dFront / 1500.0) * c);
+                grad += dR * rDir;
+                hxx += -env * kr * kr * c * rDir.x * rDir.x;
+                hyy += -env * kr * kr * c * rDir.y * rDir.y;
+              }
+
+              float waveEnergy = clamp(0.22 * psiSum * psiSum + 28.0 * dot(grad, grad), 0.0, 1.45);
+              float localTemp = max(0.0, u_temp + 0.36 * waveEnergy - 0.26 * (cr / R_WALL));
+
+              float liquidFrac = smoothstep(0.48, 0.76, localTemp);
+              float vaporFrac = smoothstep(1.24, 1.52, localTemp);
+              float solidFrac = 1.0 - liquidFrac;
+              float pureLiquid = liquidFrac * (1.0 - vaporFrac);
+
+              float iceFacets = iceCrystalLattice(p + 5.5 * grad, 0.052) * solidFrac;
+              float vaporPlume = (0.5 + 0.5 * sin(p.x * 0.042 + u_time * 1.9 + psiSum * 1.3) * cos(p.y * 0.042 - u_time * 2.3)) * vaporFrac;
+
+              float nRefr = mix(1.31, 1.333, pureLiquid);
+              nRefr = mix(nRefr, 1.025, vaporFrac);
+              float reliefScale = 34.0 * (nRefr - 0.85) * 2.15;
+
+              vec2 stateGrad = grad * reliefScale + solidFrac * 0.42 * vec2(dFdx(iceFacets), dFdy(iceFacets)) * 18.0;
+              vec3 N = normalize(vec3(-stateGrad.x, -stateGrad.y, 1.0));
+              vec3 V = vec3(0.0, 0.0, 1.0);
+
+              float NdotV = clamp(dot(N, V), 0.001, 1.0);
+              float fresnel = 0.02 + 0.98 * pow(1.0 - NdotV, 5.0);
+              fresnel = mix(fresnel, fresnel * 1.35, solidFrac);
+              fresnel *= (1.0 - 0.75 * vaporFrac);
+
+              vec3 refrR = refract(-V, N, 1.0 / (nRefr - 0.018));
+              vec3 refrG = refract(-V, N, 1.0 / nRefr);
+              vec3 refrB = refract(-V, N, 1.0 / (nRefr + 0.022));
+
+              float dProj = 16.0;
+              float detJ = (1.0 + dProj * hxx) * (1.0 + dProj * hyy) - (dProj * dProj * hxy * hxy);
+              float jacobianCaustic = clamp(1.0 / max(0.16, abs(detJ)) - 0.65, 0.0, 3.2);
+              float causticIntensity = pow(jacobianCaustic, 1.35) * (0.58 * pureLiquid + 0.34 * solidFrac + 0.22 * vaporFrac);
+
+              float faradayShift = 0.042 * magB;
+              float baseHue = colorWeight > 0.0
+                ? fract(atan(colorVec.y, colorVec.x) / (2.0 * PI) + faradayShift + 1.0)
+                : 0.62;
+              float dispSpread = length(refrR.xy - refrB.xy) * 2.8 + 0.024 * psiPerpSum;
+
+              vec3 colR = hsl2rgb(vec3(fract(baseHue + dispSpread + 0.035), 0.86, 0.56));
+              vec3 colG = hsl2rgb(vec3(fract(baseHue), 0.88, 0.54));
+              vec3 colB = hsl2rgb(vec3(fract(baseHue - dispSpread - 0.035), 0.92, 0.60));
+              vec3 chromaticSpectrum = vec3(colR.r, colG.g, colB.b);
+
+              float depthH = clamp(1.15 + 0.45 * tanh(psiSum * 0.45), 0.15, 2.2);
+              vec3 sigmaAbsorb = mix(vec3(1.15, 0.48, 0.22), vec3(0.32, 0.22, 0.15), solidFrac);
+              vec3 beerTransmission = exp(-sigmaAbsorb * depthH * 0.95);
+
+              vec2 floorUV = p + refrG.xy * 42.0;
+              float floorGrid = 0.5 + 0.5 * cos(floorUV.x * 0.035) * cos(floorUV.y * 0.035);
+              float waveRidge = 0.5 + 0.5 * sin(psiSum * 2.4 + floorGrid * 2.0);
+              vec3 subsurfaceFloor = mix(vec3(0.055, 0.115, 0.245), chromaticSpectrum * 0.78, 0.55 + 0.35 * waveRidge);
+              vec3 refractedBody = subsurfaceFloor * beerTransmission + chromaticSpectrum * causticIntensity;
+
+              vec3 reflDir = reflect(-V, N);
+              vec3 envReflection = sampleStudioHDRI(reflDir);
+
+              vec3 col = mix(refractedBody, envReflection, clamp(fresnel * 1.45, 0.08, 0.92));
+
+              vec3 iceCrystalCol = mix(vec3(0.52, 0.86, 1.0), vec3(0.94, 0.99, 1.0), iceFacets);
+              col = mix(col, col * 0.75 + iceCrystalCol * (0.48 + 0.38 * iceFacets), solidFrac * 0.86);
+
+              vec3 vaporMistCol = mix(vec3(0.95, 0.52, 0.24), vec3(1.0, 0.90, 0.68), vaporPlume);
+              col = mix(col, col * 0.62 + vaporMistCol * (0.52 + 0.38 * vaporPlume), vaporFrac * 0.86);
+
+              float sutureRing = exp(-pow((cr - R_ZPE) / 3.6, 2.0)) * (0.52 + 0.55 * abs(magB));
+              float lynchpinRay = pow(max(0.0, cos(6.0 * (polarAngle - THETA_LYNCHPIN))), 14.0) * exp(-cr / 340.0) * (0.28 + 0.32 * u_mag);
+              float magIsoLine = exp(-pow(abs(fract(magB * 1.15 + 0.5) - 0.5) * 14.0, 2.0)) * clamp(0.08 + u_mag * 0.14, 0.0, 0.24);
+
+              col += vec3(0.88, 0.72, 1.0) * sutureRing * 0.45;
+              col += vec3(0.96, 0.82, 0.50) * lynchpinRay;
+              col += vec3(0.36, 0.84, 1.0) * magIsoLine;
+
+              if (u_showRefl == 1) {
+                float wallGlow = exp(-pow((cr - R_WALL) / 3.4, 2.0)) * (0.28 + 0.48 * u_refl);
+                col += vec3(0.64, 0.95, 0.86) * wallGlow;
+              }
+
+              float centerGlow = exp(-(cr * cr) / 420.0) * 0.34;
+              col += vec3(0.94, 0.82, 0.56) * centerGlow;
+
+              // Guaranteed non-zero optical floor so output is never solid black
+              vec3 minOpticalFloor = vec3(0.032, 0.048, 0.096) + chromaticSpectrum * 0.045;
+              col = max(col, minOpticalFloor);
+
+              float vig = 1.0 - smoothstep(320.0, 560.0, cr) * 0.22;
+              col *= vig;
+
+              col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+              col = pow(clamp(col, 0.04, 1.0), vec3(0.92));
+
+              outColor = vec4(col, 1.0);
+            }
+          `;
+
+          function compileShader(type, src) {
+            const sh = gl.createShader(type);
+            if (!sh) return null;
+            gl.shaderSource(sh, src);
+            gl.compileShader(sh);
+            if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+              gl.deleteShader(sh);
+              return null;
+            }
+            return sh;
+          }
+
+          const vs = compileShader(gl.VERTEX_SHADER, vsSource);
+          const fs = compileShader(gl.FRAGMENT_SHADER, fsSource);
+          if (!vs || !fs) {
+            if (vs) gl.deleteShader(vs);
+            if (fs) gl.deleteShader(fs);
+            return false;
+          }
+
+          glProgram = gl.createProgram();
+          if (!glProgram) return false;
+          gl.attachShader(glProgram, vs);
+          gl.attachShader(glProgram, fs);
+          gl.linkProgram(glProgram);
+          if (!gl.getProgramParameter(glProgram, gl.LINK_STATUS)) {
+            gl.deleteProgram(glProgram);
+            glProgram = null;
+            return false;
+          }
+
+          gl.useProgram(glProgram);
+
+          const quadBuf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+          gl.bufferData(
+            gl.ARRAY_BUFFER,
+            new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+            gl.STATIC_DRAW
+          );
+
+          const posLoc = gl.getAttribLocation(glProgram, "a_pos");
+          gl.enableVertexAttribArray(posLoc);
+          gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+          glLocations = {
+            res: gl.getUniformLocation(glProgram, "u_res"),
+            origin: gl.getUniformLocation(glProgram, "u_origin"),
+            scale: gl.getUniformLocation(glProgram, "u_scale"),
+            time: gl.getUniformLocation(glProgram, "u_time"),
+            w0: gl.getUniformLocation(glProgram, "u_w0"),
+            beta: gl.getUniformLocation(glProgram, "u_beta"),
+            kBase: gl.getUniformLocation(glProgram, "u_kBase"),
+            mag: gl.getUniformLocation(glProgram, "u_mag"),
+            refl: gl.getUniformLocation(glProgram, "u_refl"),
+            temp: gl.getUniformLocation(glProgram, "u_temp"),
+            showField: gl.getUniformLocation(glProgram, "u_showField"),
+            showRefl: gl.getUniformLocation(glProgram, "u_showRefl"),
+            obsPos: gl.getUniformLocation(glProgram, "u_obsPos"),
+            obsMeta: gl.getUniformLocation(glProgram, "u_obsMeta"),
+            ripple: gl.getUniformLocation(glProgram, "u_ripple"),
+            rot: gl.getUniformLocation(glProgram, "u_rot")
+          };
+
+          for (const k of Object.keys(glLocations)) {
+            if (glLocations[k] === null) {
+              return false;
+            }
+          }
+
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function renderCanvas2DFallback() {
+        if (!shaderCanvasCtx2D) {
+          shaderCanvasCtx2D = shaderCanvas.getContext("2d");
+        }
+        if (!shaderCanvasCtx2D) return;
+
+        if (!showField) {
+          shaderCanvasCtx2D.fillStyle = "#080c1a";
+          shaderCanvasCtx2D.fillRect(0, 0, shaderCanvas.width, shaderCanvas.height);
+          return;
+        }
+
+        const data = fallbackImg.data;
+        for (let py = 0; py < FB_H; py++) {
+          const syv = ((py / FB_H) * viewH - originY) / worldScale;
+          const cR = Math.cos(frameRot), sR = Math.sin(frameRot);
+          for (let px = 0; px < FB_W; px++) {
+            const sxv = ((px / FB_W) * viewW - originX) / worldScale;
+            const mx = sxv * cR + syv * sR, my = -sxv * sR + syv * cR;
+            const f = evaluateFieldAndGradient(mx, my);
+            const normPsi = Math.tanh(f.psiTotal * 0.55);
+            const gradMag = Math.hypot(f.dPsiDx, f.dPsiDy) * 32;
+            const caustic = Math.min(1, Math.pow(gradMag * (0.55 + 0.45 * Math.abs(normPsi)), 1.55) * 0.72);
+            const fringe = 0.5 + 0.5 * Math.cos(f.psiTotal * 3.14159);
+
+            const hueRad = (f.localHue * Math.PI) / 180;
+            const rTint = 0.5 + 0.5 * Math.cos(hueRad);
+            const gTint = 0.5 + 0.5 * Math.cos(hueRad - 2.094);
+            const bTint = 0.5 + 0.5 * Math.cos(hueRad + 2.094);
+
+            const posAmt = Math.max(0, normPsi);
+            const negAmt = Math.max(0, -normPsi);
+
+            const rVal = 16 + 24 * negAmt + 165 * posAmt * rTint + 145 * caustic + 42 * fringe * f.solidFrac + 75 * f.vaporFrac;
+            const gVal = 24 + 38 * negAmt + 160 * posAmt * gTint + 165 * caustic + 68 * fringe * f.solidFrac + 38 * f.vaporFrac;
+            const bVal = 48 + 86 * negAmt + 210 * posAmt * bTint + 210 * caustic + 88 * fringe * f.solidFrac + 16 * f.vaporFrac;
+
+            const pIdx = (py * FB_W + px) * 4;
+            data[pIdx] = Math.min(255, Math.max(12, rVal | 0));
+            data[pIdx + 1] = Math.min(255, Math.max(18, gVal | 0));
+            data[pIdx + 2] = Math.min(255, Math.max(36, bVal | 0));
+            data[pIdx + 3] = 255;
+          }
+        }
+        fallbackCtx.putImageData(fallbackImg, 0, 0);
+        shaderCanvasCtx2D.imageSmoothingEnabled = true;
+        shaderCanvasCtx2D.drawImage(fallbackCanvas, 0, 0, shaderCanvas.width, shaderCanvas.height);
+      }
+
+      function verifyWebGLNonBlack() {
+        if (!useWebGL || !gl || shaderCanvas.width < 4 || shaderCanvas.height < 4) return false;
+        const w = shaderCanvas.width;
+        const h = shaderCanvas.height;
+        const sampleCoords = [
+          [w >> 1, h >> 1],
+          [w >> 2, h >> 2],
+          [(w * 3) >> 2, h >> 2],
+          [w >> 2, (h * 3) >> 2],
+          [(w * 3) >> 2, (h * 3) >> 2],
+          [w >> 1, h >> 4],
+          [w >> 1, (h * 15) >> 16],
+          [w >> 4, h >> 1],
+          [(w * 15) >> 16, h >> 1]
+        ];
+        let maxChannel = 0;
+        for (let s = 0; s < sampleCoords.length; s++) {
+          const sx = Math.max(0, Math.min(w - 1, sampleCoords[s][0]));
+          const sy = Math.max(0, Math.min(h - 1, sampleCoords[s][1]));
+          gl.readPixels(sx, sy, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixelSampleBuf);
+          maxChannel = Math.max(maxChannel, pixelSampleBuf[0], pixelSampleBuf[1], pixelSampleBuf[2]);
+        }
+        return maxChannel >= 10;
+      }
+
+      useWebGL = initWebGLShader();
+
+      const obsPosArray = new Float32Array(G_PERSPECTIVES * 4);
+      const obsMetaArray = new Float32Array(G_PERSPECTIVES * 4);
+
+      function renderScalarFieldLayer() {
+        if (useWebGL && gl && glProgram) {
+          try {
+            gl.viewport(0, 0, shaderCanvas.width, shaderCanvas.height);
+            gl.useProgram(glProgram);
+
+            for (let i = 0; i < G_PERSPECTIVES; i++) {
+              const obs = perspectives[i];
+              const idx = i * 4;
+              obsPosArray[idx] = obs.x;
+              obsPosArray[idx + 1] = obs.y;
+              obsPosArray[idx + 2] = obs.polarity;
+              obsPosArray[idx + 3] = obs.phi0;
+
+              obsMetaArray[idx] = obs.detune;
+              obsMetaArray[idx + 1] = obs.hue / 360;
+              obsMetaArray[idx + 2] = obs.bands[0] ? obs.bands[0].val : 0;
+              obsMetaArray[idx + 3] = obs.shell;
+            }
+
+            gl.uniform2f(glLocations.res, shaderCanvas.width, shaderCanvas.height);
+            gl.uniform2f(glLocations.origin, originX * dpr, originY * dpr);
+            gl.uniform1f(glLocations.scale, worldScale * dpr);
+            gl.uniform1f(glLocations.time, t);
+            gl.uniform1f(glLocations.rot, frameRot);
+            gl.uniform1f(glLocations.w0, w0);
+            gl.uniform1f(glLocations.beta, beta);
+            gl.uniform1f(glLocations.kBase, kBase);
+            gl.uniform1f(glLocations.mag, magFlux);
+            gl.uniform1f(glLocations.refl, reflectivity);
+            gl.uniform1f(glLocations.temp, ambientTemp);
+            gl.uniform1i(glLocations.showField, showField ? 1 : 0);
+            gl.uniform1i(glLocations.showRefl, showReflections ? 1 : 0);
+            gl.uniform4fv(glLocations.obsPos, obsPosArray);
+            gl.uniform4fv(glLocations.obsMeta, obsMetaArray);
+            gl.uniform4f(
+              glLocations.ripple,
+              ripple.x,
+              ripple.y,
+              ripple.age,
+              ripple.active ? ripple.amp : 0
+            );
+
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+            if (verifyWebGLNonBlack()) {
+              return;
+            }
+
+            useWebGL = false;
+          } catch (err) {
+            useWebGL = false;
+          }
+        }
+
+        renderCanvas2DFallback();
+      }
+
+      // =========================================================================
+      // STEP 48 PERSPECTIVES WITH TRIADIC BETA STABILIZATION & LYNCHPIN REFLECTION
+      // =========================================================================
+      function step(dt) {
+        t += dt;
+        stepGyro(dt);
+
+        if (ripple.active) {
+          ripple.age += dt;
+          ripple.amp *= Math.pow(0.42, dt);
+          if (ripple.amp < 0.015) {
+            ripple.active = false;
+          }
+        }
+
+        // Exact Triadic Beta closure β_3(48) = 0 + self-correcting radial restoring tension
+        const betaTension = triadicBeta3(G_PERSPECTIVES);
+
+        for (let i = 0; i < G_PERSPECTIVES; i++) {
+          const obs = perspectives[i];
+          obs.bands = [];
+          obs.fx = 0;
+          obs.fy = 0;
+
+          let radialMod = 0;
+          let angularMod = 0;
+
+          const bLocal = magneticFieldAt(obs.x, obs.y);
+          const larmorOmega = 0.52 * bLocal * obs.polarity;
+
+          for (let m = 0; m < BANDS; m++) {
+            const baseOmega = w0 * Math.pow(beta, m) * (1.0 + obs.detune);
+            const k_m = kBase * Math.pow(1.45, m);
+            const omega_m = waterDispersionOmega(k_m, baseOmega);
+            const amp_m = m === 0 ? 13.5 : 8.0 / Math.pow(1.65, m);
+            const phase_m = obs.phi0 + obs.polarity * THETA_LYNCHPIN * (m % 2 === 0 ? 1 : -1) + 0.22 * bLocal;
+
+            const val = psi(k_m, obs.r0, omega_m, t, phase_m);
+            const perp = psiPerp(k_m, obs.r0, omega_m, t, phase_m);
+            const theta_m = k_m * obs.r0 - omega_m * t + phase_m;
+
+            obs.bands.push({ m, omega: omega_m, k: k_m, phase: phase_m, val, perp, theta: theta_m });
+
+            radialMod += amp_m * val;
+            angularMod += (amp_m / Math.max(40, obs.r0)) * perp;
+          }
+
+          const obsField = evaluateFieldAndGradient(obs.x, obs.y);
+          obs.localTemp = obsField.localTemp;
+          const mobility = 0.14 * obsField.solidFrac + 1.0 * (obsField.liquidFrac - obsField.vaporFrac) + 1.55 * obsField.vaporFrac;
+
+          const thetaNow = obs.theta0 + (0.15 * angularMod + larmorOmega * 0.28) * mobility;
+          const rNow = obs.r0 + (radialMod + betaTension * 4.0) * mobility;
+
+          obs.carrierX = Math.cos(thetaNow) * rNow;
+          obs.carrierY = Math.sin(thetaNow) * rNow;
+          obs.x = obs.carrierX + obs.dx;
+          obs.y = obs.carrierY + obs.dy;
+        }
+
+        // Octonionic & 6-fold symmetric harmonic coupling across the 48 perspectives
+        const offsets = [1, 6, 8, 24];
+        for (let a = 0; a < G_PERSPECTIVES; a++) {
+          const n1 = perspectives[a];
+          for (let oi = 0; oi < offsets.length; oi++) {
+            const b = (a + offsets[oi]) % G_PERSPECTIVES;
+            if (b <= a) continue;
+            const n2 = perspectives[b];
+
+            const rx = n2.x - n1.x;
+            const ry = n2.y - n1.y;
+            const d = Math.max(24, Math.hypot(rx, ry));
+            const ux = rx / d;
+            const uy = ry / d;
+
+            let coherence = 0;
+            for (let m = 0; m < BANDS; m++) {
+              const dTheta = n2.bands[m].theta - n1.bands[m].theta;
+              coherence += psi(0, 0, 0, 0, dTheta) / Math.pow(1.5, m);
+            }
+
+            // Adaptive feedback coupling λ(r) = λ_0 * (1 + 0.1 * tanh(48 * |r| / L))
+            const lambdaR = 1.0 + 0.1 * Math.tanh((G_PERSPECTIVES * d) / L_SCALE);
+            const polarityTerm = (11500 * n1.polarity * n2.polarity) / (d * d);
+            const netForce = lambdaR * (16.5 * coherence - polarityTerm);
+
+            const fx = netForce * ux;
+            const fy = netForce * uy;
+            n1.fx += fx;
+            n1.fy += fy;
+            n2.fx -= fx;
+            n2.fy -= fy;
+          }
+        }
+
+        // Integrate dynamics, Lorentz force, 53.13° Householder boundary reflections & state hues
+        for (let i = 0; i < G_PERSPECTIVES; i++) {
+          const obs = perspectives[i];
+          const b0 = obs.bands[0];
+          const b1 = obs.bands[1];
+          const b2 = obs.bands[2];
+          const b3 = obs.bands[3];
+
+          const bField = magneticFieldAt(obs.x, obs.y);
+          const lorentzX = -bField * obs.polarity * 1.45 * obs.vy;
+          const lorentzY =  bField * obs.polarity * 1.45 * obs.vx;
+
+          const curlX = -0.62 * obs.polarity * b1.val * obs.vy + 7.5 * b3.val + lorentzX;
+          const curlY =  0.62 * obs.polarity * b1.val * obs.vx + 7.5 * b3.perp + lorentzY;
+
+          const isSolid = obs.localTemp < T_MELT;
+          const isVapor = obs.localTemp > T_BOIL;
+          const springK = isSolid ? 4.4 : (isVapor ? 1.15 : 1.9);
+          const jitterX = isVapor ? 18.0 * Math.sin(t * 7.4 + obs.p * 1.7) : 0;
+          const jitterY = isVapor ? 18.0 * Math.cos(t * 6.8 + obs.p * 2.3) : 0;
+
+          const ax = obs.fx + curlX + jitterX - springK * obs.dx - 1.78 * obs.vx;
+          const ay = obs.fy + curlY + jitterY - springK * obs.dy - 1.78 * obs.vy;
+
+          obs.vx += ax * dt;
+          obs.vy += ay * dt;
+          obs.dx += obs.vx * dt;
+          obs.dy += obs.vy * dt;
+
+          obs.x = obs.carrierX + obs.dx;
+          obs.y = obs.carrierY + obs.dy;
+
+          // Householder reflection R = I - 2nn^T across outer cavity wall
+          const rObs = Math.hypot(obs.x, obs.y);
+          if (showReflections && reflectivity > 0.15 && rObs > R_CAVITY_WALL) {
+            const nx = obs.x / rObs;
+            const ny = obs.y / rObs;
+            const vn = obs.vx * nx + obs.vy * ny;
+            if (vn > 0) {
+              obs.vx -= (1.0 + reflectivity) * vn * nx;
+              obs.vy -= (1.0 + reflectivity) * vn * ny;
+              obs.dx -= (rObs - R_CAVITY_WALL) * nx;
+              obs.dy -= (rObs - R_CAVITY_WALL) * ny;
+              obs.x = obs.carrierX + obs.dx;
+              obs.y = obs.carrierY + obs.dy;
+            }
+          }
+
+          const baseHue = (((obs.h0 + 28 * b1.val + 18 * b2.val + 12 * b3.val) % 360) + 360) % 360;
+          obs.hue = isSolid
+            ? (196 + 16 * b0.val)
+            : (isVapor ? (((26 + 26 * b1.val) % 360) + 360) % 360 : baseHue);
+        }
+
+        advectTracers(dt);
+      }
+
+      // =========================================================================
+      // RENDER PHOTOREALISTIC LAGRANGIAN MICRO-FILAMENTS & CAUSTIC BOKEH OVERLAY
+      // =========================================================================
+      function toScreenX(mx, my) {
+        if (my === undefined) my = 0;
+        const c = Math.cos(frameRot), s = Math.sin(frameRot);
+        return originX + (mx * c - my * s) * worldScale;
+      }
+
+      function toScreenY(my, mx) {
+        if (mx === undefined) mx = 0;
+        const c = Math.cos(frameRot), s = Math.sin(frameRot);
+        return originY + (mx * s + my * c) * worldScale;
+      }
+
+      function renderFluidOverlay() {
+        overlayCtx.save();
+        overlayCtx.scale(dpr, dpr);
+        overlayCtx.clearRect(0, 0, viewW, viewH);
+
+        overlayCtx.globalCompositeOperation = "lighter";
+        overlayCtx.lineCap = "round";
+
+        // Continuous curved RK4 optical streamlines (zero straight lines, zero node dots, zero text)
+        for (let i = 0; i < tracers.length; i++) {
+          const tr = tracers[i];
+          const pts = tr.pts;
+          if (pts.length < 3) continue;
+
+          const lifeFade = Math.sin((tr.age / tr.maxAge) * Math.PI);
+          const alpha = Math.min(0.56, (0.10 + 0.36 * tr.energy) * lifeFade);
+          if (alpha < 0.018) continue;
+
+          overlayCtx.strokeStyle = `hsla(${tr.hue.toFixed(1)}, 88%, 74%, ${alpha.toFixed(3)})`;
+          overlayCtx.lineWidth = (0.65 + 0.90 * tr.energy) * Math.max(0.75, worldScale);
+          overlayCtx.beginPath();
+          overlayCtx.moveTo(toScreenX(pts[0].x, pts[0].y), toScreenY(pts[0].y, pts[0].x));
+
+          for (let k = 1; k < pts.length - 1; k++) {
+            const mxk = (pts[k].x + pts[k + 1].x) * 0.5, myk = (pts[k].y + pts[k + 1].y) * 0.5;
+            overlayCtx.quadraticCurveTo(toScreenX(pts[k].x, pts[k].y), toScreenY(pts[k].y, pts[k].x), toScreenX(mxk, myk), toScreenY(myk, mxk));
+          }
+
+          const last = pts[pts.length - 1];
+          overlayCtx.lineTo(toScreenX(last.x, last.y), toScreenY(last.y, last.x));
+          overlayCtx.stroke();
+        }
+
+        overlayCtx.restore();
+      }
+
+      function rotV(v, ax, ang) {               // rotate a 3-vector about the x, y or z axis
+        const c = Math.cos(ang), s = Math.sin(ang), [x, y, z] = v;
+        return ax === 0 ? [x, y * c - z * s, y * s + z * c] : ax === 1 ? [x * c + z * s, y, -x * s + z * c] : [x * c - y * s, x * s + y * c, z];
+      }
+      function renderGyroscope() {
+        const R = 80 * worldScale, ctx = overlayCtx;
+        const view = (v) => rotV(rotV(v, 0, -1.05 + gyro.tiltY * 0.4), 1, gyro.tiltX * 0.5);   // camera looks down at ~60°
+        const toS = (v) => { const w = view(v); return [originX + w[0] * R, originY + w[1] * R, w[2]]; };
+        const ring = (radius, orient, hue, width, alphaMul) => {
+          const N = 96; ctx.lineCap = "butt";
+          for (let i = 0; i < N; i++) {
+            const a0 = (i / N) * 2 * Math.PI, a1 = ((i + 1) / N) * 2 * Math.PI;
+            const p0 = toS(orient([Math.cos(a0) * radius, Math.sin(a0) * radius, 0]));
+            const p1 = toS(orient([Math.cos(a1) * radius, Math.sin(a1) * radius, 0]));
+            const depth = 0.5 + 0.5 * Math.max(-1, Math.min(1, (p0[2] + p1[2]) * 0.5 / radius));   // nearer = brighter
+            ctx.strokeStyle = `hsla(${hue}, 90%, ${58 + 22 * depth}%, ${(0.18 + 0.72 * depth) * alphaMul})`;
+            ctx.lineWidth = width * (0.7 + 0.6 * depth);
+            ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+          }
+        };
+        // Euler chain: precess about z, nutate about x, spin about the body axis
+        const precess = (v) => rotV(v, 2, gyro.phi);
+        const nutate = (v) => precess(rotV(v, 0, gyro.theta));
+        const spin = (v) => nutate(rotV(v, 2, gyro.psi));
+        ctx.save(); ctx.scale(dpr, dpr); ctx.lineCap = "round";
+        const dk = ctx.createRadialGradient(originX, originY, R * 0.2, originX, originY, R * 1.75);   // a dark well so the rings read
+        dk.addColorStop(0, "rgba(2,3,10,0.62)"); dk.addColorStop(0.7, "rgba(2,3,10,0.38)"); dk.addColorStop(1, "rgba(2,3,10,0)");
+        ctx.fillStyle = dk; ctx.beginPath(); ctx.arc(originX, originY, R * 1.75, 0, 2 * Math.PI); ctx.fill();
+        ctx.globalCompositeOperation = "lighter";
+        // soft halo
+        const hg = ctx.createRadialGradient(originX, originY, 0, originX, originY, R * 1.9);
+        hg.addColorStop(0, "rgba(232,199,132,0.22)"); hg.addColorStop(0.45, "rgba(167,139,250,0.08)"); hg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(originX, originY, R * 1.9, 0, 2 * Math.PI); ctx.fill();
+        // outer fixed gimbal (precesses only), inner gimbal (nutates), rotor (spins)
+        ring(1.30, (v) => rotV(precess(rotV(v, 0, Math.PI / 2)), 2, 0), 262, 2.4, 0.9);
+        ring(1.10, (v) => nutate(rotV(v, 1, Math.PI / 2)), 190, 2.6, 0.95);
+        ring(0.82, spin, 42, 3.4, 1.0);
+        ctx.lineCap = "round";
+        // rotor spokes: they show the spin
+        for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * 2 * Math.PI, pIn = toS(spin([Math.cos(a) * 0.12, Math.sin(a) * 0.12, 0])), pOut = toS(spin([Math.cos(a) * 0.80, Math.sin(a) * 0.80, 0]));
+          ctx.strokeStyle = "rgba(255,226,170,0.55)"; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(pIn[0], pIn[1]); ctx.lineTo(pOut[0], pOut[1]); ctx.stroke();
+        }
+        // spin axis, with a glint at its tip
+        const ax0 = toS(nutate([0, 0, -1.45])), ax1 = toS(nutate([0, 0, 1.45]));
+        const ag = ctx.createLinearGradient(ax0[0], ax0[1], ax1[0], ax1[1]);
+        ag.addColorStop(0, "rgba(167,139,250,0.15)"); ag.addColorStop(1, "rgba(255,244,214,0.9)");
+        ctx.strokeStyle = ag; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(ax0[0], ax0[1]); ctx.lineTo(ax1[0], ax1[1]); ctx.stroke();
+        const tip = ctx.createRadialGradient(ax1[0], ax1[1], 0, ax1[0], ax1[1], 9);
+        tip.addColorStop(0, "rgba(255,250,235,0.95)"); tip.addColorStop(1, "rgba(255,220,160,0)");
+        ctx.fillStyle = tip; ctx.beginPath(); ctx.arc(ax1[0], ax1[1], 9, 0, 2 * Math.PI); ctx.fill();
+        // hub
+        const hub = ctx.createRadialGradient(originX, originY, 0, originX, originY, R * 0.16);
+        hub.addColorStop(0, "rgba(255,248,226,0.95)"); hub.addColorStop(1, "rgba(232,199,132,0)");
+        ctx.fillStyle = hub; ctx.beginPath(); ctx.arc(originX, originY, R * 0.16, 0, 2 * Math.PI); ctx.fill();
+        ctx.restore();
+      }
+
+      function renderAll() {
+        renderScalarFieldLayer();
+        renderFluidOverlay();
+        renderGyroscope();
+      }
+
+      function renderNow() {
+        step(0);
+        renderAll();
+      }
+
+      function resizeCanvases() {
+        viewW = window.innerWidth;
+        viewH = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+        originX = viewW * 0.5;
+        originY = viewH * 0.5;
+        worldScale = Math.min(viewW, viewH) / 720;
+
+        const w = Math.round(viewW * dpr);
+        const h = Math.round(viewH * dpr);
+        shaderCanvas.width = w;
+        shaderCanvas.height = h;
+        overlayCanvas.width = w;
+        overlayCanvas.height = h;
+      }
+
+      let frameEma = 16, lastFrame = performance.now();
+      function loop(now) {
+        const ft = (now || performance.now()) - lastFrame; lastFrame = now || performance.now();
+        frameEma = frameEma * 0.95 + Math.min(100, ft) * 0.05;
+        if (frameEma > 26 && tracers.length > 500) tracers.length -= 20;   // fewer filaments, not fewer frames
+        if (playing) {
+          step(1 / 60);
+          renderAll();
+        }
+        requestAnimationFrame(loop);
+      }
+
+      // =========================================================================
+      // POINTER INTERACTION IN MUTUALLY AGREED (0, 0) FRAME
+      // =========================================================================
+      function toMathCoords(clientX, clientY) {
+        const sx = (clientX - originX) / Math.max(0.001, worldScale), sy = (clientY - originY) / Math.max(0.001, worldScale);
+        const c = Math.cos(frameRot), s = Math.sin(frameRot);
+        return { x: sx * c + sy * s, y: -sx * s + sy * c };
+      }
+
+      function findNearestPerspective(mx, my, maxDist = 24) {
+        let best = -1;
+        let bestD = maxDist;
+        for (let i = 0; i < G_PERSPECTIVES; i++) {
+          const d = Math.hypot(perspectives[i].x - mx, perspectives[i].y - my);
+          if (d < bestD) {
+            bestD = d;
+            best = i;
+          }
+        }
+        return best;
+      }
+
+      const hintEl = document.getElementById("hint");
+      overlayCanvas.addEventListener("pointerdown", (e) => {
+        initAudio();
+        if (hintEl) hintEl.style.opacity = 0;
+        const pt = toMathCoords(e.clientX, e.clientY);
+        pluck(pt.x, pt.y, findNearestPerspective(pt.x, pt.y, 24) !== -1 ? 0.7 : 1.0);
+        pointer.x = pt.x;
+        pointer.y = pt.y;
+
+        if (Math.hypot(pt.x, pt.y) < 105) {          // the gyroscope itself: spin it up
+          kickGyro(0.18, 9);
+        } else {
+          kickGyro(0.10 * Math.max(0.2, 1 - Math.hypot(pt.x, pt.y) / R_CAVITY_WALL), 0);
+        }
+        const hit = findNearestPerspective(pt.x, pt.y, 24);
+        if (hit !== -1) {
+          pointer.draggingIdx = hit;
+        } else {
+          pointer.injectingRipple = true;
+          ripple.active = true;
+          ripple.x = pt.x;
+          ripple.y = pt.y;
+          ripple.age = 0;
+          ripple.amp = 1.55;
+        }
+        overlayCanvas.classList.add("grabbing");
+        overlayCanvas.setPointerCapture(e.pointerId);
+        renderNow();
+      });
+
+      overlayCanvas.addEventListener("pointermove", (e) => {
+        const pt = toMathCoords(e.clientX, e.clientY);
+        pointer.x = pt.x;
+        pointer.y = pt.y;
+
+        if (pointer.draggingIdx !== -1) {
+          const obs = perspectives[pointer.draggingIdx];
+          if (obs) {
+            const targetDx = pt.x - obs.carrierX;
+            const targetDy = pt.y - obs.carrierY;
+            obs.vx = (targetDx - obs.dx) * 16;
+            obs.vy = (targetDy - obs.dy) * 16;
+            obs.dx = targetDx;
+            obs.dy = targetDy;
+            renderNow();
+          }
+        } else if (pointer.injectingRipple) {
+          ripple.x = pt.x;
+          ripple.y = pt.y;
+          ripple.amp = Math.min(1.75, ripple.amp + 0.08);
+          if (!playing) renderNow();
+        }
+      });
+
+      overlayCanvas.addEventListener("pointerup", (e) => {
+        pointer.draggingIdx = -1;
+        pointer.injectingRipple = false;
+        overlayCanvas.classList.remove("grabbing");
+        if (overlayCanvas.hasPointerCapture(e.pointerId)) {
+          overlayCanvas.releasePointerCapture(e.pointerId);
+        }
+      });
+
+      // =========================================================================
+      // UNLABELED CONTROLS WIRING
+      // =========================================================================
+      function syncPlayIcon() {
+        playBtn.classList.toggle("active", playing);
+        playIcon.innerHTML = playing
+          ? '<rect x="2" y="1.5" width="3" height="9" rx="0.8"></rect><rect x="7" y="1.5" width="3" height="9" rx="0.8"></rect>'
+          : '<polygon points="2.5,1.5 10.5,6 2.5,10.5"></polygon>';
+      }
+
+      const soundBtn = document.getElementById("soundBtn");
+      soundBtn.addEventListener("click", () => {
+        soundOn = !soundOn; soundBtn.classList.toggle("active", soundOn); if (soundOn) initAudio();
+      });
+
+      playBtn.addEventListener("click", () => {
+        playing = !playing;
+        syncPlayIcon();
+        if (!playing) renderNow();
+      });
+
+      stepBtn.addEventListener("click", () => {
+        playing = false;
+        syncPlayIcon();
+        step(1 / 60);
+        renderAll();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        t = 0;
+        ripple.active = false;
+        Object.assign(gyro, { phi: 0, theta: 0.42, psi: 0, spin: 7.5, nut: 0.10, nutPhase: 0 }); frameRot = 0;
+        perspectives = build48Live();
+        initTracers();
+        renderNow();
+      });
+
+      fieldBtn.addEventListener("click", () => {
+        showField = !showField;
+        fieldBtn.classList.toggle("active", showField);
+        renderNow();
+      });
+
+      reflToggleBtn.addEventListener("click", () => {
+        showReflections = !showReflections;
+        reflToggleBtn.classList.toggle("active", showReflections);
+        renderNow();
+      });
+
+      w0Slider.addEventListener("input", (e) => {
+        w0 = parseFloat(e.target.value);
+        renderNow();
+      });
+
+      betaSlider.addEventListener("input", (e) => {
+        beta = parseFloat(e.target.value);
+        renderNow();
+      });
+
+      kSlider.addEventListener("input", (e) => {
+        kBase = parseFloat(e.target.value);
+        renderNow();
+      });
+
+      magSlider.addEventListener("input", (e) => {
+        magFlux = parseFloat(e.target.value);
+        renderNow();
+      });
+
+      reflSlider.addEventListener("input", (e) => {
+        reflectivity = parseFloat(e.target.value);
+        renderNow();
+      });
+
+      tempSlider.addEventListener("input", (e) => {
+        ambientTemp = parseFloat(e.target.value);
+        renderNow();
+      });
+
+      window.addEventListener("resize", () => {
+        resizeCanvases();
+        renderNow();
+      });
+
+      resizeCanvases();
+      renderNow();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

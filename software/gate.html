@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origin admission gate</title>
+<meta name="claude:search" content="A live flow diagram of the living ecosystem's admission gate: claims leave the origin, pass through each gate check, and are admitted to the live surfaces or refused into the residual. The gate runs in the page with a sha256 ledger that proves itself against the Python run at tick 96. Dark, pearl and ice-blue, like a glowing circuit or pipeline monitor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a10;--ink:#e6e3ee;--dim:#8d86a8;--lav:#b8a6e8;--ice:#7fd8ff;--amb:#ffc773;--line:#2a2638}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding-top:28px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:600;margin:0 0 8px}
+header p{color:var(--dim);margin:0;max-width:68ch}
+#stage{position:relative;margin:22px auto 0;max-width:1240px;height:min(58vh,520px);min-height:360px}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0}
+.figs div{background:var(--bg);padding:14px 16px}
+.figs b{display:block;font-size:28px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.figs span{color:var(--dim);font-size:13px}
+.ice{color:var(--ice)}.amb{color:var(--amb)}
+h2{font-size:22px;margin:34px 0 10px}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ol li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:10px 14px;border:1px solid var(--line);border-radius:6px}
+ol li i{font-style:normal;color:var(--lav)}
+ol li em{font-style:normal;font-size:13px;color:var(--dim)}
+ol li.on{border-color:var(--ice)}ol li.no{border-color:var(--amb)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.cols ul{margin:0;padding-left:1.1em;color:var(--dim)}.cols li{margin:4px 0}.cols li b{color:var(--ink);font-weight:600}
+code{font-size:13px;overflow-wrap:anywhere;color:var(--lav)}
+a{color:var(--ice)}
+#ledger{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px;margin-top:6px}
+footer{color:var(--dim);font-size:13px;padding-top:30px;padding-bottom:40px}
+@media (prefers-reduced-motion:reduce){#stage{height:auto;min-height:0}}
+</style>
+</head>
+<body>
+<header>
+<h1>Every claim crosses the gate before it lives</h1>
+<p>Origin canon flows through seven checks. A claim whose residual matches the measured 7,451 is admitted live; one unit off and it is refused into the residual, and both outcomes are chained into one ledger.</p>
+</header>
+<div id="stage"><canvas id="c" aria-label="Claims flowing from origin through the admission gate to live"></canvas></div>
+<main>
+<div class="figs">
+<div><b id="fAdm" class="ice">0</b><span>admitted live</span></div>
+<div><b id="fRef" class="amb">0</b><span>refused to residual</span></div>
+<div><b id="fN">f1</b><span id="fHz">2.381 Hz · half 210 ms</span></div>
+<div><b>8926</b><span>claimed = 1475 interior + 7451 residual</span></div>
+<div><b id="fProof">…</b><span>tick 96 ledger vs Python</span></div>
+</div>
+<div id="ledger">ledger 0000000000000000…</div>
+
+<h2>The gate, in the order a claim meets it</h2>
+<ol id="steps"></ol>
+
+<h2>Where it starts and where it lands</h2>
+<div class="cols">
+<div><h3>Origin</h3><ul>
+<li><b>Canon</b>: Chioni BLUEPRINT and the FINAL-2 lock in the PC reservoir</li>
+<li><b>Engine</b>: living_ecosystem.py, S53 <code>e2ffb098…</code>, recovered from the CLAUDE_PUSH_LIVE doc</li>
+<li><b>Constants</b>: f0 = 50/21 Hz, T = 420 ms, 48 bearings from atan(4/3) = 53.13°</li>
+</ul></div>
+<div><h3>Live</h3><ul>
+<li><b>living-residual</b> main <code>1bfba35</code>, engine <code>a4a3a62f…</code> with in-stream refusal</li>
+<li><b>Omega-swarm judge</b>: 7 genomes + adversary, unanimous, on every push and daily 06:00 UTC</li>
+<li><b>Altyerr</b>: sequesteredyeti.art/altyerr and its Chioni realm</li>
+</ul></div>
+</div>
+</main>
+<footer>The gate on this page is a line-for-line port of living_ecosystem.py and runs in your browser; nothing here is simulated beyond what that file does.</footer>
+<script>
+{
+const F0=50/21, ALPHA=Math.atan2(4,3), N=48, T=420;
+const PY96='8d9070f91f53e8e161524404a1864363782a4537fdcfa08b57feae435208470c';
+const STEPS=[
+ ['Pull','fast-forward only from origin','git pull --ff-only'],
+ ['Clean','tree clean before any write','else REFUSE'],
+ ['Keep','no live line may be dropped','rollback guard'],
+ ['Residual','claimed − interior must equal 7451','admit or refuse'],
+ ['Both paths','admit and refuse must each fire','exit 0'],
+ ['Judge','7 genomes + adversary, unanimous','omega-swarm'],
+ ['Live','local HEAD equals remote HEAD','never force']
+];
+const $=i=>document.getElementById(i);
+$('steps').innerHTML=STEPS.map((s,i)=>`<li id="s${i}"><i>${i+1}</i><span>${s[0]}: ${s[1]}</span><em>${s[2]}</em></li>`).join('');
+const enc=new TextEncoder();
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const eco={n:1,k:0,E:0,interior:1475,residual:7451,genome:0,ledger:'0'.repeat(64),admits:0,refuses:0,i:0};
+const claimed=()=>eco.interior+eco.residual;
+const packets=[];
+let proof=null;
+const cv=$('c'), cx=cv.getContext('2d');
+let W=0,H=0,d=1;
+function size(){d=devicePixelRatio||1;W=cv.clientWidth*d;H=cv.clientHeight*d;cv.width=W;cv.height=H}
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+// path: origin (left) -> gate (centre arc of 7 checks) -> live (right, up) or residual (down)
+const P=t=>{ // t in 0..1 along origin->gate, arcing (no straight lines)
+ const x0=W*0.1,x1=W*0.5,y=H*0.5;
+ return [x0+(x1-x0)*t, y-Math.sin(Math.PI*t)*H*0.12];
+};
+const Out=(t,admit)=>{
+ const x0=W*0.5,y0=H*0.5,x1=W*0.9,y1=admit?H*0.22:H*0.84;
+ const a=Math.sin(Math.PI/2*t);
+ return [x0+(x1-x0)*t, y0+(y1-y0)*a];
+};
+async function step(){
+ const i=eco.i++;
+ const drift=i%12===11?1:0, ht=31+(i%7), sur=i%5, c=claimed()+drift;
+ const residual=c-eco.interior, admit=residual===eco.residual;
+ const n0=eco.n;
+ if(admit){eco.E+=Math.abs(ht-31)+1;eco.admits++;if(eco.n===N)eco.k++;eco.n=eco.n%N+1;eco.genome=(eco.genome+48)%42000}else eco.refuses++;
+ eco.ledger=await sha(`${eco.ledger}|${ht}|${residual}|${sur}|${admit?'True':'False'}`);
+ if(eco.i===96)proof=eco.ledger===PY96;
+ packets.push({born:performance.now(),admit,n:n0,res:residual});
+ if(packets.length>40)packets.shift();
+ $('fAdm').textContent=eco.admits;$('fRef').textContent=eco.refuses;
+ $('fN').textContent='f'+eco.n;$('fHz').textContent=`${(F0*eco.n).toFixed(3)} Hz · half ${(210/eco.n).toFixed(2)} ms`;
+ $('fProof').textContent=proof===null?`${eco.i}/96`:proof?'match ✓':'differs ✗';
+ $('fProof').className=proof===false?'amb':proof?'ice':'';
+ $('ledger').textContent=`tick ${eco.i} · ledger ${eco.ledger.slice(0,32)}…`;
+ document.querySelectorAll('#steps li').forEach((li,j)=>{li.className=j===3?(admit?'on':'no'):''});
+ setTimeout(step,T);
+}
+step();
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(now){
+ cx.clearRect(0,0,W,H);
+ // guide paths
+ cx.lineWidth=1.2*d;cx.strokeStyle='#2a2638';
+ for(const f of [t=>P(t),t=>Out(t,true),t=>Out(t,false)]){cx.beginPath();for(let k=0;k<=60;k++){const [x,y]=f(k/60);k?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke()}
+ // origin and endpoints
+ const lab=(x,y,t,c)=>{cx.fillStyle=c;cx.font=`${13*d}px Sora,sans-serif`;cx.textAlign='center';cx.fillText(t,x,y)};
+ cx.fillStyle='#e6e3ee';cx.beginPath();cx.arc(W*0.1,H*0.5,7*d,0,7);cx.fill();lab(W*0.1,H*0.5+24*d,'origin','#e6e3ee');
+ lab(W*0.9,H*0.22-16*d,'live','#7fd8ff');lab(W*0.9,H*0.84+26*d,'residual','#ffc773');
+ // gate: 7 checks on an arc, first bearing at alpha, widening (phi) spacing
+ const gx=W*0.5,gy=H*0.5,R=Math.min(W,H)*0.17;
+ let a=-Math.PI/2-ALPHA;
+ for(let j=0;j<7;j++){
+  const span=0.18*Math.pow(1.618,j/6);
+  const lit=packets.length&&(now-packets[packets.length-1].born)<T&&j<=Math.floor((now-packets[packets.length-1].born)/T*7);
+  cx.strokeStyle=lit?(packets[packets.length-1].admit||j<3?'#7fd8ff':'#ffc773'):'#4a4363';
+  cx.lineWidth=(lit?4:2.5)*d;cx.beginPath();cx.arc(gx,gy,R,a,a+span);cx.stroke();
+  a+=span+0.12;
+ }
+ lab(gx,gy+5*d,'gate','#b8a6e8');
+ // packets
+ for(const p of packets){
+  const age=(now-p.born)/(T*6); if(age>1)continue;
+  let x,y;
+  if(age<0.5)[x,y]=P(age*2);else[x,y]=Out((age-0.5)*2,p.admit);
+  const c=age<0.5?'#e6e3ee':p.admit?'#7fd8ff':'#ffc773';
+  cx.fillStyle=c;cx.globalAlpha=1-Math.max(0,age-0.85)/0.15;
+  cx.beginPath();cx.arc(x,y,(p.admit?3.5:5)*d,0,7);cx.fill();cx.globalAlpha=1;
+ }
+ // 48 bearings of the live ring
+ const lx=W*0.9,ly=H*0.22,lr=Math.min(W,H)*0.07;
+ for(let j=1;j<=N;j++){const b=ALPHA+2*Math.PI*(j-1)/N,on=j===eco.n;cx.strokeStyle=on?'#7fd8ff':'#3a3450';cx.lineWidth=(on?2.5:1)*d;cx.beginPath();cx.arc(lx,ly,lr,b-0.04,b+0.04);cx.stroke()}
+ if(!reduce)requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+if(reduce)setInterval(()=>draw(performance.now()),T);
+}
+</script>
+</body>
+</html>

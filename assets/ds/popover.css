@@ -1,0 +1,42 @@
+/* DS component: anchored popover panel (.ds-pop on an element with the popover attribute).
+   Native popover: top layer, Esc and tap-outside close it, focus returns to the button, no script.
+   Where CSS anchor positioning exists, the panel grows from its button (.ds-pop-anchor) and flips to stay on screen;
+   elsewhere it is a centred sheet at the bottom of the viewport. Browsers without popover get a plain link (see gallery.js). */
+.ds-pop[popover]{ display:none; }
+.ds-pop:popover-open{ display:block; }
+.ds-pop{
+  position:fixed; inset:auto var(--gutter) calc(var(--gutter) + env(safe-area-inset-bottom)) var(--gutter);
+  margin:0 auto; width:auto; max-width:620px; max-height:min(72svh,620px); overflow:auto; overscroll-behavior:contain;
+  padding:var(--s-4); border:1px solid rgb(255 255 255 / .12); border-radius:var(--r-4);
+  background:rgb(10 12 14 / .9); color:var(--fg);
+  -webkit-backdrop-filter:blur(22px) saturate(150%); backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:0 1px 0 0 rgb(255 255 255 / .06) inset, 0 30px 80px -24px rgb(0 0 0 / .85);
+  opacity:1; translate:0 0; scale:1; transform-origin:var(--pop-origin, 50% 100%);
+  transition:opacity var(--t-base) var(--ease-out), translate var(--t-slow) var(--ease-out), scale var(--t-slow) var(--ease-out),
+             overlay var(--t-base) allow-discrete, display var(--t-base) allow-discrete;
+}
+@supports (color: oklch(0% 0 0)){ .ds-pop{ background:oklch(13% .012 220 / .9); border-color:oklch(80% .04 190 / .16); } }
+@starting-style{ .ds-pop:popover-open{ opacity:0; translate:0 10px; scale:.97; } }
+.ds-pop:not(:popover-open){ opacity:0; translate:0 6px; scale:.985; }
+.ds-pop::backdrop{ background:rgb(0 0 0 / 0); transition:background var(--t-base) var(--ease-out), overlay var(--t-base) allow-discrete, display var(--t-base) allow-discrete; }
+.ds-pop:popover-open::backdrop{ background:rgb(0 0 0 / .35); }
+@starting-style{ .ds-pop:popover-open::backdrop{ background:rgb(0 0 0 / 0); } }
+
+@supports (position-anchor: --a) and (top: anchor(bottom)){
+  .ds-pop-anchor{ anchor-name:--ds-pop; }
+  @media (min-width:600px){
+    .ds-pop{ position-anchor:--ds-pop; inset:auto; margin:0;
+      top:calc(anchor(bottom) + var(--s-2)); right:anchor(right); width:min(620px, calc(100vw - 2 * var(--gutter)));
+      position-try-fallbacks:--ds-pop-above, --ds-pop-start, --ds-pop-start-above, --ds-pop-centre-above, --ds-pop-centre; --pop-origin:100% 0; }
+    @position-try --ds-pop-above{ top:auto; bottom:calc(anchor(top) + var(--s-2)); }
+    /* A button near the left edge (for example beside a tall piece) opens the panel from its left edge instead. */
+    @position-try --ds-pop-start{ right:auto; left:anchor(left); }
+    @position-try --ds-pop-start-above{ top:auto; bottom:calc(anchor(top) + var(--s-2)); right:auto; left:anchor(left); }
+    /* Neither edge fits (a button mid-screen on a narrow window): the panel centres on the screen, above or below its button. */
+    @position-try --ds-pop-centre-above{ top:auto; bottom:calc(anchor(top) + var(--s-2)); left:var(--gutter); right:var(--gutter); margin-inline:auto; }
+    @position-try --ds-pop-centre{ left:var(--gutter); right:var(--gutter); margin-inline:auto; }
+  }
+}
+@media (prefers-reduced-motion: reduce){ .ds-pop,.ds-pop::backdrop{ transition:none; } }
+@media (prefers-contrast: more){ .ds-pop{ background:#000; border-color:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; } }
+@media (forced-colors: active){ .ds-pop{ background:Canvas; color:CanvasText; border:1px solid CanvasText; } }

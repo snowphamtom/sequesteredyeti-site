@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live Watch · Sequestered Yeti</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#020b0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Inter";src:url("/assets/fonts/InterVariable-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  color-scheme:dark;
+  --ink-0:#020b0a; --ink-1:#04110f; --ink-2:#062a28; --ink-3:#0a3633;
+  --line:#1d4a46; --line-2:#2b5f5a;
+  --fg:#eef2f7; --fg-2:#c9d6e8; --fg-3:#9ec5c2;
+  --signal:#6fd6d3; --gold:#d4af37; --live:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --bar:52px; --strip:34px;
+}
+@supports (color:oklch(0% 0 0)){
+  :root{--ink-0:oklch(14% .018 185);--ink-1:oklch(17% .022 183);--ink-2:oklch(26% .045 183);--ink-3:oklch(30% .05 184);
+  --line:oklch(38% .05 184);--line-2:oklch(46% .06 184);--fg:oklch(96% .008 250);--fg-2:oklch(87% .025 255);--fg-3:oklch(80% .04 190);
+  --signal:oklch(82% .1 190);--gold:oklch(76% .13 92);--live:oklch(81% .18 150);--warn:oklch(84% .16 80);--bad:oklch(72% .16 22)}
+}
+@media (color-gamut:p3){
+  :root{--signal:oklch(84% .13 190);--live:oklch(83% .22 150);--gold:oklch(78% .15 92)}
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink-0);color:var(--fg);font-size:13px;line-height:1.4;font-family:var(--font);overflow:hidden;-webkit-text-size-adjust:100%}
+button{font-size:inherit;font-weight:inherit;line-height:inherit;font-family:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:none;box-shadow:0 0 0 2px var(--ink-0),0 0 0 4px var(--signal)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.app{display:grid;grid-template-rows:auto 1fr auto;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+
+/* ---------- top bar ---------- */
+.bar{display:flex;align-items:center;gap:10px;min-height:var(--bar);padding:6px 12px;background:linear-gradient(180deg,var(--ink-1),var(--ink-0));border-bottom:1px solid var(--line);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.02em;white-space:nowrap;color:var(--fg);text-decoration:none}
+.brand .mark{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--signal),transparent 70%),var(--ink-2);box-shadow:0 0 14px -2px var(--signal)}
+.brand small{color:var(--fg-3);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:10px}
+.views{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--ink-1);overflow-x:auto;scrollbar-width:none;flex:0 1 auto}
+.views::-webkit-scrollbar{display:none}
+.views button{border:0;background:transparent;color:var(--fg-3);padding:6px 12px;border-radius:999px;white-space:nowrap;font-weight:500;transition:color .14s,background .14s}
+.views button:hover{color:var(--fg)}
+.views button[aria-pressed="true"]{background:var(--ink-3);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line-2)}
+.spacer{flex:1}
+.status{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--ink-1);white-space:nowrap;overflow:hidden}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--live);flex:none;position:relative}
+.dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--live);opacity:.7;animation:pulse 2.2s var(--ease) infinite}
+.dot.paused{background:var(--fg-3)} .dot.paused::after{display:none}
+.dot.warn{background:var(--warn)} .dot.warn::after{border-color:var(--warn)}
+.dot.bad{background:var(--bad)} .dot.bad::after{border-color:var(--bad)}
+@keyframes pulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.8);opacity:0}}
+.sha{font-family:var(--mono) !important;color:var(--signal);text-decoration:none;font-size:12px}
+.sha:hover{text-decoration:underline}
+.subj{color:var(--fg-2);overflow:hidden;text-overflow:ellipsis;max-width:26ch;min-width:0}
+.meta{color:var(--fg-3);font-variant-numeric:tabular-nums;font-size:12px}
+.tools{display:flex;gap:6px;flex:none}
+.btn{border:1px solid var(--line);background:var(--ink-1);color:var(--fg-2);border-radius:999px;padding:6px 11px;white-space:nowrap;transition:border-color .14s,color .14s,background .14s}
+.btn:hover{border-color:var(--line-2);color:var(--fg)}
+.btn[aria-pressed="true"]{color:var(--live);border-color:color-mix(in srgb,var(--live) 45%,var(--line))}
+.btn[aria-pressed="false"]#auto{color:var(--fg-3)}
+.btn[aria-expanded="true"]{color:var(--signal);border-color:var(--line-2)}
+
+/* ---------- stage ---------- */
+.stage{position:relative;display:grid;gap:6px;padding:6px;min-height:0;background:var(--ink-0)}
+.stage[data-view="split"]{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+.pane{position:relative;display:none;min-width:0;min-height:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;transition:box-shadow .5s var(--ease),border-color .5s var(--ease)}
+.pane.on{display:block}
+.pane iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+.tag{position:absolute;left:10px;top:10px;z-index:2;pointer-events:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);padding:4px 9px;border-radius:999px;background:rgb(2 11 10 / .62);border:1px solid rgb(255 255 255 / .12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.stage.flash .pane.on{border-color:var(--live);box-shadow:0 0 0 1px var(--live),0 0 36px -6px var(--live)}
+.toast{position:absolute;left:50%;top:16px;transform:translate(-50%,-12px);z-index:6;opacity:0;pointer-events:none;padding:8px 14px;border-radius:999px;background:rgb(4 17 15 / .86);border:1px solid var(--live);color:var(--fg);font-weight:500;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- evolution strip ---------- */
+.evo{border-top:1px solid var(--line);background:var(--ink-1)}
+.evo-head{display:flex;align-items:center;gap:10px;width:100%;height:var(--strip);padding:0 12px;border:0;background:transparent;color:var(--fg-3);text-align:left}
+.evo-head:hover{color:var(--fg)}
+.evo-head .lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.evo-head .latest{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:var(--fg-2)}
+.evo-head .chev{margin-left:auto;transition:transform .24s var(--ease)}
+.evo-head[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.evo-list{list-style:none;margin:0;padding:0 6px 6px;max-height:34vh;overflow:auto;display:none}
+.evo.open .evo-list{display:block}
+.evo-list li{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:baseline;padding:6px 8px;border-radius:8px}
+.evo-list li:hover{background:var(--ink-2)}
+.evo-list li.new{background:color-mix(in srgb,var(--live) 10%,transparent)}
+.evo-list a{font-family:var(--mono) !important;color:var(--signal);text-decoration:none;font-size:12px}
+.evo-list a:hover{text-decoration:underline}
+.evo-list .m{color:var(--fg-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evo-list time{color:var(--fg-3);font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}
+.evo-empty{padding:8px 12px;color:var(--fg-3)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1500px){ .subj{max-width:14ch} }
+@media (max-width:1100px){ .subj{display:none} }
+@media (min-width:861px){ .bar{flex-wrap:wrap} .status{flex:0 1 auto} }
+@media (max-width:860px){
+  .bar{flex-wrap:wrap;gap:6px 8px;padding:6px 8px}
+  .brand small{display:none}
+  .views{order:3;flex:1 1 100%;justify-content:flex-start}
+  .views button{flex:1 0 auto;padding:7px 10px}
+  .status{flex:1 1 auto;min-width:0}
+  .subj{display:none}
+  .stage[data-view="split"]{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .evo-list li{grid-template-columns:66px 1fr;grid-template-rows:auto auto}
+  .evo-list time{grid-column:2}
+}
+@media (max-width:420px){ .meta.when{display:none} .btn{padding:6px 9px} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+@media (forced-colors:active){ .pane,.bar,.status,.btn,.views{border:1px solid CanvasText} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <a class="brand" href="/watch/" aria-label="Live Watch home"><span class="mark" aria-hidden="true"></span>Live Watch <small>Sequestered Yeti</small></a>
+    <nav class="views" aria-label="View">
+      <button type="button" data-view="split" aria-pressed="true">Split</button>
+      <button type="button" data-view="chioni" aria-pressed="false">Chioni</button>
+      <button type="button" data-view="altyerr" aria-pressed="false">Altyerr</button>
+      <button type="button" data-view="gallery" aria-pressed="false">Gallery</button>
+      <button type="button" data-view="sound" aria-pressed="false">Sound Garden</button>
+    </nav>
+    <span class="spacer"></span>
+    <div class="status" role="status" aria-live="polite" id="status">
+      <span class="dot" id="dot" aria-hidden="true"></span>
+      <a class="sha" id="sha" href="https://github.com/snowphamtom/snowphamtom.github.io/commits/main" target="_blank" rel="noopener">·······</a>
+      <span class="subj" id="subj">Connecting…</span>
+      <span class="meta when" id="when"></span>
+      <span class="meta" id="count"></span>
+    </div>
+    <div class="tools">
+      <button type="button" class="btn" id="auto" aria-pressed="true" title="Turn automatic checks on or off">Auto on</button>
+      <button type="button" class="btn" id="refresh" title="Check for new updates now">Refresh</button>
+      <button type="button" class="btn" id="evoBtn" aria-expanded="false" aria-controls="evoList" title="Show or hide recent updates">Evolution</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage" data-view="split">
+    <section class="pane" id="pane-chioni" data-path="/altyerr/chioni/" aria-label="Chioni">
+      <span class="tag">Chioni</span>
+      <iframe title="Chioni" loading="eager" allow="autoplay; fullscreen; gyroscope; accelerometer; xr-spatial-tracking" allowfullscreen></iframe>
+    </section>
+    <section class="pane" id="pane-gallery" data-path="/" aria-label="Sequestered Yeti">
+      <span class="tag">Sequestered Yeti</span>
+      <iframe title="Sequestered Yeti gallery" loading="eager" allow="autoplay; fullscreen; gyroscope; accelerometer" allowfullscreen></iframe>
+    </section>
+    <section class="pane" id="pane-altyerr" data-path="/altyerr/" aria-label="Altyerr">
+      <span class="tag">Altyerr</span>
+      <iframe title="Altyerr" allow="autoplay; fullscreen; gyroscope; accelerometer; xr-spatial-tracking" allowfullscreen></iframe>
+    </section>
+    <section class="pane" id="pane-sound" data-path="/sound-garden/" aria-label="Sound Garden">
+      <span class="tag">Sound Garden</span>
+      <iframe title="Sound Garden" allow="autoplay; fullscreen; gyroscope; accelerometer" allowfullscreen></iframe>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <section class="evo" id="evo" aria-label="Evolution">
+    <button type="button" class="evo-head" id="evoHead" aria-expanded="false" aria-controls="evoList">
+      <span class="lbl">Evolution</span>
+      <span class="latest" id="evoLatest"></span>
+      <span class="chev" aria-hidden="true">▴</span>
+    </button>
+    <ol class="evo-list" id="evoList"></ol>
+  </section>
+</div>
+<noscript>Live Watch needs JavaScript to show the live views.</noscript>
+
+<script>
+(function(){
+"use strict";
+var REPO = "snowphamtom/snowphamtom.github.io";
+var API = "https://api.github.com/repos/" + REPO + "/commits?sha=main&per_page=12";
+var COMMIT_URL = "https://github.com/" + REPO + "/commit/";
+var PERIOD = 30;            // seconds between automatic checks
+var DEPLOY_WAIT = 180000;   // keep probing the live pages for up to 3 min after a new commit lands
+var DEPLOY_STEP = 12000;
+
+// Private-term guard for commit subjects shown on this page (terms built from codes so none appear in this file).
+var GUARD = [[55,49,52,48],[99,111,100,101,99],[104,97,109,109,105,110,103],[115,121,110,100,114,111,109,101],[107,114,105,110,111],[115,105,100,111,110],[114,102,102],[115,114,97,116],[112,97,116,101,110,116],[97,108,105,97,115,32,102,105,120],[103,101,110,101,115,105,115],[112,105,116,99,104],[99,117,115,116,111,100,121],[102,97,109,105,108,121],[111,97,107,108,101,121],[111,118,101,114,119,97,116,99,104],[104,111,110,101,121],[115,101,99,114,101,116],[116,111,107,101,110]]
+  .map(function(a){ return String.fromCharCode.apply(null, a); });
+function safeSubject(msg){
+  var s = String(msg || "").split("\n")[0].trim();
+  var low = s.toLowerCase();
+  for (var i = 0; i < GUARD.length; i++) if (low.indexOf(GUARD[i]) !== -1) return "Site update";
+  return s || "Site update";
+}
+
+var VIEWS = {
+  split:   ["chioni", "gallery"],
+  chioni:  ["chioni"],
+  altyerr: ["altyerr"],
+  gallery: ["gallery"],
+  sound:   ["sound"]
+};
+
+var $ = function(id){ return document.getElementById(id); };
+var stage = $("stage"), toast = $("toast");
+var panes = {};
+["chioni","gallery","altyerr","sound"].forEach(function(k){
+  var el = $("pane-" + k);
+  panes[k] = { el: el, frame: el.querySelector("iframe"), path: el.getAttribute("data-path"), loadedFor: null };
+});
+
+var state = {
+  view: "split",
+  commits: [],
+  head: null,          // latest known SHA on main
+  etag: null,
+  auto: true,
+  nextAt: 0,
+  lastChecked: null,
+  checking: false,
+  limitedUntil: 0,
+  nonce: 0,
+  deploy: null
+};
+
+/* ---------- time ---------- */
+var fmtTime = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" });
+var fmtFull = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+var fmtZone = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", timeZoneName: "short" });
+function zoneAbbr(d){ var p = fmtZone.formatToParts(d).filter(function(x){ return x.type === "timeZoneName"; })[0]; var z = p ? p.value : "CT"; return z === "CST" || z === "CDT" ? "CT" : z; }
+function ct(d, full){ return (full ? fmtFull : fmtTime).format(d) + " " + zoneAbbr(d); }
+
+/* ---------- views ---------- */
+function readPref(k, d){ try { var v = localStorage.getItem("lw." + k); return v === null ? d : v; } catch(e){ return d; } }
+function writePref(k, v){ try { localStorage.setItem("lw." + k, v); } catch(e){} }
+
+function frameURL(p){
+  var v = state.head ? state.head.slice(0, 7) : "0";
+  return p.path + "?v=" + v + (state.nonce ? "&r=" + state.nonce : "");
+}
+function ensureLoaded(k, force){
+  var p = panes[k];
+  var key = (state.head || "0") + ":" + state.nonce;
+  if (force || p.loadedFor !== key) {
+    p.frame.src = frameURL(p);
+    p.loadedFor = key;
+  }
+}
+function setView(v, save){
+  if (!VIEWS[v]) v = "split";
+  state.view = v;
+  stage.setAttribute("data-view", v);
+  var active = VIEWS[v];
+  Object.keys(panes).forEach(function(k){
+    var on = active.indexOf(k) !== -1;
+    panes[k].el.classList.toggle("on", on);
+    if (on) ensureLoaded(k, false);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".views button"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-view") === v ? "true" : "false");
+  });
+  if (save !== false) { writePref("view", v); try { history.replaceState(null, "", "#" + v); } catch(e){} }
+}
+function reloadActive(){
+  state.nonce++;
+  VIEWS[state.view].forEach(function(k){ ensureLoaded(k, true); });
+  // inactive panes reload lazily the next time they are shown (loadedFor mismatch)
+}
+
+Array.prototype.forEach.call(document.querySelectorAll(".views button"), function(b){
+  b.addEventListener("click", function(){ setView(b.getAttribute("data-view")); });
+});
+
+/* ---------- status pill ---------- */
+function setDot(cls){ $("dot").className = "dot" + (cls ? " " + cls : ""); }
+function renderStatus(note){
+  var head = state.commits[0];
+  if (head) {
+    $("sha").textContent = head.sha.slice(0, 7);
+    $("sha").href = COMMIT_URL + head.sha;
+    $("subj").textContent = safeSubject(head.commit && head.commit.message);
+    var d = new Date((head.commit.committer && head.commit.committer.date) || (head.commit.author && head.commit.author.date));
+    $("when").textContent = isNaN(d) ? "" : ct(d, false);
+    $("when").title = isNaN(d) ? "" : "Committed " + ct(d, true);
+  }
+  var c = $("count");
+  if (note) { c.textContent = note; return; }
+  if (state.limitedUntil > Date.now()) {
+    var m = Math.ceil((state.limitedUntil - Date.now()) / 60000);
+    c.textContent = "Paused · limit resets in " + m + " min" + (state.lastChecked ? " · checked " + ct(state.lastChecked) : "");
+    setDot("warn"); return;
+  }
+  if (!state.auto) { c.textContent = "Auto off" + (state.lastChecked ? " · checked " + ct(state.lastChecked) : ""); setDot("paused"); return; }
+  var left = Math.max(0, Math.ceil((state.nextAt - Date.now()) / 1000));
+  c.textContent = state.checking ? "Checking…" : "Next " + left + "s";
+  setDot("");
+}
+
+/* ---------- evolution strip ---------- */
+function setEvo(open){
+  $("evo").classList.toggle("open", open);
+  $("evoHead").setAttribute("aria-expanded", open ? "true" : "false");
+  $("evoBtn").setAttribute("aria-expanded", open ? "true" : "false");
+  writePref("evo", open ? "1" : "0");
+}
+function renderEvo(newShas){
+  var list = $("evoList");
+  list.textContent = "";
+  if (!state.commits.length) {
+    var li0 = document.createElement("li"); li0.className = "evo-empty"; li0.textContent = "No updates loaded yet."; list.appendChild(li0);
+  }
+  state.commits.forEach(function(cm){
+    var li = document.createElement("li");
+    if (newShas && newShas.indexOf(cm.sha) !== -1) li.className = "new";
+    var a = document.createElement("a");
+    a.href = COMMIT_URL + cm.sha; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = cm.sha.slice(0, 7);
+    a.title = "Open this update";
+    var m = document.createElement("span"); m.className = "m";
+    var subj = safeSubject(cm.commit && cm.commit.message);
+    m.textContent = subj; m.title = subj;
+    var t = document.createElement("time");
+    var d = new Date((cm.commit.committer && cm.commit.committer.date) || (cm.commit.author && cm.commit.author.date));
+    if (!isNaN(d)) { t.dateTime = d.toISOString(); t.textContent = ct(d, true); }
+    li.appendChild(a); li.appendChild(m); li.appendChild(t);
+    list.appendChild(li);
+  });
+  var h = state.commits[0];
+  $("evoLatest").textContent = h ? "latest " + h.sha.slice(0, 7) + " · " + safeSubject(h.commit && h.commit.message) : "";
+}
+$("evoHead").addEventListener("click", function(){ setEvo(!$("evo").classList.contains("open")); });
+$("evoBtn").addEventListener("click", function(){ setEvo(!$("evo").classList.contains("open")); });
+
+/* ---------- toast ---------- */
+var toastTimer = 0;
+function flash(text){
+  toast.textContent = text;
+  toast.classList.add("show");
+  stage.classList.add("flash");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); stage.classList.remove("flash"); }, 4200);
+}
+
+/* ---------- deploy follow-through ----------
+   A commit shows on the public feed before the live site finishes publishing.
+   After a new SHA, fingerprint the active pages and reload again when the live bytes change. */
+function fingerprint(path){
+  return fetch(path + "?probe=" + Date.now(), { cache: "no-store" })
+    .then(function(r){ return r.ok ? r.text() : ""; })
+    .then(function(t){
+      var h = 5381; for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0;
+      return t.length + ":" + h;
+    })
+    .catch(function(){ return null; });
+}
+function activePaths(){ return VIEWS[state.view].map(function(k){ return panes[k].path; }); }
+function startDeployWatch(){
+  if (state.deploy) clearInterval(state.deploy.timer);
+  var paths = activePaths();
+  var prints = {};
+  var dw = state.deploy = { timer: 0, until: Date.now() + DEPLOY_WAIT };
+  Promise.all(paths.map(function(p){ return fingerprint(p).then(function(f){ prints[p] = f; }); })).then(function(){
+    dw.timer = setInterval(function(){
+      if (Date.now() > dw.until) { clearInterval(dw.timer); if (state.deploy === dw) state.deploy = null; return; }
+      Promise.all(paths.map(function(p){ return fingerprint(p).then(function(f){ return { p: p, f: f }; }); })).then(function(rs){
+        var changed = false;
+        rs.forEach(function(x){
+          if (x.f && prints[x.p] && x.f !== prints[x.p]) changed = true;
+          if (x.f) prints[x.p] = x.f;
+        });
+        if (changed) { reloadActive(); flash("Live now · " + state.head.slice(0, 7)); }
+      });
+    }, DEPLOY_STEP);
+  });
+}
+
+/* ---------- commit feed ---------- */
+function schedule(){ state.nextAt = Date.now() + PERIOD * 1000; }
+
+function check(manual){
+  if (state.checking) return Promise.resolve();
+  if (!manual && state.limitedUntil > Date.now()) { schedule(); return Promise.resolve(); }
+  state.checking = true; renderStatus();
+  var headers = { "Accept": "application/vnd.github+json" };
+  if (state.etag) headers["If-None-Match"] = state.etag;
+  return fetch(API, { headers: headers, cache: "no-store" }).then(function(r){
+    state.lastChecked = new Date();
+    if (r.status === 304) { state.limitedUntil = 0; return null; }
+    if (r.status === 403 || r.status === 429) {
+      var reset = parseInt(r.headers.get("X-RateLimit-Reset") || "0", 10) * 1000;
+      var retry = parseInt(r.headers.get("Retry-After") || "0", 10) * 1000;
+      state.limitedUntil = retry ? Date.now() + retry : (reset > Date.now() ? reset : Date.now() + 10 * 60000);
+      renderStatus();
+      return null;
+    }
+    if (!r.ok) throw new Error("feed " + r.status);
+    state.limitedUntil = 0;
+    var tag = r.headers.get("ETag"); if (tag) state.etag = tag;
+    return r.json();
+  }).then(function(list){
+    if (!Array.isArray(list) || !list.length) return;
+    var prevHead = state.head;
+    var prevShas = state.commits.map(function(c){ return c.sha; });
+    state.commits = list;
+    state.head = list[0].sha;
+    var newShas = list.map(function(c){ return c.sha; }).filter(function(s){ return prevShas.indexOf(s) === -1; });
+    renderEvo(prevHead ? newShas : null);
+    if (!prevHead) {
+      // first load: point frames at the current SHA
+      VIEWS[state.view].forEach(function(k){ if (panes[k].loadedFor === null || panes[k].loadedFor.split(":")[0] === "0") ensureLoaded(k, true); });
+    } else if (state.head !== prevHead) {
+      if (manual) state.manualReloaded = true;
+      reloadActive();
+      flash("Updated to " + state.head.slice(0, 7));
+      startDeployWatch();
+    } else if (manual) {
+      state.manualReloaded = true;
+      reloadActive();
+      flash("Refreshed · " + state.head.slice(0, 7));
+    }
+  }).catch(function(){
+    state.lastChecked = state.lastChecked || new Date();
+    renderStatus("Offline · last checked " + ct(state.lastChecked));
+    setDot("bad");
+    state.offline = true;
+  }).then(function(){
+    state.checking = false;
+    schedule();
+    if (!state.offline) renderStatus();
+    state.offline = false;
+    if (manual && state.head && !state.commits.length) reloadActive();
+  });
+}
+
+$("refresh").addEventListener("click", function(){
+  // Always reloads the visible views now, and checks the feed for anything newer.
+  var before = state.head;
+  state.manualReloaded = false;
+  check(true).then(function(){
+    // unchanged feed (304), rate-limited or offline: still reload the visible views, unless a new head already did
+    if (!state.manualReloaded && state.head === before) {
+      reloadActive();
+      flash(state.head ? "Refreshed · " + state.head.slice(0, 7) : "Refreshed");
+    }
+  });
+});
+$("auto").addEventListener("click", function(){
+  state.auto = !state.auto;
+  $("auto").setAttribute("aria-pressed", state.auto ? "true" : "false");
+  $("auto").textContent = state.auto ? "Auto on" : "Auto off";
+  writePref("auto", state.auto ? "1" : "0");
+  if (state.auto) { schedule(); check(false); } else { renderStatus(); }
+});
+
+/* 1 s ticker: countdown + automatic checks */
+setInterval(function(){
+  if (state.auto && !state.checking && Date.now() >= state.nextAt && state.nextAt) {
+    if (document.visibilityState === "hidden") { schedule(); }
+    else check(false);
+  }
+  if (!state.checking) renderStatus();
+}, 1000);
+document.addEventListener("visibilitychange", function(){
+  if (document.visibilityState === "visible" && state.auto) check(false);
+});
+
+/* ---------- boot ---------- */
+var hashView = (location.hash || "").replace("#", "");
+var startView = VIEWS[hashView] ? hashView : readPref("view", "split");
+state.auto = readPref("auto", "1") !== "0";
+$("auto").setAttribute("aria-pressed", state.auto ? "true" : "false");
+$("auto").textContent = state.auto ? "Auto on" : "Auto off";
+var mobile = window.matchMedia("(max-width: 860px)").matches;
+setEvo(readPref("evo", mobile ? "0" : "0") === "1");
+setView(startView, false);
+schedule();
+check(false);
+})();
+</script>
+</body>
+</html>

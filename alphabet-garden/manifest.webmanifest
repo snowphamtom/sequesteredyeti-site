@@ -1,0 +1,17 @@
+{
+  "name": "Alphabet Garden",
+  "short_name": "Alphabet Garden",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#16264f",
+  "background_color": "#16264f",
+  "icons": [
+    {
+      "src": "icon.svg?v=icon3",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

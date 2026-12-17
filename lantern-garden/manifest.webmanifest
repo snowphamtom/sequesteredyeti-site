@@ -1,0 +1,19 @@
+{
+  "name": "Lantern Garden",
+  "short_name": "Lantern Garden",
+  "description": "Lantern Garden: touch-capable 3D paper lanterns over reflective water, fixed first-person view.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a1628",
+  "theme_color": "#0a1628",
+  "icons": [
+    {
+      "src": "icon.svg?v=icon3",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

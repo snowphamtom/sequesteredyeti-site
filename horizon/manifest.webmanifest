@@ -1,0 +1,23 @@
+{
+  "name": "Cube 48 Horizon",
+  "short_name": "Cube48",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a143c",
+  "theme_color": "#0a143c",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png?v=icon2",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg?v=icon2",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

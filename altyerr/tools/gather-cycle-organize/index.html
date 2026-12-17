@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gather · Cycle · Organize</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0c0e;color:#d8dbe0;font:16px/1.55 ui-sans-serif,system-ui,sans-serif}
+main{max-width:640px;padding:48px 24px}
+h1{font-weight:500;letter-spacing:.02em;margin:0 0 8px}
+p{color:#9aa1ab;margin:0 0 20px}
+a.dl{display:inline-block;padding:12px 20px;border:1px solid #3a3f47;border-radius:10px;color:#e8eaee;text-decoration:none}
+a.dl:hover{border-color:#8a929e}
+pre{background:#14161a;border:1px solid #23262c;border-radius:10px;padding:14px;overflow:auto;font-size:13px;color:#c3c8cf}
+ul{color:#9aa1ab;padding-left:20px}
+small{color:#6b717a}
+</style>
+</head>
+<body>
+<main>
+<h1>Gather · Cycle · Organize</h1>
+<p>A local-only Python tool. It hashes your folders, groups exact and text-normalized duplicates, and copies one verified canonical copy of each file into a sorted tree. Sources are never moved, changed or deleted.</p>
+<p><a class="dl" href="GATHER_CYCLE_ORGANIZE.py" download>Download GATHER_CYCLE_ORGANIZE.py</a></p>
+<pre>python GATHER_CYCLE_ORGANIZE.py --selftest
+python GATHER_CYCLE_ORGANIZE.py
+python GATHER_CYCLE_ORGANIZE.py --apply
+python GATHER_CYCLE_ORGANIZE.py --roots DIR [DIR...] --out ORGANIZED_RAW --apply</pre>
+<ul>
+<li>Streams SHA-256 in 1 MB chunks, so it never holds whole files in memory</li>
+<li>Skips any folder named <code>private</code>, plus .git, node_modules and caches</li>
+<li>Files that vanish mid-scan or fail to copy are logged, and the run carries on</li>
+<li>Every copy is read back and hash-checked</li>
+<li>Won't apply if it would leave less than 20 GB free (<code>--min-free-gb</code>)</li>
+<li>Writes ORGANIZED_MANIFEST.json, ORGANIZED_INDEX.csv and a dead-copies plan (a list only)</li>
+</ul>
+<small>Python 3.8+, standard library only.</small>
+</main>
+</body>
+</html>
