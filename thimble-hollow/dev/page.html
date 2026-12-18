@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thimble Hollow</title>
+<meta name="claude:search" content="A nonstop 3D action game in a toy-like winter village. Run through cottages that rearrange every round, rescue shy snowcaps, sneak up on sack-bodied thieves, and look after a pet that grows and lends you its gadget. Collect coins, lose some if you are knocked out, and spend the rest in a shop. Open gifts to collect pets in eight rarity tiers. Works with touch, keyboard or a game controller. Hide-and-seek, pet raising, tactical top-down arcade game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2b2350;--paper:#fffaf2;--coral:#ff6f61;--teal:#0f7f86;--sun:#ffc83d;--shade:0 4px 0 #2b235066}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#5b4a9c;color:var(--ink);font:700 16px/1.25 "Baloo 2",ui-rounded,"Trebuchet MS",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:14px}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pop{opacity:1}}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;pointer-events:none}
+#top{top:10px;left:0;right:0;display:flex;justify-content:center}
+#top>div{display:flex;align-items:center;gap:14px;padding:4px 18px;border-radius:18px;background:var(--ink);color:#fff;box-shadow:var(--shade)}
+#clock{font-size:30px;font-weight:800;min-width:2.6em;text-align:center;font-variant-numeric:tabular-nums}
+#clock.low{color:var(--sun)}
+#round{font-size:15px}#found{display:flex;gap:4px}
+#found i{width:16px;height:16px;border-radius:50% 50% 35% 35%;background:#ffffff40}#found i.on{background:var(--coral)}#found i.extra{outline:2px dashed #ffffff80;outline-offset:-2px}
+#card{left:12px;top:72px;width:150px;padding:6px 12px 10px;border-radius:16px;background:var(--paper);box-shadow:var(--shade)}
+#card b{display:block;font-size:17px;font-weight:800}#card small{font-size:14px}
+.bar{height:10px;border-radius:5px;background:#e3d8ee;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--coral)}
+#score{right:12px;top:72px;text-align:right;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;font-size:28px;line-height:1;font-weight:800}
+#score small{display:block;font-size:18px;margin-top:4px}#combo{color:var(--sun)}
+#msg{left:0;right:0;top:31%;text-align:center}
+#msg span{display:inline-block;max-width:calc(100% - 32px);font-size:clamp(26px,6vw,44px);line-height:1.05;font-weight:800;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
+#tip{left:0;right:0;bottom:160px;text-align:center}
+#tip span{display:inline-block;max-width:min(440px,calc(100% - 32px));padding:8px 16px;border-radius:14px;background:var(--paper);box-shadow:var(--shade)}
+.arrow{left:0;top:0;width:46px;height:46px}.arrow svg{width:46px;height:46px;display:block}
+#btns{right:16px;bottom:max(24px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:12px}
+#btns button{pointer-events:auto;font-weight:800;touch-action:none}
+#gad{position:relative;width:108px;height:108px;border-radius:50%;background:conic-gradient(var(--coral) calc(var(--p)*1%),#b9adc9 0);box-shadow:0 6px 0 #6d2d3a;padding:0}
+#gad span{display:grid;place-items:center;position:absolute;inset:9px;border-radius:50%;background:var(--paper);line-height:1.05;padding:6px}
+#btns button:active{transform:translateY(4px)}
+#sys{right:12px;top:160px;display:flex;flex-direction:column;gap:8px}
+#sys button{pointer-events:auto;padding:4px 14px;background:var(--paper);box-shadow:var(--shade);font-size:15px}
+.pop{position:fixed;left:0;top:0;pointer-events:none;white-space:nowrap}
+.pop b{display:block;font-size:26px;font-weight:800;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;animation:up .95s ease-out forwards}
+@keyframes up{0%{transform:scale(.5)}18%{transform:scale(1.25)}35%{transform:scale(1);opacity:1}100%{transform:translateY(-64px);opacity:0}}
+#start,#paused{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;padding:24px 16px max(30px,env(safe-area-inset-bottom));text-align:center;color:#fff;background:linear-gradient(#2b235000 30%,#2b2350ee 76%)}
+#paused{justify-content:center;background:#2b2350cc}
+h1,h2{margin:0;font-size:clamp(46px,12vw,92px);line-height:.95;font-weight:800;color:var(--sun);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
+#start p{margin:0;max-width:32em;font-size:17px}#start small{font-size:14px;font-weight:500}
+.go{background:var(--coral);color:var(--ink);font-size:24px;font-weight:800;padding:10px 44px;border-radius:20px;box-shadow:0 6px 0 #8f2d2d}
+#coins{left:12px;top:182px;display:flex;align-items:center;gap:8px;padding:4px 14px 4px 8px;border-radius:16px;background:var(--sun);box-shadow:var(--shade)}
+#coins svg{width:30px;height:30px}#coins b{display:block;font-size:24px;line-height:1;font-weight:800}#coins small{display:block;font-size:13px;line-height:1.1}
+#hearts{display:flex;gap:3px;margin-top:7px}#hearts svg{width:18px;height:17px;fill:var(--coral)}#hearts .sh{fill:var(--teal)}#hearts .off{fill:#d6cbe2}#hearts b{font-size:14px;color:var(--teal)}
+.bump{animation:bump .22s}@keyframes bump{40%{transform:scale(1.16)}}
+#flash{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 90px 30px #d1263f}#flash.on{animation:fl .5s}@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+#tally{left:50%;top:42%;width:250px;margin-left:-125px;padding:12px 16px;border-radius:20px;background:var(--paper);box-shadow:var(--shade)}
+#tally b{display:block;font-size:24px;font-weight:800;text-align:center}#tally div{display:flex;justify-content:space-between}
+#shop{position:fixed;inset:0;display:grid;place-items:center;padding:12px;background:#2b2350aa}
+#shop>div{display:flex;flex-direction:column;gap:12px;width:min(680px,100%);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:16px;border-radius:26px;background:var(--paper)}
+#shop header{display:flex;align-items:center;gap:12px}#shop h2{flex:1;font-size:36px;color:var(--ink);-webkit-text-stroke:0}
+#bank{padding:6px 14px;border-radius:14px;background:var(--sun);font-size:18px;font-weight:800}#shopx{background:var(--ink);color:#fff;padding:4px 16px}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#tabs button{padding:4px 5px;font-size:15px;background:#e9dff5}#tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:10px;overflow:auto;touch-action:pan-y}
+.item{display:flex;flex-direction:column;gap:5px;padding:8px;border-radius:18px;background:#f0e8f8}.item img{width:100%;aspect-ratio:4/3;border-radius:12px}.item b{font-size:17px;line-height:1.1}.item small{flex:1;font-size:14px;font-weight:500}
+.item button{background:var(--coral);box-shadow:0 3px 0 #a0403a}.item button:disabled{background:#d9cfe4;box-shadow:none;cursor:default}
+.pips{display:flex;gap:4px}.pips u{flex:1;height:7px;border-radius:4px;background:#d3c6e0}.pips .on{background:var(--teal)}.goal{padding:14px}
+#reveal{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:8vh 16px max(28px,env(safe-area-inset-bottom));text-align:center;color:#fff;cursor:pointer}
+#rtier:empty{visibility:hidden}#rtier{display:inline-block;min-height:34px;padding:4px 20px;border-radius:17px;color:#150f2e;font-size:20px;font-weight:800}
+#reveal h2{font-size:clamp(40px,10vw,68px);margin-top:8px;min-height:1em}#reveal p{margin:8px 0 0;min-height:2.6em;font-size:18px;max-width:24em}
+#reveal>div:last-child{display:flex;gap:12px;align-items:center;min-height:64px}#reveal .alt{font-size:20px;padding:10px 26px;border-radius:20px}
+.tier{align-self:start;padding:2px 10px;border-radius:10px;font-style:normal;font-size:14px;color:#150f2e}
+.odds{grid-column:1/-1;padding:12px;border-radius:18px;background:#f0e8f8}.odds>b{font-size:18px}.odds p{margin:4px 0 10px;font-size:14px;font-weight:500}.odds div{display:grid;grid-template-columns:1.2fr .8fr 1fr 1fr;gap:6px;padding:5px 10px;margin-top:3px;border-radius:10px;font-size:14px;color:#150f2e}.odds span+span{text-align:right}.odds .head{font-size:13px}
+.alt{background:var(--paper);color:var(--ink);padding:6px 18px}
+#report{width:min(560px,100%);height:min(340px,40vh);padding:12px;border:0;border-radius:14px;background:var(--paper);color:var(--ink);font:500 16px/1.4 "Baloo 2",sans-serif;touch-action:pan-y;user-select:text;-webkit-user-select:text}
+@media(min-width:800px) and (pointer:fine){#tip{bottom:40px}}
+@media(max-height:480px){#tip{bottom:16px}#gad{width:88px;height:88px}#card{top:12px}#score{top:12px}#coins{top:138px}#sys{flex-direction:row;top:62px}#tally{top:66px}#msg{top:60%}}
+</style></head><body>
+<canvas id="view" style="touch-action:none" aria-label="Thimble Hollow game view"></canvas>
+<div id="game" hidden>
+<div class="hud" id="top"><div><span id="round">Round 1</span><span id="clock">1:30</span><span id="found"></span></div></div>
+<div class="hud" id="card"><b></b><small></small><div class="bar"><i></i></div><div id="hearts"></div></div>
+<div class="hud" id="coins"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#e09a00"/><circle cx="10" cy="10" r="6.5" fill="#ffdc73"/></svg><span><b id="pouch">0</b><small id="where"></small></span></div>
+<div class="hud" id="score"><span id="pts">0</span><small id="combo"></small></div>
+<div class="hud" id="sys"><button id="bshop" hidden>Shop</button><button id="bpause">Pause</button><button id="bsound">Sound on</button></div>
+<div class="hud arrow" id="ar0" hidden><svg viewBox="0 0 44 44"><path d="M22 3l16 34-16-8-16 8z" fill="#ffc83d" stroke="#2b2350" stroke-width="4" stroke-linejoin="round"/></svg></div>
+<div class="hud arrow" id="ar1" hidden><svg viewBox="0 0 44 44"><path d="M22 3l16 34-16-8-16 8z" fill="#4fd1c5" stroke="#2b2350" stroke-width="4" stroke-linejoin="round"/></svg></div>
+<div class="hud" id="msg" aria-live="polite"><span></span></div>
+<div class="hud" id="tip" aria-live="polite" hidden><span></span></div>
+<div class="hud" id="btns"><button id="gad"><span></span></button></div>
+</div>
+<div id="tally" class="hud" aria-live="polite" hidden></div><div id="flash"></div>
+<div id="shop" hidden role="dialog" aria-modal="true" aria-label="Shop"><div><header><h2>Shop</h2><span id="bank"></span><button id="shopx">Close</button></header><nav id="tabs"></nav><div id="shelf"></div></div></div>
+<div id="reveal" hidden role="dialog" aria-modal="true" aria-label="Gift"><div aria-live="polite"><span id="rtier"></span><h2 id="rname"></h2><p id="rinfo"></p></div><div><button class="alt" id="requip">Equip</button><button class="go" id="rnext">Next</button></div></div>
+<div id="paused" hidden><h2>Paused</h2><button class="go" id="resume">Keep going</button><button class="alt" id="breport">Play report for grown-ups</button><textarea id="report" readonly hidden aria-label="Play report"></textarea><div><button class="alt" id="copy" hidden>Copy report</button> <button class="alt" id="wipe" hidden>Clear record</button></div></div>
+<div id="start"><h1>Thimble Hollow</h1><p>Grab coins, find the hidden snowcaps and sneak up on the thieves. Get out safely, then spend it all in the shop.</p><button class="go" id="go" disabled>Loading</button><small>Drag anywhere to run, double-tap to dash. Keyboard and controller work too</small></div>
+<script>addEventListener('error',()=>{const g=document.getElementById('go');if(!g||!g.disabled||g.dataset.err)return;g.dataset.err=1;g.textContent='Try again';g.disabled=false;g.onclick=()=>location.reload();g.nextElementSibling.textContent='The game could not start. Try again, or open it in an up-to-date browser with 3D graphics turned on.'},true);</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="pets.js"></script>
+<script src="pets_b.js"></script>
+<script src="pets_c.js"></script>
+<script src="packs.js"></script>
+<script src="props.js"></script>
+<script src="shop.js"></script>
+<script src="loot.js"></script>
+<script src="game.js"></script>
+</body></html>

@@ -1,0 +1,7 @@
+// Redraws the app icon from the game models: npm run icon
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch({args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader']});
+const p=await b.newPage({viewport:{width:1024,height:1024}});await p.setContent('<body style="margin:0"><canvas id=c width=1024 height=1024></canvas>');
+for(const f of ['../three.min.js','../pets.js','../props.js','../loot.js'])await p.addScriptTag({path:f});
+for(const [n,d] of [['icon',3.7],['mask',5]]){await p.evaluate(d=>{const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});r.setSize(1024,1024,false);r.shadowMap.enabled=true;const s=new THREE.Scene();s.background=new THREE.Color('#ffb05c');const c=new THREE.PerspectiveCamera(32,1,.1,50);c.position.set(.12,.8+d*.28,d);c.lookAt(.12,.78,0);s.add(new THREE.HemisphereLight('#fff3e0','#b58ad0',1.7));const l=new THREE.DirectionalLight('#fff0d0',2.3);l.position.set(-3,6,5);l.castShadow=true;l.shadow.mapSize.set(2048,2048);l.shadow.normalBias=.03;s.add(l);const f=new THREE.Mesh(new THREE.CircleGeometry(30,40),new THREE.MeshStandardMaterial({color:'#ff9a4d'}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;s.add(f);const a=Pets.avatar();a.position.x=-.42;a.rotation.y=.2;a.userData.anim(1.3,'idle');const q=Pets.make('mossfox',1);q.position.set(.72,0,.45);q.rotation.y=-.25;q.scale.setScalar(1.2);q.userData.anim(1.3,'idle');s.add(a,q);r.render(s,c)},d);await p.screenshot({path:(n=='mask'?'icon-maskable':n)+'.png'})}
+await b.close()})()
