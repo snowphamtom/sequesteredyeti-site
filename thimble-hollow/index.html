@@ -99,14 +99,15 @@ h1,h2{margin:0;font-size:clamp(46px,12vw,92px);line-height:.95;font-weight:800;c
 <div id="reveal" hidden role="dialog" aria-modal="true" aria-label="Gift"><div aria-live="polite"><span id="rtier"></span><h2 id="rname"></h2><p id="rinfo"></p></div><div><button class="alt" id="requip">Equip</button><button class="go" id="rnext">Next</button></div></div>
 <div id="paused" hidden><h2>Paused</h2><button class="go" id="resume">Keep going</button><button class="alt" id="breport">Play report for grown-ups</button><textarea id="report" readonly hidden aria-label="Play report"></textarea><div><button class="alt" id="copy" hidden>Copy report</button> <button class="alt" id="wipe" hidden>Clear record</button></div></div>
 <div id="start"><h1>Thimble Hollow</h1><p>Grab coins, find the hidden snowcaps and sneak up on the thieves. Get out safely, then spend it all in the shop.</p><button class="go" id="go" disabled>Loading</button><small>Drag anywhere to run, double-tap to dash. Keyboard and controller work too</small><a href="thimble-hollow.html" download="Thimble Hollow.html">Download to play offline</a></div>
+<script>addEventListener('error',()=>{const g=document.getElementById('go');if(!g||!g.disabled||g.dataset.err)return;g.dataset.err=1;g.textContent='Try again';g.disabled=false;g.onclick=()=>location.reload();g.nextElementSibling.textContent='The game could not start. Try again, or open it in an up-to-date browser with 3D graphics turned on.'},true);</script>
 <script src="three.min.js"></script>
-<script src="pets.js"></script>
-<script src="pets_b.js"></script>
-<script src="pets_c.js"></script>
-<script src="packs.js"></script>
-<script src="props.js"></script>
-<script src="shop.js"></script>
-<script src="loot.js"></script>
-<script src="game.js"></script>
+<script src="pets.js?v=b09b5fc604"></script>
+<script src="pets_b.js?v=b09b5fc604"></script>
+<script src="pets_c.js?v=b09b5fc604"></script>
+<script src="packs.js?v=b09b5fc604"></script>
+<script src="props.js?v=b09b5fc604"></script>
+<script src="shop.js?v=b09b5fc604"></script>
+<script src="loot.js?v=b09b5fc604"></script>
+<script src="game.js?v=b09b5fc604"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body></html>
