@@ -10,16 +10,13 @@ const touchy = matchMedia('(pointer:coarse)').matches;
 /* ---------- tuning ---------- */
 const S = 8, WALL = .5, TALL = 1.7, LOW = .75, ROUND = 75;
 const SPEED = 6.4, SNEAK = 3, STAGES = [0, 150, 600, 1800], STAGE = ['Tiny', 'Sprout', 'Big', 'Full grown'];
-const GADGET = {
-  mossfox: ['Sniff out', 'Shows every hiding spot and thief'], teasnail: ['Whistle', 'A kettle lures thieves away'],
-  cloudram: ['Wall bash', 'Knocks a hole in the nearest wall'], berryhog: ['Jam trap', 'Sticky jam slows thieves'],
-  buttonowl: ['Big hoot', 'Stuns thieves nearby'], embernewt: ['Hot feet', 'Super speed, and you can tag anyone'] };
+const GADGET = Object.fromEntries(Object.entries(Economy.PETS).map(([id, p]) => [id, p.slice(2)])), tierOf = id => Economy.PETS[id][0], tierInfo = id => Economy.TIERS[tierOf(id)];
 const NEED = { hungry: 'is hungry', thirsty: 'is thirsty', sleepy: 'is sleepy', dirty: 'needs a wash', bored: 'wants to play' };
 const THEMES = [['#f2a65a', '#2a9d8f', '#e76f51'], ['#7fb7be', '#d1495b', '#8c2f39'], ['#e8b4bc', '#5f4bb6', '#3d348b'], ['#d9c27e', '#3a7d44', '#1f5c4a'], ['#b8a1d9', '#f4845f', '#b4436c']];
 
 /* ---------- save ---------- */
 const KEY = 'thimble-hollow-1';
-let save = { coins: 0, owned: { mossfox: 0 }, pet: 'mossfox', decor: 0, best: 0, round: 1, score: 0, up: {}, bag: {}, wear: 'classic', closet: ['classic'], life: {}, goal: {} };
+let save = { coins: 0, owned: { mossfox: 0 }, pet: 'mossfox', decor: 0, best: 0, round: 1, score: 0, up: {}, bag: {}, wear: 'classic', closet: ['classic'], life: {}, goal: {}, dry: 0, gifts: 0, v: 2 };
 const E = Economy, up = k => save.up[k] || 0;
 const load = d => { if (d && d.owned && d.owned[d.pet] !== undefined) save = Object.assign(save, d); };
 try { load(JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
@@ -34,7 +31,7 @@ const keepLog = end => { if (ev.run < 3) return; ev.end = end; ev.round = save.r
 const tune5 = () => { const a = log.slice(-5); if (a.length < 2) return 0; const m = k => a.reduce((s, r) => s + (r[k] || 0), 0) / a.length, bad = a.filter(r => r.end === 'out' || r.end === 'late').length; return clamp((m('caught') < .7 ? 1 : 0) + (bad ? 0 : 1) - (m('caught') > 2 ? 1 : 0) - (bad > 1 ? 1 : 0) - (a.length > 1 && a.slice(-2).every(r => r.end === 'out') ? 1 : 0), -3, 2); };
 const report = () => {
   if (!log.length) return 'No rounds recorded yet.'; const n = log.length, sum = k => log.reduce((s, r) => s + (r[k] || 0), 0), av = k => (sum(k) / n).toFixed(1), pc = (a, b) => b ? Math.round(a / b * 100) + '%' : 'n/a', pets = {}; log.forEach(r => pets[r.pet] = (pets[r.pet] || 0) + 1);
-  const out = ['Thimble Hollow play report', `Rounds recorded: ${n} (highest ${Math.max(...log.map(r => r.round))})`, 'How rounds ended: ' + [['won', 'left by the door'], ['bell', 'stayed until the bell'], ['late', 'bell rang before the goal'], ['out', 'knocked out'], ['left', 'quit mid-round']].map(([k, w]) => w + ' ' + pc(log.filter(r => r.end === k).length, n)).join(', '), `Coins per round: ${av('coins')} picked up, ${av('lost')} lost, ${av('banked')} banked, ${av('spent')} spent`, `Average round: ${av('run')}s, first find at ${av('firstFind')}s`, `Standing still: ${pc(sum('still'), sum('run'))}, sneaking: ${pc(sum('sneak'), sum('run'))}`, `Per round: ${av('saved')} rescued, ${av('tagged')} thieves tagged, caught ${av('caught')} times`, `Pet needs met: ${pc(sum('cared'), sum('needs'))}, gadget ${av('gadget')} and dash ${av('dash')} uses per round`, `Home room: ${av('home')}s per round, ${sum('bought')} things bought or swapped, ${av('smashed')} furniture smashed per round`, `Best streak: x${Math.max(...log.map(r => r.streak))}`, 'Rounds by pet: ' + Object.entries(pets).map(([k, v]) => petInfo(k).name + ' ' + v).join(', ')];
+  const out = ['Thimble Hollow play report', `Rounds recorded: ${n} (highest ${Math.max(...log.map(r => r.round))})`, 'How rounds ended: ' + [['won', 'left by the door'], ['bell', 'stayed until the bell'], ['late', 'bell rang before the goal'], ['out', 'knocked out'], ['left', 'quit mid-round']].map(([k, w]) => w + ' ' + pc(log.filter(r => r.end === k).length, n)).join(', '), `Coins per round: ${av('coins')} picked up, ${av('lost')} lost, ${av('banked')} banked, ${av('spent')} spent`, `Average round: ${av('run')}s, first find at ${av('firstFind')}s`, `Standing still: ${pc(sum('still'), sum('run'))}, sneaking: ${pc(sum('sneak'), sum('run'))}`, `Per round: ${av('saved')} rescued, ${av('tagged')} thieves tagged, caught ${av('caught')} times`, `Pet needs met: ${pc(sum('cared'), sum('needs'))}, gadget ${av('gadget')} and dash ${av('dash')} uses per round`, `Home room: ${av('home')}s per round, ${sum('bought')} things bought or swapped, ${av('smashed')} furniture smashed per round`, `Pets opened: ${log.reduce((s, r) => s + (r.opened || 0), 0)}, owned ${Object.keys(save.owned).length} of ${Object.keys(E.PETS).length}`, `Best streak: x${Math.max(...log.map(r => r.streak))}`, 'Rounds by pet: ' + Object.entries(pets).map(([k, v]) => petInfo(k).name + ' ' + v).join(', ')];
   const tips = []; if (sum('needs') > 4 && sum('cared') / sum('needs') < .5) tips.push('Pet care is being skipped: move it closer to the route or raise its reward'); if (sum('caught') / n > 2) tips.push('Thieves catch the player a lot: give a clearer warning'); if (sum('tagged') / n < .7) tips.push('Thieves are rarely tagged: teach sneaking earlier'); if (sum('gadget') / n < 1.5) tips.push('Gadgets go unused: make the button or payoff clearer'); if (sum('still') / sum('run') > .2) tips.push('Lots of standing still: look for confusing spots'); const outs = log.filter(r => r.end === 'out').length / n; if (n > 4 && outs > .4) tips.push('Knocked out too often: ease the thieves or add hearts'); if (n > 7 && outs < .08) tips.push('Almost never knocked out: it may be too easy'); if (n > 5 && sum('spent') < sum('banked') * .3) tips.push('Coins are piling up unspent: the shop needs something more tempting'); if (log.filter(r => r.end === 'left').length / n > .25) tips.push('Many rounds are abandoned: ask why, and look at which round numbers');
   return out.concat('', 'Worth looking at:', tips.length ? tips.map(x => '- ' + x) : ['- Nothing stands out yet']).join('\n');
 };
@@ -76,7 +73,7 @@ const label = (text, bg = '#2b2350', fg = '#fff') => {
 };
 
 /* ---------- state ---------- */
-let L, t = 0, running = false, pausedNow = false, combo = 1, comboT = 0, clock = ROUND, phase = 'home', coolT = 0, dashT = 0, dashing = 0, boost = 0, scout = 0, hurt = 0, shake = 0, need = null, needT = 9, spawnT = 20, swapping = 0, tipT = 0, msgT = 0, skill = 0, pouch = 0, hp = 3, shield = false, lucky = false, shopOpen = false, rainT = 0, outT = 0, coinN = 0, coinT = 0, freeze = 0;
+let L, t = 0, running = false, pausedNow = false, combo = 1, comboT = 0, clock = ROUND, phase = 'home', coolT = 0, dashT = 0, dashing = 0, boost = 0, scout = 0, hurt = 0, shake = 0, need = null, needT = 9, spawnT = 20, swapping = 0, tipT = 0, msgT = 0, skill = 0, pouch = 0, hp = 3, shield = false, lucky = false, shopOpen = false, rainT = 0, outT = 0, coinN = 0, coinT = 0, freeze = 0, rv = null, giftT = 0;
 const P = { x: 0, z: 4, dir: Math.PI, v: 0, m: null, trail: [] };
 const dress = () => { if (P.m) scene.remove(P.m); P.m = Pets.avatar(E.WEAR.find(w => w.id === save.wear)?.look); P.m.position.set(P.x, 0, P.z); P.m.rotation.y = running ? P.dir : 0; scene.add(P.m); };
 let pet = { x: 0, z: 5, m: null, id: null, dir: 0 };
@@ -167,10 +164,9 @@ let camSnap = true;
 function pads() {
   L.pads.forEach(p => L.g.remove(p.g)); L.pads = [];
   const add = (x, z, text, color, obj, fn, cost, shop) => { const g = new THREE.Group(), d = new THREE.Mesh(disc, mat(color)); d.receiveShadow = true; g.add(d); const f = new THREE.Mesh(disc, mat('#fffaf2', 'glow')); f.position.y = .03; f.scale.set(.01, 1, .01); g.add(f); if (obj) { obj.position.z = -.2; g.add(obj); } const l = label(text); l.position.y = 2.1; l.visible = cost > 0 || shop; g.add(l); g.position.set(L.hx + x, 0, z); L.g.add(g); L.pads.push({ x: L.hx + x, z, fn, f, k: 0, cost, obj, l, shop }); };
-  const left = Pets.list.filter(p => save.owned[p.id] === undefined), n = Object.keys(save.owned).length;
-  if (left.length) { const c = E.petCost(n); add(-3.2, 5.6, c + ' coins: hatch', '#ffc83d', Props.nest(), () => { const p = pick(left); save.owned[p.id] = 0; save.pet = p.id; say(p.name + '!'); tip(GADGET[p.id][0] + ': ' + GADGET[p.id][1]); tune(523, 659, 784, 1047); }, c); }
-  { const s = Loot.stall(); s.scale.setScalar(.8); add(3.2, 5.6, 'Shop', '#4fd1c5', s, () => openShop(), 0, true); }
-  const rest = Object.keys(save.owned).filter(id => id !== save.pet);
+  { const g = Packs.gift('standard'); g.scale.setScalar(.85); add(-3.2, 5.6, 'Pet packs', '#ffc83d', g, () => openShop('pack'), 0, true); }
+  { const s = Loot.stall(); s.scale.setScalar(.8); add(3.2, 5.6, 'Shop', '#4fd1c5', s, () => openShop('up'), 0, true); }
+  const rest = Object.keys(save.owned).filter(id => id !== save.pet).sort((a, b) => tierOf(b) - tierOf(a)).slice(0, 4);
   rest.forEach((id, i) => { const m = Pets.make(id, stageOf(save.owned[id])); m.rotation.y = Math.PI; add((i - (rest.length - 1) / 2) * 1.9, 7.1, GADGET[id][0], petInfo(id).color, m, () => { save.pet = id; tune(659, 880); tip(GADGET[id][0] + ': ' + GADGET[id][1]); }, 0); });
 }
 function addGrab() {
@@ -213,7 +209,7 @@ const award = (x, z, n, color) => { const p = n * combo; save.score += p; pop(x,
 const grow = n => { const a = stageOf(save.owned[save.pet]); save.owned[save.pet] += n; if (stageOf(save.owned[save.pet]) > a) { setPet(); say(petInfo(save.pet).name + ' grew!'); burst(pet.x, pet.z, petInfo(save.pet).color, 22); tune(523, 659, 784, 1047, 1319); } hud(); };
 function hud() {
   const xp = save.owned[save.pet], s = stageOf(xp), n = STAGES[s + 1];
-  $('card').children[0].textContent = petInfo(save.pet).name; $('card').children[1].textContent = need ? NEED[need.kind].replace(/^./, c => c.toUpperCase()) : STAGE[s];
+  $('card').children[0].textContent = petInfo(save.pet).name; $('card').style.borderTop = '7px solid ' + tierInfo(save.pet).color; $('card').children[1].textContent = need ? NEED[need.kind].replace(/^./, c => c.toUpperCase()) : STAGE[s];
   document.querySelector('.bar i').style.width = (n ? (xp - STAGES[s]) / (n - STAGES[s]) * 100 : 100) + '%';
   $('gad').firstElementChild.textContent = GADGET[save.pet][0]; $('pts').textContent = save.score.toLocaleString(); $('combo').textContent = combo > 1 ? 'x' + combo + ' streak' : ''; $('pouch').textContent = phase === 'home' ? save.coins : pouch; $('where').textContent = phase === 'home' ? 'in the bank' : 'in your pouch'; $('hearts').innerHTML = [...Array(3 + up('heart')).keys()].map(i => `<svg viewBox="0 0 24 22" class="${i < hp ? '' : 'off'}"><path d="M12 21C3 14 1 10 1 6.500A5.500 5.500 0 0 1 12 4.500 5.500 5.500 0 0 1 23 6.500C23 10 21 14 12 21z"/></svg>`).join('') + (shield ? '<svg viewBox="0 0 24 22" class="sh"><path d="M12 0l10 3v8c0 5-4 9-10 11C6 20 2 16 2 11V3z"/></svg>' : ''); $('bshop').hidden = phase !== 'home';
   $('round').textContent = 'Round ' + save.round; if (L && L.caps.length) $('found').innerHTML = L.caps.map((_, i) => `<i class="${i < L.got ? 'on' : ''} ${i >= L.goal ? 'extra' : ''}"></i>`).join('');
@@ -222,12 +218,12 @@ function hud() {
 /* ---------- input ---------- */
 const keys = {}; let stick = { x: 0, y: 0 }, padPrev = [];
 const keyMap = { KeyW: 'u', ArrowUp: 'u', KeyS: 'd', ArrowDown: 'd', KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r', ShiftLeft: 's', ShiftRight: 's' };
-addEventListener('keydown', e => { if (keyMap[e.code]) { keys[keyMap[e.code]] = 1; e.preventDefault(); } if (e.repeat) return; if (!running) return; if (shopOpen) { if (e.code === 'Escape') closeShop(); return; } if (e.code === 'Space') { e.preventDefault(); if (pausedNow) pause(false); else doDash(); } if (e.code === 'KeyE') gadget(); if (e.code === 'KeyP' || e.code === 'Escape') pause(!pausedNow); });
+addEventListener('keydown', e => { if (keyMap[e.code]) { keys[keyMap[e.code]] = 1; e.preventDefault(); } if (e.repeat) return; if (!running) return; if (rv) { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); advance(); } return; } if (shopOpen) { if (e.code === 'Escape') closeShop(); return; } if (e.code === 'Space') { e.preventDefault(); if (pausedNow) pause(false); else doDash(); } if (e.code === 'KeyE') gadget(); if (e.code === 'KeyP' || e.code === 'Escape') pause(!pausedNow); });
 addEventListener('keyup', e => { if (keyMap[e.code]) keys[keyMap[e.code]] = 0; });
 // touch: the thumb lands anywhere and becomes an unseen stick; two quick taps dash
 const buzz = p => { try { navigator.vibrate?.(p); } catch (e) {} };
 { const REACH = 52; let id = null, ox = 0, oy = 0, tap = { at: -1e9, x: 0, y: 0 }; const downs = new Map();
-  canvas.addEventListener('pointerdown', e => { if (!running || pausedNow || shopOpen) return; e.preventDefault(); const n = e.timeStamp;
+  canvas.addEventListener('pointerdown', e => { if (!running || pausedNow || shopOpen || rv) return; e.preventDefault(); const n = e.timeStamp;
     if (n - tap.at < 320 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 80) { doDash(); tap.at = -1e9; downs.set(e.pointerId, null); } else downs.set(e.pointerId, { at: n, x: e.clientX, y: e.clientY });
     if (id === null) { id = e.pointerId; ox = e.clientX; oy = e.clientY; stick = { x: 0, y: 0 }; } try { canvas.setPointerCapture(e.pointerId); } catch (_) {} });
   canvas.addEventListener('pointermove', e => { if (e.pointerId !== id) return; let x = e.clientX - ox, y = e.clientY - oy; const q = Math.hypot(x, y);
@@ -237,7 +233,7 @@ const buzz = p => { try { navigator.vibrate?.(p); } catch (e) {} };
     if (e.pointerId === id) { id = null; stick = { x: 0, y: 0 }; } });
   canvas.addEventListener('contextmenu', e => e.preventDefault()); }
 $('gad').addEventListener('pointerdown', () => gadget());
-function pads2() { let p = null; try { p = [...(navigator.getGamepads?.() || [])].find(Boolean); } catch (e) {} if (!p) return null; const b = p.buttons.map(b => b.pressed), hit = i => b[i] && !padPrev[i]; if (shopOpen) padShop(hit); else if (!running) { if (hit(0) || hit(9)) start(); } else if (hit(9)) pause(!pausedNow); else if (!pausedNow) { if (hit(0) || hit(1)) doDash(); if (hit(2) || hit(3) || hit(7)) gadget(); } else if (hit(0)) pause(false); padPrev = b; const d = v => Math.abs(v) > .18 ? v : 0; return { x: d(p.axes[0]) + (b[15] ? 1 : 0) - (b[14] ? 1 : 0), y: d(p.axes[1]) + (b[13] ? 1 : 0) - (b[12] ? 1 : 0) }; }
+function pads2() { let p = null; try { p = [...(navigator.getGamepads?.() || [])].find(Boolean); } catch (e) {} if (!p) return null; const b = p.buttons.map(b => b.pressed), hit = i => b[i] && !padPrev[i]; if (rv) { if (hit(0)) advance(); if (hit(2) && !$('requip').hidden) $('requip').click(); } else if (shopOpen) padShop(hit); else if (!running) { if (hit(0) || hit(9)) start(); } else if (hit(9)) pause(!pausedNow); else if (!pausedNow) { if (hit(0) || hit(1)) doDash(); if (hit(2) || hit(3) || hit(7)) gadget(); } else if (hit(0)) pause(false); padPrev = b; const d = v => Math.abs(v) > .18 ? v : 0; return { x: d(p.axes[0]) + (b[15] ? 1 : 0) - (b[14] ? 1 : 0), y: d(p.axes[1]) + (b[13] ? 1 : 0) - (b[12] ? 1 : 0) }; }
 const pause = v => { if (!running) return; pausedNow = v; $('paused').hidden = !v; store(); if (v) $('resume').focus(); };
 $('breport').onclick = () => { const r = $('report'); r.hidden = false; r.value = report(); $('copy').hidden = $('wipe').hidden = false; };
 $('copy').onclick = e => { const r = $('report'); r.select(); navigator.clipboard.writeText(r.value).then(() => e.target.textContent = 'Copied', () => e.target.textContent = 'Press and hold to copy'); };
@@ -250,14 +246,15 @@ document.addEventListener('visibilitychange', () => document.hidden && pause(tru
 function doDash() { if (pausedNow || dashT > 0 || hurt > 1.3) return; dashT = 1.6 - up('spring') * .25; dashing = .2; ev.dash++; buzz(18); tone(300, .18, 'sawtooth', .05, 2.5); burst(P.x, P.z, '#fffaf2', 5); }
 function gadget() {
   if (pausedNow || !running) return; if (phase === 'home') return tip('Step through the door first'); if (coolT > 0) return;
-  const st = pet.stage, near = r => L.grabs.filter(g => Math.hypot(g.x - P.x, g.z - P.z) < r); coolT = 14 * (1 - .13 * st) * (1 - up('charger') * .1); ev.gadget++; buzz(25);
+  const kind = E.PETS[pet.id][1], rare = tierOf(pet.id), st = pet.stage + rare * .6, near = r => L.grabs.filter(g => Math.hypot(g.x - P.x, g.z - P.z) < r); coolT = 14 * (1 - .13 * pet.stage) * (1 - up('charger') * .1); ev.gadget++; buzz(25);
   burst(pet.x, pet.z, petInfo(pet.id).color, 12); tune(440, 660);
-  if (pet.id === 'mossfox') { scout = 5 + st; say('Sniff sniff!'); }
-  if (pet.id === 'teasnail') { const m = Props.kettle(); m.position.set(P.x, 0, P.z); L.g.add(m); const l = { x: P.x, z: P.z, t: 6 + st, m }; L.lures.push(l); for (const g of near(22)) { g.state = 'lure'; g.lure = l; g.path = route(cellOf(g.x, g.z), cellOf(l.x, l.z)); } for (let i = 0; i < 5; i++) tone(1200, .2, 'sine', .06, 1.3, i * .22); say('Wheeee!'); }
-  if (pet.id === 'cloudram') { const w = L.walls.filter(w => w.inner).map(w => [w, Math.hypot(clamp(P.x, w.x - w.w / 2, w.x + w.w / 2) - P.x, clamp(P.z, w.z - w.d / 2, w.z + w.d / 2) - P.z)]).sort((a, b) => a[1] - b[1])[0]; if (w && w[1] < 4) bash(w[0]); else { coolT = 0; tip('No wall close enough to bash'); } }
-  if (pet.id === 'berryhog') { const m = Props.berrypatch(); m.position.set(P.x, .02, P.z); L.g.add(m); L.jam.push({ x: P.x, z: P.z, t: 10 + st * 2, m }); say('Splat!'); }
-  if (pet.id === 'buttonowl') { for (const g of near(6.5 + st)) { g.stun = 4 + st; g.state = 'stun'; } shake = .3; say('HOOT!'); }
-  if (pet.id === 'embernewt') { boost = 3.5 + st * .7; say('Hot feet!'); }
+  if (kind === 'scout' || kind === 'all') { scout = 5 + st; if (rare > 3) boost = 3; }
+  if (kind === 'lure') { const m = Props.kettle(); m.position.set(P.x, 0, P.z); L.g.add(m); const l = { x: P.x, z: P.z, t: 6 + st, m }; L.lures.push(l); for (const g of near(22)) { g.state = 'lure'; g.lure = l; g.path = route(cellOf(g.x, g.z), cellOf(l.x, l.z)); } for (let i = 0; i < 5; i++) tone(1200, .2, 'sine', .06, 1.3, i * .22); }
+  if (kind === 'bash') { const w = L.walls.filter(w => w.inner).map(w => [w, Math.hypot(clamp(P.x, w.x - w.w / 2, w.x + w.w / 2) - P.x, clamp(P.z, w.z - w.d / 2, w.z + w.d / 2) - P.z)]).sort((a, b) => a[1] - b[1])[0]; if (w && w[1] < 4) bash(w[0]); else { coolT = 0; tip('No wall close enough to bash'); } }
+  if (kind === 'jam') { const m = Props.berrypatch(); m.position.set(P.x, .02, P.z); L.g.add(m); L.jam.push({ x: P.x, z: P.z, t: 10 + st * 2, m }); }
+  if (kind === 'stun' || kind === 'all' || (kind === 'bash' && rare > 2) || (kind === 'boost' && rare > 3)) { for (const g of near(6.5 + st)) { g.stun = 4 + st * .7; g.state = 'stun'; } shake = .3; }
+  if (kind === 'boost' || kind === 'all') boost = 3.5 + st * .7;
+  if (kind !== 'bash') say(GADGET[pet.id][0] + '!');
 }
 function bash(w) { // both halves of a windowed wall go together
   const { i, j } = w.inner, a = mid(i), b = mid(j), x = (a.x + b.x) / 2, z = (a.z + b.z) / 2, horiz = Math.abs(a.x - b.x) < 1;
@@ -282,6 +279,7 @@ function finish(end) {
   const met = L.got >= L.goal, all = L.got === L.caps.length, lines = []; let haul = pouch; lines.push(['Pouch', pouch]);
   if (end === 'out') { haul -= L.outLost; lines.push(['Lost', -L.outLost]); }
   else { if (met) { const b = 8 + save.round * 2; haul += b; lines.push(['Rescue bonus', b]); } if (all) { haul += 10; lines.push(['Found everyone', 10]); } if (end === 'won') { const b = Math.floor(clock / 2); haul += b; lines.push(['Early exit', b]); life('doors'); } }
+  { const b = end === 'out' ? 0 : Math.round(haul * tierOf(save.pet) * E.PERK / 100); if (b) { haul += b; lines.push([petInfo(save.pet).name + ' luck', b]); } } if (end !== 'out') { save.gifts++; giftT = 1.5; }
   ev.banked = haul; keepLog(end === 'bell' && !met ? 'late' : end); save.coins += haul; if (end !== 'out' && met) { save.round++; save.score += 250; } save.best = Math.max(save.best, save.round); if (end !== 'out') grow(30); comboT = 9; build();
   say(end === 'out' ? 'Try again!' : met ? 'Round ' + save.round : 'Same round again!'); $('tally').innerHTML = `<b>${haul} coins banked</b>` + lines.map(([a, b]) => `<div><span>${a}</span><span>${b > 0 ? '+' : ''}${b}</span></div>`).join(''); $('tally').hidden = false; tallyT = 5; if (end !== 'out') { tune(523, 659, 784, 1047); burst(P.x, P.z, '#ffc83d', 30); } hud();
 }
@@ -289,13 +287,13 @@ let tallyT = 0;
 const openGate = s => { if (phase === 'open') return; phase = 'open'; L.solids = L.solids.filter(b => b !== L.gateBox); L.gate.visible = false; say(s); tune(659, 784, 988); };
 
 /* ---------- shop ---------- */
-let tab = 'up', thumbs = null; const TABS = [['up', 'Upgrades'], ['boost', 'Boosts'], ['wear', 'Outfits'], ['home', 'Home'], ['goal', 'Goals']];
+let tab = 'up', thumbs = null; const TABS = [['up', 'Upgrades'], ['boost', 'Boosts'], ['pack', 'Packs'], ['pet', 'Pets'], ['wear', 'Outfits'], ['home', 'Home'], ['goal', 'Goals']];
 function thumb() { // photograph the real models once for the shop shelves
   if (thumbs) return; thumbs = {}; const s = new THREE.Scene(), c = new THREE.PerspectiveCamera(30, 1, .1, 20), l = new THREE.DirectionalLight('#fff0d8', 2.4); l.position.set(-3, 5, 5); s.add(new THREE.HemisphereLight('#fff', '#b9a6ea', 1.8), l);
   const was = renderer.shadowMap.enabled; renderer.setPixelRatio(1); renderer.setSize(176, 132, false); c.aspect = 176 / 132;
   const shot = (id, m, y, d, bg) => { s.background = new THREE.Color(bg); s.add(m); c.position.set(0, y + d * .34, d); c.lookAt(0, y, 0); c.updateProjectionMatrix(); renderer.render(s, c); thumbs[id] = canvas.toDataURL('image/jpeg', .85); s.remove(m); };
   for (const i of E.UPS) shot(i.id, Loot.item(i.id), .6, 3, '#ffd9b8'); for (const i of E.BOOSTS) shot(i.id, Loot.item(i.id), .6, 3, '#bfeee6');
-  for (const w of E.WEAR) { const a = Pets.avatar(w.look); a.userData.anim(1.3, 'idle'); a.rotation.y = .35; shot(w.id, a, .95, 4.6, '#d9ccf7'); } E.DECOR.forEach((_, i) => shot('decor' + i, Props.decor(i), .75, 4.4, '#ffe39c'));
+  for (const w of E.WEAR) { const a = Pets.avatar(w.look); a.userData.anim(1.3, 'idle'); a.rotation.y = .35; shot(w.id, a, .95, 4.6, '#d9ccf7'); } const dark = new THREE.MeshBasicMaterial({ color: '#2b2350' }); for (const k in E.PACKS) shot('pack_' + k, Packs.gift(k), .7, 3.9, '#bfeee6'); for (const id in E.PETS) { const a = Pets.make(id, 2); a.userData.anim(1.3, 'idle'); a.rotation.y = .4; shot('pet_' + id, a, .8, 3.7, tierInfo(id).color); s.overrideMaterial = dark; shot('unk_' + id, a, .8, 3.7, tierInfo(id).color); s.overrideMaterial = null; } E.DECOR.forEach((_, i) => shot('decor' + i, Props.decor(i), .75, 4.4, '#ffe39c'));
   renderer.shadowMap.enabled = was; size();
 }
 function shelf() {
@@ -303,11 +301,18 @@ function shelf() {
   $('bank').textContent = save.coins + ' coins'; $('tabs').innerHTML = TABS.map(([k, n]) => `<button data-t="${k}" aria-pressed="${k === tab}">${n}</button>`).join('');
   $('shelf').innerHTML = tab === 'up' ? E.UPS.map(u => { const l = up(u.id), c = u.cost[l]; return card(u.id, u.name, l < u.max ? u.text(l) : 'Fully upgraded', l < u.max ? price(c) : 'Maxed', l < u.max && save.coins >= c, 'up:' + u.id, `<i class="pips">${[...Array(u.max).keys()].map(i => `<u class="${i < l ? 'on' : ''}"></u>`).join('')}</i>`); }).join('')
     : tab === 'boost' ? E.BOOSTS.map(b => card(b.id, b.name, b.text, save.bag[b.id] ? 'Ready' : price(b.cost), !save.bag[b.id] && save.coins >= b.cost, 'boost:' + b.id)).join('')
+    : tab === 'pack' ? ['standard', 'deluxe'].map(k => { const p = E.PACKS[k]; return card('pack_' + k, p.name, p.text, price(p.cost), save.coins >= p.cost, 'pack:' + k); }).join('') + oddsTable()
+    : tab === 'pet' ? Object.keys(E.PETS).sort((a, b) => tierOf(a) - tierOf(b)).map(id => { const own = save.owned[id] !== undefined, t = tierInfo(id); return `<div class="item ${own ? '' : 'unk'}" style="box-shadow:inset 0 0 0 4px ${t.color}"><img alt="" src="${thumbs[(own ? 'pet_' : 'unk_') + id]}"><b>${own ? petInfo(id).name : '???'}</b><small>${own ? GADGET[id][0] + ': ' + GADGET[id][1].toLowerCase() : 'Not found yet'}</small><i class="tier" style="background:${t.color}${t.name === 'Legendary' ? ';color:#fff' : ''}">${t.name}</i>${own ? `<button data-a="pet:${id}" ${save.pet === id ? 'disabled' : ''}>${save.pet === id ? 'Equipped' : 'Equip'}</button>` : ''}</div>`; }).join('')
     : tab === 'wear' ? E.WEAR.map(w => { const own = save.closet.includes(w.id); return card(w.id, w.name, own ? 'Yours' : 'Just for looks', save.wear === w.id ? 'Wearing' : own ? 'Wear' : price(w.cost), save.wear !== w.id && (own || save.coins >= w.cost), 'wear:' + w.id); }).join('')
     : tab === 'home' ? E.DECOR.map((n, i) => card('decor' + i, n, i < save.decor ? 'In your house' : i > save.decor ? 'Unlocks after ' + E.DECOR[i - 1].toLowerCase() : 'Brightens up the house', i < save.decor ? 'Bought' : price(E.decorCost(i)), i === save.decor && save.coins >= E.decorCost(i), 'home:' + i)).join('')
     : E.GOALS.map(([k, n]) => { const l = save.goal[k] || 0, a = save.life[k] || 0, b = E.target(l); return `<div class="item goal"><b>${n}</b><small>${a} of ${b}, pays ${E.prize(l)} coins</small><div class="bar"><i style="width:${Math.min(100, a / b * 100)}%"></i></div></div>`; }).join('');
 }
+const chance = (min, i) => i < min ? 0 : E.TIERS[i].n / E.TIERS.slice(min).reduce((s, t) => s + t.n, 0);
+const odds = p => !p ? 'none' : p >= .01 ? (p * 100).toFixed(p > .1 ? 0 : 1) + '%' : '1 in ' + Math.round(1 / p).toLocaleString();
+const oddsTable = () => `<div class="odds"><b>Your chances, per pet</b><p>A pack's last pet is its best one. No Epic or better in ${E.PITY} pets? The next one is guaranteed (${Math.max(0, E.PITY - save.dry)} to go). Repeats pay coins and grow your pet. Packs only ever cost coins you earn by playing.</p><div class="head"><span>Tier</span><span>Any</span><span>Pack's best</span><span>Deluxe best</span></div>${E.TIERS.map((t, i) => `<div style="background:${t.color}${t.name === 'Legendary' ? ';color:#fff' : ''}"><span>${t.name}</span><span>${odds(chance(0, i))}</span><span>${odds(chance(1, i))}</span><span>${odds(chance(2, i))}</span></div>`).join('')}</div>`;
 function buy(kind, id) {
+  if (kind === 'pet') { if (save.owned[id] === undefined) return; save.pet = id; coolT = 0; setPet(); tune(659, 880); store(); return shelf(); }
+  if (kind === 'pack') { const p = E.PACKS[id]; if (!p?.cost || save.coins < p.cost) return; save.coins -= p.cost; ev.spent += p.cost; ev.bought++; closeShop(); return openPack(id, true); }
   const pay = c => { if (save.coins < c) return false; save.coins -= c; ev.spent += c; ev.bought++; return true; };
   if (kind === 'up') { const u = E.UPS.find(u => u.id === id), l = up(id); if (l >= u.max || !pay(u.cost[l])) return; save.up[id] = l + 1; hp = 3 + up('heart'); }
   if (kind === 'boost') { const b = E.BOOSTS.find(b => b.id === id); if (save.bag[id] || !pay(b.cost)) return; save.bag[id] = 1; }
@@ -315,11 +320,47 @@ function buy(kind, id) {
   if (kind === 'home') { if (+id !== save.decor || !pay(E.decorCost(save.decor))) return; const i = save.decor++, q = [[-6, 3.2], [6, 3.4], [-3.4, 1], [3.4, 1], [-6, 7], [6, 7]][i], d = Props.decor(i); d.position.set(L.hx + q[0], 0, q[1]); L.g.add(d); }
   tune(659, 880, 1175); buzz([15, 30, 25]); bump($('bank')); store(); shelf(); hud();
 }
-const openShop = () => { if (phase !== 'home' || shopOpen) return; thumb(); shopOpen = true; stick = { x: 0, y: 0 }; tallyT = 0; $('tally').hidden = true; shelf(); $('shop').hidden = false; $('shopx').focus(); };
+const openShop = k => { if (TABS.some(a => a[0] === k)) tab = k; if (phase !== 'home' || shopOpen) return; thumb(); shopOpen = true; stick = { x: 0, y: 0 }; tallyT = 0; $('tally').hidden = true; shelf(); $('shop').hidden = false; $('shopx').focus(); };
 const closeShop = () => { shopOpen = false; $('shop').hidden = true; pads(); L.pads.forEach(p => { if (p.shop) { p.used = 1; p.k = 1; } }); };
-$('bshop').onclick = openShop; $('shopx').onclick = closeShop; $('tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; shelf(); } };
+$('bshop').onclick = () => openShop(); $('shopx').onclick = closeShop; $('tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; shelf(); $('shelf').scrollTop = 0; } };
 $('shelf').onclick = e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) buy(...b.dataset.a.split(':')); };
 const padShop = hit => { const a = [...$('shop').querySelectorAll('button:not([disabled])')], i = a.indexOf(document.activeElement), go = d => a[(i + d + a.length) % a.length]?.focus(); if (hit(1) || hit(9)) closeShop(); else if (hit(0)) document.activeElement?.click?.(); else if (hit(15) || hit(13)) go(1); else if (hit(14) || hit(12)) go(-1); };
+
+/* ---------- gifts: decide, save, then show ---------- */
+function pull(min) { // one pet. Odds come straight from the tier supply numbers
+  if (save.dry >= E.PITY) min = Math.max(min, E.PITY_TIER); const ts = E.TIERS.slice(min); let x = R() * ts.reduce((s, t) => s + t.n, 0), tier = min; for (const t of ts) { if ((x -= t.n) < 0) break; tier++; } tier = Math.min(tier, E.TIERS.length - 1);
+  save.dry = tier >= E.PITY_TIER ? 0 : save.dry + 1; const id = pick(Object.keys(E.PETS).filter(i => tierOf(i) === tier)), dup = save.owned[id] !== undefined;
+  if (dup) { save.owned[id] += 40 * (tier + 1); save.coins += E.DUP[tier]; } else save.owned[id] = 0; life('opened'); return { id, tier, dup };
+}
+const rs = new THREE.Scene(), rc = new THREE.PerspectiveCamera(34, 1, .1, 60); rs.background = new THREE.Color('#2b1d5c');
+{ const l = new THREE.DirectionalLight('#fff0d8', 2.3); l.position.set(-3, 6, 5); rs.add(new THREE.HemisphereLight('#fff', '#8a6fe0', 1.7), l); }
+function openPack(kind, back) {
+  const items = E.PACKS[kind].slots.map(pull); ev.opened = (ev.opened || 0) + items.length; store(); setPet(); pads();
+  rv = { kind, back, items, i: -1, at: 'wait', k: 0, g: Packs.gift(kind), st: Packs.stage('#ffffff'), t: 0 }; rs.add(rv.g, rv.st);
+  $('game').style.visibility = 'hidden'; $('reveal').hidden = false; $('rtier').textContent = ''; $('rname').textContent = E.PACKS[kind].name; $('rinfo').textContent = 'Tap to open'; $('requip').hidden = $('rnext').hidden = true; stick = { x: 0, y: 0 };
+}
+function advance() {
+  if (!rv || rv.at === 'shake' || (rv.at === 'show' && rv.k < .7)) return;
+  if (rv.i + 1 >= rv.items.length) return closeReveal();
+  rv.i++; rv.k = 0; rv.at = 'shake'; const it = rv.items[rv.i]; rv.long = calm ? .3 : .7 + it.tier * .22; rv.tick = 0;
+  if (rv.pet) { rs.remove(rv.pet); rv.pet = null; } if (rv.conf) { rs.remove(rv.conf); rv.conf = null; } $('rtier').textContent = $('rname').textContent = $('rinfo').textContent = ''; $('requip').hidden = $('rnext').hidden = true;
+}
+function show() {
+  const it = rv.items[rv.i], T = E.TIERS[it.tier]; rv.at = 'show'; rv.k = 0; rv.pet = Pets.make(it.id, it.dup ? stageOf(save.owned[it.id]) : 1); rs.add(rv.pet); rv.st.userData.tint(T.color); if (it.tier && !calm) { rv.conf = Packs.confetti(T.color); rv.conf.position.y = 1.2; rs.add(rv.conf); }
+  $('rtier').textContent = T.name; $('rtier').style.background = T.color; $('rtier').style.color = T.name === 'Legendary' ? '#fff' : ''; $('rname').textContent = petInfo(it.id).name; $('rinfo').textContent = it.dup ? `You have this one: +${E.DUP[it.tier]} coins, and it grew` : `New! ${GADGET[it.id][0]}: ${GADGET[it.id][1].toLowerCase()}`;
+  $('requip').hidden = save.pet === it.id; $('requip').textContent = 'Equip'; $('requip').disabled = false; $('rnext').hidden = false; $('rnext').textContent = rv.i + 1 < rv.items.length ? `Next (${rv.items.length - rv.i - 1} left)` : 'Done';
+  tune(...[523, 659, 784, 1047, 1319, 1568, 1760, 2093].slice(0, 2 + it.tier)); buzz(it.tier > 2 ? [40, 40, 40, 40, 120] : 30);
+}
+function closeReveal() { if (!rv) return; for (const o of [rv.g, rv.st, rv.pet, rv.conf]) o && rs.remove(o); const back = rv.back; rv = null; $('reveal').hidden = true; $('game').style.visibility = ''; hud(); if (back) openShop('pack'); }
+function reveal(dt) {
+  rv.t += dt; rv.k += dt; const it = rv.items[rv.i]; let power = .12;
+  if (rv.at === 'wait') rv.g.userData.shake(calm ? 0 : Math.max(0, Math.sin(rv.t * 2.4)) * .35);
+  if (rv.at === 'shake') { const f = rv.k / rv.long; power = .12 + f * .4; if (rv.i === 0) rv.g.userData.shake(calm ? 0 : f); if (f > .35) rv.st.userData.tint(E.TIERS[it.tier].color); if ((rv.tick -= dt) < 0) { rv.tick = .12; tone(300 + f * 500, .07, 'triangle', .05); } if (f >= 1) show(); }
+  if (rv.at === 'show') { const f = Math.min(1, rv.k / .5); power = .35 + it.tier * .09; if (rv.i === 0) rv.g.userData.open(f); const s = 1.15 * (f < 1 ? 1 - Math.pow(1 - f, 3) * Math.cos(f * 7) : 1); rv.pet.scale.setScalar(Math.max(.01, s)); rv.pet.rotation.y = .3 + Math.sin(rv.t * .8) * .5; rv.pet.userData.anim(rv.t, rv.k < 2 ? 'happy' : 'idle'); rv.conf?.userData.anim(Math.min(rv.k, 2.5)); }
+  rv.st.userData.anim(rv.t, Math.min(1, power)); const tall = cam.aspect < .8; rc.aspect = cam.aspect; rc.position.set(0, 2.3, tall ? 8.6 : 6.4); rc.lookAt(0, tall ? .75 : .85, 0); rc.updateProjectionMatrix(); renderer.render(rs, rc);
+}
+$('reveal').onclick = e => { if (!e.target.closest('button')) advance(); }; $('rnext').onclick = advance;
+$('requip').onclick = () => { save.pet = rv.items[rv.i].id; coolT = 0; setPet(); pads(); store(); $('requip').textContent = 'Equipped'; $('requip').disabled = true; tune(659, 988); };
 
 /* ---------- update ---------- */
 const turn = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * Math.min(1, k);
@@ -341,8 +382,9 @@ function step(dt) {
 
   // home room pads fill while you stand on them
   if (phase === 'home') {
+    if (save.gifts > 0 && (giftT -= dt) < 0) { save.gifts--; return openPack('post'); }
     ev.home += dt;
-    for (const p of L.pads) { const pd = Math.hypot(p.x - P.x, p.z - P.z), on = pd < .95; if (!p.cost && !p.shop) p.l.visible = pd < 1.3; if (on && p.cost > save.coins) { if (!p.told) { p.told = 1; tip('You need ' + (p.cost - save.coins) + ' more coins'); } continue; } if (!on) p.told = 0; p.k = clamp(p.k + (on ? dt * 2 : -dt * 3), 0, 1); p.f.scale.set(.01 + p.k, 1, .01 + p.k); if (p.k >= 1 && p.shop) { if (!p.used) { p.used = 1; openShop(); } continue; } if (p.k < .2) p.used = 0; if (p.k >= 1) { save.coins -= p.cost; ev.spent += p.cost; ev.bought++; p.fn(); if (pet.id !== save.pet) { burst(pet.x, pet.z, '#fffaf2'); coolT = 0; } pads(); setPet(); store(); break; } }
+    for (const p of L.pads) { const pd = Math.hypot(p.x - P.x, p.z - P.z), on = pd < .95; if (!p.cost && !p.shop) p.l.visible = pd < 1.3; if (on && p.cost > save.coins) { if (!p.told) { p.told = 1; tip('You need ' + (p.cost - save.coins) + ' more coins'); } continue; } if (!on) p.told = 0; p.k = clamp(p.k + (on ? dt * 2 : -dt * 3), 0, 1); p.f.scale.set(.01 + p.k, 1, .01 + p.k); if (p.k >= 1 && p.shop) { if (!p.used) { p.used = 1; p.fn(); } continue; } if (p.k < .2) p.used = 0; if (p.k >= 1) { save.coins -= p.cost; ev.spent += p.cost; ev.bought++; p.fn(); if (pet.id !== save.pet) { burst(pet.x, pet.z, '#fffaf2'); coolT = 0; } pads(); setPet(); store(); break; } }
     if (P.z < -.6) { phase = 'run'; say('Go!'); tallyT = 0; { const b = save.bag; shield = !!b.shield; lucky = !!b.clover; if (b.hourglass) clock += 15; if (b.spyglass) scout = 10; save.bag = {}; } hud(); tune(523, 784); if (save.round === 1) tip('Grab coins and find the giggling ornaments: they are snowcaps'); L.solids.push({ x: L.entry.x, z: 0, w: 2.8, d: .5 }); box(L.g, L.col[2], L.entry.x, .5, 0, 2.7, 1, .4); P.z = Math.min(P.z, -.75); }
   } else {
     ev.run += dt; if (sp < .2) ev.still += dt; else if (sneak) ev.sneak += dt; ev.streak = Math.max(ev.streak, combo); const was = clock; clock -= dt; if (clock < 10 && clock > 0 && Math.ceil(clock) !== Math.ceil(was)) tone(880, .06, 'square', .04); if (clock <= 0) return finish('bell');
@@ -404,8 +446,9 @@ function draw(dt) {
 function start() { if (running) return; running = true; $('start').hidden = true; $('game').hidden = false; try { ac = new (window.AudioContext || webkitAudioContext)(); } catch (e) {} hud(); say('Round ' + save.round); tip(save.round > 1 ? 'Spend coins in the shop, or run straight through the door' : touchy ? 'Drag anywhere to run. Double-tap to dash' : 'Run through the door. The clock starts when you do'); }
 $('go').onclick = start;
 let prev = 0, demo = false;
-const loop = now => { const dt = Math.min(.05, (now - prev) / 1000 || 0); prev = now; if (!demo) { if (running && !pausedNow && !shopOpen) { t += dt; step(dt); } else { pads2(); if (!running) { t += dt; P.m.userData.anim(t, 'idle'); pet.m.userData.anim(t, 'idle'); } } draw(dt); } requestAnimationFrame(loop); };
+const loop = now => { const dt = Math.min(.05, (now - prev) / 1000 || 0); prev = now; if (!demo) { if (rv && !pausedNow) { pads2(); if (rv) reveal(dt); requestAnimationFrame(loop); return; } if (running && !pausedNow && !shopOpen) { t += dt; step(dt); } else { pads2(); if (!running) { t += dt; P.m.userData.anim(t, 'idle'); pet.m.userData.anim(t, 'idle'); } } draw(dt); } requestAnimationFrame(loop); };
 const boot = d => { if (d && d.owned) load(d); build(); $('go').disabled = false; $('go').textContent = 'Play'; requestAnimationFrame(loop); };
 window.claude?.hot?.snapshot?.(() => save);
+if (location.hash === '#test' && location.hostname === 'localhost') { demo = true; window.T = { step: (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) { t += dt; if (rv && !T.hold) closeReveal(); step(dt); } }, draw, reveal, advance, openPack, pull, closeReveal, get rv() { return rv; }, start, gadget, doDash, finish, buy, openShop, E, build, report, keys, P, get L() { return L; }, get s() { return save; }, get st() { return { phase, clock, need, hurt, combo, coolT, pouch, hp }; }, route, cellOf, sees, setPet, get log() { return log; }, clear() { log = []; fresh(); } }; }
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
 }

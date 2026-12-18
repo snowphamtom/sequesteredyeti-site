@@ -1,7 +1,7 @@
 // Thimble Hollow offline cache: after the first visit the app opens with no internet.
 // Bump VERSION whenever index.html changes so phones pick up the new copy.
-const VERSION = 'thimble-hollow-v1';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'three.min.js', 'pets.js', 'props.js', 'loot.js', 'shop.js', 'game.js', 'baloo-2.woff2', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const VERSION = 'thimble-hollow-56857abe3d';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'three.min.js', 'pets.js', 'pets_b.js', 'pets_c.js', 'packs.js', 'props.js', 'shop.js', 'loot.js', 'game.js', 'baloo-2.woff2', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('thimble-hollow-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // only this app's old copies are removed: other apps on sequesteredyeti.art keep their own offline caches

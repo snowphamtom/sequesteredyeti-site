@@ -65,11 +65,17 @@ h1,h2{margin:0;font-size:clamp(46px,12vw,92px);line-height:.95;font-weight:800;c
 #shop>div{display:flex;flex-direction:column;gap:12px;width:min(680px,100%);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:16px;border-radius:26px;background:var(--paper)}
 #shop header{display:flex;align-items:center;gap:12px}#shop h2{flex:1;font-size:36px;color:var(--ink);-webkit-text-stroke:0}
 #bank{padding:6px 14px;border-radius:14px;background:var(--sun);font-size:18px;font-weight:800}#shopx{background:var(--ink);color:#fff;padding:4px 16px}
-#tabs{display:flex;gap:5px}#tabs button{flex:1 1 auto;padding:4px 5px;font-size:15px;background:#e9dff5}#tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#tabs button{padding:4px 5px;font-size:15px;background:#e9dff5}#tabs [aria-pressed=true]{background:var(--ink);color:#fff}
 #shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:10px;overflow:auto;touch-action:pan-y}
 .item{display:flex;flex-direction:column;gap:5px;padding:8px;border-radius:18px;background:#f0e8f8}.item img{width:100%;aspect-ratio:4/3;border-radius:12px}.item b{font-size:17px;line-height:1.1}.item small{flex:1;font-size:14px;font-weight:500}
 .item button{background:var(--coral);box-shadow:0 3px 0 #a0403a}.item button:disabled{background:#d9cfe4;box-shadow:none;cursor:default}
 .pips{display:flex;gap:4px}.pips u{flex:1;height:7px;border-radius:4px;background:#d3c6e0}.pips .on{background:var(--teal)}.goal{padding:14px}
+#reveal{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:8vh 16px max(28px,env(safe-area-inset-bottom));text-align:center;color:#fff;cursor:pointer}
+#rtier:empty{visibility:hidden}#rtier{display:inline-block;min-height:34px;padding:4px 20px;border-radius:17px;color:#150f2e;font-size:20px;font-weight:800}
+#reveal h2{font-size:clamp(40px,10vw,68px);margin-top:8px;min-height:1em}#reveal p{margin:8px 0 0;min-height:2.6em;font-size:18px;max-width:24em}
+#reveal>div:last-child{display:flex;gap:12px;align-items:center;min-height:64px}#reveal .alt{font-size:20px;padding:10px 26px;border-radius:20px}
+.tier{align-self:start;padding:2px 10px;border-radius:10px;font-style:normal;font-size:14px;color:#150f2e}
+.odds{grid-column:1/-1;padding:12px;border-radius:18px;background:#f0e8f8}.odds>b{font-size:18px}.odds p{margin:4px 0 10px;font-size:14px;font-weight:500}.odds div{display:grid;grid-template-columns:1.2fr .8fr 1fr 1fr;gap:6px;padding:5px 10px;margin-top:3px;border-radius:10px;font-size:14px;color:#150f2e}.odds span+span{text-align:right}.odds .head{font-size:13px}
 .alt{background:var(--paper);color:var(--ink);padding:6px 18px}
 #report{width:min(560px,100%);height:min(340px,40vh);padding:12px;border:0;border-radius:14px;background:var(--paper);color:var(--ink);font:500 16px/1.4 "Baloo 2",sans-serif;touch-action:pan-y;user-select:text;-webkit-user-select:text}
 @media(min-width:800px) and (pointer:fine){#tip{bottom:40px}}
@@ -90,13 +96,17 @@ h1,h2{margin:0;font-size:clamp(46px,12vw,92px);line-height:.95;font-weight:800;c
 </div>
 <div id="tally" class="hud" aria-live="polite" hidden></div><div id="flash"></div>
 <div id="shop" hidden role="dialog" aria-modal="true" aria-label="Shop"><div><header><h2>Shop</h2><span id="bank"></span><button id="shopx">Close</button></header><nav id="tabs"></nav><div id="shelf"></div></div></div>
+<div id="reveal" hidden role="dialog" aria-modal="true" aria-label="Gift"><div aria-live="polite"><span id="rtier"></span><h2 id="rname"></h2><p id="rinfo"></p></div><div><button class="alt" id="requip">Equip</button><button class="go" id="rnext">Next</button></div></div>
 <div id="paused" hidden><h2>Paused</h2><button class="go" id="resume">Keep going</button><button class="alt" id="breport">Play report for grown-ups</button><textarea id="report" readonly hidden aria-label="Play report"></textarea><div><button class="alt" id="copy" hidden>Copy report</button> <button class="alt" id="wipe" hidden>Clear record</button></div></div>
 <div id="start"><h1>Thimble Hollow</h1><p>Grab coins, find the hidden snowcaps and sneak up on the thieves. Get out safely, then spend it all in the shop.</p><button class="go" id="go" disabled>Loading</button><small>Drag anywhere to run, double-tap to dash. Keyboard and controller work too</small><a href="thimble-hollow.html" download="Thimble Hollow.html">Download to play offline</a></div>
 <script src="three.min.js"></script>
 <script src="pets.js"></script>
+<script src="pets_b.js"></script>
+<script src="pets_c.js"></script>
+<script src="packs.js"></script>
 <script src="props.js"></script>
-<script src="loot.js"></script>
 <script src="shop.js"></script>
+<script src="loot.js"></script>
 <script src="game.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body></html>
