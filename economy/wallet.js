@@ -56,5 +56,22 @@
       };
     }
   };
+  
+  Economy.echoTitle = function(){
+    const s = load();
+    const last = localStorage.getItem('yeti_last_grant') || 0;
+    const now = Date.now();
+    if(now - last < 48*60*60*1000 && s.owned.length){
+      return 'Echo Sovereign';
+    }
+    return null;
+  };
+  Economy.logEvent = function(type, data){
+    const log = JSON.parse(localStorage.getItem('yeti_ledger') || '[]');
+    log.push({t: Date.now(), type, data});
+    if(log.length > 50) log.shift();
+    localStorage.setItem('yeti_ledger', JSON.stringify(log));
+  };
+
   global.YetiEconomy = Economy;
 })(window);

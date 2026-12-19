@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living Ledger — Sequestered Yeti</title>
+<style>
+body{margin:0;background:#07070c;color:#e8e8ef;font-family:system-ui,sans-serif;padding:24px;line-height:1.5;}
+h1{color:#ffe9a8;}
+.card{border:1px solid #2a2a40;border-radius:16px;padding:16px;margin:16px 0;background:#0f0f18;}
+.echo{color:#00d632;}
+</style>
+</head>
+<body>
+<h1>♠ Living Ledger</h1>
+<p>Anonymous echoes of the sovereign economy. Local events only — your browser.</p>
+<div class="card" id="echoCard">
+<h2>Your Echo</h2>
+<p id="echoTitle">Loading…</p>
+</div>
+<div class="card">
+<h2>Recent events</h2>
+<ul id="events"></ul>
+</div>
+<p><a href="/economy/">← Economy</a> · <a href="/">Home</a></p>
+<script src="wallet.js"></script>
+<script>
+const title = YetiEconomy.echoTitle();
+document.getElementById('echoTitle').innerHTML = title ? '<span class="echo">' + title + '</span> — active' : 'No active echo. Purchase and return within 48h.';
+const log = JSON.parse(localStorage.getItem('yeti_ledger') || '[]');
+const ul = document.getElementById('events');
+log.slice().reverse().forEach(e => {
+  const li = document.createElement('li');
+  li.textContent = new Date(e.t).toLocaleString() + ' — ' + e.type + (e.data ? ': ' + e.data : '');
+  ul.appendChild(li);
+});
+if(!log.length) ul.innerHTML = '<li>No events yet.</li>';
+</script>
+</body>
+</html>
