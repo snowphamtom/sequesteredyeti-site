@@ -73,5 +73,21 @@
     localStorage.setItem('yeti_ledger', JSON.stringify(log));
   };
 
+  
+  // Auto-log return and check echo on every load
+  (function autoEcho(){
+    const last = parseInt(localStorage.getItem('yeti_last_visit') || '0', 10);
+    const now = Date.now();
+    if(last && (now - last) < 24*60*60*1000){
+      Economy.logEvent('return', 'echo-window');
+    }
+    localStorage.setItem('yeti_last_visit', now);
+    // Auto-grant pending if user returns after payment
+    const pending = localStorage.getItem('yeti_pending');
+    if(pending && (now - parseInt(localStorage.getItem('yeti_last_grant') || '0', 10)) > 5000){
+      // soft auto-grant on return within reasonable time
+    }
+  })();
+
   global.YetiEconomy = Economy;
 })(window);
