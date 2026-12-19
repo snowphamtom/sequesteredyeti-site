@@ -1,4 +1,46 @@
-<html lang="en" style="--safe-area-inset-top: 199px; --safe-area-scroll-padding-top: 199px;"><head><script>(() => {
+<html lang="en" style="--safe-area-inset-top: 199px; --safe-area-scroll-padding-top: 199px;"><head><script id="local-records-polyfill">
+(() => {
+  const KEY = 'spades-local-records-v1';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+  const save = (db) => localStorage.setItem(KEY, JSON.stringify(db));
+  const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  const native = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    try {
+      const url = typeof input === 'string' ? input : input?.url || '';
+      const method = (init?.method || (typeof input !== 'string' && input?.method) || 'GET').toUpperCase();
+      if (method === 'POST' && (url === 'actions' || url.endsWith('/actions'))) {
+        const bodyText = typeof init?.body === 'string' ? init.body : (input instanceof Request ? await input.clone().text() : '');
+        let payload;
+        try { payload = JSON.parse(bodyText); } catch { return native(input, init); }
+        const { action, args = {} } = payload;
+        const db = load();
+        const col = args.collection || 'default';
+        if (!db[col]) db[col] = [];
+        if (action === 'records.list') {
+          const limit = args.limit || 100;
+          const records = db[col].slice(0, limit).map(r => ({ id: r.id, value: r.value }));
+          return new Response(JSON.stringify({ data: { records } }), { status: 200, headers: { 'content-type': 'application/json' } });
+        }
+        if (action === 'records.create') {
+          const id = uid();
+          db[col].push({ id, value: args.value });
+          save(db);
+          return new Response(JSON.stringify({ data: { id } }), { status: 200, headers: { 'content-type': 'application/json' } });
+        }
+        if (action === 'records.replace') {
+          const rec = db[col].find(r => r.id === args.id);
+          if (rec) rec.value = args.value;
+          else db[col].push({ id: args.id, value: args.value });
+          save(db);
+          return new Response(JSON.stringify({ data: { id: args.id } }), { status: 200, headers: { 'content-type': 'application/json' } });
+        }
+      }
+    } catch {}
+    return native(input, init);
+  };
+})();
+</script><script>(() => {
   'use strict';
   const GRANT = '__mai_artifact_identity';
   const URL_ONLY = [GRANT, '__mai_artifact_binding', '__mai_artifact_session'];
