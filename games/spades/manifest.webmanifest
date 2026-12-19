@@ -1,0 +1,1 @@
+{"name": "Spades Sovereign Table", "short_name": "Spades", "start_url": ".", "display": "standalone", "background_color": "#04170f", "theme_color": "#071a12", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
