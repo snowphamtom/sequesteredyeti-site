@@ -3870,4 +3870,39 @@ Error generating stack: `+t.message+`
   <script data-metaai-external-links="1">(function(){function m(a){var h=a.getAttribute("href");if(!h)return;try{var u=new URL(h,document.baseURI);if(((u.protocol==="http:"||u.protocol==="https:")&&u.host!==location.host)||u.protocol==="mailto:"||u.protocol==="tel:"||u.protocol==="sms:"){a.target="_blank";a.rel="noopener noreferrer";}}catch(e){}}function s(){document.querySelectorAll("a[href]").forEach(m);}if(document.readyState!=="loading"){s();}else{document.addEventListener("DOMContentLoaded",s);}document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a){m(a);}},true);})();</script>
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
 
+
+<script>
+(function(){
+  const CASHTAG = 'sequesteredyeti';
+  function openCash(amount){
+    window.open('https://cash.app/$' + CASHTAG + '/' + amount, '_blank', 'noopener');
+  }
+  // Add a floating Cash App shop button
+  const btn = document.createElement('button');
+  btn.textContent = '$';
+  btn.setAttribute('aria-label', 'Cash App Shop');
+  btn.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9999;width:56px;height:56px;border-radius:50%;background:#00d632;color:#000;font-size:28px;font-weight:900;border:none;box-shadow:0 4px 16px rgba(0,0,0,.5);cursor:pointer;';
+  btn.onclick = function(){
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px;';
+    overlay.innerHTML = `
+      <div style="background:#0b0618;border:1px solid #b47aff;border-radius:20px;padding:24px;max-width:380px;width:100%;color:#fff;text-align:center;font-family:system-ui;">
+        <h2 style="margin:0 0 8px;font-size:22px;">♠ Cash App Shop</h2>
+        <p style="margin:0 0 16px;color:#cfd4e6;font-size:14px;">Pay $sequesteredyeti</p>
+        <div style="display:flex;flex-direction:column;gap:8px;text-align:left;">
+          <a href="https://cash.app/$sequesteredyeti/0.99" target="_blank" style="color:#ffe9a8;text-decoration:none;padding:10px;border:1px solid #3a2a5a;border-radius:10px;">500 Coins — $0.99</a>
+          <a href="https://cash.app/$sequesteredyeti/3.99" target="_blank" style="color:#ffe9a8;text-decoration:none;padding:10px;border:1px solid #3a2a5a;border-radius:10px;">2,500 Coins — $3.99</a>
+          <a href="https://cash.app/$sequesteredyeti/9.99" target="_blank" style="color:#ffe9a8;text-decoration:none;padding:10px;border:1px solid #3a2a5a;border-radius:10px;">10,000 Coins — $9.99</a>
+          <a href="https://cash.app/$sequesteredyeti/29.99" target="_blank" style="color:#ffe9a8;text-decoration:none;padding:10px;border:1px solid #3a2a5a;border-radius:10px;">50,000 Coins — $29.99</a>
+          <a href="https://cash.app/$sequesteredyeti/4.99" target="_blank" style="color:#ffe9a8;text-decoration:none;padding:10px;border:1px solid #3a2a5a;border-radius:10px;">Gold Spade Back — $4.99</a>
+          <a href="https://cash.app/$sequesteredyeti/9.99" target="_blank" style="color:#ffe9a8;text-decoration:none;padding:10px;border:1px solid #3a2a5a;border-radius:10px;">Royal Table Felt — $9.99</a>
+        </div>
+        <button onclick="this.closest('div').parentElement.remove()" style="margin-top:16px;padding:10px 24px;border-radius:20px;border:1px solid #ffe9a8;background:transparent;color:#ffe9a8;font-weight:700;cursor:pointer;">Close</button>
+      </div>`;
+    document.body.appendChild(overlay);
+  };
+  document.body.appendChild(btn);
+})();
+</script>
+
 </body></html>
