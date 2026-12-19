@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spades Sovereign Table</title>
+<link rel="manifest" href="/games/spades/manifest.json">
+<meta name="theme-color" content="#d4af37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spades">
+<link rel="apple-touch-icon" href="/games/spades/icons/icon-192.jpg">
+
+<style>
+:root { --felt: #0d4a2e; --gold: #d4af37; --card-bg: #f8f5f0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #1a1a2e; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+header { padding: 1rem; text-align: center; background: #0f0f1a; width: 100%; }
+h1 { color: var(--gold); font-size: 1.8rem; }
+.table { width: min(900px, 95vw); height: 70vh; background: var(--felt); border-radius: 20px; margin: 1rem; position: relative; box-shadow: 0 0 40px rgba(0,0,0,0.5); border: 8px solid #5c3a21; }
+.player { position: absolute; padding: 0.5rem; background: rgba(0,0,0,0.4); border-radius: 8px; font-size: 0.85rem; }
+.player.north { top: 10px; left: 50%; transform: translateX(-50%); }
+.player.south { bottom: 10px; left: 50%; transform: translateX(-50%); }
+.player.west { left: 10px; top: 50%; transform: translateY(-50%); }
+.player.east { right: 10px; top: 50%; transform: translateY(-50%); }
+.hand { position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; }
+.card { width: 50px; height: 72px; background: var(--card-bg); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #000; cursor: pointer; transition: transform 0.15s; border: 1px solid #ccc; user-select: none; }
+.card:hover { transform: translateY(-10px); }
+.card.spade { color: #000; }
+.card.heart, .card.diamond { color: #c00; }
+.card.club { color: #000; }
+.played { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; gap: 10px; }
+.score { position: absolute; top: 50%; left: 10px; background: rgba(0,0,0,0.6); padding: 0.5rem; border-radius: 6px; font-size: 0.8rem; }
+.controls { margin: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+button { background: var(--gold); color: #000; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; font-weight: 600; }
+button:hover { opacity: 0.9; }
+.log { max-width: 900px; margin: 1rem; padding: 1rem; background: #111; border-radius: 8px; font-size: 0.85rem; max-height: 150px; overflow-y: auto; width: 95%; }
+</style>
+</head>
+<body>
+<header>
+  <h1>♠ Spades Sovereign Table</h1>
+  <p>Partnership Spades · Browser Play</p>
+</header>
+<div class="table" id="table">
+  <div class="player north">North (Partner)</div>
+  <div class="player east">East</div>
+  <div class="player west">West</div>
+  <div class="player south">You (South)</div>
+  <div class="score" id="score">NS: 0 · EW: 0</div>
+  <div class="played" id="played"></div>
+  <div class="hand" id="hand"></div>
+</div>
+<div class="controls">
+  <button onclick="newGame()">New Game</button>
+  <button onclick="bid()">Bid</button>
+</div>
+<div class="log" id="log">Welcome to Spades Sovereign Table. Deal a hand to begin.</div>
+<script>
+const suits = ['♠','♥','♦','♣'];
+const ranks = ['A','K','Q','J','10','9','8','7','6','5','4','3','2'];
+let deck = [], hands = {N:[],E:[],S:[],W:[]}, scores = {NS:0, EW:0}, currentTrick = [], leader = 'S';
+
+function makeDeck() {
+  deck = [];
+  for (let s of suits) for (let r of ranks) deck.push(r + s);
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+}
+
+function deal() {
+  makeDeck();
+  hands = {N:[],E:[],S:[],W:[]};
+  const order = ['S','W','N','E'];
+  for (let i = 0; i < 52; i++) hands[order[i % 4]].push(deck[i]);
+  renderHand();
+  log('New hand dealt. You are South. Bid next.');
+}
+
+function renderHand() {
+  const el = document.getElementById('hand');
+  el.innerHTML = '';
+  hands.S.sort((a,b) => suitOrder(a) - suitOrder(b) || rankOrder(a) - rankOrder(b));
+  hands.S.forEach(c => {
+    const d = document.createElement('div');
+    d.className = 'card ' + suitClass(c);
+    d.textContent = c;
+    d.onclick = () => playCard(c);
+    el.appendChild(d);
+  });
+}
+
+function suitClass(c) {
+  const s = c.slice(-1);
+  if (s === '♠') return 'spade';
+  if (s === '♥') return 'heart';
+  if (s === '♦') return 'diamond';
+  return 'club';
+}
+function suitOrder(c) { return suits.indexOf(c.slice(-1)); }
+function rankOrder(c) { return ranks.indexOf(c.slice(0,-1)); }
+
+function playCard(card) {
+  const idx = hands.S.indexOf(card);
+  if (idx === -1) return;
+  hands.S.splice(idx, 1);
+  currentTrick.push({player:'S', card});
+  document.getElementById('played').innerHTML = currentTrick.map(t => `<div class="card">${t.card}</div>`).join('');
+  renderHand();
+  log('You played ' + card);
+  setTimeout(() => aiPlay(), 600);
+}
+
+function aiPlay() {
+  const players = ['W','N','E'];
+  for (let p of players) {
+    if (hands[p].length === 0) continue;
+    const card = hands[p].pop();
+    currentTrick.push({player:p, card});
+    document.getElementById('played').innerHTML = currentTrick.map(t => `<div class="card">${t.card}</div>`).join('');
+  }
+  if (currentTrick.length === 4) {
+    setTimeout(resolveTrick, 800);
+  }
+}
+
+function resolveTrick() {
+  let winner = currentTrick[0];
+  for (let t of currentTrick) {
+    if (t.card.includes('♠') && !winner.card.includes('♠')) winner = t;
+    else if (t.card.slice(-1) === winner.card.slice(-1) && rankOrder(t.card) < rankOrder(winner.card)) winner = t;
+  }
+  log(winner.player + ' wins the trick with ' + winner.card);
+  currentTrick = [];
+  document.getElementById('played').innerHTML = '';
+  if (hands.S.length === 0) {
+    scores.NS += 10;
+    document.getElementById('score').textContent = `NS: ${scores.NS} · EW: ${scores.EW}`;
+    log('Hand complete. Scoring applied (demo).');
+  }
+}
+
+function bid() { log('Bidding phase (demo): You bid 4. Partner bids 3. Contract 7.'); }
+function newGame() { scores = {NS:0, EW:0}; document.getElementById('score').textContent = 'NS: 0 · EW: 0'; deal(); }
+function log(msg) { const el = document.getElementById('log'); el.innerHTML = msg + '<br>' + el.innerHTML; }
+
+deal();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/games/spades/sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
