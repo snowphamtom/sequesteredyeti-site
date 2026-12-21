@@ -1458,22 +1458,26 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 
+
+
 <script id="three-speed">
 (function(){
   if (window.__threeSpeed) return;
   window.__threeSpeed = true;
 
-  // Speed levels: 1-finger = slow, 2 = medium, 3 = fast
-  window.__speed = 0;          // 0 = stopped
-  window.__speedLabel = '';
+  // Boardwalk constraint: eye stays centered on the walkway midline, height locked
+  const BOARDWALK_HALF_WIDTH = 1.8;   // feet, soft clamp to centerline
+  const EYE_HEIGHT = 5.54;            // feet, fixed (matches original eye height)
+  window.__pos = window.__pos || { x: 0, y: EYE_HEIGHT, z: 0 };
+  window.__pos.y = EYE_HEIGHT;
+
+  window.__speed = 0;
   let lastY = 0;
   let fingers = 0;
   let swipeActive = false;
 
   function setSpeed(n){
     window.__speed = n;
-    window.__speedLabel = n === 1 ? '1' : n === 2 ? '2' : n === 3 ? '3' : '';
-    // Brief visual flash so the user knows it registered (pure visual, no persistent text)
     flash(n);
   }
 
@@ -1482,13 +1486,13 @@ if ('serviceWorker' in navigator) {
     if (!f){
       f = document.createElement('div');
       f.id = 'speed-flash';
-      f.style.cssText = 'position:fixed;bottom:12vh;left:50%;transform:translateX(-50%);z-index:20;pointer-events:none;font:600 42px/1 system-ui;color:#d4a64a;opacity:0;transition:opacity .2s;text-shadow:0 0 12px #000';
+      f.style.cssText = 'position:fixed;bottom:14vh;left:50%;transform:translateX(-50%);z-index:20;pointer-events:none;font:600 48px/1 system-ui;color:#d4a64a;opacity:0;transition:opacity .18s;text-shadow:0 0 14px #000';
       document.body.appendChild(f);
     }
     f.textContent = n ? String(n) : '';
     f.style.opacity = '1';
     clearTimeout(f._t);
-    f._t = setTimeout(() => { f.style.opacity = '0'; }, 600);
+    f._t = setTimeout(() => { f.style.opacity = '0'; }, 500);
   }
 
   function onStart(e){
@@ -1497,26 +1501,19 @@ if ('serviceWorker' in navigator) {
     swipeActive = true;
     lastY = e.touches ? e.touches[0].clientY : e.clientY;
   }
-
   function onMove(e){
     if (!swipeActive) return;
     const y = e.touches ? e.touches[0].clientY : e.clientY;
-    const dy = lastY - y;               // positive = swipe up
+    const dy = lastY - y;
     const h = window.innerHeight;
-    // Must start near the bottom and travel a meaningful distance upward
-    if (lastY > h * 0.75 && dy > h * 0.18){
+    if (lastY > h * 0.72 && dy > h * 0.16){
       setSpeed(fingers);
       swipeActive = false;
     }
   }
+  function onEnd(){ swipeActive = false; fingers = 0; }
 
-  function onEnd(){
-    swipeActive = false;
-    fingers = 0;
-  }
-
-  // Movement integration: advance position forward at the chosen speed
-  // while the user is looking (uses existing orientation if present)
+  // Advance only along the boardwalk forward axis (z), keep x near 0, y locked
   let lastT = performance.now();
   function tick(){
     const now = performance.now();
@@ -1524,21 +1521,23 @@ if ('serviceWorker' in navigator) {
     lastT = now;
 
     if (window.__speed > 0){
-      // Base speed in "feet per second" scaled by level
-      const base = 1.2;                  // ~slow walk
-      const v = base * window.__speed;   // 1.2 / 2.4 / 3.6 ft/s
-      // Prefer the app's own heading if exposed; otherwise use a simple forward
-      const heading = (window.__headingRad != null) ? window.__headingRad : 0;
-      const dx = Math.sin(heading) * v * dt;
+      const base = 1.15;               // ft/s at speed 1
+      const v = base * window.__speed;
+      // Forward along boardwalk (z), heading from orientation if available
+      const heading = (typeof window.__headingRad === 'number') ? window.__headingRad : 0;
       const dz = Math.cos(heading) * v * dt;
-      // Expose for the original fusion code if it listens
-      window.__move = { dx, dz, speed: window.__speed, v };
-      // Also try to nudge any existing position globals the React app may hold
-      if (typeof window.__pos === 'object' && window.__pos){
-        window.__pos.x = (window.__pos.x || 0) + dx;
-        window.__pos.z = (window.__pos.z || 0) + dz;
+      window.__pos.z = (window.__pos.z || 0) + dz;
+      // Soft centerline lock: pull x toward 0 so you can't leave the boardwalk
+      window.__pos.x = (window.__pos.x || 0) * 0.85;
+      if (Math.abs(window.__pos.x) > BOARDWALK_HALF_WIDTH * 0.3){
+        window.__pos.x *= 0.6;
       }
     }
+    // Hard height lock
+    window.__pos.y = EYE_HEIGHT;
+
+    // Expose for any original fusion that reads these
+    window.__move = { speed: window.__speed, pos: window.__pos };
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
@@ -1548,10 +1547,10 @@ if ('serviceWorker' in navigator) {
   document.addEventListener('touchend', onEnd, {passive:true});
   document.addEventListener('touchcancel', onEnd, {passive:true});
 
-  // Mouse fallback for testing (1 finger)
+  // Mouse 1-finger test
   let mouseDown = false;
-  document.addEventListener('mousedown', e => { mouseDown = true; onStart({touches:[{clientY:e.clientY}], clientY:e.clientY}); });
-  document.addEventListener('mousemove', e => { if (mouseDown) onMove({touches:[{clientY:e.clientY}], clientY:e.clientY}); });
+  document.addEventListener('mousedown', e => { mouseDown = true; onStart({touches:[{clientY:e.clientY}]}); });
+  document.addEventListener('mousemove', e => { if (mouseDown) onMove({touches:[{clientY:e.clientY}]}); });
   document.addEventListener('mouseup', () => { mouseDown = false; onEnd(); });
 })();
 </script>
