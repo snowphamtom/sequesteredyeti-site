@@ -1462,85 +1462,57 @@ if ('serviceWorker' in navigator) {
 
 
 
+
+
 <script id="three-speed">
 (function(){
   if (window.__threeSpeed) return;
   window.__threeSpeed = true;
 
-  // Boardwalk constraint: eye centered on midline, height locked
   const EYE_HEIGHT = 5.54;
   window.__pos = window.__pos || { x: 0, y: EYE_HEIGHT, z: 0 };
   window.__pos.y = EYE_HEIGHT;
   window.__speed = 0;
 
-  let tapCount = 0;
-  let tapTimer = null;
-  const TAP_WINDOW = 450; // ms to accumulate taps
-
   function setSpeed(n){
     window.__speed = n;
-    flash(n);
-  }
-
-  function flash(n){
+    // brief non-blocking flash only
     let f = document.getElementById('speed-flash');
     if (!f){
       f = document.createElement('div');
       f.id = 'speed-flash';
-      f.style.cssText = 'position:fixed;bottom:14vh;left:50%;transform:translateX(-50%);z-index:20;pointer-events:none;font:600 48px/1 system-ui;color:#d4a64a;opacity:0;transition:opacity .18s;text-shadow:0 0 14px #000';
+      f.style.cssText = 'position:fixed;bottom:12vh;left:50%;transform:translateX(-50%);z-index:20;pointer-events:none;font:600 36px/1 system-ui;color:#d4a64a;opacity:0;transition:opacity .15s;text-shadow:0 0 10px #000';
       document.body.appendChild(f);
     }
-    f.textContent = n ? String(n) : '';
+    f.textContent = String(n);
     f.style.opacity = '1';
     clearTimeout(f._t);
-    f._t = setTimeout(() => { f.style.opacity = '0'; }, 500);
+    f._t = setTimeout(() => f.style.opacity = '0', 400);
   }
 
-  function registerTap(){
-    tapCount++;
-    clearTimeout(tapTimer);
-    if (tapCount >= 3){
-      setSpeed(3);
-      tapCount = 0;
-      return;
-    }
-    tapTimer = setTimeout(() => {
-      if (tapCount === 1) setSpeed(1);
-      else if (tapCount === 2) setSpeed(2);
-      tapCount = 0;
-    }, TAP_WINDOW);
-  }
-
-  // Tap detection (single finger preferred; multi-touch ignored for counting)
+  // One finger tap anywhere = speed 1 immediately
   document.addEventListener('touchend', function(e){
     if (e.changedTouches && e.changedTouches.length === 1){
-      registerTap();
+      setSpeed(1);
     }
-  }, {passive:true});
+  }, {passive:true, capture:true});
 
-  // Mouse click fallback for testing
   document.addEventListener('click', function(){
-    registerTap();
-  });
+    setSpeed(1);
+  }, true);
 
-  // Movement: advance only along boardwalk (z), keep x near 0, y locked
   let lastT = performance.now();
   function tick(){
     const now = performance.now();
     const dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
-
     if (window.__speed > 0){
-      const base = 1.15; // ft/s at speed 1
-      const v = base * window.__speed;
+      const v = 1.15 * window.__speed;
       const heading = (typeof window.__headingRad === 'number') ? window.__headingRad : 0;
-      const dz = Math.cos(heading) * v * dt;
-      window.__pos.z = (window.__pos.z || 0) + dz;
-      // Soft centerline lock
+      window.__pos.z = (window.__pos.z || 0) + Math.cos(heading) * v * dt;
       window.__pos.x = (window.__pos.x || 0) * 0.85;
     }
     window.__pos.y = EYE_HEIGHT;
-    window.__move = { speed: window.__speed, pos: window.__pos };
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
