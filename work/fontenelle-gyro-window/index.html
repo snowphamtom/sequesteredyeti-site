@@ -1329,6 +1329,99 @@ canvas {
   }
 }
 </style>
+
+<style id="pure-visual">
+  /* Hide every non-canvas UI element */
+  #root div:not(:has(canvas)),
+  #root p, #root label, #root button, #root h1, #root span,
+  #root div[class*="bottom"], #root div[class*="top"],
+  #root div[class*="flex"], #root div[class*="absolute"]:not(:has(canvas)) {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  /* Keep the canvas fully visible and interactive */
+  canvas {
+    display: block !important;
+    visibility: visible !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    z-index: 1 !important;
+    cursor: none !important;
+  }
+  /* Clean Allow prompt */
+  #pure-allow {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #030405;
+    color: #e9e6df;
+    font: 600 28px/1.2 system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #pure-allow.hidden { display: none !important; }
+  #pure-allow span {
+    padding: 18px 36px;
+    border: 1px solid #d4a64a;
+    border-radius: 999px;
+    background: #111;
+    color: #d4a64a;
+  }
+</style>
+<script id="pure-visual-js">
+(function(){
+  function ready(fn){ if(document.readyState!=='loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  ready(function(){
+    // Create the single Allow prompt
+    var allow = document.createElement('div');
+    allow.id = 'pure-allow';
+    allow.innerHTML = '<span>Allow</span>';
+    document.body.appendChild(allow);
+
+    function hidePrompt(){
+      allow.classList.add('hidden');
+      // Also force-hide any leftover overlays
+      document.querySelectorAll('#root div, #root p, #root label, #root button').forEach(function(el){
+        if(!el.querySelector('canvas') && el.tagName !== 'CANVAS') el.style.display = 'none';
+      });
+    }
+
+    allow.addEventListener('click', function(){
+      // Trigger the original sensor enable (the app listens on the canvas / root for a tap)
+      var canvas = document.querySelector('canvas');
+      if(canvas){
+        canvas.click();
+        // Also dispatch a synthetic click on the root in case the handler is there
+        var root = document.getElementById('root');
+        if(root) root.click();
+      }
+      // Request iOS permissions explicitly if available
+      if(typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'){
+        DeviceOrientationEvent.requestPermission().catch(function(){});
+      }
+      if(typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function'){
+        DeviceMotionEvent.requestPermission().catch(function(){});
+      }
+      hidePrompt();
+    }, {once: true});
+
+    // If sensors already granted (permission state), hide immediately
+    if(typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission){
+      // leave prompt; user must tap
+    } else {
+      // non-iOS or already granted: still require one tap for consistency, but allow auto-hide after short delay if no sensors API
+      setTimeout(function(){ if(!allow.classList.contains('hidden')) allow.style.opacity='0.6'; }, 4000);
+    }
+  });
+})();
+</script>
 </head>
 <body>
   <div id="root"></div>
