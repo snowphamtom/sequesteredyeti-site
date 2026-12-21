@@ -1472,12 +1472,56 @@ canvas {
     filter: blur(20px);
   }
 </style>
-<script id="breathtaking-js">
+
+
+<style id="fractal-glass">
+  html, body { background: #000; margin: 0; overflow: hidden; }
+  canvas {
+    filter: contrast(1.18) saturate(1.3) brightness(1.04);
+  }
+  #fractal-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.06) 0%, transparent 8%),
+      radial-gradient(circle at 80% 70%, rgba(212,166,74,0.05) 0%, transparent 6%),
+      repeating-radial-gradient(circle at 50% 50%, transparent 0%, rgba(255,255,255,0.015) 2px, transparent 4px),
+      repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,0.02) 0deg 2deg, transparent 2deg 6deg);
+    background-size: 100% 100%, 100% 100%, 80px 80px, 120px 120px;
+    mix-blend-mode: screen;
+    opacity: 0.55;
+    animation: fractal-drift 40s linear infinite;
+  }
+  @keyframes fractal-drift {
+    0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+    100% { background-position: 20px 30px, -15px 10px, 40px 20px, 30px -20px; }
+  }
+  #glass-edge {
+    box-shadow:
+      inset 0 0 140px rgba(0,0,0,0.6),
+      inset 0 0 50px rgba(212,166,74,0.14),
+      inset 0 3px 0 rgba(255,255,255,0.22);
+  }
+  #glass-bloom {
+    filter: blur(24px);
+    background: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.05) 0%, transparent 50%);
+  }
+</style>
+<script id="fractal-js">
 (function(){
-  if (document.getElementById('glass-bloom')) return;
-  const bloom = document.createElement('div');
-  bloom.id = 'glass-bloom';
-  document.body.appendChild(bloom);
+  if (document.getElementById('fractal-layer')) return;
+  const layer = document.createElement('div');
+  layer.id = 'fractal-layer';
+  document.body.appendChild(layer);
+  // No movement: freeze position if any residual __pos exists
+  if (window.__pos) {
+    Object.defineProperty(window, '__speed', { value: 0, writable: false });
+    window.__pos.x = 0;
+    window.__pos.y = 5.54;
+    window.__pos.z = window.__pos.z || 0;
+  }
 })();
 </script>
 </head>
@@ -1522,60 +1566,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-<script id="three-speed">
-(function(){
-  if (window.__threeSpeed) return;
-  window.__threeSpeed = true;
 
-  const EYE_HEIGHT = 5.54;
-  window.__pos = window.__pos || { x: 0, y: EYE_HEIGHT, z: 0 };
-  window.__pos.y = EYE_HEIGHT;
-  window.__speed = 0;
-
-  function setSpeed(n){
-    window.__speed = n;
-    // brief non-blocking flash only
-    let f = document.getElementById('speed-flash');
-    if (!f){
-      f = document.createElement('div');
-      f.id = 'speed-flash';
-      f.style.cssText = 'position:fixed;bottom:12vh;left:50%;transform:translateX(-50%);z-index:20;pointer-events:none;font:600 36px/1 system-ui;color:#d4a64a;opacity:0;transition:opacity .15s;text-shadow:0 0 10px #000';
-      document.body.appendChild(f);
-    }
-    f.textContent = String(n);
-    f.style.opacity = '1';
-    clearTimeout(f._t);
-    f._t = setTimeout(() => f.style.opacity = '0', 400);
-  }
-
-  // One finger tap anywhere = speed 1 immediately
-  document.addEventListener('touchend', function(e){
-    if (e.changedTouches && e.changedTouches.length === 1){
-      setSpeed(1);
-    }
-  }, {passive:true, capture:true});
-
-  document.addEventListener('click', function(){
-    setSpeed(1);
-  }, true);
-
-  let lastT = performance.now();
-  function tick(){
-    const now = performance.now();
-    const dt = Math.min(0.05, (now - lastT) / 1000);
-    lastT = now;
-    if (window.__speed > 0){
-      const v = 1.15 * window.__speed;
-      const heading = (typeof window.__headingRad === 'number') ? window.__headingRad : 0;
-      window.__pos.z = (window.__pos.z || 0) + Math.cos(heading) * v * dt;
-      window.__pos.x = (window.__pos.x || 0) * 0.85;
-    }
-    window.__pos.y = EYE_HEIGHT;
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-})();
-</script>
 
 <audio id="orchestra" loop preload="auto" style="display:none">
   <source src="https://archive.org/download/MOZARTSerenadeEineKleineNachtmusikK.525-NEWTRANSFER01.I.Allegro/01.I.Allegro.mp3" type="audio/mpeg">
