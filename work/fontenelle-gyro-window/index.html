@@ -1580,54 +1580,80 @@ if ('serviceWorker' in navigator) {
 
 
 
-<script id="nextgen">
+
+
+<script id="hybrid-look">
 (function(){
-  if (window.__nextgen) return;
-  window.__nextgen = true;
+  if (window.__hybrid) return;
+  window.__hybrid = true;
 
   const EYE = 5.54;
   window.__pos = window.__pos || { x:0, y:EYE, z:0 };
   window.__pos.y = EYE;
 
-  let yaw = 0, pitch = 0;
-  let vyaw = 0, vpitch = 0;
-  let vx = 0, vz = 0;
-  const LOOK_SENS = 2.4;
-  const LOOK_SMOOTH = 0.18;
-  const MAX_PITCH = 1.2;
-  const ACCEL = 18;
-  const MAX_SPEED = 4.5;
-  const FRICTION = 0.86;
+  let gyroYaw = 0, gyroPitch = 0;
+  let pointerYaw = 0, pointerPitch = 0;
+  let hasPointer = false;
 
-  const keys = {w:0,a:0,s:0,d:0};
+  const LOOK_SENS = 2.2;
+  const MAX_PITCH = 1.15;
 
-  function onMouse(e){
-    const cx = innerWidth*0.5, cy = innerHeight*0.5;
-    const tx = ((e.clientX - cx)/cx) * LOOK_SENS;
-    const ty = ((cy - e.clientY)/cy) * LOOK_SENS * 0.55;
-    vyaw += (tx - yaw) * LOOK_SMOOTH;
-    vpitch += (ty - pitch) * LOOK_SMOOTH;
+  // Gyro / orientation
+  function onOrient(e){
+    if (e.alpha != null) gyroYaw = (e.alpha || 0) * Math.PI / 180;
+    if (e.beta != null) gyroPitch = ((e.beta || 0) - 90) * Math.PI / 180 * 0.6;
+    gyroPitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, gyroPitch));
   }
-  addEventListener('mousemove', onMouse, {passive:true});
+  window.addEventListener('deviceorientation', onOrient, true);
+  // iOS permission on first gesture
+  function requestOrient(){
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'){
+      DeviceOrientationEvent.requestPermission().then(s => {
+        if (s === 'granted') window.addEventListener('deviceorientation', onOrient, true);
+      }).catch(()=>{});
+    }
+  }
+  document.addEventListener('click', requestOrient, {once:true, capture:true});
+  document.addEventListener('touchend', requestOrient, {once:true, capture:true, passive:true});
 
+  // Pointer / touch follow (centered, sensitive)
+  function setPointer(clientX, clientY){
+    const cx = innerWidth * 0.5, cy = innerHeight * 0.5;
+    pointerYaw = ((clientX - cx) / cx) * LOOK_SENS;
+    pointerPitch = ((cy - clientY) / cy) * LOOK_SENS * 0.5;
+    pointerPitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, pointerPitch));
+    hasPointer = true;
+  }
+  document.addEventListener('mousemove', e => setPointer(e.clientX, e.clientY), {passive:true});
+  document.addEventListener('touchmove', e => {
+    if (e.touches && e.touches[0]) setPointer(e.touches[0].clientX, e.touches[0].clientY);
+  }, {passive:true});
+  document.addEventListener('touchend', () => { hasPointer = false; }, {passive:true});
+
+  // WASD still available
+  const keys = {w:0,a:0,s:0,d:0};
   addEventListener('keydown', e => { const k=e.key.toLowerCase(); if(k in keys) keys[k]=1; });
   addEventListener('keyup', e => { const k=e.key.toLowerCase(); if(k in keys) keys[k]=0; });
 
+  let vx=0, vz=0;
+  const ACCEL=16, MAX_SP=4.2, FRIC=0.88;
   let last = performance.now();
+
   function tick(now){
     const dt = Math.min(0.033, (now-last)/1000);
     last = now;
 
-    // smoothed look
-    yaw += vyaw * dt * 8;
-    pitch += vpitch * dt * 8;
-    vyaw *= 0.82;
-    vpitch *= 0.82;
-    pitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, pitch));
+    // Blend: gyro base + pointer offset when active
+    let yaw = gyroYaw;
+    let pitch = gyroPitch;
+    if (hasPointer){
+      yaw = gyroYaw + pointerYaw;
+      pitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, gyroPitch + pointerPitch));
+    }
     window.__headingRad = yaw;
     window.__pitchRad = pitch;
 
-    // inertial WASD
+    // inertial walk
     let ax=0, az=0;
     if(keys.w){ ax += Math.sin(yaw); az += Math.cos(yaw); }
     if(keys.s){ ax -= Math.sin(yaw); az -= Math.cos(yaw); }
@@ -1635,17 +1661,14 @@ if ('serviceWorker' in navigator) {
     if(keys.d){ ax += Math.cos(yaw); az -= Math.sin(yaw); }
     const al = Math.hypot(ax,az);
     if(al>0){ ax/=al; az/=al; }
-    vx += ax * ACCEL * dt;
-    vz += az * ACCEL * dt;
+    vx += ax*ACCEL*dt; vz += az*ACCEL*dt;
     const sp = Math.hypot(vx,vz);
-    if(sp > MAX_SPEED){ vx = vx/sp*MAX_SPEED; vz = vz/sp*MAX_SPEED; }
-    vx *= FRICTION;
-    vz *= FRICTION;
-    window.__pos.x += vx * dt;
-    window.__pos.z += vz * dt;
+    if(sp>MAX_SP){ vx=vx/sp*MAX_SP; vz=vz/sp*MAX_SP; }
+    vx*=FRIC; vz*=FRIC;
+    window.__pos.x += vx*dt;
+    window.__pos.z += vz*dt;
     window.__pos.y = EYE;
 
-    window.__next = { yaw, pitch, vx, vz, pos: window.__pos };
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
