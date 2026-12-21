@@ -1438,6 +1438,63 @@ canvas {
     transform: perspective(1200px) rotateX(0.4deg);
   }
 </style>
+
+<style id="boardwalk-horror">
+  html, body { background: #050302; }
+  canvas {
+    filter:
+      contrast(1.22)
+      saturate(0.55)
+      brightness(0.62)
+      sepia(0.25)
+      hue-rotate(-8deg);
+  }
+  #horror-fog {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 50% 60%, transparent 30%, rgba(0,0,0,0.55) 75%),
+      linear-gradient(180deg, rgba(5,3,2,0.4) 0%, transparent 20%, transparent 70%, rgba(5,3,2,0.7) 100%);
+    mix-blend-mode: multiply;
+  }
+  #horror-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    box-shadow: inset 0 0 180px rgba(0,0,0,0.85), inset 0 0 40px rgba(40,15,5,0.3);
+  }
+  #horror-wood-hint {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 22vh;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(90deg,
+        rgba(60,35,15,0.15) 0px,
+        rgba(40,22,8,0.22) 8px,
+        rgba(70,40,18,0.12) 16px,
+        rgba(30,15,5,0.28) 24px),
+      linear-gradient(180deg, transparent, rgba(20,10,4,0.35));
+    mix-blend-mode: multiply;
+    opacity: 0.7;
+  }
+</style>
+<script id="horror-js">
+(function(){
+  if (document.getElementById('horror-fog')) return;
+  ['horror-fog','horror-vignette','horror-wood-hint'].forEach(id => {
+    const d = document.createElement('div');
+    d.id = id;
+    document.body.appendChild(d);
+  });
+})();
+</script>
 </head>
 <body>
   <div id="root"></div>
