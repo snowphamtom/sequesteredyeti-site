@@ -1578,67 +1578,74 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 
-<script id="look-walk">
+
+
+<script id="nextgen">
 (function(){
-  if (window.__lookWalk) return;
-  window.__lookWalk = true;
+  if (window.__nextgen) return;
+  window.__nextgen = true;
 
-  const EYE_HEIGHT = 5.54;
-  window.__pos = window.__pos || { x: 0, y: EYE_HEIGHT, z: 0 };
-  window.__pos.y = EYE_HEIGHT;
+  const EYE = 5.54;
+  window.__pos = window.__pos || { x:0, y:EYE, z:0 };
+  window.__pos.y = EYE;
 
-  let yaw = 0;   // radians
-  let pitch = 0;
-  const SENS = 1.8;          // higher = less travel needed to look
-  const MAX_PITCH = Math.PI / 2.2;
-  const SPEED = 3.2;         // ft/s
+  let yaw = 0, pitch = 0;
+  let vyaw = 0, vpitch = 0;
+  let vx = 0, vz = 0;
+  const LOOK_SENS = 2.4;
+  const LOOK_SMOOTH = 0.18;
+  const MAX_PITCH = 1.2;
+  const ACCEL = 18;
+  const MAX_SPEED = 4.5;
+  const FRICTION = 0.86;
 
-  const keys = { w:false, a:false, s:false, d:false };
+  const keys = {w:0,a:0,s:0,d:0};
 
-  function onMouseMove(e){
-    const cx = window.innerWidth / 2;
-    const cy = window.innerHeight / 2;
-    const dx = (e.clientX - cx) / cx;   // -1..1
-    const dy = (e.clientY - cy) / cy;
-    yaw = dx * SENS;
-    pitch = -dy * SENS * 0.6;
+  function onMouse(e){
+    const cx = innerWidth*0.5, cy = innerHeight*0.5;
+    const tx = ((e.clientX - cx)/cx) * LOOK_SENS;
+    const ty = ((cy - e.clientY)/cy) * LOOK_SENS * 0.55;
+    vyaw += (tx - yaw) * LOOK_SMOOTH;
+    vpitch += (ty - pitch) * LOOK_SMOOTH;
+  }
+  addEventListener('mousemove', onMouse, {passive:true});
+
+  addEventListener('keydown', e => { const k=e.key.toLowerCase(); if(k in keys) keys[k]=1; });
+  addEventListener('keyup', e => { const k=e.key.toLowerCase(); if(k in keys) keys[k]=0; });
+
+  let last = performance.now();
+  function tick(now){
+    const dt = Math.min(0.033, (now-last)/1000);
+    last = now;
+
+    // smoothed look
+    yaw += vyaw * dt * 8;
+    pitch += vpitch * dt * 8;
+    vyaw *= 0.82;
+    vpitch *= 0.82;
     pitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, pitch));
     window.__headingRad = yaw;
     window.__pitchRad = pitch;
-  }
 
-  document.addEventListener('mousemove', onMouseMove, {passive:true});
+    // inertial WASD
+    let ax=0, az=0;
+    if(keys.w){ ax += Math.sin(yaw); az += Math.cos(yaw); }
+    if(keys.s){ ax -= Math.sin(yaw); az -= Math.cos(yaw); }
+    if(keys.a){ ax -= Math.cos(yaw); az += Math.sin(yaw); }
+    if(keys.d){ ax += Math.cos(yaw); az -= Math.sin(yaw); }
+    const al = Math.hypot(ax,az);
+    if(al>0){ ax/=al; az/=al; }
+    vx += ax * ACCEL * dt;
+    vz += az * ACCEL * dt;
+    const sp = Math.hypot(vx,vz);
+    if(sp > MAX_SPEED){ vx = vx/sp*MAX_SPEED; vz = vz/sp*MAX_SPEED; }
+    vx *= FRICTION;
+    vz *= FRICTION;
+    window.__pos.x += vx * dt;
+    window.__pos.z += vz * dt;
+    window.__pos.y = EYE;
 
-  document.addEventListener('keydown', e => {
-    const k = e.key.toLowerCase();
-    if (k in keys) keys[k] = true;
-  });
-  document.addEventListener('keyup', e => {
-    const k = e.key.toLowerCase();
-    if (k in keys) keys[k] = false;
-  });
-
-  let lastT = performance.now();
-  function tick(){
-    const now = performance.now();
-    const dt = Math.min(0.05, (now - lastT) / 1000);
-    lastT = now;
-
-    let fx = 0, fz = 0;
-    if (keys.w) { fx += Math.sin(yaw); fz += Math.cos(yaw); }
-    if (keys.s) { fx -= Math.sin(yaw); fz -= Math.cos(yaw); }
-    if (keys.a) { fx -= Math.cos(yaw); fz += Math.sin(yaw); }
-    if (keys.d) { fx += Math.cos(yaw); fz -= Math.sin(yaw); }
-
-    const len = Math.hypot(fx, fz);
-    if (len > 0){
-      fx = (fx / len) * SPEED * dt;
-      fz = (fz / len) * SPEED * dt;
-      window.__pos.x += fx;
-      window.__pos.z += fz;
-    }
-    window.__pos.y = EYE_HEIGHT;
-    window.__move = { yaw, pitch, pos: window.__pos };
+    window.__next = { yaw, pitch, vx, vz, pos: window.__pos };
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
