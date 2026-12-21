@@ -1423,75 +1423,61 @@ canvas {
 })();
 </script>
 
-<style id="glass-chrome">
-  html, body { background: #000; }
+
+
+
+<style id="breathtaking-glass">
+  html, body { background: #000; margin: 0; }
   canvas {
-    filter: contrast(1.08) saturate(1.12) brightness(1.02);
+    filter:
+      contrast(1.15)
+      saturate(1.25)
+      brightness(1.05)
+      drop-shadow(0 0 1px rgba(255,255,255,0.1));
     image-rendering: auto;
   }
-  /* Full-screen glass layer */
   #glass-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 5;
-    pointer-events: none;
     background:
-      radial-gradient(ellipse at 50% 40%, rgba(255,255,255,0.04) 0%, transparent 50%),
-      linear-gradient(180deg, rgba(212,166,74,0.03) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.15) 100%);
+      radial-gradient(ellipse at 50% 35%, rgba(255,255,255,0.07) 0%, transparent 45%),
+      radial-gradient(ellipse at 30% 70%, rgba(212,166,74,0.05) 0%, transparent 40%),
+      linear-gradient(180deg, rgba(255,255,255,0.04) 0%, transparent 25%, transparent 75%, rgba(0,0,0,0.25) 100%);
     mix-blend-mode: screen;
-    backdrop-filter: blur(0.3px);
-    -webkit-backdrop-filter: blur(0.3px);
+    backdrop-filter: blur(0.4px) contrast(1.02);
+    -webkit-backdrop-filter: blur(0.4px) contrast(1.02);
   }
-  /* Edge chrome / vignette with glass sheen */
   #glass-edge {
-    position: fixed;
-    inset: 0;
-    z-index: 6;
-    pointer-events: none;
     box-shadow:
-      inset 0 0 80px rgba(0,0,0,0.45),
-      inset 0 0 20px rgba(212,166,74,0.08),
-      inset 0 1px 0 rgba(255,255,255,0.12);
-    border-radius: 0;
+      inset 0 0 120px rgba(0,0,0,0.55),
+      inset 0 0 40px rgba(212,166,74,0.12),
+      inset 0 2px 0 rgba(255,255,255,0.18),
+      inset 0 -2px 0 rgba(255,255,255,0.05);
   }
-  /* Specular highlight streak */
   #glass-streak {
-    position: fixed;
-    top: -10%;
-    left: -20%;
-    width: 60%;
-    height: 40%;
-    z-index: 7;
-    pointer-events: none;
-    background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.07) 50%, transparent 60%);
-    transform: rotate(-8deg);
-    mix-blend-mode: screen;
-    animation: streak 12s ease-in-out infinite;
+    background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.12) 48%, rgba(255,255,255,0.04) 52%, transparent 65%);
+    opacity: 0.7;
   }
-  @keyframes streak {
-    0%, 100% { opacity: 0.3; transform: rotate(-8deg) translateX(0); }
-    50% { opacity: 0.6; transform: rotate(-6deg) translateX(8%); }
-  }
-  /* Subtle chromatic fringing on edges */
   #glass-chroma {
+    box-shadow:
+      inset 18px 0 30px -12px rgba(255,40,90,0.12),
+      inset -18px 0 30px -12px rgba(40,180,255,0.12);
+  }
+  /* Soft bloom simulation via additional layer */
+  #glass-bloom {
     position: fixed;
     inset: 0;
-    z-index: 4;
+    z-index: 3;
     pointer-events: none;
-    box-shadow:
-      inset 12px 0 20px -10px rgba(255,0,80,0.08),
-      inset -12px 0 20px -10px rgba(0,180,255,0.08);
+    background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.03) 0%, transparent 55%);
     mix-blend-mode: screen;
+    filter: blur(20px);
   }
 </style>
-<script id="glass-js">
+<script id="breathtaking-js">
 (function(){
-  if (document.getElementById('glass-overlay')) return;
-  function add(id){ const d = document.createElement('div'); d.id = id; document.body.appendChild(d); }
-  add('glass-overlay');
-  add('glass-edge');
-  add('glass-streak');
-  add('glass-chroma');
+  if (document.getElementById('glass-bloom')) return;
+  const bloom = document.createElement('div');
+  bloom.id = 'glass-bloom';
+  document.body.appendChild(bloom);
 })();
 </script>
 </head>
