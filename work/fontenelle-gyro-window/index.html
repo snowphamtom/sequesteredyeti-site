@@ -1590,5 +1590,29 @@ if ('serviceWorker' in navigator) {
   requestAnimationFrame(tick);
 })();
 </script>
+
+<audio id="orchestra" loop preload="auto" style="display:none">
+  <source src="https://archive.org/download/MOZARTSerenadeEineKleineNachtmusikK.525-NEWTRANSFER01.I.Allegro/01.I.Allegro.mp3" type="audio/mpeg">
+</audio>
+<script id="orchestra-js">
+(function(){
+  if (window.__orchestra) return;
+  window.__orchestra = true;
+  var audio = document.getElementById('orchestra');
+  if (!audio) return;
+  audio.volume = 0.45;
+  function start(){
+    if (audio.paused) {
+      audio.play().catch(function(){});
+    }
+  }
+  // Start on first user gesture (Allow tap or any click/touch)
+  document.addEventListener('click', start, {once:false, capture:true});
+  document.addEventListener('touchend', start, {once:false, capture:true, passive:true});
+  // Also try on Allow if it exists
+  var allow = document.getElementById('pure-allow');
+  if (allow) allow.addEventListener('click', start);
+})();
+</script>
 </body>
 </html><!-- pure-visual deploy 20261221T134153Z -->
