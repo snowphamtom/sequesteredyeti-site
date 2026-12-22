@@ -40,7 +40,8 @@ body.viewonly .card,body.viewonly .bar,body.viewonly .vo,body.viewonly .stu,body
 .drn{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);background:#0c1018cc;border:1px solid #ffffff26;border-radius:14px;padding:8px 14px;backdrop-filter:blur(12px);font:12px/1.4 Figtree,system-ui,sans-serif;z-index:6;text-align:center;max-width:94vw}
 .drn .t{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;font:700 13px ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}.drn .t em{font-style:normal;color:#d4cbc0;font-weight:400;margin-right:4px}
 .drn button{font:inherit;font-size:12px;color:#f4efe8;background:#ffffff12;border:1px solid #ffffff2a;border-radius:999px;padding:4px 11px;cursor:pointer;min-height:30px}.drn input{accent-color:#f0b35a;width:110px;vertical-align:middle}.drn .h{color:#d4cbc0;font-size:11px;margin-top:4px}
-body.viewonly .hint.on{opacity:1}
+.hint.on{opacity:1}
+body:not(.viewonly) .hint{bottom:auto;top:max(132px,calc(env(safe-area-inset-top) + 116px));max-width:min(92vw,520px);text-align:center}   /* controls open: the hint sits under the clock card, clear of the bar */
 .vb{display:none;position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:1px solid #ffffff30;background:#10141c40;color:#f4efe8b0;font:700 16px/1 Figtree,system-ui,sans-serif;letter-spacing:1px;cursor:pointer;z-index:7;backdrop-filter:blur(6px)}
 body.viewonly .vb{display:block}
 .allow[hidden]{display:none}.allow{position:fixed;inset:0;display:grid;place-items:center;z-index:9;background:transparent;border:0;padding:0;cursor:pointer}.allow span{font:700 17px/1 Figtree,system-ui,sans-serif;letter-spacing:.04em;color:#f4efe8;background:#10141c66;border:1px solid #ffffff40;border-radius:999px;padding:16px 30px;backdrop-filter:blur(10px);box-shadow:0 6px 30px #0006}body.viewonly .vh{visibility:hidden}
@@ -3864,7 +3865,7 @@ requestAnimationFrame(frame);
  const al=document.getElementById("allow");
  if(!/cap=1/.test(location.search)&&matchMedia("(pointer: coarse)").matches){al.hidden=false;h.classList.remove("on");}
  al.onclick=async ev=>{al.hidden=true;
-  {const r=document.getElementById("vback").getBoundingClientRect();if(ev&&ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)set(false);}   /* a tap that lands on the dots also brings the controls back */
+  {const r=document.getElementById("vback").getBoundingClientRect();if(ev&&ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom){set(false);return;}}   /* a tap that lands on the dots only brings the controls back */
   try{window.__hzSens&&window.__hzSens();}catch(e){}
   const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock(screen.orientation.type).catch(()=>{});}catch(e){}};   /* tilting flat must not spin the picture */
   try{const d=document.documentElement,fs=d.requestFullscreen||d.webkitRequestFullscreen;if(fs&&!document.fullscreenElement){const p=fs.call(d,{navigationUI:"hide"});p&&p.then?p.then(lock,()=>{}):lock();}}catch(e){}
