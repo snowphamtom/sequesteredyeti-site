@@ -25,11 +25,11 @@
       "read_at_ct": "2026-12-08 00:14 CT",
       "method": "SHA-256 of each drop's index.html in the public repo",
       "matches_page_certificate": [
-        "codec-sets",
+        "check-sets",
         "genesis-census",
         "hdl-decoders",
         "spectral",
-        "v4-sidon",
+        "v4-distinct-sum",
         "verify"
       ],
       "differs_from_page_certificate": [
@@ -38,8 +38,8 @@
       "sha256_now": {
         "kimberling": "aa39b76798264f2bc325d86e79c2666a7032333a94c7a21124d7f0e210d69c0a",
         "genesis-census": "23917cbb5afb7eb479a56e46140481863f8ccfebd898d511ca4a4b6b7614ef14",
-        "v4-sidon": "dbdda3732b3a01ffdde02f6999d1b3cbca2ab9d32b2f26cc9fdffad4c2efde63",
-        "codec-sets": "0a8844a9a8d56990c0e3290a29a3dff4db553bbfc3a300546d16672e8bb2eb21",
+        "v4-distinct-sum": "dbdda3732b3a01ffdde02f6999d1b3cbca2ab9d32b2f26cc9fdffad4c2efde63",
+        "check-sets": "0a8844a9a8d56990c0e3290a29a3dff4db553bbfc3a300546d16672e8bb2eb21",
         "hdl-decoders": "605203a2e0c9118ef317b7603f299f68b9362a8028816116ae49ff73086f701f",
         "spectral": "6517b147f66a02cb9538fd26103a5585637c9a07ce795c1f3e038447687521ab",
         "verify": "e17b78a5c9122259ccb62edfd25d8fcd26c01b7acd6cdbd7d5c97da1c631a3f6"
@@ -69,9 +69,9 @@
       "stale_since_ct": "2026-12-04 12:41 CT"
     },
     {
-      "id": "krino",
-      "name": "KRINO",
-      "source": "~/workspace/krino/state.json (PC)",
+      "id": "verdict",
+      "name": "VERDICT",
+      "source": "~/workspace/verdict/state.json (PC)",
       "read_at_utc": "2026-12-04T18:40:16Z",
       "value": {
         "cycle": 51294,
@@ -127,7 +127,7 @@
         "cycle": 1745,
         "last_cycle_utc": "2026-12-04T18:40:14Z",
         "lives": {
-          "KRINO": "DEAD",
+          "VERDICT": "DEAD",
           "DJINN": "DEAD",
           "THE_DAEMON": "DEAD",
           "HOUSE_ELVES": "DEAD",
@@ -227,7 +227,7 @@
     {
       "id": "floor_pipeline",
       "name": "The Floor — pipeline lanes",
-      "source": "swarm register + KRINO + elf sweeps + Drive-pipeline checks + TOLL (PC)",
+      "source": "swarm register + VERDICT + elf sweeps + Drive-pipeline checks + TOLL (PC)",
       "read_at_utc": "2026-12-04T18:41:42Z",
       "value": {
         "in_motion": 2264
@@ -299,18 +299,6 @@
       "name": "Matrixx",
       "path": "/matrixx/",
       "summary": "The counted matrix.",
-      "walk": "main"
-    },
-    {
-      "name": "SRAT-20",
-      "path": "/srat20/",
-      "summary": "The transport engine.",
-      "walk": "main"
-    },
-    {
-      "name": "RFF-1",
-      "path": "/rff1/",
-      "summary": "The refusal format.",
       "walk": "main"
     },
     {
