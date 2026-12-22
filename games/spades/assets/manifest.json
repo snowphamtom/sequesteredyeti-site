@@ -1,0 +1,116 @@
+{
+  "theme": "Van Helsing / Underworld cinematic dark gothic",
+  "generated": "2026-12-21",
+  "count": 18,
+  "total_bytes": 1764860,
+  "assets": [
+    {
+      "file": "back-coven.webp",
+      "width": 480,
+      "height": 720,
+      "bytes": 114028
+    },
+    {
+      "file": "back-vampire.webp",
+      "width": 480,
+      "height": 720,
+      "bytes": 108086
+    },
+    {
+      "file": "back-grimoire.webp",
+      "width": 480,
+      "height": 720,
+      "bytes": 105128
+    },
+    {
+      "file": "back-astral-mythic.webp",
+      "width": 480,
+      "height": 720,
+      "bytes": 79986
+    },
+    {
+      "file": "bg-chateau.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 240476
+    },
+    {
+      "file": "bg-apothecary.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 222078
+    },
+    {
+      "file": "bg-parlor.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 218276
+    },
+    {
+      "file": "bg-bloodmoon.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 140598
+    },
+    {
+      "file": "avatar-witch.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 48340
+    },
+    {
+      "file": "avatar-vampire.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 55078
+    },
+    {
+      "file": "avatar-alchemist.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 35394
+    },
+    {
+      "file": "avatar-countess.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 45136
+    },
+    {
+      "file": "pet-cat.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 53802
+    },
+    {
+      "file": "pet-bat.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 53714
+    },
+    {
+      "file": "pet-raven.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 51044
+    },
+    {
+      "file": "pet-wolf.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 61538
+    },
+    {
+      "file": "pet-gargoyle.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 62920
+    },
+    {
+      "file": "pet-phoenix.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 69238
+    }
+  ]
+}
