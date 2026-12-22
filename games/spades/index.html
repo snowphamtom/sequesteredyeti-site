@@ -4,13 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#063d2a" />
+<meta name="theme-color" content="#1a070d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Spades" />
 <link rel="icon" href="data:," />
 <title>Spades Sovereign Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
 <meta name="description" content="Spades Sovereign Table — partnership Spades for experienced players, first to 300. Buy-in tables, in-game coins, custom tables and card decks." />
 <meta property="og:title" content="Spades Sovereign Table" />
 <meta property="og:type" content="website" />
@@ -25,7 +26,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root{
     --gold:#c9a45c; --gold-bright:#ecd28f; --gold-dim:rgba(201,164,92,.45);
-    --ivory:#f7f1df; --ink:#17211b; --red:#b4232e;
+    --ivory:#f7f1df; --ink:#141016; --red:#b4232e;
     --cw:clamp(50px, min(14.6vw, 12dvh), 86px);
     --tw:clamp(47px, min(12.5vw, 10.5dvh), 70px);
     --step:clamp(22px, 6.15vw, 54px);
@@ -39,7 +40,7 @@
     user-select:none; -webkit-user-select:none;
     background:
       radial-gradient(ellipse 90% 62% at 50% 30%, rgba(255,238,196,.20), rgba(255,238,196,0) 55%),
-      radial-gradient(ellipse 120% 90% at 50% 42%, #0d6b45 0%, #084c31 46%, #04301f 78%, #021f14 100%);
+      radial-gradient(ellipse 120% 90% at 50% 42%, #560c1b 0%, #340711 46%, #180409 78%, #090306 100%);
   }
   /* felt grain, lit from one source above the table */
   body::before{
@@ -71,7 +72,7 @@
   }
   .iconbtn{
     width:40px; height:40px; min-height:40px; border-radius:50%; cursor:pointer;
-    border:1px solid var(--gold-dim); background:rgba(3,32,21,.55); color:var(--gold-bright);
+    border:1px solid var(--gold-dim); background:rgba(18,6,11,.74); color:var(--gold-bright);
     display:inline-flex; align-items:center; justify-content:center; font-family:inherit; font-size:17px;
     backdrop-filter:blur(4px); transition:border-color .2s, background .2s, width .2s;
   }
@@ -85,7 +86,7 @@
   #soundBtn.muted .slash{ display:block; }
   #scorepill{
     text-align:center; padding:7px 14px 6px; border:1px solid var(--gold-dim); border-radius:22px;
-    background:rgba(3,32,21,.6); backdrop-filter:blur(5px);
+    background:rgba(18,6,11,.78); backdrop-filter:blur(5px);
     box-shadow:0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(236,210,143,.18);
   }
   #scorepill .main{ font-size:17px; letter-spacing:.14em; white-space:nowrap; }
@@ -100,7 +101,7 @@
   #seat3{ right:8px; top:44%; transform:translateY(-50%); }
   .plate{
     position:relative; text-align:center; padding:5px 13px 4px; border-radius:16px; min-width:82px;
-    border:1px solid rgba(201,164,92,.35); background:rgba(3,32,21,.62); backdrop-filter:blur(4px);
+    border:1px solid rgba(201,164,92,.35); background:rgba(18,6,11,.80); backdrop-filter:blur(4px);
     box-shadow:0 5px 14px rgba(0,0,0,.35); transition:box-shadow .3s, border-color .3s;
   }
   .plate .name{ font-size:11px; letter-spacing:.24em; color:rgba(247,241,223,.85); }
@@ -126,7 +127,7 @@
     background:
       repeating-linear-gradient(45deg, rgba(201,164,92,.28) 0 1px, transparent 1px 7px),
       repeating-linear-gradient(-45deg, rgba(201,164,92,.28) 0 1px, transparent 1px 7px),
-      linear-gradient(150deg,#0a4a30,#052e1d);
+      linear-gradient(150deg,#4d0a19,#190409);
     box-shadow:3px 5px 8px rgba(0,0,0,.45);
   }
   .back::after{ content:"♠"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:rgba(236,210,143,.85); font-size:13px; }
@@ -178,7 +179,7 @@
     font-size:calc(var(--cw) * .56); line-height:1;
   }
   .trickcard .card .pip{ font-size:calc(var(--tw) * .56); }
-  .card.ace-spades .pip{ color:#0a3524; text-shadow:0 0 1px var(--gold), 0 2px 3px rgba(0,0,0,.25); font-size:calc(var(--cw) * .72); }
+  .card.ace-spades .pip{ color:#141016; text-shadow:0 0 1px var(--gold), 0 2px 3px rgba(0,0,0,.25); font-size:calc(var(--cw) * .72); }
   .trickcard .card.ace-spades .pip{ font-size:calc(var(--tw) * .72); }
   .card .face{
     position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
@@ -221,7 +222,7 @@
     position:absolute; left:50%; transform:translate(-50%, 16px); z-index:26;
     bottom:calc(var(--hand-h) + var(--safe-b) + 42px); width:min(94vw,540px);
     padding:14px 16px 16px; border-radius:20px; text-align:center;
-    border:1px solid var(--gold-dim); background:rgba(3,32,21,.82); backdrop-filter:blur(8px);
+    border:1px solid var(--gold-dim); background:rgba(20,6,12,.92); backdrop-filter:blur(8px);
     box-shadow:0 18px 44px rgba(0,0,0,.55), inset 0 1px 0 rgba(236,210,143,.2);
     display:none;
   }
@@ -241,13 +242,13 @@
   /* ---------- overlays ---------- */
   .overlay{
     position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:18px;
-    background:rgba(1,18,11,.66); backdrop-filter:blur(5px);
+    background:rgba(6,2,5,.78); backdrop-filter:blur(5px);
   }
   @keyframes fadein{ from{ opacity:0;} to{ opacity:1;} }
   .overlay.show{ display:flex; animation:fadein .3s ease both; }
   .panel{
     width:min(94vw,480px); max-height:88dvh; overflow:auto; border-radius:22px; padding:26px 26px 22px;
-    border:1px solid var(--gold-dim); background:linear-gradient(165deg,#07402a,#032417);
+    border:1px solid var(--gold-dim); background:linear-gradient(165deg,#2a0913 0%,#14050a 58%,#090407 100%);
     box-shadow:0 26px 60px rgba(0,0,0,.65), inset 0 1px 0 rgba(236,210,143,.25);
     text-align:center;
   }
@@ -286,12 +287,12 @@
   /* ===================== Sovereign lobby, shop, locker ===================== */
   :root{
     --lv-bg:#07050f; --lv-panel:rgba(18,13,36,.86); --lv-line:rgba(201,164,92,.38);
-    --lv-uv:#b47aff; --lv-mer:#cfd4e6; --lv-jade:#2ee6a8; --lv-ember:#ff7a18;
+    --lv-uv:#b47aff; --lv-mer:#cfd4e6; --lv-jade:#c82843; --lv-ember:#ff7a18;
     --coin:#f2c14e; --gem:#7fd8ff; --sigil:#d7a6ff;
   }
   body{ background: var(--room, 
       radial-gradient(ellipse 90% 62% at 50% 30%, rgba(255,238,196,.20), rgba(255,238,196,0) 55%),
-      radial-gradient(ellipse 120% 90% at 50% 42%, #0d6b45 0%, #084c31 46%, #04301f 78%, #021f14 100%)); }
+      radial-gradient(ellipse 120% 90% at 50% 42%, #560c1b 0%, #340711 46%, #180409 78%, #090306 100%)); }
   body.lobby-open{ overflow:hidden; }
   body.lobby-open #table{ visibility:hidden; display:none; }
   #hubLink{ font-size:10px !important; letter-spacing:.08em; }
@@ -440,7 +441,7 @@
   .item .acts{ display:flex; gap:6px; margin-top:auto; }
   .item .acts .btn{ flex:1; padding:0 8px; }
   .mini{ width:44px; aspect-ratio:5/7; border-radius:5px; position:relative; box-shadow:2px 4px 8px rgba(0,0,0,.5); }
-  .mini.face{ background:var(--cf,#fffdf4); color:var(--ci,#17211b); display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1; font-size:15px; border:1px solid rgba(201,164,92,.6); }
+  .mini.face{ background:var(--cf,#fffdf4); color:var(--ci:#141016); display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1; font-size:15px; border:1px solid rgba(201,164,92,.6); }
   .mini.face.r{ color:var(--cr,#b4232e); }
   .mini.face.sp{ color:var(--cs,#17211b); }
   .mini.back{ background:var(--bk); border:1px solid var(--be,rgba(236,210,143,.75)); }
@@ -479,7 +480,7 @@
   .topleft{ justify-self:start; display:flex; gap:8px; }
   #lastBtn{ position:absolute; right:10px; z-index:24; bottom:calc(var(--hand-h) + var(--safe-b) + 6px);
     min-height:36px; padding:0 12px; border-radius:18px; cursor:pointer; font-family:inherit; font-size:12px; letter-spacing:.12em;
-    border:1px solid var(--gold-dim); background:rgba(3,12,10,.62); color:var(--gold-bright); backdrop-filter:blur(4px); }
+    border:1px solid var(--gold-dim); background:rgba(18,6,11,.78); color:var(--gold-bright); backdrop-filter:blur(4px); }
   #lastBtn[disabled]{ opacity:.4; cursor:default; }
   #stakeTag{ position:absolute; left:50%; transform:translateX(-50%); z-index:9; max-width:94vw; overflow:hidden; text-overflow:ellipsis; top:47%; margin-top:calc(var(--tw) * 1.55);
     font-size:11px; letter-spacing:.2em; color:rgba(236,210,143,.55); pointer-events:none; white-space:nowrap; }
@@ -489,7 +490,7 @@
   .handcard.facedown::after{ content:""; position:absolute; inset:0; border-radius:8%/6%; border:1px solid var(--be,rgba(236,210,143,.75)); background:var(--bk,
       repeating-linear-gradient(45deg, rgba(201,164,92,.28) 0 1px, transparent 1px 7px),
       repeating-linear-gradient(-45deg, rgba(201,164,92,.28) 0 1px, transparent 1px 7px),
-      linear-gradient(150deg,#0a4a30,#052e1d)); box-shadow:5px 8px 14px rgba(0,0,0,.45); }
+      linear-gradient(150deg,#4d0a19,#190409)); box-shadow:5px 8px 14px rgba(0,0,0,.45); }
   .handcard.facedown::before{ content:var(--bg,"♠"); position:absolute; inset:0; z-index:2; display:grid; place-items:center; color:var(--bf,rgba(236,210,143,.9)); font-size:calc(var(--cw) * .34); }
   #menuOverlay .panel{ text-align:center; }
   #menuOverlay .mbtns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
@@ -506,21 +507,21 @@
   .back{ background:var(--bk,
       repeating-linear-gradient(45deg, rgba(201,164,92,.28) 0 1px, transparent 1px 7px),
       repeating-linear-gradient(-45deg, rgba(201,164,92,.28) 0 1px, transparent 1px 7px),
-      linear-gradient(150deg,#0a4a30,#052e1d)); border-color:var(--be,rgba(236,210,143,.75)); }
+      linear-gradient(150deg,#4d0a19,#190409)); border-color:var(--be,rgba(236,210,143,.75)); }
   .back::after{ content:var(--bg,"♠"); color:var(--bf,rgba(236,210,143,.85)); }
-  .card{ background:var(--cf, linear-gradient(155deg,#fffdf4 0%, var(--ivory) 55%, #eadfc4 100%)); color:var(--ci,#17211b); }
+  .card{ background:var(--cf, linear-gradient(155deg,#fffdf4 0%, var(--ivory) 55%, #eadfc4 100%)); color:var(--ci:#141016); }
   .card.red{ color:var(--cr,var(--red)); }
-  .card.sp{ color:var(--cs, var(--ci,#17211b)); }
+  .card.sp{ color:var(--cs, var(--ci:#141016)); }
   .card.di{ color:var(--cd, var(--cr,var(--red))); }
-  .card.ace-spades .pip{ color:var(--cs,#0a3524); }
+  .card.ace-spades .pip{ color:var(--cs,#141016); }
   .card .face{ border-color:var(--cfb,var(--gold)); background:var(--cface, radial-gradient(circle at 38% 30%, rgba(236,210,143,.35), rgba(236,210,143,.05) 70%)); }
 
   body.deck-uv{ --bk: radial-gradient(circle at 50% 50%, rgba(180,122,255,.45) 0 9%, transparent 10%), repeating-linear-gradient(60deg, rgba(180,122,255,.25) 0 1px, transparent 1px 8px), repeating-linear-gradient(-60deg, rgba(180,122,255,.25) 0 1px, transparent 1px 8px), linear-gradient(150deg,#2a1a55,#0c0722); --be:#c9b6ff; --bf:#e3ccff; --bg:"✦"; }
-  body.deck-sovereign{ --bk: radial-gradient(circle at 50% 50%, rgba(236,210,143,.30) 0 10%, transparent 11%), repeating-linear-gradient(45deg, rgba(201,164,92,.28) 0 1px, transparent 1px 7px), repeating-linear-gradient(-45deg, rgba(201,164,92,.28) 0 1px, transparent 1px 7px), linear-gradient(150deg,#0a4a30,#052e1d); }
+  body.deck-sovereign{ --bk: radial-gradient(circle at 50% 50%, rgba(236,210,143,.30) 0 10%, transparent 11%), repeating-linear-gradient(45deg, rgba(201,164,92,.28) 0 1px, transparent 1px 7px), repeating-linear-gradient(-45deg, rgba(201,164,92,.28) 0 1px, transparent 1px 7px), linear-gradient(150deg,#4d0a19,#190409); }
   body.deck-mercury{ --bk: linear-gradient(115deg,#f4f7fb 0%,#9aa6b8 22%,#eef2f7 40%,#6f7b8d 58%,#dfe5ee 78%,#8d99aa 100%); --be:#e9eef5; --bf:#2a3140; --bg:"◈";
     --cf:linear-gradient(155deg,#ffffff,#e9edf3 55%,#cfd6e0); --ci:#1d2430; --cs:#1d2430; --cr:#8e1b2a; --cd:#8e1b2a; --cfb:#8d99aa; --cface:radial-gradient(circle at 38% 30%, rgba(200,210,225,.7), rgba(200,210,225,.1) 70%); }
-  body.deck-jade{ --bk: radial-gradient(circle at 35% 30%, rgba(120,255,205,.35), transparent 45%), repeating-linear-gradient(45deg, rgba(46,230,168,.28) 0 2px, transparent 2px 9px), linear-gradient(150deg,#0f5a40,#04241a); --be:#7cf0c4; --bf:#b8ffe4; --bg:"❖";
-    --cf:linear-gradient(155deg,#fbfff9,#eef8ee 55%,#d8ecdc); --ci:#0d3b2a; --cs:#0d3b2a; --cr:#a3162b; --cd:#a3162b; --cfb:#2ee6a8; }
+  body.deck-jade{ --bk: radial-gradient(circle at 35% 30%, rgba(220,40,70,.42), transparent 45%), repeating-linear-gradient(45deg, rgba(201,164,92,.26) 0 2px, transparent 2px 9px), linear-gradient(150deg,#5c0d1e,#160409); --be:#e6c982; --bf:#f5d896; --bg:"❖";
+    --cf:linear-gradient(155deg,#fbf6eb,#f1e6d2 55%,#e4d4b7); --ci:#181018; --cs:#181018; --cr:#a8182a; --cd:#a8182a; --cfb:#c8a253; }
   body.deck-cayenne{ --bk: radial-gradient(ellipse at 50% 110%, rgba(255,122,24,.75), transparent 60%), repeating-linear-gradient(-45deg, rgba(255,170,90,.25) 0 2px, transparent 2px 8px), linear-gradient(160deg,#5a1408,#1c0503); --be:#ffb070; --bf:#ffd2a8; --bg:"🔥";
     --cf:linear-gradient(155deg,#fffaf3,#fbeede 55%,#f3dcc4); --ci:#3a1408; --cs:#3a1408; --cr:#c8321a; --cd:#c8321a; --cfb:#ff7a18; --cface:radial-gradient(circle at 38% 30%, rgba(255,170,90,.45), rgba(255,122,24,.06) 70%); }
   body.deck-gold{ --bk: radial-gradient(circle at 50% 50%, #3a2a08 0 16%, transparent 17%), repeating-conic-gradient(rgba(255,233,168,.22) 0 25%, transparent 0 50%) 0 0/10px 10px, linear-gradient(150deg,#8a6a1c,#3a2a08); --be:#ffe9a8; --bf:#ffe9a8; --bg:"♠";
@@ -534,23 +535,23 @@
   /* ---------- custom tables ---------- */
   body.tbl-sovereign{ --room:
       radial-gradient(ellipse 90% 62% at 50% 30%, rgba(255,238,196,.20), rgba(255,238,196,0) 55%),
-      radial-gradient(ellipse 120% 90% at 50% 42%, #0d6b45 0%, #084c31 46%, #04301f 78%, #021f14 100%); }
+      radial-gradient(ellipse 120% 90% at 50% 42%, #560c1b 0%, #340711 46%, #180409 78%, #090306 100%); }
   body.tbl-honeycomb{ --room:
       radial-gradient(ellipse 90% 62% at 50% 30%, rgba(190,240,255,.18), transparent 55%),
       repeating-linear-gradient(60deg, rgba(160,230,240,.07) 0 1px, transparent 1px 26px),
       repeating-linear-gradient(-60deg, rgba(160,230,240,.07) 0 1px, transparent 1px 26px),
       repeating-linear-gradient(0deg, rgba(160,230,240,.07) 0 1px, transparent 1px 26px),
-      radial-gradient(ellipse 120% 90% at 50% 42%, #155064 0%, #0c3244 46%, #071c2a 78%, #030b12 100%); }
+      radial-gradient(ellipse 120% 90% at 50% 42%, #4a0a16 0%, #2b060e 46%, #140409 78%, #090306 100%); }
   body.tbl-mercury{ --room:
       radial-gradient(ellipse 70% 40% at 50% 28%, rgba(255,255,255,.28), transparent 60%),
       repeating-linear-gradient(100deg, rgba(255,255,255,.05) 0 2px, transparent 2px 18px),
       radial-gradient(ellipse 120% 90% at 50% 42%, #6d7889 0%, #3d4654 46%, #1e242e 78%, #0b0e13 100%); }
   body.tbl-jade{ --room:
-      radial-gradient(ellipse 80% 50% at 50% 30%, rgba(120,255,205,.20), transparent 55%),
-      repeating-linear-gradient(60deg, rgba(46,230,168,.08) 0 1px, transparent 1px 24px),
-      repeating-linear-gradient(-60deg, rgba(46,230,168,.08) 0 1px, transparent 1px 24px),
-      repeating-linear-gradient(0deg, rgba(46,230,168,.08) 0 1px, transparent 1px 24px),
-      radial-gradient(ellipse 120% 90% at 50% 42%, #0f5e3f 0%, #0a3d2c 46%, #1a0d1a 80%, #0a050c 100%); }
+      radial-gradient(ellipse 80% 50% at 50% 30%, rgba(196,30,58,.24), transparent 55%),
+      repeating-linear-gradient(60deg, rgba(201,164,92,.07) 0 1px, transparent 1px 24px),
+      repeating-linear-gradient(-60deg, rgba(201,164,92,.07) 0 1px, transparent 1px 24px),
+      repeating-linear-gradient(0deg, rgba(201,164,92,.07) 0 1px, transparent 1px 24px),
+      radial-gradient(ellipse 120% 90% at 50% 42%, #5e0d1c 0%, #360711 46%, #18050b 80%, #090306 100%); }
   body.tbl-cayenne{ --room:
       radial-gradient(ellipse 80% 50% at 50% 100%, rgba(255,122,24,.35), transparent 60%),
       radial-gradient(ellipse 90% 62% at 50% 25%, rgba(255,200,140,.16), transparent 55%),
@@ -596,7 +597,7 @@
   .hubLink{ color:rgba(247,241,223,.7); text-decoration:none; font-size:11px; letter-spacing:.16em; border:1px solid rgba(201,164,92,.3); border-radius:14px; padding:5px 10px; white-space:nowrap; }
   .hubLink:hover{ color:var(--gold-bright); }
   #onboard{ position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; padding:18px;
-    background:radial-gradient(ellipse 80% 50% at 50% -10%, rgba(180,122,255,.28), transparent 60%), linear-gradient(180deg,#0b0718,#030207); }
+    background:linear-gradient(180deg, rgba(14,4,9,.72), rgba(7,3,6,.90)), url("assets/taylor-vanhelsing-thorn-castle.webp") center/cover no-repeat; }
   #onboard.show{ display:flex; }
   #onboard .panel{ text-align:center; }
   .crests{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:10px 0; }
@@ -638,19 +639,19 @@
   body:not(.lobby-open)[class*="bg-"] #table::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; }
   body:not(.lobby-open).bg-midnight{ box-shadow: inset 0 0 220px rgba(20,40,110,.55); }
   body:not(.lobby-open).bg-ember{ box-shadow: inset 0 0 220px rgba(255,110,30,.35); }
-  body:not(.lobby-open).bg-jade{ box-shadow: inset 0 0 220px rgba(46,230,168,.30); }
-  body:not(.lobby-open).bg-aurora{ box-shadow: inset 0 0 220px rgba(90,255,200,.28); }
+  body:not(.lobby-open).bg-jade{ box-shadow: inset 0 0 220px rgba(176,24,48,.36); }
+  body:not(.lobby-open).bg-aurora{ box-shadow: inset 0 0 220px rgba(160,30,68,.34); }
   body:not(.lobby-open).bg-cosmos{ box-shadow: inset 0 0 220px rgba(150,90,255,.35); }
   body.lobby-open.bg-midnight #lobby{ background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(60,90,200,.3), transparent 60%), linear-gradient(180deg,#070b1c,#02030a); }
   body.lobby-open.bg-ember #lobby{ background: radial-gradient(ellipse 80% 50% at 50% 110%, rgba(255,122,24,.3), transparent 60%), linear-gradient(180deg,#1a0a06,#070302); }
-  body.lobby-open.bg-jade #lobby{ background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(46,230,168,.25), transparent 60%), linear-gradient(180deg,#04140f,#010806); }
-  body.lobby-open.bg-aurora #lobby{ background: linear-gradient(160deg, rgba(60,255,190,.18), transparent 40%), linear-gradient(200deg, rgba(170,90,255,.22), transparent 50%), linear-gradient(180deg,#06121a,#02060a); }
+  body.lobby-open.bg-jade #lobby{ background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(176,24,48,.28), transparent 60%), linear-gradient(180deg,#16060b,#060205); }
+  body.lobby-open.bg-aurora #lobby{ background: linear-gradient(160deg, rgba(180,28,58,.24), transparent 40%), linear-gradient(200deg, rgba(120,24,60,.24), transparent 50%), linear-gradient(180deg,#14060c,#060205); }
   body.lobby-open.bg-cosmos #lobby{ background: radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 60%, #fff, transparent), radial-gradient(1.5px 1.5px at 45% 80%, #ffe9a8, transparent), radial-gradient(ellipse 70% 40% at 60% 20%, rgba(150,90,255,.3), transparent 60%), linear-gradient(180deg,#060418,#01010a); }
   .bgpv.bg-midnight, .pv.bg-midnight{ background:linear-gradient(180deg,#0a1433,#02030a); }
   .pv.bg-sovereign{ background:linear-gradient(180deg,#1a1033,#030207); }
   .pv.bg-ember{ background:radial-gradient(ellipse at 50% 100%, #ff7a18, #1a0a06 70%); }
-  .pv.bg-jade{ background:radial-gradient(ellipse at 50% 30%, #1f7a5a, #010806 75%); }
-  .pv.bg-aurora{ background:linear-gradient(160deg,#3cffbe55,#aa5aff55), #06121a; }
+  .pv.bg-jade{ background:radial-gradient(ellipse at 50% 30%, #6b1024, #090306 75%); }
+  .pv.bg-aurora{ background:linear-gradient(160deg,#a81b3655,#5e123055), #0d050a; }
   .pv.bg-cosmos{ background:radial-gradient(1.5px 1.5px at 30% 40%, #fff, transparent), radial-gradient(ellipse at 60% 30%, #965aff88, transparent 60%), #060418; }
   body.tbl-eclipse{ --room:#0a0612; }
   body.tbl-eclipse .table{ background:radial-gradient(ellipse at 50% 40%, #3a1d5c 0%, #120a1e 55%, #050309 100%); box-shadow: inset 0 0 60px rgba(190,120,255,.45), 0 0 44px rgba(255,79,163,.3); }
@@ -669,15 +670,15 @@
   .deck-astral .mini.back, body.deck-astral .card.back, body.deck-astral .back{ background-color:#12030c; background-image:radial-gradient(circle at 50% 50%, #ff4fa3 0 6%, #7a1030 7% 20%, transparent 21%), radial-gradient(circle at 50% 50%, transparent 30%, #f2c14e55 31% 32%, transparent 33%), linear-gradient(160deg,#2a0614,#050207); }
   body.deckart .card.back, body.deckart .back, body.deckart .mini.back{ background-image:var(--deckArt) !important; background-size:cover !important; background-position:center !important; }
   .pv.bg-chateau{ background:linear-gradient(180deg,#3a0c1a,#12040a); box-shadow:inset 0 -30px 40px rgba(255,120,60,.25); }
-  .pv.bg-apothecary{ background:radial-gradient(circle at 30% 60%, #4fd18b55, transparent 40%), linear-gradient(180deg,#14261c,#050a08); }
+  .pv.bg-apothecary{ background:radial-gradient(circle at 30% 60%, #b81d3655, transparent 40%), linear-gradient(180deg,#230a12,#050a08); }
   .pv.bg-parlor{ background:radial-gradient(ellipse at 50% 80%, #7a1030, #1a0610 70%); }
   .pv.bg-bloodmoon{ background:radial-gradient(circle at 50% 35%, #d1183a 0 16%, #5a0a1c 17% 30%, #0a0206 60%); }
   body.lobby-open.bg-chateau #lobby{ background:radial-gradient(ellipse 70% 40% at 50% 100%, rgba(255,120,60,.28), transparent 60%), linear-gradient(180deg,#2a0a14,#070204); }
-  body.lobby-open.bg-apothecary #lobby{ background:radial-gradient(ellipse 60% 40% at 30% 20%, rgba(79,209,139,.2), transparent 60%), linear-gradient(180deg,#0e1c16,#020605); }
+  body.lobby-open.bg-apothecary #lobby{ background:radial-gradient(ellipse 60% 40% at 30% 20%, rgba(184,29,54,.2), transparent 60%), linear-gradient(180deg,#16070c,#020605); }
   body.lobby-open.bg-parlor #lobby{ background:radial-gradient(ellipse 80% 50% at 50% 90%, rgba(150,20,50,.4), transparent 60%), linear-gradient(180deg,#1e0710,#050104); }
   body.lobby-open.bg-bloodmoon #lobby{ background:radial-gradient(circle at 50% 8%, rgba(209,24,58,.55) 0 8%, transparent 22%), linear-gradient(180deg,#1a050c,#030102); }
   body:not(.lobby-open).bg-chateau{ box-shadow: inset 0 0 220px rgba(255,120,60,.3); }
-  body:not(.lobby-open).bg-apothecary{ box-shadow: inset 0 0 220px rgba(79,209,139,.25); }
+  body:not(.lobby-open).bg-apothecary{ box-shadow: inset 0 0 220px rgba(176,24,52,.32); }
   body:not(.lobby-open).bg-parlor{ box-shadow: inset 0 0 220px rgba(170,20,60,.4); }
   body:not(.lobby-open).bg-bloodmoon{ box-shadow: inset 0 0 240px rgba(209,24,58,.45); }
   body.bgart #lobby{ background-image:linear-gradient(rgba(5,2,10,.55), rgba(5,2,10,.75)), var(--bgArt) !important; background-size:cover !important; background-position:center !important; }
@@ -693,7 +694,7 @@
   .item.dim{ opacity:.6; }
   .profpet{ display:inline-flex; align-items:center; margin-left:6px; }
   .profpet .petfig{ width:40px; height:40px; }
-  #handwrap{ position:relative; }
+  /* #handwrap stays position:absolute; bottom:0 */
   #seatPet{ position:absolute; right:6px; top:-78px; width:58px; height:58px; z-index:72; pointer-events:none; }
   #seatPet .petburst{ position:absolute; left:50%; bottom:100%; transform:translateX(-50%) scale(.6); white-space:nowrap; padding:3px 9px; border-radius:999px; background:rgba(20,6,16,.92); border:1px solid var(--gold); color:var(--gold-bright); font-size:12px; opacity:0; }
   #seatPet.cele .petburst{ animation:petburst 1.4s ease-out both; }
@@ -760,8 +761,184 @@
   .deck-igris .mini.back, body.deck-igris .card.back, body.deck-igris .back, .deck-obsidianknight .mini.back, body.deck-obsidianknight .card.back, body.deck-obsidianknight .back{ background-color:#0c0408; background-image:radial-gradient(circle at 50% 30%, #b3122a88, transparent 45%), linear-gradient(160deg,#2a0810,#050204); }
   .pv.bg-thorn-castle{ background:radial-gradient(circle at 50% 30%, #b3122a 0 18%, #2a0810 40%, #050204 80%); }
   body.lobby-open.bg-thorn-castle #lobby{ background:radial-gradient(circle at 50% 10%, rgba(179,18,42,.5) 0 10%, transparent 30%), linear-gradient(180deg,#16060c,#030102); }
+
+  /* ========== VAN HELSING / UNDERWORLD GOTHIC COHESIVE OVERHAUL ========== */
+  :root{
+    --gold:#c8a253; --gold-bright:#ecd28f; --gold-dim:rgba(200,162,83,.48);
+    --crimson:#8a1529; --crimson-bright:#c8243f; --crimson-deep:#3b0812;
+    --obsidian:#09060a; --obsidian-2:#140910; --ivory:#f5ecda; --ink:#141016; --red:#a8182a;
+    --cw:clamp(54px, min(15.2vw, 12.2dvh), 84px);
+    --tw:clamp(46px, min(12.2vw, 10.2dvh), 68px);
+    --hand-h:calc(var(--cw) * 1.42 + 22px);
+  }
+  html, body{ max-width:100vw; overflow:hidden; background-color:#09060a; font-family:"Cinzel", Georgia, serif; }
+  #table{
+    position:relative; width:100%; max-width:1180px; height:100dvh; margin:0 auto; overflow:hidden;
+  }
+  /* Rich crimson velvet felt oval framed by dark gothic castle backdrop */
+  .oval{
+    left:10px; right:10px; top:54px; bottom:calc(var(--hand-h) + var(--safe-b) - 4px);
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 35%, rgba(168,24,48,.22), transparent 60%),
+      radial-gradient(ellipse 100% 90% at 50% 50%, rgba(74,10,22,.82) 0%, rgba(36,6,13,.88) 62%, rgba(12,4,8,.92) 100%);
+    border:1px solid rgba(200,162,83,.55);
+    box-shadow:inset 0 0 0 5px rgba(200,162,83,.08), inset 0 0 80px rgba(0,0,0,.65), 0 0 40px rgba(0,0,0,.7);
+  }
+  body.bgart:not(.lobby-open){
+    background-image:linear-gradient(180deg, rgba(12,4,8,.52), rgba(16,4,10,.64)), var(--bgArt) !important;
+    background-size:cover !important; background-position:center !important;
+  }
+  body.bgart #lobby{
+    background-image:linear-gradient(180deg, rgba(12,4,8,.74), rgba(8,3,6,.88)), var(--bgArt) !important;
+    background-size:cover !important; background-position:center !important;
+  }
+  /* Cohesive obsidian-crimson glass across lobby, cards, nav, modals */
+  #lobby{ background:radial-gradient(ellipse 85% 45% at 50% -8%, rgba(152,20,44,.28), transparent 60%), linear-gradient(180deg,#12060b,#070306); }
+  #lobby::before{ opacity:.18; filter:hue-rotate(95deg) saturate(.7); }
+  .lhead{ background:linear-gradient(180deg, rgba(14,5,9,.94), rgba(14,5,9,.78)); border-bottom:1px solid rgba(200,162,83,.28); }
+  .lnav{ background:linear-gradient(180deg, rgba(14,5,9,.90), rgba(8,3,6,.98)); border-top:1px solid rgba(200,162,83,.28); }
+  .lnav button.on{ color:var(--gold-bright); background:linear-gradient(180deg, rgba(138,21,41,.38), rgba(45,7,15,.42)); border-color:rgba(200,162,83,.45); }
+  .cardbox, .sec, .hero, .item, .packcard, .qrow, .srow, .tcard, .lrow{
+    background:linear-gradient(165deg, rgba(28,9,16,.86), rgba(12,5,9,.90)) !important;
+    border-color:rgba(200,162,83,.28) !important;
+    box-shadow:0 10px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(236,210,143,.10);
+  }
+  .quickbar, .friendcard{ border-color:rgba(200,162,83,.48) !important; }
+  .banner-ev{
+    border:1px solid rgba(184,29,54,.55) !important;
+    background:linear-gradient(125deg, rgba(112,15,34,.42), rgba(18,6,11,.90)) !important;
+  }
+  .banner-ev b{ color:var(--gold-bright) !important; }
+  .wchip{ background:rgba(18,6,11,.82); border-color:rgba(200,162,83,.34); }
+  .wchip.xp i{ color:#e88296; }
+  .btn{ border-color:rgba(200,162,83,.40); background:linear-gradient(165deg, rgba(46,12,22,.82), rgba(18,6,11,.90)); }
+  .btn.uv{ border-color:rgba(184,29,54,.65); background:rgba(138,21,41,.28); color:var(--ivory); }
+  .btn.primary, .bigbtn{
+    color:#1c0c04; border-color:var(--gold-bright);
+    background:linear-gradient(165deg, #f3dfa6 0%, #c8a253 58%, #9e782b 100%);
+    box-shadow:0 8px 22px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.55);
+    font-weight:600;
+  }
+  .tile{ background:rgba(24,8,14,.78); border-color:rgba(200,162,83,.26); }
+  .tile.on{ border-color:var(--gold-bright); background:rgba(122,19,38,.36); box-shadow:0 0 0 1px rgba(236,210,143,.5), 0 0 18px rgba(184,29,54,.35); }
+  .tile .av{ background:radial-gradient(circle at 35% 30%, #4a0e1d, #0f0509); }
+  .panel{
+    border:1px solid rgba(200,162,83,.52);
+    background:linear-gradient(165deg, #240811 0%, #12050a 60%, #090306 100%);
+    box-shadow:0 26px 64px rgba(0,0,0,.78), inset 0 1px 0 rgba(236,210,143,.22);
+  }
+  /* Gothic card backs for BOTH opponent backs and facedown Blind Nil player hand */
+  body.deck-vampire .handcard.facedown::after, body.deck-vampire .back{
+    background-image:url("assets/back-vampire.webp") !important; background-size:cover !important; background-position:center !important;
+  }
+  body.deck-coven .handcard.facedown::after, body.deck-coven .back{
+    background-image:url("assets/back-coven.webp") !important; background-size:cover !important; background-position:center !important;
+  }
+  body.deck-grimoire .handcard.facedown::after, body.deck-grimoire .back{
+    background-image:url("assets/back-grimoire.webp") !important; background-size:cover !important; background-position:center !important;
+  }
+  body.deck-astral .handcard.facedown::after, body.deck-astral .back{
+    background-image:url("assets/back-astral-mythic.webp") !important; background-size:cover !important; background-position:center !important;
+  }
+  body.deck-vampire .handcard.facedown::before, body.deck-coven .handcard.facedown::before,
+  body.deck-grimoire .handcard.facedown::before, body.deck-astral .handcard.facedown::before,
+  body.deck-vampire .back::after, body.deck-coven .back::after,
+  body.deck-grimoire .back::after, body.deck-astral .back::after{ content:"" !important; }
+
+  /* Crisp gothic playing card faces */
+  .card{
+    background:linear-gradient(155deg, #fffdf7 0%, #f5ecda 58%, #e5d5b7 100%);
+    box-shadow:inset 0 0 0 1px rgba(120,88,36,.38), 3px 6px 14px rgba(0,0,0,.55);
+    color:#141016;
+  }
+  .card.red{ color:#a8182a; }
+  .card .corner .r{ font-weight:700; }
+  .handcard.playable .card{
+    box-shadow:inset 0 0 0 1.5px rgba(236,210,143,.92), 0 0 16px rgba(196,28,58,.48), 4px 8px 16px rgba(0,0,0,.6);
+  }
+  .handcard.selected .card{
+    box-shadow:inset 0 0 0 2px var(--gold-bright), 0 0 26px rgba(236,210,143,.85), 6px 14px 22px rgba(0,0,0,.65);
+  }
+
+  /* LOCKED BOTTOM-CENTER PLAYER HAND */
+  #handwrap{
+    position:absolute !important; left:0 !important; right:0 !important; bottom:0 !important; top:auto !important;
+    z-index:25; height:calc(var(--hand-h) + var(--safe-b)); pointer-events:none;
+  }
+  #hand{
+    position:relative; width:100%; max-width:900px; height:100%; margin:0 auto; overflow:visible;
+  }
+  #yourplate{
+    position:absolute; left:50%; transform:translateX(-50%); top:-34px; z-index:70; pointer-events:auto;
+  }
+  #seatPet{ position:absolute; right:12px; top:-58px; width:48px; height:48px; z-index:72; pointer-events:none; }
+
+  /* Clean mobile portrait table geometry (390x844) */
+  @media (max-width: 520px) and (orientation: portrait){
+    #topbar{ padding:max(env(safe-area-inset-top,0px),8px) 8px 0; gap:4px; }
+    .topleft, .topright{ display:flex; gap:5px; }
+    .iconbtn{ width:34px; height:34px; min-height:34px; font-size:13px; }
+    #scorepill{ padding:5px 10px 4px; }
+    #scorepill .main{ font-size:14px; letter-spacing:.1em; }
+    #scorepill .main b{ font-size:18px; }
+    #scorepill .sub{ font-size:11px; }
+    #seat2{ top:calc(max(env(safe-area-inset-top,0px),8px) + 56px); }
+    #backs2{ width:136px; height:34px; }
+    #seat1{ left:6px; top:43%; }
+    #seat3{ right:6px; top:43%; }
+    #backs1, #backs3{ width:32px; height:104px; }
+    .back{ width:22px; }
+    .plate{ min-width:68px; max-width:108px; padding:4px 8px 3px; }
+    .plate .name{ font-size:9px; letter-spacing:.14em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .plate .bidline{ font-size:13px; min-height:16px; }
+    #status{ top:calc(max(env(safe-area-inset-top,0px),8px) + 146px); font-size:16px; }
+    #trick{ top:45%; }
+    #stakeTag{ top:45%; margin-top:calc(var(--tw) * 1.48); font-size:10px; letter-spacing:.14em; }
+    #potTag{ top:45%; margin-top:calc(var(--tw) * 1.48 + 16px); font-size:10px; }
+    #bidpanel{ bottom:calc(var(--hand-h) + var(--safe-b) + 38px); width:min(92vw, 360px); padding:12px 12px 14px; }
+    #lastBtn{ right:8px; bottom:calc(var(--hand-h) + var(--safe-b) + 6px); font-size:10px; min-height:30px; padding:0 9px; }
+  }
+
+  /* Clean mobile landscape table geometry (844x390) */
+  @media (orientation: landscape) and (max-height: 520px){
+    :root{ --cw:clamp(40px, 16.5dvh, 58px); --tw:clamp(36px, 14dvh, 48px); --hand-h:calc(var(--cw) * 1.42 + 12px); }
+    #topbar{ padding:max(env(safe-area-inset-top,0px),4px) 10px 0; }
+    .iconbtn{ width:32px; height:32px; min-height:32px; }
+    #scorepill{ padding:3px 10px; }
+    #scorepill .main{ font-size:13px; }
+    #scorepill .main b{ font-size:16px; }
+    #scorepill .sub{ font-size:10px; }
+    .oval{ top:40px; bottom:calc(var(--hand-h) + var(--safe-b) - 4px); }
+    #seat2{ top:44px; flex-direction:row; gap:8px; }
+    #backs2{ width:110px; height:28px; }
+    #seat1{ left:max(env(safe-area-inset-left,0px),10px); top:42%; }
+    #seat3{ right:max(env(safe-area-inset-right,0px),10px); top:42%; }
+    #backs1, #backs3{ width:30px; height:64px; }
+    .back{ width:20px; }
+    #status{ top:82px; font-size:13px; }
+    #trick{ top:44%; }
+    #stakeTag{ top:44%; margin-top:calc(var(--tw) * 1.35); font-size:9px; }
+    #potTag{ top:44%; margin-top:calc(var(--tw) * 1.35 + 13px); font-size:9px; }
+    #yourplate{ top:-26px; padding:2px 10px; }
+    #seatPet{ width:36px; height:36px; top:-42px; right:10px; }
+    #bidpanel{ bottom:calc(var(--hand-h) + var(--safe-b) + 12px); padding:8px 12px 10px; max-height:calc(100dvh - var(--hand-h) - 52px); width:min(76vw, 480px); }
+  }
+
+
+  /* Micro-polish: zero plate overlap, cohesive obsidian-crimson inputs & shop previews */
+  input[type="text"], input[type="search"], select{
+    background:rgba(18,6,11,.92) !important; border-color:rgba(200,162,83,.45) !important; color:var(--ivory) !important;
+  }
+  .pv{ background:linear-gradient(165deg, #280a14, #0c0408) !important; border-color:rgba(200,162,83,.25) !important; }
+  .seat{ gap:8px; }
+  #yourplate{ top:-46px !important; }
+  @media (orientation: landscape) and (max-height: 520px){
+    #yourplate{ top:-40px !important; }
+    #backs1, #backs3{ height:74px; }
+  }
+
 </style>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spades"><meta name="theme-color" content="#071a12"></head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spades"><meta name="theme-color" content="#1a070d"></head>
 <body>
 <main id="table" aria-label="Spades table">
   <div class="oval"></div>
@@ -968,14 +1145,13 @@ function shuffledDeck(){
   return deck;
 }
 function sortHand(hand){
-  var order = {D:0, C:1, H:2, S:3};   // diamonds, clubs, hearts, spades — spades on the right
+  var order = {C:0, D:1, H:2, S:3};   // clubs, diamonds, hearts, spades — spades on the far right
   hand.sort(function(a,b){
     var d = order[a.suit] - order[b.suit];
     if (d) return d;
     var ja = a.rank >= 15, jb = b.rank >= 15;
     if (ja !== jb) return ja ? 1 : -1;          // jokers sit at the very right end
-    if (ja && jb) return a.rank - b.rank;        // Little Joker, then Big Joker at the far right
-    return b.rank - a.rank;
+    return a.rank - b.rank;                      // low -> high left-to-right
   });
   return hand;
 }
@@ -1777,9 +1953,11 @@ function renderSeats(){
         b.style.top = (Math.abs(off) * 1.1) + "px";
         b.style.transform = "rotate(" + (off * 2.6) + "deg)";
       } else {
-        b.style.top = "calc(50% + " + (off * 9.5 - 19) + "px)";
-        b.style.left = "8px";
-        b.style.transform = "rotate(" + ((d === 1 ? 90 : -90) + off * 2.2) + "deg)";
+        var bh = box.clientHeight || 110;
+        var vstep = n > 1 ? Math.min(8.5, Math.max(3.5, (bh - 30) / (n - 1))) : 0;
+        b.style.top = "calc(50% + " + (off * vstep - 14).toFixed(1) + "px)";
+        b.style.left = "6px";
+        b.style.transform = "rotate(" + ((d === 1 ? 90 : -90) + off * 1.6).toFixed(1) + "deg)";
       }
       b.style.zIndex = i;
       box.appendChild(b);
@@ -1798,13 +1976,24 @@ function renderHand(){
   var myTurn = G.phase === "playing" && G.turn === ME && (!guest || NET.guestTurnOk !== false);
   var legalIds = {};
   if (myTurn) legalMoves(hand, G.trick, G.spadesBroken).forEach(function(c){ legalIds[c.id] = true; });
+  var vw = Math.min(window.innerWidth || 390, 900);
+  var vh = window.innerHeight || 844;
+  var isShort = vh <= 520;
+  var cs = getComputedStyle(document.documentElement);
+  var cwPx = parseFloat(getComputedStyle(box).getPropertyValue("--cw")) || (isShort ? Math.max(40, Math.min(58, vh * 0.16)) : Math.max(54, Math.min(82, vw * 0.155)));
+  var pad = vw <= 460 ? 16 : 36;
+  var avail = Math.max(180, vw - pad - cwPx);
+  var maxStep = isShort ? 44 : (vw <= 460 ? 34 : 52);
+  var stepPx = n > 1 ? Math.min(maxStep, avail / (n - 1)) : 0;
+  var rotFactor = vw <= 460 ? 0.95 : (isShort ? 1.0 : 1.35);
+  var arcFactor = vw <= 460 ? 0.55 : (isShort ? 0.45 : 0.95);
   hand.forEach(function(card, i){
     var off = i - (n - 1) / 2;
     var btn = document.createElement("button");
     btn.className = "handcard" + (dealAnimation ? " dealt" : "") + (G.blindPending ? " facedown" : "");
-    btn.style.setProperty("--x", "calc(var(--step) * " + off + ")");
-    btn.style.setProperty("--y", (Math.pow(Math.abs(off), 1.55) * 1.35) + "px");
-    btn.style.setProperty("--r", (off * 1.8) + "deg");
+    btn.style.setProperty("--x", (off * stepPx).toFixed(2) + "px");
+    btn.style.setProperty("--y", (Math.pow(Math.abs(off), 1.45) * arcFactor).toFixed(2) + "px");
+    btn.style.setProperty("--r", (off * rotFactor).toFixed(2) + "deg");
     btn.style.setProperty("--i", i);
     btn.style.zIndex = selectedId === card.id ? 60 : 10 + i;
     btn.setAttribute("aria-label", G.blindPending ? "Face-down card" : cardName(card));
@@ -1818,6 +2007,7 @@ function renderHand(){
   });
   dealAnimation = false;
 }
+window.addEventListener("resize", function(){ if (typeof G !== "undefined" && G.hands && G.hands[ME] && G.hands[ME].length) renderHand(); });
 
 var FROM = {0:["0px","34dvh","0deg"], 1:["-40vw","0px","-14deg"], 2:["0px","-30dvh","0deg"], 3:["40vw","0px","14deg"]};
 var TILT = {0:"-2deg", 1:"5deg", 2:"2deg", 3:"-5deg"};
@@ -2245,10 +2435,10 @@ var LS_KEY = "sovereignTable.profile.v2";
 var SAVE_KEY = "sovereignTable.match.v2";
 
 var STAKES = [
-  {id:"g100",   name:"100 Game",          short:"100",     game:100,    buyIn:20,    xpMult:1,    skin:"#1d4a3a,#07140e"},
+  {id:"g100",   name:"100 Game",          short:"100",     game:100,    buyIn:20,    xpMult:1,    skin:"#4a0c1a,#140509"},
   {id:"g500",   name:"500 Game",          short:"500",     game:500,    buyIn:100,   xpMult:1.25, skin:"#155064,#030b12"},
   {id:"g1000",  name:"1,000 Game",        short:"1,000",   game:1000,   buyIn:200,   xpMult:1.5,  skin:"#3d4654,#0b0e13"},
-  {id:"g5000",  name:"5,000 Game",        short:"5,000",   game:5000,   buyIn:1000,  xpMult:2,    skin:"#0f5e3f,#0a050c"},
+  {id:"g5000",  name:"5,000 Game",        short:"5,000",   game:5000,   buyIn:1000,  xpMult:2,    skin:"#631022,#0a050c"},
   {id:"g10000", name:"10,000 Game",       short:"10,000",  game:10000,  buyIn:2000,  xpMult:2.5,  skin:"#7a2a12,#120302"},
   {id:"g50000", name:"50,000 Game",       short:"50,000",  game:50000,  buyIn:10000, xpMult:3,    skin:"#5b4d8a,#08051a"},
   {id:"sov",    name:"100,000 Elder Court", short:"100,000", game:100000, buyIn:20000, xpMult:4,    skin:"#1d2a66,#02030c"}
@@ -2278,15 +2468,15 @@ var TABLE_NAMES = ["Thorn Castle","Bloodmoon Crypt","Coven Spire","Obsidian Cove
 var RIVALS = ["of Thorn Castle","the Nightborn","of Bloodmoon Crypt","the Patient","of the Coven Spire","the Exact","of Obsidian Steps","the Watcher","of Elder Court","the Undying"];
 
 var RARITY = ["Common","Uncommon","Rare","Epic","Legendary","Mythic"];
-var RARCOL = ["#cfd4e6","#6fdc6f","#3aa0ff","#b47aff","#f2c14e","#ff4fa3"];
+var RARCOL = ["#cfd4e6","#d8a27c","#8fb8e8","#c882ff","#e6c982","#e8294a"];
 var CURNAME = {coins:"coins", gems:"gems", sigils:"sigils", xp:"XP"};
 
 /* shop catalog — Taylor's Sovereign Table catalog, prices in play currency */
 var ITEMS = [
   {id:"table-default", name:"Thorn Castle Table", cat:"table", rarity:2, price:0, cur:"coins", desc:"Blue-teal honeycomb oval."},
-  {id:"table-sovereign", name:"Crimson Throne Felt", cat:"table", rarity:2, price:0, cur:"coins", desc:"Deep green felt, gold ring, lit from above."},
+  {id:"table-sovereign", name:"Crimson Throne Felt", cat:"table", rarity:2, price:0, cur:"coins", desc:"Blood-crimson velvet, antique gold ring, lit from above."},
   {id:"table-mercury", name:"Silver Moon Felt", cat:"table", rarity:2, price:7500, cur:"coins", desc:"Poured-mercury table skin."},
-  {id:"table-jade", name:"Bloodstone Coven Felt", cat:"table", rarity:3, price:20000, cur:"coins", desc:"Blood-jade honeycomb oval felt."},
+  {id:"table-jade", name:"Bloodstone Coven Felt", cat:"table", rarity:3, price:20000, cur:"coins", desc:"Bloodstone crimson lattice oval felt."},
   {id:"table-cayenne", name:"Hellfire Coven Felt", cat:"table", rarity:4, price:45000, cur:"coins", desc:"Ember-lit cayenne felt."},
   {id:"table-snow", name:"Selene Moon Felt", cat:"table", rarity:5, price:90000, cur:"coins", desc:"Pearl ultraviolet sovereign felt."},
   {id:"table-royal", name:"Vampire Court Velvet", cat:"table", rarity:4, price:30000, cur:"coins", desc:"Royal crimson velvet with gold edge."},
@@ -2304,7 +2494,7 @@ var ITEMS = [
   {id:"back-face-accent", name:"Veteran Night Accent Back", cat:"cardback", rarity:3, price:2000, cur:"xp", desc:"Card back with veteran face accent, bought with XP."},
 
   {id:"frame-uv", name:"Witchlight Frame", cat:"frame", rarity:2, price:0, cur:"coins", desc:"Starter frame."},
-  {id:"frame-jade", name:"Bloodstone Frame", cat:"frame", rarity:0, price:2500, cur:"coins", desc:"Jade avatar frame."},
+  {id:"frame-jade", name:"Bloodstone Frame", cat:"frame", rarity:0, price:2500, cur:"coins", desc:"Bloodstone gothic avatar frame."},
   {id:"frame-ember", name:"Hellfire Frame", cat:"frame", rarity:2, price:7500, cur:"coins", desc:"Ember avatar frame."},
   {id:"frame-mercury", name:"Silver Frame", cat:"frame", rarity:3, price:120, cur:"gems", desc:"Silver avatar frame."},
   {id:"frame-xp", name:"Elder Court Frame", cat:"frame", rarity:5, price:8000, cur:"xp", desc:"Spend experience points on this frame."},
@@ -2370,8 +2560,8 @@ function defaultProfile(){
   return {
     v:2, username:"", display:"", title:"", created:Date.now(), starterClaimed:false,
     coins:0, gems:250, sigils:10, xpBank:0, xpLife:0,
-    owned:{"table-default":1,"table-sovereign":1,"back-sovereign":1,"back-default":1,"frame-uv":1,"banner-void":1,"emote-royal":1},
-    equip:{table:"table-default", deck:"back-default", frame:"frame-uv", banner:"banner-void", emote:"emote-royal", title:""},
+    owned:{"table-default":1,"table-sovereign":1,"back-sovereign":1,"back-default":1,"back-vampire":1,"back-coven":1,"bg-thorn-castle":1,"bg-bloodmoon":1,"bg-parlor":1,"bg-chateau":1,"frame-uv":1,"banner-void":1,"emote-royal":1},
+    equip:{table:"table-sovereign", deck:"back-vampire", background:"bg-thorn-castle", frame:"frame-uv", banner:"banner-void", emote:"emote-royal", title:""},
     playAs:"snow", partner:"snow", diff:1, stake:"g500",
     settings:{sound:true, fast:false, motion:true, oneTap:false, haptics:true},
     daily:{last:"", streak:0}, refill:"",
@@ -2959,7 +3149,7 @@ function viewSeason(){
 function viewProfile(){
   var st = P.stats;
   var h = '<div class="hero"><h2>PROFILE</h2><p>Your profile, bankroll, inventory, and history are saved on this device.</p></div>';
-  h += '<div class="cardbox"><div class="row"><span class="av" style="width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;border:3px solid ' + ({"frame-uv":"#b47aff","frame-jade":"#2ee6a8","frame-ember":"#ff7a18","frame-mercury":"#cfd4e6","frame-xp":"#f2c14e","frame-snow-palette":"#e3ccff"}[P.equip.frame] || "#b47aff") + '"' + avatarStyle() + '">' + avatarGlyph() + '</span><span class="profpet">' + (petSlotUnlocked() && P.equip.pet ? petFigure(P.equip.pet) : '<span class="lvbadge sm">' + (petSlotUnlocked() ? "NO PET" : "PET · LV 5") + '</span>') + '</span>' +
+  h += '<div class="cardbox"><div class="row"><span class="av" style="width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;border:3px solid ' + ({"frame-uv":"#b47aff","frame-jade":"#c82843","frame-ember":"#ff7a18","frame-mercury":"#cfd4e6","frame-xp":"#f2c14e","frame-snow-palette":"#e3ccff"}[P.equip.frame] || "#b47aff") + '"' + avatarStyle() + '">' + avatarGlyph() + '</span><span class="profpet">' + (petSlotUnlocked() && P.equip.pet ? petFigure(P.equip.pet) : '<span class="lvbadge sm">' + (petSlotUnlocked() ? "NO PET" : "PET · LV 5") + '</span>') + '</span>' +
     '<div style="flex:1"><b class="gold" style="font-size:18px">' + (P.username ? "@" + esc(P.username) : "Guest") + '</b><div class="muted">Level ' + level() + ' · ' + (P.xpLife % 1000) + ' / 1,000 XP to level ' + (level()+1) + ' — XP also spends in the shop.</div></div></div>';
   h += '<div class="row" style="margin-top:10px"><label class="muted" for="uname">USERNAME</label><input type="text" id="uname" maxlength="16" value="' + esc(P.username) + '" placeholder="3–16 letters, numbers, _"><button class="btn small primary" data-act="saveName">SAVE</button></div></div>';
 
@@ -3929,7 +4119,7 @@ function guestHandCard(card, btn){
 /* ======================= ONBOARDING · CHARACTER ACCOUNTS ======================= */
 var ACCTS_KEY = "sovereignTable.accounts.v1";
 var ALLOW_KEY = "sovereignTable.allowed.v1";
-var CRESTS = ["♠","❄","♛","◉","🐉","⚒","⚔","🌙"];
+var CRESTS = ["♠","🦇","♛","⚜","🩸","⚒","⚔","🌙"];
 var obCrest = "♠";
 
 function accounts(){ try{ return JSON.parse(localStorage.getItem(ACCTS_KEY) || "{}"); }catch(e){ return {}; } }
@@ -4219,7 +4409,7 @@ function artOverlay(slug){ artProbe(slug); return '<img class="artov" alt="" src
 /* pet SVG fallbacks (original inline SVG) */
 function petSVG(id){
   var body = {
-    "pet-cat": '<ellipse cx="32" cy="42" rx="17" ry="14" fill="#15101c"/><path d="M18 30 L20 14 L30 24 Z M46 30 L44 14 L34 24 Z" fill="#15101c"/><circle cx="26" cy="36" r="3" fill="#9dff6a"/><circle cx="38" cy="36" r="3" fill="#9dff6a"/><path d="M30 42 h4 l-2 2z" fill="#ff8fb0"/><path d="M49 46 q12 -2 8 -14" stroke="#15101c" stroke-width="4" fill="none"/>',
+    "pet-cat": '<ellipse cx="32" cy="42" rx="17" ry="14" fill="#15101c"/><path d="M18 30 L20 14 L30 24 Z M46 30 L44 14 L34 24 Z" fill="#15101c"/><circle cx="26" cy="36" r="3" fill="#e6c982"/><circle cx="38" cy="36" r="3" fill="#e6c982"/><path d="M30 42 h4 l-2 2z" fill="#ff8fb0"/><path d="M49 46 q12 -2 8 -14" stroke="#15101c" stroke-width="4" fill="none"/>',
     "pet-bat": '<ellipse cx="32" cy="36" rx="9" ry="12" fill="#3a1030"/><path d="M24 32 Q10 18 4 36 Q12 32 14 40 Q18 34 24 40 Z M40 32 Q54 18 60 36 Q52 32 50 40 Q46 34 40 40 Z" fill="#6b1d4e"/><path d="M27 26 L28 19 L31 25 M37 26 L36 19 L33 25" fill="#3a1030"/><circle cx="29" cy="34" r="2" fill="#ff4f6d"/><circle cx="35" cy="34" r="2" fill="#ff4f6d"/>',
     "pet-raven": '<ellipse cx="32" cy="40" rx="14" ry="12" fill="#0c0c14"/><circle cx="40" cy="26" r="9" fill="#0c0c14"/><path d="M48 26 L58 29 L48 32 Z" fill="#d8a23a"/><circle cx="42" cy="25" r="2" fill="#f2c14e"/><path d="M18 40 L6 52 L22 48 Z" fill="#14141f"/><rect x="50" y="40" width="4" height="12" fill="#f4e7c4"/><path d="M52 34 q4 4 0 7 q-4 -3 0 -7" fill="#ffb347"/>',
     "pet-wolf": '<path d="M16 50 Q14 30 32 28 Q50 30 48 50 Z" fill="#9fd8ff" opacity=".75"/><path d="M22 30 L20 14 L30 24 M42 30 L44 14 L34 24" fill="#bfe6ff" opacity=".8"/><circle cx="27" cy="36" r="2.5" fill="#3aa0ff"/><circle cx="37" cy="36" r="2.5" fill="#3aa0ff"/><path d="M28 44 h8 l-4 4z" fill="#d9f1ff"/>',
@@ -4306,8 +4496,8 @@ window.__artReady = true;
 
 /* ======================= FACTIONS · VAMPIRE / HUMAN ======================= */
 var FACTIONS = {
-  vampire: {name:"VAMPIRE", crest:"\uD83E\uDD87", art:"taylor-obsidian-knight", avatar:"avatar-vampire", deck:"back-vampire", bg:"bg-parlor", line:"Night court · crimson velvet"},
-  human:   {name:"HUMAN",   crest:"\u2694", art:"taylor-vanhelsing-thorn-castle", avatar:"avatar-alchemist", deck:"back-grimoire", bg:"bg-chateau", line:"Order of hunters · silver & stone"}
+  vampire: {name:"VAMPIRE", crest:"\uD83E\uDD87", art:"taylor-obsidian-knight", avatar:"avatar-vampire", deck:"back-vampire", bg:"bg-thorn-castle", line:"Night court · crimson velvet"},
+  human:   {name:"HUMAN",   crest:"\u2694", art:"taylor-vanhelsing-thorn-castle", avatar:"avatar-alchemist", deck:"back-coven", bg:"bg-thorn-castle", line:"Order of hunters · silver & stone"}
 };
 var obFaction = "vampire";
 function factionOf(f){ return FACTIONS[f] || null; }
