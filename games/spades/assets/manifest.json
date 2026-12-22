@@ -1,116 +1,241 @@
 {
   "theme": "Van Helsing / Underworld cinematic dark gothic",
-  "generated": "2026-12-21",
-  "count": 18,
-  "total_bytes": 1764860,
+  "updated": "2026-12-21",
+  "primary_artwork": "taylor_drive_uploads",
+  "taylor_drive_uploads": {
+    "unique_images": 3,
+    "files": [
+      "taylor-igris.webp",
+      "taylor-obsidian-knight.webp",
+      "taylor-vanhelsing-thorn-castle.webp",
+      "taylor-thorn-castle-artifact-screen.webp"
+    ],
+    "duplicates": "IMG_5954 (1).JPG is byte-identical to IMG_5954.JPG (uploaded twice)",
+    "faction_note": "Taylor said players pick Vampire or Human at the start. None of the uploads is labelled Vampire or Human. taylor-vanhelsing-thorn-castle shows the human hunter from the Thorn Castle / Van Helsing artifact; the two knight images (Igris, obsidian knight) carry no faction label, so faction assignment is left to the game build / Taylor.",
+    "faction_mapping": {
+      "human": "taylor-vanhelsing-thorn-castle.webp (suggested: Van Helsing artifact art)",
+      "vampire": null,
+      "unassigned": [
+        "taylor-igris.webp",
+        "taylor-obsidian-knight.webp"
+      ]
+    }
+  },
+  "generated_fill_slots": [
+    "back-coven.webp",
+    "back-vampire.webp",
+    "back-grimoire.webp",
+    "back-astral-mythic.webp",
+    "bg-chateau.webp",
+    "bg-apothecary.webp",
+    "bg-parlor.webp",
+    "bg-bloodmoon.webp",
+    "avatar-witch.webp",
+    "avatar-vampire.webp",
+    "avatar-alchemist.webp",
+    "avatar-countess.webp",
+    "pet-cat.webp",
+    "pet-bat.webp",
+    "pet-raven.webp",
+    "pet-wolf.webp",
+    "pet-gargoyle.webp",
+    "pet-phoenix.webp"
+  ],
+  "count": 22,
+  "total_bytes": 2572778,
   "assets": [
+    {
+      "file": "taylor-igris.webp",
+      "width": 940,
+      "height": 1671,
+      "bytes": 242608,
+      "source_drive_file": "IMG_5963.JPG",
+      "drive_file_id": "1GfN6FrkqXmi37XiaL93E98xQG39GocTP",
+      "uploaded_ct": "2026-12-21 10:26 PM CT",
+      "source_px": [
+        940,
+        1671
+      ],
+      "note": "Taylor upload: crimson armored knight poster (carries its own title lettering)",
+      "origin": "taylor_drive_upload"
+    },
+    {
+      "file": "taylor-obsidian-knight.webp",
+      "width": 1200,
+      "height": 1750,
+      "bytes": 170940,
+      "source_drive_file": "IMG_5954.JPG",
+      "drive_file_id": "1bNsjN1g8WTexLuy3_oh0RmTD3Qx0UneW",
+      "duplicate_drive_file_id": "11gXwi3smpkc9gIT3yhZYZSPx_uv4IWHF (IMG_5954 (1).JPG, byte-identical md5 2d6a17ae)",
+      "uploaded_ct": "2026-12-21 10:26 PM CT (re-uploaded 10:29 PM CT)",
+      "source_px": [
+        1200,
+        1750
+      ],
+      "note": "Taylor upload: obsidian armored knight with red halo and greatsword",
+      "origin": "taylor_drive_upload"
+    },
+    {
+      "file": "taylor-vanhelsing-thorn-castle.webp",
+      "width": 1077,
+      "height": 1289,
+      "bytes": 169006,
+      "source_drive_file": "IMG_5960.PNG",
+      "drive_file_id": "1ajh2RcOgPT6-nSP6RKZXD4CFluD6YpRB",
+      "uploaded_ct": "2026-12-21 10:29 PM CT",
+      "source_px": [
+        1179,
+        2556
+      ],
+      "crop_box": [
+        51,
+        1267,
+        1128,
+        2556
+      ],
+      "note": "Taylor upload: phone screenshot of the Thorn Castle / Van Helsing Meta artifact; cropped to the artwork panel only (human hunter with stake before the blood-moon castle), phone UI removed",
+      "origin": "taylor_drive_upload"
+    },
+    {
+      "file": "taylor-thorn-castle-artifact-screen.webp",
+      "width": 1179,
+      "height": 2556,
+      "bytes": 225364,
+      "source_drive_file": "IMG_5960.PNG",
+      "drive_file_id": "1ajh2RcOgPT6-nSP6RKZXD4CFluD6YpRB",
+      "uploaded_ct": "2026-12-21 10:29 PM CT",
+      "source_px": [
+        1179,
+        2556
+      ],
+      "note": "Full uncropped screenshot of the Thorn Castle artifact (includes phone UI and artifact text); reference only",
+      "origin": "taylor_drive_upload"
+    },
     {
       "file": "back-coven.webp",
       "width": 480,
       "height": 720,
-      "bytes": 114028
+      "bytes": 114028,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "back-vampire.webp",
       "width": 480,
       "height": 720,
-      "bytes": 108086
+      "bytes": 108086,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "back-grimoire.webp",
       "width": 480,
       "height": 720,
-      "bytes": 105128
+      "bytes": 105128,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "back-astral-mythic.webp",
       "width": 480,
       "height": 720,
-      "bytes": 79986
+      "bytes": 79986,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "bg-chateau.webp",
       "width": 1600,
       "height": 900,
-      "bytes": 240476
+      "bytes": 240476,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "bg-apothecary.webp",
       "width": 1600,
       "height": 900,
-      "bytes": 222078
+      "bytes": 222078,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "bg-parlor.webp",
       "width": 1600,
       "height": 900,
-      "bytes": 218276
+      "bytes": 218276,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "bg-bloodmoon.webp",
       "width": 1600,
       "height": 900,
-      "bytes": 140598
+      "bytes": 140598,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "avatar-witch.webp",
       "width": 512,
       "height": 512,
-      "bytes": 48340
+      "bytes": 48340,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "avatar-vampire.webp",
       "width": 512,
       "height": 512,
-      "bytes": 55078
+      "bytes": 55078,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "avatar-alchemist.webp",
       "width": 512,
       "height": 512,
-      "bytes": 35394
+      "bytes": 35394,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "avatar-countess.webp",
       "width": 512,
       "height": 512,
-      "bytes": 45136
+      "bytes": 45136,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "pet-cat.webp",
       "width": 512,
       "height": 512,
-      "bytes": 53802
+      "bytes": 53802,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "pet-bat.webp",
       "width": 512,
       "height": 512,
-      "bytes": 53714
+      "bytes": 53714,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "pet-raven.webp",
       "width": 512,
       "height": 512,
-      "bytes": 51044
+      "bytes": 51044,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "pet-wolf.webp",
       "width": 512,
       "height": 512,
-      "bytes": 61538
+      "bytes": 61538,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "pet-gargoyle.webp",
       "width": 512,
       "height": 512,
-      "bytes": 62920
+      "bytes": 62920,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     },
     {
       "file": "pet-phoenix.webp",
       "width": 512,
       "height": 512,
-      "bytes": 69238
+      "bytes": 69238,
+      "origin": "generated_overwatch_van_helsing_underworld_style"
     }
   ]
 }
