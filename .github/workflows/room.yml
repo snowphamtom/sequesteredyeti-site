@@ -3,7 +3,7 @@ name: room
 # The keeper of the room: after every publish it walks through the live site as a phone would, and files what it found in room/state.json.
 on:
   workflow_run:
-    workflows: ["pages build and deployment"]
+    workflows: ["pages-build-deployment"]     # its name in the list of workflows, not the title of its runs
     types: [completed]
   schedule:
     - cron: "41 */6 * * *"
