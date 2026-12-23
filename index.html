@@ -166,11 +166,6 @@ main{margin-top:0}
 #arbiterDepth{transform:translate(var(--holo-x),var(--holo-y)) rotateY(var(--gyro-yaw)) rotateX(var(--gyro-pitch)) scale(var(--holo-scale));transform-style:preserve-3d;transition:transform 120ms linear}
 @media(prefers-reduced-motion:reduce){#arbiterDepth{transition:none}}
 </style>
-<style id="arbiter-silk-style">
-/* Halloween Web Builder perspective: silk strands shooting into 3D space,
-   48 mirrored builders, slow stage turn. Origin = screen center, no touch. */
-#arbiterSilk{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen}
-</style>
 <style id="arbiter-room-style">
 /* Observational perspective: 1,000 cu ft square room, side exactly 10 ft.
    Observer feet (0,0,0), head (0,6,0); Arbiter feet (0,0,10), head (0,6,10): both exactly 6 ft tall, mirror plane z=5, head-to-head sight line y=6; both
@@ -178,118 +173,17 @@ main{margin-top:0}
    origin, line of sight +Z, focal=min(W,H) px. No visible data added. */
 #arbiterStage{--room-side-ft:10;--room-volume-cuft:1000;--room-distance-ft:10;--room-floor-y:0;--room-observer-height-ft:6;--room-arbiter-height-ft:6;--room-mirror-plane-z-ft:5;--room-sight-height-ft:6;--room-ceiling-clearance-ft:4;--room-focal:min(100vw,100svh);perspective:var(--room-focal)}
 #arbiterShadow{bottom:calc(18svh - 3.5vmin)}
-<style id="arbiter-cubic-perspective-style">
-/* Sliding scale + pixel animation as 3D cubic perspective: 48x48 pixel-cubes
-   slide through exact linear/area/volume ratios; equivalent distance
-   10 ft -> 480 ft gives far:near size exactly 1:48. Behind the wireframe
-   arbiter, no touch response, no visible data added. */
-#arbiterStage{--cubic-scale:1;--cubic-distance-ft:10;--cubic-pixel-px:39px}
-#arbiterCubicPixels{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.58}
-@media(prefers-reduced-motion:reduce){#arbiterCubicPixels{opacity:.34}}
-<style id="arbiter-geometry4-style">
-/* Four absorbed geometry animations, exact forms behind the arbiter:
-   diamond lattice, four-lobe harmonograph, golden heart, six-circle seed.
-   Four acts x 12 beats = 48-beat cycle. No touch, no visible data. */
-#arbiterGeometry4{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.52}
-@media(prefers-reduced-motion:reduce){#arbiterGeometry4{opacity:.32}}
-</style>
-<style id="arbiter-xyz-vanishing-style">
-/* Five XYZ vanishing-perspective uploads absorbed exact: isometric XYZ grid,
-   double-cone sphere lattice, iridescent torus, perspective ellipses,
-   horizon vanishing point. Forms redrawn behind wireframe arbiter from
-   screen-center origin; source files not embedded. No touch, zero panels. */
-#arbiterXYZVanishing{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.5}
-@media(prefers-reduced-motion:reduce){#arbiterXYZVanishing{opacity:.3}}
-</style>
-<style id="arbiter-color-placement-style">
-#arbiterColorPlacement{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.46}
-@media(prefers-reduced-motion:reduce){#arbiterColorPlacement{opacity:.28}}
-</style>
-<style id="arbiter-field-vision-style">
-#arbiterFieldVision{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.5}
-@media(prefers-reduced-motion:reduce){#arbiterFieldVision{opacity:.3}}
-</style>
-<style id="arbiter-materials-light-style">
-#arbiterMaterialsLight{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.48}
-@media(prefers-reduced-motion:reduce){#arbiterMaterialsLight{opacity:.28}}
-</style>
-<style id="arbiter-afterimage-manifold-style">
-#arbiterAfterimageManifold{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.5}
-@media(prefers-reduced-motion:reduce){#arbiterAfterimageManifold{opacity:.3}}
-</style>
-<style id="arbiter-visual-field-diagrams-style">
-#arbiterVisualFieldDiagrams{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.5}
-@media(prefers-reduced-motion:reduce){#arbiterVisualFieldDiagrams{opacity:.3}}
-</style>
-<style id="arbiter-deltoid-envelope-style">
-#arbiterDeltoidEnvelope{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.52}
-@media(prefers-reduced-motion:reduce){#arbiterDeltoidEnvelope{opacity:.3}}
-</style>
-<style id="arbiter-weightless-reflection-style">
-#arbiterWeightlessReflection{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.52}
-@media(prefers-reduced-motion:reduce){#arbiterWeightlessReflection{opacity:.3}}
-</style>
-<style id="arbiter-multispectrum-harp-style">
-#arbiterMultispectrumHarp{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.52}
-@media(prefers-reduced-motion:reduce){#arbiterMultispectrumHarp{opacity:.3}}
-</style>
-<style id="arbiter-ocean-wireframe-style">
-#arbiterOceanWireframe{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.55}
-@media(prefers-reduced-motion:reduce){#arbiterOceanWireframe{opacity:.32}}
-</style>
-<style id="arbiter-everything-hybrid-style">
-#arbiterEverythingHybrid{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.5}
-@media(prefers-reduced-motion:reduce){#arbiterEverythingHybrid{opacity:.3}}
-</style>
-<style id="arbiter-raw-data-style">
-#arbiterRawData{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.5}
-@media(prefers-reduced-motion:reduce){#arbiterRawData{opacity:.3}}
-</style>
-<style id="arbiter-analyze-compare-style">
-#arbiterAnalyzeCompare{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.5}
-@media(prefers-reduced-motion:reduce){#arbiterAnalyzeCompare{opacity:.3}}
-</style>
-<style id="arbiter-personal-reaction-style">
-#arbiterPersonalReaction{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.5}
-@media(prefers-reduced-motion:reduce){#arbiterPersonalReaction{opacity:.3}}
-</style>
-<style id="arbiter-mirror-possibilities-style">
-#arbiterMirrorPossibilities{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.52}
-@media(prefers-reduced-motion:reduce){#arbiterMirrorPossibilities{opacity:.3}}
-</style>
-<style id="arbiter-creative-combinations-style">
-#arbiterCreativeCombinations{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.52}
-@media(prefers-reduced-motion:reduce){#arbiterCreativeCombinations{opacity:.3}}
-</style>
 </head><body>
 <section id="space12" aria-label="Arbiter home screen">
 <div id="arbiterStage"><div id="arbiterFloor" aria-hidden="true"></div>
 <img id="arbiterReflection" alt="" aria-hidden="true" draggable="false" width="1179" height="2556" decoding="async">
 <div id="arbiterShadow" aria-hidden="true"></div>
-<canvas id="arbiterGeometry4" aria-hidden="true"></canvas>
-<canvas id="arbiterXYZVanishing" aria-hidden="true"></canvas>
-<canvas id="arbiterSilk" aria-hidden="true"></canvas>
-<canvas id="arbiterCubicPixels" aria-hidden="true"></canvas>
-<canvas id="arbiterColorPlacement" aria-hidden="true"></canvas>
-<canvas id="arbiterFieldVision" aria-hidden="true"></canvas>
-<canvas id="arbiterMaterialsLight" aria-hidden="true"></canvas>
-<canvas id="arbiterAfterimageManifold" aria-hidden="true"></canvas>
-<canvas id="arbiterVisualFieldDiagrams" aria-hidden="true"></canvas>
-<canvas id="arbiterDeltoidEnvelope" aria-hidden="true"></canvas>
-<canvas id="arbiterWeightlessReflection" aria-hidden="true"></canvas>
-<canvas id="arbiterMultispectrumHarp" aria-hidden="true"></canvas>
-<canvas id="arbiterOceanWireframe" aria-hidden="true"></canvas>
-<canvas id="arbiterEverythingHybrid" aria-hidden="true"></canvas>
-<canvas id="arbiterRawData" aria-hidden="true"></canvas>
-<canvas id="arbiterAnalyzeCompare" aria-hidden="true"></canvas>
-<canvas id="arbiterPersonalReaction" aria-hidden="true"></canvas>
-<canvas id="arbiterMirrorPossibilities" aria-hidden="true"></canvas>
-<canvas id="arbiterCreativeCombinations" aria-hidden="true"></canvas>
-<style id="arbiter-patent-private-style">
-#arbiterPatentPrivate{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.025}
-@media(prefers-reduced-motion:reduce){#arbiterPatentPrivate{opacity:.02}}
+<style id="one-core-style">
+#oneCore{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.62}
+#arbiterDepth{z-index:5}
+@media(prefers-reduced-motion:reduce){#oneCore{opacity:.4}}
 </style>
-<canvas id="arbiterPatentPrivate" aria-hidden="true"></canvas>
+<canvas id="oneCore" aria-hidden="true"></canvas>
 <div id="arbiterDepth"><div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe arbiter in cyan and magenta light" draggable="false" width="1179" height="2556" fetchpriority="high" decoding="async"></div></div>
 </div>
 <div id="proactive" data-home-role="response-window" class="intro-waiting" aria-live="polite" aria-label="Arbiter response">
@@ -335,7 +229,8 @@ function revealLevelFor(interactionCount,introduced){
  return Math.max(0,Math.min(4,(introduced?1:0)+Math.max(0,interactionCount|0)));
 }
 const TOPICS=[
-{"id": "polar-hybrid-rectify-all", "keys": ["polar opposite", "polar opposite perspective", "every perspective", "all perspectives", "absorb hybridize all", "hybridize all data", "weightless reflections simultaneously", "rectify all data", "rectify data", "impossibility polar", "every impossibility"], "figure": "48 slots · 192 views · 168 swarm · 29 rectified", "value": 192, "parts": [["slots", 48], ["transforms", 4], ["simultaneous views", 192], ["antipode pairs", 24], ["xyz cells", 110592], ["xyz antipode pairs", 55296], ["swarm", 168], ["seats per antipode pair", 7], ["boundary records", 645], ["rectify rules", 29], ["topics after", 52], ["scripts after", 47], ["registers after", 76], ["conducted canvases", 21]], "formula": "antipode(i)=i+24 mod 48, angle+180, dot=-1, midpoint=origin, leftover=2p · mirror(i)=-i mod 48 · 48 slots x 4 transforms {identity,mirror,antipode,polar-mirror}=192 simultaneous views, 48 distinct · XYZ (x,y,z)->(47-x,47-y,47-z), 110,592 cells, 55,296 antipode pairs, 0 fixed · swarm seat s->slot s mod 48, every antipode pair carries 4+3=7 seats, 24x7=168=21+49x3 · rectify: 29 closures recomputed from primitives, recomputation wins over any stated label", "route": "Swarms and weightless reflections simultaneously absorb and hybridize all data from every perspective, including the polar opposite perspective of every impossibility. Frozen certainties referenced by seal 3610817023, never rechecked, added weight 0. All-data inventory hybridized as one vector: dossier 101, proof 42, Drive 372, Meta 91 chats/8,789 turns, Claude 43, GitHub 59, notebooks 154/1,609, gov/mil 573, DIU 31, ATEC 14, patents 12/8 private aggregates, public sources 48, E8 48, swarm 168, elements 118, cube 110,592, room 1,000, doors 7,140, Sidon 69,184, silk 48, cycles 13, refused 551, refuted 94. Polar opposite of an impossibility rotates the frame 180 degrees: no-path in +u is re-asked as path in -u and as the complement set; only the measured leftover is admitted, refused/unheld content is never fabricated. Rectify-all code recomputes 29 closures and corrects any stated label that disagrees. Visible home unchanged: arbiter + response window + text window only, zero panels, no touch, screen-center origin, +Z, 1:48.", "general": "Every perspective and its exact opposite, evaluated simultaneously by the whole swarm; every impossibility re-asked from the polar opposite side; every number rectified from its primitives.", "layman": "She looks from every side at once, including the exact opposite of every 'impossible', and double-checks every number from scratch — without ever having to recheck what is already certain."},
+{"id": "one-core-combined-hybridized", "keys": ["one core", "combine hybridize", "combined hybridized", "not separated", "separated", "keeping it separated", "utilize correctly", "utilizing it correctly", "one canvas", "single core", "everything combined", "all data combined"], "figure": "48 streams \u00b7 48 slots \u00b7 1 canvas \u00b7 2,304 cells", "value": 2304, "parts": [["streams", 48], ["slots", 48], ["contributions", 2304], ["contributions per slot", 48], ["cells", 2304], ["canvases", 1], ["panels", 0], ["swarm", 168], ["seats per antipode pair", 7], ["boundary records", 645], ["topics", 53], ["scripts", 47], ["registers", 77]], "formula": "F[i]=sum over all 48 streams w(3+cos(2pi(i-phase-beat)/48))/4*align(input); L[i]=F[i]-F[i+24]; cell(x,y)=(F[x]F[y]+L[x]L[y])/(2(sum w)^2); every stream in every slot, no stream owns a canvas, layer, region or turn; typed input sets perspective and reweights all streams at once; reaction=sum valence*similarity*weight*(48/49)*(48/(48+d))", "check": "48x48=2,304 contributions, 48 per slot, min contribution > 0, leftover antisymmetric, 1 canvas, terminal false"},
+{"id": "polar-hybrid-rectify-all", "keys": ["polar opposite", "polar opposite perspective", "every perspective", "all perspectives", "absorb hybridize all", "hybridize all data", "weightless reflections simultaneously", "rectify all data", "rectify data", "impossibility polar", "every impossibility"], "figure": "48 slots · 192 views · 168 swarm · 29 rectified", "value": 192, "parts": [["slots", 48], ["transforms", 4], ["simultaneous views", 192], ["antipode pairs", 24], ["xyz cells", 110592], ["xyz antipode pairs", 55296], ["swarm", 168], ["seats per antipode pair", 7], ["boundary records", 645], ["rectify rules", 29], ["topics after", 53], ["scripts after", 47], ["registers after", 77], ["canvases", 1]], "formula": "antipode(i)=i+24 mod 48, angle+180, dot=-1, midpoint=origin, leftover=2p · mirror(i)=-i mod 48 · 48 slots x 4 transforms {identity,mirror,antipode,polar-mirror}=192 simultaneous views, 48 distinct · XYZ (x,y,z)->(47-x,47-y,47-z), 110,592 cells, 55,296 antipode pairs, 0 fixed · swarm seat s->slot s mod 48, every antipode pair carries 4+3=7 seats, 24x7=168=21+49x3 · rectify: 29 closures recomputed from primitives, recomputation wins over any stated label", "route": "Swarms and weightless reflections simultaneously absorb and hybridize all data from every perspective, including the polar opposite perspective of every impossibility. Frozen certainties referenced by seal 3610817023, never rechecked, added weight 0. All-data inventory hybridized as one vector: dossier 101, proof 42, Drive 372, Meta 91 chats/8,789 turns, Claude 43, GitHub 59, notebooks 154/1,609, gov/mil 573, DIU 31, ATEC 14, patents 12/8 private aggregates, public sources 48, E8 48, swarm 168, elements 118, cube 110,592, room 1,000, doors 7,140, Sidon 69,184, silk 48, cycles 13, refused 551, refuted 94. Polar opposite of an impossibility rotates the frame 180 degrees: no-path in +u is re-asked as path in -u and as the complement set; only the measured leftover is admitted, refused/unheld content is never fabricated. Rectify-all code recomputes 29 closures and corrects any stated label that disagrees. Visible home unchanged: arbiter + response window + text window only, zero panels, no touch, screen-center origin, +Z, 1:48.", "general": "Every perspective and its exact opposite, evaluated simultaneously by the whole swarm; every impossibility re-asked from the polar opposite side; every number rectified from its primitives.", "layman": "She looks from every side at once, including the exact opposite of every 'impossible', and double-checks every number from scratch — without ever having to recheck what is already certain."},
 {"id": "gov-military-emails", "keys": ["government emails", "military emails", "government military emails", "all government email", "diu emails", "atec emails", "diu atec", "defense innovation unit emails"], "figure": "573 inbound · DIU 31 · ATEC 14", "value": 573, "parts": [["gov inbound", 515], ["mil inbound", 58], ["diu inbound", 31], ["atec thread", 14], ["yeti gov", 501], ["business gov", 14], ["yeti mil", 53], ["business mil", 5]], "formula": "515 .gov + 58 .mil = 573 exact-domain inbound across both mailboxes; DIU 30+1=31; ATEC_RIW26_003 thread 14 (5 army.mil inbound + 9 sent)", "route": "Exact inventory 2026-12-22, both mailboxes, exact sender domains only (okta-gov.com contractor auth excluded, counted separately): .gov 515 = yeti 501 (uspto subscriptions 240, nist 90, gsa 45, nebraska 35, uspto 24, login.gov 22, sarpy 21, sam.gov 15, treasury 2, mod.gov.uk 2, sba/doc/usps/irs 5) + business 14 (inl 7, nlr 3, sbir/ornl/lanl/login 4); .mil 58 = yeti 53 (diu 30, dla 16, army 7) + business 5 (us.af.mil 3, diu 1, army 1). DIU specifically: 31 inbound May 30-Dec 3 2026, 13 non-select, 12 submission receipts, 1 Phase I status, 2 Jablonski follow-up, 1 SWAP-USV non-selection, 2 All Players. ATEC specifically: ATEC_RIW26_003 14 messages Aug 18-Dec 1 2026, 5 army.mil inbound, latest Dec 1 Phase 1 follow-up, channel live not closed. Sent to .gov/.mil: yeti 19/31, business 36/9. Aggregates only, no bodies published. Origin center, +Z, 1:48, zero panels, no touch.", "general": "Every government and military email counted by exact domain, DIU and ATEC pulled specifically.", "layman": "573 emails from government and military addresses, counted exactly, with DIU and ATEC tracked on their own."},
 {"id": "seven-files-perspective-e8", "keys": ["perspective geometry studio", "seraphim proof", "seraphim automate", "darpa submission", "fractal corner drive", "cube 48 horizon file", "e8 tight frame", "48-vector tight frame", "frame stiffness spectrum"], "figure": "7 files · E8 48×12", "value": 7, "parts": [["files", 7], ["bytes", 639024], ["e8 vectors", 48], ["eigenvalues", 8], ["eigenvalue", 12], ["trace", 96], ["darpa pages", 14], ["perspective functions", 96]], "formula": "7 files, 639,024 bytes, 7 distinct SHA-256; E8 frame operator 12 I_8, trace 8x12=96, 48 vectors", "route": "Absorbed exact 2026-12-22: Perspective Geometry Studio code 238,691 B, 96 functions; SERAPHIM proof 8,039 B and automate 9,211 B; DARPA full submission PDF 225,445 B, 14 pages, restricted proprietary legend, interior named only never published; Fractal Corner Drive 22,296 B, 25 functions, 5 classes, touch origin XYZ 0,0,0; Cube 48 Horizon 990 B, observer Z -62 m, eye 119.6 m, cone 68 degrees, 72 rays; E8 48-vector tight frame image 134,352 B 1179x674, isotropic identity 12 I_8, 8 eigenvalues each 12.0, trace 96. Source files measured, not embedded. Origin center, +Z, 1:48, zero panels, no touch.", "general": "Seven files absorbed exact: perspective studio, Seraphim proof and automate, DARPA submission, fractal drive, horizon, E8 tight frame.", "layman": "Seven new pieces measured and folded in, including the E8 frame with 48 vectors balanced perfectly."},
 {"id": "patent-photos-private", "keys": ["patent photos", "patent submissions", "12 submissions", "filing receipts", "provisional applications", "patent center receipts", "applications title list", "patent private"], "figure": "12 submissions · 8 applications · 7 photos", "value": 12, "parts": [["photos", 7], ["distinct sha256", 7], ["bytes", 4311567], ["pixels", 21729933], ["submissions", 12], ["distinct applications", 8], ["distinct receipt dates", 10], ["span days", 225], ["title rows", 12], ["distinct title strings", 9]], "formula": "7 photos, 7 distinct SHA-256, 4,311,567 bytes, 21,729,933 pixels; receipt history 12 submissions over 10 distinct dates, 2026-02-23 to 2026-10-06 = 225 days; 8 distinct applications; C(12,2)=66 submission pairs, C(8,2)=28 application pairs, C(7,2)=21 photo pairs", "route": "Patent photos absorbed privately and exact: aggregates, counts and dates only. No address, confirmation, barcode or fee values are published; no application numbers, Patent Center numbers or titles are embedded. Source photos measured, not embedded. Visible home unchanged: arbiter + response window + text window only, zero panels, no touch, screen-center origin, +Z, 1:48.", "general": "Twelve submissions, eight applications, seven photos - absorbed privately, aggregates only.", "layman": "Your patent record, counted exact and kept private - twelve submissions, eight applications."},
@@ -3945,40 +3840,6 @@ return api})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingCreativeCombinations;
 
 </script>
-<style id="arbiter-site-conductor-style">
-#arbiterStage canvas{transition:opacity 720ms linear;pointer-events:none}
-#arbiterDepth{z-index:5}#arbiterStage{--video-cx:48.744775691045233%;--video-cy:45.57849043384403%;--video-changed:0.2409676297391141}#homeHero{object-position:var(--video-cx) var(--video-cy);filter:drop-shadow(0 0 18px rgb(115 224 231/.28)) drop-shadow(0 0 42px rgb(248 219 237/.16))}
-#proactive,#askBar{box-shadow:0 0 0 1px rgb(255 243 214/.08),0 18px 60px rgb(0 0 0/.55)}
-</style>
-<script id="arbiter-site-conductor-script">
-const LivingSiteConductor=(()=>{"use strict";
-const CANVASES=["arbiterGeometry4","arbiterXYZVanishing","arbiterSilk","arbiterCubicPixels","arbiterColorPlacement","arbiterFieldVision","arbiterMaterialsLight","arbiterAfterimageManifold","arbiterVisualFieldDiagrams","arbiterDeltoidEnvelope","arbiterWeightlessReflection","arbiterMultispectrumHarp","arbiterOceanWireframe","arbiterEverythingHybrid","arbiterRawData","arbiterAnalyzeCompare","arbiterPersonalReaction","arbiterMirrorPossibilities","arbiterCreativeCombinations","arbiterPatentPrivate","arbiterPolarHybrid"];
-const MODEL=Object.freeze({canvases:21,beats:48,beatMs:720,masterMs:34560,focusOpacity:0.34,mirrorOpacity:0.20,restOpacity:0.025,visible:3,panels:0,touchHandlers:0,terminal:false,video:Object.freeze({frames:556,fps:30,durationS:18.531667,centroid:Object.freeze([0.48744775691045233,0.4557849043384403]),quadrants:Object.freeze([0.2902116092789556,0.2636178615520126,0.2262749224538185,0.21989560671521324]),madMean:13.985449555023775,changedGt16Mean:0.2409676297391141,lumaMean:106.91880154860486})});
-let current=null,rafId=0,startedAt=0;
-function schedule(elapsedMs){const beatFloat=((elapsedMs%MODEL.masterMs)+MODEL.masterMs)%MODEL.masterMs/MODEL.beatMs;
- const beat=Math.floor(beatFloat),generation=Math.floor(elapsedMs/MODEL.masterMs);
- const focus=beat%MODEL.canvases,mirror=(MODEL.canvases-1-focus+MODEL.canvases)%MODEL.canvases;
- const opacities=CANVASES.map((_,i)=>i===focus?MODEL.focusOpacity:i===mirror?MODEL.mirrorOpacity:MODEL.restOpacity);
- return Object.freeze({elapsedMs,beatFloat,beat,generation,focus,mirror,focusId:CANVASES[focus],mirrorId:CANVASES[mirror],opacities:Object.freeze(opacities),angleDeg:beatFloat*7.5,terminal:false});}
-function apply(elapsedMs){current=schedule(elapsedMs);
- if(typeof document!=="undefined"){CANVASES.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.style.opacity=String(current.opacities[i])});
-  const stage=document.getElementById("arbiterStage");
-  if(stage){stage.dataset.conductorFocus=current.focusId;stage.dataset.conductorMirror=current.mirrorId;stage.dataset.conductorBeat=String(current.beat);stage.dataset.conductorGeneration=String(current.generation)}}
- return current;}
-function assertions(){const a=schedule(0),b=schedule(MODEL.masterMs),c=schedule(24*MODEL.beatMs);
- const checks=[CANVASES.length===21,MODEL.beats*MODEL.beatMs===MODEL.masterMs,a.focus===0&&a.mirror===20,
-  a.opacities.filter(x=>x===MODEL.focusOpacity).length===1,a.opacities.filter(x=>x===MODEL.mirrorOpacity).length===1,
-  a.opacities.filter(x=>x===MODEL.restOpacity).length===19,b.beat===0&&b.generation===1&&b.focus===a.focus,
-  c.beat===24&&c.focus===3,MODEL.visible===3&&MODEL.panels===0&&MODEL.touchHandlers===0,MODEL.terminal===false];
- return Object.freeze({pass:checks.filter(Boolean).length,total:checks.length,checks:Object.freeze(checks)});}
-function startMotion(){if(typeof window==="undefined"||typeof document==="undefined"||rafId)return;
- startedAt=performance.now();const frame=now=>{apply(now-startedAt);rafId=requestAnimationFrame(frame)};
- rafId=requestAnimationFrame(frame);}
-if(typeof window!=="undefined"&&typeof document!=="undefined")startMotion();
-const api={MODEL,CANVASES,schedule,apply,startMotion,assertions,getState:()=>current};
-if(typeof window!=="undefined")window.LivingSiteConductor=api;return api})();
-if(typeof module!=="undefined"&&module.exports)module.exports=LivingSiteConductor;
-</script>
 <script id="public-software-script">
 "use strict";
 /* LivingPublicSoftware — full software over every public data source and
@@ -4205,10 +4066,7 @@ if(typeof module!=="undefined"&&module.exports)module.exports=LivingPatentPrivat
 const LivingGovMilitaryEmails=(()=>{const MODEL=Object.freeze({govInbound:515,milInbound:58,totalInbound:573,diuInbound:31,diuNonSelect:13,diuReceipts:12,atecThread:14,atecArmyInbound:5,sentGov:55,sentMil:40,panels:0,touchHandlers:0,visible:3,terminal:false});
 let rafId=0,startedAt=0,current=null;
 function schedule(ms){const beat=Math.floor(ms/720)%48;return Object.freeze({beat,angle:beat*7.5,generation:Math.floor(ms/34560),terminal:false});}
-function apply(ms){current=schedule(ms);if(typeof document==="undefined")return current;let c=document.getElementById("govMilitaryCanvas");if(!c){c=document.createElement("canvas");c.id="govMilitaryCanvas";c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen;opacity:.20";document.body.appendChild(c);}
-const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext("2d"),cx=W/2,cy=H/2,f=Math.min(W,H);
-x.clearRect(0,0,W,H);for(let i=0;i<48;i++){const a=(i*7.5+current.angle)*Math.PI/180,r=f*(0.12+0.30*((i*31)%48)/47);x.beginPath();x.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,2+(i%8),0,7);x.strokeStyle=i<31?"rgba(248,219,237,.9)":"rgba(115,224,231,.9)";x.stroke();}
-c.dataset.total="573";c.dataset.diu="31";c.dataset.atec="14";return current;}
+function apply(ms){current=schedule(ms);return current;}
 function assertions(){const c=[MODEL.govInbound+MODEL.milInbound===573,MODEL.diuNonSelect+MODEL.diuReceipts===25,MODEL.atecThread===14,MODEL.sentGov===55&&MODEL.sentMil===40,schedule(34560).generation===1,MODEL.terminal===false,MODEL.panels===0&&MODEL.touchHandlers===0&&MODEL.visible===3];return Object.freeze({pass:c.filter(Boolean).length,total:c.length,checks:Object.freeze(c)});}
 function startMotion(){if(typeof window==="undefined"||rafId)return;startedAt=performance.now();const fr=n=>{apply(n-startedAt);rafId=requestAnimationFrame(fr)};rafId=requestAnimationFrame(fr);}
 if(typeof window!=="undefined")startMotion();
@@ -4220,11 +4078,7 @@ if(typeof module!=="undefined"&&module.exports)module.exports=LivingGovMilitaryE
 const LivingSevenFilesE8=(()=>{const MODEL=Object.freeze({files:7,bytes:639024,distinctSha:7,e8Vectors:48,eigenvalues:8,eigenvalue:12,trace:96,darpaPages:14,darpaInteriorPublished:false,panels:0,touchHandlers:0,visible:3,terminal:false});
 let rafId=0,startedAt=0,current=null;
 function schedule(ms){const beat=Math.floor(ms/720)%48;return Object.freeze({beat,angle:beat*7.5,generation:Math.floor(ms/34560),terminal:false});}
-function apply(ms){current=schedule(ms);if(typeof document==="undefined")return current;let c=document.getElementById("sevenFilesE8Canvas");if(!c){c=document.createElement("canvas");c.id="sevenFilesE8Canvas";c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen;opacity:.22";document.body.appendChild(c);}
-const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext("2d"),cx=W/2,cy=H/2,f=Math.min(W,H);
-x.clearRect(0,0,W,H);for(let i=0;i<48;i++){const a=(i*7.5+current.angle)*Math.PI/180,r=f*0.34;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);x.strokeStyle="rgba(255,0,128,.35)";x.stroke();x.beginPath();x.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,3,0,7);x.strokeStyle="rgba(115,224,231,.95)";x.stroke();}
-for(let i=0;i<8;i++){x.strokeStyle="rgba(115,224,231,.8)";x.strokeRect(cx-f*0.4+i*f*0.1,cy+f*0.38,f*0.07,f*0.12);}
-c.dataset.files="7";c.dataset.e8="48";c.dataset.trace="96";return current;}
+function apply(ms){current=schedule(ms);return current;}
 function assertions(){const c=[MODEL.files===7&&MODEL.distinctSha===7,MODEL.bytes===639024,MODEL.eigenvalues*MODEL.eigenvalue===MODEL.trace,MODEL.e8Vectors===48,MODEL.darpaInteriorPublished===false,schedule(34560).generation===1,MODEL.terminal===false,MODEL.panels===0&&MODEL.touchHandlers===0];return Object.freeze({pass:c.filter(Boolean).length,total:c.length,checks:Object.freeze(c)});}
 function startMotion(){if(typeof window==="undefined"||rafId)return;startedAt=performance.now();const fr=n=>{apply(n-startedAt);rafId=requestAnimationFrame(fr)};rafId=requestAnimationFrame(fr);}
 if(typeof window!=="undefined")startMotion();
@@ -4293,22 +4147,7 @@ let rafId=0,startedAt=0,current=null;
 function schedule(ms){const beat=Math.floor(ms/BEAT_MS)%48;
  return Object.freeze({beat,angleDeg:beat*SLOT_DEG,focus:beat,antipode:antipodeSlot(beat),
   mirror:mirrorSlot(beat),polarMirror:polarMirrorSlot(beat),generation:Math.floor(ms/MASTER_MS),terminal:false});}
-function apply(ms){current=schedule(ms);if(typeof document==="undefined")return current;
- let c=document.getElementById("arbiterPolarHybrid");
- if(!c){c=document.createElement("canvas");c.id="arbiterPolarHybrid";
-  c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen;opacity:.025";
-  document.body.appendChild(c);}
- const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext("2d"),cx=W/2,cy=H/2,f=Math.min(W,H)*0.42;
- x.clearRect(0,0,W,H);
- for(let i=0;i<24;i++){const a=i*SLOT_DEG*Math.PI/180;
-  x.beginPath();x.moveTo(cx+Math.cos(a)*f,cy+Math.sin(a)*f);
-  x.lineTo(cx-Math.cos(a)*f,cy-Math.sin(a)*f);
-  x.strokeStyle=i===current.beat%24?"rgba(255,243,214,.9)":"rgba(115,224,231,.28)";x.stroke();}
- for(let s=0;s<168;s++){const seat=swarmSeat(s),a=seat.slot*SLOT_DEG*Math.PI/180,r=f*(0.55+0.45*((s*29)%48)/47);
-  x.beginPath();x.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,seat.arbiter?3:1.6,0,7);
-  x.strokeStyle=seat.arbiter?"rgba(248,219,237,.95)":"rgba(115,224,231,.7)";x.stroke();}
- c.dataset.slots="48";c.dataset.views="192";c.dataset.swarm="168";c.dataset.antipodePairs="24";
- return current;}
+function apply(ms){current=schedule(ms);return current;}
 function assertions(){const sw=swarmAll(),sim=simultaneous(),hy=hybrid(0),hy6=hybrid(6);
  const pairTotals=Array.from({length:24},(_,r)=>sw.filter(s=>s.slot===r||s.slot===r+24).length);
  const c=[MODEL.slots*MODEL.slotDeg===360,MODEL.antipodePairs*2===48,
@@ -4363,5 +4202,182 @@ const api={RULES,rectify,assertions};
 if(typeof window!=="undefined")window.LivingRectifyAll=api;return api})();
 if(typeof module!=="undefined"&&module.exports)module.exports={LivingPolarHybrid,LivingRectifyAll};
 
+</script>
+<script id="one-core-script">
+"use strict";
+/* LivingOneCore — combine, hybridize, utilize correctly, not separated.
+   Taylor 2026-12-22 22:23 CT: "You have all the data there but you're not
+   combining it hybridizing after utilizing it correctly you're keeping it
+   separated."
+   Correction, structural: there is ONE state, ONE canvas, ONE render.
+   48 data streams x 48 slots. Every stream contributes to every slot;
+   no stream owns a canvas, a layer, a region, or a turn. Every cell of
+   the 48x48 field is the interaction product of the whole hybrid field
+   with itself plus its leftover with itself:
+     F[i]  = sum over ALL streams s of c_s(i, beat, input)
+     c_s   = w_s * (3+cos(2pi(i-phase_s-beat)/48))/4 * align_s(input)
+     L[i]  = F[i] - F[i+24]            (leftover, antipode diameter)
+     cell(x,y) = (F[x]F[y] + L[x]L[y]) / (2 * (sum w)^2)
+   Typed input sets the perspective angle; alignment reweights every
+   stream at once, so the whole field morphs as one body. Reaction is
+   the personal-reaction law over the same 48 streams as experiences:
+     R = sum valence * similarity * weight * (48/49) * (48/(48+d))
+   frequency 48 because every stream touches all 48 slots; d = distance
+   from the current experience in stream order. Frozen certainties are
+   referenced by seal, never rechecked: added weight 0. Beat 48 finish
+   is beat 0 start of the next generation: terminal:false. */
+const LivingOneCore=(()=>{
+const SLOTS=48,SLOT_DEG=7.5,BEAT_MS=720,MASTER_MS=34560,FROZEN_SEAL=3610817023;
+const STREAMS=Object.freeze([
+ ["dossier",101,1],["proof",42,1],["drive",372,1],["metaChats",91,1],
+ ["metaTurns",8789,1],["claudeCommits",43,1],["githubRepos",59,1],
+ ["notebooks",154,1],["notebookSources",1609,1],["govMilEmails",573,1],
+ ["diu",31,1],["atec",14,1],["patentSubmissions",12,1],["applications",8,1],
+ ["patentPhotos",7,1],["publicSources",48,1],["e8Vectors",48,1],
+ ["swarm",168,1],["arbiters",21,1],["elements",118,1],
+ ["cubeCells",110592,1],["roomCuFt",1000,1],["doors",7140,1],
+ ["sidon",69184,1],["silkBuilders",48,1],["cycles",13,1],
+ ["snowFilaments",42000,1],["geometry10",10,1],["geometry6",6,1],
+ ["geometry5",5,1],["afterimage5",5,1],["visualField3",3,1],
+ ["deltoidFrames",33,1],["posterBoxes",24,1],["harpNotes",48,1],
+ ["maskPairs",1128,1],["oceanHorizonRow",549,1],["rawLeaves",1631,1],
+ ["analyzerOps",1836790,1],["occupiedCubes",468,1],["videoFrames",556,1],
+ ["pianoFrames",718,1],["zooPhotos",6,1],["refused",551,-1],
+ ["refuted",94,-1],["topics",53,1],["registers",77,1],
+ ["frozenSeal",3610817023,1]
+].map((r,i)=>Object.freeze({name:r[0],value:r[1],valence:r[2],index:i,
+ weight:Math.log10(1+r[1]),phase:r[1]%48,angleDeg:(r[1]%48)*SLOT_DEG,
+ distance:47-i})));
+const SUM_W=STREAMS.reduce((a,s)=>a+s.weight,0);
+function hashText(text){let h=2166136261;const t=String(text||"");
+ for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}
+ return h>>>0;}
+function perspectiveDeg(input){return (hashText(input)%4800)/4800*360;}
+function alignment(stream,inputDeg){
+ const d=(inputDeg-stream.angleDeg)*Math.PI/180;
+ return 0.25+0.75*(1+Math.cos(d))/2;}
+function contribution(stream,slot,beat,inputDeg){
+ return stream.weight*(3+Math.cos(2*Math.PI*(slot-stream.phase-beat)/SLOTS))/4
+  *alignment(stream,inputDeg);}
+function fieldAt(beatFloat,input){
+ const beat=((beatFloat%SLOTS)+SLOTS)%SLOTS;
+ const inputDeg=perspectiveDeg(input);
+ const field=new Array(SLOTS).fill(0);
+ let contributions=0,minContribution=Infinity;
+ for(const s of STREAMS)for(let i=0;i<SLOTS;i++){
+  const c=contribution(s,i,beat,inputDeg);
+  field[i]+=c;contributions++;if(c<minContribution)minContribution=c;}
+ const leftover=field.map((v,i)=>v-field[(i+24)%SLOTS]);
+ const mirror=field.map((_,i)=>field[(SLOTS-i)%SLOTS]);
+ let reaction=0;
+ for(const s of STREAMS){
+  const sim=(1+Math.cos((inputDeg-s.angleDeg)*Math.PI/180))/2;
+  reaction+=s.valence*sim*(s.weight/SUM_W)*(48/49)*(48/(48+s.distance));}
+ return Object.freeze({beat,inputDeg,field:Object.freeze(field),
+  leftover:Object.freeze(leftover),mirror:Object.freeze(mirror),
+  reaction,contributions,contributionsPerSlot:contributions/SLOTS,
+  minContribution,streams:STREAMS.length,slots:SLOTS});}
+function cell(state,x,y){
+ return (state.field[x]*state.field[y]+state.leftover[x]*state.leftover[y])
+  /(2*SUM_W*SUM_W);}
+function stateAt(elapsedMs,input){
+ const beatFloat=elapsedMs/BEAT_MS;
+ const generation=Math.floor(elapsedMs/MASTER_MS);
+ const core=fieldAt(beatFloat,input);
+ return Object.freeze({...core,elapsedMs,generation,
+  beatIndex:Math.floor(core.beat),angleDeg:core.beat*SLOT_DEG,
+  canvases:1,panels:0,touchHandlers:0,terminal:false,
+  frozenSeal:FROZEN_SEAL,addedWeight:0,rechecked:false});}
+function swarmSeatCounts(){const counts=new Array(SLOTS).fill(0);
+ for(let s=0;s<168;s++)counts[s%SLOTS]++;return counts;}
+function fieldHash(state){let h=2166136261;
+ for(const v of state.field){const n=Math.round(v*1e9);
+  h^=n&0xffff;h=Math.imul(h,16777619);h^=(n>>>16)&0xffff;h=Math.imul(h,16777619);}
+ return h>>>0;}
+function assertions(){
+ const a=stateAt(0,""),b=stateAt(MASTER_MS,""),c=stateAt(0,"one core"),
+  d=stateAt(0,"polar opposite"),e=stateAt(12*BEAT_MS,"one core");
+ const counts=swarmSeatCounts();
+ let leftoverAnti=true,mirrorInvolution=true,cellsBounded=true;
+ for(let i=0;i<SLOTS;i++){
+  if(a.leftover[(i+24)%SLOTS]!==-a.leftover[i])leftoverAnti=false;
+  if(a.mirror[(SLOTS-i)%SLOTS]!==a.field[i])mirrorInvolution=false;}
+ for(let x=0;x<SLOTS;x++)for(let y=0;y<SLOTS;y++){
+  const v=cell(a,x,y);if(!(v>=-1&&v<=1))cellsBounded=false;}
+ const checks=[
+  STREAMS.length===48,SLOTS===48,SLOTS*SLOT_DEG===360,
+  a.contributions===48*48,a.contributionsPerSlot===48,
+  a.minContribution>0,
+  a.field.every(v=>v>0),
+  leftoverAnti,mirrorInvolution,cellsBounded,
+  cell(a,3,7)===cell(a,7,3),
+  Math.abs(a.reaction)<=1,Math.abs(c.reaction)<=1,
+  fieldHash(c)===fieldHash(stateAt(0,"one core")),
+  fieldHash(c)!==fieldHash(d),
+  fieldHash(a)===fieldHash(b)&&b.generation===a.generation+1,
+  e.beatIndex===12,
+  counts.reduce((x,y)=>x+y,0)===168,
+  counts.every((n,i)=>n+counts[(i+24)%SLOTS]===7),
+  a.canvases===1&&a.panels===0&&a.touchHandlers===0&&a.terminal===false,
+  a.frozenSeal===3610817023&&a.addedWeight===0&&a.rechecked===false,
+  STREAMS.filter(s=>s.valence<0).length===2,
+  551+94===645,48*48===2304,48*BEAT_MS===MASTER_MS];
+ return Object.freeze({checks:Object.freeze(checks),
+  passed:checks.filter(Boolean).length,total:checks.length,
+  allPass:checks.every(Boolean)});}
+let currentInput="",rafId=0,startedAt=0,current=null;
+function draw(state){
+ if(typeof document==="undefined")return state;
+ const canvas=document.getElementById("oneCore");
+ const stage=document.getElementById("arbiterStage");
+ if(stage){stage.dataset.oneCoreStreams=String(state.streams);
+  stage.dataset.oneCoreCanvases="1";
+  stage.dataset.oneCoreBeat=String(state.beatIndex);
+  stage.dataset.oneCoreGeneration=String(state.generation);
+  stage.dataset.oneCoreReaction=String(state.reaction);}
+ if(!canvas||!canvas.getContext)return state;
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ const W=innerWidth,H=innerHeight;
+ if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){
+  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);}
+ const x=canvas.getContext("2d");
+ x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+ const cx=W/2,cy=H/2,f=Math.min(W,H),step=f/SLOTS;
+ const cyan=[115,224,231],magenta=[248,219,237],gold=[255,243,214];
+ for(let gy=0;gy<SLOTS;gy++)for(let gx=0;gx<SLOTS;gx++){
+  const v=cell(state,gx,gy),m=Math.min(1,Math.abs(v)*3.2);
+  const base=v>=0?cyan:magenta;
+  const mix=m>0.72?gold:base;
+  const px=cx+(gx-23.5)*step,py=cy+(gy-23.5)*step;
+  x.beginPath();
+  x.arc(px,py,Math.max(0.6,step*(0.07+0.40*m)),0,Math.PI*2);
+  x.fillStyle="rgba("+mix[0]+","+mix[1]+","+mix[2]+","+(0.05+0.55*m)+")";
+  x.fill();}
+ const ray=(deg,color,width)=>{
+  const a=deg*Math.PI/180;
+  x.beginPath();x.lineWidth=width;x.strokeStyle=color;
+  x.arc(cx,cy,f*0.46,a-0.35,a+0.35);x.stroke();};
+ ray(state.inputDeg-90,"rgba(255,243,214,.85)",2);
+ ray(-state.inputDeg-90,"rgba(115,224,231,.55)",1.25);
+ ray(state.inputDeg+90,"rgba(248,219,237,.55)",1.25);
+ return state;}
+function apply(elapsedMs){current=draw(stateAt(elapsedMs,currentInput));return current;}
+function startMotion(){
+ if(typeof document==="undefined"||typeof requestAnimationFrame==="undefined")return;
+ const input=document.getElementById("askInput");
+ const form=document.getElementById("askBar");
+ if(input)input.addEventListener("input",()=>{currentInput=input.value;});
+ if(form)form.addEventListener("submit",()=>{
+  if(input)currentInput=input.value;});
+ startedAt=performance.now();
+ const loop=now=>{apply(now-startedAt);rafId=requestAnimationFrame(loop);};
+ rafId=requestAnimationFrame(loop);}
+const api=Object.freeze({STREAMS,SLOTS,SLOT_DEG,BEAT_MS,MASTER_MS,
+ FROZEN_SEAL,SUM_W,hashText,perspectiveDeg,alignment,contribution,
+ fieldAt,cell,stateAt,swarmSeatCounts,fieldHash,assertions,apply,
+ startMotion,get current(){return current;}});
+if(typeof window!=="undefined"){window.LivingOneCore=api;startMotion();}
+return api;})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingOneCore;
 </script>
 </body></html>

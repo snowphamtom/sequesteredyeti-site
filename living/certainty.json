@@ -13,8 +13,8 @@
   "color": "#fff3d6"
  },
  "source": {
-  "bytes": 467300,
-  "sha256": "4d734a4f789d73a142190655be320fdeb82887e0e6ddd66ffc48eaeaeb78049f"
+  "bytes": 463681,
+  "sha256": "ccb270f10745a86919c10454371a7483fc54cd01b3c44ed610160d6c13686029"
  },
  "pointers": [
   {
@@ -261,7 +261,7 @@
   "light": "fold light x0.62 y0.30 #fff3d6"
  },
  "cube48": {
-  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 · Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
+  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 \u00b7 Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
   "cells": 110592,
   "formula": "48^3",
   "shell": 13256,
@@ -2658,7 +2658,7 @@
     "occupancy48": 2129
    }
   ],
-  "reportedClaims": "48 masks/17s afterimage; H7 336 bits, H14 672 bits, m1=3 m48=97; masterpiece 1128=944+124+60, 7140 merges, 17 gold seams; manifold 240 roots, Fano 7, beta flip 48, Sidon 69184 — REPORTED from image text, not upgraded",
+  "reportedClaims": "48 masks/17s afterimage; H7 336 bits, H14 672 bits, m1=3 m48=97; masterpiece 1128=944+124+60, 7140 merges, 17 gold seams; manifold 240 roots, Fano 7, beta flip 48, Sidon 69184 \u2014 REPORTED from image text, not upgraded",
   "acts": [
    "afterimage",
    "parity",
@@ -3992,13 +3992,39 @@
   "rectifyRules": 29,
   "rectifyExact": 29,
   "rectifyCorrected": 0,
-  "topicsAfter": 52,
+  "topicsAfter": 53,
   "scriptsAfter": 47,
-  "registersAfter": 76,
-  "conductedCanvases": 21,
-  "totalCanvases": 23,
+  "registersAfter": 77,
+  "conductedCanvases": 0,
+  "totalCanvases": 1,
   "certaintyLeaves": 2095,
   "formula": "antipode i+24 mod48 dot -1 midpoint origin leftover 2p; 48x4=192 views; XYZ 47-x,47-y,47-z 55296 pairs; swarm pair 7 seats 24x7=168; rectify 29 closures recomputed, recomputation wins",
   "route": "polar opposite of impossibility = frame rotated 180, complement re-asked, measured leftover only, refused never fabricated; frozen seal referenced weightless"
+ },
+ "oneCore": {
+  "streams": 48,
+  "slots": 48,
+  "contributions": 2304,
+  "contributionsPerSlot": 48,
+  "cells": 2304,
+  "canvases": 1,
+  "canvasesRemoved": 20,
+  "conductorRemoved": true,
+  "dynamicCanvasesNeutralized": 3,
+  "deadCanvasStylesRemoved": 18,
+  "panels": 0,
+  "touchHandlers": 0,
+  "terminal": false,
+  "frozenSeal": 3610817023,
+  "addedWeight": 0,
+  "rechecked": false,
+  "swarm": 168,
+  "seatsPerAntipodePair": 7,
+  "boundaryRecords": 645,
+  "topics": 53,
+  "scripts": 47,
+  "registers": 77,
+  "formula": "F[i]=sum all 48 streams w(3+cos(2pi(i-phase-beat)/48))/4*align(input); L[i]=F[i]-F[i+24]; cell=(F[x]F[y]+L[x]L[y])/(2(sum w)^2)",
+  "route": "one state, one canvas, one render; every stream in every slot; typed input reweights all streams simultaneously; nothing separated"
  }
 }
