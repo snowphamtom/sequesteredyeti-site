@@ -3712,9 +3712,9 @@ function weather(t,dt,pn){cycTick();GROW=1-Math.exp(-Math.max(0,Date.now()-GROWN
   const sb=Math.cos(TAU*(hr-14.5)/24),dx=-Math.sin(OCB),dz=Math.cos(OCB);let wx=-sb*dx+.25*dz*Math.sign(sb),wz=-sb*dz-.25*dx*Math.sign(sb);const l=Math.hypot(wx,wz)||1;
   WX=wx/l;WZ=wz/l;WS=(1.2+3.3*Math.max(0,sb)+.8*Math.max(0,-sb))*(1+.25*Math.sin(pn/1000*.7)*Math.sin(pn/1000*.23));
   if(playing){const sd=dt/DAYS[speed]*86400;CLD[0]-=WX*WS*2*sd/2600;CLD[1]-=WZ*WS*2*sd/2600;}}
-let LOCK=false,SET0=true,FULL=1,FULLT=0,FULLW=1e4,STEPT=0;function frame(){SKIP=false;if(!formed()){requestAnimationFrame(frame);return;}if(SET0){SET0=false;setScene(9);last=performance.now();ft=16;}
+let LOCK=false,SET0=true,FULL=1,FULLT=0,FULLW=5e3,STEPT=0;function frame(){SKIP=false;if(!formed()){requestAnimationFrame(frame);return;}if(SET0){SET0=false;setScene(9);last=performance.now();ft=16;}
  const pn=performance.now(),dt=Math.min(.1,(pn-last)/1000);last=pn;ft=ft*.92+dt*1000*.08;
- if(FIXED)scale=FIXED;else if(ft>28&&scale>.4)scale=Math.max(.4,scale-.05);else if(pn-STEPT>400){if(ft>18.6&&scale>.4){scale=Math.max(.4,scale-.05);FULL=scale;FULLW=Math.min(320e3,FULLW*2);FULLT=STEPT=pn;}else if(ft<17.4&&scale<(pn-FULLT>FULLW?1:FULL)){scale=Math.min(1,scale+.03);STEPT=pn;}}
+ if(FIXED)scale=FIXED;else if(ft>28&&scale>.4)scale=Math.max(.4,scale-.05);else if(pn-STEPT>400){if(ft>18.6&&scale>.4){if(pn-FULLT>3e3)FULLW=Math.min(60e3,FULLW*2);scale=Math.max(.4,scale-.05);FULL=scale;FULLT=STEPT=pn;}else if(ft<17.4&&scale<(pn-FULLT>FULLW?1:FULL)){scale=Math.min(1,scale+.03);STEPT=pn;if(scale==1)FULLW=5e3;}}
  const W=Math.round(innerWidth*Math.min(devicePixelRatio||1,1.5)*scale),H=Math.round(innerHeight*Math.min(devicePixelRatio||1,1.5)*scale);
  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
  if(playing&&window.__race&&scene===9&&!CAPQ){const c=new Date(),now=((c.getHours()*60+c.getMinutes())*60+c.getSeconds()+c.getMilliseconds()/1000)/86400;DAYN=Math.floor((c.getTime()/6e4-c.getTimezoneOffset())/1440);if(!LOCK){LOCK=true;t=now;}t=(t+dt/86400+(((now-t+1.5)%1)-.5)*Math.min(1,dt*.5)+1)%1;}
