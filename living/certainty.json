@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 256443,
-    "sha256": "0d08fe0f365c504f5f02f3438464a58529288ddb1326e61d5b1795231b229982"
+    "bytes": 77368,
+    "sha256": "48491bec469ca9867518292ec20d8e04b4535f809823b89451447c18c6ba5f3b"
   },
   "pointers": [
     {
@@ -478,8 +478,8 @@
     ],
     "slotFormula": "FNV-1a(text)%48",
     "sampleFormula": "FNV-1a(text)%288",
-    "swarm": "escort ask executes one beat live with exact input",
-    "typing": "pixel/home reaction live per keystroke",
+    "swarm": "none on home",
+    "typing": "none; arbiter does not react to typing or touch",
     "zenithVisual": {
       "arcs": 48,
       "rings": 16,
@@ -546,14 +546,6 @@
       ],
       "blend": "screen"
     },
-    "parallax": {
-      "stagePx": 4,
-      "stageYPx": 3,
-      "rotateYDeg": 2,
-      "rotateXDeg": -1.5,
-      "reflectionPx": 10,
-      "shadowPx": 8
-    },
     "colors": {
       "cyan": "rgb(115,224,231)",
       "magenta": "rgb(248,219,237)",
@@ -576,7 +568,7 @@
       "lattice": "3D arbiter at (23.5,23.5,z); 12D vector D1=23.5 D2=23.5 D3=z D4=z rest 0"
     },
     "approach": {
-      "sequence": "4 beats approach z24->0, 2 beats press z0, 4 beats retreat z0->24; total 7200ms; repeat 48 beats; ask/pointer triggers",
+      "sequence": "4 beats approach z24->0, 2 beats press z0, 4 beats retreat z0->24; total 7200ms; repeat 48 beats; autonomous only",
       "target": {
         "x": 0.72,
         "y": 0.56
@@ -623,43 +615,46 @@
     }
   },
   "arbiterResting": {
-    "beatMs": 720,
-    "breath": {
-      "beats": 4,
-      "ms": 2880,
-      "bobPx": 3,
-      "scaleAmplitude": 0.008
-    },
-    "gaze": {
-      "beats": 12,
-      "ms": 8640,
-      "wander": "sin exact bounded -1..1",
-      "pointer": "normalized -1..1 smoothed 180ms"
-    },
-    "blinkGlow": {
-      "beats": 6,
-      "ms": 4320,
-      "windowMs": 120,
-      "brightnessDip": 0.18
-    },
-    "states": [
-      "resting",
-      "attending",
-      "listening",
-      "responding"
+    "autonomous": true,
+    "touchResponsive": false,
+    "idleActs": [
+      "breath",
+      "bounce",
+      "tennis",
+      "bowling",
+      "walk",
+      "gaze"
     ],
-    "reactions": {
-      "pointermove": "look/lean attending",
-      "pointerdown": "responding energy 1",
-      "focus": "listening .45",
-      "typing": "listening nod 5px energy .65",
-      "submit/living-ask/arbiter-reaction": "responding energy 1",
-      "yeti-swarm-beat": "admitted responding .8, held attending .3"
-    },
-    "energyDecayMs": 720,
-    "continuous": "requestAnimationFrame while visible; hidden pauses, visibility resumes; reduced-motion static",
-    "depthInteraction": "resting displacement multiplied by 1-depthProgress; exactly zero at hand press",
-    "layers": "hero transform/filter, reflection opacity/filter, floor brightness, shadow brightness, response/text glow and state datasets",
-    "assertions": "LivingArbiterResting 13/13 model + 3 DOM checks in browser"
+    "assertions": "LivingArbiterResting 16/16 model + 3 DOM checks"
+  },
+  "arbiterHomeOnly": {
+    "shown": [
+      "arbiter",
+      "response window",
+      "text window"
+    ],
+    "mainSections": 0,
+    "touchResponses": 0,
+    "pointerEvents": "none on arbiter stage/image",
+    "textWindow": "kept",
+    "resting": "autonomous",
+    "idleActs": [
+      "breath",
+      "bounce",
+      "tennis",
+      "bowling",
+      "walk",
+      "gaze"
+    ],
+    "idleCycleBeats": 48,
+    "actBeats": 8,
+    "bytesRemoved": 181306,
+    "idlePresence": {
+      "leaveAfterMs": 1200000,
+      "exitBeats": 8,
+      "enterBeats": 8,
+      "offScreenOffsetXvw": 120,
+      "returnTrigger": "user types prompt in text window only"
+    }
   }
 }
