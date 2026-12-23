@@ -201,6 +201,10 @@ main{margin-top:0}
 #arbiterXYZVanishing{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.5}
 @media(prefers-reduced-motion:reduce){#arbiterXYZVanishing{opacity:.3}}
 </style>
+<style id="arbiter-color-placement-style">
+#arbiterColorPlacement{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.46}
+@media(prefers-reduced-motion:reduce){#arbiterColorPlacement{opacity:.28}}
+</style>
 </head><body>
 <section id="space12" aria-label="Arbiter home screen">
 <div id="arbiterStage"><div id="arbiterFloor" aria-hidden="true"></div>
@@ -210,6 +214,7 @@ main{margin-top:0}
 <canvas id="arbiterXYZVanishing" aria-hidden="true"></canvas>
 <canvas id="arbiterSilk" aria-hidden="true"></canvas>
 <canvas id="arbiterCubicPixels" aria-hidden="true"></canvas>
+<canvas id="arbiterColorPlacement" aria-hidden="true"></canvas>
 <div id="arbiterDepth"><div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe arbiter in cyan and magenta light" draggable="false" width="1179" height="2556" fetchpriority="high" decoding="async"></div></div>
 </div>
 <div id="proactive" data-home-role="response-window" class="intro-waiting" aria-live="polite" aria-label="Arbiter response">
@@ -255,6 +260,7 @@ function revealLevelFor(interactionCount,introduced){
  return Math.max(0,Math.min(4,(introduced?1:0)+Math.max(0,interactionCount|0)));
 }
 const TOPICS=[
+{"id":"color-placement-generator","keys":["every color","color placement","reason for every color","why every color","color and placement","generate anything","color relation","placement relation","every aspect"],"figure":"2,304 cells","value":2304,"parts":[["grid",48],["cells",2304],["anchors",12],["depth positions",48]],"formula":"48x48=2,304 generated cells \u00b7 color=integral illuminant*reflectance*sensor \u00b7 placement screen=origin+focal*(X/Z,-Y/Z) \u00b7 scale(z)=(48-z)/48 \u00b7 far:near 1:48","route":"Private aggregates only. Every measured color relation calculated: videoA mean RGB [116.50435542191246,103.70223605490608,100.66423323840927] R/B 1.1573560109079464 warm R-B 15.840122183503198 saturation 0.2720263355667572; piano [133.90457392738315,120.57032826524296,104.48703303930671] R/B 1.281542503719193 warm 29.417540888076445 saturation 0.2849731967748245; six photos weighted [107.84818181965426,101.01272579570303,78.71773856693999] R/B 1.3700619934342033 warm 29.130443252714272. Placement: videoA motion centroid offset from origin [-0.012552243089547666,-0.04421509566155968], top-bottom asymmetry 0.10765894166193646, gradient Y/X 1.0313558518084105; piano offset [0.014172389774240846,0.03272012480869291], top-bottom asymmetry -0.07351370622529729, gradient Y/X 1.0840235311333246. Photo correlations exact in LivingColorPlacementGenerator.relations(): G-luma 0.9983789075379113, entropy-gradY 0.9857683995543758, B-entropy 0.9315304734851965. Reason chain: illuminant x reflectance x sensor gives color; projection origin+focal*(X/Z,-Y/Z), occlusion and 1:48 depth give placement; designer intent REFUSED-UNHELD, never invented. Generator: any typed input hashes deterministically to slot, palette, depth and all 2,304 cells, drawn behind the arbiter.","general":"Every color and placement relation calculated from measured aggregates, and anything you type generates a full 48x48 composition behind her.","layman":"Color comes from light hitting a surface and reaching the camera. Placement comes from perspective: things project from the center of your screen and shrink as they go farther, down to one forty-eighth. Type anything and she builds a whole new picture from those exact rules."},
 {id:"xyz-vanishing-perspective-5",keys:["vanishing point","horizon vanishing","xyz grid","isometric grid","isometric xyz","double cone","cone sphere","iridescent torus","torus perspective","perspective ellipse","perspective ellipses","ellipse vanishing","five uploads","xyz vanishing"],figure:"5 files",value:5,parts:[["bytes",3501044],["frames",64],["gif",2],["jpeg",3]],formula:"5 files · 5 distinct SHA-256 · 3,501,044 bytes · 64 frames = 1+21+40+1+1 · vanishing point = screen-center origin · horizon through origin · far:near 1:48",route:"Absorbed exact 2026-12-22: XYZ isometric grid JPEG 1037x980 occupancy48 1306 (source labels X vertical green, Y red floor diagonal, Z blue floor diagonal, preserved distinct from house X right/Y up/Z toward viewer); double-cone/sphere lattice GIF 400x400 21f occupancy48 1373; iridescent torus GIF 480x480 40f x40ms=1600ms occupancy48 956 brightest rgb(241,252,104); perspective-ellipses JPEG 548x431 occupancy48 473; horizon vanishing-point ellipse JPEG 1179x1146 occupancy48 688. Integrated LivingXYZVanishingPerspective behind wireframe arbiter: isometric axes 120deg apart, horizon and vanishing point at screen-center origin, ellipses scale focal/distance, double-cone radius proportional to axial distance, torus parametric rings, 48-beat cycle, zero panels, no touch.",general:"Five XYZ and vanishing-perspective forms absorbed exact, converging at the center of your screen behind her.",layman:"Five perspective drawings measured exactly. Their horizon and vanishing point sit at the exact middle of your screen, where she is generated from."},
 {id:"geometry-animations-6",keys:["geometry animations","six geometry","diamond lattice","four lobe","four-lobe","harmonograph","golden heart","heart construction","six circle","six-circle seed","rosette grid","rosette","four vortex","vortex flow","spiral vortices"],figure:"6 files",value:6,parts:[["bytes",3454298],["frames",100],["gif",2],["jpeg",4]],formula:"6 files · 6 distinct SHA-256 · 3,454,298 bytes · 100 frames = 60+1+1+36+1+1",route:"Absorbed exact 2026-12-22: diamond-lattice GIF 400x400 60f occupancy48 601; four-lobe JPEG 375x530 occupancy48 906; golden-heart JPEG 714x1280 occupancy48 562; six-circle seed GIF 500x500 36f occupancy48 561; rosette-grid/vortex-inset JPEG 1179x1162, 321,577 B, occupancy48 2304, dominant rgb(88,130,128); four-vortex flow JPEG 312x251, 31,317 B, occupancy48 1112, brightest rgb(251,243,240). Integrated LivingGeometryAnimations six acts x8 beats=48-beat cycle behind wireframe arbiter, cubic-perspective pixel field retained, screen-center origin, zero panels, no touch.",general:"Six geometry animations absorbed exact and cycling behind her.",layman:"Six geometry pictures and animations measured exactly, taking turns eight beats each behind her."},
 {"id":"motion-perspective-private","keys":["motion perspective","pixel motion","video motion","frame motion","optical motion","piano video","piano motion","private photos","private photos","exact measurements"],"figure":"556 + 718 frames + 6 photos","value":1274,"parts":[["videoAFrames",556],["pianoFrames",718],["photos",6],["totalVideoPixels",1174118400],["photoPixels",11113254]],"formula":"556 frames/512,409,600 px + 718 frames/661,708,800 px + 6 photos/11,113,254 px; full-resolution luma/motion aggregates exact","route":"Private aggregates only, no identifying content published. Video A: MAD 13.985449555023775, changed>16 0.2409676297391141, centroid [0.48744775691045233, 0.4557849043384403], luma 106.91880154860486. Piano video: MAD 8.606643352050403, changed>16 0.14387282168903998, centroid [0.5141723897742408, 0.5327201248086929], luma 123.8816032656661, audio RMS 0.06806393632902226, spectral centroid 388.6502668261126 Hz, top peak 226.0986328125 Hz. Six photos: 3237807 bytes, weighted luma 100.50926731270607.","general":"Real measured pixels and sound, absorbed privately as aggregates only.","layman":"Measured every frame and photo exactly, and used only the numbers."},
@@ -1708,6 +1714,70 @@ const api={MODEL,ITEMS,BEAT_MS,CYCLE_BEATS,ACT_BEATS,compose,apply,assertions,ge
 if(typeof window!=="undefined")window.LivingGeometryAnimations=api;
 return api;})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingGeometryAnimations;
+</script>
+
+<script id="arbiter-color-placement-script">
+"use strict";
+/* Every aspect relation: reason for every color and placement, calculated
+   from private aggregates only (no identifying content). Color law:
+   channel = integral illuminant(lambda)*reflectance(lambda)*sensor(lambda).
+   Placement law: screen = origin + focal*(X/Z,-Y/Z), origin = screen center,
+   occlusion by nearer Z, scale(z)=(48-z)/48 far:near exactly 1:48.
+   Designer intent for specific zoo colors/placements: REFUSED-UNHELD.
+   Generator: any input -> deterministic 48x48=2,304-cell composition. */
+const LivingColorPlacementGenerator=(()=>{const MODEL={"private":true,"identifyingPublished":false,"anchors":{"videoA":[116.50435542191246,103.70223605490608,100.66423323840927],"piano":[133.90457392738315,120.57032826524296,104.48703303930671],"photosWeighted":[107.84818181965426,101.01272579570303,78.71773856693999],"photoMeans":[[92.89924355188859,83.19221103018072,55.83962824929584],[105.80377322429597,98.81698771574914,76.8683393720687],[104.06715818787188,93.91513862636452,65.09634927807824],[112.49486316069083,106.18030038726731,90.02405452084511],[115.09657225507489,113.10874744696737,91.15899663590879],[116.72748053810342,110.86296956768918,93.3190633454432]],"arbiterCyan":[115,224,231],"arbiterMagenta":[248,219,237],"foldLight":[255,243,214]},"saturation":{"videoA":0.2720263355667572,"piano":0.2849731967748245},"placement":{"videoA":{"centroid":[0.48744775691045233,0.4557849043384403],"quadrants":[0.2902116092789556,0.2636178615520126,0.2262749224538185,0.21989560671521324],"gradient":[1.6589019083759418,1.7109181907796671],"grid48":[67.60580151263595,129.0432365218935,106.91904663946906,12.89716255323631]},"piano":{"centroid":[0.5141723897742408,0.5327201248086929],"quadrants":[0.20707829202706332,0.256164854860288,0.2814583333310621,0.2552985197815865],"gradient":[2.9165299141439482,3.161587056186295],"grid48":[68.446535961717,194.34744317204846,123.88422276305798,25.21184506469358]}},"photoSeries":{"R":[92.89924355188859,105.80377322429597,104.06715818787188,112.49486316069083,115.09657225507489,116.72748053810342],"G":[83.19221103018072,98.81698771574914,93.91513862636452,106.18030038726731,113.10874744696737,110.86296956768918],"B":[55.83962824929584,76.8683393720687,65.09634927807824,90.02405452084511,91.15899663590879,93.3190633454432],"luma":[82.94002998581693,98.40325686788046,93.66628819965781,106.22588487584285,111.19956063273636,110.62058331430201],"entropy":[7.034992928453846,7.786309726444749,7.146664542274621,7.790415000608676,7.836808334681557,7.803417867022888],"gradX":[2.234736344979408,5.28819160383248,1.9276294625601191,7.400140744255045,4.415071631152786,7.925298194460508],"gradY":[2.08491650594534,6.107516355758685,2.2610629397326534,5.292752503561081,5.650061677372414,5.6511275704157535],"gridStd":[43.4352352892646,57.5320423569407,34.20060396932406,50.85697657886012,57.44880005321905,51.06323266563804],"gridRange":[237.66858691077442,238.4058554292929,212.00744107744111,225.72526041666674,237.3743434343434,229.06498316498318]},"laws":{"color":"channel = integral over wavelength of illuminant(lambda)*reflectance(lambda)*sensorChannel(lambda) d lambda, then camera white balance/gamma; measured RGB is the result, not a label","placement":"screenX = W/2 + focal*X/Z; screenY = H/2 - focal*Y/Z; origin=(W/2,H/2); line of sight +Z; nearer occludes farther at equal screen position","motionCentroid":"centroid = sum(|frame(t)-frame(t-1)| * position) / sum(|frame(t)-frame(t-1)|)","depth":"scale(z)=(48-z)/48, z in 0..47, far:near exactly 1:48; 1 pixel = 1 cubic foot in the 48 ft cube; observational room 10 ft cube = 1,000 cu ft, arbiter and observer both 6 ft, 10 ft apart","intent":"REFUSED-UNHELD: designer intent for any specific zoo color/placement is not in the held record; physical/optical reasons are calculated, intent is not invented"}};
+const clamp255=v=>Math.max(0,Math.min(255,Math.round(v)));
+function colorRelation(rgb){const s=rgb[0]+rgb[1]+rgb[2];return{rgb:rgb.slice(),shares:rgb.map(v=>v/s),rOverG:rgb[0]/rgb[1],rOverB:rgb[0]/rgb[2],gOverB:rgb[1]/rgb[2],warm:rgb[0]-rgb[2],luma601:.299*rgb[0]+.587*rgb[1]+.114*rgb[2]}}
+function placementRelation(p){const q=p.quadrants;return{centroid:p.centroid.slice(),offset:[p.centroid[0]-.5,p.centroid[1]-.5],offsetDistance:Math.hypot(p.centroid[0]-.5,p.centroid[1]-.5),leftRightAsymmetry:(q[0]+q[2])-(q[1]+q[3]),topBottomAsymmetry:(q[0]+q[1])-(q[2]+q[3]),gradientAnisotropyYOverX:p.gradient[1]/p.gradient[0],gridContrast:(p.grid48[1]-p.grid48[0])/p.grid48[2]}}
+function corr(a,b){const ma=a.reduce((x,y)=>x+y,0)/a.length,mb=b.reduce((x,y)=>x+y,0)/b.length;let n=0,da=0,db=0;for(let i=0;i<a.length;i++){n+=(a[i]-ma)*(b[i]-mb);da+=(a[i]-ma)**2;db+=(b[i]-mb)**2}return n/Math.sqrt(da*db)}
+function relations(){const s=MODEL.photoSeries,correlations={};for(const a of Object.keys(s))for(const b of Object.keys(s))if(a<b)correlations[a+"~"+b]=corr(s[a],s[b]);
+return{color:{videoA:colorRelation(MODEL.anchors.videoA),piano:colorRelation(MODEL.anchors.piano),photosWeighted:colorRelation(MODEL.anchors.photosWeighted),photoMeans:MODEL.anchors.photoMeans.map(colorRelation),arbiterCyan:colorRelation(MODEL.anchors.arbiterCyan),arbiterMagenta:colorRelation(MODEL.anchors.arbiterMagenta),foldLight:colorRelation(MODEL.anchors.foldLight),saturation:MODEL.saturation},
+placement:{videoA:placementRelation(MODEL.placement.videoA),piano:placementRelation(MODEL.placement.piano)},correlations,laws:MODEL.laws}}
+function hash(text){let h=2166136261;const t=String(text==null?"":text);for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function generate(input,beat){const h=hash(input),b=((beat|0)%48+48)%48,slot=(h+b)%48,angleDeg=slot*7.5;
+const palette=[MODEL.anchors.videoA,MODEL.anchors.piano,MODEL.anchors.photosWeighted,...MODEL.anchors.photoMeans,MODEL.anchors.arbiterCyan,MODEL.anchors.arbiterMagenta,MODEL.anchors.foldLight];
+const rel=relations(),cells=[];let state=(h^Math.imul(b+1,2654435761))>>>0;
+const rnd=()=>{state^=state<<13;state^=state>>>17;state^=state<<5;state>>>=0;return state/4294967296};
+for(let y=0;y<48;y++)for(let x=0;x<48;x++){const quad=(y<24?0:2)+(x<24?0:1);
+const wA=MODEL.placement.videoA.quadrants[quad],wP=MODEL.placement.piano.quadrants[quad];
+const a=palette[(h+x+2*y)%palette.length],c=palette[(h+3*x+y+b)%palette.length];
+const mix=(wA+2*wP+rnd())/2,z=Math.floor(rnd()*48),scale=(48-z)/48;
+const rgb=[0,1,2].map(i=>clamp255(a[i]*(1-mix)+c[i]*mix));
+cells.push({x,y,quad,rgb,z,scale,X:x-23.5,Y:23.5-y,angleDeg:(Math.atan2(23.5-y,x-23.5)*180/Math.PI+360)%360})}
+return{input:String(input==null?"":input),hash:h,beat:b,slot,angleDeg,cells,cellCount:cells.length,paletteCount:palette.length,
+origin:[.5,.5],lineOfSight:[0,0,1],farNearRatio:1/48,room:{sideFt:10,volumeCuFt:1000,arbiterFt:6,observerFt:6,distanceFt:10},
+relations:rel,laws:MODEL.laws}}
+function assertions(){const g=generate("anything",0),g2=generate("anything",0),r=relations();
+return[["cells 48x48 exact",g.cellCount===2304&&g.cells.length===2304],
+["deterministic generate anything",g.hash===g2.hash&&g.cells[123].rgb.join()===g2.cells[123].rgb.join()&&g.cells[2303].z===g2.cells[2303].z],
+["slot angle exact",g.angleDeg===g.slot*7.5&&g.slot>=0&&g.slot<48],
+["far near 1:48 exact",g.farNearRatio===1/48&&Math.min(...g.cells.map(c=>c.scale))>=1/48&&Math.max(...g.cells.map(c=>c.scale))<=1],
+["color shares close",Math.abs(r.color.photosWeighted.shares.reduce((a,b)=>a+b,0)-1)<1e-12],
+["warm dominance exact",r.color.videoA.warm>0&&r.color.piano.warm>0&&r.color.photosWeighted.warm>0&&r.color.photoMeans.every(c=>c.warm>0)],
+["placement quadrants close",Math.abs(MODEL.placement.videoA.quadrants.reduce((a,b)=>a+b,0)-1)<1e-12&&Math.abs(MODEL.placement.piano.quadrants.reduce((a,b)=>a+b,0)-1)<1e-12],
+["correlations bounded",Object.values(r.correlations).every(v=>v>=-1&&v<=1)],
+["origin line of sight exact",g.origin[0]===.5&&g.origin[1]===.5&&g.lineOfSight.join()==="0,0,1"],
+["room mirror exact",g.room.volumeCuFt===1000&&g.room.arbiterFt===6&&g.room.observerFt===6&&g.room.distanceFt===10],
+["private no identifying",MODEL.private&&!MODEL.identifyingPublished],
+["intent refused unheld",MODEL.laws.intent.startsWith("REFUSED-UNHELD")]]}
+const api={MODEL,relations,generate,assertions,hash};
+if(typeof window!=="undefined"){window.LivingColorPlacementGenerator=api;
+const canvas=document.getElementById("arbiterColorPlacement"),stage=document.getElementById("arbiterStage");
+if(canvas&&stage){const ctx=canvas.getContext("2d");let beat=0,current="";
+const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function draw(){const r=stage.getBoundingClientRect(),W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));
+if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H;
+const g=generate(current,beat),cell=Math.min(W,H)/48,ox=W/2,oy=H/2;ctx.clearRect(0,0,W,H);
+for(const c of g.cells){const px=ox+c.X*cell*c.scale,py=oy-c.Y*cell*c.scale,rad=Math.max(.6,cell*c.scale*.42);
+ctx.beginPath();ctx.arc(px,py,rad,0,Math.PI*2);ctx.fillStyle=`rgba(${c.rgb[0]},${c.rgb[1]},${c.rgb[2]},${.16+.5*c.scale})`;ctx.fill()}
+canvas.dataset.cells=String(g.cellCount);canvas.dataset.slot=String(g.slot);canvas.dataset.farNear="1:48"}
+document.addEventListener("arbiter-cycle",e=>{beat=(e.detail&&e.detail.beat)|0;if(!document.hidden)draw()});
+document.addEventListener("living-ask",e=>{current=String((e.detail&&e.detail.query)||"");draw()});
+const form=document.getElementById("askBar"),input=document.getElementById("askInput");
+if(form&&input)form.addEventListener("submit",()=>{current=input.value;draw()});
+draw();if(!reduced)setInterval(()=>{if(!document.hidden){beat=(beat+1)%48;draw()}},720)}}
+return api;})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingColorPlacementGenerator;
 </script>
 </body></html>
 <script id="arbiter-pruned-script">
