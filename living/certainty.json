@@ -14,8 +14,8 @@
  },
  "source": {
   "path": "living/index.html",
-  "bytes": 160237,
-  "sha256": "96230050690d40e283fbcd9a8180c62c7ef666539e7c10a3969c99feb6933d6e",
+  "bytes": 168722,
+  "sha256": "88d7e982b3a47c557ee432948c10743507c79f1cd0c38ddb7194765e0d38859a",
   "rootCopy": "index.html byte-identical to living/index.html"
  },
  "pointers": [
@@ -263,7 +263,7 @@
   "light": "fold light x0.62 y0.30 #fff3d6"
  },
  "cube48": {
-  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 · Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
+  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 \u00b7 Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
   "cells": 110592,
   "formula": "48^3",
   "shell": 13256,
@@ -1010,12 +1010,15 @@
   "planeSqFt": 2304,
   "volumeCuFt": 110592,
   "heightFt": 6,
-  "widthFt": 2.767605633802817,
+  "widthFt": 3.186023622047244,
   "distFt": "4+z/4 (z0=4,z24=10,z47=15.75)",
   "optical": "heightPx=min(W,H)*6/distFt, FOV lynchpin 53.130102deg, origin screen center, LOS Z, 1:48",
   "parallax": "x=-tan(dyaw)*focal, y=tan(dpitch)*focal, clamped display",
   "assertions": "12/12 PASS",
-  "visual": "your_files/horizon_arbiter_visual/arbiter_life_size_horizon.png 330011B sha256 3536259e7f806b9756e3a5ab1b45fd5e61a540960dd0ed2157d743695648b6d7"
+  "visual": "your_files/horizon_arbiter_visual/arbiter_life_size_horizon.png 330011B sha256 3536259e7f806b9756e3a5ab1b45fd5e61a540960dd0ed2157d743695648b6d7",
+  "frameWidthFt": 3.481299212598425,
+  "frameHeightFt": 7.547244094488189,
+  "ftPerSourcePx": "3/1016"
  },
  "claudeArtifactA2p8": {
   "url": "https://claude.ai/artifact/A2p8NAek9KKv1b3gMYLxJr",
@@ -1233,10 +1236,13 @@
    ]
   },
   "lifeSize": {
-   "frameHeightFt": 6,
-   "frameWidthFt": 2.767605633802817,
-   "figureHeightFt": 4.769953051643192,
-   "figureWidthFt": 2.532863849765258,
+   "arbiterHeightFt": 6,
+   "ftPerSourcePx": "3/1016",
+   "frameHeightFt": 7.547244094488189,
+   "frameWidthFt": 3.481299212598425,
+   "figureHeightFt": 6,
+   "figureWidthFt": 3.186023622047244,
+   "environmentHeightFraction": "1/8",
    "distFt": "4+z/4",
    "distRestFt": 10,
    "distPressFt": 4,
@@ -1273,5 +1279,133 @@
   "assertions": "LivingArbiterVolume 16/16 PASS; LivingAsk 21/21; total sweep 211/211; 19 script blocks syntax-clean; external URLs 0; Math.random 0; pointer/touch handlers 0",
   "sourceBytes": 160237,
   "sourceSha256": "96230050690d40e283fbcd9a8180c62c7ef666539e7c10a3969c99feb6933d6e"
+ },
+ "arbiterEnvironment": {
+  "sideFt": 48,
+  "faceSqFt": 2304,
+  "surfaceSqFt": 13824,
+  "volumeCuFt": 110592,
+  "boundsFt": {
+   "min": -24,
+   "max": 24
+  },
+  "cellCentersFt": {
+   "min": -23.5,
+   "max": 23.5,
+   "step": 1
+  },
+  "faces": 6,
+  "edges": 12,
+  "edgeTotalFt": 576,
+  "corners": 8,
+  "faceDiagonalFt": 67.88225099390857,
+  "spaceDiagonalFt": 83.13843876330611,
+  "shellCells": 13256,
+  "interiorCells": 97336,
+  "occupiedCuFt": 468,
+  "vacantCuFt": 110124,
+  "occupiedFraction": "13/3072",
+  "vacantFraction": "3059/3072",
+  "origin": "screen center",
+  "lineOfSight": [
+   0,
+   0,
+   1
+  ],
+  "axes": "XYZ right-handed",
+  "panels": 0,
+  "ratios": {
+   "linear": "48:1",
+   "area": "2304:1",
+   "volume": "110592:1"
+  },
+  "slide": {
+   "tMin": 0,
+   "tMax": 47,
+   "formula": "side=48-t ft; scale=(48-t)/48; face=(48-t)^2; surface=6(48-t)^2; volume=(48-t)^3; dV/dt=-3(48-t)^2",
+   "averageScale": "49/96",
+   "averageVolumeCuFt": 28236.25,
+   "volumeIntegral": 1327103.75,
+   "samples": [
+    [
+     0,
+     48,
+     2304,
+     110592,
+     0
+    ],
+    [
+     1,
+     47,
+     2209,
+     103823,
+     6769
+    ],
+    [
+     12,
+     36,
+     1296,
+     46656,
+     63936
+    ],
+    [
+     24,
+     24,
+     576,
+     13824,
+     96768
+    ],
+    [
+     36,
+     12,
+     144,
+     1728,
+     108864
+    ],
+    [
+     47,
+     1,
+     1,
+     1,
+     110591
+    ]
+   ]
+  },
+  "placements": {
+   "formula": "integer side s: (49-s)^3",
+   "total": 1382976,
+   "discreteVolumeSum": 1382976,
+   "examples": [
+    [
+     1,
+     110592
+    ],
+    [
+     6,
+     79507
+    ],
+    [
+     12,
+     50653
+    ],
+    [
+     24,
+     15625
+    ],
+    [
+     47,
+     8
+    ],
+    [
+     48,
+     1
+    ]
+   ]
+  },
+  "assertions": "LivingArbiterEnvironment 19/19; LivingAsk 22/22",
+  "arbiterHeightFt": 6,
+  "arbiterWidthFt": 3.186023622047244,
+  "arbiterHeightFraction": "1/8",
+  "ftPerSourcePx": "3/1016"
  }
 }
