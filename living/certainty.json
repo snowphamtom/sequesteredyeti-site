@@ -13,8 +13,8 @@
   "color": "#fff3d6"
  },
  "source": {
-  "bytes": 644282,
-  "sha256": "c449b3a6ea129b7192541916a3d619525a9c0f3c3b131e3c1765b7b2d5943bc1"
+  "bytes": 652575,
+  "sha256": "df538b01c145307dca46e155bc7fb529ff71ab90a89ed283569ccba3ff62f4fb"
  },
  "pointers": [
   {
@@ -261,7 +261,7 @@
   "light": "fold light x0.62 y0.30 #fff3d6"
  },
  "cube48": {
-  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 · Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
+  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 \u00b7 Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
   "cells": 110592,
   "formula": "48^3",
   "shell": 13256,
@@ -2658,7 +2658,7 @@
     "occupancy48": 2129
    }
   ],
-  "reportedClaims": "48 masks/17s afterimage; H7 336 bits, H14 672 bits, m1=3 m48=97; masterpiece 1128=944+124+60, 7140 merges, 17 gold seams; manifold 240 roots, Fano 7, beta flip 48, Sidon 69184 — REPORTED from image text, not upgraded",
+  "reportedClaims": "48 masks/17s afterimage; H7 336 bits, H14 672 bits, m1=3 m48=97; masterpiece 1128=944+124+60, 7140 merges, 17 gold seams; manifold 240 roots, Fano 7, beta flip 48, Sidon 69184 \u2014 REPORTED from image text, not upgraded",
   "acts": [
    "afterimage",
    "parity",
@@ -6617,6 +6617,258 @@
   },
   "topics": 68,
   "registers": 94,
+  "terminal": false
+ },
+ "snowFlowerCubeArcsNature": {
+  "directive": "Taylor 2026-12-23 00:22 CT silver flower skin cube; straight lines are for measuring, no straight lines in nature; absorb exact integrate Snow",
+  "upload": {
+   "file": "2532A08F-59C9-40B0-8673-A703C8C6FE57-photo-ED4475B4-BBE8-4523-9185-DD53C7E4A615.jpg",
+   "bytes": 270661,
+   "sha256": "3fc4809993a64b5b737fe806779ea4fa3288f4018189f334ba6657b760db76b3",
+   "width": 1034,
+   "height": 1049,
+   "pixels": 1084666,
+   "uniqueColors": 73007,
+   "meanRgb": [
+    178.45311736516126,
+    172.3294083155552,
+    168.8956176371344
+   ],
+   "lumaMean": 173.38338917251946,
+   "entropyBits": 10.836068202074191,
+   "nonWhiteMinLt240": 757645,
+   "bbox": [
+    49,
+    21,
+    1002,
+    1017
+   ],
+   "bboxSize": [
+    954,
+    997
+   ],
+   "centroidNonWhite": [
+    525.8905028080434,
+    513.4358294451887
+   ],
+   "occupancy48Any": 1700,
+   "occupancy48Majority": 1636,
+   "blackLt40": 57502,
+   "visibleFaces": 3,
+   "embedded": false
+  },
+  "arcLaw": {
+   "law": "straight lines are for measuring; there are no straight lines in nature",
+   "nature": "arcs",
+   "straight": "measuring-only",
+   "natureCurvature": "kappa=1/r, nonzero",
+   "straightCurvature": 0,
+   "circleCircumference": "2*pi*r",
+   "neighborArcDeg": 60,
+   "neighborArcRad": 1.0471975511965976,
+   "neighborArcLength": "pi*r/3",
+   "neighborChord": "r (measuring)",
+   "sagitta60": 0.1339745962155614,
+   "vesicaArcDeg": 120,
+   "vesicaArcRad": 2.0943951023931953,
+   "vesicaArcLength": "2*pi*r/3",
+   "flowerCirclesPerFace": 19,
+   "arcLengthPerFace": "19*2*pi*r=38*pi*r",
+   "arcLengthPerFaceCoeff": 119.38052083641213,
+   "visibleCircleInstances": 57,
+   "allFaceCircleInstances": 114,
+   "measuring": {
+    "cubeEdges": 12,
+    "cubeCorners": 8,
+    "cubeFaces": 6,
+    "axes": 3,
+    "gridDivisions": 48,
+    "role": "frame/grid/axes/chords/dimensions/cell boundaries only"
+   },
+   "natureArcs": [
+    "flower circles",
+    "vesica arcs",
+    "scale shingle arcs",
+    "skin layer boundaries",
+    "gill filaments",
+    "spine curve",
+    "whiskers",
+    "tail curl",
+    "eye oculus",
+    "palm node rings"
+   ],
+   "straightInNature": 0
+  },
+  "skinStackMm": 0.8,
+  "layers": 5,
+  "scales": 3000,
+  "genomeBp": 42000,
+  "anatomy": {
+   "bones": 312,
+   "vertebrae": 71,
+   "muscles": 108,
+   "limbs": 4,
+   "digits": 20,
+   "gills": 6,
+   "gillFilaments": 252,
+   "ridgeSegments": 140,
+   "palmNodesTotal": 72,
+   "wings": 0,
+   "lengthCm": 22.0,
+   "massG": 42.0
+  },
+  "cube": {
+   "everyPixelCube": true,
+   "faces": 6,
+   "verts": 36,
+   "voxels": 19377,
+   "visibleFaces": 3,
+   "matrixCells": 110592,
+   "occupiedInchCells": 33,
+   "straightRole": "measuring frame only"
+  },
+  "topics": 69,
+  "registers": 95,
+  "terminal": false
+ },
+ "jadeLatticeVesicaHowardCusp": {
+  "directive": "Taylor 2026-12-23 00:23 CT Jade lattice vesica Howard cusp absorb exact",
+  "jadeLattice": {
+   "resonanceHzReported": 13.2,
+   "matrix": "3D flower of life",
+   "claimsTier": "REPORTED"
+  },
+  "howardComma": {
+   "form": "overlap lens volume two equal spheres",
+   "formula": "V=pi(4r+d)(2r-d)^2/12",
+   "domain": "0<=d<=2r",
+   "atDEqualsR": {
+    "dOverR": 1,
+    "volumeCoeff": 1.3089969389957472,
+    "volumeLaw": "5*pi*r^3/12",
+    "ratioToOneSphere": 0.3125,
+    "unionCoeff": 7.0685834705770345,
+    "intersectionCircleRadiusCoeff": 0.8660254037844386
+   }
+  },
+  "vesica": {
+   "widthCoeff": 1,
+   "heightCoeff": 1.7320508075688772,
+   "areaCoeff": 1.2283696986087567,
+   "almondReplacementRatio": "4/3",
+   "g48": "4/3 perfect fourth"
+  },
+  "cusp": {
+   "role": "lynchpin axial anchor still point",
+   "axis": "vertical through flower center",
+   "connects": "upper/lower hemispheres",
+   "deltoidCuspsDeg": [
+    0,
+    120,
+    240
+   ]
+  },
+  "relational": {
+   "scalar": "1x1=1",
+   "interaction": "1 star 1 = 2",
+   "star": "INTERACTION",
+   "solidForm": "S=V+L"
+  },
+  "density": {
+   "etaMax": 0.7404804896930609,
+   "etaLaw": "pi/(3*sqrt(2))",
+   "residual": 0.2595195103069391,
+   "flyspeckClaimTier": "REPORTED"
+  },
+  "uploads": [
+   {
+    "id": "jade-lattice-skeleton",
+    "file": "BA864446-C293-4B79-8B24-978CCB010FEA-photo-4F674328-909E-43FC-8B79-294947D1B1F8.jpg",
+    "bytes": 501092,
+    "sha256": "887d8892173243f436304f16311b811cbb05f03de095d3f3cea84dd1d1e59409",
+    "width": 1179,
+    "height": 1098,
+    "pixels": 1294542,
+    "uniqueColors": 263915,
+    "meanRgb": [
+     43.9109352960352,
+     66.63246692652692,
+     65.93791240454154
+    ],
+    "lumaMean": 61.75172246539703,
+    "entropyBits": 14.872079747225172,
+    "occupancy48Any": 2304,
+    "occupancy48Majority": 2304,
+    "blackLt40": 486277,
+    "embedded": false,
+    "claimsReported": [
+     "13.20 Hz human skeleton resonance",
+     "zero voids",
+     "100% structural density",
+     "hyper-compressed 3D flower of life matrix",
+     "perfect hexagonal rainbow"
+    ]
+   },
+   {
+    "id": "howard-comma-cusp-vesica",
+    "file": "20694387-76A0-4482-A3B9-9489FE95E806-photo-F11861CC-BDE4-47BA-B09E-5A6A03D97EB1.jpg",
+    "bytes": 160158,
+    "sha256": "18fb8db781bcc3884dd2aaa70d5134db2c18785b63f6690db27f6823739dfc17",
+    "width": 1179,
+    "height": 543,
+    "pixels": 640197,
+    "uniqueColors": 53785,
+    "meanRgb": [
+     21.87673637958316,
+     20.461375170455344,
+     23.42310101421906
+    ],
+    "lumaMean": 20.976117569435658,
+    "entropyBits": 9.894451466143256,
+    "occupancy48Any": 2304,
+    "occupancy48Majority": 2304,
+    "blackLt40": 488619,
+    "embedded": false
+   },
+   {
+    "id": "figure4-relational-overlap",
+    "file": "ABA9729E-2F09-4769-ABC7-14E6085CF540-photo-BD11E6F0-7D00-495B-ABA6-286EAAF3BA4D.jpg",
+    "bytes": 368376,
+    "sha256": "3297097cd703d23d74fafd08ebea3cd44f0a1e837401ed9a2dac5e023e5dc3e1",
+    "width": 1179,
+    "height": 884,
+    "pixels": 1042236,
+    "uniqueColors": 55640,
+    "meanRgb": [
+     234.42447104110778,
+     236.38520258367586,
+     241.3987993122479
+    ],
+    "lumaMean": 236.33033274152876,
+    "entropyBits": 7.644803751019009,
+    "nonWhiteMinLt240": 222014,
+    "bbox": [
+     14,
+     15,
+     1165,
+     864
+    ],
+    "centroidNonWhite": [
+     671.8367265127424,
+     363.6924653400236
+    ],
+    "occupancy48Any": 1547,
+    "occupancy48Majority": 328,
+    "blackLt40": 6725,
+    "embedded": false
+   }
+  ],
+  "totalBytes": 1029626,
+  "totalPixels": 2976975,
+  "straight": "measuring-only",
+  "nature": "arcs",
+  "topics": 70,
+  "registers": 96,
   "terminal": false
  }
 }

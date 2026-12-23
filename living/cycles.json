@@ -242,5 +242,39 @@
   "topics": 68,
   "registers": 94,
   "terminal": false
+ },
+ "snowFlowerCubeArcsNature": {
+  "nature": "arcs",
+  "straight": "measuring-only",
+  "straightInNature": 0,
+  "neighborArcDeg": 60,
+  "vesicaArcDeg": 120,
+  "flowerCirclesPerFace": 19,
+  "visibleCircleInstances": 57,
+  "allFaceCircleInstances": 114,
+  "measuringCubeEdges": 12,
+  "measuringAxes": 3,
+  "gridDivisions": 48,
+  "stackMm": 0.8,
+  "uploadPixels": 1084666,
+  "embedded": false,
+  "topics": 69,
+  "registers": 95,
+  "terminal": false
+ },
+ "jadeLatticeVesicaHowardCusp": {
+  "resonanceHzReported": 13.2,
+  "howardAtDEqualsRCoeff": 1.3089969389957472,
+  "howardRatioToSphere": 0.3125,
+  "vesicaAlmondRatio": 1.3333333333333333,
+  "etaMax": 0.7404804896930609,
+  "residual": 0.2595195103069391,
+  "uploads": 3,
+  "totalPixels": 2976975,
+  "embedded": false,
+  "straightInNature": 0,
+  "topics": 70,
+  "registers": 96,
+  "terminal": false
  }
 }
