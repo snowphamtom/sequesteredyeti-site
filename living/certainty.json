@@ -13,10 +13,8 @@
     "color": "#fff3d6"
   },
   "source": {
-    "path": "living/index.html",
-    "bytes": 300709,
-    "sha256": "739515f42635ff2d11490214e04ec08a959b70c95e2997c0bad54bef83f9af24",
-    "rootCopy": "index.html byte-identical to living/index.html"
+    "bytes": 312538,
+    "sha256": "dfb8522708814fe62db560d2eb0a6c7dc2cbe8b0c34ab741137c9ad66ab282d5"
   },
   "pointers": [
     {
@@ -2787,6 +2785,94 @@
       "perimeter": "16a",
       "area": "2*pi*a^2",
       "form": "Simson-line tangent envelope"
+    }
+  },
+  "weightlessReflectionPoster": {
+    "files": 1,
+    "bytes": 422163,
+    "sha256": "afa29457b9a035a8a8b244ea1c27447ae54a58e5d86042aa76a2a946c552bacc",
+    "format": "JPEG",
+    "width": 1179,
+    "height": 786,
+    "pixels": 926694,
+    "aspect": 1.5,
+    "uniqueColors": 52968,
+    "dominant": [
+      251,
+      247,
+      235
+    ],
+    "dominantCount": 51198,
+    "meanRGB": [
+      217.1837478175104,
+      214.19156701133275,
+      205.8221883383296
+    ],
+    "lumaMean": 214.13211990365753,
+    "brightest": [
+      255,
+      255,
+      255
+    ],
+    "darkest": [
+      0,
+      0,
+      0
+    ],
+    "occupancy48": 2079,
+    "occupancyCells": 2304,
+    "counted": {
+      "boxes": 24,
+      "rows": 4,
+      "boxesPerRow": 6
+    },
+    "reported": {
+      "title": "WEIGHTLESS REFLECTION: MATH CORE & SACRED ARCHITECTURE",
+      "lock": "0x48A7",
+      "phiDigits": "1.61803399874895",
+      "sqrt2Digits": "1.41421356",
+      "sqrt3Digits": "1.732050808",
+      "goldenDeg": 137.5077640500379,
+      "foldingStrengthDistance": "MIN 1 NEVER 0",
+      "synthesisDate": "2026-12-10",
+      "domains": 22,
+      "roots": 240,
+      "masks": 48,
+      "evolutionStates": 10,
+      "walkViews": 11,
+      "lemmas": "8/8",
+      "redBeamDeg": -45,
+      "panelNumbering": "duplicates/garble preserved; counted boxes distinct from reported domains",
+      "claimsGrade": "REPORTED, not upgraded"
+    },
+    "computed": {
+      "phi": 1.618033988749895,
+      "invPhi": 0.6180339887498948,
+      "sqrt2": 1.4142135623730951,
+      "sqrt3": 1.7320508075688772,
+      "goldenDeg": 137.50776405003785,
+      "lynchpinDeg": 53.13010235415598,
+      "lockDecimal": 18599,
+      "rootsPerMask": 5
+    },
+    "integration": {
+      "module": "LivingWeightlessReflection",
+      "canvas": "arbiterWeightlessReflection",
+      "acts": [
+        "golden-spiral",
+        "phi-fold",
+        "triangular-tessellation",
+        "vault-dome",
+        "funnel-calendar",
+        "manifold-240-48"
+      ],
+      "beats": 48,
+      "actBeats": 8,
+      "origin": "screen-center",
+      "depthFarNear": "1:48",
+      "panelsShown": 0,
+      "touchResponse": false,
+      "sourceEmbedded": false
     }
   }
 }
