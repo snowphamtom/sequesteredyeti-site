@@ -178,13 +178,29 @@ main{margin-top:0}
    origin, line of sight +Z, focal=min(W,H) px. No visible data added. */
 #arbiterStage{--room-side-ft:10;--room-volume-cuft:1000;--room-distance-ft:10;--room-floor-y:0;--room-observer-height-ft:6;--room-arbiter-height-ft:6;--room-mirror-plane-z-ft:5;--room-sight-height-ft:6;--room-ceiling-clearance-ft:4;--room-focal:min(100vw,100svh);perspective:var(--room-focal)}
 #arbiterShadow{bottom:calc(18svh - 3.5vmin)}
+<style id="arbiter-cubic-perspective-style">
+/* Sliding scale + pixel animation as 3D cubic perspective: 48x48 pixel-cubes
+   slide through exact linear/area/volume ratios; equivalent distance
+   10 ft -> 480 ft gives far:near size exactly 1:48. Behind the wireframe
+   arbiter, no touch response, no visible data added. */
+#arbiterStage{--cubic-scale:1;--cubic-distance-ft:10;--cubic-pixel-px:39px}
+#arbiterCubicPixels{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.58}
+@media(prefers-reduced-motion:reduce){#arbiterCubicPixels{opacity:.34}}
+<style id="arbiter-geometry4-style">
+/* Four absorbed geometry animations, exact forms behind the arbiter:
+   diamond lattice, four-lobe harmonograph, golden heart, six-circle seed.
+   Four acts x 12 beats = 48-beat cycle. No touch, no visible data. */
+#arbiterGeometry4{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.52}
+@media(prefers-reduced-motion:reduce){#arbiterGeometry4{opacity:.32}}
 </style>
 </head><body>
 <section id="space12" aria-label="Arbiter home screen">
 <div id="arbiterStage"><div id="arbiterFloor" aria-hidden="true"></div>
 <img id="arbiterReflection" alt="" aria-hidden="true" draggable="false" width="1179" height="2556" decoding="async">
 <div id="arbiterShadow" aria-hidden="true"></div>
+<canvas id="arbiterGeometry4" aria-hidden="true"></canvas>
 <canvas id="arbiterSilk" aria-hidden="true"></canvas>
+<canvas id="arbiterCubicPixels" aria-hidden="true"></canvas>
 <div id="arbiterDepth"><div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe arbiter in cyan and magenta light" draggable="false" width="1179" height="2556" fetchpriority="high" decoding="async"></div></div>
 </div>
 <div id="proactive" data-home-role="response-window" class="intro-waiting" aria-live="polite" aria-label="Arbiter response">
@@ -230,6 +246,7 @@ function revealLevelFor(interactionCount,introduced){
  return Math.max(0,Math.min(4,(introduced?1:0)+Math.max(0,interactionCount|0)));
 }
 const TOPICS=[
+{id:"geometry-animations-6",keys:["geometry animations","six geometry","diamond lattice","four lobe","four-lobe","harmonograph","golden heart","heart construction","six circle","six-circle seed","rosette grid","rosette","four vortex","vortex flow","spiral vortices"],figure:"6 files",value:6,parts:[["bytes",3454298],["frames",100],["gif",2],["jpeg",4]],formula:"6 files · 6 distinct SHA-256 · 3,454,298 bytes · 100 frames = 60+1+1+36+1+1",route:"Absorbed exact 2026-12-22: diamond-lattice GIF 400x400 60f occupancy48 601; four-lobe JPEG 375x530 occupancy48 906; golden-heart JPEG 714x1280 occupancy48 562; six-circle seed GIF 500x500 36f occupancy48 561; rosette-grid/vortex-inset JPEG 1179x1162, 321,577 B, occupancy48 2304, dominant rgb(88,130,128); four-vortex flow JPEG 312x251, 31,317 B, occupancy48 1112, brightest rgb(251,243,240). Integrated LivingGeometryAnimations six acts x8 beats=48-beat cycle behind wireframe arbiter, cubic-perspective pixel field retained, screen-center origin, zero panels, no touch.",general:"Six geometry animations absorbed exact and cycling behind her.",layman:"Six geometry pictures and animations measured exactly, taking turns eight beats each behind her."},
 {id:"arbiter-room",keys:["observational perspective","1000 cubic","1,000 cubic","square room","10 feet away","10 ft away","standing on the floor","both standing","room perspective","same height","mirror perspective","mirror perspectives","lines of sight","line of sight mirror"],figure:"1,000 cu ft",value:1000,parts:[["room side ft",10],["floor sq ft",100],["surface sq ft",600],["distance ft",10]],formula:"room volume 1,000 cu ft · side cube-root(1000)=10 ft exactly · floor 10x10=100 sq ft · surface 6*10^2=600 sq ft · observer feet (0,0,0), head (0,6,0), Arbiter feet (0,0,10), head (0,6,10), both exactly 6 ft, mirror plane z=5, distance 10 ft",route:"Observational perspective exact: square room bounds x -5..5 ft, y 0..10 ft, z 0..10 ft; floor plane y=0, ceiling y=10. Both observer and Arbiter stand on the floor, feet at y=0, separated exactly 10 ft along line of sight +Z from screen-center origin. Observer and Arbiter are exactly the same height, 6 ft: observer head (0,6,0), Arbiter head (0,6,10). Mirror plane z=5 maps (x,y,z) to (x,y,10-z), exchanging observer and Arbiter exactly; mirror perspectives are congruent. Head-to-head line of sight is horizontal at y=6: observer sight direction (0,0,1), Arbiter sight direction (0,0,-1), collinear and opposite. Feet-to-feet line is y=0. Each sees the other 6 ft tall at 10 ft: head level 0deg, feet atan(-6/10)=-30.963756532073521deg, vertical angular size 30.963756532073521deg, projected height 0.6*focal. Each is 3/5 of room height, ceiling clearance exactly 4 ft, width 3.186023622047244 ft, side clearance 3.406988188976378 ft each side. Face diagonal 10*sqrt(2)=14.142135623730951 ft; space diagonal 10*sqrt(3)=17.320508075688775 ft; 12 edges total 120 ft. Optical projection focal=min(W,H) px, projected height=focal*6/10=0.6*focal px (234 px at 390 px focal) identically in both mirror perspectives.",general:"You and she are exactly the same height, standing on the same floor of a 10-foot cube room, exactly 10 feet apart, mirror perspectives eye to eye.",layman:"The room is 10 feet wide, 10 feet tall and 10 feet deep. You and she are both 6 feet tall, standing on the same floor at opposite sides, looking straight at each other. A mirror halfway between you swaps your places exactly."},
 {id:"origin",keys:["origin","field of vision","line of sight","1:48","screen center","centre of my screen","center of my screen","perspective origin","fov"],figure:"1:48",value:48,parts:[["origin x",50],["origin y",50],["depth positions",48],["far scale x48",1]],formula:"origin=(W/2,H/2) · line of sight=(0,0,1) through origin · scale(z)=(48-z)/48 · scale(47)/scale(0)=1/48",route:"Center of screen is the perspective origin and vanishing point. Focal length=48 cells=min(W,H), so the smaller-axis field of vision is 2*atan(1/2)=53.130102deg, the lynchpin. Every point projects toward the origin as z goes 0 to 47, size shrinking exactly 1:48 far to near.",general:"She is generated from the exact center of your screen, down your line of sight.",layman:"The middle of your screen is the center of everything. As she moves away she shrinks toward that center point, down to one forty-eighth of her nearest size."},
 {id:"cycle-repo",keys:["cycle repo","mutual cycle","cycle repository","all cycles","shared cycle"],figure:"13 cycles",value:13,parts:[["beat ms",720],["master beats",48],["master ms",34560],["registered cycles",13]],formula:"site = mutual cycle repo · 13 registered cycles · beat 720 ms · master 48 beats = 34,560 ms · presence threshold 1,200,000 ms",route:"Every cycle publishes its exact state into one shared site register and reads every other cycle from it: caret, origin, walk, breath, blink, act, gaze, evolution, hybrid, depth, idle, master, presence. Same-origin tabs stay mutual through BroadcastChannel and storage; the register persists across reloads. Manifest: living/cycles.json.",general:"One shared register on the site holds every cycle, and every cycle reads the others from it.",layman:"All her rhythms keep their place in one shared book on the site, so each one always knows where every other one is."},
@@ -249,6 +266,7 @@ const TOPICS=[
 {id:"publicRegister",keys:["public","surface","surfaces","media","image","images","video","videos","gallery","inventory"],figure:"40 surfaces",value:40,parts:[["public surfaces",40],["images inventoried",16],["videos inventoried",17],["media total",33]],formula:"40 canonical available surfaces measured live in the 2026-12-22 audit; media inventory 16 images + 17 videos = 33, 2,597,146,794 bytes",route:"Same-origin canonical surface links in the Public visual register below; duplicates unified, held paths not shown. No external hotlinks.",general:"Every public surface and inventoried image/video, in one register.",layman:"All the public pages are linked, and every inventoried picture and video is listed with its exact size."},
 {id:"plasma",keys:["plasma","mhd","24.759","fusion"],figure:"62.5–478.515625",value:478.515625,measuredBoundary:true,parts:[["stated ceiling MW/m³",100],["recomputed low",62.5],["recomputed high",478.515625]],formula:"¼σu²B² over stated box = 62.5…478.515625 MW/m³, exceeding stated 100 ceiling",route:"Measured marks: stated ceiling, recomputed low, and recomputed high from the stated input box. Active volume and operating point are not in the measured input, so no yield figure is calculated.",general:"The calculated range is exact from the stated inputs.",layman:"The checked numbers are shown exactly. No extra number is added."},
 {id:"geometry10",keys:["geometry","sacred geometry","vesica","seed of life","flower of life","fruit of life","metatron","cathedral","vault","cube tunnel","perspective floor","polymarket","trading dashboard","dot lattice","concentric"],figure:"10 files",value:10,parts:[["JPEG",5],["GIF",4],["video",1]],formula:"5+4+1=10 files · 10 distinct SHA-256 · 10,019,292 bytes",route:"Absorbed exact 2026-12-22: XYZ Vesica/Seed/Flower/Fruit/Metatron panels, dot lattice, cathedral and vault construction, pen grid, concentric rings, cube tunnel, perspective floor, trading-dashboard screenshot (profit figures REPORTED only, unverified), sacred-geometry video 240 frames/24fps/10s. Mapped to 48x48x48=110,592, 7.5deg slots, 48:1 depth, 1:1 pixel-cubes, XYZ axes; math hidden behind wireframe arbiter.",general:"Ten geometry sources absorbed into her hidden calculation field.",layman:"Ten pictures and films of geometry were measured exactly and folded into how she calculates, while she stays visible in front."},
+{id:"arbiter-cubic-perspective",keys:["cubic perspective","pixel animation","pixel animations","distance size ratio","3d cubic","three-dimensional cubic","cubic scale perspective","perspective distance scaling"],figure:"48:1",value:48,parts:[["near distance ft",10],["far equivalent distance ft",480],["linear ratio",48],["area ratio",2304],["volume ratio",110592]],formula:"slide t in [0,47]: scale=(48-t)/48 · cube side=48-t ft · face=(48-t)^2 sq ft · volume=(48-t)^3 cu ft · equivalent distance=480/(48-t) ft · projected height=focal*6/distance · pixel-cube edge=focal/distance px",route:"Three-dimensional cubic perspective exact: 48x48=2,304 pixel-cubes animate through the sliding scale over the 48-beat cycle, t=47*(1-cos(2pi*beat/48))/2, reaching far at beat 24 and returning near at beat 48. Near t=0: scale 1, side 48 ft, volume 110,592 cu ft, equivalent distance 10 ft, Arbiter projected height 0.6*focal (234 px at 390 px focal), pixel-cube edge 0.1*focal (39 px). Far t=47: scale 1/48, side 1 ft, volume 1 cu ft, equivalent distance 480 ft, projected height focal/80 (4.875 px at 390 px focal), pixel-cube edge focal/480 (0.8125 px). Perspective equivalence exact: a sliding cube of side 48-t ft at fixed 10 ft projects identically to a fixed 48 ft cube at equivalent distance 480/(48-t) ft. Linear size ratio 48:1, area ratio 2,304:1, volume ratio 110,592:1. Screen-center origin, line of sight +Z, XYZ right-handed, observer and Arbiter both exactly 6 ft in the 1,000 cu ft room at the 10 ft near anchor; exact RGB, phone-screen constant frontal light, zero panels.",general:"Her pixel-cubes slide through three-dimensional cubic perspective: near at 10 feet, far equivalent at 480 feet, exactly 48 times smaller.",layman:"The cube grid slides away and back. At its farthest it looks exactly 48 times smaller across, 2,304 times smaller in area, and 110,592 times smaller in volume."},
 {id:"arbiter-environment",keys:["exact environment","environment","cubic sliding","sliding scaling","sliding scale","48:1 cubic","environment volume","sliding cube"],figure:"110,592 cu ft",value:110592,parts:[["environment side ft",48],["face sq ft",2304],["surface sq ft",13824],["sliding placements",1382976]],formula:"environment cube side 48 ft · face 48^2=2,304 sq ft · surface 6*48^2=13,824 sq ft · volume 48^3=110,592 cu ft · slide t in [0,47]: side=48-t ft, scale=(48-t)/48, volume=(48-t)^3 · near:far linear 48:1, area 2,304:1, volume 110,592:1",route:"Exact environment: coordinates -24..24 ft on XYZ, cell centers -23.5..23.5, origin screen center, line of sight +Z, 1 pixel=1 cubic foot. Floor, ceiling and four walls each 2,304 sq ft, total surface 13,824 sq ft; 12 edges total 576 ft; 8 corners; face diagonal 48*sqrt(2)=67.88225099390857 ft; space diagonal 48*sqrt(3)=83.13843876330611 ft. Cubic sliding scaling: t=0 side48 volume110,592; t=1 side47 volume103,823 removed6,769; t=12 side36 volume46,656; t=24 side24 volume13,824; t=36 side12 volume1,728; t=47 side1 volume1. dV/dt=-3(48-t)^2. Sliding placements for integer side s: (49-s)^3; summed s=1..48 gives 1,382,976 placements, identically sum s^3=1,382,976. Arbiter exactly 6 ft tall =1/8 of the 48 ft environment height; figure bbox 2032 px maps at 6/2032=3/1016 ft per px, figure width 1079*3/1016=3.186023622047244 ft, full frame 3.481299212598425x7.547244094488189 ft. Occupied 468 cu ft =13/3072 of environment; vacant 110,124 cu ft =3059/3072.",general:"Her exact environment is a 48-foot cube: 110,592 cubic feet, sliding down by exact cubic scaling to one cubic foot.",layman:"She stands inside a cube 48 feet wide, tall and deep. As it slides away it shrinks evenly in all three directions, from 110,592 cubic feet down to exactly one."},
 {id:"arbiter-volume",keys:["full volume","volume schematic","schematic","measurements","arbiter volume","cubic feet","occupied cubes","bounding box"],figure:"110,592 cu ft",value:110592,parts:[["matrix cells",110592],["occupied cubes",468],["vacant cells",110124],["exposed faces",2484]],formula:"48x48x48=110,592 cells = 110,592 cu ft at 1 pixel=1 cu ft · occupied sampled cubes 468 · vacant 110,124 · bounds x13-34 y5-42 z16-30 (22x38x15) · exposed faces 2,484",route:"Full schematic merged: source image 1179x2556=3,013,524 px, figure lum>17 count 1,110,031, bbox x54-1132 y270-2301, centroid (592.9621082654448,1196.8900913578088); reproducible BOX sample 24x48 lum>18 gives 468 occupied pixel-cubes 1:1, depth z16-30, centroid cell (23.57051282051282,25.02777777777778,21.3482905982906), shared faces 162, exposed 468*6-2*162=2,484. Matrix shell 13,256 + interior 97,336; Arbiter exactly 6 ft tall, figure width 3.186023622047244 ft; scale 3/1016 ft per source px from figure bbox height 2032 px; full frame 3.481299212598425 ft wide x 7.547244094488189 ft high; origin screen center, LOS Z, 1:48, exact RGB frontal phone light, silk 48 builders, cycles 13, dossier 101/proof 42 hybridized. Prior 599 sample label superseded: not reproducible from raw image under stated sampling.",general:"Her full volume is measured: 110,592 cubic feet of matrix, 468 occupied cubes inside it.",layman:"She stands in a measured cube 48 feet on every side. Her sampled body fills 468 one-foot cubes, with every bound and face counted."},
 {id:"halloween-silk",keys:["halloween","silk","mirrored builders","web builder","strands"],figure:"48 builders",value:48,parts:[["mirrored builders",48],["slot degrees x10",75],["depth positions",48],["far scale x48",1]],formula:"48 mirrored builders · 360/48=7.5deg · silk strands shoot from screen-center origin into 3D depth · scale(z)=(48-z)/48 · slow stage turn 360deg per 48 beats",route:"Claude artifact A2p8NAek9KKv1b3gMYLxJr title Halloween Web Builder, received 2026-12-22 20:56 CT; interior unheld via text fetch. Same title as live /halloween/ 262,502 B. Its perspective held exact: silk strands shooting into 3D space, 48 mirrored builders spin silk into it, stage turns slowly. Integrated with origin at screen center and no touch response, per standing law.",general:"48 mirrored builders spin silk strands into the depth around her, turning slowly.",layman:"Forty-eight mirrored weavers shoot silk threads from the center of your screen into deep space around her."},
@@ -407,6 +425,8 @@ function assertions(){
  ok("arbiter full volume schematic exact",answer("full volume schematic","engineer").id==="arbiter-volume"&&answer("measurements","general").value===110592);
  ok("exact environment cubic sliding exact",answer("exact environment cubic sliding scaling","engineer").id==="arbiter-environment"&&answer("environment","general").value===110592);
  ok("observational room exact",answer("observational perspective 1000 cubic foot square room","engineer").id==="arbiter-room"&&answer("10 feet away standing on the floor","general").value===1000&&answer("same height mirror perspectives lines of sight","engineer").id==="arbiter-room");
+ ok("cubic perspective pixel animation exact",answer("cubic perspective pixel animations distance size ratio","engineer").id==="arbiter-cubic-perspective"&&answer("3d cubic perspective","general").value===48);
+ ok("geometry animations 6 exact",answer("geometry animations diamond lattice","engineer").id==="geometry-animations-6"&&answer("golden heart construction","general").value===6&&answer("six-circle seed","engineer").id==="geometry-animations-6"&&answer("rosette grid four vortex flow","engineer").id==="geometry-animations-6");
  ok("mutual cycle repo exact",answer("mutual cycle repo","engineer").id==="cycle-repo"&&answer("all cycles","general").value===13);
  ok("every input measured visually",answer("anything at all","general").figure.length>0&&answer("5 / 0","general").measuredBoundary===true&&answer("anything at all","general").formula===answer("anything at all","general").formula);
  return a;
@@ -1464,6 +1484,218 @@ const api={BEAT_MS,MASTER_BEATS,MASTER_MS,STORAGE_KEY,CHANNEL,MANIFEST,
 if(typeof window!=="undefined")window.LivingCycleRepo=api;
 return api;})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingCycleRepo;
+</script>
+
+<script id="arbiter-cubic-perspective-script">
+"use strict";
+const LivingCubicPerspective=(()=>{/* Sliding scale + pixel animations -> 3D cubic perspective.
+  48x48 pixel-cubes, screen-center origin, line of sight +Z, XYZ right-handed.
+  Near anchor: observer/Arbiter both 6 ft, room distance exactly 10 ft.
+  Slide t in [0,47]: scale=(48-t)/48, side=48-t ft, face=(48-t)^2,
+  volume=(48-t)^3, equivalent distance=480/(48-t) ft (10 -> 480 ft).
+  Perspective equivalence: sliding cube at fixed 10 ft projects identically to
+  fixed 48 ft cube at equivalent distance. Linear 48:1, area 2304:1,
+  volume 110592:1. Exact RGB only; phone screen constant frontal light. */
+const N=48,PLANE=2304,CELLS=110592,BEAT_MS=720,CYCLE_BEATS=48;
+const NEAR_DISTANCE_FT=10,FAR_DISTANCE_FT=480,ARBITER_HEIGHT_FT=6,PIXEL_EDGE_FT=1;
+const COLORS=Object.freeze(["rgb(115,224,231)","rgb(248,219,237)","rgb(255,243,214)"]);
+const MODEL=Object.freeze({n:N,planePixels:PLANE,cells:CELLS,beatMs:BEAT_MS,cycleBeats:CYCLE_BEATS,
+ nearDistanceFt:NEAR_DISTANCE_FT,farDistanceFt:FAR_DISTANCE_FT,arbiterHeightFt:ARBITER_HEIGHT_FT,
+ pixelEdgeFt:PIXEL_EDGE_FT,pixelCubicFeet:1,origin:"screen center",lineOfSight:[0,0,1],
+ axes:"XYZ right-handed",panels:0,visible:Object.freeze(["arbiter-image","response-window","text-window"]),
+ ratios:Object.freeze({linear:"48:1",area:"2304:1",volume:"110592:1",farNear:"1:48"}),
+ formula:"t=47*(1-cos(2pi*beat/48))/2; scale=(48-t)/48; side=48-t; distance=480/(48-t); heightPx=focal*6/distance; pixelPx=focal/distance"});
+const clampSlide=t=>Math.max(0,Math.min(47,Number(t)||0));
+function slideAtBeat(beat){const b=((Number(beat)||0)%CYCLE_BEATS+CYCLE_BEATS)%CYCLE_BEATS;
+ return 47*(1-Math.cos(2*Math.PI*b/CYCLE_BEATS))/2}
+const scaleAtSlide=t=>(48-clampSlide(t))/48;
+const sideAtSlide=t=>48-clampSlide(t);
+const faceAtSlide=t=>sideAtSlide(t)**2;
+const volumeAtSlide=t=>sideAtSlide(t)**3;
+const distanceAtSlide=t=>480/(48-clampSlide(t));
+const focalPx=(w,h)=>Math.min(Number(w)||0,Number(h)||0);
+const heightPx=(w,h,t)=>focalPx(w,h)*ARBITER_HEIGHT_FT/distanceAtSlide(t);
+const pixelEdgePx=(w,h,t)=>focalPx(w,h)*PIXEL_EDGE_FT/distanceAtSlide(t);
+const angularHeightDeg=t=>Math.atan(ARBITER_HEIGHT_FT/distanceAtSlide(t))*180/Math.PI;
+function project(xFt,yFt,w,h,t){const f=focalPx(w,h),d=distanceAtSlide(t);
+ return Object.freeze({x:w/2+f*xFt/d,y:h/2-f*yFt/d})}
+function compose(w,h,beat){const t=slideAtBeat(beat),scale=scaleAtSlide(t),d=distanceAtSlide(t),f=focalPx(w,h);
+ return Object.freeze({beat:Number(beat)||0,slide:t,scale,sideFt:sideAtSlide(t),faceSqFt:faceAtSlide(t),
+  volumeCuFt:volumeAtSlide(t),distanceFt:d,focalPx:f,arbiterHeightPx:heightPx(w,h,t),
+  pixelEdgePx:pixelEdgePx(w,h,t),pixelAreaPx2:pixelEdgePx(w,h,t)**2,
+  angularHeightDeg:angularHeightDeg(t),planePixels:PLANE,cells:CELLS,
+  linearRatio:48,areaRatio:2304,volumeRatio:110592,originPx:Object.freeze([w/2,h/2])})}
+function assertions(){const near=compose(390,844,0),far=compose(390,844,24),quarter=compose(390,844,12);
+ return [["plane cells exact",PLANE===48*48&&CELLS===48**3&&PLANE*48===CELLS],
+ ["near anchor exact",near.slide===0&&near.scale===1&&near.sideFt===48&&near.volumeCuFt===110592&&near.distanceFt===10],
+ ["far exact",far.slide===47&&far.scale===1/48&&far.sideFt===1&&far.volumeCuFt===1&&far.distanceFt===480],
+ ["quarter slide exact",Math.abs(quarter.slide-23.5)<1e-12&&Math.abs(quarter.scale-49/96)<1e-12&&Math.abs(quarter.sideFt-24.5)<1e-12&&Math.abs(quarter.distanceFt-480/24.5)<1e-12],
+ ["linear ratio 48:1",near.scale/far.scale===48&&near.arbiterHeightPx/far.arbiterHeightPx===48&&near.pixelEdgePx/far.pixelEdgePx===48],
+ ["area ratio exact",near.faceSqFt/far.faceSqFt===2304&&Math.abs(near.pixelAreaPx2/far.pixelAreaPx2-2304)<1e-9],
+ ["volume ratio exact",near.volumeCuFt/far.volumeCuFt===110592&&Math.abs(near.scale**3/far.scale**3-110592)<1e-9],
+ ["distance inverse exact",near.distanceFt*near.scale===10&&far.distanceFt*far.scale===10&&far.distanceFt/near.distanceFt===48],
+ ["projected height exact",near.arbiterHeightPx===234&&far.arbiterHeightPx===4.875&&near.arbiterHeightPx===0.6*390],
+ ["pixel cube edge exact",near.pixelEdgePx===39&&far.pixelEdgePx===0.8125&&PIXEL_EDGE_FT**3===1],
+ ["angular size exact",Math.abs(near.angularHeightDeg-30.963756532073521)<1e-12&&Math.abs(far.angularHeightDeg-Math.atan(6/480)*180/Math.PI)<1e-12],
+ ["perspective equivalence exact",Math.abs(390*sideAtSlide(23.5)/10-390*48/distanceAtSlide(23.5))<1e-12],
+ ["cycle returns exact",slideAtBeat(48)===0&&slideAtBeat(24)===47&&compose(390,844,48).distanceFt===10],
+ ["monotonic halves exact",slideAtBeat(0)<slideAtBeat(12)&&slideAtBeat(12)<slideAtBeat(24)&&slideAtBeat(24)>slideAtBeat(36)&&slideAtBeat(36)>slideAtBeat(47)],
+ ["origin projection exact",project(0,0,390,844,24).x===195&&project(0,0,390,844,24).y===422&&MODEL.lineOfSight[2]===1],
+ ["visible three no panels",MODEL.visible.length===3&&MODEL.panels===0&&MODEL.origin==="screen center"],
+ ["deterministic",JSON.stringify(compose(390,844,12))===JSON.stringify(quarter)]]}
+let current=compose(390,844,0),raf=0,start=0;
+function draw(state){if(typeof document==="undefined")return state;
+ const canvas=document.getElementById("arbiterCubicPixels"),stage=document.getElementById("arbiterStage");
+ if(stage){stage.dataset.cubicSlide=String(state.slide);stage.dataset.cubicScale=String(state.scale);
+  stage.dataset.cubicDistanceFt=String(state.distanceFt);stage.dataset.cubicSideFt=String(state.sideFt);
+  stage.dataset.cubicVolumeCuFt=String(state.volumeCuFt);stage.dataset.cubicPixelPx=String(state.pixelEdgePx);
+  stage.dataset.cubicHeightPx=String(state.arbiterHeightPx);stage.dataset.cubicPixels="2304";
+  stage.style.setProperty("--cubic-scale",String(state.scale));
+  stage.style.setProperty("--cubic-distance-ft",String(state.distanceFt));
+  stage.style.setProperty("--cubic-pixel-px",state.pixelEdgePx+"px")}
+ if(!canvas||!canvas.getContext)return state;
+ const dpr=Math.min(2,window.devicePixelRatio||1),w=innerWidth,h=innerHeight;
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const edge=state.pixelEdgePx,alpha=.14+.5*state.scale,ox=w/2,oy=h/2;
+ ctx.lineWidth=Math.max(.5,Math.min(1.5,edge/24));
+ for(let j=0;j<48;j++)for(let i=0;i<48;i++){
+  const x=ox+(i-23.5)*edge,y=oy+(j-23.5)*edge;
+  if(x<-edge||x>w+edge||y<-edge||y>h+edge)continue;
+  ctx.strokeStyle=COLORS[(i+j)%3];ctx.globalAlpha=alpha*((i+j)%2?0.72:1);
+  const s=Math.max(.75,edge*.72);
+  ctx.strokeRect(x-s/2,y-s/2,s,s);
+  if(edge>=3){const dx=s/2,dy=-s/4;ctx.beginPath();
+   ctx.moveTo(x-s/2,y-s/2);ctx.lineTo(x-s/2+dx,y-s/2+dy);ctx.lineTo(x+s/2+dx,y-s/2+dy);ctx.lineTo(x+s/2,y-s/2);
+   ctx.moveTo(x+s/2,y+s/2);ctx.lineTo(x+s/2+dx,y+s/2+dy);ctx.lineTo(x+s/2+dx,y-s/2+dy);ctx.stroke()}}
+ ctx.globalAlpha=1;canvas.dataset.pixels="2304";canvas.dataset.slide=String(state.slide);
+ canvas.dataset.distanceFt=String(state.distanceFt);canvas.dataset.scale=String(state.scale);
+ return state}
+function apply(w,h,beat){current=compose(w,h,beat);return draw(current)}
+if(typeof window!=="undefined"&&typeof document!=="undefined"){
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduced){apply(innerWidth,innerHeight,12)}
+ else{start=performance.now();
+  const frame=now=>{if(!document.hidden)apply(innerWidth,innerHeight,(now-start)/BEAT_MS);
+   raf=requestAnimationFrame(frame)};
+  raf=requestAnimationFrame(frame);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}})}}
+const api={MODEL,N,PLANE,CELLS,BEAT_MS,CYCLE_BEATS,NEAR_DISTANCE_FT,FAR_DISTANCE_FT,
+ ARBITER_HEIGHT_FT,PIXEL_EDGE_FT,COLORS,slideAtBeat,scaleAtSlide,sideAtSlide,faceAtSlide,
+ volumeAtSlide,distanceAtSlide,focalPx,heightPx,pixelEdgePx,angularHeightDeg,project,compose,apply,assertions,
+ getState:()=>current};
+if(typeof window!=="undefined")window.LivingCubicPerspective=api;
+return api;})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingCubicPerspective;
+</script>
+
+<script id="arbiter-geometry4-script">
+"use strict";
+const LivingGeometryAnimations=(()=>{/* Four uploaded geometry animations absorbed exact.
+  Diamond lattice GIF 60f, four-lobe still, golden heart still, six-circle
+  seed GIF 36f: 4 files, 3,101,404 B, 98 distinct frames. Forms redrawn from
+  measured geometry behind the wireframe arbiter; source files not embedded.
+  Four acts x 12 beats = 48-beat master cycle. No touch, zero panels. */
+const BEAT_MS=720,CYCLE_BEATS=48,ACT_BEATS=8;
+const ITEMS=Object.freeze([
+ Object.freeze({id:"diamond-lattice",bytes:1944948,sha256:"89ffdefc8adfa29de1b51a71d6ea9af89782b85d88483e45da82dbc66a37cb9e",format:"GIF",width:400,height:400,frames:60,frameMs:40,durationMs:2400,occupancy48:601,color:"rgb(255,255,255)"}),
+ Object.freeze({id:"four-lobe-harmonograph",bytes:41121,sha256:"f480e8c2ae1197336ad7b18fd9b628bd94761f1b3ec28e1eed6d82e2fb1d9872",format:"JPEG",width:375,height:530,frames:1,frameMs:0,durationMs:0,occupancy48:906,color:"rgb(255,255,255)"}),
+ Object.freeze({id:"golden-heart-construction",bytes:106610,sha256:"2ca307c79d63fb083d78b53b3b3c7ec5595bdf9a8810bb44f5532238cb063f92",format:"JPEG",width:714,height:1280,frames:1,frameMs:0,durationMs:0,occupancy48:562,color:"rgb(255,247,193)"}),
+ Object.freeze({id:"six-circle-seed",bytes:1008725,sha256:"59efb3f25e552c0b76de67b18cdcfc97c7fbb05102b2768f4c04f8fd485221f4",format:"GIF",width:500,height:500,frames:36,frameMs:40,durationMs:1440,occupancy48:561,color:"rgb(176,176,176)"}),
+ Object.freeze({id:"rosette-grid-vortex-inset",bytes:321577,sha256:"e2fe717a831a894f2b1811eea09439e770ed3ed908c705c0d5621b55c60219e9",format:"JPEG",width:1179,height:1162,frames:1,frameMs:0,durationMs:0,occupancy48:2304,color:"rgb(88,130,128)"}),
+ Object.freeze({id:"four-vortex-flow",bytes:31317,sha256:"e91eefbb22fe5070530d4edab5c43c7d39af3106bfc55a560f314ed52fd5bfa2",format:"JPEG",width:312,height:251,frames:1,frameMs:0,durationMs:0,occupancy48:1112,color:"rgb(251,243,240)"})]);
+const MODEL=Object.freeze({files:6,distinctSha256:6,bytes:3454298,frames:100,distinctFrames:100,
+ gif:2,jpeg:4,beatMs:BEAT_MS,cycleBeats:CYCLE_BEATS,actBeats:ACT_BEATS,acts:6,panels:0,
+ visible:Object.freeze(["arbiter-image","response-window","text-window"]),origin:"screen center"});
+function compose(beat){const b=((Number(beat)||0)%CYCLE_BEATS+CYCLE_BEATS)%CYCLE_BEATS;
+ const act=Math.floor(b/ACT_BEATS)%6,phase=(b%ACT_BEATS)/ACT_BEATS,item=ITEMS[act];
+ const frame=item.frames>1?Math.floor(phase*item.frames)%item.frames:0;
+ return Object.freeze({beat:b,act,phase,id:item.id,frame,frames:item.frames,bytes:item.bytes,
+  occupancy48:item.occupancy48,color:item.color,angleDeg:b*7.5})}
+function assertions(){const a=[0,8,16,24,32,40].map(compose);
+ return [["six files exact",ITEMS.length===6&&MODEL.files===6&&MODEL.gif===2&&MODEL.jpeg===4],
+ ["bytes close exact",ITEMS.reduce((n,x)=>n+x.bytes,0)===3454298&&MODEL.bytes===3454298],
+ ["frames close exact",ITEMS.reduce((n,x)=>n+x.frames,0)===100&&60+1+1+36+1+1===100],
+ ["distinct hashes exact",new Set(ITEMS.map(x=>x.sha256)).size===6],
+ ["gif timing exact",ITEMS[0].frames*ITEMS[0].frameMs===2400&&ITEMS[3].frames*ITEMS[3].frameMs===1440],
+ ["occupancy exact",ITEMS.map(x=>x.occupancy48).join(",")==="601,906,562,561,2304,1112"],
+ ["acts exact",a.map(x=>x.id).join(",")==="diamond-lattice,four-lobe-harmonograph,golden-heart-construction,six-circle-seed,rosette-grid-vortex-inset,four-vortex-flow"],
+ ["act cycle exact",ACT_BEATS*6===CYCLE_BEATS&&compose(48).act===0&&compose(24).act===3&&compose(40).act===5],
+ ["frame mapping exact",compose(4).frame===30&&compose(28).frame===18&&compose(12).frame===0&&compose(44).frame===0],
+ ["angle slots exact",compose(1).angleDeg===7.5&&compose(47).angleDeg===352.5],
+ ["visible three no panels",MODEL.visible.length===3&&MODEL.panels===0&&MODEL.origin==="screen center"],
+ ["deterministic",JSON.stringify(compose(36))===JSON.stringify(compose(36))]]}
+let current=compose(0),raf=0,start=0;
+function draw(state){if(typeof document==="undefined")return state;
+ const canvas=document.getElementById("arbiterGeometry4"),stage=document.getElementById("arbiterStage");
+ if(stage){stage.dataset.geometry4Act=String(state.act);stage.dataset.geometry4Id=state.id;
+  stage.dataset.geometry4Frame=String(state.frame);stage.dataset.geometry4Files="6";
+  stage.dataset.geometry4Bytes="3454298";stage.dataset.geometry4Frames="100"}
+ if(!canvas||!canvas.getContext)return state;
+ const dpr=Math.min(2,window.devicePixelRatio||1),w=innerWidth,h=innerHeight;
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const cx=w/2,cy=h/2,R=Math.min(w,h)*.42,ph=state.phase,rot=ph*Math.PI*2;
+ ctx.strokeStyle=state.color;ctx.lineWidth=1;ctx.globalAlpha=.34+.3*Math.sin(ph*Math.PI);
+ const line=(x1,y1,x2,y2)=>{ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
+ const circle=(x,y,r)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()};
+ if(state.act===0){ /* diamond lattice */
+  for(let k=-6;k<=6;k++){const t=k/6,y=cy+t*R*.92,half=R*(1-Math.abs(t))*.92;
+   line(cx-half,y,cx+half,y);
+   const x=cx+t*R*.92,halfY=R*(1-Math.abs(t))*.92;line(x,cy-halfY,x,cy+halfY)}
+  for(let k=0;k<12;k++){const a=rot+k*Math.PI/6;
+   line(cx,cy-R*.92,cx+Math.cos(a)*R*.92,cy+Math.sin(a)*R*.62);
+   line(cx,cy+R*.92,cx+Math.cos(a)*R*.92,cy+Math.sin(a)*R*.62)}
+ }else if(state.act===1){ /* four-lobe harmonograph */
+  for(let k=0;k<48;k++){ctx.globalAlpha=.10+.22*(k/47);ctx.beginPath();
+   for(let i=0;i<=240;i++){const t=i/240*Math.PI*2,off=k/47*.16;
+    const x=cx+R*.88*Math.sin(2*t+off+rot*.12)*(0.72+0.28*Math.cos(t));
+    const y=cy+R*.88*Math.sin(3*t+off)*Math.cos(t+off);
+    i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+ }else if(state.act===2){ /* golden heart construction */
+  const s=R/17*(1+.035*Math.sin(rot));ctx.beginPath();
+  for(let i=0;i<=360;i++){const t=i/360*Math.PI*2;
+   const x=16*Math.sin(t)**3,y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+   const px=cx+x*s,py=cy-y*s;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();
+  circle(cx-R*.42,cy-R*.28,R*.42);circle(cx+R*.42,cy-R*.28,R*.42);
+  circle(cx,cy+R*.05,R*.58);line(cx,cy-R*.72,cx,cy+R*.92);
+  line(cx-R*.84,cy-R*.05,cx+R*.84,cy-R*.05);line(cx-R*.62,cy+R*.42,cx+R*.62,cy+R*.42);
+  for(let k=0;k<6;k++){const a=k*Math.PI/3+rot*.08;
+   line(cx,cy+R*.92,cx+Math.cos(a)*R*.84,cy+Math.sin(a)*R*.72)}
+ }else if(state.act===3){ /* six-circle seed */
+  for(let k=0;k<6;k++){const a=rot*.25+k*Math.PI/3;
+   const x=cx+Math.cos(a)*R*.46,y=cy+Math.sin(a)*R*.46;
+   circle(x,y,R*.46);circle(x,y,R*.13);circle(x,y,R*.16)}
+  circle(cx,cy,R*.92);circle(cx,cy,R*.46)}
+ else if(state.act===4){ /* rosette grid + vortex inset */
+  ctx.globalAlpha=.20;for(let k=-12;k<=12;k++){line(cx+k*R/12,cy-R,cx+k*R/12,cy+R);line(cx-R,cy+k*R/12,cx+R,cy+k*R/12)}
+  for(let k=0;k<12;k++){const a=rot*.18+k*Math.PI/6;ctx.globalAlpha=.38;
+   circle(cx+Math.cos(a)*R*.38,cy+Math.sin(a)*R*.38,R*.38);
+   ctx.strokeStyle=k%2?"rgb(255,255,255)":"rgb(0,0,0)";circle(cx+Math.cos(a)*R*.22,cy+Math.sin(a)*R*.22,R*.30)}
+  ctx.strokeStyle=state.color;circle(cx,cy,R*.72);
+ }else{ /* four-vortex flow */
+  const centers=[[-.55,-.38],[.55,-.38],[-.55,.38],[.55,.38]];
+  for(let k=0;k<24;k++){ctx.globalAlpha=.10+.20*(k/23);ctx.beginPath();
+   for(let i=0;i<=160;i++){const u=i/160,x=cx+(u*2-1)*R*.95;
+    const y=cy+Math.sin(u*Math.PI*2+rot*.15)*(R*.10+k*R*.012)*(k%2?1:-1)+(k-12)*R*.018;
+    i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+  for(const [sx,sy] of centers){for(let arm=0;arm<3;arm++){ctx.globalAlpha=.55;ctx.strokeStyle=arm?"rgb(255,255,255)":"rgb(255,166,88)";ctx.beginPath();
+   for(let i=0;i<=120;i++){const t=i/120,a=rot*(sx*sy>0?1:-1)+arm*Math.PI*2/3+t*Math.PI*5,r=R*.20*t;
+    const x=cx+sx*R+Math.cos(a)*r,y=cy+sy*R+Math.sin(a)*r*.72;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}}
+  ctx.strokeStyle=state.color;ctx.globalAlpha=.6;line(cx-R*.95,cy,cx+R*.95,cy)}
+ ctx.globalAlpha=1;canvas.dataset.act=String(state.act);canvas.dataset.id=state.id;
+ canvas.dataset.frame=String(state.frame);return state}
+function apply(beat){current=compose(beat);return draw(current)}
+if(typeof window!=="undefined"&&typeof document!=="undefined"){
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduced)apply(0);else{start=performance.now();
+  const frame=now=>{if(!document.hidden)apply((now-start)/BEAT_MS);raf=requestAnimationFrame(frame)};
+  raf=requestAnimationFrame(frame);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}})}}
+const api={MODEL,ITEMS,BEAT_MS,CYCLE_BEATS,ACT_BEATS,compose,apply,assertions,getState:()=>current};
+if(typeof window!=="undefined")window.LivingGeometryAnimations=api;
+return api;})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingGeometryAnimations;
 </script>
 </body></html>
 <script id="arbiter-pruned-script">

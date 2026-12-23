@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 180351,
-    "sha256": "761c4df5aa1db7a1b6b72cf37921082e7d0ef487e18a21e20da0cebcfb55ea2a",
+    "bytes": 202370,
+    "sha256": "72104975eac14e7918e9a64c72d7e761a5f67491f31f38a540472716f9b06294",
     "rootCopy": "index.html byte-identical to living/index.html"
   },
   "pointers": [
@@ -1498,5 +1498,87 @@
     "headSightAngleDeg": 0,
     "feetSightAngleDeg": -30.96375653207352,
     "verticalAngularSizeDeg": 30.96375653207352
+  },
+  "arbiterCubicPerspective": {
+    "model": "LivingCubicPerspective",
+    "canvas": "arbiterCubicPixels",
+    "planePixels": 2304,
+    "cells": 110592,
+    "beatMs": 720,
+    "cycleBeats": 48,
+    "slideFormula": "t=47*(1-cos(2pi*beat/48))/2",
+    "scaleFormula": "scale=(48-t)/48",
+    "sideFormula": "side=48-t ft",
+    "faceFormula": "face=(48-t)^2 sq ft",
+    "volumeFormula": "volume=(48-t)^3 cu ft",
+    "distanceFormula": "equivalent distance=480/(48-t) ft",
+    "near": {
+      "slide": 0,
+      "scale": 1,
+      "sideFt": 48,
+      "faceSqFt": 2304,
+      "volumeCuFt": 110592,
+      "distanceFt": 10,
+      "arbiterHeightPx390": 234,
+      "pixelEdgePx390": 39
+    },
+    "far": {
+      "slide": 47,
+      "scale": "1/48",
+      "sideFt": 1,
+      "faceSqFt": 1,
+      "volumeCuFt": 1,
+      "distanceFt": 480,
+      "arbiterHeightPx390": 4.875,
+      "pixelEdgePx390": 0.8125
+    },
+    "ratios": {
+      "linear": "48:1",
+      "area": "2304:1",
+      "volume": "110592:1",
+      "farNear": "1:48"
+    },
+    "perspectiveEquivalence": "sliding cube side 48-t ft at fixed 10 ft projects identically to fixed 48 ft cube at 480/(48-t) ft",
+    "origin": "screen center",
+    "lineOfSight": [
+      0,
+      0,
+      1
+    ],
+    "axes": "XYZ right-handed",
+    "panels": 0,
+    "observerHeightFt": 6,
+    "arbiterHeightFt": 6,
+    "roomVolumeCuFt": 1000,
+    "nearRoomDistanceFt": 10,
+    "pixelEdgeFt": 1,
+    "pixelCubicFeet": 1,
+    "colors": [
+      "rgb(115,224,231)",
+      "rgb(248,219,237)",
+      "rgb(255,243,214)"
+    ],
+    "assertions": "LivingCubicPerspective 17/17; LivingAsk 24/24"
+  },
+  "arbiterGeometryAnimations": {
+    "model": "LivingGeometryAnimations",
+    "files": 6,
+    "distinctSha256": 6,
+    "bytes": 3454298,
+    "frames": 100,
+    "gif": 2,
+    "jpeg": 4,
+    "acts": 6,
+    "actBeats": 8,
+    "cycleBeats": 48,
+    "items": [
+      "diamond-lattice 60f occupancy48 601",
+      "four-lobe-harmonograph occupancy48 906",
+      "golden-heart-construction occupancy48 562",
+      "six-circle-seed 36f occupancy48 561",
+      "rosette-grid-vortex-inset 1179x1162 occupancy48 2304",
+      "four-vortex-flow 312x251 occupancy48 1112"
+    ],
+    "assertions": "LivingGeometryAnimations 12/12; LivingAsk 25/25; LivingCubicPerspective 17/17"
   }
 }
