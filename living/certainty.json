@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 132220,
-    "sha256": "f5906e8bd7dbef3354e1b7a1715cfb1988ed3f1193d5f96dd0d50a4db3d61c84",
+    "bytes": 133126,
+    "sha256": "4140753d22f88f6974964cef504eea5254e8ee78b5de52911690b81915e7d906",
     "rootCopy": "index.html byte-identical to living/index.html"
   },
   "pointers": [
@@ -263,7 +263,7 @@
     "light": "fold light x0.62 y0.30 #fff3d6"
   },
   "cube48": {
-    "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 \u00b7 Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
+    "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 · Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
     "cells": 110592,
     "formula": "48^3",
     "shell": 13256,
@@ -806,5 +806,18 @@
     "assertions": "LivingArbiterHybrid 14/14",
     "sourceBytes": 132220,
     "sourceSha256": "f5906e8bd7dbef3354e1b7a1715cfb1988ed3f1193d5f96dd0d50a4db3d61c84"
+  },
+  "arbiterAesthetic": {
+    "visible": "wireframe arbiter image",
+    "imageSha256": "354f6599eb992669efaa1f17bda0c43e3295f1acb33a8b4aa017616429cd8c5f",
+    "mathBehind": true,
+    "mathVisible": false,
+    "purpose": "mathematical calculations and adjustments only",
+    "cells": 110592,
+    "pixelCubeRatio": "1:1",
+    "depthRatio": "48:1",
+    "axes": "XYZ",
+    "panelsShown": 0,
+    "blockyFlowerShown": false
   }
 }

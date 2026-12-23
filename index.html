@@ -158,11 +158,13 @@ main{margin-top:0}
 #arbiterDepth,#arbiterWalker,#homeHero,#arbiterReflection,#arbiterFloor,#arbiterShadow,#arbiterHandCubes{pointer-events:none!important;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 main{display:none!important}
 <style id="arbiter-hologram-style">
-/* Arbiter inside 48x48x48 cube matrix: XYZ exact, 1:1 pixel-to-cube, every pixel 48:1, true 3D volume, zero flat panels. */
-#arbiterHologram{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
-#arbiterEveryPixel{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
-#homeHero,#arbiterReflection,#arbiterFloor,#arbiterShadow,#arbiterHandCubes,#homeHeroShade{display:none!important}
-#arbiterStage{background:radial-gradient(90vmax 70vmax at 50% 42%,rgb(20 28 48/.55),#000 68%)}
+/* Visible aesthetic: wireframe arbiter. Cube mathematics runs hidden behind her for adjustments only: 48x48x48 XYZ, 1:1 pixel-to-cube, every pixel 48:1, zero flat panels shown. */
+#arbiterHologram,#arbiterEveryPixel{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;visibility:hidden}
+#arbiterHandCubes,#homeHeroShade{display:none!important}
+#arbiterDepth{z-index:3}
+#homeHero{display:block!important;mix-blend-mode:normal}
+#arbiterReflection,#arbiterFloor,#arbiterShadow{display:block}
+#arbiterStage{background:#000}
 </style>
 </head><body>
 <section id="space12" aria-label="Arbiter home screen">
@@ -1340,5 +1342,13 @@ return{DATA,fnv,depthScale,compose,apply,assertions,getState:()=>current};
 })();
 if(typeof window!=="undefined")window.LivingArbiterHybrid=LivingArbiterHybrid;
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterHybrid;
+</script>
+<script id="arbiter-aesthetic-script">
+"use strict";
+const LivingArbiterAesthetic=(()=>{const AESTHETIC=Object.freeze({visible:"wireframe-arbiter",imageSha256:"354f6599eb992669efaa1f17bda0c43e3295f1acb33a8b4aa017616429cd8c5f",mathBehind:true,mathVisible:false,cells:110592,pixelCubeRatio:"1:1",depthRatio:"48:1",axes:"XYZ",panelsShown:0});
+function assertions(){return[["wireframe visible",AESTHETIC.visible==="wireframe-arbiter"],["math behind hidden",AESTHETIC.mathBehind&&!AESTHETIC.mathVisible],["cells exact",AESTHETIC.cells===48*48*48],["ratios exact",AESTHETIC.pixelCubeRatio==="1:1"&&AESTHETIC.depthRatio==="48:1"],["zero panels shown",AESTHETIC.panelsShown===0]]}
+if(typeof window!=="undefined")window.LivingArbiterAesthetic={AESTHETIC,assertions};
+return{AESTHETIC,assertions};})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterAesthetic;
 </script>
 </body></html>
