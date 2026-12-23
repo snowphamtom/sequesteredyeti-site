@@ -1,823 +1,845 @@
 {
-  "schema": "sequesteredyeti.living.certainty/v1",
-  "perspective": {
-    "outer": "E6",
-    "inner": "E3",
-    "relation": "E3 inside E6; nested repo/page shares the same light and certainty pointers, deeper in the fold"
+ "schema": "sequesteredyeti.living.certainty/v1",
+ "perspective": {
+  "outer": "E6",
+  "inner": "E3",
+  "relation": "E3 inside E6; nested repo/page shares the same light and certainty pointers, deeper in the fold"
+ },
+ "light": {
+  "x": 0.62,
+  "y": 0.3,
+  "i": 1.0,
+  "fall": 4.5,
+  "color": "#fff3d6"
+ },
+ "source": {
+  "path": "living/index.html",
+  "bytes": 134134,
+  "sha256": "b2126ab87257dde708cc1c0602005f1516f964f7714400e02b84415addae1c64",
+  "rootCopy": "index.html byte-identical to living/index.html"
+ },
+ "pointers": [
+  {
+   "name": "pairs",
+   "value": 1128,
+   "formula": "C(48,2); 944+124+60",
+   "certainty": "COMPUTED"
   },
-  "light": {
-    "x": 0.62,
-    "y": 0.3,
-    "i": 1.0,
-    "fall": 4.5,
-    "color": "#fff3d6"
+  {
+   "name": "doors",
+   "value": 7140,
+   "formula": "36*149 + 12*148",
+   "certainty": "COMPUTED"
   },
-  "source": {
-    "path": "living/index.html",
-    "bytes": 133126,
-    "sha256": "4140753d22f88f6974964cef504eea5254e8ee78b5de52911690b81915e7d906",
-    "rootCopy": "index.html byte-identical to living/index.html"
+  {
+   "name": "sidon",
+   "value": 69184,
+   "formula": "4*C(48,3) = 17296 + 51888",
+   "certainty": "COMPUTED"
   },
-  "pointers": [
-    {
-      "name": "pairs",
-      "value": 1128,
-      "formula": "C(48,2); 944+124+60",
-      "certainty": "COMPUTED"
-    },
-    {
-      "name": "doors",
-      "value": 7140,
-      "formula": "36*149 + 12*148",
-      "certainty": "COMPUTED"
-    },
-    {
-      "name": "sidon",
-      "value": 69184,
-      "formula": "4*C(48,3) = 17296 + 51888",
-      "certainty": "COMPUTED"
-    },
-    {
-      "name": "register",
-      "value": 1096,
-      "formula": "hash-chain rows; tip de39fddd...b207",
-      "certainty": "MEASURED"
-    },
-    {
-      "name": "elements",
-      "value": 118,
-      "formula": "periods 2+8+8+18+18+32+32",
-      "certainty": "MEASURED"
-    },
-    {
-      "name": "sigmaZ",
-      "value": 7021,
-      "formula": "118*119/2",
-      "certainty": "COMPUTED"
-    },
-    {
-      "name": "howardCommaHz",
-      "value": 803.888690917597,
-      "formula": "415.304697579945 * 1.935660",
-      "certainty": "COMPUTED"
-    },
-    {
-      "name": "lynchpinDeg",
-      "value": 53.13010235415598,
-      "formula": "degrees(atan(4/3))",
-      "certainty": "COMPUTED"
-    },
-    {
-      "name": "swarm",
-      "value": 168,
-      "formula": "21 + 49*3",
-      "certainty": "COMPUTED"
-    },
-    {
-      "name": "proof",
-      "value": 42,
-      "formula": "25 intentional + 17 unintentional",
-      "certainty": "MEASURED"
-    },
-    {
-      "name": "accomplishments",
-      "value": 101,
-      "formula": "A1-A101 register",
-      "certainty": "MEASURED"
-    },
-    {
-      "name": "f64Remainder",
-      "value": 1258,
-      "formula": "69184 - 67926",
-      "certainty": "COMPUTED"
-    },
-    {
-      "name": "anchorHz",
-      "value": 1200000,
-      "formula": "1.2 MHz; period 0.833333... us",
-      "certainty": "REPORTED"
-    },
-    {
-      "name": "cube48",
-      "value": 110592,
-      "formula": "48^3; shell 13256=12696+552+8; interior 46^3=97336",
-      "certainty": "COMPUTED"
-    },
-    {
-      "name": "related12",
-      "value": 12,
-      "formula": "3 spatial + 1 depth + 8 field axes; 48^3=110592 inside 48^4=5308416",
-      "certainty": "COMPUTED"
-    },
-    {
-      "name": "publicSurfaces",
-      "value": 40,
-      "formula": "40 canonical available surfaces measured live 2026-12-22 audit; duplicates unified; held/dead paths not shown",
-      "certainty": "MEASURED"
-    },
-    {
-      "name": "mediaInventory",
-      "value": 33,
-      "formula": "16 images + 17 videos; bytes 14897901+2582248893=2597146794",
-      "certainty": "MEASURED"
-    },
-    {
-      "name": "swarmWiring",
-      "value": 168,
-      "formula": "21 arbiters + 49 builders + 49 runners + 49 other; 48 beats = 22 ADMIT + 26 HOLD",
-      "certainty": "COMPUTED"
-    },
-    {
-      "name": "arbiterReaction",
-      "value": 48,
-      "formula": "one measured state: FNV-1a input hash -> slot hash%48, sample hash%288, pixel react exact; engineer/general/layman derived, no duplication; escort ask runs swarm beat live",
-      "certainty": "COMPUTED"
-    },
-    {
-      "name": "existingAudit",
-      "value": 219,
-      "formula": "219 surfaces checked; 196 live; real dead 4 pages + 1 asset outside staged living; staged register shows 40 canonical available",
-      "certainty": "MEASURED"
-    },
-    {
-      "name": "arbiterDepth",
-      "value": 48,
-      "formula": "48:1 depth s(z)=(48-z)/48 z=0..47; home z24 s=1/2 render1; contact z0 s=1 render2; far z47 s=1/48 render1/24",
-      "certainty": "COMPUTED"
-    }
-  ],
-  "sums": {
-    "pairs": 1128,
-    "doors": 7140,
-    "sidon": 69184,
-    "elements": 118,
-    "sigmaZ": 7021,
-    "swarm": 168,
-    "proof": 42,
-    "scale": 61,
-    "cube48": 110592,
-    "related12": 12,
-    "publicSurfaces": 11,
-    "mediaInventory": 33,
-    "swarmWiring": 168
+  {
+   "name": "register",
+   "value": 1096,
+   "formula": "hash-chain rows; tip de39fddd...b207",
+   "certainty": "MEASURED"
   },
-  "refused": [
-    "plasma calculation REFUSED-UNHELD",
-    "notebook contents REFUSED-UNHELD",
-    "individual codec pair membership REFUSED-UNHELD",
-    "element-frequency assignment REFUSED-UNHELD"
-  ],
-  "lightSource": "living/fold/light.json",
-  "brain": {
-    "cycleMs": 720,
-    "frequencyHz": "25/18",
-    "generationBeats": 48,
-    "generationSeconds": 34.56,
-    "coreConstants": [
-      "curiosity",
-      "certainty",
-      "gluttony"
-    ],
-    "coreTools": [
-      "cleverness",
-      "creativity"
-    ],
-    "capability": "anything that's been done, by recombining proven resources under the certainty gate; unheld named REFUSED-UNHELD with exact missing step, never claimed as done",
-    "engine": "gluttony for new data: fetch certainty.json + fold/light.json + register every generation (48 beats / 34.56 s), count new vs unchanged by content hash, absorb into hash-chained register",
-    "curiosity": "takes it anywhere: least-explored slot sensing plus deterministic measured axis-layer traversal",
-    "certainty": "balances the wobble: exact target-versus-displayed deviation, admitted bounded steps never increase combined wobble",
-    "creativity": "bounded variation: measured positions inside exact radius (unexplored/48)*(1/48), calculated from slot and beat",
-    "improvementLog": "per generation exact senses, distinct slots, resources, assertions, register rows, wobble, new data, fetches, with deltas",
-    "liveChange": "light, orb size/glow, wobble bar, traversal scene, counters, engine status, and improvement log update live in browser"
+  {
+   "name": "elements",
+   "value": 118,
+   "formula": "periods 2+8+8+18+18+32+32",
+   "certainty": "MEASURED"
   },
-  "visual": {
-    "hero": "48-ring layered-arc canvas, no WebGL, no external assets/fonts",
-    "marks": {
-      "slots": 48,
-      "lit": 22,
-      "vacant": 26,
-      "decades": 16,
-      "swarm": 168,
-      "lynchpinDeg": 53.13010235415598
-    },
-    "lightSource": "living/fold/light.json",
-    "performance": "DPR capped 1.5, rAF paused offscreen/hidden, reduced-motion still plate, fps measured on page"
+  {
+   "name": "sigmaZ",
+   "value": 7021,
+   "formula": "118*119/2",
+   "certainty": "COMPUTED"
   },
-  "audienceGate": {
-    "modes": [
-      "engineer",
-      "general",
-      "layman"
-    ],
-    "persisted": "localStorage yeti-audience",
-    "generalLayman": "spectacle/play/usefulness first; how/formulas/assertions hidden behind engineer"
+  {
+   "name": "howardCommaHz",
+   "value": 803.888690917597,
+   "formula": "415.304697579945 * 1.935660",
+   "certainty": "COMPUTED"
   },
-  "proactiveEscort": {
-    "greeting": "Hello, I'll be your personal arbiter and escort. How can I help you?",
-    "sequence": "greeting types first; options and guided progression reveal after",
-    "tone": "neutral exact; mirrors user input or selected option; minimal factual options",
-    "progression": [
-      "see",
-      "understand",
-      "how",
-      "do"
-    ],
-    "space": "pre-designed 12 dimensions and 48 exact slots; escort reveals fixed layers 0-4",
-    "answerEngine": "any input maps to held certainty, calculated reorganization, or measured input hash/counts; every mark measured or calculated"
+  {
+   "name": "lynchpinDeg",
+   "value": 53.13010235415598,
+   "formula": "degrees(atan(4/3))",
+   "certainty": "COMPUTED"
   },
-  "mirrorFeed": {
-    "sources": [
-      "certainty.json",
-      "fold/light.json"
-    ],
-    "cadence": "every generation 48 beats / 34.56 s",
-    "publicMeasured": [
-      "clock",
-      "viewport",
-      "device",
-      "network if available",
-      "geolocation only if granted"
-    ],
-    "tracking": "none; local only",
-    "mirrors": [
-      "engineer",
-      "general",
-      "layman"
-    ],
-    "evolutionLog": "exact per feed, localStorage capped 48"
+  {
+   "name": "swarm",
+   "value": 168,
+   "formula": "21 + 49*3",
+   "certainty": "COMPUTED"
   },
-  "photoreal": {
-    "composition": "composing not generating: existing data creatively reorganized and reformatted",
-    "cells": "3D measured cells with depth; default jade dragon depth4 total 3283",
-    "nature": "flower-of-life arc lattice, 19 centers=1+6+12, arcs only",
-    "fractal": "depth 1..7 exact ratios 1,1/2,1/4,1/8...",
-    "perspective": "unique original yaw in exact 7.5-degree slot steps from input hash; nearer cells larger",
-    "fieldOfVision": "spotlight focal point pointer/touch, radius 0.42; only visible cells drawn, visible+culled=total exact; rest pre-designed, shown when looked there",
-    "defaultCounts": {
-      "total": 3283,
-      "visible": 1970,
-      "culled": 1313,
-      "flowerVisible": 12,
-      "flowerTotal": 19
-    },
-    "light": "fold light x0.62 y0.30 #fff3d6"
+  {
+   "name": "proof",
+   "value": 42,
+   "formula": "25 intentional + 17 unintentional",
+   "certainty": "MEASURED"
   },
-  "cube48": {
-    "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 · Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
-    "cells": 110592,
-    "formula": "48^3",
-    "shell": 13256,
-    "interior": 97336,
-    "shellPartition": {
-      "faceInteriors": 12696,
-      "edges": 552,
-      "corners": 8
-    },
-    "coordinates": "doubled centered -47,-45,...,47 per axis; positions span 47 intervals, unit-cell union spans 48",
-    "formsSolidCenters": {
-      "cube": 110592,
-      "sphere": 54088,
-      "octahedron": 18400,
-      "tetrahedron": 36896,
-      "cuboctahedron": 92192,
-      "flowerColumns": 47424,
-      "torus": 11440,
-      "axesCross": 560
-    },
-    "formsDrawnShell": {
-      "cube": 13256,
-      "sphere": 12616,
-      "octahedron": 4232,
-      "tetrahedron": 8472,
-      "cuboctahedron": 11048,
-      "flowerColumns": 1976,
-      "torus": 3488,
-      "axesCross": 560
-    },
-    "flowerOfLifeCenters": 19,
-    "fieldOfVision": "spotlight radius 0.42, focal starts fold light x0.62 y0.30; visible+culled=drawn shell exact",
-    "perspective": "yaw/pitch exact 7.5-degree steps; arcs only; 3D measured cells",
-    "tiers": "IDN/ENUM/MOD/WIP stated in section; discrepancies first"
+  {
+   "name": "accomplishments",
+   "value": 101,
+   "formula": "A1-A101 register",
+   "certainty": "MEASURED"
   },
-  "related12": {
-    "axes": [
-      "D1 x lattice",
-      "D2 y lattice",
-      "D3 z lattice",
-      "D4 w depth",
-      "D5 angle/slot",
-      "D6 frequency decade",
-      "D7 swarm index",
-      "D8 element Z",
-      "D9 scale",
-      "D10 beat phase",
-      "D11 light incidence",
-      "D12 leftover"
-    ],
-    "partition": "3 spatial + 1 depth + 8 field = 12",
-    "sizes": [
-      12,
-      16,
-      24,
-      32,
-      40,
-      48
-    ],
-    "default": {
-      "N": 48,
-      "form": "tesseract",
-      "w": 0,
-      "sliceCells": 110592,
-      "boundary": 13256,
-      "hypercells": 5308416
-    },
-    "formsSolid48w0": {
-      "tesseract": 110592,
-      "hypersphere": 54088,
-      "cell16": 18400,
-      "tetra": 36896,
-      "cell24": 92192,
-      "flower": 47424,
-      "torus": 11440,
-      "axes": 560
-    },
-    "formsBoundary48w0": {
-      "tesseract": 13256,
-      "hypersphere": 5600,
-      "cell16": 2208,
-      "tetra": 4420,
-      "cell24": 9024,
-      "flower": 14304,
-      "torus": 3064,
-      "axes": 552
-    },
-    "projection": "x-w rotation phi 7.5deg steps; scale4=d4/(d4-w'), d4 in {2N,3N,4N,orthographic}; yaw/pitch 7.5deg; scale3=5N/(5N-z'); px=1/2+x/(7N/3), py=1/2-y/(7N/3)",
-    "fieldOfVision": "spotlight radius 0.42; visible+culled=boundary exact",
-    "scope": "constructed 12-coordinate space [MOD]; counts/slices/projections exact [IDN/ENUM]; Cube 48 is N=48 tesseract w=0 default, duplicate section/script removed"
+  {
+   "name": "f64Remainder",
+   "value": 1258,
+   "formula": "69184 - 67926",
+   "certainty": "COMPUTED"
   },
-  "publicRegister": {
-    "surfaces": {
-      "count": 11,
-      "recordedBytes": 2790921,
-      "recorded": "2026-12-22 fetch HTTP 200 11/11",
-      "paths": [
-        "/",
-        "/vault/",
-        "/record/",
-        "/index/",
-        "/corpus/",
-        "/djinn/",
-        "/organism/",
-        "/app/",
-        "/working-copy/",
-        "/relay/",
-        "/boards/"
-      ],
-      "hrefs": "same-origin relative"
-    },
-    "images": {
-      "count": 16,
-      "bytes": 108708,
-      "distinctSha256": 16,
-      "viewed": 16
-    },
-    "videos": {
-      "count": 17,
-      "bytes": 108708,
-      "downloadedProbed": 8,
-      "mastersMetadataOnly": 9,
-      "frames": 40
-    },
-    "mediaTotal": {
-      "count": 33,
-      "bytes": 108708
-    },
-    "hotlinks": "none; same-origin swarm/icon.svg only image element",
-    "scope": "Drive media are held inventory records, not public URLs; business Drive interior named gap"
+  {
+   "name": "anchorHz",
+   "value": 1200000,
+   "formula": "1.2 MHz; period 0.833333... us",
+   "certainty": "REPORTED"
   },
-  "stripped": {
-    "commentsBytes": 2844,
-    "unusedBlueCssBytes": 25,
-    "duplicateCube48SectionBytes": 9201,
-    "duplicateCube48ScriptBytes": 10309,
-    "note": "gross duplicate/comment weight removed; generalized Related12 and PublicRegister added; net measured in report"
+  {
+   "name": "cube48",
+   "value": 110592,
+   "formula": "48^3; shell 13256=12696+552+8; interior 46^3=97336",
+   "certainty": "COMPUTED"
   },
-  "swarmWiring": {
-    "total": 168,
-    "partition": "21 arbiters + 49 builders + 49 runners + 49 other",
-    "arbiters": "21 rotated 22-slot windows; majority >=11 ADMIT, otherwise HOLD; autonomous 48-beat cycle 22 ADMIT + 26 HOLD",
-    "builders": "49 = 7 crews x 7; reorganize admitted proposals into 7 exact aesthetic channels, bounded one step per beat",
-    "runners": "49 = 7 crews x 7; execute 720 ms beats and apply admitted aesthetics live to background wash/gradient, flower arcs, 168 marks, section border and shadow",
-    "other": "49 = 7 roles x 7: scouts, architects, auditors, measurers, composers, archivists, escorts",
-    "proposal": "autonomous slot (22+beat*17) mod 48 permutes 48; pointer/key/ask input measured by FNV-1a hash mod 48 for next beat",
-    "channels": {
-      "washBp": "800..1400 step100",
-      "radiusPermille": "920..1080 step40",
-      "rotationSteps": "0..21 exact 7.5deg",
-      "borderBp": "2200..3400 step200",
-      "shadowPx": "24..60 step6",
-      "angleSteps": "0..21 exact 7.5deg",
-      "markPx": "2..5 step1"
-    },
-    "held": "HOLD changes no aesthetic value",
-    "state": "localStorage yeti-swarm-wiring-v1; exact counts; log capped 48, latest 12 shown",
-    "controls": "run one beat, pause/resume runners, reset counts; reduced-motion starts paused with manual beats available",
-    "background": "fixed canvas 19 flower-of-life centers (1+6+12), 168 marks in 21/49/49/49 rings, arcs only; fold light fixed x0.62 y0.30 #fff3d6",
-    "assertions": "15/15 PASS Node-verified; 9/9 script blocks syntax-clean; external URLs 0; Math.random calls 0"
+  {
+   "name": "related12",
+   "value": 12,
+   "formula": "3 spatial + 1 depth + 8 field axes; 48^3=110592 inside 48^4=5308416",
+   "certainty": "COMPUTED"
   },
-  "home": {
-    "path": "living/home.jpg.b64",
-    "carriageBytes": 795433,
-    "carriageSha256": "1551bf1e0cd88dd4adcf41c1586caf288bdc63b7a9dddc12a8d309a1aefe720a",
-    "decodedPath": "living/home.jpg",
-    "bytes": 108708,
-    "sha256": "1551bf1e0cd88dd4adcf41c1586caf288bdc63b7a9dddc12a8d309a1aefe720a",
-    "width": 1179,
-    "height": 2556,
-    "pixels": 3013524,
-    "uniqueColors": 406389,
-    "meanRGB": [
-      37.39354622694228,
-      39.71176403439959,
-      51.302887250939435
-    ],
-    "nonblackLumGt16": 1110031,
-    "centroidNonblack": [
-      592.9621082654448,
-      1196.8900913578088
-    ],
-    "brightest": {
-      "lum": 255,
-      "x": 733,
-      "y": 322,
-      "rgb": [
-        255,
-        255,
-        255
-      ]
-    },
-    "cyanPixels": 76033,
-    "magentaPixels": 18203,
-    "whitePixels": 24312,
-    "grid": "12x24=288 exact samples embedded",
-    "reaction": "deterministic per pixel coordinates+color; slot/dx/dy/scale/hueShift/beatPhase formulas in LivingHome.react",
-    "role": "base64 text carriage decoded to blob URL; SHA-256 verified in browser; full-screen home hero; escort over it; audience gate background"
+  {
+   "name": "publicSurfaces",
+   "value": 40,
+   "formula": "40 canonical available surfaces measured live 2026-12-22 audit; duplicates unified; held/dead paths not shown",
+   "certainty": "MEASURED"
   },
-  "existingAudit": {
-    "file": "EXISTING_AUDIT.md",
-    "surfacesChecked": 219,
-    "live": 196,
-    "stagedRegisterCanonical": 40,
-    "shownUnavailableInStagedLiving": 0
+  {
+   "name": "mediaInventory",
+   "value": 33,
+   "formula": "16 images + 17 videos; bytes 14897901+2582248893=2597146794",
+   "certainty": "MEASURED"
   },
-  "arbiterReaction": {
-    "oneMeasuredState": true,
-    "perspectives": [
-      "engineer",
-      "general",
-      "layman"
-    ],
-    "slotFormula": "FNV-1a(text)%48",
-    "sampleFormula": "FNV-1a(text)%288",
-    "swarm": "none on home",
-    "typing": "none; arbiter does not react to typing or touch",
-    "zenithVisual": {
-      "arcs": 48,
-      "rings": 16,
-      "marks": 168,
-      "canvas": "720x240"
-    }
+  {
+   "name": "swarmWiring",
+   "value": 168,
+   "formula": "21 arbiters + 49 builders + 49 runners + 49 other; 48 beats = 22 ADMIT + 26 HOLD",
+   "certainty": "COMPUTED"
   },
-  "homeSimple": {
-    "roles": [
-      "arbiter-image",
-      "response-window",
-      "text-window"
-    ],
-    "greeting": "Hello, I'll be your personal arbiter and escort. How can I help you?",
-    "responseWindow": "#proactive (greeting + #arbiterResponse figure/text/check)",
-    "textWindow": "#askBar inside #space12, scrolls away with home",
-    "hiddenOnHome": [
-      "space12Canvas",
-      "askChips",
-      "askPlate",
-      "audience-gate",
-      "audience-switch",
-      "proactiveOptions",
-      "proactiveGuide",
-      "pixelReadout"
-    ],
-    "sectionsBehindScroll": 17,
-    "assertions": "LivingHomeSimple 3/3 model + 6 DOM checks in browser",
-    "shown": [
-      "arbiter",
-      "response window",
-      "text window"
-    ],
-    "hiddenRest": "chips/options/guide/dims/title/readout/audience/canvas hidden on home; sections behind scroll"
+  {
+   "name": "arbiterReaction",
+   "value": 48,
+   "formula": "one measured state: FNV-1a input hash -> slot hash%48, sample hash%288, pixel react exact; engineer/general/layman derived, no duplication; escort ask runs swarm beat live",
+   "certainty": "COMPUTED"
   },
-  "arbiterWalk": {
-    "cycleMs": 1440,
-    "beatMs": 720,
-    "stepsPerCycle": 2,
-    "bobPx": 10,
-    "swayPx": 6,
-    "tiltDeg": 0.6,
-    "floor": {
-      "angleDeg": 62,
-      "heightSvh": 27,
-      "clear": true,
-      "gridPx": [
-        72,
-        48
-      ]
-    },
-    "heroHeightSvh": 82,
-    "reflection": {
-      "heightSvh": 18,
-      "opacity": 0.3,
-      "blend": "screen",
-      "mask": "linear fade"
-    },
-    "shadow": {
-      "scaleMin": 0.92,
-      "opacity": [
-        0.32,
-        0.42
-      ],
-      "blend": "screen"
-    },
-    "colors": {
-      "cyan": "rgb(115,224,231)",
-      "magenta": "rgb(248,219,237)",
-      "light": "#fff3d6"
-    },
-    "assertions": "LivingArbiterWalk 20/20 model + 3 DOM checks in browser",
-    "depth": {
-      "ratio": "48:1",
-      "positions": 48,
-      "formula": "s(z)=(48-z)/48",
-      "zScreen": 0,
-      "zHome": 24,
-      "zFar": 47,
-      "scaleScreen": 1,
-      "scaleHome": 0.5,
-      "scaleFar": 0.020833333333333332,
-      "renderHome": 1,
-      "renderContact": 2,
-      "renderFar": 0.041666666666666664,
-      "lattice": "3D arbiter at (23.5,23.5,z); 12D vector D1=23.5 D2=23.5 D3=z D4=z rest 0"
-    },
-    "approach": {
-      "sequence": "4 beats approach z24->0, 2 beats press z0, 4 beats retreat z0->24; total 7200ms; repeat 48 beats; autonomous only",
-      "target": {
-        "x": 0.72,
-        "y": 0.56
-      }
-    },
-    "hand": {
-      "bbox": [
-        931,
-        1214,
-        1079,
-        1431
-      ],
-      "nonblackLumGt16": 26620,
-      "centroid": [
-        1010.5970698722765,
-        1310.365063861758
-      ],
-      "contactPixel": {
-        "x": 1011,
-        "y": 1310,
-        "rgb": [
-          117,
-          101,
-          140
-        ]
-      },
-      "mapping": "object-fit cover exact source->screen; scale about contact pixel; translate contact onto target; landed=target at press"
-    },
-    "pixelCubes": {
-      "pixelsAre": "cubes not squares",
-      "stride": 6,
-      "samples": 751,
-      "geometry": "front/top/right faces; isometric offset (size/2,-size/4)",
-      "colors": "front exact rgb; top rgb*1; right rgb*3/4; left rgb*1/2",
-      "source": "decoded home image hand bbox pixels lum>16 read live in browser"
-    },
-    "zOrderCrossing": {
-      "crossZ": 12,
-      "behind": "stage z-index 0 behind response window 6 while z>12",
-      "front": "stage z-index 7 in front of response window 6 once z<=12; text window 9 stays accessible",
-      "thresholdScale": 0.75,
-      "thresholdRenderScale": 1.5,
-      "occlusion": "stage transparent, hero mix-blend screen so black ground does not cross as rectangle"
-    }
+  {
+   "name": "existingAudit",
+   "value": 219,
+   "formula": "219 surfaces checked; 196 live; real dead 4 pages + 1 asset outside staged living; staged register shows 40 canonical available",
+   "certainty": "MEASURED"
   },
-  "arbiterResting": {
-    "autonomous": true,
-    "touchResponsive": false,
-    "idleActs": [
-      "breath",
-      "bounce",
-      "tennis",
-      "bowling",
-      "walk",
-      "gaze"
-    ],
-    "assertions": "LivingArbiterResting 16/16 model + 3 DOM checks"
-  },
-  "arbiterHomeOnly": {
-    "shown": [
-      "arbiter",
-      "response window",
-      "text window"
-    ],
-    "mainSections": 0,
-    "touchResponses": 0,
-    "pointerEvents": "none on arbiter stage/image",
-    "textWindow": "kept",
-    "resting": "autonomous",
-    "idleActs": [
-      "breath",
-      "bounce",
-      "tennis",
-      "bowling",
-      "walk",
-      "gaze"
-    ],
-    "idleCycleBeats": 48,
-    "actBeats": 8,
-    "bytesRemoved": 181306,
-    "idlePresence": {
-      "leaveAfterMs": 1200000,
-      "exitBeats": 8,
-      "enterBeats": 8,
-      "offScreenOffsetXvw": 120,
-      "returnTrigger": "user types prompt in text window only"
-    }
-  },
-  "dossier": {
-    "wiredLive": true,
-    "accomplishments": 101,
-    "extractedEmbedded": 74,
-    "proof": 42,
-    "proofSplit": "25 intentional + 17 unintentional",
-    "distortionsRemoved": 22,
-    "pipelineSources": 70,
-    "pipelineBytes": 2080811,
-    "certaintyTotals": {
-      "MEASURED": 1109,
-      "COMPUTED": 1422,
-      "REPORTED": 1295,
-      "INFERRED": 300,
-      "REFUSED-UNHELD": 551,
-      "REFUTED": 94
-    },
-    "refusedDistinct": 387,
-    "scaleAdmitted": 36,
-    "scaleRefused": 25,
-    "sources": {
-      "DOSSIER.md": [
-        286277,
-        "1f7baa6b7edac88fd532340c255b41d83db2360b3541819f791b9e17a473275a"
-      ],
-      "zenith/ACCOMPLISHMENTS_PLUS.md": [
-        42130,
-        "d19ebd234cd00e616b89fbe0d578f38b45109b4043b342bfd01ad1130d7e9e2d"
-      ],
-      "proof/PROOF_REGISTER.md": [
-        21659,
-        "6443d50e7b2822c1dbaed5a8da6ecfe734186f92f034c308a5f54c17d40f2b98"
-      ],
-      "zenith/SCALE_MAP.md": [
-        57023,
-        "e10e34a06f97da12ece4c89485652b1950d8d33932d4a2c43d1a5e44b5dbbb2a"
-      ],
-      "pipeline/dossier_data.json": [
-        224624,
-        "53fb16da23eda53239d747bbc9fcf73a2faab7448d4ef84d7b5460e937a374fc"
-      ]
-    },
-    "answerRoutes": [
-      "A1-A101",
-      "dossier",
-      "proof",
-      "scale",
-      "snow",
-      "meta",
-      "drive",
-      "claude",
-      "sequences",
-      "keyword match >=2 across 74 extracted accomplishments"
-    ]
-  },
-  "hologram": {
-    "matrix": "48x48x48",
-    "cells": 110592,
-    "axes": "XYZ exact right-handed: X right, Y up, Z toward viewer, X cross Y = Z; yaw about Y, pitch about X",
-    "pixelCubeRatio": "1:1 exact: every occupied sampled pixel becomes exactly one cube, edge exactly 1 cell, never extruded, never duplicated",
-    "sample": "24x48 pixels centered x12..35, y0..47 in the 48x48x48 matrix",
-    "cubesSampledPIL": 599,
-    "depth": "z=clamp(round(16+(min(distanceToSilhouetteEdge,8)-1)*1.6+luminance/255*6),0,47); sampled z16..31, 16 distinct depths",
-    "everyPixel48to1": "s(z)=(48-z)/48; s(0)=1; s(47)=1/48; ratio exactly 48:1",
-    "geometry": "true 3D cubes: 8 corners, 6 faces, 12 edges per cube; WebGL depth buffer, perspective projection, continuous yaw/pitch rotation; 2D fallback same XYZ visible faces",
-    "panels": 0,
-    "frame": "12 matrix bounding edges + XYZ axis lines length 48 from (-24,-24,-24); lines only, zero flat panels",
-    "assertions": "LivingHologram 12/12 PASS Node; 8/8 script blocks syntax-clean; external URLs 0; Math.random calls 0"
-  },
-  "hologramLight": {
-    "source": "phone-screen",
-    "direction": "frontal",
-    "constant": true,
-    "intensity": 1,
-    "faceColor": "exact rgb all faces",
-    "shadingMultipliers": 0
-  },
-  "everyPixel": {
-    "sourceFile": "Pasted_text-72cf4190.txt",
-    "sourceBytes": 231698,
-    "sourceSha256": "72cf4190dcfdc2628361f886306cc89593857121fe5cbf8728bb42be2ac46ddc",
-    "title": "Residual Admission and Ignition Cycle",
-    "cells": 110592,
-    "matrix": "48x48x48",
-    "addressing": "every cell individually (x,y,z), z outer y x inner, origin centre, XYZ X right Y up Z toward viewer",
-    "teardrops": 12,
-    "directions": "45 degrees between axis pairs, unit vectors",
-    "profile": "length 24, max radius 8 at s=19.2 (xi=0.8), R=27.950849718747367*xi^2*sqrt(1-xi)",
-    "slotSeconds": 0.125,
-    "seedSlots": 17,
-    "gateRadius": 6,
-    "threshold": 0.81,
-    "spectrumWavelengthsNm": [
-      700,
-      620,
-      580,
-      530,
-      470,
-      445,
-      400
-    ],
-    "speedLaw": "v_c=24*lambda_c/700 strictly decreasing red to violet",
-    "admission": "summed residual at centre >=0.81 admitted; amp=0.35+0.75*tanh(1.2*summed); below amp=0.55+0.2*summed; first 128 slots 87 admitted 24 refused 17 seed",
-    "render": "WebGL POINTS 110592 every frame behind arbiter pixel-cubes; physical-pixel snap floor(px)+0.5; perspective 72/(72-z); quadrant warp rho'=0.6rho depth-0.8rho (53.13deg 3-4-5); additive blend; no touch handlers",
-    "arbiter": "pixel-cubes 1:1 exact rgb frontal phone-screen light inside the every-cell field, unchanged",
-    "rootCarriageFix": "fetch resolves living/home.jpg.b64 at root, home.jpg.b64 under /living/",
-    "assertions": "LivingEveryPixel 12/12 PASS Node; LivingHologram 12/12; LivingArbiterWalk 20/20; LivingArbiterResting 16/16; LivingAsk 19/19; LivingHomeSimple 3/3; LivingHome 10/10; 9/9 script blocks syntax-clean; external URLs 0; Math.random calls 0; pointer/touch handlers 0. LivingArbiter sample-grid check false in Node only (pixel null until image loads in browser), pre-existing."
-  },
-  "metaShareD7b9cebf": {
-    "status": "thread_not_found",
-    "contents": "REFUSED-UNHELD",
-    "note": "meta-ai read --thread d7b9cebf: not in synced copy (connected, synced through 2026-12-22T20:00:06-06:00); paste/upload unblocks"
-  },
-  "arbiterHybrid": {
-    "hybridized": true,
-    "domains": [
-      "dossier101",
-      "proof42",
-      "scale36+25",
-      "snow",
-      "meta91/8789",
-      "drive372",
-      "claude43",
-      "codec7140/69184/1128",
-      "elements118/7021",
-      "frequency16decades/1.2MHz",
-      "swarm168",
-      "idle6",
-      "walkOff1200000ms",
-      "hologram48x48x48",
-      "everyPixel110592",
-      "teardrops12"
-    ],
-    "cells": 110592,
-    "pixelCubes": 599,
-    "pixelCubeRatio": "1:1",
-    "depthRatio": "48:1",
-    "axes": "XYZ",
-    "panels": 0,
-    "arbiters": 21,
-    "admitThreshold": 11,
-    "beatMs": 720,
-    "light": "phone-screen constant frontal exact rgb",
-    "touchResponsive": false,
-    "visible": "arbiter + response window + text window only",
-    "assertions": "LivingArbiterHybrid 14/14",
-    "sourceBytes": 132220,
-    "sourceSha256": "f5906e8bd7dbef3354e1b7a1715cfb1988ed3f1193d5f96dd0d50a4db3d61c84"
-  },
-  "arbiterAesthetic": {
-    "visible": "wireframe arbiter image",
-    "imageSha256": "354f6599eb992669efaa1f17bda0c43e3295f1acb33a8b4aa017616429cd8c5f",
-    "mathBehind": true,
-    "mathVisible": false,
-    "purpose": "mathematical calculations and adjustments only",
-    "cells": 110592,
-    "pixelCubeRatio": "1:1",
-    "depthRatio": "48:1",
-    "axes": "XYZ",
-    "panelsShown": 0,
-    "blockyFlowerShown": false
+  {
+   "name": "arbiterDepth",
+   "value": 48,
+   "formula": "48:1 depth s(z)=(48-z)/48 z=0..47; home z24 s=1/2 render1; contact z0 s=1 render2; far z47 s=1/48 render1/24",
+   "certainty": "COMPUTED"
   }
+ ],
+ "sums": {
+  "pairs": 1128,
+  "doors": 7140,
+  "sidon": 69184,
+  "elements": 118,
+  "sigmaZ": 7021,
+  "swarm": 168,
+  "proof": 42,
+  "scale": 61,
+  "cube48": 110592,
+  "related12": 12,
+  "publicSurfaces": 11,
+  "mediaInventory": 33,
+  "swarmWiring": 168
+ },
+ "refused": [
+  "plasma calculation REFUSED-UNHELD",
+  "notebook contents REFUSED-UNHELD",
+  "individual codec pair membership REFUSED-UNHELD",
+  "element-frequency assignment REFUSED-UNHELD"
+ ],
+ "lightSource": "living/fold/light.json",
+ "brain": {
+  "cycleMs": 720,
+  "frequencyHz": "25/18",
+  "generationBeats": 48,
+  "generationSeconds": 34.56,
+  "coreConstants": [
+   "curiosity",
+   "certainty",
+   "gluttony"
+  ],
+  "coreTools": [
+   "cleverness",
+   "creativity"
+  ],
+  "capability": "anything that's been done, by recombining proven resources under the certainty gate; unheld named REFUSED-UNHELD with exact missing step, never claimed as done",
+  "engine": "gluttony for new data: fetch certainty.json + fold/light.json + register every generation (48 beats / 34.56 s), count new vs unchanged by content hash, absorb into hash-chained register",
+  "curiosity": "takes it anywhere: least-explored slot sensing plus deterministic measured axis-layer traversal",
+  "certainty": "balances the wobble: exact target-versus-displayed deviation, admitted bounded steps never increase combined wobble",
+  "creativity": "bounded variation: measured positions inside exact radius (unexplored/48)*(1/48), calculated from slot and beat",
+  "improvementLog": "per generation exact senses, distinct slots, resources, assertions, register rows, wobble, new data, fetches, with deltas",
+  "liveChange": "light, orb size/glow, wobble bar, traversal scene, counters, engine status, and improvement log update live in browser"
+ },
+ "visual": {
+  "hero": "48-ring layered-arc canvas, no WebGL, no external assets/fonts",
+  "marks": {
+   "slots": 48,
+   "lit": 22,
+   "vacant": 26,
+   "decades": 16,
+   "swarm": 168,
+   "lynchpinDeg": 53.13010235415598
+  },
+  "lightSource": "living/fold/light.json",
+  "performance": "DPR capped 1.5, rAF paused offscreen/hidden, reduced-motion still plate, fps measured on page"
+ },
+ "audienceGate": {
+  "modes": [
+   "engineer",
+   "general",
+   "layman"
+  ],
+  "persisted": "localStorage yeti-audience",
+  "generalLayman": "spectacle/play/usefulness first; how/formulas/assertions hidden behind engineer"
+ },
+ "proactiveEscort": {
+  "greeting": "Hello, I'll be your personal arbiter and escort. How can I help you?",
+  "sequence": "greeting types first; options and guided progression reveal after",
+  "tone": "neutral exact; mirrors user input or selected option; minimal factual options",
+  "progression": [
+   "see",
+   "understand",
+   "how",
+   "do"
+  ],
+  "space": "pre-designed 12 dimensions and 48 exact slots; escort reveals fixed layers 0-4",
+  "answerEngine": "any input maps to held certainty, calculated reorganization, or measured input hash/counts; every mark measured or calculated"
+ },
+ "mirrorFeed": {
+  "sources": [
+   "certainty.json",
+   "fold/light.json"
+  ],
+  "cadence": "every generation 48 beats / 34.56 s",
+  "publicMeasured": [
+   "clock",
+   "viewport",
+   "device",
+   "network if available",
+   "geolocation only if granted"
+  ],
+  "tracking": "none; local only",
+  "mirrors": [
+   "engineer",
+   "general",
+   "layman"
+  ],
+  "evolutionLog": "exact per feed, localStorage capped 48"
+ },
+ "photoreal": {
+  "composition": "composing not generating: existing data creatively reorganized and reformatted",
+  "cells": "3D measured cells with depth; default jade dragon depth4 total 3283",
+  "nature": "flower-of-life arc lattice, 19 centers=1+6+12, arcs only",
+  "fractal": "depth 1..7 exact ratios 1,1/2,1/4,1/8...",
+  "perspective": "unique original yaw in exact 7.5-degree slot steps from input hash; nearer cells larger",
+  "fieldOfVision": "spotlight focal point pointer/touch, radius 0.42; only visible cells drawn, visible+culled=total exact; rest pre-designed, shown when looked there",
+  "defaultCounts": {
+   "total": 3283,
+   "visible": 1970,
+   "culled": 1313,
+   "flowerVisible": 12,
+   "flowerTotal": 19
+  },
+  "light": "fold light x0.62 y0.30 #fff3d6"
+ },
+ "cube48": {
+  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 \u00b7 Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
+  "cells": 110592,
+  "formula": "48^3",
+  "shell": 13256,
+  "interior": 97336,
+  "shellPartition": {
+   "faceInteriors": 12696,
+   "edges": 552,
+   "corners": 8
+  },
+  "coordinates": "doubled centered -47,-45,...,47 per axis; positions span 47 intervals, unit-cell union spans 48",
+  "formsSolidCenters": {
+   "cube": 110592,
+   "sphere": 54088,
+   "octahedron": 18400,
+   "tetrahedron": 36896,
+   "cuboctahedron": 92192,
+   "flowerColumns": 47424,
+   "torus": 11440,
+   "axesCross": 560
+  },
+  "formsDrawnShell": {
+   "cube": 13256,
+   "sphere": 12616,
+   "octahedron": 4232,
+   "tetrahedron": 8472,
+   "cuboctahedron": 11048,
+   "flowerColumns": 1976,
+   "torus": 3488,
+   "axesCross": 560
+  },
+  "flowerOfLifeCenters": 19,
+  "fieldOfVision": "spotlight radius 0.42, focal starts fold light x0.62 y0.30; visible+culled=drawn shell exact",
+  "perspective": "yaw/pitch exact 7.5-degree steps; arcs only; 3D measured cells",
+  "tiers": "IDN/ENUM/MOD/WIP stated in section; discrepancies first"
+ },
+ "related12": {
+  "axes": [
+   "D1 x lattice",
+   "D2 y lattice",
+   "D3 z lattice",
+   "D4 w depth",
+   "D5 angle/slot",
+   "D6 frequency decade",
+   "D7 swarm index",
+   "D8 element Z",
+   "D9 scale",
+   "D10 beat phase",
+   "D11 light incidence",
+   "D12 leftover"
+  ],
+  "partition": "3 spatial + 1 depth + 8 field = 12",
+  "sizes": [
+   12,
+   16,
+   24,
+   32,
+   40,
+   48
+  ],
+  "default": {
+   "N": 48,
+   "form": "tesseract",
+   "w": 0,
+   "sliceCells": 110592,
+   "boundary": 13256,
+   "hypercells": 5308416
+  },
+  "formsSolid48w0": {
+   "tesseract": 110592,
+   "hypersphere": 54088,
+   "cell16": 18400,
+   "tetra": 36896,
+   "cell24": 92192,
+   "flower": 47424,
+   "torus": 11440,
+   "axes": 560
+  },
+  "formsBoundary48w0": {
+   "tesseract": 13256,
+   "hypersphere": 5600,
+   "cell16": 2208,
+   "tetra": 4420,
+   "cell24": 9024,
+   "flower": 14304,
+   "torus": 3064,
+   "axes": 552
+  },
+  "projection": "x-w rotation phi 7.5deg steps; scale4=d4/(d4-w'), d4 in {2N,3N,4N,orthographic}; yaw/pitch 7.5deg; scale3=5N/(5N-z'); px=1/2+x/(7N/3), py=1/2-y/(7N/3)",
+  "fieldOfVision": "spotlight radius 0.42; visible+culled=boundary exact",
+  "scope": "constructed 12-coordinate space [MOD]; counts/slices/projections exact [IDN/ENUM]; Cube 48 is N=48 tesseract w=0 default, duplicate section/script removed"
+ },
+ "publicRegister": {
+  "surfaces": {
+   "count": 11,
+   "recordedBytes": 2790921,
+   "recorded": "2026-12-22 fetch HTTP 200 11/11",
+   "paths": [
+    "/",
+    "/vault/",
+    "/record/",
+    "/index/",
+    "/corpus/",
+    "/djinn/",
+    "/organism/",
+    "/app/",
+    "/working-copy/",
+    "/relay/",
+    "/boards/"
+   ],
+   "hrefs": "same-origin relative"
+  },
+  "images": {
+   "count": 16,
+   "bytes": 108708,
+   "distinctSha256": 16,
+   "viewed": 16
+  },
+  "videos": {
+   "count": 17,
+   "bytes": 108708,
+   "downloadedProbed": 8,
+   "mastersMetadataOnly": 9,
+   "frames": 40
+  },
+  "mediaTotal": {
+   "count": 33,
+   "bytes": 108708
+  },
+  "hotlinks": "none; same-origin swarm/icon.svg only image element",
+  "scope": "Drive media are held inventory records, not public URLs; business Drive interior named gap"
+ },
+ "stripped": {
+  "commentsBytes": 2844,
+  "unusedBlueCssBytes": 25,
+  "duplicateCube48SectionBytes": 9201,
+  "duplicateCube48ScriptBytes": 10309,
+  "note": "gross duplicate/comment weight removed; generalized Related12 and PublicRegister added; net measured in report"
+ },
+ "swarmWiring": {
+  "total": 168,
+  "partition": "21 arbiters + 49 builders + 49 runners + 49 other",
+  "arbiters": "21 rotated 22-slot windows; majority >=11 ADMIT, otherwise HOLD; autonomous 48-beat cycle 22 ADMIT + 26 HOLD",
+  "builders": "49 = 7 crews x 7; reorganize admitted proposals into 7 exact aesthetic channels, bounded one step per beat",
+  "runners": "49 = 7 crews x 7; execute 720 ms beats and apply admitted aesthetics live to background wash/gradient, flower arcs, 168 marks, section border and shadow",
+  "other": "49 = 7 roles x 7: scouts, architects, auditors, measurers, composers, archivists, escorts",
+  "proposal": "autonomous slot (22+beat*17) mod 48 permutes 48; pointer/key/ask input measured by FNV-1a hash mod 48 for next beat",
+  "channels": {
+   "washBp": "800..1400 step100",
+   "radiusPermille": "920..1080 step40",
+   "rotationSteps": "0..21 exact 7.5deg",
+   "borderBp": "2200..3400 step200",
+   "shadowPx": "24..60 step6",
+   "angleSteps": "0..21 exact 7.5deg",
+   "markPx": "2..5 step1"
+  },
+  "held": "HOLD changes no aesthetic value",
+  "state": "localStorage yeti-swarm-wiring-v1; exact counts; log capped 48, latest 12 shown",
+  "controls": "run one beat, pause/resume runners, reset counts; reduced-motion starts paused with manual beats available",
+  "background": "fixed canvas 19 flower-of-life centers (1+6+12), 168 marks in 21/49/49/49 rings, arcs only; fold light fixed x0.62 y0.30 #fff3d6",
+  "assertions": "15/15 PASS Node-verified; 9/9 script blocks syntax-clean; external URLs 0; Math.random calls 0"
+ },
+ "home": {
+  "path": "living/home.jpg.b64",
+  "carriageBytes": 795433,
+  "carriageSha256": "1551bf1e0cd88dd4adcf41c1586caf288bdc63b7a9dddc12a8d309a1aefe720a",
+  "decodedPath": "living/home.jpg",
+  "bytes": 108708,
+  "sha256": "1551bf1e0cd88dd4adcf41c1586caf288bdc63b7a9dddc12a8d309a1aefe720a",
+  "width": 1179,
+  "height": 2556,
+  "pixels": 3013524,
+  "uniqueColors": 406389,
+  "meanRGB": [
+   37.39354622694228,
+   39.71176403439959,
+   51.302887250939435
+  ],
+  "nonblackLumGt16": 1110031,
+  "centroidNonblack": [
+   592.9621082654448,
+   1196.8900913578088
+  ],
+  "brightest": {
+   "lum": 255,
+   "x": 733,
+   "y": 322,
+   "rgb": [
+    255,
+    255,
+    255
+   ]
+  },
+  "cyanPixels": 76033,
+  "magentaPixels": 18203,
+  "whitePixels": 24312,
+  "grid": "12x24=288 exact samples embedded",
+  "reaction": "deterministic per pixel coordinates+color; slot/dx/dy/scale/hueShift/beatPhase formulas in LivingHome.react",
+  "role": "base64 text carriage decoded to blob URL; SHA-256 verified in browser; full-screen home hero; escort over it; audience gate background"
+ },
+ "existingAudit": {
+  "file": "EXISTING_AUDIT.md",
+  "surfacesChecked": 219,
+  "live": 196,
+  "stagedRegisterCanonical": 40,
+  "shownUnavailableInStagedLiving": 0
+ },
+ "arbiterReaction": {
+  "oneMeasuredState": true,
+  "perspectives": [
+   "engineer",
+   "general",
+   "layman"
+  ],
+  "slotFormula": "FNV-1a(text)%48",
+  "sampleFormula": "FNV-1a(text)%288",
+  "swarm": "none on home",
+  "typing": "none; arbiter does not react to typing or touch",
+  "zenithVisual": {
+   "arcs": 48,
+   "rings": 16,
+   "marks": 168,
+   "canvas": "720x240"
+  }
+ },
+ "homeSimple": {
+  "roles": [
+   "arbiter-image",
+   "response-window",
+   "text-window"
+  ],
+  "greeting": "Hello, I'll be your personal arbiter and escort. How can I help you?",
+  "responseWindow": "#proactive (greeting + #arbiterResponse figure/text/check)",
+  "textWindow": "#askBar inside #space12, scrolls away with home",
+  "hiddenOnHome": [
+   "space12Canvas",
+   "askChips",
+   "askPlate",
+   "audience-gate",
+   "audience-switch",
+   "proactiveOptions",
+   "proactiveGuide",
+   "pixelReadout"
+  ],
+  "sectionsBehindScroll": 17,
+  "assertions": "LivingHomeSimple 3/3 model + 6 DOM checks in browser",
+  "shown": [
+   "arbiter",
+   "response window",
+   "text window"
+  ],
+  "hiddenRest": "chips/options/guide/dims/title/readout/audience/canvas hidden on home; sections behind scroll"
+ },
+ "arbiterWalk": {
+  "cycleMs": 1440,
+  "beatMs": 720,
+  "stepsPerCycle": 2,
+  "bobPx": 10,
+  "swayPx": 6,
+  "tiltDeg": 0.6,
+  "floor": {
+   "angleDeg": 62,
+   "heightSvh": 27,
+   "clear": true,
+   "gridPx": [
+    72,
+    48
+   ]
+  },
+  "heroHeightSvh": 82,
+  "reflection": {
+   "heightSvh": 18,
+   "opacity": 0.3,
+   "blend": "screen",
+   "mask": "linear fade"
+  },
+  "shadow": {
+   "scaleMin": 0.92,
+   "opacity": [
+    0.32,
+    0.42
+   ],
+   "blend": "screen"
+  },
+  "colors": {
+   "cyan": "rgb(115,224,231)",
+   "magenta": "rgb(248,219,237)",
+   "light": "#fff3d6"
+  },
+  "assertions": "LivingArbiterWalk 20/20 model + 3 DOM checks in browser",
+  "depth": {
+   "ratio": "48:1",
+   "positions": 48,
+   "formula": "s(z)=(48-z)/48",
+   "zScreen": 0,
+   "zHome": 24,
+   "zFar": 47,
+   "scaleScreen": 1,
+   "scaleHome": 0.5,
+   "scaleFar": 0.020833333333333332,
+   "renderHome": 1,
+   "renderContact": 2,
+   "renderFar": 0.041666666666666664,
+   "lattice": "3D arbiter at (23.5,23.5,z); 12D vector D1=23.5 D2=23.5 D3=z D4=z rest 0"
+  },
+  "approach": {
+   "sequence": "4 beats approach z24->0, 2 beats press z0, 4 beats retreat z0->24; total 7200ms; repeat 48 beats; autonomous only",
+   "target": {
+    "x": 0.72,
+    "y": 0.56
+   }
+  },
+  "hand": {
+   "bbox": [
+    931,
+    1214,
+    1079,
+    1431
+   ],
+   "nonblackLumGt16": 26620,
+   "centroid": [
+    1010.5970698722765,
+    1310.365063861758
+   ],
+   "contactPixel": {
+    "x": 1011,
+    "y": 1310,
+    "rgb": [
+     117,
+     101,
+     140
+    ]
+   },
+   "mapping": "object-fit cover exact source->screen; scale about contact pixel; translate contact onto target; landed=target at press"
+  },
+  "pixelCubes": {
+   "pixelsAre": "cubes not squares",
+   "stride": 6,
+   "samples": 751,
+   "geometry": "front/top/right faces; isometric offset (size/2,-size/4)",
+   "colors": "front exact rgb; top rgb*1; right rgb*3/4; left rgb*1/2",
+   "source": "decoded home image hand bbox pixels lum>16 read live in browser"
+  },
+  "zOrderCrossing": {
+   "crossZ": 12,
+   "behind": "stage z-index 0 behind response window 6 while z>12",
+   "front": "stage z-index 7 in front of response window 6 once z<=12; text window 9 stays accessible",
+   "thresholdScale": 0.75,
+   "thresholdRenderScale": 1.5,
+   "occlusion": "stage transparent, hero mix-blend screen so black ground does not cross as rectangle"
+  }
+ },
+ "arbiterResting": {
+  "autonomous": true,
+  "touchResponsive": false,
+  "idleActs": [
+   "breath",
+   "bounce",
+   "tennis",
+   "bowling",
+   "walk",
+   "gaze"
+  ],
+  "assertions": "LivingArbiterResting 16/16 model + 3 DOM checks"
+ },
+ "arbiterHomeOnly": {
+  "shown": [
+   "arbiter",
+   "response window",
+   "text window"
+  ],
+  "mainSections": 0,
+  "touchResponses": 0,
+  "pointerEvents": "none on arbiter stage/image",
+  "textWindow": "kept",
+  "resting": "autonomous",
+  "idleActs": [
+   "breath",
+   "bounce",
+   "tennis",
+   "bowling",
+   "walk",
+   "gaze"
+  ],
+  "idleCycleBeats": 48,
+  "actBeats": 8,
+  "bytesRemoved": 181306,
+  "idlePresence": {
+   "leaveAfterMs": 1200000,
+   "exitBeats": 8,
+   "enterBeats": 8,
+   "offScreenOffsetXvw": 120,
+   "returnTrigger": "user types prompt in text window only"
+  }
+ },
+ "dossier": {
+  "wiredLive": true,
+  "accomplishments": 101,
+  "extractedEmbedded": 74,
+  "proof": 42,
+  "proofSplit": "25 intentional + 17 unintentional",
+  "distortionsRemoved": 22,
+  "pipelineSources": 70,
+  "pipelineBytes": 2080811,
+  "certaintyTotals": {
+   "MEASURED": 1109,
+   "COMPUTED": 1422,
+   "REPORTED": 1295,
+   "INFERRED": 300,
+   "REFUSED-UNHELD": 551,
+   "REFUTED": 94
+  },
+  "refusedDistinct": 387,
+  "scaleAdmitted": 36,
+  "scaleRefused": 25,
+  "sources": {
+   "DOSSIER.md": [
+    286277,
+    "1f7baa6b7edac88fd532340c255b41d83db2360b3541819f791b9e17a473275a"
+   ],
+   "zenith/ACCOMPLISHMENTS_PLUS.md": [
+    42130,
+    "d19ebd234cd00e616b89fbe0d578f38b45109b4043b342bfd01ad1130d7e9e2d"
+   ],
+   "proof/PROOF_REGISTER.md": [
+    21659,
+    "6443d50e7b2822c1dbaed5a8da6ecfe734186f92f034c308a5f54c17d40f2b98"
+   ],
+   "zenith/SCALE_MAP.md": [
+    57023,
+    "e10e34a06f97da12ece4c89485652b1950d8d33932d4a2c43d1a5e44b5dbbb2a"
+   ],
+   "pipeline/dossier_data.json": [
+    224624,
+    "53fb16da23eda53239d747bbc9fcf73a2faab7448d4ef84d7b5460e937a374fc"
+   ]
+  },
+  "answerRoutes": [
+   "A1-A101",
+   "dossier",
+   "proof",
+   "scale",
+   "snow",
+   "meta",
+   "drive",
+   "claude",
+   "sequences",
+   "keyword match >=2 across 74 extracted accomplishments"
+  ]
+ },
+ "hologram": {
+  "matrix": "48x48x48",
+  "cells": 110592,
+  "axes": "XYZ exact right-handed: X right, Y up, Z toward viewer, X cross Y = Z; yaw about Y, pitch about X",
+  "pixelCubeRatio": "1:1 exact: every occupied sampled pixel becomes exactly one cube, edge exactly 1 cell, never extruded, never duplicated",
+  "sample": "24x48 pixels centered x12..35, y0..47 in the 48x48x48 matrix",
+  "cubesSampledPIL": 599,
+  "depth": "z=clamp(round(16+(min(distanceToSilhouetteEdge,8)-1)*1.6+luminance/255*6),0,47); sampled z16..31, 16 distinct depths",
+  "everyPixel48to1": "s(z)=(48-z)/48; s(0)=1; s(47)=1/48; ratio exactly 48:1",
+  "geometry": "true 3D cubes: 8 corners, 6 faces, 12 edges per cube; WebGL depth buffer, perspective projection, continuous yaw/pitch rotation; 2D fallback same XYZ visible faces",
+  "panels": 0,
+  "frame": "12 matrix bounding edges + XYZ axis lines length 48 from (-24,-24,-24); lines only, zero flat panels",
+  "assertions": "LivingHologram 12/12 PASS Node; 8/8 script blocks syntax-clean; external URLs 0; Math.random calls 0"
+ },
+ "hologramLight": {
+  "source": "phone-screen",
+  "direction": "frontal",
+  "constant": true,
+  "intensity": 1,
+  "faceColor": "exact rgb all faces",
+  "shadingMultipliers": 0
+ },
+ "everyPixel": {
+  "sourceFile": "Pasted_text-72cf4190.txt",
+  "sourceBytes": 231698,
+  "sourceSha256": "72cf4190dcfdc2628361f886306cc89593857121fe5cbf8728bb42be2ac46ddc",
+  "title": "Residual Admission and Ignition Cycle",
+  "cells": 110592,
+  "matrix": "48x48x48",
+  "addressing": "every cell individually (x,y,z), z outer y x inner, origin centre, XYZ X right Y up Z toward viewer",
+  "teardrops": 12,
+  "directions": "45 degrees between axis pairs, unit vectors",
+  "profile": "length 24, max radius 8 at s=19.2 (xi=0.8), R=27.950849718747367*xi^2*sqrt(1-xi)",
+  "slotSeconds": 0.125,
+  "seedSlots": 17,
+  "gateRadius": 6,
+  "threshold": 0.81,
+  "spectrumWavelengthsNm": [
+   700,
+   620,
+   580,
+   530,
+   470,
+   445,
+   400
+  ],
+  "speedLaw": "v_c=24*lambda_c/700 strictly decreasing red to violet",
+  "admission": "summed residual at centre >=0.81 admitted; amp=0.35+0.75*tanh(1.2*summed); below amp=0.55+0.2*summed; first 128 slots 87 admitted 24 refused 17 seed",
+  "render": "WebGL POINTS 110592 every frame behind arbiter pixel-cubes; physical-pixel snap floor(px)+0.5; perspective 72/(72-z); quadrant warp rho'=0.6rho depth-0.8rho (53.13deg 3-4-5); additive blend; no touch handlers",
+  "arbiter": "pixel-cubes 1:1 exact rgb frontal phone-screen light inside the every-cell field, unchanged",
+  "rootCarriageFix": "fetch resolves living/home.jpg.b64 at root, home.jpg.b64 under /living/",
+  "assertions": "LivingEveryPixel 12/12 PASS Node; LivingHologram 12/12; LivingArbiterWalk 20/20; LivingArbiterResting 16/16; LivingAsk 19/19; LivingHomeSimple 3/3; LivingHome 10/10; 9/9 script blocks syntax-clean; external URLs 0; Math.random calls 0; pointer/touch handlers 0. LivingArbiter sample-grid check false in Node only (pixel null until image loads in browser), pre-existing."
+ },
+ "metaShareD7b9cebf": {
+  "status": "thread_not_found",
+  "contents": "REFUSED-UNHELD",
+  "note": "meta-ai read --thread d7b9cebf: not in synced copy (connected, synced through 2026-12-22T20:00:06-06:00); paste/upload unblocks"
+ },
+ "arbiterHybrid": {
+  "hybridized": true,
+  "domains": [
+   "dossier101",
+   "proof42",
+   "scale36+25",
+   "snow",
+   "meta91/8789",
+   "drive372",
+   "claude43",
+   "codec7140/69184/1128",
+   "elements118/7021",
+   "frequency16decades/1.2MHz",
+   "swarm168",
+   "idle6",
+   "walkOff1200000ms",
+   "hologram48x48x48",
+   "everyPixel110592",
+   "teardrops12"
+  ],
+  "cells": 110592,
+  "pixelCubes": 599,
+  "pixelCubeRatio": "1:1",
+  "depthRatio": "48:1",
+  "axes": "XYZ",
+  "panels": 0,
+  "arbiters": 21,
+  "admitThreshold": 11,
+  "beatMs": 720,
+  "light": "phone-screen constant frontal exact rgb",
+  "touchResponsive": false,
+  "visible": "arbiter + response window + text window only",
+  "assertions": "LivingArbiterHybrid 14/14",
+  "sourceBytes": 132220,
+  "sourceSha256": "f5906e8bd7dbef3354e1b7a1715cfb1988ed3f1193d5f96dd0d50a4db3d61c84"
+ },
+ "arbiterAesthetic": {
+  "visible": "wireframe arbiter image",
+  "imageSha256": "354f6599eb992669efaa1f17bda0c43e3295f1acb33a8b4aa017616429cd8c5f",
+  "mathBehind": true,
+  "mathVisible": false,
+  "purpose": "mathematical calculations and adjustments only",
+  "cells": 110592,
+  "pixelCubeRatio": "1:1",
+  "depthRatio": "48:1",
+  "axes": "XYZ",
+  "panelsShown": 0,
+  "blockyFlowerShown": false
+ },
+ "geometry10": {
+  "files": 10,
+  "distinct": 10,
+  "total_bytes": 10019292,
+  "sha256": [
+   "0b30f7bcce7f2413b9a374930d50da7d21d8e6e2ffdd3f84de27223c6413cde7",
+   "fd9e3e9e0be8a505f6fc2a247a846d2f8033de3dea0376a714e46ca79c0a706e",
+   "762704f2c429803d0bf44cf76cf31a7d5781b6a00d237307f6dfd56d667d64c3",
+   "f31876789e8aeb5dafee93afab2c3d0122b1fd83025881bc8ff77a5a136c10c9",
+   "cfde1085acf2794abb47ce80c01db294b4997577c98846ed1964f490934a04f6",
+   "a23429124cdd2c7301096c16371d62a564c25729f32a61985ca324f68f581d9b",
+   "5ab955d8667e30eb6cc941721f15ccfb08ec09d7c0caea378cc1a6effb658026",
+   "4b57b74767485fdf550805ebfcde1227b56e25833206316140d4fcc3d541aaa9",
+   "3961b66350a834ef75a701ad6c522b47b87edeb1a7cd9384dba0953f215cb030",
+   "5e28c7d4e8cc6ea8193d96ad6d27f84712960c250791d0feae2eafa7ae70fcbd"
+  ],
+  "trading": "REPORTED screenshot unverified"
+ },
+ "geometry10Source": {
+  "bytes": 134134,
+  "sha256": "b2126ab87257dde708cc1c0602005f1516f964f7714400e02b84415addae1c64"
+ }
 }
