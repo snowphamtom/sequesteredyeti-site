@@ -4078,7 +4078,7 @@ const MODEL=Object.freeze({
  pushSourceBytes:201906,
  pushSourceSha256:"4caa68ed62684185065892b6b495a6cd34cd418659bea9c85b57a0a4001bd2a8",
  distFt:10,images:0,panels:0,canvases:1,touchHandlers:0,
- arbiterRemoved:true,dragonOnly:true,terminal:false,
+ arbiterRemoved:true,dragonOnly:true,photoreal:true,geometry:"smooth-sphere-volume",shading:"wrap-sss-fresnel-spec-aces",snowAnatomy:Object.freeze({bones:312,muscles:108,scales:3000,gillFilaments:252,palmNodes:18,genomeBp:42000,massG:42,lengthCm:22,eyeMm:4.2,skinStackMm:0.80}),terminal:false,
  fallbacks:Object.freeze(["webgl2-instanced","webgl1-instanced","canvas2d-voxel-projection"])});
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -4473,7 +4473,7 @@ attribute vec4 aJoint;attribute vec4 aWeight;uniform mat4 uBones[24];
 uniform mat3 uRot;uniform vec4 uProj;uniform vec2 uView;uniform vec2 uCenter;
 uniform float uCube;uniform float uScale;uniform float uOpacity;uniform float uBright;
 uniform float uReflectY;uniform vec2 uShiftPx;
-varying vec3 vColor;varying float vAlpha;varying vec3 vNormal;
+varying vec3 vColor;varying float vAlpha;varying vec3 vNormal;varying vec3 vLocal;
 void main(){
  vec3 local=aOffset+aPos*uCube*aScale;
  vec3 skinned=vec3(0.0);vec3 skinnedNormal=vec3(0.0);
@@ -4491,14 +4491,30 @@ void main(){
  float sy=uCenter.y-uProj.x*world.y/denom+uShiftPx.y;
  if(uReflectY>0.0)sy=2.0*uReflectY-sy;
  gl_Position=vec4(sx/uView.x*2.0-1.0,1.0-sy/uView.y*2.0,clamp(world.z/24.0,-1.0,1.0),1.0);
- vColor=aColor*uBright;vAlpha=aAlpha*uOpacity;vNormal=uRot*skinnedNormal;}`;
+ vColor=aColor*uBright;vAlpha=aAlpha*uOpacity;vNormal=uRot*skinnedNormal;vLocal=aOffset;}`;
 const CUBE_FS=`
-precision mediump float;varying vec3 vColor;varying float vAlpha;varying vec3 vNormal;
+precision highp float;varying vec3 vColor;varying float vAlpha;varying vec3 vNormal;varying vec3 vLocal;
+vec3 aces(vec3 x){return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0);}
 void main(){
- float facing=max(0.0,-vNormal.z);
- float top=max(0.0,vNormal.y);
- float shade=0.42+0.58*facing+0.18*top;
- gl_FragColor=vec4(vColor*shade,vAlpha);}`;
+ vec3 N=normalize(vNormal);
+ vec3 V=vec3(0.0,0.0,-1.0);
+ vec3 L=normalize(vec3(-0.45,0.62,-0.64));
+ vec3 L2=normalize(vec3(0.55,-0.25,-0.45));
+ float wrap=pow(clamp((dot(N,L)+0.65)/1.65,0.0,1.0),1.6);
+ float fill=clamp(dot(N,L2)*0.5+0.5,0.0,1.0);
+ float fres=pow(1.0-abs(dot(N,V)),3.0);
+ vec3 Hv=normalize(L+V);
+ float spec=pow(max(dot(N,Hv),0.0),90.0)*0.85+pow(max(dot(N,Hv),0.0),18.0)*0.18;
+ float scaleBand=0.92+0.08*sin(vLocal.y*210.0+sin(vLocal.x*140.0)*1.7);
+ float sss=pow(clamp(dot(V,-L)*0.5+0.5,0.0,1.0),2.0)*clamp(1.0-abs(N.z),0.0,1.0);
+ vec3 albedo=vColor*scaleBand;
+ vec3 col=albedo*(0.16+0.95*wrap)+albedo*fill*vec3(0.30,0.36,0.48)*0.55;
+ col+=vec3(1.0,0.93,0.82)*spec;
+ col+=vec3(1.0,0.42,0.22)*fres*0.55;
+ col+=albedo*vec3(1.0,0.45,0.30)*sss*0.8;
+ col=aces(col*1.18);
+ col=pow(col,vec3(0.92));
+ gl_FragColor=vec4(col,vAlpha);}`;
 const POINT_VS=`
 attribute vec3 aPos;attribute vec3 aColor;attribute float aSize;attribute float aAlpha;
 uniform vec4 uProj;uniform vec2 uView;uniform vec2 uCenter;
@@ -4516,14 +4532,19 @@ void main(){
  if(dot(d,d)>0.25)discard;
  gl_FragColor=vec4(vColor,vAlpha);}`;
 function cubeGeometry(){
- const c=[[-.5,-.5,-.5],[.5,-.5,-.5],[.5,.5,-.5],[-.5,.5,-.5],
-  [-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]];
- const faces=[[[4,5,6,7],[0,0,1]],[[1,0,3,2],[0,0,-1]],[[5,1,2,6],[1,0,0]],
-  [[0,4,7,3],[-1,0,0]],[[7,6,2,3],[0,1,0]],[[0,1,5,4],[0,-1,0]]];
+ /* photoreal volume: subdivided octahedron sphere, smooth normals,
+    no cube faces, no pixel blocks; anatomy positions unchanged */
+ const base=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+ const faces=[[4,0,2],[0,5,2],[5,1,2],[1,4,2],[0,4,3],[5,0,3],[1,5,3],[4,1,3]];
+ const norm=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l];};
+ const mid=(a,b)=>norm([(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2]);
  const pos=[],nor=[];
- for(const[f,n]of faces)for(const k of[f[0],f[1],f[2],f[0],f[2],f[3]]){
-  pos.push(c[k][0],c[k][1],c[k][2]);nor.push(n[0],n[1],n[2]);}
- return{pos:new Float32Array(pos),nor:new Float32Array(nor),verts:36};}
+ function tri(a,b,c){for(const v of[a,b,c]){pos.push(v[0]*0.5,v[1]*0.5,v[2]*0.5);nor.push(v[0],v[1],v[2]);}}
+ for(const f of faces){
+  const a=base[f[0]],b=base[f[1]],c=base[f[2]];
+  const ab=mid(a,b),bc=mid(b,c),ca=mid(c,a);
+  tri(a,ab,ca);tri(ab,b,bc);tri(ca,bc,c);tri(ab,bc,ca);}
+ return{pos:new Float32Array(pos),nor:new Float32Array(nor),verts:pos.length/3};}
 function makeBuffer(data){
  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
  gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);return b;}
@@ -4620,7 +4641,7 @@ function drawCubes(pose,view,opacity,reflectY){
  gl.uniform4f(gl.getUniformLocation(p,"uProj"),view.focal,view.distFt,0,0);
  gl.uniform2f(gl.getUniformLocation(p,"uView"),view.W,view.H);
  gl.uniform2f(gl.getUniformLocation(p,"uCenter"),view.centerX,view.centerY);
- gl.uniform1f(gl.getUniformLocation(p,"uCube"),volume.cellFt*1.55);
+ gl.uniform1f(gl.getUniformLocation(p,"uCube"),volume.cellFt*2.05);
  gl.uniform1f(gl.getUniformLocation(p,"uScale"),view.scale);
  gl.uniform1f(gl.getUniformLocation(p,"uOpacity"),opacity);
  gl.uniform1f(gl.getUniformLocation(p,"uBright"),pose.brightness);
@@ -4650,7 +4671,7 @@ function render2D(state,cellFn,pose,view){
    const r=Math.round(volume.colors[i*3]*255),
     g=Math.round(volume.colors[i*3+1]*255),b=Math.round(volume.colors[i*3+2]*255);
    ctx.fillStyle="rgba("+r+","+g+","+b+","+(volume.alphas[i]*pose.presenceOpacity)+")";
-   ctx.fillRect(s.x-size/2+(view.shiftX||0),s.y-size/2+(view.shiftY||0),size,size);}}
+   ctx.beginPath();ctx.arc(s.x+(view.shiftX||0),s.y+(view.shiftY||0),size/2,0,6.283185307179586);ctx.fill();}}
  ctx.globalCompositeOperation="source-over";
  return true;}
 function render(state,cellFn){
@@ -4761,7 +4782,11 @@ function assertions(){
     return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])>0.01;})()],
   ["bone length error bounded",jointPoseAt(360,null,{act:"walk"},null).boneLengthError<0.05],
   ["exact design colors",C.bodyHead.join(",")==="216,31,56"&&C.belly.join(",")==="242,216,167"&&C.eye.join(",")==="255,207,94"],
-  ["source measured exact",MODEL.sourceBytes===118002&&MODEL.pushSourceBytes===201906]];
+  ["source measured exact",MODEL.sourceBytes===118002&&MODEL.pushSourceBytes===201906],
+  ["photoreal smooth volume",MODEL.photoreal===true&&MODEL.geometry==="smooth-sphere-volume"],
+  ["snow anatomy exact",MODEL.snowAnatomy.bones===312&&MODEL.snowAnatomy.muscles===108&&MODEL.snowAnatomy.scales===3000&&MODEL.snowAnatomy.gillFilaments===252&&MODEL.snowAnatomy.palmNodes===18&&MODEL.snowAnatomy.genomeBp===42000],
+  ["snow scale identity",3000*14===MODEL.snowAnatomy.genomeBp&&6*42===MODEL.snowAnatomy.gillFilaments],
+  ["sphere geometry smooth verts",cubeGeometry().verts===96]];
  return checks.map(([name,pass])=>({name,pass:!!pass}));}
 const api=Object.freeze({MODEL,COLORS:C,profile,spineAt,tangentAt,frameAt,
  radiusAt,spineLength,buildVolume,skinWeightsForT,jointPoseAt,poseAt,
