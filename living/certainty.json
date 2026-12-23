@@ -13,8 +13,8 @@
   "color": "#fff3d6"
  },
  "source": {
-  "bytes": 636664,
-  "sha256": "a2271b535e6156b58ceeb87f232b4543d8c6744452a4045484902014d20aad8e"
+  "bytes": 640224,
+  "sha256": "f977229d656e74461b2e6fd3d549ebd05db71b262e4bab1f49c051edf259505e"
  },
  "pointers": [
   {
@@ -6298,6 +6298,106 @@
   "preview": "snow_singular_core_cube_preview.png",
   "topics": 66,
   "registers": 92,
+  "terminal": false
+ },
+ "snowSkinStratigraphyCube": {
+  "directive": "Taylor 2026-12-23 00:12 CT skin stratigraphy cube uploaded; absorb exact integrate Snow singular core",
+  "upload": {
+   "file": "09794898-8312-4494-9843-33EAB7CDB3D1-photo-6BD7D016-9B7A-44CC-94CF-81F4633984C8.jpg",
+   "bytes": 197980,
+   "sha256": "cfd47309f6fcf200c5925a10077e594d7520a7697172c3b7701edbe37725fbb1",
+   "width": 949,
+   "height": 949,
+   "pixels": 900601,
+   "uniqueColors": 65603,
+   "meanRgb": [
+    194.7598736843508,
+    188.37221477657698,
+    184.5317826651314
+   ],
+   "lumaMean": 189.45295186192328,
+   "entropyBits": 8.727802103907049,
+   "nonWhiteMinLt240": 494309,
+   "bbox": [
+    90,
+    49,
+    863,
+    857
+   ],
+   "bboxSize": [
+    774,
+    809
+   ],
+   "centroidNonWhite": [
+    477.8602048516212,
+    450.4987002057417
+   ],
+   "occupancy48Any": 1361,
+   "occupancy48Majority": 1279,
+   "blackLt40": 58823,
+   "visibleFaces": 3,
+   "embedded": false
+  },
+  "layers": [
+   {
+    "id": "stratum-corneum",
+    "mm": 0.12,
+    "fraction": 0.15,
+    "note": "beta-keratin scales, wax barrier"
+   },
+   {
+    "id": "stratum-granulosum",
+    "mm": 0.08,
+    "fraction": 0.1,
+    "note": "ceramide/cholesterol lipid film"
+   },
+   {
+    "id": "stratum-germinativum",
+    "mm": 0.05,
+    "fraction": 0.0625,
+    "note": "cuboidal dividing cells"
+   },
+   {
+    "id": "dermis-iridophore-collagen",
+    "mm": 0.45,
+    "fraction": 0.5625,
+    "note": "guanine iridophore platelets + collagen plywood Type I/III/V"
+   },
+   {
+    "id": "subcutis",
+    "mm": 0.1,
+    "fraction": 0.125,
+    "note": "adipose and water tissue"
+   }
+  ],
+  "stackMm": 0.8,
+  "adultStackMm": 2.4,
+  "adultMultiple": 3,
+  "scales": {
+   "count": 3000,
+   "mm": [
+    1.1,
+    0.9,
+    0.08
+   ],
+   "faceMm2": 0.99,
+   "grossCm2": 29.7,
+   "longitudinalOverlapMm": 0.38,
+   "lateralOverlapMm": 0.12,
+   "bpPerScale": 14,
+   "genomeBp": 42000
+  },
+  "cube": {
+   "visibleFaces": 3,
+   "faces": 6,
+   "verts": 36,
+   "everyPixelCube": true,
+   "voxels": 19377
+  },
+  "plateLabelMm": 0.7,
+  "plateLabelSupersededByStackSum": true,
+  "topics": 67,
+  "registers": 93,
   "terminal": false
  }
 }

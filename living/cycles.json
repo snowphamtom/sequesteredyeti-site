@@ -212,5 +212,19 @@
   "topics": 66,
   "registers": 92,
   "terminal": false
+ },
+ "snowSkinStratigraphyCube": {
+  "layers": 5,
+  "stackMm": 0.8,
+  "adultStackMm": 2.4,
+  "scales": 3000,
+  "genomeBp": 42000,
+  "visibleFaces": 3,
+  "cubeFaces": 6,
+  "uploadPixels": 900601,
+  "embedded": false,
+  "topics": 67,
+  "registers": 93,
+  "terminal": false
  }
 }
