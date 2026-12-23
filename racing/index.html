@@ -745,7 +745,7 @@ vec4 riftCol(vec3 w,out float dep){dep=gl_FragCoord.z;
   float fo=lip*(.45+.55*noise(vec2(r0*.21,f0*.5+uT*1.6)))*smoothstep(.25,.7,noise(vec2(r0*.06,uT*.15+f0*.05))+lip*.4);
   vec3 Lf=(uSunT*max(uS.y,0.)+uAmb*1.6)*.82;return vec4(tonef(air(Lf,w+vec3(0.,20.,0.))),fo*.9);}
  float hz=max(length(d.xz),.02),s=0.;vec3 p=w;bool hit=false;
- for(int i=0;i<200;i++){float f=wallF(p);if(f>-.35){hit=true;break;}s+=max(-f*.8,1.2+s*.002)/hz;p=w+d*s;if(p.y<-7000.)break;}
+ int nM=200+int(uMirror);for(int i=0;i<nM;i++){float f=wallF(p);if(f>-.35){hit=true;break;}s+=max(-f*.8,1.2+s*.002)/hz;p=w+d*s;if(p.y<-7000.)break;}
  float D=max(-2.-p.y,0.),r=length(p.xz-RE),W=2.*max(rfH(r),20.);
  float F=.5*(1.-D/sqrt(D*D+W*W));   /* the share of sky a point on the wall still sees */
  vec3 Am=uAmb*1.8*2.*F,haze=Am*.45+uSunT*max(uS.y,0.)*.04*exp(-D/(W*.8));
@@ -765,7 +765,7 @@ vec4 riftCol(vec3 w,out float dep){dep=gl_FragCoord.z;
   rk=mix(rk,vec3(.06,.065,.06),wet*.85);
   float nl=max(dot(N,uS),0.),sh=0.;
   if(nl>0.&&uS.y>0.){vec3 q=p+N*1.2;float ss=0.,hs=max(length(uS.xz),.02);bool out_=false;
-   for(int i=0;i<30;i++){if(q.y>-2.){out_=true;break;}float f=wallF(q);if(f>0.)break;ss+=max(-f*.8,.6)/hs;q=p+N*1.2+uS*ss;}
+   int nS=30+int(uMirror);for(int i=0;i<nS;i++){if(q.y>-2.){out_=true;break;}float f=wallF(q);if(f>0.)break;ss+=max(-f*.8,.6)/hs;q=p+N*1.2+uS*ss;}
    sh=out_?1.:0.;}
   vec3 Es=uSunT*sh*nl,bounce=uSunT*max(uS.y,0.)*.05*rk*exp(-D/(W*.7));
   L=rk*(Am*(.55+.45*max(N.y,0.))+Es)+bounce;
@@ -3913,7 +3913,8 @@ body>.card,body>.bar,.vo,.vb,.stu,.drn,.allow{display:none!important}
 const cover = document.getElementById('mm'), go = document.getElementById('mmgo'), said = document.getElementById('mmsaid');
 cover.addEventListener('pointermove', e => { cover.style.setProperty('--mx', e.clientX / innerWidth * 100 + '%'); cover.style.setProperty('--my', e.clientY / innerHeight * 100 + '%'); cover.querySelector('.seam').style.transform = `translateX(${(e.clientX / innerWidth - .5) * 22}px)`; });
 fetch('/racing/state.json').then(r => r.ok ? r.json() : null).then(s => { if (!s) return; const m = Math.floor(s.lap_s / 60), day = new Date(s.utc).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); said.textContent = `Test-driven ${day} · lap ${m}:${(s.lap_s - 60 * m).toFixed(1).padStart(4, '0')}`; }).catch(() => {});
-while (!window.ROADWAY) await new Promise(r => setTimeout(r, 100));
+const lost = () => { const g = document.getElementById('gl')?.getContext('webgl2'); return !g || g.isContextLost(); };
+while (!window.ROADWAY || lost()) { if (lost()) go.textContent = 'This graphics card could not draw the world'; await new Promise(r => setTimeout(r, 200)); }
 await import('/racing/drive.mjs');
 const { engine } = await import('/racing/sound.mjs');
 await new Promise(r => setTimeout(r, 600));
