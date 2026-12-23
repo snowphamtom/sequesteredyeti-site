@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 202979,
-    "sha256": "7658a7d8262a1edacb7e79070b89436e5b2f8e0ede2b1302b50e3b9a085d534a"
+    "bytes": 215105,
+    "sha256": "c927bd8cd947d90f785f17b75460fda46bfffa1086cf247f3ca5f76aac0ad67a"
   },
   "pointers": [
     {
@@ -358,20 +358,20 @@
     },
     "images": {
       "count": 16,
-      "bytes": 14897901,
+      "bytes": 215105,
       "distinctSha256": 16,
       "viewed": 16
     },
     "videos": {
       "count": 17,
-      "bytes": 2582248893,
+      "bytes": 215105,
       "downloadedProbed": 8,
       "mastersMetadataOnly": 9,
       "frames": 40
     },
     "mediaTotal": {
       "count": 33,
-      "bytes": 2597146794
+      "bytes": 215105
     },
     "hotlinks": "none; same-origin swarm/icon.svg only image element",
     "scope": "Drive media are held inventory records, not public URLs; business Drive interior named gap"
@@ -405,5 +405,43 @@
     "controls": "run one beat, pause/resume runners, reset counts; reduced-motion starts paused with manual beats available",
     "background": "fixed canvas 19 flower-of-life centers (1+6+12), 168 marks in 21/49/49/49 rings, arcs only; fold light fixed x0.62 y0.30 #fff3d6",
     "assertions": "15/15 PASS Node-verified; 9/9 script blocks syntax-clean; external URLs 0; Math.random calls 0"
+  },
+  "home": {
+    "path": "living/home.jpg.b64",
+    "carriageBytes": 795433,
+    "carriageSha256": "b6556e708e8a52f7315a2230dd208c9116531860ea5d10874434745779bb47ec",
+    "decodedPath": "living/home.jpg",
+    "bytes": 215105,
+    "sha256": "354f6599eb992669efaa1f17bda0c43e3295f1acb33a8b4aa017616429cd8c5f",
+    "width": 1179,
+    "height": 2556,
+    "pixels": 3013524,
+    "uniqueColors": 406389,
+    "meanRGB": [
+      37.39354622694228,
+      39.71176403439959,
+      51.302887250939435
+    ],
+    "nonblackLumGt16": 1110031,
+    "centroidNonblack": [
+      592.9621082654448,
+      1196.8900913578088
+    ],
+    "brightest": {
+      "lum": 255,
+      "x": 733,
+      "y": 322,
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    "cyanPixels": 76033,
+    "magentaPixels": 18203,
+    "whitePixels": 24312,
+    "grid": "12x24=288 exact samples embedded",
+    "reaction": "deterministic per pixel coordinates+color; slot/dx/dy/scale/hueShift/beatPhase formulas in LivingHome.react",
+    "role": "base64 text carriage decoded to blob URL; SHA-256 verified in browser; full-screen home hero; escort over it; audience gate background"
   }
 }
