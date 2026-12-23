@@ -7,14 +7,14 @@
 <title>Living Software — Sequestered Yeti</title>
 <meta name="description" content="Certainty pointers, reorganizations, instruments, and a self-absorbing code generator. Computed in your browser. No external requests.">
 <style>
-:root{--field:#000000;--gold:#f3e9c8;--deep:#c9a227;--blue:#7fb2ff;--blue2:#3a5a9c;--light:#fff3d6;--muted:#b8b09a;--panel:#0a0a08;--line:#2a2618}
-*{box-sizing:border-box}html{background:var(--field)}body{margin:0;background:radial-gradient(900px 520px at 62% 0%,rgba(255,243,214,.14),transparent 60%),var(--field);color:var(--gold);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+:root{--field:#000000;--gold:#f3e9c8;--deep:#c9a227;--blue:#7fb2ff;--blue2:#3a5a9c;--light:#fff3d6;--muted:#b8b09a;--panel:#0a0a08;--line:#2a2618;--light-rgb:255 243 214;--light-x:62%;--light-y:30%;--light-i:1;--light-fall:4.5}
+*{box-sizing:border-box}html{background:var(--field)}body{margin:0;background:radial-gradient(900px 520px at var(--light-x) var(--light-y),rgb(var(--light-rgb) / calc(.14 * var(--light-i))),transparent calc(var(--light-fall) * 13.333333%)),var(--field);color:var(--gold);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
 main{max-width:1080px;margin:0 auto;padding:24px 18px 72px}
 h1{font-size:clamp(34px,7vw,72px);line-height:.95;margin:18px 0 8px;letter-spacing:-.03em}
 h2{font-size:clamp(24px,4vw,38px);margin:0 0 10px}h3{margin:0 0 8px}
 .eyebrow{color:var(--blue);text-transform:uppercase;letter-spacing:.18em;font-size:12px}
 .lede{color:var(--muted);max-width:760px;font-size:18px}
-section{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,243,214,.045),transparent),var(--panel);border-radius:22px;padding:22px;margin:18px 0}
+section{border:1px solid var(--line);background:linear-gradient(180deg,rgb(var(--light-rgb) / calc(.045 * var(--light-i))),transparent),var(--panel);box-shadow:0 0 calc(var(--light-fall) * 8px) rgb(var(--light-rgb) / calc(.08 * var(--light-i)));border-radius:22px;padding:22px;margin:18px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .card{border:1px solid var(--line);border-radius:16px;padding:16px;background:#050505}
 .big{font-size:34px;font-weight:750;color:var(--light)} .muted{color:var(--muted)} .blue{color:var(--blue)} .deep{color:var(--deep)}
@@ -38,9 +38,10 @@ footer{color:var(--muted);font-size:13px;padding:24px 4px}
 <main>
 <p class="eyebrow">sequesteredyeti.art · living software · computed on your device</p>
 <h1>Certainty is a pointer.<br>Reorganization is progress.</h1>
-<p class="lede">This page carries no dataset to worship and makes no external requests. Certain figures are regenerated from formulas, reorganized into instruments, and used by a code generator that absorbs its own code into a hash-chained register in your browser. Once certain, you do not need to carry the data — you need the route back to it.</p>
+<p class="lede">This page carries no dataset to worship and fetches its visual light from the fold (<a href="fold/light.json">fold/light.json</a>, same site; no external requests). Certain figures are regenerated from formulas, reorganized into instruments, and used by a code generator that absorbs its own code into a hash-chained register in your browser. Once certain, you do not need to carry the data — you need the route back to it.</p>
 <p><button id="runAll">Run assertions</button> <button class="secondary" id="absorbSelf">Absorb this page</button> <button class="secondary" id="generateNext">Generate next generation</button></p>
-<p id="status" class="muted" role="status">Ready. One constant light: x 0.62 · y 0.30 · intensity 1.00 · falloff 4.5 · #fff3d6.</p>
+<p id="status" class="muted" role="status">Ready. One constant light, sourced from the fold.</p>
+<p id="lightSource" class="muted" role="status">Visual light source: <a href="fold/light.json">fold/light.json</a> · embedded fallback identical until fetched · x 0.62 · y 0.30 · intensity 1.00 · falloff 4.5 · #fff3d6</p>
 
 <section aria-labelledby="assert-h"><h2 id="assert-h">Assertions — PASS / FAIL on page</h2><div id="assertions"></div></section>
 
@@ -90,13 +91,40 @@ footer{color:var(--muted);font-size:13px;padding:24px 4px}
 <div class="goldslot">Individual codec pair membership by distance — REFUSED-UNHELD; aggregates only are colored.</div>
 </div></section>
 
-<footer>Living software · single file · no external requests · gold = refusal/audit · zero = ignition/origin, held empty · ★ = interaction: measure the leftover, admit what fits, refuse and record the rest.</footer>
+<footer>Living software · visual light sourced from <a href="fold/light.json">fold/light.json</a> · no external requests · gold = refusal/audit · zero = ignition/origin, held empty · ★ = interaction: measure the leftover, admit what fits, refuse and record the rest.</footer>
 </main>
 
 <script>
 "use strict";
 const LivingCore=(()=>{
-const LIGHT={x:0.62,y:0.30,i:1.00,fall:4.5,color:"#fff3d6"};
+const LIGHT_FALLBACK={light:{x:0.62,y:0.30,i:1.00,fall:4.5,color:"#fff3d6"},palette:{field:"#000000",gold:"#f3e9c8",deep:"#c9a227",blue:"#7fb2ff",blue2:"#3a5a9c",light:"#fff3d6",muted:"#b8b09a",panel:"#0a0a08",line:"#2a2618"}};
+const LIGHT={...LIGHT_FALLBACK.light};
+const PALETTE={...LIGHT_FALLBACK.palette};
+const LIGHT_SOURCE_URL="fold/light.json";
+const LIGHT_SOURCE_LABEL="fold/light.json";
+function validLightData(d){const hex=v=>typeof v==="string"&&/^#[0-9a-fA-F]{6}$/.test(v);
+ return !!d&&!!d.light&&!!d.palette&&[d.light.x,d.light.y,d.light.i,d.light.fall].every(Number.isFinite)&&d.light.x>=0&&d.light.x<=1&&d.light.y>=0&&d.light.y<=1&&d.light.i>=0&&d.light.fall>0&&hex(d.light.color)&&["field","gold","deep","blue","blue2","light","muted","panel","line"].every(k=>hex(d.palette[k]))}
+function applyLightData(d,sourceLabel){if(!validLightData(d))return false;
+ Object.assign(LIGHT,d.light);Object.assign(PALETTE,d.palette);
+ if(typeof document!=="undefined"){const root=document.documentElement.style;
+  const rgb=[1,3,5].map(o=>parseInt(LIGHT.color.slice(o,o+2),16)).join(" ");
+  root.setProperty("--field",PALETTE.field);root.setProperty("--gold",PALETTE.gold);
+  root.setProperty("--deep",PALETTE.deep);root.setProperty("--blue",PALETTE.blue);
+  root.setProperty("--blue2",PALETTE.blue2);root.setProperty("--light",LIGHT.color);
+  root.setProperty("--muted",PALETTE.muted);root.setProperty("--panel",PALETTE.panel);
+  root.setProperty("--line",PALETTE.line);root.setProperty("--light-rgb",rgb);
+  root.setProperty("--light-x",(LIGHT.x*100)+"%");root.setProperty("--light-y",(LIGHT.y*100)+"%");
+  root.setProperty("--light-i",String(LIGHT.i));root.setProperty("--light-fall",String(LIGHT.fall));
+  const el=document.getElementById("lightSource");
+  if(el)el.textContent="Visual light source: "+sourceLabel+" · x "+LIGHT.x.toFixed(2)+" · y "+LIGHT.y.toFixed(2)+" · intensity "+LIGHT.i.toFixed(2)+" · falloff "+LIGHT.fall+" · "+LIGHT.color;}
+ return true}
+async function loadFoldLight(){try{const r=await fetch(LIGHT_SOURCE_URL,{cache:"no-cache",credentials:"same-origin"});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const d=await r.json();
+  if(!applyLightData(d,LIGHT_SOURCE_LABEL+" (fetched)"))throw new Error("invalid light data");
+  return "fetched";}
+ catch(e){applyLightData(LIGHT_FALLBACK,"embedded fallback identical to "+LIGHT_SOURCE_LABEL+" (fetch unavailable)");
+  return "fallback";}}
 const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 const masks=Array.from({length:48},(_,i)=>3+2*i);
@@ -160,7 +188,7 @@ function extractResources(code){
  const consts=[...code.matchAll(/const\s+([A-Za-z_$][\w$]*)/g)].map(m=>m[1]);
  const nums=[...code.matchAll(/\b\d+(?:\.\d+)?\b/g)].map(m=>m[0]);
  return {functions:[...new Set(fns)],constants:[...new Set(consts)],numbers:[...new Set(nums)].slice(0,48)}}
-return {LIGHT,C,gcd,masks,hammingHistogram,ladder,periods,symbols,pointers,assertions,reorganizations,generateCode,extractResources};
+return {LIGHT,LIGHT_FALLBACK,PALETTE,LIGHT_SOURCE_URL,LIGHT_SOURCE_LABEL,validLightData,applyLightData,loadFoldLight,C,gcd,masks,hammingHistogram,ladder,periods,symbols,pointers,assertions,reorganizations,generateCode,extractResources};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingCore;
 
@@ -224,6 +252,7 @@ async function verifyChain(){const r=loadRegister();let prev="0".repeat(64),ok=t
  $("status").textContent=r.length?("Chain linkage "+(ok?"PASS":"FAIL")+" · "+r.length+" rows · tip "+prev.slice(0,16)+"…"):"Register empty — nothing to verify yet."}
 function exportRegister(){const blob=new Blob([JSON.stringify(loadRegister(),null,2)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="living-register.json";a.click();URL.revokeObjectURL(a.href)}
+LivingCore.loadFoldLight();
 renderAssertions();renderPointers();renderReorg();renderRing();renderLadder();renderDoors();renderSidon();renderPeriodic();renderScale();renderRegister();
 $("runAll").onclick=()=>{const a=renderAssertions();$("status").textContent=a.filter(x=>x.ok).length+"/"+a.length+" assertions PASS — computed here, no usage, no external requests."};
 $("absorbSelf").onclick=absorbSelf;$("generateNext").onclick=generateNext;$("generateNext2").onclick=generateNext;

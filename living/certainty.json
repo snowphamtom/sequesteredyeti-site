@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 22739,
-    "sha256": "5c8d10e64d1a2545ce45489df0b8e3154c3da53caeab4d69e904f7067fcfef33"
+    "bytes": 25863,
+    "sha256": "6331267961adc2288043ac1e4d593efd97e97a5470f3d2e83cce780893881765"
   },
   "pointers": [
     {
@@ -112,5 +112,6 @@
     "notebook contents REFUSED-UNHELD",
     "individual codec pair membership REFUSED-UNHELD",
     "element-frequency assignment REFUSED-UNHELD"
-  ]
+  ],
+  "lightSource": "living/fold/light.json"
 }
