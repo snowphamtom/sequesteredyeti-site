@@ -3267,7 +3267,7 @@ const BST=new Float32Array(NBIRD*8),BVEL=new Float32Array(NBIRD*3);
    const hd=Math.atan2(d[1],d[0])+(rnd()<.5?0:PI)+(rnd()-.5)*.8;PERCH.set([x,y,z,hd],i*4);BST[i*8]=x;BST[i*8+1]=y;BST[i*8+2]=z;}}}
 const vaoBird=gl.createVertexArray(),bIB=gl.createBuffer();
 {gl.bindVertexArray(vaoBird);
- const l0=gl.getAttribLocation(PBD,"aP"),l1=gl.getAttribLocation(PBD,"aW"),l2=gl.getAttribLocation(PBD,"iP"),l3=gl.getAttribLocation(PBD,"iV");
+ const l0=0,l1=1,l2=2,l3=3;
  const b0=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b0);gl.bufferData(gl.ARRAY_BUFFER,birdMesh.P,gl.STATIC_DRAW);gl.enableVertexAttribArray(l0);gl.vertexAttribPointer(l0,3,gl.FLOAT,false,0,0);
  const b1=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.bufferData(gl.ARRAY_BUFFER,birdMesh.W,gl.STATIC_DRAW);gl.enableVertexAttribArray(l1);gl.vertexAttribPointer(l1,2,gl.FLOAT,false,0,0);
  gl.bindBuffer(gl.ARRAY_BUFFER,bIB);gl.bufferData(gl.ARRAY_BUFFER,BST,gl.DYNAMIC_DRAW);
@@ -3333,7 +3333,7 @@ if(/cap=1/.test(location.search))window.__bird=()=>({st:BST,clock:bClock,n:NBIRD
 const NSB=40,SBS=new Float32Array(NSB*8),SBM=new Float32Array(NSB*4),SEA0=[-Math.sin(OCB+.25)*850,-62+Math.cos(OCB+.25)*850];
 {let sd=9137;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
  for(let i=0;i<NSB;i++){const a=rnd()*TAU,r=rnd()*450,h=i<32?8+rnd()*45:3+rnd()*6;SBS.set([SEA0[0]+Math.cos(a)*r,-2+h,SEA0[1]+Math.sin(a)*r,rnd()*TAU,0,0,0,1],i*8);SBM.set([0,rnd()*TAU,h,5+rnd()*40],i*4);}}   /* mode, heading, height wanted, time to the next dive */
-const sbIB=gl.createBuffer(),vaoSB=(()=>{const L=["aP","aW","iP","iV"].map(n=>gl.getAttribLocation(PBD,n)),b0=gl.createBuffer(),b1=gl.createBuffer();
+const sbIB=gl.createBuffer(),vaoSB=(()=>{const L=[0,1,2,3],b0=gl.createBuffer(),b1=gl.createBuffer();
  gl.bindBuffer(gl.ARRAY_BUFFER,b0);gl.bufferData(gl.ARRAY_BUFFER,birdMesh.P,gl.STATIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.bufferData(gl.ARRAY_BUFFER,birdMesh.W,gl.STATIC_DRAW);
  gl.bindBuffer(gl.ARRAY_BUFFER,sbIB);gl.bufferData(gl.ARRAY_BUFFER,SBS,gl.DYNAMIC_DRAW);
  return [0,32].map(off=>{const v=gl.createVertexArray();gl.bindVertexArray(v);   /* gannets from instance 0, terns from 32 */
@@ -3383,10 +3383,10 @@ const PSL=prog(SLVS,SLFS,[]);
 
 const NS=1400;
 window.__tree={verts:TR_.V.length/3,tris:TR_.I.length/3,flowers:nB,ravineTris:nR/3,forestTris:nF/3,leaves:nL,archTris:ARCH.map(a=>a.tris),cascadeTris:CASC.I.length/3,giantTris:nGT/3,giantFlowers:nGB,bb:{arch:ARCH.map(a=>a.bb),ravine:bbox(RV.V),fall:bbox(WF.V),forest:bbox(FO.V),giant:bbox(GIANT.V)}};
-gl.bindVertexArray(vao);gl.useProgram(P);
+gl.bindVertexArray(vao);
 let scene=9;const setScene=(v,jump)=>{scene=v;if(jump){t=SCENES[v].t0/1440;yaw=SCENES[v].yaw||0;}gl.useProgram(P);gl.uniform3fv(U("uGain"),new Float32Array(CALS[v].flat()));gl.uniform1fv(U("uPX"),new Float32Array(SCENES[v].px));gl.uniform1f(U("uFrame"),SCENES[v].frame);gl.uniform1f(U("uScene"),v);
  for(let k=0;k<12;k++)if($("pl"+k))$("pl"+k).setAttribute("aria-pressed",v===k);};
-for(let k=0;k<12;k++)if($("pl"+k))$("pl"+k).onclick=()=>setScene(k,true);setScene(9);
+for(let k=0;k<12;k++)if($("pl"+k))$("pl"+k).onclick=()=>setScene(k,true);
 
 const FIXED=+new URLSearchParams(location.search).get("scale")||0;   /* ?scale=1 holds full resolution */
 const CAPQ=/cap=1/.test(location.search);const DWU=new Float32Array(4);const DR={on:false,fly:false,p:[0,0,0],spd:0,pedal:.5,thr:false,keys:new Set(),beta0:null};const eyeAt=()=>scene===9?(DR.on?DR.p:EYEW):[0,0,0];let CLD=[0,0],WX=0,WZ=1,WS=2,FOG=0,TC=14,RH=.6,playing=true,t=960/1440,view=2,speed=0,yaw=0,elev=-.2,scale=.75,last=performance.now(),ft=16,cur="";
@@ -3706,9 +3706,9 @@ function weather(t,dt,pn){cycTick();GROW=1-Math.exp(-Math.max(0,Date.now()-GROWN
   const sb=Math.cos(TAU*(hr-14.5)/24),dx=-Math.sin(OCB),dz=Math.cos(OCB);let wx=-sb*dx+.25*dz*Math.sign(sb),wz=-sb*dz-.25*dx*Math.sign(sb);const l=Math.hypot(wx,wz)||1;
   WX=wx/l;WZ=wz/l;WS=(1.2+3.3*Math.max(0,sb)+.8*Math.max(0,-sb))*(1+.25*Math.sin(pn/1000*.7)*Math.sin(pn/1000*.23));
   if(playing){const sd=dt/DAYS[speed]*86400;CLD[0]-=WX*WS*2*sd/2600;CLD[1]-=WZ*WS*2*sd/2600;}}
-function frame(){if(!formed()){requestAnimationFrame(frame);return;}
+let SET0=true,FULL=1,FULLT=0,STEPT=0;function frame(){if(!formed()){requestAnimationFrame(frame);return;}if(SET0){SET0=false;setScene(9);last=performance.now();ft=16;}
  const pn=performance.now(),dt=Math.min(.1,(pn-last)/1000);last=pn;ft=ft*.92+dt*1000*.08;
- if(FIXED)scale=FIXED;else if(ft>28&&scale>.4)scale=Math.max(.4,scale-.05);else if(ft<14&&scale<1)scale=Math.min(1,scale+.02);
+ if(FIXED)scale=FIXED;else if(ft>28&&scale>.4)scale=Math.max(.4,scale-.05);else if(pn-STEPT>400){if(ft>18.6&&scale>.4){scale=Math.max(.4,scale-.05);FULL=scale;FULLT=STEPT=pn;}else if(ft<17.4&&scale<(pn-FULLT>20000?1:FULL)){scale=Math.min(1,scale+.03);STEPT=pn;}}
  const W=Math.round(innerWidth*Math.min(devicePixelRatio||1,1.5)*scale),H=Math.round(innerHeight*Math.min(devicePixelRatio||1,1.5)*scale);
  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
  if(playing){const nt=t+dt/DAYS[speed];if(nt>=1)DAYN++;t=nt%1;day.value=Math.round(t*1440);}
@@ -3914,7 +3914,7 @@ const cover = document.getElementById('mm'), go = document.getElementById('mmgo'
 cover.addEventListener('pointermove', e => { cover.style.setProperty('--mx', e.clientX / innerWidth * 100 + '%'); cover.style.setProperty('--my', e.clientY / innerHeight * 100 + '%'); cover.querySelector('.seam').style.transform = `translateX(${(e.clientX / innerWidth - .5) * 22}px)`; });
 fetch('/racing/state.json').then(r => r.ok ? r.json() : null).then(s => { if (!s) return; const m = Math.floor(s.lap_s / 60), day = new Date(s.utc).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); said.textContent = `Test-driven ${day} · lap ${m}:${(s.lap_s - 60 * m).toFixed(1).padStart(4, '0')}`; }).catch(() => {});
 const lost = () => { const g = document.getElementById('gl')?.getContext('webgl2'); return !g || g.isContextLost(); };
-for (;;) { const [n, all] = window.__formed || [0, 1]; if (lost()) go.textContent = 'This graphics card could not draw the world'; else if (window.ROADWAY && n === all) break; else go.textContent = `The world is forming ${Math.round(100 * n / all)}%`; await new Promise(r => setTimeout(r, 200)); }
+for (let most = 0; ;) { const [n, all] = window.__formed || [0, 1]; if (lost()) go.textContent = 'This graphics card could not draw the world'; else if (window.ROADWAY && n === all) break; else go.textContent = `The world is forming ${most = Math.max(most, Math.floor(100 * n / all))}%`; await new Promise(r => setTimeout(r, 200)); }
 await import('/racing/drive.mjs');
 const { engine } = await import('/racing/sound.mjs');
 await new Promise(r => setTimeout(r, 600));
