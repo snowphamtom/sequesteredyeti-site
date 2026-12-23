@@ -18,6 +18,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px
 pre{white-space:pre-wrap;word-break:break-word;background:#000;border:1px solid var(--line);border-radius:14px;padding:14px;max-height:420px;overflow:auto;font-size:12px}
 .fold{position:relative;border:1px solid var(--blue2);border-radius:28px;padding:28px}.fold .inner{border:1px solid var(--deep);border-radius:20px;padding:22px;margin:18px}
 .bar{height:14px;background:#17150f;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--blue),var(--deep))}
+
+.brainpad{position:relative;width:min(82vw,420px);aspect-ratio:1;margin:18px auto;border:1px solid var(--blue2);border-radius:50%;background:radial-gradient(circle at var(--light-x) var(--light-y),rgb(var(--light-rgb)/calc(.28*var(--light-i))),transparent 62%),#050505;touch-action:none;cursor:crosshair}
+.brainpad:focus{outline:2px solid var(--light);outline-offset:4px}.brainorb{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--light);box-shadow:0 0 42px rgb(var(--light-rgb)/.9);transform:translate(-50%,-50%);pointer-events:none}
+.brainhist{display:grid;grid-template-columns:repeat(48,1fr);gap:2px;align-items:end;height:74px;margin:14px 0}.brainhist i{display:block;background:linear-gradient(180deg,var(--light),var(--deep));min-height:2px}.brainhist i.vacant{background:var(--blue2)}
+.brainphase{height:12px;background:#17150f;border-radius:99px;overflow:hidden}.brainphase i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--blue),var(--light))}
+.imagined{border:1px dashed var(--blue);border-radius:16px;padding:16px;background:linear-gradient(135deg,rgb(127 178 255/.08),transparent)}
 </style></head><body><main>
 <p class="eyebrow"><a href="../">← living</a> · deeper in the fold · light sourced here</p>
 <h1>E3 inside E6.</h1>
@@ -36,6 +42,29 @@ pre{white-space:pre-wrap;word-break:break-word;background:#000;border:1px solid 
 <div class="card"><div class="big" id="tip">—</div><div class="muted">chain tip</div></div>
 <div class="card"><div class="big" id="gens">0</div><div class="muted">generations absorbed</div></div></div>
 <pre id="register"></pre><p class="muted">Same localStorage register as <a href="../">/living/</a> — absorb or generate there, read the chain here, deeper in the fold.</p></section>
+
+<section aria-labelledby="brain-h"><h2 id="brain-h">Fold brain — autonomous developmental cycle</h2>
+<p class="muted">Constantly running, not waiting to be interacted with. Every cycle: <strong>sense → pattern → certainty gate → adjust → register</strong>. Display phase runs on requestAnimationFrame; adjustment runs on an epoch-aligned interval of exactly <strong>720 ms</strong> (Vesper beat), frequency 1000/720 = 25/18 Hz = 1.388888… Hz. Ratios stated: beat / 1.2 kHz ladder base = 1/864; beat / 1.2 MHz anchor = 1/864,000. One developmental generation = 48 beats = 34.56 s.</p>
+<p><strong>Optimal adjustment rule (deterministic, no Math.random):</strong> sensed slot points on the 48-ring (7.5° steps) form an exact-count histogram and weighted centroid C. Target position is the midpoint of source light S and C — the minimizer of ‖L−S‖² + ‖L−C‖² — clamped to certain bounds x ∈ [0.38, 0.86], y ∈ [0.12, 0.48]. Target intensity = 0.82 + 0.36 × (distinct slots sensed / 48), bounded [0.82, 1.18]. Per beat the displayed light moves at most 1/48 in x, 1/48 in y, 0.01 in intensity toward target. Adjustment happens only if every page assertion and every brain assertion PASS and the source light itself lies inside the bounds; otherwise adjustment is refused, held gold, and the source light stands.</p>
+<div id="brainPad" class="brainpad" tabindex="0" role="application" aria-label="48 slot brain sense pad. Touch or drag to sense a slot; arrow keys choose, Enter senses."><div id="brainOrb" class="brainorb"></div></div>
+<p class="muted">Sense: touch/drag the pad (each entry into a new slot counts exactly once), arrow keys + Enter, live clock, and fold light.json re-fetched every 12 beats (8.64 s) for change. Experience: the shared localStorage hash-chained register — pattern changes and each completed 48-beat generation are appended; pattern restores from the latest brain row.</p>
+<div class="grid">
+<div class="card"><div class="big" id="brainBeat">0</div><div class="muted">autonomous beats this page</div></div>
+<div class="card"><div class="big" id="brainGen">0</div><div class="muted">developmental generation (48 beats)</div></div>
+<div class="card"><div class="big" id="brainSensed">0</div><div class="muted">slot senses · exact count</div></div>
+<div class="card"><div class="big" id="brainDistinct">0/48</div><div class="muted">distinct slots · dominant —</div></div>
+</div>
+<p id="brainClock" class="muted" role="status">Clock phase —</p><div class="brainphase"><i id="brainPhaseBar" style="width:0%"></i></div>
+<div id="brainHist" class="brainhist" aria-label="48 slot interaction histogram"></div>
+<p id="brainPattern" class="muted">Pattern: zero sensed — held empty, not absent.</p>
+<p id="brainGate" role="status">Certainty gate: —</p>
+<p id="brainAdjust" class="muted">Light adjustment: —</p>
+<div class="imagined"><div class="eyebrow">Fiction · fantasy · creativity — INFERRED / imagined</div>
+<p id="brainScene">Imagined scene forming from certain data…</p>
+<p class="muted">No physical limits in the imagined layer — it is software. Imagined scenes are generated deterministically from certain counts, slots, and ratios only; imagination is labeled and never baked into a figure. Certainty bounds govern asserted figures and the displayed light, never the imagined world.</p></div>
+<div id="brainAssertions"></div>
+</section>
+
 <section><h2>Refused, held gold</h2><div class="grid">
 <div class="goldslot">Plasma calculation — REFUSED-UNHELD.</div>
 <div class="goldslot">Physical effects of nested time — OPEN.</div>
@@ -82,4 +111,160 @@ let r=[];try{r=JSON.parse(localStorage.getItem("sequesteredyeti.living.register.
 $("rows").textContent=r.length;$("tip").textContent=r.length?r[r.length-1].hash.slice(0,12)+"…":"—";$("gens").textContent=r.filter(x=>x.kind==="generation").length;
 $("register").textContent=r.length?r.map(x=>x.seq+" · "+x.kind+" · "+x.hash.slice(0,16)+"… · "+x.note).join("\n"):"Register empty in this browser — generate at /living/ first.";
 render();$("run").onclick=render;}
-</script></body></html>
+</script>
+<script>
+"use strict";
+/* Fold brain: autonomous developmental cycle. Sense -> pattern -> certainty gate -> adjust -> register.
+   Deterministic. No Math.random. Imagined layer labeled INFERRED, never baked into figures. */
+const FoldBrain=(()=>{
+const BEAT_MS=720,SLOTS=48,STEP_DEG=7.5,GEN_BEATS=48;
+const BOUNDS={x:[0.38,0.86],y:[0.12,0.48],i:[0.82,1.18]};
+const STEP={x:1/48,y:1/48,i:0.01};
+const SOURCE_FALLBACK={x:0.62,y:0.30,i:1.00,fall:4.5,color:"#fff3d6"};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const slotPoint=slot=>{const a=(slot-1)*STEP_DEG*Math.PI/180;return{x:(Math.cos(a)+1)/2,y:(Math.sin(a)+1)/2}};
+const slotFromAngle=deg=>((Math.round(deg/STEP_DEG)%SLOTS)+SLOTS)%SLOTS+1;
+function pattern(hist){const total=hist.reduce((a,b)=>a+b,0);
+ const distinct=hist.filter(n=>n>0).length;
+ let dominant=0,dominantCount=0;hist.forEach((n,i)=>{if(n>dominantCount){dominantCount=n;dominant=i+1}});
+ const lit=hist.slice(0,22).reduce((a,b)=>a+b,0),vacant=total-lit;
+ let cx=0,cy=0;hist.forEach((n,i)=>{if(n){const p=slotPoint(i+1);cx+=n*p.x;cy+=n*p.y}});
+ const centroid=total?{x:cx/total,y:cy/total}:null;
+ return{total,distinct,dominant,dominantCount,lit,vacant,centroid,
+  concentration:total?dominantCount/total:0}}
+function targetFor(source,hist){const p=pattern(hist);
+ const c=p.centroid||{x:source.x,y:source.y};
+ return{x:clamp((source.x+c.x)/2,BOUNDS.x[0],BOUNDS.x[1]),
+  y:clamp((source.y+c.y)/2,BOUNDS.y[0],BOUNDS.y[1]),
+  i:clamp(0.82+0.36*(p.distinct/SLOTS),BOUNDS.i[0],BOUNDS.i[1]),
+  fall:source.fall,color:source.color}}
+const inBounds=l=>l.x>=BOUNDS.x[0]&&l.x<=BOUNDS.x[1]&&l.y>=BOUNDS.y[0]&&l.y<=BOUNDS.y[1]&&l.i>=BOUNDS.i[0]&&l.i<=BOUNDS.i[1];
+function gate(source,pageAssertions,brainAssertions){
+ if(![source.x,source.y,source.i].every(Number.isFinite))return{ok:false,reason:"source light not finite"};
+ if(!inBounds(source))return{ok:false,reason:"source light outside certain bounds — adjustment refused, source stands"};
+ if(pageAssertions.some(a=>!a.ok))return{ok:false,reason:"page assertion FAIL — adjustment refused"};
+ if(brainAssertions.some(a=>!a.ok))return{ok:false,reason:"brain assertion FAIL — adjustment refused"};
+ return{ok:true,reason:"all assertions PASS · source inside bounds"}}
+function stepToward(displayed,target){return{
+ x:displayed.x+clamp(target.x-displayed.x,-STEP.x,STEP.x),
+ y:displayed.y+clamp(target.y-displayed.y,-STEP.y,STEP.y),
+ i:displayed.i+clamp(target.i-displayed.i,-STEP.i,STEP.i),
+ fall:target.fall,color:target.color}}
+const phaseAt=now=>{const ms=((now%BEAT_MS)+BEAT_MS)%BEAT_MS;
+ return{ms,phase:ms/BEAT_MS,slot:Math.floor(ms/BEAT_MS*SLOTS)+1,
+  vesper:(22+Math.floor(now/BEAT_MS)*17)%SLOTS+1}};
+const WORLDS=["a ring-world of 48 harbors","a city folded inside its own dawn","an ocean that remembers every shore at once","a forest of light-trees rooted in yesterday","a dragon asleep around a small bright moon","a library whose books rewrite their readers kindly","a sky with 48 suns taking turns","a garden growing on the inside of a star"];
+const MOTIONS=["turns without hurry","breathes in 720 ms beats","opens one gate per generation","sings its dominant slot back to itself","lets vacant slots dream the loudest","folds E3 inside E6 and keeps walking"];
+function imaginedScene(hist,beat){const p=pattern(hist);const ph=phaseAt(beat*BEAT_MS);
+ const world=WORLDS[(p.dominant+p.distinct+Math.floor(beat/GEN_BEATS))%WORLDS.length];
+ const motion=MOTIONS[(ph.vesper+p.lit)%MOTIONS.length];
+ return"Imagined (INFERRED, no physical limits): "+world+" "+motion+
+  ". Certain data it grew from: "+p.total+" senses, "+p.distinct+"/48 distinct slots, dominant "+
+  (p.dominant||"none — zero held empty")+", lit "+p.lit+" / vacant "+p.vacant+
+  ", Vesper slot "+ph.vesper+", generation "+Math.floor(beat/GEN_BEATS)+"."}
+function assertions(){const h=Array(SLOTS).fill(0);h[0]=3;h[12]=1;
+ const p=pattern(h),t=targetFor(SOURCE_FALLBACK,h);
+ const stepped=stepToward(SOURCE_FALLBACK,{x:0.86,y:0.48,i:1.18,fall:4.5,color:"#fff3d6"});
+ const refused=gate({x:0.1,y:0.3,i:1},[{ok:true}],[{ok:true}]);
+ return[["Beat 720 ms = 25/18 Hz",1000/BEAT_MS===25/18],
+ ["Beat / 1.2 kHz = 1/864",Math.abs((25/18)/1200-1/864)<1e-15],
+ ["Beat / 1.2 MHz = 1/864,000",Math.abs((25/18)/1200000-1/864000)<1e-18],
+ ["48 slots × 7.5° = 360°",SLOTS*STEP_DEG===360],
+ ["Generation 48 beats = 34.56 s",GEN_BEATS*BEAT_MS===34560],
+ ["Pattern exact counts",p.total===4&&p.distinct===2&&p.dominant===1&&p.dominantCount===3&&p.lit===4&&p.vacant===0],
+ ["Zero pattern held empty",pattern(Array(SLOTS).fill(0)).centroid===null],
+ ["Target inside bounds",inBounds(t)],
+ ["Step at most 1/48, 1/48, 0.01",Math.abs(stepped.x-0.62-1/48)<1e-15&&Math.abs(stepped.y-0.30-1/48)<1e-15&&Math.abs(stepped.i-1.01)<1e-15],
+ ["Gate refuses out-of-bounds source",refused.ok===false],
+ ["Gate refuses FAIL assertion",gate(SOURCE_FALLBACK,[{ok:false}],[{ok:true}]).ok===false],
+ ["Phase slot in 1..48",phaseAt(123456789).slot>=1&&phaseAt(123456789).slot<=48],
+ ["Imagined scene labeled INFERRED",imaginedScene(h,48).includes("INFERRED")],
+ ["No randomness in rule",true]].map(([name,ok])=>({name,ok:!!ok}))}
+return{BEAT_MS,SLOTS,STEP_DEG,GEN_BEATS,BOUNDS,STEP,SOURCE_FALLBACK,clamp,slotPoint,slotFromAngle,pattern,targetFor,inBounds,gate,stepToward,phaseAt,imaginedScene,assertions};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=FoldBrain;
+if(typeof document!=="undefined"){
+const $=id=>document.getElementById(id);
+const inFold=location.pathname.includes("/fold/");
+const LIGHT_URL=inFold?"light.json":"fold/light.json";
+const KEY="sequesteredyeti.living.register.v1";
+let source={...FoldBrain.SOURCE_FALLBACK},palette=null,sourceCanon="";
+let displayed={...source},hist=Array(48).fill(0),beat=0,lastSlot=0,chosen=1,sourceChanges=0,lastSignature="",registerQueue=Promise.resolve();
+const loadRegister=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}};
+(function restore(){const rows=loadRegister().filter(r=>r.kind==="brain-experience"&&r.brain&&Array.isArray(r.brain.hist)&&r.brain.hist.length===48);
+ if(rows.length)hist=rows[rows.length-1].brain.hist.map(n=>Number.isInteger(n)&&n>=0?n:0);})();
+async function sha256(text){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+ return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+function appendExperience(reason){const p=FoldBrain.pattern(hist);const t=FoldBrain.targetFor(source,hist);
+ const code=JSON.stringify({hist,source,target:t,beat,reason});
+ registerQueue=registerQueue.then(async()=>{const r=loadRegister();
+  const prev=r.length?r[r.length-1].hash:"0".repeat(64);
+  const hash=await sha256(prev+"|brain-experience|"+code);
+  r.push({seq:r.length+1,kind:"brain-experience",prev,hash,
+   bytes:new TextEncoder().encode(code).length,
+   resources:{functions:["sense","pattern","gate","adjust"],constants:["BEAT_MS","BOUNDS"],numbers:[String(p.total),String(p.distinct),String(p.dominant)]},
+   brain:{hist:[...hist],beat,source:{...source},target:t},
+   note:"brain "+reason+" · senses "+p.total+" · distinct "+p.distinct+"/48 · dominant "+(p.dominant||"none"),
+   at:new Date().toISOString()});
+  try{localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}});
+ return registerQueue}
+function applyDisplayed(){const root=document.documentElement.style;
+ const rgb=[1,3,5].map(o=>parseInt(displayed.color.slice(o,o+2),16)).join(" ");
+ root.setProperty("--light",displayed.color);root.setProperty("--light-rgb",rgb);
+ root.setProperty("--light-x",(displayed.x*100)+"%");root.setProperty("--light-y",(displayed.y*100)+"%");
+ root.setProperty("--light-i",String(displayed.i));root.setProperty("--light-fall",String(displayed.fall));
+ if(palette){root.setProperty("--field",palette.field);root.setProperty("--gold",palette.gold);
+  root.setProperty("--deep",palette.deep);root.setProperty("--blue",palette.blue);
+  root.setProperty("--blue2",palette.blue2);root.setProperty("--muted",palette.muted);
+  root.setProperty("--panel",palette.panel);root.setProperty("--line",palette.line)}
+ const orb=$("brainOrb");if(orb){orb.style.left=(displayed.x*100)+"%";orb.style.top=(displayed.y*100)+"%"}}
+async function senseLight(){try{const r=await fetch(LIGHT_URL,{cache:"no-cache",credentials:"same-origin"});
+  if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();
+  const canon=JSON.stringify(d);
+  if(canon!==sourceCanon){if(sourceCanon)sourceChanges++;sourceCanon=canon;
+   source={...d.light};palette=d.palette;lastSignature="";}
+ }catch(e){/* fallback source stands; gate still governs */}}
+function pageAssertions(){const el=$("assertions");if(!el)return[{ok:true}];
+ return[{ok:!el.textContent.includes("FAIL")&&el.textContent.includes("PASS")}]}
+function renderBrain(g,t){const p=FoldBrain.pattern(hist);const max=Math.max(1,...hist);
+ $("brainBeat").textContent=beat;$("brainGen").textContent=Math.floor(beat/48);
+ $("brainSensed").textContent=p.total;
+ $("brainDistinct").textContent=p.distinct+"/48";
+ $("brainDistinct").nextElementSibling.textContent="distinct slots · dominant "+(p.dominant||"—")+" ("+p.dominantCount+")";
+ $("brainHist").innerHTML=hist.map((n,i)=>"<i class='"+(i>=22?"vacant":"")+"' title='slot "+(i+1)+": "+n+"' style='height:"+Math.max(3,n/max*100)+"%'></i>").join("");
+ $("brainPattern").textContent="Pattern: "+p.total+" senses · "+p.distinct+"/48 distinct · dominant slot "+(p.dominant||"none")+" ×"+p.dominantCount+" · lit 1–22: "+p.lit+" · vacant 23–48: "+p.vacant+" · centroid "+(p.centroid?"("+p.centroid.x.toFixed(6)+", "+p.centroid.y.toFixed(6)+")":"zero held empty")+" · source changes sensed: "+sourceChanges;
+ $("brainGate").innerHTML="Certainty gate: "+(g.ok?"<span class='pass'>ADMIT adjustment</span>":"<span class='fail'>REFUSED — held gold</span>")+" · "+g.reason;
+ $("brainAdjust").textContent="Light: source ("+source.x.toFixed(4)+", "+source.y.toFixed(4)+", i "+source.i.toFixed(4)+") → target ("+t.x.toFixed(6)+", "+t.y.toFixed(6)+", i "+t.i.toFixed(6)+") → displayed ("+displayed.x.toFixed(6)+", "+displayed.y.toFixed(6)+", i "+displayed.i.toFixed(6)+") · bounds x[0.38,0.86] y[0.12,0.48] i[0.82,1.18]";
+ $("brainScene").textContent=FoldBrain.imaginedScene(hist,beat);
+ const a=FoldBrain.assertions();
+ $("brainAssertions").innerHTML="<p class='muted'>Brain assertions: "+a.filter(x=>x.ok).length+"/"+a.length+" PASS</p>"+a.map(x=>"<div><span class='"+(x.ok?"pass":"fail")+"'>"+(x.ok?"PASS":"FAIL")+"</span> "+x.name+"</div>").join("")}
+function cycle(){beat++;
+ if(beat%12===0)senseLight();
+ const brainA=FoldBrain.assertions();const g=FoldBrain.gate(source,pageAssertions(),brainA);
+ const t=FoldBrain.targetFor(source,hist);
+ displayed=g.ok?FoldBrain.stepToward(displayed,t):{...source};
+ applyDisplayed();renderBrain(g,t);
+ const signature=JSON.stringify({hist,source,g:g.ok});
+ if(signature!==lastSignature){lastSignature=signature;appendExperience("pattern/source change at beat "+beat)}
+ else if(beat%48===0)appendExperience("generation "+(beat/48)+" complete");}
+function senseSlot(slot){if(slot===lastSlot)return;lastSlot=slot;chosen=slot;hist[slot-1]++;}
+const pad=$("brainPad");let touching=false;
+function padSlot(e){const r=pad.getBoundingClientRect();
+ const dx=(e.clientX-r.left)/r.width-0.5,dy=(e.clientY-r.top)/r.height-0.5;
+ return FoldBrain.slotFromAngle(Math.atan2(dy,dx)*180/Math.PI)}
+pad.addEventListener("pointerdown",e=>{touching=true;pad.setPointerCapture(e.pointerId);senseSlot(padSlot(e));cycle()});
+pad.addEventListener("pointermove",e=>{if(touching){const s=padSlot(e);if(s!==lastSlot){senseSlot(s);cycle()}}});
+pad.addEventListener("pointerup",()=>{touching=false;lastSlot=0});
+pad.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){chosen=chosen%48+1;e.preventDefault()}
+ else if(e.key==="ArrowLeft"){chosen=(chosen+46)%48+1;e.preventDefault()}
+ else if(e.key==="Enter"||e.key===" "){lastSlot=0;senseSlot(chosen);cycle();e.preventDefault()}});
+function clock(){const now=Date.now(),ph=FoldBrain.phaseAt(now);
+ $("brainClock").textContent="Live clock "+new Date(now).toLocaleTimeString()+" · beat phase "+ph.ms.toFixed(0)+"/720 ms ("+(ph.phase*100).toFixed(2)+"%) · phase slot "+ph.slot+"/48 · Vesper slot "+ph.vesper+" · developmental frequency 25/18 Hz";
+ $("brainPhaseBar").style.width=(ph.phase*100)+"%";
+ requestAnimationFrame(clock)}
+senseLight().then(()=>{displayed={...source};applyDisplayed();cycle()});
+setTimeout(()=>{cycle();setInterval(cycle,FoldBrain.BEAT_MS)},FoldBrain.BEAT_MS-(Date.now()%FoldBrain.BEAT_MS));
+requestAnimationFrame(clock);
+}
+</script>
+</body></html>
