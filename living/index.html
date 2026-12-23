@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>Living Software — Sequestered Yeti</title>
+<meta name="description" content="Certainty pointers, reorganizations, instruments, and a self-absorbing code generator. Computed in your browser. No external requests.">
+<style>
+:root{--field:#000000;--gold:#f3e9c8;--deep:#c9a227;--blue:#7fb2ff;--blue2:#3a5a9c;--light:#fff3d6;--muted:#b8b09a;--panel:#0a0a08;--line:#2a2618}
+*{box-sizing:border-box}html{background:var(--field)}body{margin:0;background:radial-gradient(900px 520px at 62% 0%,rgba(255,243,214,.14),transparent 60%),var(--field);color:var(--gold);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 18px 72px}
+h1{font-size:clamp(34px,7vw,72px);line-height:.95;margin:18px 0 8px;letter-spacing:-.03em}
+h2{font-size:clamp(24px,4vw,38px);margin:0 0 10px}h3{margin:0 0 8px}
+.eyebrow{color:var(--blue);text-transform:uppercase;letter-spacing:.18em;font-size:12px}
+.lede{color:var(--muted);max-width:760px;font-size:18px}
+section{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,243,214,.045),transparent),var(--panel);border-radius:22px;padding:22px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;background:#050505}
+.big{font-size:34px;font-weight:750;color:var(--light)} .muted{color:var(--muted)} .blue{color:var(--blue)} .deep{color:var(--deep)}
+button{min-height:48px;padding:12px 18px;border-radius:999px;border:1px solid var(--deep);background:var(--deep);color:#000;font-weight:750;cursor:pointer}
+button.secondary{background:transparent;color:var(--gold)} button:active{transform:scale(.98)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}th{color:var(--blue)}
+.bar{height:14px;background:#17150f;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--blue),var(--deep))}
+.pass{color:#9fe8a8;font-weight:800}.fail{color:#ff9b9b;font-weight:800}.goldslot{border:1px dashed var(--deep);color:var(--deep);border-radius:14px;padding:14px}
+pre{white-space:pre-wrap;word-break:break-word;background:#000;border:1px solid var(--line);border-radius:14px;padding:14px;max-height:420px;overflow:auto;font-size:12px}
+.ringwrap{display:grid;place-items:center}svg{max-width:min(92vw,560px);height:auto;touch-action:manipulation}
+.slot{cursor:pointer}.slot:focus{outline:none;stroke:var(--light);stroke-width:3}
+.elements{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.el{min-height:52px;padding:6px 2px;border-radius:10px;background:#0d1220;color:var(--gold);border:1px solid var(--blue2);font-size:13px}
+.el small{display:block;color:var(--muted);font-size:10px}.el[aria-pressed="true"]{background:var(--deep);color:#000}
+input,select{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#000;color:var(--gold);padding:10px}
+footer{color:var(--muted);font-size:13px;padding:24px 4px}
+@media(max-width:560px){section{padding:16px}table{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">sequesteredyeti.art · living software · computed on your device</p>
+<h1>Certainty is a pointer.<br>Reorganization is progress.</h1>
+<p class="lede">This page carries no dataset to worship and makes no external requests. Certain figures are regenerated from formulas, reorganized into instruments, and used by a code generator that absorbs its own code into a hash-chained register in your browser. Once certain, you do not need to carry the data — you need the route back to it.</p>
+<p><button id="runAll">Run assertions</button> <button class="secondary" id="absorbSelf">Absorb this page</button> <button class="secondary" id="generateNext">Generate next generation</button></p>
+<p id="status" class="muted" role="status">Ready. One constant light: x 0.62 · y 0.30 · intensity 1.00 · falloff 4.5 · #fff3d6.</p>
+
+<section aria-labelledby="assert-h"><h2 id="assert-h">Assertions — PASS / FAIL on page</h2><div id="assertions"></div></section>
+
+<section aria-labelledby="cert-h"><h2 id="cert-h">Certainty pointers</h2>
+<p class="muted">Value · formula · confirmation route. The pointer is small; the proof is regenerable.</p>
+<div style="overflow:auto"><table><thead><tr><th>Pointer</th><th>Value</th><th>Formula / route</th><th>Certainty</th></tr></thead><tbody id="pointers"></tbody></table></div></section>
+
+<section aria-labelledby="reorg-h"><h2 id="reorg-h">Creative reorganizations</h2><div class="grid" id="reorg"></div></section>
+
+<section aria-labelledby="ring-h"><h2 id="ring-h">Instrument 01 — 48-ring</h2>
+<p class="muted">48 slots · 7.5° exact step · lit 1–22 · vacant 23–48 held empty, never deleted. Tap a slot. Vesper target: (22 + seq·17) mod 48 + 1 — a full permutation because gcd(17,48)=1.</p>
+<div class="ringwrap"><svg id="ring" viewBox="0 0 400 400" role="group" aria-label="48 slot ring"></svg></div>
+<p id="ringOut" class="big">Slot —</p><p><button class="secondary" id="vesper">Next Vesper target</button></p></section>
+
+<section aria-labelledby="ladder-h"><h2 id="ladder-h">Instrument 02 — Frequency ladder</h2>
+<p class="muted">0.12 Hz → 1.2 PHz · 16 decades · anchor 1.2 MHz · 14.4 MHz = 12 × anchor. Sound is opt-in, octave-folded into hearing, fold printed. No autoplay.</p>
+<div id="ladder"></div><p id="ladderOut"></p></section>
+
+<section aria-labelledby="doors-h"><h2 id="doors-h">Instrument 03 — Codec doors</h2>
+<p class="muted">Odd masks 3…97 enumerated live. Pair space, Hamming histogram, and door decompositions recomputed — not depicted.</p>
+<div id="doors"></div></section>
+
+<section aria-labelledby="sidon-h"><h2 id="sidon-h">Instrument 04 — Sidon triples</h2>
+<p class="muted">Four figures kept apart. Gold is remainder / refusal, never merged by label.</p><div id="sidon"></div></section>
+
+<section aria-labelledby="periodic-h"><h2 id="periodic-h">Instrument 05 — Periodic 118</h2>
+<p class="muted">Tap any element. Periods 2·8·8·18·18·32·32 · ΣZ = 7,021 · m<sub>48</sub> = Bk 97 by odd-mask route 3 + n·2.</p>
+<p id="elementOut" class="big">118 elements</p><div class="elements" id="elements"></div>
+<div class="goldslot" style="margin-top:14px">Element-frequency assignment: REFUSED-UNHELD — no ladder assignment is invented here.</div></section>
+
+<section aria-labelledby="scale-h"><h2 id="scale-h">Instrument 06 — Scale, microscopic → macroscopic</h2>
+<p class="muted">36 admitted (micro 14 · meso 12 · macro 10) + 25 refused, separated. Columns share no fake axis; counts are counts.</p>
+<div id="scale"></div></section>
+
+<section aria-labelledby="gen-h"><h2 id="gen-h">Code generator — self-absorption register</h2>
+<p class="muted">The generator emits code from certainty pointers, hashes it with SubtleCrypto SHA-256, extracts its own functions/constants/assertions as resources, and appends each generation to a localStorage hash-chain. Next generation builds from absorbed resources. Progress is measured: register rows, distinct hashes, assertions passed.</p>
+<div class="grid"><div class="card"><div class="big" id="regRows">0</div><div class="muted">register rows (this browser)</div></div>
+<div class="card"><div class="big" id="regTip">—</div><div class="muted">chain tip</div></div>
+<div class="card"><div class="big" id="genCount">0</div><div class="muted">generations absorbed</div></div></div>
+<p style="margin-top:16px"><button id="generateNext2">Generate + absorb</button> <button class="secondary" id="verifyChain">Verify chain</button> <button class="secondary" id="exportRegister">Export register JSON</button></p>
+<pre id="generated" aria-label="Generated code"></pre>
+<pre id="register" aria-label="Register"></pre></section>
+
+<section><h2>Refused, held gold</h2><div class="grid">
+<div class="goldslot">Plasma calculation — REFUSED-UNHELD. Missing: a closing calculation with stated inputs, volume, and operating point.</div>
+<div class="goldslot">Notebook contents behind sign-in — REFUSED-UNHELD until a share/export route lands.</div>
+<div class="goldslot">Individual codec pair membership by distance — REFUSED-UNHELD; aggregates only are colored.</div>
+</div></section>
+
+<footer>Living software · single file · no external requests · gold = refusal/audit · zero = ignition/origin, held empty · ★ = interaction: measure the leftover, admit what fits, refuse and record the rest.</footer>
+</main>
+
+<script>
+"use strict";
+const LivingCore=(()=>{
+const LIGHT={x:0.62,y:0.30,i:1.00,fall:4.5,color:"#fff3d6"};
+const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const masks=Array.from({length:48},(_,i)=>3+2*i);
+function hammingHistogram(){const h={};for(let i=0;i<48;i++)for(let j=i+1;j<48;j++){const d=(masks[i]^masks[j]).toString(2).split("1").length-1;h[d]=(h[d]||0)+1}return h}
+const ladder=[0.12,12,1200,12000,1200000,14400000,120000000,1200000000,12000000000,120000000000,1200000000000000];
+const periods=[2,8,8,18,18,32,32];
+const symbols="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ");
+const pointers=[
+["pairs",1128,"C(48,2); 944+124+60","COMPUTED"],
+["doors",7140,"36×149 + 12×148","COMPUTED"],
+["sidon",69184,"4×C(48,3) = 17,296 + 51,888","COMPUTED"],
+["register",1096,"hash-chain rows; tip de39fddd…b207","MEASURED"],
+["elements",118,"periods 2+8+8+18+18+32+32","MEASURED"],
+["sigmaZ",7021,"118×119/2","COMPUTED"],
+["howardCommaHz",803.888690917597,"415.304697579945 × 1.935660","COMPUTED"],
+["lynchpinDeg",53.13010235415598,"degrees(atan(4/3))","COMPUTED"],
+["swarm",168,"21 + 49×3","COMPUTED"],
+["proof",42,"25 intentional + 17 unintentional","MEASURED"],
+["accomplishments",101,"A1–A101 register","MEASURED"],
+["f64Remainder",1258,"69,184 − 67,926","COMPUTED"],
+["anchorHz",1200000,"1.2 MHz; period 0.833333… µs","REPORTED"]];
+function assertions(){
+ const h=hammingHistogram();const histSum=Object.values(h).reduce((a,b)=>a+b,0);
+ const vesper=new Set(Array.from({length:48},(_,s)=>(22+s*17)%48+1));
+ return [
+ ["C(48,2)=1,128",C(48,2)===1128],["944+124+60=1,128",944+124+60===1128],
+ ["Hamming histogram sums to 1,128",histSum===1128],
+ ["Histogram {1:124,2:282,3:352,4:253,5:100,6:17}",h[1]===124&&h[2]===282&&h[3]===352&&h[4]===253&&h[5]===100&&h[6]===17],
+ ["36×149+12×148=7,140",36*149+12*148===7140],
+ ["4×C(48,3)=69,184",4*C(48,3)===69184],["17,296+51,888=69,184",17296+51888===69184],
+ ["F64 remainder 1,258",69184-67926===1258],["Seed6 remainder 100",69184-69084===100],["TQE remainder 110",69184-69074===110],
+ ["Periods sum 118",periods.reduce((a,b)=>a+b,0)===118],["ΣZ=7,021",118*119/2===7021],
+ ["118 symbols",symbols.length===118],["21+49×3=168",21+49*3===168],
+ ["42=25+17",25+17===42],["7776/162=48",7776/162===48],
+ ["gcd(17,48)=1",gcd(17,48)===1],["Vesper is 48-permutation",vesper.size===48],
+ ["Ladder 11 rungs / 16 decades",ladder.length===11&&Math.abs(Math.log10(ladder[10]/ladder[0])-16)<1e-9],
+ ["14.4 MHz = 12 × anchor",14400000===12*1200000],
+ ["Scale 36+25=61",36+25===61],["Micro+meso+macro=36",14+12+10===36],
+ ["Au/Ag Z ratio 79/47",Math.abs(79/47-1.6808510638297873)<1e-15],
+ ["Howard Comma recomputes",Math.abs(415.304697579945*1.935660-803.888690917597)<1e-9],
+ ["Lynchpin recomputes",Math.abs(Math.atan(4/3)*180/Math.PI-53.13010235415598)<1e-12]
+ ].map(([name,ok])=>({name,ok:!!ok}))}
+function reorganizations(){return [
+ {title:"Pair space → doors",body:"1,128 pairs partition 944 + 124 + 60; doors close 7,140 by gates 36×149 + 12×148. Same core, new order, no new datum."},
+ {title:"Elements → masks → doors",body:"118 elements, odd-mask route 3+n·2 reaches Bk 97 at m48; periodic doors 7,143 ≠ 7,140 — the 3-door gap stays gold."},
+ {title:"Frequency → anchor",body:"11 rungs, 16 decades, one off-decade rung: 14.4 MHz = 12 × 1.2 MHz anchor. Howard Comma 803.888690917597 Hz; 803.88 truncated, 803.89 rounded."},
+ {title:"Register → certainty",body:"1,096 rows chain-verified; certainty travels as pointer + formula + hash, not as carried bulk."},
+ {title:"Scale spine",body:"Micro 14 · meso 12 · macro 10 admitted; 25 refused separated. Certainty gives the perspective; refusal gives the boundary."},
+ {title:"Generator → itself",body:"Generated code is hashed, its functions/constants absorbed as resources, and the next generation builds from them. Progress = rows + distinct hashes + PASS count."}]}
+function generateCode(gen,resources){
+ const lines=["// generated generation "+gen+" — from certainty pointers, not carried data",
+ "const POINTERS="+JSON.stringify(Object.fromEntries(pointers.map(p=>[p[0],p[1]])))+";",
+ "const RESOURCES="+JSON.stringify(resources)+";",
+ "function leftover(interaction,admitted){return interaction-admitted}",
+ "function admit(fits){return fits?'ADMITTED':'REFUSED — record it'}",
+ "function perspective(certain){return certain.map(p=>p[0]+'='+p[1]).join(' · ')}",
+ "console.log(perspective(Object.entries(POINTERS)));"];
+ return lines.join("\n")}
+function extractResources(code){
+ const fns=[...code.matchAll(/function\s+([A-Za-z_$][\w$]*)/g)].map(m=>m[1]);
+ const consts=[...code.matchAll(/const\s+([A-Za-z_$][\w$]*)/g)].map(m=>m[1]);
+ const nums=[...code.matchAll(/\b\d+(?:\.\d+)?\b/g)].map(m=>m[0]);
+ return {functions:[...new Set(fns)],constants:[...new Set(consts)],numbers:[...new Set(nums)].slice(0,48)}}
+return {LIGHT,C,gcd,masks,hammingHistogram,ladder,periods,symbols,pointers,assertions,reorganizations,generateCode,extractResources};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingCore;
+
+if(typeof document!=="undefined"){
+const $=id=>document.getElementById(id);
+const fmt=n=>typeof n==="number"?n.toLocaleString("en-US",{maximumFractionDigits:12}):n;
+let seq=0,audio=null;
+function renderAssertions(){const a=LivingCore.assertions();const pass=a.filter(x=>x.ok).length;
+ $("assertions").innerHTML="<p class='big'>"+pass+"/"+a.length+" PASS</p>"+a.map(x=>"<div><span class='"+(x.ok?"pass":"fail")+"'>"+(x.ok?"PASS":"FAIL")+"</span> "+x.name+"</div>").join("");
+ return a}
+function renderPointers(){$("pointers").innerHTML=LivingCore.pointers.map(p=>"<tr><td>"+p[0]+"</td><td><strong>"+fmt(p[1])+"</strong></td><td>"+p[2]+"</td><td>"+p[3]+"</td></tr>").join("")}
+function renderReorg(){$("reorg").innerHTML=LivingCore.reorganizations().map(r=>"<div class='card'><h3>"+r.title+"</h3><p class='muted'>"+r.body+"</p></div>").join("")}
+function renderRing(){const svg=$("ring");let s="";
+ for(let i=0;i<48;i++){const a=(i*7.5-90)*Math.PI/180,x=200+158*Math.cos(a),y=200+158*Math.sin(a),lit=i<22;
+  s+="<circle class='slot' tabindex='0' role='button' aria-label='slot "+(i+1)+"' data-slot='"+(i+1)+"' cx='"+x.toFixed(2)+"' cy='"+y.toFixed(2)+"' r='15' fill='"+(lit?"#c9a227":"#000")+"' stroke='"+(lit?"#fff3d6":"#3a5a9c")+"' stroke-width='2'/><text x='"+x.toFixed(2)+"' y='"+(y+4).toFixed(2)+"' text-anchor='middle' font-size='10' fill='"+(lit?"#000":"#7fb2ff")+"' pointer-events='none'>"+(i+1)+"</text>"}
+ svg.innerHTML=s+"<text x='200' y='196' text-anchor='middle' fill='#f3e9c8' font-size='28' font-weight='700'>48</text><text x='200' y='220' text-anchor='middle' fill='#b8b09a' font-size='12'>7.5° · 22 lit · 26 vacant</text>";
+ svg.querySelectorAll(".slot").forEach(el=>{const show=()=>{const n=+el.dataset.slot;$("ringOut").textContent="Slot "+n+" · "+((n-1)*7.5)+"° · "+(n<=22?"lit":"vacant — held empty")};
+  el.addEventListener("click",show);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show()}})})}
+function foldHz(f){let fold=0,x=f;while(x>1760){x/=2;fold++}while(x<110){x*=2;fold--}return{hz:x,fold}}
+function renderLadder(){$("ladder").innerHTML=LivingCore.ladder.map((f,i)=>{const pct=Math.log10(f/0.12)/16*100;const label=f>=1e12?(f/1e12)+" PHz":f>=1e9?(f/1e9)+" GHz":f>=1e6?(f/1e6)+" MHz":f>=1e3?(f/1e3)+" kHz":f+" Hz";
+ return "<div class='card' style='margin:8px 0'><strong>"+label+"</strong> <span class='muted'>rung "+(i+1)+"</span><div class='bar'><i style='width:"+pct+"%'></i></div><button class='secondary' data-f='"+f+"'>Hear folded</button></div>"}).join("");
+ $("ladder").querySelectorAll("button").forEach(b=>b.onclick=()=>{const f=+b.dataset.f,{hz,fold}=foldHz(f);
+  $("ladderOut").textContent=fmt(f)+" Hz → played "+hz.toFixed(3)+" Hz · octave fold "+fold+" (exact frequency above; fold stated, never hidden)";
+  audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();
+  o.type="sine";o.frequency.value=hz;g.gain.value=0.12;o.connect(g).connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(0.0001,audio.currentTime+0.9);o.stop(audio.currentTime+0.95)})}
+function renderDoors(){const h=LivingCore.hammingHistogram();
+ $("doors").innerHTML="<div class='grid'>"+Object.entries(h).map(([d,n])=>"<div class='card'><div class='big'>"+fmt(n)+"</div><div class='muted'>pairs at Hamming distance "+d+"</div><div class='bar'><i style='width:"+(n/352*100)+"%'></i></div></div>").join("")+"</div><p class='big'>7,140 doors</p><p class='muted'>36×149 + 12×148 = 7,140 · pair partition 944 + 124 + 60 = 1,128</p>"}
+function renderSidon(){const rows=[["Set A / Set B",69184,0],["Seed6",69084,100],["TQE",69074,110],["F64",67926,1258]];
+ $("sidon").innerHTML=rows.map(r=>"<div class='card' style='margin:8px 0'><strong>"+r[0]+"</strong> · "+fmt(r[1])+" triples"+(r[2]?" · <span class='deep'>gold remainder "+fmt(r[2])+"</span>":" · overlap 0")+"<div class='bar'><i style='width:"+(r[1]/69184*100)+"%'></i></div></div>").join("")}
+function renderPeriodic(){$("elements").innerHTML=LivingCore.symbols.map((s,i)=>"<button class='el' aria-pressed='false' data-z='"+(i+1)+"'><small>"+(i+1)+"</small>"+s+"</button>").join("");
+ $("elements").querySelectorAll(".el").forEach(b=>b.onclick=()=>{document.querySelectorAll(".el").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");
+  const z=+b.dataset.z;$("elementOut").textContent=LivingCore.symbols[z-1]+" · Z="+z+(z===97?" · m48 odd-mask route":"")+(z===79?" · Au — Z ratio to Ag 79/47 = 1.6808510638":"")+(z===47?" · Ag — mass ratio Au/Ag kept apart":"")})}
+function renderScale(){const rows=[["Micro admitted",14,36],["Meso admitted",12,36],["Macro admitted",10,36],["Refused (gold, separated)",25,36]];
+ $("scale").innerHTML=rows.map(r=>"<div class='card' style='margin:8px 0'><strong>"+r[0]+"</strong> · "+r[1]+"<div class='bar'><i style='width:"+(r[1]/r[2]*100)+"%'></i></div></div>").join("")}
+const KEY="sequesteredyeti.living.register.v1";
+const loadRegister=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}};
+const saveRegister=r=>localStorage.setItem(KEY,JSON.stringify(r));
+async function sha256(text){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+ return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+function renderRegister(){const r=loadRegister();$("regRows").textContent=r.length;
+ $("regTip").textContent=r.length?r[r.length-1].hash.slice(0,12)+"…":"—";
+ $("genCount").textContent=r.filter(x=>x.kind==="generation").length;
+ $("register").textContent=r.length?r.map(x=>x.seq+" · "+x.kind+" · "+x.hash.slice(0,16)+"… · prev "+String(x.prev).slice(0,16)+"… · "+x.note).join("\n"):"Register empty — absorb this page or generate."}
+async function appendRegister(kind,code,note){const r=loadRegister();const prev=r.length?r[r.length-1].hash:"0".repeat(64);
+ const resources=LivingCore.extractResources(code);
+ const hash=await sha256(prev+"|"+kind+"|"+code);
+ const row={seq:r.length+1,kind,prev,hash,bytes:new TextEncoder().encode(code).length,resources,note,at:new Date().toISOString()};
+ r.push(row);saveRegister(r);renderRegister();return row}
+async function absorbSelf(){const code=document.documentElement.outerHTML;const row=await appendRegister("self-absorption",code,"page absorbed as resource");
+ $("generated").textContent="Absorbed page: "+fmt(row.bytes)+" bytes · SHA-256 "+row.hash+"\nResources: "+JSON.stringify(row.resources,null,2);
+ $("status").textContent="Self-absorbed. Register row "+row.seq+"."}
+async function generateNext(){const r=loadRegister();const gen=r.filter(x=>x.kind==="generation").length+1;
+ const absorbed=r.flatMap(x=>[...(x.resources?.functions||[]),...(x.resources?.constants||[])]);
+ const resources=[...new Set(absorbed)].slice(0,48);
+ const code=LivingCore.generateCode(gen,resources);
+ const row=await appendRegister("generation",code,"generation "+gen+" from "+resources.length+" absorbed resources");
+ $("generated").textContent=code+"\n\n// SHA-256 "+row.hash+" · prev "+row.prev;
+ $("status").textContent="Generation "+gen+" generated and absorbed. Certainty gave a new perspective; register grew to "+row.seq+" rows."}
+async function verifyChain(){const r=loadRegister();let prev="0".repeat(64),ok=true;
+ for(const row of r){if(row.prev!==prev){ok=false;break}prev=row.hash}
+ $("status").textContent=r.length?("Chain linkage "+(ok?"PASS":"FAIL")+" · "+r.length+" rows · tip "+prev.slice(0,16)+"…"):"Register empty — nothing to verify yet."}
+function exportRegister(){const blob=new Blob([JSON.stringify(loadRegister(),null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="living-register.json";a.click();URL.revokeObjectURL(a.href)}
+renderAssertions();renderPointers();renderReorg();renderRing();renderLadder();renderDoors();renderSidon();renderPeriodic();renderScale();renderRegister();
+$("runAll").onclick=()=>{const a=renderAssertions();$("status").textContent=a.filter(x=>x.ok).length+"/"+a.length+" assertions PASS — computed here, no usage, no external requests."};
+$("absorbSelf").onclick=absorbSelf;$("generateNext").onclick=generateNext;$("generateNext2").onclick=generateNext;
+$("verifyChain").onclick=verifyChain;$("exportRegister").onclick=exportRegister;
+$("vesper").onclick=()=>{const t=(22+seq*17)%48+1;$("ringOut").textContent="Vesper seq "+seq+" → slot "+t+" · "+((t-1)*7.5)+"°";seq++};
+}
+</script>
+</body>
+</html>
