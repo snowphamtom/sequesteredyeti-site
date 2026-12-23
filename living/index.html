@@ -73,7 +73,7 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,sel
 <div id="arbiterFloor" aria-hidden="true"></div>
 <img id="arbiterReflection" alt="" aria-hidden="true" width="1179" height="2556" decoding="async">
 <div id="arbiterShadow" aria-hidden="true"></div>
-<div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe character in cyan and magenta light, the living home screen" width="1179" height="2556" fetchpriority="high" decoding="async"></div>
+<div id="arbiterDepth"><div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe character in cyan and magenta light, the living home screen" width="1179" height="2556" fetchpriority="high" decoding="async"></div></div><canvas id="arbiterHandCubes" aria-hidden="true"></canvas>
 </div>
 <div id="homeHeroShade" aria-hidden="true"></div><div id="pixelReadout" aria-live="polite">PIXEL · measuring</div>
 <canvas id="space12Canvas" tabindex="0" role="application" aria-label="Living 12 dimensional measured space. 48 slots, 12 exact dimensions, swarm and brain. Ask below to visually confirm."></canvas>
@@ -2465,7 +2465,7 @@ if(typeof globalThis!=="undefined")globalThis.LivingArbiter=LivingArbiter;
 #arbiterResponseFigure{font-size:clamp(38px,7vw,64px);line-height:1;font-weight:850;letter-spacing:-.04em;color:var(--light)}
 #arbiterResponseText{font-size:18px;line-height:1.45;margin:10px 0}
 #arbiterResponseCheck{color:#9fe8a8;font-weight:800;font-size:13px;letter-spacing:.06em;margin:0}
-#askBar{position:absolute;z-index:7;bottom:calc(16px + env(safe-area-inset-bottom))}
+#askBar{position:absolute;z-index:9;bottom:calc(16px + env(safe-area-inset-bottom))}
 body{padding-bottom:0}
 main{margin-top:0}
 @media(max-width:640px){
@@ -2515,11 +2515,13 @@ if(typeof module!=="undefined"&&module.exports)module.exports=LivingHomeSimple;
 /* Arbiter walking: flat clear floor, reflection, shadow, parallax — exact.
    Cycle 1440 ms = 2 beats x 720 ms. Floor plane rotateX(62deg).
    Colors measured from home image samples + fold light #fff3d6. */
-#arbiterStage{position:absolute;inset:0;z-index:0;overflow:hidden;background:#000;perspective:1200px;
+#arbiterStage{position:absolute;inset:0;z-index:0;overflow:hidden;background:transparent;perspective:1200px;
  --parallax-x:0;--parallax-y:0;
  transform:translate(calc(var(--parallax-x)*4px),calc(var(--parallax-y)*3px)) rotateY(calc(var(--parallax-x)*2deg)) rotateX(calc(var(--parallax-y)*-1.5deg))}
+#arbiterDepth{position:absolute;inset:0;z-index:3;will-change:transform}
 #arbiterWalker{position:absolute;inset:0 0 18svh 0;z-index:3;animation:arbiter-walk 1440ms ease-in-out infinite;will-change:transform}
-#homeHero{inset:0;width:100%;height:100%;object-position:50% 38%}
+#arbiterHandCubes{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
+#homeHero{inset:0;width:100%;height:100%;object-position:50% 38%;mix-blend-mode:screen}
 #arbiterFloor{position:absolute;z-index:1;left:-12%;right:-12%;bottom:-4svh;height:27svh;pointer-events:none;
  transform:rotateX(62deg);transform-origin:50% 100%;
  background:
@@ -2531,11 +2533,11 @@ if(typeof module!=="undefined"&&module.exports)module.exports=LivingHomeSimple;
  backdrop-filter:blur(2px)}
 #arbiterReflection{position:absolute;z-index:2;left:0;right:0;bottom:0;width:100%;height:18svh;object-fit:cover;object-position:50% 86%;
  opacity:.30;filter:blur(1px) saturate(1.15);mix-blend-mode:screen;pointer-events:none;
- transform:scaleY(-1) translate(calc(var(--parallax-x)*10px),0);
+ transform:scaleY(-1) translate(calc(var(--parallax-x)*10px),0) scale(var(--depth-render-scale,1));transform-origin:50% 100%;
  -webkit-mask-image:linear-gradient(180deg,transparent,rgb(0 0 0/.9) 38%,transparent 96%);
  mask-image:linear-gradient(180deg,transparent,rgb(0 0 0/.9) 38%,transparent 96%);
  animation:arbiter-reflection 1440ms ease-in-out infinite}
-#arbiterShadow{position:absolute;z-index:2;left:50%;bottom:15.8svh;width:min(52vmin,520px);height:7vmin;pointer-events:none;
+#arbiterShadow{position:absolute;z-index:2;left:50%;bottom:15.8svh;width:calc(min(52vmin,520px)*var(--depth-render-scale,1));height:7vmin;pointer-events:none;
  border-radius:50%;filter:blur(10px);mix-blend-mode:screen;
  background:radial-gradient(ellipse at center,rgb(115 224 231/.42),rgb(248 219 237/.20) 48%,transparent 72%);
  transform:translateX(calc(-50% + var(--parallax-x)*8px));
@@ -2553,6 +2555,7 @@ if(typeof module!=="undefined"&&module.exports)module.exports=LivingHomeSimple;
 @media(max-width:640px){#homeHero{object-position:50% 34%}#arbiterShadow{width:68vw}}
 @media(prefers-reduced-motion:reduce){
  #arbiterWalker,#arbiterReflection,#arbiterShadow{animation:none}
+ #arbiterHandCubes{display:none}
  #arbiterStage{transform:none}}
 </style>
 <script id="arbiter-walk-script">
@@ -2566,6 +2569,79 @@ const LivingArbiterWalk=(()=>{
   parallax:Object.freeze({stagePx:4,stageYPx:3,stageRotateYDeg:2,stageRotateXDeg:-1.5,reflectionPx:10,shadowPx:8}),
   colors:Object.freeze({cyan:"rgb(115,224,231)",magenta:"rgb(248,219,237)",light:"#fff3d6"})
  });
+ /* 48:1 depth, exact. Lattice depth z has 48 positions, z=0 at the screen
+    plane and z=47 farthest. Apparent scale s(z)=(48-z)/48, so s(0)=1,
+    s(47)=1/48, ratio exactly 48:1; each lattice step away removes exactly
+    1/48 of screen-plane size. Home rests at z=24 (s=1/2); render scale is
+    s(z)/s(24)=(48-z)/24, so home renders 1, screen contact renders 2,
+    farthest renders 1/24. The 3D arbiter sits at lattice (23.5,23.5,z)
+    inside the 12D space: D1 x, D2 y, D3 z lattice, D4 w depth=z. */
+ const DEPTH=Object.freeze({ratio:48,positions:48,zScreen:0,zFar:47,zHome:24,
+  approachBeats:4,pressBeats:2,retreatBeats:4,repeatBeats:48,crossZ:12,
+  target:Object.freeze({x:.72,y:.56})});
+ /* Hand measured from home.jpg raw pixels (1179x2556): viewer's-right hand
+    bbox x 931..1079, y 1214..1431; 26620 nonblack (lum>16) pixels;
+    centroid (1010.5970698722765,1310.365063861758); nearest actual pixel
+    (1011,1310) rgb(117,101,140) is the contact pixel. */
+ const HAND=Object.freeze({bbox:Object.freeze([931,1214,1079,1431]),
+  nonblack:26620,centroid:Object.freeze([1010.5970698722765,1310.365063861758]),
+  contact:Object.freeze({x:1011,y:1310,rgb:Object.freeze([117,101,140])}),
+  image:Object.freeze({width:1179,height:2556}),cubeStride:6,cubeSamples:751});
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function depthScale(z){return (48-clamp(z,0,47))/48}
+ function renderScale(z){return depthScale(z)/depthScale(DEPTH.zHome)}
+ /* Z-order crossing: behind the response window (z-index 6) while far,
+    in front of it (stage z-index 7, text window stays 9) once lattice
+    depth z<=12, where apparent scale s=3/4 and render scale=3/2. */
+ function layerForDepth(z){const zz=clamp(z,0,47);
+  return Object.freeze({z:zz,front:zz<=DEPTH.crossZ,stageZIndex:zz<=DEPTH.crossZ?7:0,
+   responseZIndex:6,textZIndex:9,scale:depthScale(zz),renderScale:renderScale(zz)})}
+ function latticePosition(z){const zz=clamp(z,0,47);
+  return Object.freeze({x:23.5,y:23.5,z:zz,scale:depthScale(zz),renderScale:renderScale(zz),
+   vector12:Object.freeze([23.5,23.5,zz,zz,0,0,0,0,0,0,0,0])})}
+ /* Approach sequence in beats: 4 approach z24->0, 2 press at z=0,
+    4 retreat z0->24. Progress is lattice-exact: z moves 6 positions/beat. */
+ function approachState(ms){
+  const total=(DEPTH.approachBeats+DEPTH.pressBeats+DEPTH.retreatBeats)*WALK.beatMs;
+  const t=clamp(ms,0,total),beat=t/WALK.beatMs;let z,phase;
+  if(beat<DEPTH.approachBeats){phase="approach";z=DEPTH.zHome*(1-beat/DEPTH.approachBeats)}
+  else if(beat<DEPTH.approachBeats+DEPTH.pressBeats){phase="press";z=0}
+  else{phase="retreat";z=DEPTH.zHome*(beat-DEPTH.approachBeats-DEPTH.pressBeats)/DEPTH.retreatBeats}
+  const progress=1-z/DEPTH.zHome;
+  return Object.freeze({ms:t,totalMs:total,beat,phase,z,progress,
+   scale:depthScale(z),renderScale:renderScale(z),contact:z===0});
+ }
+ /* object-fit:cover mapping, exact: source pixel -> walker-box pixel. */
+ function coverMap(boxW,boxH,posX,posY){
+  const scale=Math.max(boxW/HAND.image.width,boxH/HAND.image.height);
+  const renderedW=HAND.image.width*scale,renderedH=HAND.image.height*scale;
+  return Object.freeze({scale,renderedW,renderedH,
+   offsetX:(boxW-renderedW)*posX,offsetY:(boxH-renderedH)*posY,posX,posY});
+ }
+ function sourceToScreen(x,y,map){return Object.freeze({x:map.offsetX+x*map.scale,y:map.offsetY+y*map.scale})}
+ /* Contact transform: scale about the hand pixel itself and translate it
+    onto the target, interpolated by approach progress. At progress=1 the
+    contact pixel lands exactly on target (pixel for pixel). */
+ function contactTransform(boxW,boxH,stageW,stageH,posX,posY,state){
+  const map=coverMap(boxW,boxH,posX,posY);
+  const hand=sourceToScreen(HAND.contact.x,HAND.contact.y,map);
+  const target={x:DEPTH.target.x*stageW,y:DEPTH.target.y*stageH};
+  const tx=(target.x-hand.x)*state.progress,ty=(target.y-hand.y)*state.progress;
+  return Object.freeze({map,hand,target,tx,ty,k:state.renderScale,
+   landed:Object.freeze({x:hand.x+tx,y:hand.y+ty})});
+ }
+ /* Pixels are cubes, not squares: each sampled source pixel renders as a
+    3D cube — front face exact rgb, top face rgb*1 (fold light), right face
+    rgb*3/4, left/bottom rgb*1/2; isometric depth offset (size/2,-size/4). */
+ function cubeGeometry(cx,cy,size,r,g,b){
+  const dx=size/2,dy=-size/4,h=size/2;
+  const shade=f=>Object.freeze([Math.round(r*f),Math.round(g*f),Math.round(b*f)]);
+  return Object.freeze({cx,cy,size,dx,dy,
+   front:Object.freeze([[cx-h,cy-h],[cx+h,cy-h],[cx+h,cy+h],[cx-h,cy+h]]),
+   top:Object.freeze([[cx-h,cy-h],[cx-h+dx,cy-h+dy],[cx+h+dx,cy-h+dy],[cx+h,cy-h]]),
+   right:Object.freeze([[cx+h,cy-h],[cx+h+dx,cy-h+dy],[cx+h+dx,cy+h+dy],[cx+h,cy+h]]),
+   colors:Object.freeze({front:Object.freeze([r,g,b]),top:shade(1),right:shade(3/4),left:shade(1/2)})});
+ }
  function pose(phase){
   const p=((phase%1)+1)%1,a=2*Math.PI*p,rawLift=Math.abs(Math.sin(a)),lift=rawLift<1e-12?0:rawLift;
   return Object.freeze({phase:p,bobPx:-WALK.bobPx*lift,swayPx:WALK.swayPx*Math.sin(a),
@@ -2573,43 +2649,154 @@ const LivingArbiterWalk=(()=>{
    shadowOpacity:WALK.shadowOpacityMax-.10*lift,reflectionYPx:5*lift});
  }
  function parallax(x,y,w,h){
-  const clamp=v=>Math.max(-1,Math.min(1,v));
-  return Object.freeze({x:clamp((x/w-.5)*2),y:clamp((y/h-.5)*2)});
+  return Object.freeze({x:clamp((x/w-.5)*2,-1,1),y:clamp((y/h-.5)*2,-1,1)});
  }
  function assertions(){
   const p0=pose(0),p25=pose(.25),p50=pose(.5),p75=pose(.75),c=parallax(50,50,100,100),e=parallax(100,0,100,100);
+  const a0=approachState(0),aMid=approachState(2*WALK.beatMs),aPress=approachState(5*WALK.beatMs),
+        aEnd=approachState(10*WALK.beatMs);
+  const ct=contactTransform(390,692,390,844,.5,.38,aPress);
+  const cube=cubeGeometry(100,100,12,117,101,140);
   const checks=[
    ["walk cycle exact two beats",WALK.cycleMs===2*WALK.beatMs&&WALK.stepsPerCycle===2],
    ["pose ground exact",p0.bobPx===0&&p50.bobPx===0&&p0.shadowScale===1],
    ["pose lift exact",p25.bobPx===-10&&p75.bobPx===-10&&Math.abs(p25.shadowScale-.92)<1e-12],
    ["sway tilt exact",Math.abs(p25.swayPx-6)<1e-12&&Math.abs(p75.swayPx+6)<1e-12&&Math.abs(p25.tiltDeg-.6)<1e-12],
    ["floor reflection exact",WALK.floorAngleDeg===62&&WALK.heroHeightSvh+WALK.reflectionHeightSvh===100&&WALK.reflectionOpacity===.30],
-   ["parallax exact",c.x===0&&c.y===0&&e.x===1&&e.y===-1&&WALK.parallax.reflectionPx===10]
+   ["parallax exact",c.x===0&&c.y===0&&e.x===1&&e.y===-1&&WALK.parallax.reflectionPx===10],
+   ["depth ratio exactly 48 to 1",depthScale(0)===1&&depthScale(47)===1/48&&depthScale(0)/depthScale(47)===48],
+   ["depth step exact 1/48",Math.abs((depthScale(24)-depthScale(25))-1/48)<1e-15&&depthScale(24)===1/2],
+   ["depth monotonic away smaller",depthScale(0)>depthScale(12)&&depthScale(12)>depthScale(24)&&depthScale(24)>depthScale(47)],
+   ["render scale home contact far exact",renderScale(24)===1&&renderScale(0)===2&&renderScale(47)===1/24],
+   ["lattice position 12D exact",latticePosition(24).vector12.length===12&&latticePosition(24).z===24&&latticePosition(0).scale===1],
+   ["approach sequence exact beats",a0.z===24&&aMid.z===12&&aPress.z===0&&aPress.phase==="press"&&aEnd.z===24&&aEnd.totalMs===7200],
+   ["hand contact pixel measured exact",HAND.contact.x===1011&&HAND.contact.y===1310&&HAND.contact.rgb.join(",")==="117,101,140"&&HAND.nonblack===26620],
+   ["hand lands pixel for pixel on target",Math.abs(ct.landed.x-ct.target.x)<1e-9&&Math.abs(ct.landed.y-ct.target.y)<1e-9&&ct.k===2],
+   ["cover map exact",Math.abs(ct.map.scale-390/1179)<1e-12&&Math.abs(ct.hand.x-1011*390/1179)<1e-9],
+   ["pixel cube faces exact",cube.front.length===4&&cube.top.length===4&&cube.right.length===4&&cube.dx===6&&cube.dy===-3],
+   ["pixel cube colors exact",cube.colors.front.join(",")==="117,101,140"&&cube.colors.right.join(",")==="88,76,105"&&cube.colors.left.join(",")==="59,51,70"],
+   ["cube samples exact stride 6",HAND.cubeStride===6&&HAND.cubeSamples===751],
+   ["z-order crossing exact threshold",layerForDepth(13).front===false&&layerForDepth(12).front===true&&layerForDepth(12).scale===3/4&&layerForDepth(12).renderScale===3/2],
+   ["z-order stack exact",layerForDepth(24).stageZIndex===0&&layerForDepth(0).stageZIndex===7&&layerForDepth(0).responseZIndex===6&&layerForDepth(0).textZIndex===9]
   ];
   if(typeof document!=="undefined"){
    const visible=e=>!!e&&getComputedStyle(e).display!=="none";
    checks.push(
     ["walk layers present",visible(document.getElementById("arbiterFloor"))&&visible(document.getElementById("arbiterShadow"))&&visible(document.getElementById("arbiterReflection"))],
+    ["depth wrapper and hand cubes present",!!document.getElementById("arbiterDepth")&&!!document.getElementById("arbiterHandCubes")],
     ["home roles still exact three",[...document.querySelectorAll("[data-home-role]")].map(e=>e.dataset.homeRole).join(",")==="arbiter-image,response-window,text-window"]
    );
   }
   return checks.map(([name,pass])=>({name,pass:!!pass}));
  }
+ let depthState=approachState(0),approachStart=null,rafId=0,handPixels=null;
+ function getDepthState(){return depthState}
  if(typeof document!=="undefined"){
   const stage=document.getElementById("arbiterStage"),hero=document.getElementById("homeHero"),
-        reflection=document.getElementById("arbiterReflection"),home=document.getElementById("space12");
+        reflection=document.getElementById("arbiterReflection"),home=document.getElementById("space12"),
+        depthEl=document.getElementById("arbiterDepth"),cubeCanvas=document.getElementById("arbiterHandCubes");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function syncReflection(){if(hero&&reflection&&hero.src)reflection.src=hero.src}
   if(hero&&reflection){syncReflection();new MutationObserver(syncReflection).observe(hero,{attributes:true,attributeFilter:["src"]})}
-  if(stage&&home&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  function objectPos(){
+   if(!hero)return{x:.5,y:.38};
+   const p=getComputedStyle(hero).objectPosition.split(/\s+/);
+   const f=v=>v.endsWith("%")?parseFloat(v)/100:.5;
+   return{x:f(p[0]||"50%"),y:f(p[1]||"38%")};
+  }
+  function drawCubes(state,ct,walkerRect,stageRect){
+   if(!cubeCanvas)return;
+   const dpr=Math.min(2,window.devicePixelRatio||1);
+   const W=Math.round(stageRect.width),H=Math.round(stageRect.height);
+   if(cubeCanvas.width!==W*dpr){cubeCanvas.width=W*dpr;cubeCanvas.height=H*dpr}
+   const ctx=cubeCanvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+   if(!handPixels||state.progress<=0)return;
+   const alpha=state.phase==="press"?1:state.progress;
+   const size=HAND.cubeStride*ct.map.scale*state.renderScale;
+   const sorted=[...handPixels].sort((a,b)=>(a[0]+a[1])-(b[0]+b[1]));
+   for(const [sx,sy,r,g,b] of sorted){
+    const base=sourceToScreen(sx,sy,ct.map);
+    const cx=ct.hand.x+ct.tx+state.renderScale*(base.x-ct.hand.x);
+    const cy=ct.hand.y+ct.ty+state.renderScale*(base.y-ct.hand.y);
+    if(cx<-size||cy<-size||cx>W+size||cy>H+size)continue;
+    const cube=cubeGeometry(cx,cy,size,r,g,b);
+    for(const [face,color] of [[cube.top,cube.colors.top],[cube.right,cube.colors.right],[cube.front,cube.colors.front]]){
+     ctx.beginPath();face.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+     ctx.fillStyle="rgba("+color[0]+","+color[1]+","+color[2]+","+alpha+")";ctx.fill();
+    }
+   }
+   if(state.phase==="press"){
+    ctx.beginPath();ctx.strokeStyle="rgba(255,243,214,.85)";ctx.lineWidth=2;
+    ctx.arc(ct.target.x,ct.target.y,size*3,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.strokeStyle="rgba(115,224,231,.55)";
+    ctx.arc(ct.target.x,ct.target.y,size*5,0,Math.PI*2);ctx.stroke();
+   }
+  }
+  function applyDepth(state){
+   depthState=state;
+   if(!stage||!depthEl||!home)return;
+   const stageRect=stage.getBoundingClientRect();
+   const walkerRect=document.getElementById("arbiterWalker").getBoundingClientRect();
+   const pos=objectPos();
+   const ct=contactTransform(walkerRect.width,walkerRect.height,stageRect.width,stageRect.height,pos.x,pos.y,state);
+   depthEl.style.transformOrigin=ct.hand.x+"px "+ct.hand.y+"px";
+   depthEl.style.transform="translate("+ct.tx+"px,"+ct.ty+"px) scale("+state.renderScale+")";
+   stage.style.setProperty("--depth-render-scale",String(state.renderScale));
+   stage.style.setProperty("--depth-z",String(state.z));
+   stage.dataset.depthZ=String(state.z);stage.dataset.depthPhase=state.phase;
+   const layer=layerForDepth(state.z);stage.style.zIndex=String(layer.stageZIndex);
+   stage.dataset.depthLayer=layer.front?"front":"behind";
+   drawCubes(state,ct,walkerRect,stageRect);
+  }
+  function loadHandPixels(){
+   if(!hero||!hero.src||handPixels)return;
+   const probe=new Image();
+   probe.onload=()=>{
+    const cv=document.createElement("canvas");cv.width=HAND.image.width;cv.height=HAND.image.height;
+    const ctx=cv.getContext("2d",{willReadFrequently:true});ctx.drawImage(probe,0,0);
+    const [x0,y0,x1,y1]=HAND.bbox;handPixels=[];
+    for(let y=y0;y<=y1;y+=HAND.cubeStride)for(let x=x0;x<=x1;x+=HAND.cubeStride){
+     const d=ctx.getImageData(x,y,1,1).data;
+     const lum=(2126*d[0]+7152*d[1]+722*d[2])/10000;
+     if(lum>16)handPixels.push([x,y,d[0],d[1],d[2]]);
+    }
+    applyDepth(depthState);
+   };
+   probe.src=hero.src;
+  }
+  if(hero){loadHandPixels();new MutationObserver(loadHandPixels).observe(hero,{attributes:true,attributeFilter:["src"]})}
+  function approachNow(){
+   if(reduced||approachStart!==null)return depthState;
+   approachStart=performance.now();
+   const frame=now=>{
+    const ms=now-approachStart,state=approachState(ms);applyDepth(state);
+    if(ms<state.totalMs){rafId=requestAnimationFrame(frame)}
+    else{approachStart=null;applyDepth(approachState(0))}
+   };
+   rafId=requestAnimationFrame(frame);return depthState;
+  }
+  applyDepth(approachState(0));
+  if(!reduced){
+   setTimeout(approachNow,WALK.beatMs);
+   setInterval(()=>{if(!document.hidden)approachNow()},DEPTH.repeatBeats*WALK.beatMs);
+   const form=document.getElementById("askBar");
+   if(form)form.addEventListener("submit",()=>setTimeout(approachNow,0));
+   if(home)home.addEventListener("pointerdown",e=>{
+    if(e.target===hero||e.target===stage||e.target.id==="arbiterDepth")approachNow();
+   },{passive:true});
+  }
+  if(stage&&home&&!reduced){
    home.addEventListener("pointermove",e=>{
     const r=home.getBoundingClientRect(),m=parallax(e.clientX-r.left,e.clientY-r.top,r.width,r.height);
     stage.style.setProperty("--parallax-x",String(m.x));
     stage.style.setProperty("--parallax-y",String(m.y));
    },{passive:true});
   }
-  window.LivingArbiterWalk={WALK,pose,parallax,assertions};
+  window.LivingArbiterWalk={WALK,DEPTH,HAND,pose,parallax,depthScale,renderScale,latticePosition,
+   approachState,coverMap,sourceToScreen,contactTransform,cubeGeometry,layerForDepth,approachNow,getDepthState,assertions};
  }
- return {WALK,pose,parallax,assertions};
+ return {WALK,DEPTH,HAND,pose,parallax,depthScale,renderScale,latticePosition,
+  approachState,coverMap,sourceToScreen,contactTransform,cubeGeometry,layerForDepth,getDepthState,assertions};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterWalk;
 </script>

@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 232270,
-    "sha256": "3002d4e334e3b4bf8cc99b27e1393db2f6f0419c148f4834d13c1844b0652ee8"
+    "bytes": 244593,
+    "sha256": "2990236da058ebc5e84d07645aaac5cf091bd592188835705290ee7459b415dc"
   },
   "pointers": [
     {
@@ -137,6 +137,12 @@
       "value": 219,
       "formula": "219 surfaces checked; 196 live; real dead 4 pages + 1 asset outside staged living; staged register shows 40 canonical available",
       "certainty": "MEASURED"
+    },
+    {
+      "name": "arbiterDepth",
+      "value": 48,
+      "formula": "48:1 depth s(z)=(48-z)/48 z=0..47; home z24 s=1/2 render1; contact z0 s=1 render2; far z47 s=1/48 render1/24",
+      "certainty": "COMPUTED"
     }
   ],
   "sums": {
@@ -256,7 +262,7 @@
     "light": "fold light x0.62 y0.30 #fff3d6"
   },
   "cube48": {
-    "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 · Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
+    "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 \u00b7 Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
     "cells": 110592,
     "formula": "48^3",
     "shell": 13256,
@@ -501,7 +507,13 @@
       "pixelReadout"
     ],
     "sectionsBehindScroll": 17,
-    "assertions": "LivingHomeSimple 3/3 model + 6 DOM checks in browser"
+    "assertions": "LivingHomeSimple 3/3 model + 6 DOM checks in browser",
+    "shown": [
+      "arbiter",
+      "response window",
+      "text window"
+    ],
+    "hiddenRest": "chips/options/guide/dims/title/readout/audience/canvas hidden on home; sections behind scroll"
   },
   "arbiterWalk": {
     "cycleMs": 1440,
@@ -547,6 +559,67 @@
       "magenta": "rgb(248,219,237)",
       "light": "#fff3d6"
     },
-    "assertions": "LivingArbiterWalk 6/6 model + 2 DOM checks in browser"
+    "assertions": "LivingArbiterWalk 20/20 model + 3 DOM checks in browser",
+    "depth": {
+      "ratio": "48:1",
+      "positions": 48,
+      "formula": "s(z)=(48-z)/48",
+      "zScreen": 0,
+      "zHome": 24,
+      "zFar": 47,
+      "scaleScreen": 1,
+      "scaleHome": 0.5,
+      "scaleFar": 0.020833333333333332,
+      "renderHome": 1,
+      "renderContact": 2,
+      "renderFar": 0.041666666666666664,
+      "lattice": "3D arbiter at (23.5,23.5,z); 12D vector D1=23.5 D2=23.5 D3=z D4=z rest 0"
+    },
+    "approach": {
+      "sequence": "4 beats approach z24->0, 2 beats press z0, 4 beats retreat z0->24; total 7200ms; repeat 48 beats; ask/pointer triggers",
+      "target": {
+        "x": 0.72,
+        "y": 0.56
+      }
+    },
+    "hand": {
+      "bbox": [
+        931,
+        1214,
+        1079,
+        1431
+      ],
+      "nonblackLumGt16": 26620,
+      "centroid": [
+        1010.5970698722765,
+        1310.365063861758
+      ],
+      "contactPixel": {
+        "x": 1011,
+        "y": 1310,
+        "rgb": [
+          117,
+          101,
+          140
+        ]
+      },
+      "mapping": "object-fit cover exact source->screen; scale about contact pixel; translate contact onto target; landed=target at press"
+    },
+    "pixelCubes": {
+      "pixelsAre": "cubes not squares",
+      "stride": 6,
+      "samples": 751,
+      "geometry": "front/top/right faces; isometric offset (size/2,-size/4)",
+      "colors": "front exact rgb; top rgb*1; right rgb*3/4; left rgb*1/2",
+      "source": "decoded home image hand bbox pixels lum>16 read live in browser"
+    },
+    "zOrderCrossing": {
+      "crossZ": 12,
+      "behind": "stage z-index 0 behind response window 6 while z>12",
+      "front": "stage z-index 7 in front of response window 6 once z<=12; text window 9 stays accessible",
+      "thresholdScale": 0.75,
+      "thresholdRenderScale": 1.5,
+      "occlusion": "stage transparent, hero mix-blend screen so black ground does not cross as rectangle"
+    }
   }
 }
