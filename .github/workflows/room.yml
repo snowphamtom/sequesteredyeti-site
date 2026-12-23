@@ -13,16 +13,15 @@ permissions:
   contents: write
   pages: write
 
-concurrency:
-  group: room
-  cancel-in-progress: true
-
 jobs:
   keep:
     # its own filing publishes too, and that is not news
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && !startsWith(github.event.workflow_run.head_commit.message, 'Room:'))
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    concurrency:          # here and not above, so a run that is skipped does not stop one that is walking
+      group: room
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v7
       - run: npm i --prefix /tmp/pw playwright@1 && /tmp/pw/node_modules/.bin/playwright install --with-deps --only-shell chromium
