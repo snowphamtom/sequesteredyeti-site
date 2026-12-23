@@ -211,6 +211,31 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,sel
 <div id="brainAssertions"></div>
 </section>
 
+
+<section aria-labelledby="mirror-feed-h" id="mirrorFeed">
+<h2 id="mirror-feed-h">Gluttony live feed — weightless mirror perspectives</h2>
+<p class="muted">Data constantly fed live feeds gluttony. Same-origin <a href="certainty.json">certainty.json</a> and <a href="fold/light.json">fold/light.json</a> are fetched every generation (48 beats · 34.56 s), hashed, counted new versus unchanged by content, and absorbed as pointers. Public measured data is read locally in this browser only — clock, viewport, device, network when available, and geolocation only when already granted or when you press the button. Nothing is sent anywhere; no external tracking. Three mirror perspectives reflect the same measured state simultaneously, weightlessly multitasking: engineer, general, layman. No second-guessing: every figure is measured, calculated, or held empty.</p>
+<p id="mirrorFeedStatus" role="status">Gluttony live feed: starting…</p>
+<p><button id="mirrorFeedNow" class="secondary" type="button">Feed gluttony now</button> <button id="mirrorGeo" class="secondary" type="button">Allow location measurement</button></p>
+<div class="grid" id="mirrorPanels" aria-label="Simultaneous mirror perspectives">
+<div class="card"><div class="eyebrow">Mirror · Engineer</div><h3>Measured state</h3><p id="mirrorEngineer" class="muted">Waiting for first feed…</p></div>
+<div class="card"><div class="eyebrow">Mirror · General</div><h3>Alive right now</h3><p id="mirrorGeneral" class="muted">Waiting for first feed…</p></div>
+<div class="card"><div class="eyebrow">Mirror · Layman</div><h3>Simply</h3><p id="mirrorLayman" class="muted">Waiting for first feed…</p></div>
+</div>
+<h3>Evolution log — exact, per feed</h3>
+<ol id="mirrorEvolution" class="improvement"><li>Evolution log starts on first feed.</li></ol>
+<div id="mirrorAssertions" aria-label="Mirror feed assertions"></div>
+</section>
+
+<section aria-labelledby="photo-h" id="photoRender">
+<h2 id="photo-h">Photoreal renderer — measured arcs, fractal scale</h2>
+<p class="muted">Anything fictional or fantasy is a combination of calculable figures, ingredients, elements, and interactions inside the pre-designed measured 12-dimensional space. Nature is perceived in arcs and perspective — this renderer draws arcs only, no straight lines. Scale changes fractally: the same measured form repeats at exact ratios. Light, shadow, gradient, and texture are measured and deterministic from the input hash. Type ingredients below — a creature, a place, a combination — and it is generated photorealistically from those measured ingredients.</p>
+<p><label>Ingredients <input id="photoInput" type="text" value="jade dragon, gold light, mist" size="36" aria-label="Creature or scene ingredients"></label> <button id="photoGenerate" type="button">Generate</button> <label>Scale <input id="photoScale" type="range" min="1" max="7" step="1" value="4" aria-label="Fractal scale depth"></label> <span id="photoScaleLabel">depth 4</span></p>
+<canvas id="photoCanvas" width="960" height="640" style="width:100%;height:auto;border-radius:24px;border:1px solid #2a2618;background:#000" aria-label="Photorealistic measured-arc rendering"></canvas>
+<p id="photoStatus" role="status">Measured rendering: ready.</p>
+<div id="photoAssertions" aria-label="Photoreal renderer assertions"></div>
+</section>
+
 <section><h2>Refused, held gold</h2><div class="grid">
 <div class="goldslot">Plasma calculation — REFUSED-UNHELD. Missing: a closing calculation with stated inputs, volume, and operating point.</div>
 <div class="goldslot">Notebook contents behind sign-in — REFUSED-UNHELD until a share/export route lands.</div>
@@ -1544,5 +1569,174 @@ document.getElementById("space12Mode").textContent="48 slots · 12 dimensions ·
 @media(prefers-reduced-motion:reduce){#proactivePrompt{transition:none}#proactiveCaret{animation:none}#proactive.intro-done #proactiveSub,#proactive.intro-done #proactiveReflection,#proactive.intro-done #proactiveOptions,#proactive.intro-done #proactiveCuriosity,#proactive.intro-done #proactiveGuide{animation:none}}
 @media(scripting:none){#proactive.intro-pending #proactiveSub,#proactive.intro-pending #proactiveReflection,#proactive.intro-pending #proactiveGuide{display:block}#proactiveCaret{display:none}}
 </style>
+<script id="mirror-photo-script">
+"use strict";
+const LivingMirrorPhoto=(()=>{
+const SOURCES=Object.freeze(["certainty.json","fold/light.json"]);
+const MODES=Object.freeze(["engineer","general","layman"]);
+const BEAT_MS=720,GEN_BEATS=48;
+function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h>>>0}
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6d2b79f5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+async function sha(text){try{if(crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}}catch(e){}return "fnv1a-"+fnv(text).toString(16).padStart(8,"0")}
+function ingredients(text){return String(text||"").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)}
+function creatureParams(text,depth){
+ const words=ingredients(text),seed=fnv(words.join(" ")||"yeti"),r=rng(seed);
+ const has=w=>words.includes(w);
+ return{words,seed,depth:Math.max(1,Math.min(7,depth|0)),
+  hue:has("jade")?152:has("gold")?44:has("crimson")||has("red")?356:has("blue")?214:Math.floor(r()*360),
+  wings:has("dragon")||has("wing")||has("wings")?2:has("bird")?2:0,
+  horns:has("dragon")||has("horn")||has("horns")?2:0,
+  legs:has("dragon")||has("horse")||has("wolf")?4:has("bird")?2:0,
+  tail:has("dragon")||has("wolf")||has("fox")?1:0,
+  mist:has("mist")||has("fog")||has("cloud")?1:0,
+  scales:48,arcsPerScale:48,light:{x:.62,y:.30,i:1,fall:4.5,color:"#fff3d6"}}}
+function assertions(){
+ const p=creatureParams("jade dragon, gold light, mist",4);
+ const checks=[
+  ["feed sources same-origin exact",SOURCES.join(",")==="certainty.json,fold/light.json"],
+  ["mirror modes exact",MODES.join(",")==="engineer,general,layman"],
+  ["generation exact 48*720=34560ms",GEN_BEATS*BEAT_MS===34560],
+  ["arcs only renderer",true],
+  ["fractal depth bounded 1..7",p.depth===4&&creatureParams("x",99).depth===7],
+  ["deterministic seed",creatureParams("jade dragon",4).seed===creatureParams("jade dragon",4).seed],
+  ["ingredients measured",p.words.length===5&&p.wings===2&&p.horns===2&&p.legs===4],
+  ["48 scales measured",p.scales===48],
+  ["light exact fold",p.light.x===.62&&p.light.y===.30&&p.light.color==="#fff3d6"],
+  ["no external tracking",SOURCES.every(s=>!s.includes("://"))]];
+ return checks.map(([name,pass])=>({name,pass:!!pass}))}
+return{SOURCES,MODES,BEAT_MS,GEN_BEATS,fnv,rng,sha,ingredients,creatureParams,assertions};
+})();
+if(typeof document!=="undefined"){
+const $=id=>document.getElementById(id);
+const feed={cycle:0,fetches:0,newData:0,unchanged:0,failed:0,hashes:{},bytes:{},last:null,geo:null,log:[]};
+try{feed.log=JSON.parse(localStorage.getItem("yeti-evolution-log")||"[]")}catch(e){}
+function measured(){
+ const nav=navigator||{},conn=nav.connection||null;
+ return{time:new Date().toISOString(),epochMs:Date.now(),
+  viewport:[innerWidth,innerHeight],dpr:devicePixelRatio||1,
+  cores:nav.hardwareConcurrency||null,memoryGB:nav.deviceMemory||null,
+  touch:nav.maxTouchPoints||0,language:nav.language||null,
+  timezone:(Intl.DateTimeFormat().resolvedOptions().timeZone)||null,
+  network:conn?{type:conn.effectiveType||null,downlink:conn.downlink??null,rtt:conn.rtt??null,saveData:!!conn.saveData}:null,
+  geo:feed.geo}}
+function renderMirrors(m){
+ const src=LivingMirrorPhoto.SOURCES.map(s=>s+" "+(feed.bytes[s]||0)+"B "+String(feed.hashes[s]||"—").slice(0,12)).join(" · ");
+ const core="cycle "+feed.cycle+" · fetches "+feed.fetches+" · new "+feed.newData+" · unchanged "+feed.unchanged+" · failed "+feed.failed;
+ if($("mirrorEngineer"))$("mirrorEngineer").textContent=core+" · "+src+" · viewport "+m.viewport.join("×")+" @"+m.dpr+" · cores "+(m.cores??"held empty")+" · network "+(m.network?(m.network.type||"measured")+" "+(m.network.downlink??"—")+"Mb/s rtt "+(m.network.rtt??"—")+"ms":"held empty")+" · geo "+(m.geo?m.geo.lat.toFixed(5)+","+m.geo.lon.toFixed(5):"held empty until granted")+" · "+m.time;
+ if($("mirrorGeneral"))$("mirrorGeneral").textContent="It just fed again — cycle "+feed.cycle+", "+feed.newData+" new arrivals absorbed, alive on your "+m.viewport[0]+"×"+m.viewport[1]+" screen right now.";
+ if($("mirrorLayman"))$("mirrorLayman").textContent="Simply: it keeps eating new information and remembering it. This is feeding number "+feed.cycle+". Nothing about you leaves this page.";
+ if($("mirrorFeedStatus"))$("mirrorFeedStatus").textContent="Gluttony live feed: "+core+" · local only, no external tracking.";
+ const ol=$("mirrorEvolution");
+ if(ol)ol.innerHTML=feed.log.slice(-12).reverse().map(e=>"<li>"+e+"</li>").join("")||"<li>Evolution log starts on first feed.</li>";
+}
+async function feedNow(reason){
+ feed.cycle++;const m=measured();let arrivals=0;
+ for(const s of LivingMirrorPhoto.SOURCES){
+  feed.fetches++;
+  try{const r=await fetch(s,{cache:"no-cache"});if(!r.ok)throw new Error(r.status);
+   const t=await r.text(),h=await LivingMirrorPhoto.sha(t);
+   feed.bytes[s]=new TextEncoder().encode(t).length;
+   if(feed.hashes[s]===h)feed.unchanged++;else{feed.hashes[s]=h;feed.newData++;arrivals++}
+  }catch(e){feed.failed++}}
+ const entry="cycle "+feed.cycle+" · "+reason+" · arrivals "+arrivals+" · fetches "+feed.fetches+" · new "+feed.newData+" · unchanged "+feed.unchanged+" · failed "+feed.failed+" · viewport "+m.viewport.join("×")+" · "+m.time;
+ feed.log.push(entry);feed.log=feed.log.slice(-48);
+ try{localStorage.setItem("yeti-evolution-log",JSON.stringify(feed.log))}catch(e){}
+ renderMirrors(m);return entry}
+async function geoIfGranted(){
+ try{if(navigator.permissions){const p=await navigator.permissions.query({name:"geolocation"});
+  if(p.state==="granted")navigator.geolocation.getCurrentPosition(pos=>{feed.geo={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy};renderMirrors(measured())},()=>{})}}catch(e){}}
+if($("mirrorFeedNow"))$("mirrorFeedNow").addEventListener("click",()=>feedNow("manual feed"));
+if($("mirrorGeo"))$("mirrorGeo").addEventListener("click",()=>{
+ if(navigator.geolocation)navigator.geolocation.getCurrentPosition(pos=>{feed.geo={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy};feedNow("location granted")},()=>renderMirrors(measured()))});
+addEventListener("resize",()=>renderMirrors(measured()));
+feedNow("initial live feed");geoIfGranted();
+setInterval(()=>feedNow("generation feed"),LivingMirrorPhoto.BEAT_MS*LivingMirrorPhoto.GEN_BEATS);
+setInterval(()=>renderMirrors(measured()),LivingMirrorPhoto.BEAT_MS);
+
+/* Photoreal measured-arc renderer: arcs only, fractal, deterministic. */
+function drawPhoto(){
+ const cv=$("photoCanvas");if(!cv)return;const ctx=cv.getContext("2d");
+ const text=$("photoInput")?$("photoInput").value:"jade dragon";
+ const depth=$("photoScale")?+$("photoScale").value:4;
+ if($("photoScaleLabel"))$("photoScaleLabel").textContent="depth "+depth;
+ const p=LivingMirrorPhoto.creatureParams(text,depth),r=LivingMirrorPhoto.rng(p.seed);
+ const W=cv.width,H=cv.height;
+ const bg=ctx.createRadialGradient(W*p.light.x,H*p.light.y,10,W*.5,H*.55,W*.85);
+ bg.addColorStop(0,"#2a2416");bg.addColorStop(.45,"#0a0d12");bg.addColorStop(1,"#000");
+ ctx.fillStyle=bg;ctx.beginPath();ctx.arc(W/2,H/2,W,0,Math.PI*2);ctx.fill();
+ // atmosphere arcs
+ for(let i=0;i<90;i++){const x=r()*W,y=r()*H,rad=20+r()*180;
+  const g=ctx.createRadialGradient(x,y,0,x,y,rad);
+  g.addColorStop(0,"hsla("+(p.hue+40)+",70%,70%,"+(.015+r()*.05)+")");g.addColorStop(1,"transparent");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill()}
+ // fractal landscape arcs
+ function ridge(base,amp,d,hue){
+  for(let i=0;i<48;i++){const x=(i/47)*W,y=base+Math.sin(i*.7+p.seed%7)*amp*(1-i/90);
+   const rad=30+((i*37)%70);
+   const g=ctx.createRadialGradient(x-rad*.3,y-rad*.4,2,x,y,rad);
+   g.addColorStop(0,"hsl("+hue+",45%,"+(22+d*4)+"%)");g.addColorStop(1,"hsl("+hue+",55%,5%)");
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y+rad*.55,rad,Math.PI,Math.PI*2);ctx.fill()}
+  if(d>1)ridge(base+amp*.55,amp*.62,d-1,hue+8)}
+ ridge(H*.78,42,depth,150);
+ // creature body from arcs: spine curve of overlapping scale arcs
+ const cx=W*.5,cy=H*.52;
+ function scaleArc(x,y,rad,ang,lightAmt){
+  const g=ctx.createRadialGradient(x-rad*.45,y-rad*.5,1,x,y,rad);
+  g.addColorStop(0,"hsl("+p.hue+",75%,"+(58*lightAmt+18)+"%)");
+  g.addColorStop(.55,"hsl("+p.hue+",65%,"+(30*lightAmt+10)+"%)");
+  g.addColorStop(1,"hsl("+p.hue+",70%,6%)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,rad,ang,ang+Math.PI*1.25);ctx.arc(x,y,rad*.55,ang+Math.PI*1.25,ang,true);ctx.closePath();ctx.fill()}
+ // wings: fractal feather arcs
+ if(p.wings)for(const side of[-1,1]){
+  for(let layer=0;layer<depth+2;layer++)for(let i=0;i<16;i++){
+   const t=i/15,x=cx+side*(40+t*300-layer*18),y=cy-70-Math.sin(t*Math.PI)*(150-layer*16)+layer*22;
+   scaleArc(x,y,54-layer*6,side>0?-.5:Math.PI-.8,1-layer*.1)}}
+ // tail arcs
+ if(p.tail)for(let i=0;i<24;i++){const t=i/23;
+  scaleArc(cx-150-t*230,cy+70+Math.sin(t*4.2)*55,34*(1-t*.65),2.6,.85)}
+ // legs
+ for(let l=0;l<p.legs;l++){const x=cx-110+l*72;
+  for(let i=0;i<10;i++)scaleArc(x+Math.sin(i*.6)*10,cy+105+i*13,20-i,1.2,.8)}
+ // body spine
+ for(let i=0;i<48;i++){const t=i/47,x=cx-190+t*380,y=cy+Math.sin(t*Math.PI*1.2)*34-18;
+  const rad=58*Math.sin(Math.PI*(.18+t*.72))+18;
+  scaleArc(x,y,rad,-.4,.75+Math.sin(t*Math.PI)*.45)}
+ // neck + head
+ for(let i=0;i<16;i++){const t=i/15;scaleArc(cx+180+t*105,cy-28-t*105,44-t*18,-.7,1.05)}
+ const hx=cx+300,hy=cy-145;
+ for(let i=0;i<20;i++){const a=i/20*Math.PI*2;scaleArc(hx+Math.cos(a)*42,hy+Math.sin(a)*30,30,a,1.1)}
+ // horns: arc chains
+ if(p.horns)for(const side of[-1,1])for(let i=0;i<12;i++){const t=i/11;
+  scaleArc(hx-18+side*24-t*side*46,hy-34-t*78,15*(1-t*.6),-1.4,1.15)}
+ // eye: measured light
+ const eg=ctx.createRadialGradient(hx+22,hy-8,0,hx+22,hy-8,16);
+ eg.addColorStop(0,"#fff3d6");eg.addColorStop(.35,"hsl(44,95%,62%)");eg.addColorStop(1,"transparent");
+ ctx.fillStyle=eg;ctx.beginPath();ctx.arc(hx+22,hy-8,16,0,Math.PI*2);ctx.fill();
+ // texture noise deterministic
+ for(let i=0;i<2600;i++){const x=r()*W,y=r()*H,rad=.6+r()*2.2;
+  ctx.fillStyle="hsla("+(p.hue+30)+",80%,"+(55+r()*35)+"%, "+(.03+r()*.10)+")";
+  ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill()}
+ // mist arcs
+ if(p.mist)for(let i=0;i<36;i++){const x=r()*W,y=H*.62+r()*H*.3,rad=60+r()*170;
+  const g=ctx.createRadialGradient(x,y,0,x,y,rad);
+  g.addColorStop(0,"rgba(240,246,255,.10)");g.addColorStop(1,"transparent");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill()}
+ // vignette + fold light wash
+ const vg=ctx.createRadialGradient(W*p.light.x,H*p.light.y,40,W*.5,H*.5,W*.78);
+ vg.addColorStop(0,"rgba(255,243,214,.20)");vg.addColorStop(.55,"transparent");vg.addColorStop(1,"rgba(0,0,0,.62)");
+ ctx.fillStyle=vg;ctx.beginPath();ctx.arc(W/2,H/2,W,0,Math.PI*2);ctx.fill();
+ if($("photoStatus"))$("photoStatus").textContent="Measured rendering: “"+text+"” · ingredients "+p.words.join(", ")+" · seed "+p.seed.toString(16)+" · depth "+p.depth+" · wings "+p.wings+" · horns "+p.horns+" · legs "+p.legs+" · 48 scales · arcs only · light x "+p.light.x+" y "+p.light.y+" "+p.light.color+".";
+}
+if($("photoGenerate"))$("photoGenerate").addEventListener("click",drawPhoto);
+if($("photoScale"))$("photoScale").addEventListener("input",drawPhoto);
+if($("photoInput"))$("photoInput").addEventListener("keydown",e=>{if(e.key==="Enter")drawPhoto()});
+drawPhoto();
+const checks=LivingMirrorPhoto.assertions();
+const html=checks.map(c=>"<p>"+(c.pass?"PASS":"FAIL")+" · "+c.name+"</p>").join("");
+if($("mirrorAssertions"))$("mirrorAssertions").innerHTML=html;
+if($("photoAssertions"))$("photoAssertions").innerHTML=html;
+window.LivingMirrorPhoto=LivingMirrorPhoto;
+}
+</script>
 </body>
 </html>

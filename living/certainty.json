@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 137547,
-    "sha256": "f2eb09cc66ad79ff2bec4c758ee74a711a30fec8d9f30e3da983740410b376c7"
+    "bytes": 152757,
+    "sha256": "8cb33fb47155843100248bdb969812a01088c1e5a1aa11338f94769d9f7ef659"
   },
   "pointers": [
     {
@@ -170,5 +170,33 @@
     ],
     "space": "pre-designed 12 dimensions and 48 exact slots; escort reveals fixed layers 0-4",
     "answerEngine": "any input maps to held certainty, calculated reorganization, or measured input hash/counts; every mark measured or calculated"
+  },
+  "mirrorFeed": {
+    "sources": [
+      "certainty.json",
+      "fold/light.json"
+    ],
+    "cadence": "every generation 48 beats / 34.56 s",
+    "publicMeasured": [
+      "clock",
+      "viewport",
+      "device",
+      "network if available",
+      "geolocation only if granted"
+    ],
+    "tracking": "none; local only",
+    "mirrors": [
+      "engineer",
+      "general",
+      "layman"
+    ],
+    "evolutionLog": "exact per feed, localStorage capped 48"
+  },
+  "photoreal": {
+    "renderer": "canvas arcs only, no straight lines",
+    "fractal": "depth 1..7 exact scale repetition",
+    "deterministic": "input hash seed",
+    "ingredients": "creature/scene generated from measured ingredients",
+    "light": "fold light x0.62 y0.30 #fff3d6"
   }
 }
