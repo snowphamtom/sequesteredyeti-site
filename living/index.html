@@ -159,6 +159,13 @@ main{margin-top:0}
  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));mix-blend-mode:screen}
 @media(prefers-reduced-motion:reduce){#arbiterStage{transition:none}}
 </style>
+<style id="arbiter-horizon-style">
+/* Cube 48 Horizon sync: gyroscopic optical perspective, life-size hologram.
+   1 pixel = 1 cubic foot. No visible data added. */
+#arbiterStage{--gyro-yaw:0deg;--gyro-pitch:0deg;--holo-scale:1;--holo-x:0px;--holo-y:0px}
+#arbiterDepth{transform:translate(var(--holo-x),var(--holo-y)) rotateY(var(--gyro-yaw)) rotateX(var(--gyro-pitch)) scale(var(--holo-scale));transform-style:preserve-3d;transition:transform 120ms linear}
+@media(prefers-reduced-motion:reduce){#arbiterDepth{transition:none}}
+</style>
 </head><body>
 <section id="space12" aria-label="Arbiter home screen">
 <div id="arbiterStage"><div id="arbiterFloor" aria-hidden="true"></div>
@@ -1447,4 +1454,88 @@ function assertions(){const roles=typeof document==="undefined"?PRUNED.visible:[
  ["cells exact",PRUNED.cells===48*48*48],["ratio exact",PRUNED.ratio==="1:48"],["panels shown zero",PRUNED.panelsShown===0]]}
 if(typeof window!=="undefined")window.LivingArbiterPruned={PRUNED,assertions};
 return{PRUNED,assertions};})();
+</script>
+
+<script id="arbiter-horizon-script">
+"use strict";
+const LivingArbiterHorizon=(()=>{/* Cube 48 Horizon gyroscopic optical perspective sync.
+ Horizon camera model copied in substance from Cube_48___Horizon.html:
+ W3C deviceorientation R=Rz(alpha)Rx(beta)Ry(gamma), screen-turn corrected,
+ camera right/up/forward. Permission requested only on first typed prompt
+ (no touch response on arbiter). 1 pixel = 1 cubic foot exactly:
+ cube edge 1 ft, face 1 sq ft, volume 1 cu ft; 48^3=110,592 cu ft.
+ Life-size hologram: height 6 pixels = 6 ft, width 6*1179/2556 ft,
+ standing distance derived from depth z: distFt=4+z/4 (z0=4ft press,
+ z24=10ft rest, z47=15.75ft). Optical projection focal=min(W,H) px
+ (48 cells, lynchpin FOV 53.130102deg): heightPx=focal*6/distFt.
+ Screen-center origin, line of sight Z, 1:48 far:near preserved. */
+const N=48,CELLS=N*N*N,PIXEL_CUBIC_FEET=1,EDGE_FT=1,FACE_SQFT=1,
+EXTENT_FT=48,PLANE_SQFT=48*48,VOLUME_CUFT=CELLS,
+HEIGHT_PX_CELLS=6,HEIGHT_FT=6,WIDTH_FT=6*1179/2556,
+LYNCHPIN_DEG=Math.atan2(4,3)*180/Math.PI;
+const distFt=z=>4+Math.max(0,Math.min(47,z))/4;
+const focalPx=(W,H)=>Math.min(W,H);
+const heightPx=(W,H,z)=>focalPx(W,H)*HEIGHT_FT/distFt(z);
+const angularDeg=z=>2*Math.atan((HEIGHT_FT/2)/distFt(z))*180/Math.PI;
+const scale48=z=>(48-Math.max(0,Math.min(47,z)))/48;
+/* Horizon devCam exact */
+const devCam=(a,b,g,so)=>{const d=Math.PI/180,ca=Math.cos(a*d),sa=Math.sin(a*d),cb=Math.cos(b*d),sb=Math.sin(b*d),cg=Math.cos(g*d),sg=Math.sin(g*d),co=Math.cos(so*d),si=Math.sin(so*d);
+ const M=[ca*cg-sa*sb*sg,-sa*cb,ca*sg+sa*sb*cg,sa*cg+ca*sb*sg,ca*cb,sa*sg-ca*sb*cg,-cb*sg,sb,cb*cg];
+ const ap=v=>{const e=[M[0]*v[0]+M[1]*v[1]+M[2]*v[2],M[3]*v[0]+M[4]*v[1]+M[5]*v[2],M[6]*v[0]+M[7]*v[1]+M[8]*v[2]];return[-e[0],e[2],e[1]];};
+ return[ap([co,-si,0]),ap([si,co,0]),ap([0,0,-1])];};
+const yawPitch=f=>({yaw:Math.atan2(-f[0],f[2]),pitch:Math.asin(Math.max(-1,Math.min(1,f[1])))});
+let base=null,current=null,gyroOn=false;
+function view(a,b,g,so,W,H,z){const[r,u,f]=devCam(a,b,g,so),yp=yawPitch(f);
+ if(!base)base=yp;let dy=yp.yaw-base.yaw;while(dy>Math.PI)dy-=2*Math.PI;while(dy<-Math.PI)dy+=2*Math.PI;
+ const dp=yp.pitch-base.pitch,focal=focalPx(W,H);
+ /* optical parallax: hologram shifts opposite head turn, exact tangent */
+ return{r,u,f,yaw:yp.yaw,pitch:yp.pitch,dyaw:dy,dpitch:dp,
+  xPx:-Math.tan(dy)*focal,yPx:Math.tan(dp)*focal,
+  rotYDeg:-dy*180/Math.PI,rotXDeg:dp*180/Math.PI,
+  heightPx:heightPx(W,H,z),distFt:distFt(z),angularDeg:angularDeg(z),
+  holoScale:heightPx(W,H,z)/(0.82*H)};}
+function apply(v){current=v;if(typeof document==="undefined")return v;
+ const st=document.getElementById("arbiterStage");if(!st)return v;
+ const clamp=(x,m)=>Math.max(-m,Math.min(m,x));
+ st.style.setProperty("--gyro-yaw",clamp(v.rotYDeg,24)+"deg");
+ st.style.setProperty("--gyro-pitch",clamp(v.rotXDeg,18)+"deg");
+ st.style.setProperty("--holo-x",clamp(v.xPx,120)+"px");
+ st.style.setProperty("--holo-y",clamp(v.yPx,90)+"px");
+ st.style.setProperty("--holo-scale",String(Math.max(.35,Math.min(1.6,v.holoScale))));
+ st.dataset.horizon="cube48";st.dataset.pixelCubicFeet="1";
+ st.dataset.holoHeightFt="6";st.dataset.holoDistFt=String(v.distFt);
+ st.dataset.holoHeightPx=String(v.heightPx);st.dataset.gyro=gyroOn?"on":"ready";
+ return v;}
+function idle(){const W=typeof innerWidth!=="undefined"?innerWidth:390,H=typeof innerHeight!=="undefined"?innerHeight:844;
+ const walk=typeof window!=="undefined"&&window.LivingArbiterWalk&&window.LivingArbiterWalk.getDepthState();
+ const z=walk&&typeof walk.z==="number"?walk.z:24;
+ return apply(view(0,90,0,0,W,H,z));}
+if(typeof window!=="undefined"&&typeof document!=="undefined"){idle();
+ addEventListener("deviceorientation",e=>{if(e.alpha==null)return;gyroOn=true;
+  const so=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+  const walk=window.LivingArbiterWalk&&window.LivingArbiterWalk.getDepthState();
+  apply(view(e.alpha,e.beta||0,e.gamma||0,so,innerWidth,innerHeight,walk?walk.z:24));},{passive:true});
+ /* iOS permission: only from typed prompt submit, never arbiter touch */
+ document.addEventListener("submit",async()=>{try{
+  if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission)
+   gyroOn=(await DeviceOrientationEvent.requestPermission())==="granted";}catch(_){}},{passive:true});
+ setInterval(()=>{if(!document.hidden&&!gyroOn)idle()},720);}
+function assertions(){const v0=view(0,90,0,0,390,844,24),v1=view(10,90,0,0,390,844,24);
+ const n=x=>Math.hypot(...x);
+ return[["1 pixel 1 cubic foot",PIXEL_CUBIC_FEET===1&&EDGE_FT**3===1],
+ ["volume 110592 cu ft",VOLUME_CUFT===110592&&PLANE_SQFT===2304&&EXTENT_FT===48],
+ ["life size 6ft",HEIGHT_FT===6&&Math.abs(WIDTH_FT-2.767605633802817)<1e-12],
+ ["dist z exact",distFt(0)===4&&distFt(24)===10&&distFt(47)===15.75],
+ ["optical height exact",Math.abs(heightPx(390,844,24)-234)<1e-9&&Math.abs(heightPx(390,844,0)-585)<1e-9],
+ ["angular size",Math.abs(angularDeg(24)-33.39848846798724)<1e-9],
+ ["1:48 preserved",scale48(0)===1&&scale48(47)===1/48],
+ ["horizon cam orthonormal",[v0.r,v0.u,v0.f].every(x=>Math.abs(n(x)-1)<1e-12)],
+ ["gyro turn shifts opposite",v1.xPx!==0&&Math.sign(v1.xPx)===-Math.sign(v1.dyaw)],
+ ["lynchpin fov",Math.abs(LYNCHPIN_DEG-53.13010235415598)<1e-12],
+ ["cells exact",CELLS===48*48*48],
+ ["deterministic",JSON.stringify(view(0,90,0,0,390,844,24))===JSON.stringify(v0)]];}
+const api={N,CELLS,PIXEL_CUBIC_FEET,EDGE_FT,FACE_SQFT,EXTENT_FT,PLANE_SQFT,VOLUME_CUFT,HEIGHT_FT,WIDTH_FT,LYNCHPIN_DEG,distFt,focalPx,heightPx,angularDeg,scale48,devCam,yawPitch,view,apply,idle,assertions,getState:()=>current};
+if(typeof window!=="undefined")window.LivingArbiterHorizon=api;
+return api;})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterHorizon;
 </script>
