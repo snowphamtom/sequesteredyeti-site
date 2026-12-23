@@ -213,6 +213,10 @@ main{margin-top:0}
 #arbiterMaterialsLight{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.48}
 @media(prefers-reduced-motion:reduce){#arbiterMaterialsLight{opacity:.28}}
 </style>
+<style id="arbiter-afterimage-manifold-style">
+#arbiterAfterimageManifold{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.5}
+@media(prefers-reduced-motion:reduce){#arbiterAfterimageManifold{opacity:.3}}
+</style>
 </head><body>
 <section id="space12" aria-label="Arbiter home screen">
 <div id="arbiterStage"><div id="arbiterFloor" aria-hidden="true"></div>
@@ -225,6 +229,7 @@ main{margin-top:0}
 <canvas id="arbiterColorPlacement" aria-hidden="true"></canvas>
 <canvas id="arbiterFieldVision" aria-hidden="true"></canvas>
 <canvas id="arbiterMaterialsLight" aria-hidden="true"></canvas>
+<canvas id="arbiterAfterimageManifold" aria-hidden="true"></canvas>
 <div id="arbiterDepth"><div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe arbiter in cyan and magenta light" draggable="false" width="1179" height="2556" fetchpriority="high" decoding="async"></div></div>
 </div>
 <div id="proactive" data-home-role="response-window" class="intro-waiting" aria-live="polite" aria-label="Arbiter response">
@@ -270,6 +275,7 @@ function revealLevelFor(interactionCount,introduced){
  return Math.max(0,Math.min(4,(introduced?1:0)+Math.max(0,interactionCount|0)));
 }
 const TOPICS=[
+{"id": "afterimage-parity-manifold-5", "keys": ["afterimage", "afterimage illusion", "48 masks", "17 second stare", "parity matrix", "parity check", "h7 baseline", "h14 extended", "alias elimination", "creative masterpiece", "gold seams", "tunnel lattice", "gold tunnel", "manifold v3", "hybridized manifold", "spin(8) triality", "fano plane", "beta3 sign flip", "five images"], "figure": "5 images · 48 masks", "value": 5, "parts": [["bytes", 2691143], ["pixels", 5871778], ["unique colors summed", 825672], ["occupancy48 summed", 9815]], "formula": "5 files · 5 distinct SHA-256 · 2,691,143 bytes · 5,871,778 pixels · H7 7x48=336 bits · H14 14x48=672 bits · C(48,2)=1,128=944+124+60", "route": "Absorbed exact 2026-12-22: afterimage illusion 1120x2272, 1,475,391 B, SHA 0f3d70a0, 530,293 unique colors, occupancy48 2295; parity heatmap 1179x755, 220,534 B, SHA 6b896fb6, 24,248 colors, occupancy48 1782; creative masterpiece 1179x663, 237,703 B, SHA f6d4769f, 77,787 colors, occupancy48 1324; gold tunnel lattice 1179x786, 407,062 B, SHA e7dc8829, 116,654 colors, occupancy48 2285; hybridized manifold v3 1179x618, 350,453 B, SHA 0588449f, 76,690 colors, occupancy48 2129. Image-carried claims REPORTED, not upgraded: 48 masks, 17-second stare, ghost #00FF88; H7 7x48 and H14 14x48 with m1=3 to m48=97 and 100% alias elimination label; masterpiece 48 nodes, 1,128 pairs=944 doors+124 alias+60 never, 7,140 merges, 17 gold seams; manifold 240 E8 roots, Spin(8) triality, Fano 7 points, beta3 sign flip at 48, Sidon 69,184. Forms redrawn behind the arbiter in five acts on the 48-beat cycle; source images measured, not embedded.", "general": "Five measured images become five living acts behind her: afterimage masks, parity matrices, the masterpiece web, the gold tunnel, and the manifold.", "layman": "Stare, parity, web, tunnel, manifold — five pictures measured pixel by pixel and rebuilt as light around her."},
 {"id": "human-eye-environment", "keys": ["human eye", "eye measurements", "eye calculations", "exact eye", "retinal image", "visual field", "pupil", "fovea", "eye environment"], "figure": "10.2 mm retinal image", "value": 10.2, "parts": [["arbiter height ft", 6], ["distance ft", 10], ["room cu ft", 1000], ["retinal image mm", 10.2]], "formula": "retinal height = nodal distance 17 mm (STANDARD schematic) x 6 ft / 10 ft = 10.2 mm; angular size atan(6/10)=30.963756532073521 deg; far 1:48 retinal 0.2125 mm", "route": "HELD environment exact: 10 ft cube room = 1,000 cu ft, floor 100 sq ft, surface 600 sq ft, observer and arbiter both exactly 6 ft standing on floor y=0, feet (0,0,0) and (0,0,10), heads (0,6,0) and (0,6,10), mirror plane z=5, head-to-head line of sight horizontal at y=6, separation exactly 10 ft. STANDARD schematic eye (population model, not Taylor's or his son's measured eye \u2014 individual eye measurements REFUSED-UNHELD): eyeball diameter 24 mm, nodal-to-retina 17 mm, total power 1000/17=58.823529411764706 D, cornea diameter 11.7 mm area 107.51315458747668 sq mm, fovea 1.5 mm subtending 5.052233823239111 deg, pupil diameters 2/4/8 mm areas pi/4pi/16pi sq mm (16:1 light-area range), retinal scale 0.29670597283903605 mm per degree, 1 arcmin at 10 ft = 0.886627285020723 mm. Calculated in this environment: arbiter angular height 30.963756532073521 deg, retinal image 10.2 mm, at far 1:48 scale 0.2125 mm. Standard values are labeled STANDARD; only the room, heights, distance and sight line are HELD exact.", "general": "In the exact 10-foot room she stands 6 feet tall, 10 feet away, eye level with you. A standard schematic eye forms a 10.2 mm image of her on the retina.", "layman": "She is exactly your height, ten feet away, looking straight at you. Your eye shrinks that six-foot figure to a picture about ten millimeters tall at the back of your eye."},
 {"id":"materials-light-elements","keys":["materials","material thickness","walls glass","glass floor","floor thickness","wall thickness","glass thickness","light interaction","periodic elements","materials walls"],"figure":"118 · 600 sq ft","value":118,"parts":[["walls",4],["floor sq ft",100],["room surface sq ft",600],["elements",118],["sum Z",7021]],"formula":"room 10 ft cube: floor 100 sq ft · 4 walls 400 sq ft · ceiling 100 sq ft · surface 600 sq ft · volume 1,000 cu ft · slab volume=area x thickness · shell(t)=1,000-(10-2t)^3 · environment shell(1)=13,256 cu ft · periods 2+8+8+18+18+32+32=118 · sum Z=7,021","route":"HELD exact: observational room surfaces floor 100, walls 400, ceiling 100, total 600 sq ft, volume 1,000 cu ft; 48 ft environment face 2,304 sq ft, surface 13,824 sq ft, volume 110,592 cu ft, one-cell shell 13,256 cu ft and interior 97,336 cu ft. Thickness is calculated as a variable: floor slab 100t cu ft in the room and 2,304t cu ft in the environment; room shell 1,000-(10-2t)^3, at t=1 exactly 488 cu ft. Glass boundary in the model is the z=5 mirror plane, area 100 sq ft, panels shown 0. Light held: fold light x0.62 y0.30 intensity1.00 fall4.5 color rgb(255,243,214), phone screen constant frontal light; measured private RGB aggregates videoA [116.50435542191246,103.70223605490608,100.66423323840927], piano [133.90457392738315,120.57032826524296,104.48703303930671], photos [107.84818181965426,101.01272579570303,78.71773856693999]; color=integral illuminant x reflectance x sensor. Periodic held: 118 elements, periods 2,8,8,18,18,32,32, sum Z 7,021, m48=Bk 97, Au/Ag Z ratio 79/47=1.6808510638 and mass ratio 196.97/107.87=1.8259942523. REFUSED-UNHELD: actual zoo blueprint dimensions; wall, glass, and floor material composition; actual wall, glass, and floor thickness; glass refractive index and transmittance; illuminant spectrum and lux; surface reflectance spectra; assignment of specific periodic elements to those zoo materials. Fresnel ((n1-n2)/(n1+n2))^2, Snell n1 sin(theta1)=n2 sin(theta2), and Beer-Lambert I=I0 exp(-alpha t) are carried symbolically only, with n, alpha, and actual t unheld.","general":"Every held surface, thickness relation, light measurement, and periodic-element count is exact; actual zoo material composition and thickness remain refused-unheld, never invented.","layman":"The room surfaces and element counts add up exactly. Light color is measured. But nobody measured what the real walls, glass, and floor are made of or how thick they are, so she does not invent that."},
 {"id":"field-vision-line-sight","keys":["field of vision","field vision","line of sight","calculated field","your measurements","his measurements","observer measurements","subject measurements","sight angles","vision angles"],"figure":"53.130102°","value":53.13010235415598,"parts":[["observer height ft",6],["arbiter height ft",6],["distance ft",10],["video frames",1274],["photos",6]],"formula":"focal=min(W,H) · FOVx=2atan(W/(2focal)) · FOVy=2atan(H/(2focal)) · video 720x1280 FOV 53.13010235415598° x 83.2670786731404°, diagonal 91.12691854677234°, solid angle 1.2066688371683774 sr · photos 1179x1571 FOV 53.13010235415598° x 67.34648443849083°, diagonal 79.58819686106294°, solid angle 1.002296467737242 sr · origin screen center · line of sight +Z","route":"Your measurements: observer and arbiter both exactly 6 ft, feet on y=0, heads y=6, 10 ft apart in the 1,000 cu ft room, mirror plane z=5, head-to-head sight angle 0°, feet angle -30.96375653207352°, vertical angular size 30.96375653207352°, width angular size 18.102465439045194°. His measurements, private aggregates only: video A 556 frames, motion centroid [0.48744775691045233, 0.4557849043384403], sight angles [-0.7191527844219658°, -4.494471222903897°] from center (right, down positive); piano 718 frames, centroid [0.5141723897742408, 0.5327201248086929], sight angles [0.8119637598211481°, 3.329093103638677°]; six photos 11,113,254 pixels. Calculated field of vision uses the house focal convention focal=min(W,H); physical lens focal length is unheld in the files and is not invented. Arbiter frame 1179x2556 field 53.13010235415598° x 94.6147459939244°, diagonal 100.09345502230822°, solid angle 1.3397189949647808 sr.","general":"Your 6 ft mirror perspective and his measured motion centroids are placed in one exact field of vision, with the line of sight through screen center.","layman":"You and she are the same height, looking straight at each other. His movement sits slightly left and above center in one video, and slightly right and below center in the piano video. The center of the screen is the exact line of sight."},
@@ -2592,4 +2598,71 @@ if(typeof window!=="undefined"&&typeof document!=="undefined")apply();
 const api={MODEL,angularHeightDeg,retinalImageMm,powerDiopters,pupilAreaMm2,compose,apply,assertions,getState:()=>current};
 if(typeof window!=="undefined")window.LivingHumanEyeEnvironment=api;return api;})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingHumanEyeEnvironment;
+</script>
+
+<script id="arbiter-afterimage-manifold-script">
+const LivingAfterimageParityManifold=(()=>{/* Five uploads measured exact; image-carried claims REPORTED. */
+const MODEL={"images":[
+{"name":"afterimage-illusion","bytes":1475391,"sha256":"0f3d70a06658c835779ae560cd3265ceeead8f0e2efe6be9fc193156dee3f6e0","width":1120,"height":2272,"pixels":2544640,"uniqueColors":530293,"meanRGB":[45.490041027414485,41.27146158199195,56.251219425930586],"lumaMean":43.249870088421154,"dominant":[0,0,0],"dominantCount":28617,"brightest":[255,255,255],"occupancy48":2295},
+{"name":"parity-heatmap","bytes":220534,"sha256":"6b896fb6f0a3df068ebc418dc18667387c55711e766117aa98523d7767fd7e88","width":1179,"height":755,"pixels":890145,"uniqueColors":24248,"meanRGB":[84.92889473063377,82.97944604530723,63.74526060360952],"lumaMean":82.00519064691707,"dominant":[19,16,23],"dominantCount":196569,"brightest":[255,255,255],"occupancy48":1782},
+{"name":"creative-masterpiece","bytes":237703,"sha256":"f6d4769fb2e0ad9a7c0ff8dd57bb323b170306797ae4805ee648d2099a29fae5","width":1179,"height":663,"pixels":781677,"uniqueColors":77787,"meanRGB":[45.1282511830334,55.02445895171535,41.82644749685612],"lumaMean":51.96762875305273,"dominant":[0,0,0],"dominantCount":353296,"brightest":[244,232,150],"occupancy48":1324},
+{"name":"gold-tunnel-lattice","bytes":407062,"sha256":"e7dc88292d35aca09b0faee0434807bcfe2b45744d39ac64aa22fd83f6aa68ec","width":1179,"height":786,"pixels":926694,"uniqueColors":116654,"meanRGB":[44.58064905999176,51.96827647529821,69.90160613967501],"lumaMean":51.69245328857206,"dominant":[0,0,2],"dominantCount":987,"brightest":[255,255,253],"occupancy48":2285},
+{"name":"hybridized-manifold-v3","bytes":350453,"sha256":"0588449f445b82cb43a8bcf3efecbab2a7b6d3611e894db2c1864eb3e7b8ef64","width":1179,"height":618,"pixels":728622,"uniqueColors":76690,"meanRGB":[15.773767467905168,23.278767316935255,39.99595537878351],"lumaMean":22.8901853270969,"dominant":[1,7,19],"dominantCount":12504,"brightest":[255,255,255],"occupancy48":2129}],
+"totals":{"files":5,"distinctSha256":5,"bytes":2691143,"pixels":5871778,"uniqueColorsSummed":825672,"occupancy48Summed":9815,"occupancyCellsEach":2304},
+"reported":{"afterimage":{"masks":48,"stareSeconds":17,"ghostHex":"#00FF88","cyanHex":"#00FFD0","magentaHex":"#00A0","goldHex":"#EFD000"},
+"parity":{"h7":[7,48],"h7Bits":336,"h14":[14,48],"h14Bits":672,"maskFirst":3,"maskLast":97,"aliasEliminationLabel":"100%"},
+"masterpiece":{"nodes":48,"pairs":1128,"doors":944,"alias":124,"never":60,"merges":7140,"goldSeams":17},
+"manifold":{"e8Roots":240,"fanoPoints":7,"betaSignFlipAt":48,"sidon":69184,"labelsCounted":2146159772}},
+"acts":["afterimage","parity","masterpiece","tunnel","manifold"],"beatMs":720,"beats":48,"origin":"screen-center","lineOfSight":"+Z","depthFarNear":"1:48","panelsShown":0};
+const sum=k=>MODEL.images.reduce((a,x)=>a+x[k],0);
+const actForBeat=b=>Math.min(4,Math.floor((((b|0)%48)+48)%48*5/48));
+const maskAt=i=>3+2*i;
+function compose(beat,W,H){const b=(((beat|0)%48)+48)%48;return Object.freeze({beat:b,act:actForBeat(b),actName:MODEL.acts[actForBeat(b)],width:Number(W)||390,height:Number(H)||844,originPx:Object.freeze([(Number(W)||390)/2,(Number(H)||844)/2]),totals:MODEL.totals,reported:MODEL.reported,images:MODEL.images})}
+function assertions(){return[
+["five distinct hashes",MODEL.images.length===5&&new Set(MODEL.images.map(x=>x.sha256)).size===5],
+["bytes exact",sum("bytes")===2691143&&MODEL.totals.bytes===2691143],
+["pixels exact",sum("pixels")===5871778&&MODEL.images.every(x=>x.width*x.height===x.pixels)],
+["colors occupancy exact",sum("uniqueColors")===825672&&sum("occupancy48")===9815],
+["occupancy bounded",MODEL.images.every(x=>x.occupancy48>=0&&x.occupancy48<=2304)],
+["afterimage reported",MODEL.reported.afterimage.masks===48&&MODEL.reported.afterimage.stareSeconds===17],
+["parity dimensions",7*48===336&&14*48===672&&maskAt(0)===3&&maskAt(47)===97],
+["masterpiece pairs close",944+124+60===1128&&48*47/2===1128&&MODEL.reported.masterpiece.merges===7140],
+["manifold reported",MODEL.reported.manifold.e8Roots===240&&MODEL.reported.manifold.fanoPoints===7&&MODEL.reported.manifold.betaSignFlipAt===48],
+["five acts cycle",MODEL.acts.length===5&&actForBeat(0)===0&&actForBeat(47)===4],
+["origin depth panels",MODEL.origin==="screen-center"&&MODEL.depthFarNear==="1:48"&&MODEL.panelsShown===0],
+["deterministic",JSON.stringify(compose(47,390,844))===JSON.stringify(compose(47,390,844))]]}
+let beat=0,current=compose(0,390,844);
+function apply(nextBeat){beat=nextBeat==null?beat:nextBeat;current=compose(beat,typeof innerWidth!=="undefined"?innerWidth:390,typeof innerHeight!=="undefined"?innerHeight:844);
+ if(typeof document==="undefined")return current;
+ const stage=document.getElementById("arbiterStage"),canvas=document.getElementById("arbiterAfterimageManifold");
+ if(stage){stage.dataset.afterimageImages="5";stage.dataset.afterimageAct=current.actName;stage.dataset.afterimageBytes="2691143"}
+ if(canvas&&stage){const r=stage.getBoundingClientRect(),W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));
+  if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H;
+  const ctx=canvas.getContext("2d"),cx=W/2,cy=H/2,f=Math.min(W,H);ctx.clearRect(0,0,W,H);ctx.lineWidth=1;
+  const cols=["rgba(0,255,208,.55)","rgba(255,0,160,.5)","rgba(239,208,0,.55)","rgba(115,224,231,.5)","rgba(248,219,237,.5)"];
+  if(current.act===0){for(let i=0;i<48;i++){const a=i*Math.PI/24+current.beat*Math.PI/96,rad=f*.42,x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad*.82;
+   ctx.beginPath();ctx.arc(x,y,f*.045,a,a+Math.PI*1.4);ctx.strokeStyle=cols[i%5];ctx.stroke();
+   ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.strokeStyle="rgba(255,243,214,.12)";ctx.stroke()}}
+  else if(current.act===1){const cw=f*.018,ch=f*.018,x0=cx-24*cw,y0=cy-7*ch;
+   for(let row=0;row<14;row++)for(let col=0;col<48;col++){const bit=(maskAt(col)>>(row%7))&1;
+    if(bit){ctx.fillStyle=row<7?"rgba(255,243,214,.5)":"rgba(115,224,231,.45)";ctx.fillRect(x0+col*cw,y0+row*ch,cw-1,ch-1)}}}
+  else if(current.act===2){const pts=[];for(let i=0;i<48;i++){const a=i*Math.PI/24;pts.push([cx+Math.cos(a)*f*.46,cy+Math.sin(a)*f*.3])}
+   for(let i=0;i<48;i++)for(let j=i+1;j<48;j+=7){ctx.beginPath();ctx.moveTo(pts[i][0],pts[i][1]);ctx.lineTo(pts[j][0],pts[j][1]);ctx.strokeStyle=(i+j)%17===0?"rgba(239,208,0,.4)":"rgba(0,255,208,.16)";ctx.stroke()}
+   pts.forEach((p,i)=>{ctx.beginPath();ctx.arc(p[0],p[1],3,0,7);ctx.fillStyle=cols[i%5];ctx.fill()})}
+  else if(current.act===3){for(let ring=0;ring<12;ring++){const rad=f*(.48-ring*.038);ctx.beginPath();
+    for(let i=0;i<=12;i++){const a=i*Math.PI/6+ring*.04,x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad*.78;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+    ctx.strokeStyle="rgba(115,224,231,.4)";ctx.stroke();
+    for(let i=0;i<12;i++){const a=i*Math.PI/6+ring*.04;ctx.beginPath();ctx.arc(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad*.78,2.5,0,7);ctx.fillStyle="rgba(239,208,0,.8)";ctx.fill()}}}
+  else{for(let i=0;i<240;i++){const a=i*2.399963,rad=f*.46*Math.sqrt(i/240),x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad*.62;
+    ctx.beginPath();ctx.arc(x,y,1.6,0,7);ctx.fillStyle=cols[i%5];ctx.fill()}
+   ctx.beginPath();ctx.moveTo(cx-f*.4,cy+f*.18);ctx.lineTo(cx,cy);ctx.lineTo(cx+f*.4,cy-f*.18);ctx.strokeStyle="rgba(255,243,214,.6)";ctx.stroke()}
+  canvas.dataset.act=current.actName;canvas.dataset.images="5";canvas.dataset.bytes="2691143"}
+ return current}
+if(typeof window!=="undefined"&&typeof document!=="undefined"){
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;apply(0);
+ document.addEventListener("arbiter-cycle",e=>{if(!document.hidden)apply((e.detail&&e.detail.beat)|0)});
+ if(!reduced)setInterval(()=>{if(!document.hidden)apply((beat+1)%48)},720)}
+const api={MODEL,sum,actForBeat,maskAt,compose,apply,assertions,getState:()=>current};
+if(typeof window!=="undefined")window.LivingAfterimageParityManifold=api;return api;})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingAfterimageParityManifold;
 </script>

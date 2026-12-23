@@ -14,8 +14,8 @@
  },
  "source": {
   "path": "living/index.html",
-  "bytes": 271802,
-  "sha256": "6b416392be3e5e99de4fa1f918beabc7091aad2558575bb061a9976b827b0e14",
+  "bytes": 282152,
+  "sha256": "41a30a51a78e5d774dcd274f952181ee0934a9e81f1f673c86ebecdb78916244",
   "rootCopy": "index.html byte-identical to living/index.html"
  },
  "pointers": [
@@ -263,7 +263,7 @@
   "light": "fold light x0.62 y0.30 #fff3d6"
  },
  "cube48": {
-  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 \u00b7 Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
+  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 · Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
   "cells": 110592,
   "formula": "48^3",
   "shell": 13256,
@@ -2600,5 +2600,73 @@
    "pupilAreaRatio": 16
   },
   "refused": "individual eye measurements REFUSED-UNHELD; standard never presented as measured"
+ },
+ "afterimageParityManifold": {
+  "files": 5,
+  "distinctSha256": 5,
+  "bytes": 2691143,
+  "pixels": 5871778,
+  "uniqueColorsSummed": 825672,
+  "occupancy48Summed": 9815,
+  "images": [
+   {
+    "name": "afterimage-illusion",
+    "bytes": 1475391,
+    "sha256": "0f3d70a06658c835779ae560cd3265ceeead8f0e2efe6be9fc193156dee3f6e0",
+    "width": 1120,
+    "height": 2272,
+    "pixels": 2544640,
+    "uniqueColors": 530293,
+    "occupancy48": 2295
+   },
+   {
+    "name": "parity-heatmap",
+    "bytes": 220534,
+    "sha256": "6b896fb6f0a3df068ebc418dc18667387c55711e766117aa98523d7767fd7e88",
+    "width": 1179,
+    "height": 755,
+    "pixels": 890145,
+    "uniqueColors": 24248,
+    "occupancy48": 1782
+   },
+   {
+    "name": "creative-masterpiece",
+    "bytes": 237703,
+    "sha256": "f6d4769fb2e0ad9a7c0ff8dd57bb323b170306797ae4805ee648d2099a29fae5",
+    "width": 1179,
+    "height": 663,
+    "pixels": 781677,
+    "uniqueColors": 77787,
+    "occupancy48": 1324
+   },
+   {
+    "name": "gold-tunnel-lattice",
+    "bytes": 407062,
+    "sha256": "e7dc88292d35aca09b0faee0434807bcfe2b45744d39ac64aa22fd83f6aa68ec",
+    "width": 1179,
+    "height": 786,
+    "pixels": 926694,
+    "uniqueColors": 116654,
+    "occupancy48": 2285
+   },
+   {
+    "name": "hybridized-manifold-v3",
+    "bytes": 350453,
+    "sha256": "0588449f445b82cb43a8bcf3efecbab2a7b6d3611e894db2c1864eb3e7b8ef64",
+    "width": 1179,
+    "height": 618,
+    "pixels": 728622,
+    "uniqueColors": 76690,
+    "occupancy48": 2129
+   }
+  ],
+  "reportedClaims": "48 masks/17s afterimage; H7 336 bits, H14 672 bits, m1=3 m48=97; masterpiece 1128=944+124+60, 7140 merges, 17 gold seams; manifold 240 roots, Fano 7, beta flip 48, Sidon 69184 — REPORTED from image text, not upgraded",
+  "acts": [
+   "afterimage",
+   "parity",
+   "masterpiece",
+   "tunnel",
+   "manifold"
+  ]
  }
 }
