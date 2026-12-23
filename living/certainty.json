@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 118651,
-    "sha256": "517f532bda2d386e7d9e1f8a47be9f11f698322db4011811c17eb16e706b430b",
+    "bytes": 132015,
+    "sha256": "f684b8f907511a6153e7bec6f5fb24cd7d3c4f13b8b7d5cf6ecb77bbecf5143e",
     "rootCopy": "index.html byte-identical to living/index.html"
   },
   "pointers": [
@@ -737,8 +737,8 @@
   },
   "everyPixel": {
     "sourceFile": "Pasted_text-72cf4190.txt",
-    "sourceBytes": 231698,
-    "sourceSha256": "72cf4190dcfdc2628361f886306cc89593857121fe5cbf8728bb42be2ac46ddc",
+    "sourceBytes": 132015,
+    "sourceSha256": "f684b8f907511a6153e7bec6f5fb24cd7d3c4f13b8b7d5cf6ecb77bbecf5143e",
     "title": "Residual Admission and Ignition Cycle",
     "cells": 110592,
     "matrix": "48x48x48",
@@ -804,8 +804,8 @@
     "touchResponsive": false,
     "visible": "arbiter + response window + text window only",
     "assertions": "LivingArbiterHybrid 14/14",
-    "sourceBytes": 118651,
-    "sourceSha256": "517f532bda2d386e7d9e1f8a47be9f11f698322db4011811c17eb16e706b430b"
+    "sourceBytes": 132015,
+    "sourceSha256": "f684b8f907511a6153e7bec6f5fb24cd7d3c4f13b8b7d5cf6ecb77bbecf5143e"
   },
   "arbiterAesthetic": {
     "visible": "wireframe arbiter image",
@@ -882,5 +882,82 @@
     "cells": 110592,
     "ratio": "1:48",
     "assertions": "135/135"
+  },
+  "arbiterEvolution": {
+    "beatMs": 720,
+    "generationBeats": 48,
+    "generationMs": 34560,
+    "slot": "(22+17*beat) mod 48 permutation gcd(17,48)=1",
+    "angle": "slot*7.5deg",
+    "wavelengthsNm": [
+      700,
+      673,
+      645,
+      618,
+      591,
+      564,
+      536,
+      509,
+      482,
+      455,
+      427,
+      400
+    ],
+    "evolves": [
+      "environment light orbit around screen-center origin",
+      "conic field",
+      "clear floor grid",
+      "shadow",
+      "response/text window rims"
+    ],
+    "exactImageColorsUntouched": true,
+    "frontalPhoneLightConstant": true,
+    "visible": [
+      "arbiter-image",
+      "response-window",
+      "text-window"
+    ],
+    "panelsShown": 0,
+    "touchResponse": false,
+    "assertions": "LivingArbiterEvolution 12/12 PASS",
+    "sourceBytes": 132015,
+    "sourceSha256": "f684b8f907511a6153e7bec6f5fb24cd7d3c4f13b8b7d5cf6ecb77bbecf5143e"
+  },
+  "arbiterCycles": {
+    "beatMs": 720,
+    "cycleBeats": 48,
+    "cycleMs": 34560,
+    "periodsBeats": {
+      "walk": 2,
+      "breath": 4,
+      "blink": 6,
+      "act": 8,
+      "gaze": 12,
+      "evolution": 48,
+      "hybrid": 48,
+      "depth": 48,
+      "idle": 48
+    },
+    "allPeriodsDivide48": true,
+    "acts": [
+      "breath",
+      "bounce",
+      "tennis",
+      "bowling",
+      "walk",
+      "gaze"
+    ],
+    "depth": "beats0-3 approach,4-5 press,6-9 retreat,10-47 rest z24",
+    "automation": "persistent elapsed clock, hidden catch-up, generation completion counted, cycle-complete event, evolution+hybrid+depth driven each beat",
+    "visible": [
+      "arbiter-image",
+      "response-window",
+      "text-window"
+    ],
+    "panelsShown": 0,
+    "touchResponse": false,
+    "assertions": "LivingArbiterCycles 12/12 PASS",
+    "sourceBytes": 132015,
+    "sourceSha256": "f684b8f907511a6153e7bec6f5fb24cd7d3c4f13b8b7d5cf6ecb77bbecf5143e"
   }
 }

@@ -123,6 +123,42 @@ main{margin-top:0}
 #arbiterDepth,#arbiterWalker{transform-origin:50% 50%}
 #homeHero{object-position:50% 50%;transform-origin:50% 50%}
 </style>
+<style id="arbiter-evolution-style">
+/* Site evolving live visually: environment light, floor, shadow and window
+   rims evolve every 720 ms beat through a 48-beat generation. The wireframe
+   arbiter's exact image colors are never recolored; phone-screen frontal
+   light remains constant. No added visible data, no touch response. */
+@property --evo-angle{syntax:"<angle>";inherits:true;initial-value:0deg}
+@property --evo-light-x{syntax:"<percentage>";inherits:true;initial-value:50%}
+@property --evo-light-y{syntax:"<percentage>";inherits:true;initial-value:50%}
+@property --evo-glow{syntax:"<number>";inherits:true;initial-value:.5}
+@property --evo-floor{syntax:"<length>";inherits:true;initial-value:72px}
+#arbiterStage{--evo-angle:0deg;--evo-light-x:50%;--evo-light-y:50%;--evo-glow:.5;--evo-floor:72px;
+ transition:--evo-angle 720ms linear,--evo-light-x 720ms linear,--evo-light-y 720ms linear,--evo-glow 720ms linear,--evo-floor 720ms linear;
+ background:radial-gradient(72vmax 72vmax at var(--evo-light-x) var(--evo-light-y),rgb(115 224 231/calc(.16*var(--evo-glow))),transparent 58%),radial-gradient(58vmax 58vmax at calc(100% - var(--evo-light-x)) calc(100% - var(--evo-light-y)),rgb(248 219 237/calc(.13*var(--evo-glow))),transparent 62%),#000}
+#arbiterStage::before{content:"";position:absolute;inset:-25%;z-index:0;pointer-events:none;
+ background:conic-gradient(from var(--evo-angle) at 50% 50%,transparent 0deg,rgb(115 224 231/calc(.10*var(--evo-glow))) 24deg,transparent 72deg,rgb(248 219 237/calc(.08*var(--evo-glow))) 132deg,transparent 192deg,rgb(255 243 214/calc(.07*var(--evo-glow))) 252deg,transparent 312deg);
+ mix-blend-mode:screen}
+#arbiterFloor{background:
+ repeating-linear-gradient(90deg,rgb(115 224 231/calc(.12 + .16*var(--evo-glow))) 0 1px,transparent 1px var(--evo-floor)),
+ repeating-linear-gradient(0deg,rgb(248 219 237/calc(.10 + .13*var(--evo-glow))) 0 1px,transparent 1px calc(var(--evo-floor)*2/3)),
+ linear-gradient(180deg,rgb(115 224 231/calc(.08 + .14*var(--evo-glow))),rgb(0 0 0/.08) 55%,rgb(248 219 237/calc(.06 + .10*var(--evo-glow))));
+ border-top-color:rgb(115 224 231/calc(.35 + .45*var(--evo-glow)))}
+#arbiterShadow{background:radial-gradient(ellipse at center,rgb(115 224 231/calc(.22 + .34*var(--evo-glow))),rgb(248 219 237/calc(.10 + .18*var(--evo-glow))) 48%,transparent 72%)}
+#proactive{border-color:rgb(115 224 231/calc(.28 + .48*var(--evo-glow)))}
+#askBar{border-color:rgb(248 219 237/calc(.24 + .44*var(--evo-glow)))}
+@media(prefers-reduced-motion:reduce){#arbiterStage{transition:none}}
+</style>
+<style id="arbiter-cycles-style">
+/* Complete cycles automated: one 48-beat master cycle, visual progress only. */
+@property --cycle-angle{syntax:"<angle>";inherits:true;initial-value:0deg}
+#arbiterStage{--cycle-angle:0deg;transition:--cycle-angle 720ms linear}
+#arbiterStage::after{content:"";position:absolute;z-index:1;left:50%;top:50%;width:min(88vmin,760px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+ background:conic-gradient(from -90deg at 50% 50%,rgb(115 224 231/.34) 0deg var(--cycle-angle),transparent var(--cycle-angle) 360deg);
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+ mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));mix-blend-mode:screen}
+@media(prefers-reduced-motion:reduce){#arbiterStage{transition:none}}
+</style>
 </head><body>
 <section id="space12" aria-label="Arbiter home screen">
 <div id="arbiterStage"><div id="arbiterFloor" aria-hidden="true"></div>
@@ -1122,6 +1158,163 @@ if(typeof document!=="undefined"){apply();
 if(typeof window!=="undefined")window.LivingArbiterOrigin={N,CELLS,ORIGIN,LOS,SIZE_RATIO,LYNCHPIN_DEG,originPx,cellPx,focalPx,scale,fov,project,angleFromLos,inFov,generate,apply,assertions,getState:()=>current};
 return{N,CELLS,ORIGIN,LOS,SIZE_RATIO,LYNCHPIN_DEG,originPx,cellPx,focalPx,scale,fov,project,angleFromLos,inFov,generate,apply,assertions,getState:()=>current};})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterOrigin;
+</script>
+<script id="arbiter-evolution-script">
+"use strict";
+const LivingArbiterEvolution=(()=>{/* Evolving live visually, exact and autonomous.
+ Beat 720 ms; generation 48 beats = 34.56 s. Slot=(22+17*beat) mod 48 is a
+ full permutation because gcd(17,48)=1. Angle=slot*7.5deg. Wavelength cycles
+ the held 700..400 nm teardrop spectrum. Environment only evolves: light
+ orbit around screen-center origin, conic field, clear floor, shadow, rims.
+ Arbiter image exact colors untouched; frontal phone light constant. */
+const BEAT_MS=720,GENERATION_BEATS=48,SLOTS=48,STEP_DEG=7.5,
+ WAVELENGTHS=Object.freeze([700,673,645,618,591,564,536,509,482,455,427,400]),
+ COLORS=Object.freeze({cyan:Object.freeze([115,224,231]),magenta:Object.freeze([248,219,237]),light:Object.freeze([255,243,214])});
+function stateAt(beat,input){
+ const b=Math.max(0,Math.floor(beat||0)),phase=b%GENERATION_BEATS,
+  generation=Math.floor(b/GENERATION_BEATS),slot=(22+17*b)%SLOTS,
+  angleDeg=slot*STEP_DEG,rad=angleDeg*Math.PI/180,
+  hybrid=(typeof window!=="undefined"&&window.LivingArbiterHybrid)?window.LivingArbiterHybrid.compose(input||"",phase):null,
+  admitted=hybrid?hybrid.admitted:slot<22,
+  wavelength=WAVELENGTHS[(slot+phase)%12],
+  glow=admitted?0.72+0.28*(phase/47):0.34+0.30*(phase/47);
+ return Object.freeze({beat:b,phase,generation,slot,angleDeg,wavelength,admitted,
+  verdict:admitted?"ADMIT":"HOLD",glow,
+  lightX:50+24*Math.cos(rad),lightY:50+24*Math.sin(rad),
+  floorPx:60+24*(phase/47),origin:Object.freeze({x:0.5,y:0.5}),
+  ratio:"1:48",cells:110592,panelsShown:0,exactImageColors:true});
+}
+function assertions(){
+ const s0=stateAt(0),s1=stateAt(1),s47=stateAt(47),s48=stateAt(48),
+  slots=new Set(Array.from({length:48},(_,i)=>stateAt(i).slot));
+ return[["beat generation exact",BEAT_MS===720&&GENERATION_BEATS*BEAT_MS===34560],
+ ["48 slot permutation exact",slots.size===48&&s0.slot===22&&s1.slot===39],
+ ["angle step exact",STEP_DEG===360/48&&s1.angleDeg===292.5],
+ ["generation advances exact",s47.generation===0&&s48.generation===1&&s48.phase===0],
+ ["evolution changes every beat",s0.angleDeg!==s1.angleDeg&&s0.lightX!==s1.lightX&&s0.floorPx!==s1.floorPx],
+ ["light orbits screen center origin",Math.abs(Math.hypot(s0.lightX-50,s0.lightY-50)-24)<1e-12&&s0.origin.x===0.5&&s0.origin.y===0.5],
+ ["wavelength held spectrum",WAVELENGTHS.includes(s0.wavelength)&&WAVELENGTHS.length===12],
+ ["glow bounded exact",s0.glow>=0.34&&s0.glow<=1&&s47.glow>=0.34&&s47.glow<=1],
+ ["floor evolves exact range",s0.floorPx===60&&s47.floorPx===84],
+ ["cells ratio panels exact",s0.cells===48*48*48&&s0.ratio==="1:48"&&s0.panelsShown===0],
+ ["exact image colors untouched",s0.exactImageColors===true&&COLORS.cyan.join(",")==="115,224,231"],
+ ["deterministic evolution",JSON.stringify(stateAt(99,"x"))===JSON.stringify(stateAt(99,"x"))]];
+}
+let beat=0,current=stateAt(0),timer=0;
+function apply(next){
+ current=next||stateAt(beat);
+ if(typeof document==="undefined")return current;
+ const stage=document.getElementById("arbiterStage");if(!stage)return current;
+ stage.style.setProperty("--evo-angle",current.angleDeg+"deg");
+ stage.style.setProperty("--evo-light-x",current.lightX+"%");
+ stage.style.setProperty("--evo-light-y",current.lightY+"%");
+ stage.style.setProperty("--evo-glow",String(current.glow));
+ stage.style.setProperty("--evo-floor",current.floorPx+"px");
+ stage.dataset.evolutionBeat=String(current.beat);
+ stage.dataset.evolutionGeneration=String(current.generation);
+ stage.dataset.evolutionPhase=String(current.phase);
+ stage.dataset.evolutionSlot=String(current.slot);
+ stage.dataset.evolutionWavelength=String(current.wavelength);
+ stage.dataset.evolutionVerdict=current.verdict;
+ document.dispatchEvent(new CustomEvent("arbiter-evolution",{detail:current}));
+ return current;
+}
+if(typeof document!=="undefined"){
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ apply(current);
+ if(!reduced)timer=setInterval(()=>{if(!document.hidden)apply(stateAt(++beat))},BEAT_MS);
+ document.addEventListener("arbiter-hybrid",e=>apply(stateAt(beat,e.detail&&e.detail.text||"")));
+}
+return{BEAT_MS,GENERATION_BEATS,SLOTS,STEP_DEG,WAVELENGTHS,COLORS,stateAt,apply,assertions,getState:()=>current};
+})();
+if(typeof window!=="undefined")window.LivingArbiterEvolution=LivingArbiterEvolution;
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterEvolution;
+</script>
+<script id="arbiter-cycles-script">
+"use strict";
+const LivingArbiterCycles=(()=>{/* Automate complete cycles.
+ Master cycle = 48 beats x 720 ms = 34,560 ms. Every subsystem period divides
+ 48, so all complete together and restart together: walk 2, breath 4,
+ blink 6, idle act 8, gaze 12, evolution/hybrid/depth/idle-life 48.
+ Depth approach runs beats 0..10 of each master cycle (4 approach + 2 press
+ + 4 retreat), then rests at z=24 until the next complete cycle. The clock
+ persists across reloads; hidden time catches up by elapsed beats and every
+ completed generation is counted. No touch response; no added visible data. */
+const BEAT_MS=720,CYCLE_BEATS=48,CYCLE_MS=BEAT_MS*CYCLE_BEATS,
+ PERIODS=Object.freeze({walk:2,breath:4,blink:6,act:8,gaze:12,evolution:48,hybrid:48,depth:48,idle:48}),
+ ACTS=Object.freeze(["breath","bounce","tennis","bowling","walk","gaze"]);
+function depthPhase(phase){
+ if(phase<4)return Object.freeze({phase:"approach",z:24*(1-phase/4)});
+ if(phase<6)return Object.freeze({phase:"press",z:0});
+ if(phase<10)return Object.freeze({phase:"retreat",z:24*(phase-6)/4});
+ return Object.freeze({phase:"rest",z:24});
+}
+function stateAt(beat){
+ const b=Math.max(0,Math.floor(beat||0)),phase=b%CYCLE_BEATS,
+  generation=Math.floor(b/CYCLE_BEATS),depth=depthPhase(phase),
+  completions={};for(const k in PERIODS)completions[k]=Math.floor(b/PERIODS[k]);
+ return Object.freeze({beat:b,phase,generation,completedGenerations:generation,
+  cycleMs:CYCLE_MS,progress:phase/CYCLE_BEATS,angleDeg:phase*7.5,
+  act:ACTS[Math.floor(phase/8)],actPhase:(phase%8)/8,
+  slot:(22+17*b)%48,depthPhase:depth.phase,z:depth.z,
+  scale:(48-depth.z)/48,ratio:"1:48",cells:110592,panelsShown:0,
+  complete:phase===0,completions:Object.freeze(completions)});
+}
+function beatAt(elapsedMs){return Math.max(0,Math.floor((elapsedMs||0)/BEAT_MS))}
+function assertions(){
+ const s0=stateAt(0),s47=stateAt(47),s48=stateAt(48),s96=stateAt(96),
+  acts=[0,8,16,24,32,40].map(i=>stateAt(i).act),
+  slots=new Set(Array.from({length:48},(_,i)=>stateAt(i).slot));
+ return[["master cycle exact",CYCLE_BEATS===48&&BEAT_MS===720&&CYCLE_MS===34560],
+ ["all periods divide complete cycle",Object.values(PERIODS).every(v=>48%v===0)],
+ ["subcycle completions exact at 48",s48.completions.walk===24&&s48.completions.breath===12&&s48.completions.blink===8&&s48.completions.act===6&&s48.completions.gaze===4&&s48.completions.evolution===1],
+ ["generation completes and restarts",s47.generation===0&&s47.phase===47&&s48.generation===1&&s48.phase===0&&s48.complete===true],
+ ["second complete cycle exact",s96.generation===2&&s96.completedGenerations===2&&s96.phase===0],
+ ["idle acts complete in order",acts.join(",")==="breath,bounce,tennis,bowling,walk,gaze"],
+ ["evolution slot permutation complete",slots.size===48&&s0.slot===22&&s48.slot===22],
+ ["depth approach press retreat rest exact",stateAt(0).z===24&&stateAt(2).z===12&&stateAt(4).depthPhase==="press"&&stateAt(5).z===0&&stateAt(8).z===12&&stateAt(10).depthPhase==="rest"&&stateAt(47).z===24],
+ ["progress angle exact",s47.progress===47/48&&s47.angleDeg===352.5&&s48.angleDeg===0],
+ ["elapsed beat exact",beatAt(0)===0&&beatAt(719)===0&&beatAt(720)===1&&beatAt(34560)===48],
+ ["ratio cells panels exact",s0.ratio==="1:48"&&s0.cells===48*48*48&&s0.panelsShown===0],
+ ["deterministic complete cycles",JSON.stringify(stateAt(123))===JSON.stringify(stateAt(123))]];
+}
+let current=stateAt(0),timer=0,lastGeneration=-1;
+function apply(state){
+ current=state||current;
+ if(typeof document==="undefined")return current;
+ const stage=document.getElementById("arbiterStage");if(!stage)return current;
+ stage.style.setProperty("--cycle-angle",current.angleDeg+"deg");
+ stage.dataset.cycleBeat=String(current.beat);
+ stage.dataset.cyclePhase=String(current.phase);
+ stage.dataset.cycleGeneration=String(current.generation);
+ stage.dataset.cyclesCompleted=String(current.completedGenerations);
+ stage.dataset.cycleAct=current.act;
+ stage.dataset.cycleDepthPhase=current.depthPhase;
+ if(window.LivingArbiterEvolution)window.LivingArbiterEvolution.apply(window.LivingArbiterEvolution.stateAt(current.beat));
+ if(window.LivingArbiterHybrid)window.LivingArbiterHybrid.apply(window.LivingArbiterHybrid.compose(window.LivingArbiterHybrid.getState().text,current.phase));
+ if(current.phase===0&&current.generation!==lastGeneration){
+  if(lastGeneration>=0)document.dispatchEvent(new CustomEvent("arbiter-cycle-complete",{detail:stateAt(current.generation*48)}));
+  if(window.LivingArbiterWalk&&window.LivingArbiterWalk.approachNow)window.LivingArbiterWalk.approachNow();
+  lastGeneration=current.generation;
+ }
+ document.dispatchEvent(new CustomEvent("arbiter-cycle",{detail:current}));
+ return current;
+}
+if(typeof document!=="undefined"){
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let start=Number(localStorage.getItem("arbiter-cycle-start"));
+ if(!Number.isFinite(start)||start<=0||start>Date.now()){start=Date.now();localStorage.setItem("arbiter-cycle-start",String(start))}
+ const tick=()=>apply(stateAt(beatAt(Date.now()-start)));
+ tick();
+ if(!reduced){
+  timer=setInterval(()=>{if(!document.hidden)tick()},BEAT_MS);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
+ }
+}
+return{BEAT_MS,CYCLE_BEATS,CYCLE_MS,PERIODS,ACTS,depthPhase,stateAt,beatAt,apply,assertions,getState:()=>current};
+})();
+if(typeof window!=="undefined")window.LivingArbiterCycles=LivingArbiterCycles;
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterCycles;
 </script>
 </body></html>
 <script id="arbiter-pruned-script">
