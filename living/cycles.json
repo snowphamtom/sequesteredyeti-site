@@ -1,296 +1,303 @@
 {
-  "schema": "living-cycle-repo/1",
-  "repo": "site",
-  "beatMs": 720,
-  "masterBeats": 48,
-  "masterMs": 34560,
-  "storageKey": "arbiter-cycle-repo",
-  "channel": "arbiter-cycle-repo",
-  "cells": 110592,
-  "ratio": "1:48",
-  "panelsShown": 0,
-  "law": "Every cycle publishes its exact state into this one shared site register and reads every other cycle from it. Beat cycles divide 48 and complete together every 34,560 ms; presence carries its exact 1,200,000 ms threshold in the same register. Same-origin tabs stay mutual via BroadcastChannel and storage events; the register persists across reloads.",
-  "cycles": [
-    {
-      "id": "caret",
-      "periodBeats": 1,
-      "periodMs": 720,
-      "owner": "proactiveCaret"
-    },
-    {
-      "id": "origin",
-      "periodBeats": 1,
-      "periodMs": 720,
-      "owner": "LivingArbiterOrigin"
-    },
-    {
-      "id": "walk",
-      "periodBeats": 2,
-      "periodMs": 1440,
-      "owner": "LivingArbiterWalk"
-    },
-    {
-      "id": "breath",
-      "periodBeats": 4,
-      "periodMs": 2880,
-      "owner": "LivingArbiterResting"
-    },
-    {
-      "id": "blink",
-      "periodBeats": 6,
-      "periodMs": 4320,
-      "owner": "LivingArbiterResting"
-    },
-    {
-      "id": "act",
-      "periodBeats": 8,
-      "periodMs": 5760,
-      "owner": "LivingArbiterResting"
-    },
-    {
-      "id": "gaze",
-      "periodBeats": 12,
-      "periodMs": 8640,
-      "owner": "LivingArbiterResting"
-    },
-    {
-      "id": "evolution",
-      "periodBeats": 48,
-      "periodMs": 34560,
-      "owner": "LivingArbiterEvolution"
-    },
-    {
-      "id": "hybrid",
-      "periodBeats": 48,
-      "periodMs": 34560,
-      "owner": "LivingArbiterHybrid"
-    },
-    {
-      "id": "depth",
-      "periodBeats": 48,
-      "periodMs": 34560,
-      "owner": "LivingArbiterWalk"
-    },
-    {
-      "id": "idle",
-      "periodBeats": 48,
-      "periodMs": 34560,
-      "owner": "LivingArbiterResting"
-    },
-    {
-      "id": "master",
-      "periodBeats": 48,
-      "periodMs": 34560,
-      "owner": "LivingArbiterCycles"
-    },
-    {
-      "id": "presence",
-      "periodMs": 1200000,
-      "owner": "LivingArbiterResting"
-    }
-  ],
-  "visible": [
-    "snow-volume",
-    "response-window",
-    "text-window"
-  ],
-  "touchResponse": false,
-  "assertions": "LivingCycleRepo 12/12 PASS",
-  "ecosystem": {
-    "species": 48,
-    "roles": 12,
-    "flows": 2304,
-    "successionStages": 12,
-    "beatsPerStage": 4,
-    "lifecycle": "continuing-not-developing",
-    "githubTool": true,
-    "permissionState": "none",
-    "exactPixels": 1185231654,
-    "visibleHexColors": 0,
-    "movementExact": true,
-    "terminal": false
+ "schema": "living-cycle-repo/1",
+ "repo": "site",
+ "beatMs": 720,
+ "masterBeats": 48,
+ "masterMs": 34560,
+ "storageKey": "arbiter-cycle-repo",
+ "channel": "arbiter-cycle-repo",
+ "cells": 110592,
+ "ratio": "1:48",
+ "panelsShown": 0,
+ "law": "Every cycle publishes its exact state into this one shared site register and reads every other cycle from it. Beat cycles divide 48 and complete together every 34,560 ms; presence carries its exact 1,200,000 ms threshold in the same register. Same-origin tabs stay mutual via BroadcastChannel and storage events; the register persists across reloads.",
+ "cycles": [
+  {
+   "id": "caret",
+   "periodBeats": 1,
+   "periodMs": 720,
+   "owner": "proactiveCaret"
   },
-  "spectrumDesign": {
-    "spectralSlots": 48,
-    "minNm": 380,
-    "maxNm": 750,
-    "designFamilies": 12,
-    "designPrograms": 48,
-    "kernelOps": 25,
-    "elements": 118,
-    "mergedFrames": 1274,
-    "publicVideoSources": 8,
-    "topics": 59,
-    "registers": 84,
-    "terminal": false
+  {
+   "id": "origin",
+   "periodBeats": 1,
+   "periodMs": 720,
+   "owner": "LivingArbiterOrigin"
   },
-  "optimalCombinationsJointMovement": {
-    "selectedSize": 12,
-    "pairs": 1128,
-    "objectives": 6,
-    "joints": 24,
-    "skinInfluences": 4,
-    "gaitCycleMs": 1440,
-    "previewFrames": 144,
-    "topics": 60,
-    "registers": 85,
-    "terminal": false
+  {
+   "id": "walk",
+   "periodBeats": 2,
+   "periodMs": 1440,
+   "owner": "LivingArbiterWalk"
   },
-  "cubePerspectivesStairsFiguresHand": {
-    "cubeInstances": 98,
-    "anglePairs": 49,
-    "figureStages": 41,
-    "handPhalanges": 14,
-    "terminal": false
+  {
+   "id": "breath",
+   "periodBeats": 4,
+   "periodMs": 2880,
+   "owner": "LivingArbiterResting"
   },
-  "dragonDesigned": {
-    "segments": 48,
-    "bones": 24,
-    "voxels": 18489,
-    "arbiterRemoved": true,
-    "dragonOnly": true,
-    "topics": 62,
-    "registers": 87,
-    "terminal": false
+  {
+   "id": "blink",
+   "periodBeats": 6,
+   "periodMs": 4320,
+   "owner": "LivingArbiterResting"
   },
-  "dragonPhotorealSnow": {
-    "photoreal": true,
-    "geometry": "smooth-sphere-volume",
-    "snowBones": 312,
-    "snowMuscles": 108,
-    "snowScales": 3000,
-    "filaments": 252,
-    "terminal": false
+  {
+   "id": "act",
+   "periodBeats": 8,
+   "periodMs": 5760,
+   "owner": "LivingArbiterResting"
   },
-  "snowMatrix48": {
-    "sideCubes": 48,
-    "cubeInch": 1,
-    "cells": 110592,
-    "snowLengthIn": 8.661417322834646,
-    "whiteOnly": true,
-    "redDragonRemoved": true,
-    "topics": 63,
-    "registers": 89,
-    "terminal": false
+  {
+   "id": "gaze",
+   "periodBeats": 12,
+   "periodMs": 8640,
+   "owner": "LivingArbiterResting"
   },
-  "snowMovementMechanics": {
-    "mechanics": 48,
-    "vertebrae": 71,
-    "muscles": 108,
-    "limbs": 4,
-    "digits": 20,
-    "gillFilaments": 252,
-    "wings": 0,
-    "topics": 64,
-    "registers": 90,
-    "terminal": false
+  {
+   "id": "evolution",
+   "periodBeats": 48,
+   "periodMs": 34560,
+   "owner": "LivingArbiterEvolution"
   },
-  "snowVolumeMovements": {
-    "voxels": 18489,
-    "poses": 10368,
-    "pointTransforms": 191693952,
-    "occupiedMatrixCells": 194,
-    "outsideTransforms": 0,
-    "cellsTier": "MOD",
-    "atomCountTier": "REFUSED",
-    "topics": 65,
-    "registers": 91,
-    "terminal": false
+  {
+   "id": "hybrid",
+   "periodBeats": 48,
+   "periodMs": 34560,
+   "owner": "LivingArbiterHybrid"
   },
-  "snowSingularCoreCube": {
-    "everyPixelCube": true,
-    "cubeVoxels": 19377,
-    "cubeFaces": 6,
-    "cubeVerts": 36,
-    "bones": 312,
-    "vertebrae": 71,
-    "limbs": 4,
-    "digits": 20,
-    "gillFilaments": 252,
-    "palmNodesTotal": 72,
-    "anglePairs": 49,
-    "topics": 66,
-    "registers": 92,
-    "terminal": false
+  {
+   "id": "depth",
+   "periodBeats": 48,
+   "periodMs": 34560,
+   "owner": "LivingArbiterWalk"
   },
-  "snowSkinStratigraphyCube": {
-    "layers": 5,
-    "stackMm": 0.8,
-    "adultStackMm": 2.4,
-    "scales": 3000,
-    "genomeBp": 42000,
-    "visibleFaces": 3,
-    "cubeFaces": 6,
-    "uploadPixels": 900601,
-    "embedded": false,
-    "topics": 67,
-    "registers": 93,
-    "terminal": false
+  {
+   "id": "idle",
+   "periodBeats": 48,
+   "periodMs": 34560,
+   "owner": "LivingArbiterResting"
   },
-  "snowFlowerLifeSkinCube": {
-    "seedCircles": 7,
-    "flowerCirclesPerFace": 19,
-    "visibleCircleInstances": 57,
-    "allFaceCircleInstances": 114,
-    "neighborsPerCenter": 6,
-    "neighborSlotStep48": 8,
-    "stackMm": 0.8,
-    "visibleFaces": 3,
-    "cubeFaces": 6,
-    "uploadPixels": 1110187,
-    "embedded": false,
-    "topics": 68,
-    "registers": 94,
-    "terminal": false
+  {
+   "id": "master",
+   "periodBeats": 48,
+   "periodMs": 34560,
+   "owner": "LivingArbiterCycles"
   },
-  "snowFlowerCubeArcsNature": {
-    "nature": "arcs",
-    "straight": "measuring-only",
-    "straightInNature": 0,
-    "neighborArcDeg": 60,
-    "vesicaArcDeg": 120,
-    "flowerCirclesPerFace": 19,
-    "visibleCircleInstances": 57,
-    "allFaceCircleInstances": 114,
-    "measuringCubeEdges": 12,
-    "measuringAxes": 3,
-    "gridDivisions": 48,
-    "stackMm": 0.8,
-    "uploadPixels": 1084666,
-    "embedded": false,
-    "topics": 69,
-    "registers": 95,
-    "terminal": false
-  },
-  "jadeLatticeVesicaHowardCusp": {
-    "resonanceHzReported": 13.2,
-    "howardAtDEqualsRCoeff": 1.3089969389957472,
-    "howardRatioToSphere": 0.3125,
-    "vesicaAlmondRatio": 1.3333333333333333,
-    "etaMax": 0.7404804896930609,
-    "residual": 0.2595195103069391,
-    "uploads": 3,
-    "totalPixels": 2976975,
-    "embedded": false,
-    "straightInNature": 0,
-    "topics": 70,
-    "registers": 96,
-    "terminal": false
-  },
-  "priorArtFlowerSuture": {
-    "frequencyHz": 1200000,
-    "periodUs": 0.8333333333333334,
-    "thetaDeg": 53.13010235415598,
-    "sinTheta": 0.8,
-    "cosTheta": 0.6,
-    "howardCommaReported": 0.000127,
-    "claimsTier": "REPORTED",
-    "legalValidation": "REFUSED-UNHELD",
-    "uploadPixels": 758097,
-    "embedded": false,
-    "straightInNature": 0,
-    "topics": 71,
-    "registers": 97,
-    "terminal": false
+  {
+   "id": "presence",
+   "periodMs": 1200000,
+   "owner": "LivingArbiterResting"
   }
+ ],
+ "visible": [
+  "snow-volume",
+  "response-window",
+  "text-window"
+ ],
+ "touchResponse": false,
+ "assertions": "LivingCycleRepo 12/12 PASS",
+ "ecosystem": {
+  "species": 48,
+  "roles": 12,
+  "flows": 2304,
+  "successionStages": 12,
+  "beatsPerStage": 4,
+  "lifecycle": "continuing-not-developing",
+  "githubTool": true,
+  "permissionState": "none",
+  "exactPixels": 1185231654,
+  "visibleHexColors": 0,
+  "movementExact": true,
+  "terminal": false
+ },
+ "spectrumDesign": {
+  "spectralSlots": 48,
+  "minNm": 380,
+  "maxNm": 750,
+  "designFamilies": 12,
+  "designPrograms": 48,
+  "kernelOps": 25,
+  "elements": 118,
+  "mergedFrames": 1274,
+  "publicVideoSources": 8,
+  "topics": 59,
+  "registers": 84,
+  "terminal": false
+ },
+ "optimalCombinationsJointMovement": {
+  "selectedSize": 12,
+  "pairs": 1128,
+  "objectives": 6,
+  "joints": 24,
+  "skinInfluences": 4,
+  "gaitCycleMs": 1440,
+  "previewFrames": 144,
+  "topics": 60,
+  "registers": 85,
+  "terminal": false
+ },
+ "cubePerspectivesStairsFiguresHand": {
+  "cubeInstances": 98,
+  "anglePairs": 49,
+  "figureStages": 41,
+  "handPhalanges": 14,
+  "terminal": false
+ },
+ "dragonDesigned": {
+  "segments": 48,
+  "bones": 24,
+  "voxels": 18489,
+  "arbiterRemoved": true,
+  "dragonOnly": true,
+  "topics": 62,
+  "registers": 87,
+  "terminal": false
+ },
+ "dragonPhotorealSnow": {
+  "photoreal": true,
+  "geometry": "smooth-sphere-volume",
+  "snowBones": 312,
+  "snowMuscles": 108,
+  "snowScales": 3000,
+  "filaments": 252,
+  "terminal": false
+ },
+ "snowMatrix48": {
+  "sideCubes": 48,
+  "cubeInch": 1,
+  "cells": 110592,
+  "snowLengthIn": 8.661417322834646,
+  "whiteOnly": true,
+  "redDragonRemoved": true,
+  "topics": 63,
+  "registers": 89,
+  "terminal": false
+ },
+ "snowMovementMechanics": {
+  "mechanics": 48,
+  "vertebrae": 71,
+  "muscles": 108,
+  "limbs": 4,
+  "digits": 20,
+  "gillFilaments": 252,
+  "wings": 0,
+  "topics": 64,
+  "registers": 90,
+  "terminal": false
+ },
+ "snowVolumeMovements": {
+  "voxels": 18489,
+  "poses": 10368,
+  "pointTransforms": 191693952,
+  "occupiedMatrixCells": 194,
+  "outsideTransforms": 0,
+  "cellsTier": "MOD",
+  "atomCountTier": "REFUSED",
+  "topics": 65,
+  "registers": 91,
+  "terminal": false
+ },
+ "snowSingularCoreCube": {
+  "everyPixelCube": true,
+  "cubeVoxels": 19377,
+  "cubeFaces": 6,
+  "cubeVerts": 36,
+  "bones": 312,
+  "vertebrae": 71,
+  "limbs": 4,
+  "digits": 20,
+  "gillFilaments": 252,
+  "palmNodesTotal": 72,
+  "anglePairs": 49,
+  "topics": 66,
+  "registers": 92,
+  "terminal": false
+ },
+ "snowSkinStratigraphyCube": {
+  "layers": 5,
+  "stackMm": 0.8,
+  "adultStackMm": 2.4,
+  "scales": 3000,
+  "genomeBp": 42000,
+  "visibleFaces": 3,
+  "cubeFaces": 6,
+  "uploadPixels": 900601,
+  "embedded": false,
+  "topics": 67,
+  "registers": 93,
+  "terminal": false
+ },
+ "snowFlowerLifeSkinCube": {
+  "seedCircles": 7,
+  "flowerCirclesPerFace": 19,
+  "visibleCircleInstances": 57,
+  "allFaceCircleInstances": 114,
+  "neighborsPerCenter": 6,
+  "neighborSlotStep48": 8,
+  "stackMm": 0.8,
+  "visibleFaces": 3,
+  "cubeFaces": 6,
+  "uploadPixels": 1110187,
+  "embedded": false,
+  "topics": 68,
+  "registers": 94,
+  "terminal": false
+ },
+ "snowFlowerCubeArcsNature": {
+  "nature": "arcs",
+  "straight": "measuring-only",
+  "straightInNature": 0,
+  "neighborArcDeg": 60,
+  "vesicaArcDeg": 120,
+  "flowerCirclesPerFace": 19,
+  "visibleCircleInstances": 57,
+  "allFaceCircleInstances": 114,
+  "measuringCubeEdges": 12,
+  "measuringAxes": 3,
+  "gridDivisions": 48,
+  "stackMm": 0.8,
+  "uploadPixels": 1084666,
+  "embedded": false,
+  "topics": 69,
+  "registers": 95,
+  "terminal": false
+ },
+ "jadeLatticeVesicaHowardCusp": {
+  "resonanceHzReported": 13.2,
+  "howardAtDEqualsRCoeff": 1.3089969389957472,
+  "howardRatioToSphere": 0.3125,
+  "vesicaAlmondRatio": 1.3333333333333333,
+  "etaMax": 0.7404804896930609,
+  "residual": 0.2595195103069391,
+  "uploads": 3,
+  "totalPixels": 2976975,
+  "embedded": false,
+  "straightInNature": 0,
+  "topics": 70,
+  "registers": 96,
+  "terminal": false
+ },
+ "priorArtFlowerSuture": {
+  "frequencyHz": 1200000,
+  "periodUs": 0.8333333333333334,
+  "thetaDeg": 53.13010235415598,
+  "sinTheta": 0.8,
+  "cosTheta": 0.6,
+  "howardCommaReported": 0.000127,
+  "claimsTier": "REPORTED",
+  "legalValidation": "REFUSED-UNHELD",
+  "uploadPixels": 758097,
+  "embedded": false,
+  "straightInNature": 0,
+  "topics": 71,
+  "registers": 97,
+  "terminal": false
+ },
+ "sphereCubeInteractionVesicaDeltoid": {
+  "topics": 72,
+  "registers": 98,
+  "matrixCells": 110592,
+  "etaMax": 0.7404804896930609,
+  "terminal": false
+ }
 }
