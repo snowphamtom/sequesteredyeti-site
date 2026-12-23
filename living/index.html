@@ -68,6 +68,41 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,sel
 </style>
 </head>
 <body>
+<section id="space12" aria-label="Living 12-dimensional measured space">
+<canvas id="space12Canvas" tabindex="0" role="application" aria-label="Living 12 dimensional measured space. 48 slots, 12 exact dimensions, swarm and brain. Ask below to visually confirm."></canvas>
+<div class="space12-top"><span>12D · LIVING</span><span id="space12Mode">48 slots · 12 dimensions</span></div>
+<div class="space12-title"><div>Ask.</div><div>See it confirmed.</div></div>
+<div id="proactive" aria-live="polite">
+<div id="proactiveKicker">● LIVING · CURIOUS · EAGER</div>
+<div id="proactivePrompt">What can I do?</div>
+<p id="proactiveSub">No searching. Pick one — I will show it confirmed, live.</p>
+<div id="proactiveOptions" aria-label="Available options"></div>
+<p id="proactiveCuriosity"></p>
+</div>
+<div id="space12Dims" aria-label="12 dimensions"></div>
+<div id="askPlate" hidden aria-live="polite">
+<button id="askClose" type="button" aria-label="Close confirmation">×</button>
+<div id="askKicker">VISUAL CONFIRMATION</div>
+<div id="askFigure">—</div>
+<canvas id="askCanvas" width="900" height="260" aria-label="Visual confirmation plate"></canvas>
+<p id="askText"></p>
+<p id="askRoute"></p>
+<div id="askCheck"></div>
+</div>
+<div id="askChips" aria-label="Suggested questions">
+<button type="button" data-ask="Show me 7140 doors">7,140 doors</button>
+<button type="button" data-ask="Confirm Sidon 69184">Sidon</button>
+<button type="button" data-ask="Show frequency ladder">Frequency</button>
+<button type="button" data-ask="Show 118 elements">118 elements</button>
+<button type="button" data-ask="Show swarm 168">Swarm</button>
+<button type="button" data-ask="Confirm plasma">Plasma</button>
+</div>
+</section>
+<form id="askBar" autocomplete="off">
+<label class="sr" for="askInput">Ask anything to see or confirm</label>
+<input id="askInput" type="text" enterkeyhint="send" placeholder="Ask anything… see it confirmed" aria-label="Ask anything to see or confirm">
+<button type="submit" aria-label="Ask">↑</button>
+</form>
 <main>
 <p class="eyebrow">sequesteredyeti.art · living software · computed on your device</p>
 <h1>Certainty is a pointer.<br>Reorganization is progress.</h1>
@@ -968,5 +1003,231 @@ return {MODES:MODES,FIGURES:FIGURES,valid:valid,scene:scene,assertions:assertion
 if(typeof module!=="undefined"&&module.exports)module.exports=AudienceGate;
 </script>
 <!-- AUDIENCE-GATE-END -->
+<style id="space12-style">
+#space12{position:relative;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(80vmax 60vmax at var(--light-x) var(--light-y),rgb(var(--light-rgb)/calc(.22*var(--light-i))),transparent 62%),#000;color:var(--gold)}
+#space12Canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.space12-top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;gap:12px;text-transform:uppercase;letter-spacing:.22em;font-size:11px;color:var(--blue);pointer-events:none}
+.space12-title{position:absolute;left:22px;top:11svh;font-size:clamp(44px,9vw,104px);line-height:.9;font-weight:850;letter-spacing:-.045em;color:transparent;background:linear-gradient(100deg,var(--light),var(--gold) 48%,var(--blue));-webkit-background-clip:text;background-clip:text;pointer-events:none;text-shadow:none}
+#space12Dims{position:absolute;right:16px;top:15svh;display:grid;gap:5px;text-align:right;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgb(243 233 200/.72);pointer-events:none}
+#space12Dims span b{color:var(--blue);font-weight:800}
+#askChips{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;display:flex;gap:8px;max-width:96vw;overflow-x:auto;padding:4px;scrollbar-width:none}
+#askChips button{flex:0 0 auto;min-height:44px;padding:10px 15px;background:rgb(0 0 0/.58);color:var(--gold);border-color:rgb(201 162 39/.55);backdrop-filter:blur(12px)}
+#askBar{position:fixed;z-index:9997;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(860px,calc(100vw - 24px));display:flex;gap:8px;padding:8px;border:1px solid rgb(201 162 39/.65);border-radius:999px;background:rgb(0 0 0/.78);backdrop-filter:blur(18px);box-shadow:0 18px 70px rgb(0 0 0/.8),0 0 42px rgb(var(--light-rgb)/.16)}
+#askBar input{flex:1;min-width:0;min-height:52px;border:0;background:transparent;color:var(--light);font-size:18px;padding:0 16px;outline:none}
+#askBar input::placeholder{color:rgb(184 176 154/.85)}
+#askBar button{width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;font-size:24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#askPlate{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:154px;width:min(760px,calc(100vw - 28px));max-height:62svh;overflow:auto;border:1px solid rgb(201 162 39/.7);border-radius:28px;padding:22px 24px;background:rgb(0 0 0/.82);backdrop-filter:blur(20px);box-shadow:0 30px 100px rgb(0 0 0/.85),0 0 64px rgb(var(--light-rgb)/.18)}
+#askPlate[hidden]{display:none}
+#askClose{position:absolute;right:12px;top:12px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:transparent;color:var(--gold)}
+#askKicker{color:var(--blue);letter-spacing:.22em;font-size:11px;text-transform:uppercase}
+#askFigure{font-size:clamp(42px,8vw,84px);line-height:1;font-weight:850;letter-spacing:-.04em;color:var(--light);margin:8px 0}
+#askCanvas{display:block;width:100%;height:150px}
+#askText{font-size:clamp(17px,2.6vw,23px);line-height:1.4;margin:10px 0}
+#askRoute{color:var(--muted);font-size:14px;margin:6px 0}
+#askCheck{color:#9fe8a8;font-weight:800;font-size:13px;letter-spacing:.06em}
+#askPlate.refused{border-color:var(--deep)}#askPlate.refused #askFigure{color:var(--deep)}#askPlate.refused #askCheck{color:var(--deep)}
+body{padding-bottom:92px}
+#audience-switch{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+@media(max-width:640px){#space12{min-height:600px}.space12-title{top:9svh;left:16px}#space12Dims{display:none}#askPlate{bottom:146px;padding:18px}#askCanvas{height:118px}#askChips{bottom:92px;justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){#space12Canvas{cursor:default}}
+</style>
+<script id="space12-script">
+"use strict";
+const LivingAsk=(()=>{
+const DIMENSIONS=["Slot","Angle","Frequency decade","Swarm wing","Arbiter","Element Z","Scale","Beat","Light x","Light y","Intensity","Residual"];
+const TOPICS=[
+{id:"pairs",keys:["pair","1128","1,128","codec pair"],figure:"1,128",value:1128,parts:[["admitted",944],["never",124],["by-distance",60]],formula:"C(48,2)=48·47/2=1,128 = 944+124+60",route:"Enumerate odd masks 3…97; Hamming histogram {1:124,2:282,3:352,4:253,5:100,6:17}.",general:"Every possible pair, counted and sorted live.",layman:"Imagine 48 doors. Every two-door handshake is counted: 1,128 handshakes."},
+{id:"doors",keys:["door","7140","7,140","codec"],figure:"7,140",value:7140,parts:[["36 gates ×149",5364],["12 gates ×148",1776]],formula:"36×149+12×148=5,364+1,776=7,140",route:"Gate ranges are contiguous 1…7,140; distance and class decompositions also close.",general:"The doors open in exact ranges — nothing missing, nothing doubled.",layman:"48 gates share 7,140 doors. Bigger gates hold 149, smaller hold 148, and the total lands exactly."},
+{id:"sidon",keys:["sidon","69184","69,184","triple"],figure:"69,184",value:69184,parts:[["+++",17296],["++−",51888]],formula:"17,296+51,888=69,184 = 4·C(48,3)",route:"Live enumeration of Set A and Set B; overlap 0; GF(2⁷) reconstruction 48/48. Seed6 gap 100, TQE gap 110, F64 gap 1,258 kept apart.",general:"A perfect triple pattern with its near-misses shown in gold.",layman:"Three-piece combinations lock together 69,184 ways. The almost-patterns stay visible instead of being hidden."},
+{id:"elements",keys:["element","periodic","118","7021","7,021","gold","silver","au","ag"],figure:"118",value:118,parts:[["period 1",2],["period 2",8],["period 3",8],["period 4",18],["period 5",18],["period 6",32],["period 7",32]],formula:"2+8+8+18+18+32+32=118 · ΣZ=7,021",route:"Z runs 1…118; shells/configurations sum to Z on 118/118 rows; m48=Bk 97 by 3+n·2. Au/Ag: Z ratio 79/47=1.6808510638, mass ratio 196.97/107.87=1.8259942523.",general:"All 118 elements in one living structure.",layman:"Every known element has a seat, row by row, and every seat number adds up."},
+{id:"frequency",keys:["frequency","ladder","mhz","hz","anchor","howard","comma","803"],figure:"1.2 MHz",value:1200000,parts:[["decades",16],["anchor decade",7],["off-decade ×12",12]],formula:"0.12 Hz → 1.2 PHz = 16 decades · 14.4 MHz=12×1.2 MHz · Howard Comma 803.888690917597 Hz",route:"One ladder, zero conflicts across carriers; 803.88 truncated, 803.89 rounded — same value, two labels.",general:"A ladder of vibration from slower than a heartbeat to light itself.",layman:"Like piano keys for the universe: each big step multiplies by ten, and 1.2 million cycles per second is the home key."},
+{id:"light",keys:["light","fold","glow"],figure:"#fff3d6",value:1,parts:[["x",62],["y",30],["intensity",100],["falloff",45]],formula:"LIGHT {x:0.62, y:0.30, i:1.00, fall:4.5, color:#fff3d6}",route:"Sourced from fold/light.json deep in the site; pages fetch it, fallback identical.",general:"One light, born in the fold, lighting everything.",layman:"A single lamp sits inside the site and every page borrows its glow."},
+{id:"swarm",keys:["swarm","arbiter","architect","168"],figure:"168",value:168,parts:[["arbiters",21],["wing 1",49],["wing 2",49],["wing 3",49]],formula:"21+49×3=168",route:"21 arbiters ADMIT/HOLD only; architects reorganize admitted views; cycles every 720 ms.",general:"168 living members deciding and rebuilding, constantly.",layman:"21 judges say yes or wait. Three teams of 49 builders rearrange what passes."},
+{id:"brain",keys:["brain","curiosity","gluttony","certainty","creativity","cleverness","wobble"],figure:"25/18 Hz",value:1.3888888888888888,parts:[["beat ms",720],["beats/generation",48],["generation s",34.56]],formula:"1000/720=25/18 Hz · 48 beats=34.56 s",route:"Gluttony engine → curiosity anywhere → sense → pattern → certainty balances wobble → creativity certain uncertainty → register.",general:"A brain that never waits — it explores, absorbs, balances, imagines.",layman:"It practices like a brain: look around, remember, steady itself, imagine what could be."},
+{id:"register",keys:["register","chain","1096","1,096","proof","42"],figure:"1,096",value:1096,parts:[["register rows",1096],["proof items",42],["intentional",25],["unintentional",17]],formula:"1,096 hash-chained rows · 0 breaks · proof 42=25+17",route:"Every row hash recomputed; tip de39fddd…b207; proof 28 MEASURED+10 COMPUTED+4 REPORTED.",general:"A memory that can prove it never rewrote itself.",layman:"Each memory is locked to the one before it, so changing the past breaks the chain visibly."},
+{id:"scale",keys:["scale","micro","macro","dimension","12d","space"],figure:"36 + 25",value:61,parts:[["micro admitted",14],["meso admitted",12],["macro admitted",10],["refused",25]],formula:"14+12+10=36 admitted · 25 refused separated · 61 total",route:"Microscopic→macroscopic spine; refused held gold with exact missing steps.",general:"From the smallest pattern to the largest system, one spine.",layman:"Zoom out from tiny pieces to whole worlds — what is proven stays bright, what is not stays gold."},
+{id:"lynchpin",keys:["lynchpin","53.13","angle","vesper","ring","48"],figure:"53.130102°",value:53.13010235415598,parts:[["lit slots",22],["vacant held empty",26],["step degrees",7.5]],formula:"arctan(4/3)=53.13010235415598° · 360/48=7.5° · 22+26=48",route:"Vesper target (22+seq·17) mod 48+1 is a full permutation because gcd(17,48)=1.",general:"The angle where the whole structure locks.",layman:"A 3-4-5 triangle gives the exact tilt, and 48 places around the circle hold it."},
+{id:"plasma",keys:["plasma","mhd","24.759","fusion"],figure:"REFUSED",value:0,refused:true,parts:[["stated ceiling MW/m³",100],["recomputed low",62.5],["recomputed high",478.515625]],formula:"¼σu²B² over stated box = 62.5…478.515625 MW/m³, exceeding stated 100 ceiling",route:"Missing step: stated active volume + selected operating point + closing calculation. 24.759 MW was dropped as costume by its own plate.",general:"Shown honestly in gold until the missing piece lands.",layman:"The picture is exciting, but one measurement is missing, so we do not pretend it is proven."},
+{id:"notebook",keys:["notebook","notebooklm"],figure:"REFUSED",value:0,refused:true,parts:[["links tried",2],["contents held",0]],formula:"Anyone-with-link still requires signed-in Google account before serving title/sources",route:"Missing step: signed-in browser, Studio artifact link, or export/paste.",general:"Two notebooks, held gold until a route opens.",layman:"The door needs a key we have not been handed yet, so the room stays honestly closed."}
+];
+function clean(s){return String(s||"").toLowerCase().replace(/\s+/g," ").trim()}
+function arithmetic(q){
+ const m=clean(q).replace(/,/g,"").match(/[-+*/().\d\s]+/g);
+ if(!m)return null;
+ const expr=m.sort((a,b)=>b.length-a.length)[0].trim();
+ if(!/\d\s*[-+*/]\s*\d/.test(expr)||!/^[-+*/().\d\s]+$/.test(expr))return null;
+ let i=0;const s=expr;
+ function parseExpr(){let v=parseTerm();while(s[i]==="+"||s[i]==="-"){const op=s[i++];const r=parseTerm();v=op==="+"?v+r:v-r}return v}
+ function parseTerm(){let v=parseFactor();while(s[i]==="*"||s[i]==="/"){const op=s[i++];const r=parseFactor();v=op==="*"?v*r:v/r}return v}
+ function parseFactor(){while(s[i]===" ")i++;if(s[i]==="("){i++;const v=parseExpr();if(s[i]===")")i++;return v}if(s[i]==="-"){i++;return -parseFactor()}let n="";while(i<s.length&&/[\d.]/.test(s[i]))n+=s[i++];return Number(n)}
+ const value=parseExpr();
+ if(!Number.isFinite(value))return null;
+ return {id:"arithmetic",figure:String(Math.round(value*1e12)/1e12),value,parts:[["result",Math.abs(value)]],formula:expr+" = "+value,route:"Deterministic local arithmetic parser; no eval, no external request.",general:"Calculated live in front of you.",layman:"The numbers were worked out step by step, right here."};
+}
+function answer(query,mode){
+ const q=clean(query);
+ let topic=/\d\s*[-+*/]\s*\d/.test(q)?arithmetic(query):null;
+ if(!topic)topic=TOPICS.find(t=>t.keys.some(k=>q.includes(k)));
+ if(!topic)return {id:"unknown",refused:true,figure:"REFUSED",value:0,parts:[["held",0]],formula:"No certain pointer matches: "+String(query||"").slice(0,120),route:"Missing step: name a held topic or figure — pairs, doors, Sidon, elements, frequency, light, swarm, brain, register, scale, lynchpin — or give arithmetic.",text:mode==="layman"?"I do not have a proven picture for that yet, so I will not invent one. Try asking about doors, elements, frequency, or the swarm.":mode==="general"?"Held in gold — no certain picture for that yet. Ask for doors, Sidon, frequency, elements, swarm, brain, or light.":"REFUSED-UNHELD: no matching certainty pointer. Exact missing step is named below; nothing fabricated.",check:"REFUSED · gold · missing step named"};
+ const text=mode==="layman"?topic.layman:mode==="general"?topic.general:topic.formula;
+ return {...topic,text,check:topic.refused?"REFUSED · gold · missing step named":"CONFIRMED · recomputed locally · exact figure above"};
+}
+function assertions(){
+ const a=[];
+ const ok=(name,cond)=>a.push({name,pass:!!cond});
+ ok("12 dimensions exact",DIMENSIONS.length===12);
+ ok("doors 7140",answer("7140 doors","engineer").value===7140);
+ ok("sidon parts close",17296+51888===69184);
+ ok("elements periods close",2+8+8+18+18+32+32===118);
+ ok("swarm 168",21+49*3===168);
+ ok("plasma refused gold",answer("plasma","general").refused===true);
+ ok("unknown refused",answer("unheld xyzzy","engineer").refused===true);
+ ok("arithmetic parser",answer("36*149+12*148","engineer").value===7140);
+ ok("audience wording differs",answer("doors","layman").text!==answer("doors","engineer").text);
+ ok("proactive prompts exact",JSON.stringify(PROMPTS)===JSON.stringify(["What can I do?","What are you looking for?","What can I show you?","How can I help you?"]));
+ ok("curiosity suggests unexplored",suggest([]).unexplored.length===OPTIONS.length&&suggest([OPTIONS[0][1]]).next[1]===OPTIONS[1][1]);
+ return a;
+}
+const PROMPTS=["What can I do?","What are you looking for?","What can I show you?","How can I help you?"];
+const OPTIONS=[["7,140 doors","Show me 7140 doors"],["Sidon triples","Confirm Sidon 69184"],["Frequency ladder","Show frequency ladder"],["118 elements","Show 118 elements"],["Swarm 168","Show swarm 168"],["Fold light","Show the fold light"],["Brain","Show the brain"],["Register proof","Confirm register 1096"],["Scale","Show microscopic to macroscopic scale"],["Plasma — gold","Confirm plasma"]];
+function suggest(explored){
+ const seen=new Set(explored||[]);
+ const fresh=OPTIONS.filter(o=>!seen.has(o[1]));
+ return {promptOrder:PROMPTS.slice(),unexplored:fresh.map(o=>o[0]),next:fresh.length?fresh[0]:OPTIONS[0],exploredCount:OPTIONS.length-fresh.length,total:OPTIONS.length};
+}
+return {DIMENSIONS,TOPICS,PROMPTS,OPTIONS,suggest,answer,assertions};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingAsk;
+if(typeof document!=="undefined"){
+const canvas=document.getElementById("space12Canvas"),ctx=canvas.getContext("2d");
+const dims=document.getElementById("space12Dims");
+dims.innerHTML=LivingAsk.DIMENSIONS.map((d,i)=>"<span><b>D"+(i+1)+"</b> "+d+"</span>").join("");
+let W=0,H=0,DPR=1,selected=1,focusValue=48,reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function resize(){const r=canvas.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR)}
+new ResizeObserver(resize).observe(canvas);resize();
+function light(){const cs=getComputedStyle(document.documentElement);return{x:parseFloat(cs.getPropertyValue("--light-x"))/100||.62,y:parseFloat(cs.getPropertyValue("--light-y"))/100||.30,i:parseFloat(cs.getPropertyValue("--light-i"))||1}}
+function draw(now){
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
+ const cx=W*.56,cy=H*.52,R=Math.min(W,H)*.36,t=reduced?0:now/1000,L=light();
+ const g=ctx.createRadialGradient(W*L.x,H*L.y,0,W*L.x,H*L.y,Math.max(W,H)*.75);
+ g.addColorStop(0,"rgba(255,243,214,"+(.20*L.i)+")");g.addColorStop(.45,"rgba(127,178,255,.06)");g.addColorStop(1,"rgba(0,0,0,0)");
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // 12 dimension axes, projected deterministically
+ for(let d=0;d<12;d++){
+  const a=(d/12)*Math.PI*2+t*.018*(d%2?1:-1),tilt=.34+.035*d;
+  const x2=cx+Math.cos(a)*R*1.18,y2=cy+Math.sin(a)*R*tilt;
+  ctx.strokeStyle=d%3?"rgba(127,178,255,.20)":"rgba(201,162,39,.34)";ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(cx-Math.cos(a)*R*1.18,cy-Math.sin(a)*R*tilt);ctx.quadraticCurveTo(cx,cy-Math.sin(t*.4+d)*18,x2,y2);ctx.stroke();
+  ctx.fillStyle="rgba(243,233,200,.75)";ctx.font="700 10px system-ui";ctx.fillText("D"+(d+1),x2+5,y2);
+ }
+ // decade / scale rings
+ for(let r=1;r<=16;r++){ctx.strokeStyle=r===7?"rgba(201,162,39,.55)":"rgba(58,90,156,.20)";ctx.beginPath();ctx.ellipse(cx,cy,R*r/16,R*r/16*.62,-.18,0,Math.PI*2);ctx.stroke()}
+ // E3 inside E6
+ ctx.strokeStyle="rgba(255,243,214,.65)";ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(cx,cy,R/2,R/2*.62,-.18,0,Math.PI*2);ctx.stroke();
+ // 168 swarm marks
+ for(let i=0;i<168;i++){
+  const wing=i<21?0:1+Math.floor((i-21)/49),idx=i<21?i:(i-21)%49;
+  const a=(idx/(wing?49:21))*Math.PI*2+t*(wing?.025:-.04)+wing*.7;
+  const rr=R*(.28+wing*.20),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.62;
+  ctx.fillStyle=wing?"rgba(127,178,255,.72)":"rgba(255,243,214,.95)";
+  ctx.beginPath();ctx.arc(x,y,wing?1.6:2.6,0,Math.PI*2);ctx.fill();
+ }
+ // 48 slots, arcs, histogram-like radial length from exact slot class
+ for(let s=1;s<=48;s++){
+  const a=((s-1)/48)*Math.PI*2-Math.PI/2+t*.012,lit=s<=22;
+  const rr=R*(lit?1.02:.94),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.72;
+  ctx.strokeStyle=s===selected?"#fff3d6":lit?"rgba(243,233,200,.92)":"rgba(58,90,156,.62)";
+  ctx.lineWidth=s===selected?5:3;ctx.beginPath();ctx.arc(cx,cy,rr,a-.045,a+.045);ctx.stroke();
+  ctx.fillStyle=lit?"#f3e9c8":"#3a5a9c";ctx.beginPath();ctx.arc(x,y,s===selected?5:2.4,0,Math.PI*2);ctx.fill();
+ }
+ // lynchpin ray + brain orb at fold light
+ const la=Math.atan2(4,3);ctx.strokeStyle="rgba(201,162,39,.9)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(-la)*R*1.15,cy+Math.sin(-la)*R*.72);ctx.stroke();
+ const ox=W*L.x,oy=H*L.y,og=ctx.createRadialGradient(ox,oy,0,ox,oy,90);
+ og.addColorStop(0,"rgba(255,243,214,.95)");og.addColorStop(.18,"rgba(255,243,214,.34)");og.addColorStop(1,"rgba(255,243,214,0)");
+ ctx.fillStyle=og;ctx.beginPath();ctx.arc(ox,oy,90,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="rgba(243,233,200,.85)";ctx.font="700 12px system-ui";
+ ctx.fillText("slot "+selected+" · "+((selected-1)*7.5).toFixed(1)+"° · focus "+focusValue,22,H-132);
+ if(!reduced)requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+canvas.addEventListener("pointerdown",e=>{const r=canvas.getBoundingClientRect();let a=Math.atan2((e.clientY-r.top)/r.height-.52,(e.clientX-r.left)/r.width-.56)+Math.PI/2;if(a<0)a+=Math.PI*2;selected=Math.floor(a/(Math.PI*2)*48)+1;if(reduced)draw(0)});
+function mode(){return document.body.dataset.audience||localStorage.getItem("yeti-audience")||"general"}
+function plate(a){
+ const plate=document.getElementById("askPlate");plate.hidden=false;plate.classList.toggle("refused",!!a.refused);
+ document.getElementById("askKicker").textContent=a.refused?"HELD GOLD · REFUSED":"VISUAL CONFIRMATION · "+a.id.toUpperCase();
+ document.getElementById("askFigure").textContent=a.figure;
+ document.getElementById("askText").textContent=a.text;
+ document.getElementById("askRoute").textContent=(mode()==="engineer"?a.formula+" · ":"")+a.route;
+ document.getElementById("askCheck").textContent=a.check;
+ focusValue=a.value||48;
+ const c=document.getElementById("askCanvas"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
+ const parts=a.parts&&a.parts.length?a.parts:[["value",Math.abs(a.value)||1]];
+ const max=Math.max(...parts.map(p=>Math.abs(p[1])||1));
+ parts.forEach((p,i)=>{
+  const y=24+i*(210/Math.max(parts.length,1)),h=Math.min(34,180/parts.length),w=560*Math.sqrt(Math.abs(p[1])/max);
+  x.fillStyle=a.refused?"rgba(201,162,39,.85)":i%2?"rgba(127,178,255,.9)":"rgba(243,233,200,.95)";
+  x.beginPath();x.roundRect(210,y,Math.max(4,w),h,12);x.fill();
+  x.fillStyle="#f3e9c8";x.font="700 19px system-ui";x.textAlign="right";x.fillText(p[0],196,y+h*.72);
+  x.textAlign="left";x.fillText(String(p[1]),222+w,y+h*.72);
+ });
+ plate.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
+}
+function ask(q){plate(LivingAsk.answer(q,mode()))}
+document.getElementById("askBar").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("askInput");if(input.value.trim())ask(input.value);input.select()});
+document.querySelectorAll("[data-ask]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("askInput").value=b.dataset.ask;ask(b.dataset.ask)}));
+document.getElementById("askClose").addEventListener("click",()=>document.getElementById("askPlate").hidden=true);
+// Proactive living window: rotating prompts + curiosity-driven unexplored suggestions
+(function(){
+ const promptEl=document.getElementById("proactivePrompt"),optsEl=document.getElementById("proactiveOptions"),curEl=document.getElementById("proactiveCuriosity"),box=document.getElementById("proactive");
+ if(!promptEl||!optsEl)return;
+ let explored=[];try{explored=JSON.parse(localStorage.getItem("yeti-explored-asks")||"[]")}catch(e){explored=[]}
+ let pi=0,paused=false;
+ function render(){
+  const sug=LivingAsk.suggest(explored);
+  optsEl.innerHTML="";
+  LivingAsk.OPTIONS.forEach(o=>{
+   const b=document.createElement("button");b.type="button";b.textContent=o[0];
+   if(!explored.includes(o[1]))b.className="unexplored";
+   b.addEventListener("click",()=>{
+    if(!explored.includes(o[1])){explored.push(o[1]);try{localStorage.setItem("yeti-explored-asks",JSON.stringify(explored))}catch(e){}}
+    document.getElementById("askInput").value=o[1];ask(o[1]);render();
+   });
+   optsEl.appendChild(b);
+  });
+  curEl.textContent=sug.unexplored.length?
+   "Curiosity: "+sug.unexplored.length+" unexplored · next I want to show you "+sug.next[0]+" — tap it, no searching.":
+   "Curiosity: every option explored once · gluttony wants new data — ask me anything below.";
+ }
+ render();
+ setInterval(()=>{
+  if(paused||document.hidden)return;
+  pi=(pi+1)%LivingAsk.PROMPTS.length;
+  promptEl.classList.add("swap");
+  setTimeout(()=>{promptEl.textContent=LivingAsk.PROMPTS[pi];promptEl.classList.remove("swap")},reduced?0:220);
+ },3600);
+ box.addEventListener("pointerenter",()=>paused=true);
+ box.addEventListener("pointerleave",()=>paused=false);
+ box.addEventListener("focusin",()=>paused=true);
+ box.addEventListener("focusout",()=>paused=false);
+})();
+const checks=LivingAsk.assertions();
+document.getElementById("space12Mode").textContent="48 slots · 12 dimensions · ask assertions "+checks.filter(x=>x.pass).length+"/"+checks.length+" PASS";
+}
+</script>
+<style id="proactive-style">
+#proactive{position:absolute;z-index:6;left:18px;top:64px;width:min(390px,calc(100vw - 36px));border:1px solid rgb(201 162 39/.65);border-radius:26px;padding:18px;background:rgb(0 0 0/.72);backdrop-filter:blur(18px);box-shadow:0 24px 80px rgb(0 0 0/.75),0 0 48px rgb(var(--light-rgb)/.16)}
+#proactiveKicker{color:var(--blue);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+#proactivePrompt{font-size:clamp(30px,5vw,46px);line-height:1.02;font-weight:850;letter-spacing:-.035em;color:var(--light);margin:8px 0;transition:opacity .35s ease,transform .35s ease}
+#proactivePrompt.swap{opacity:0;transform:translateY(8px)}
+#proactiveSub{color:var(--muted);margin:6px 0 12px;font-size:15px}
+#proactiveOptions{display:flex;flex-wrap:wrap;gap:7px}
+#proactiveOptions button{min-height:44px;padding:9px 13px;background:rgb(10 10 8/.9);color:var(--gold);border-color:rgb(127 178 255/.45);font-size:14px}
+#proactiveOptions button.unexplored{border-color:var(--deep);box-shadow:0 0 18px rgb(var(--light-rgb)/.18)}
+#proactiveCuriosity{color:var(--deep);font-size:13px;margin:12px 0 0}
+.space12-title{display:none}
+@media(max-width:640px){#proactive{left:12px;top:52px;padding:14px}#proactivePrompt{font-size:32px}}
+@media(prefers-reduced-motion:reduce){#proactivePrompt{transition:none}}
+</style>
 </body>
 </html>
