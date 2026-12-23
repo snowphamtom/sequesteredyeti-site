@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>The Fold — E3 inside E6 · Living Software</title>
+<meta name="description" content="Nested deeper in the fold: E3 inside E6, same light, same certainty pointers, generator register view. Computed in your browser.">
+<style>
+:root{--field:#000000;--gold:#f3e9c8;--deep:#c9a227;--blue:#7fb2ff;--blue2:#3a5a9c;--light:#fff3d6;--muted:#b8b09a;--panel:#0a0a08;--line:#2a2618}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 520px at 62% 0%,rgba(255,243,214,.14),transparent 60%),var(--field);color:var(--gold);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 18px 72px}h1{font-size:clamp(34px,7vw,72px);line-height:.95;margin:18px 0 8px;letter-spacing:-.03em}
+h2{font-size:clamp(24px,4vw,38px);margin:0 0 10px}.eyebrow{color:var(--blue);text-transform:uppercase;letter-spacing:.18em;font-size:12px}
+.lede{color:var(--muted);max-width:760px;font-size:18px}section{border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:22px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{border:1px solid var(--line);border-radius:16px;padding:16px;background:#050505}
+.big{font-size:34px;font-weight:750;color:var(--light)}.muted{color:var(--muted)}a{color:var(--blue)}
+button{min-height:48px;padding:12px 18px;border-radius:999px;border:1px solid var(--deep);background:transparent;color:var(--gold);font-weight:750;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left}th{color:var(--blue)}
+.pass{color:#9fe8a8;font-weight:800}.fail{color:#ff9b9b;font-weight:800}.goldslot{border:1px dashed var(--deep);color:var(--deep);border-radius:14px;padding:14px}
+pre{white-space:pre-wrap;word-break:break-word;background:#000;border:1px solid var(--line);border-radius:14px;padding:14px;max-height:420px;overflow:auto;font-size:12px}
+.fold{position:relative;border:1px solid var(--blue2);border-radius:28px;padding:28px}.fold .inner{border:1px solid var(--deep);border-radius:20px;padding:22px;margin:18px}
+.bar{height:14px;background:#17150f;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--blue),var(--deep))}
+</style></head><body><main>
+<p class="eyebrow"><a href="../">← living</a> · deeper in the fold · same light</p>
+<h1>E3 inside E6.</h1>
+<p class="lede">Not beside it. Inside it. This page is nested one fold deeper than <a href="../">/living/</a> and shares its perspective: one constant light (x 0.62 · y 0.30 · intensity 1.00 · falloff 4.5 · #fff3d6), the same certainty pointers, the same generator register in your browser. Work actions build in GitHub; when certain, data publishes here by light — pointer, formula, hash — not by carrying bulk.</p>
+<section class="fold" aria-label="Nested perspective"><div class="eyebrow">E6 — outer perspective</div>
+<div class="inner"><div class="eyebrow">E3 — inner perspective, shared light</div>
+<p class="big" id="ratio">E3 / E6 = 1/2</p><p class="muted">Nested time: ratio 1/2 COMPUTED from the nesting statement; physical effects OPEN. The fold is a perspective, not a claim beyond scope.</p>
+<div class="bar"><i style="width:50%"></i></div></div>
+<p class="muted">Outer ring: site + repo + workflow. Inner ring: this page + certainty.json + register. Same core, new order, no new datum.</p></section>
+<section><h2>Assertions — recomputed here</h2><div id="assertions"></div>
+<p><button id="run">Run assertions</button> <a href="../certainty.json">certainty.json</a> · <a href="../">up to /living/</a></p></section>
+<section><h2>Certainty pointers (shared)</h2><div style="overflow:auto"><table><thead><tr><th>Pointer</th><th>Value</th><th>Formula / route</th><th>Certainty</th></tr></thead><tbody id="pointers"></tbody></table></div></section>
+<section><h2>Generator register — this browser</h2>
+<div class="grid"><div class="card"><div class="big" id="rows">0</div><div class="muted">register rows</div></div>
+<div class="card"><div class="big" id="tip">—</div><div class="muted">chain tip</div></div>
+<div class="card"><div class="big" id="gens">0</div><div class="muted">generations absorbed</div></div></div>
+<pre id="register"></pre><p class="muted">Same localStorage register as <a href="../">/living/</a> — absorb or generate there, read the chain here, deeper in the fold.</p></section>
+<section><h2>Refused, held gold</h2><div class="grid">
+<div class="goldslot">Plasma calculation — REFUSED-UNHELD.</div>
+<div class="goldslot">Physical effects of nested time — OPEN.</div>
+<div class="goldslot">Element-frequency assignment — REFUSED-UNHELD.</div></div></section>
+<footer class="muted">★ interaction: measure the leftover, admit what fits, refuse and record the rest · zero = ignition/origin, held empty · gold = refusal/audit</footer>
+</main><script>
+"use strict";
+const LIGHT={x:0.62,y:0.30,i:1.00,fall:4.5,color:"#fff3d6"};
+const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+const pointers=[["pairs",1128,"C(48,2); 944+124+60","COMPUTED"],["doors",7140,"36×149 + 12×148","COMPUTED"],["sidon",69184,"4×C(48,3) = 17,296 + 51,888","COMPUTED"],["register",1096,"hash-chain rows; tip de39fddd…b207","MEASURED"],["elements",118,"periods 2+8+8+18+18+32+32","MEASURED"],["sigmaZ",7021,"118×119/2","COMPUTED"],["howardCommaHz",803.888690917597,"415.304697579945 × 1.935660","COMPUTED"],["lynchpinDeg",53.13010235415598,"degrees(atan(4/3))","COMPUTED"],["swarm",168,"21 + 49×3","COMPUTED"],["f64Remainder",1258,"69,184 − 67,926","COMPUTED"],["anchorHz",1200000,"1.2 MHz","REPORTED"]];
+function assertions(){return[["E3/E6=1/2",3/6===1/2],["C(48,2)=1,128",C(48,2)===1128],["944+124+60=1,128",944+124+60===1128],["36×149+12×148=7,140",36*149+12*148===7140],["4×C(48,3)=69,184",4*C(48,3)===69184],["Periods sum 118",[2,8,8,18,18,32,32].reduce((a,b)=>a+b,0)===118],["ΣZ=7,021",118*119/2===7021],["21+49×3=168",21+49*3===168],["F64 remainder 1,258",69184-67926===1258],["Howard Comma",Math.abs(415.304697579945*1.935660-803.888690917597)<1e-9],["Lynchpin",Math.abs(Math.atan(4/3)*180/Math.PI-53.13010235415598)<1e-12],["Light shared x=0.62",LIGHT.x===0.62&&LIGHT.color==="#fff3d6"]].map(([name,ok])=>({name,ok:!!ok}))}
+if(typeof module!=="undefined"&&module.exports)module.exports={LIGHT,pointers,assertions};
+if(typeof document!=="undefined"){const $=id=>document.getElementById(id);
+const render=()=>{const a=assertions();$("assertions").innerHTML="<p class='big'>"+a.filter(x=>x.ok).length+"/"+a.length+" PASS</p>"+a.map(x=>"<div><span class='"+(x.ok?"pass":"fail")+"'>"+(x.ok?"PASS":"FAIL")+"</span> "+x.name+"</div>").join("")};
+$("pointers").innerHTML=pointers.map(p=>"<tr><td>"+p[0]+"</td><td><strong>"+p[1].toLocaleString("en-US",{maximumFractionDigits:12})+"</strong></td><td>"+p[2]+"</td><td>"+p[3]+"</td></tr>").join("");
+let r=[];try{r=JSON.parse(localStorage.getItem("sequesteredyeti.living.register.v1")||"[]")}catch(e){}
+$("rows").textContent=r.length;$("tip").textContent=r.length?r[r.length-1].hash.slice(0,12)+"…":"—";$("gens").textContent=r.filter(x=>x.kind==="generation").length;
+$("register").textContent=r.length?r.map(x=>x.seq+" · "+x.kind+" · "+x.hash.slice(0,16)+"… · "+x.note).join("\n"):"Register empty in this browser — generate at /living/ first.";
+render();$("run").onclick=render;}
+</script></body></html>

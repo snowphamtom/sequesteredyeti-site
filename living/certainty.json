@@ -1,0 +1,116 @@
+{
+  "schema": "sequesteredyeti.living.certainty/v1",
+  "perspective": {
+    "outer": "E6",
+    "inner": "E3",
+    "relation": "E3 inside E6; nested repo/page shares the same light and certainty pointers, deeper in the fold"
+  },
+  "light": {
+    "x": 0.62,
+    "y": 0.3,
+    "i": 1.0,
+    "fall": 4.5,
+    "color": "#fff3d6"
+  },
+  "source": {
+    "path": "living/index.html",
+    "bytes": 22739,
+    "sha256": "5c8d10e64d1a2545ce45489df0b8e3154c3da53caeab4d69e904f7067fcfef33"
+  },
+  "pointers": [
+    {
+      "name": "pairs",
+      "value": 1128,
+      "formula": "C(48,2); 944+124+60",
+      "certainty": "COMPUTED"
+    },
+    {
+      "name": "doors",
+      "value": 7140,
+      "formula": "36*149 + 12*148",
+      "certainty": "COMPUTED"
+    },
+    {
+      "name": "sidon",
+      "value": 69184,
+      "formula": "4*C(48,3) = 17296 + 51888",
+      "certainty": "COMPUTED"
+    },
+    {
+      "name": "register",
+      "value": 1096,
+      "formula": "hash-chain rows; tip de39fddd...b207",
+      "certainty": "MEASURED"
+    },
+    {
+      "name": "elements",
+      "value": 118,
+      "formula": "periods 2+8+8+18+18+32+32",
+      "certainty": "MEASURED"
+    },
+    {
+      "name": "sigmaZ",
+      "value": 7021,
+      "formula": "118*119/2",
+      "certainty": "COMPUTED"
+    },
+    {
+      "name": "howardCommaHz",
+      "value": 803.888690917597,
+      "formula": "415.304697579945 * 1.935660",
+      "certainty": "COMPUTED"
+    },
+    {
+      "name": "lynchpinDeg",
+      "value": 53.13010235415598,
+      "formula": "degrees(atan(4/3))",
+      "certainty": "COMPUTED"
+    },
+    {
+      "name": "swarm",
+      "value": 168,
+      "formula": "21 + 49*3",
+      "certainty": "COMPUTED"
+    },
+    {
+      "name": "proof",
+      "value": 42,
+      "formula": "25 intentional + 17 unintentional",
+      "certainty": "MEASURED"
+    },
+    {
+      "name": "accomplishments",
+      "value": 101,
+      "formula": "A1-A101 register",
+      "certainty": "MEASURED"
+    },
+    {
+      "name": "f64Remainder",
+      "value": 1258,
+      "formula": "69184 - 67926",
+      "certainty": "COMPUTED"
+    },
+    {
+      "name": "anchorHz",
+      "value": 1200000,
+      "formula": "1.2 MHz; period 0.833333... us",
+      "certainty": "REPORTED"
+    }
+  ],
+  "sums": {
+    "pairs": 1128,
+    "doors": 7140,
+    "sidon": 69184,
+    "elements": 118,
+    "sigmaZ": 7021,
+    "swarm": 168,
+    "proof": 42,
+    "scale": 61
+  },
+  "refused": [
+    "plasma calculation REFUSED-UNHELD",
+    "notebook contents REFUSED-UNHELD",
+    "individual codec pair membership REFUSED-UNHELD",
+    "element-frequency assignment REFUSED-UNHELD"
+  ]
+}
