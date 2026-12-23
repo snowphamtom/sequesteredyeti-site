@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 70177,
-    "sha256": "0159d5fdab65eb5733e1a91d43ca78401ec05b59ce9877ff8a59d8fbde1ddfdc"
+    "bytes": 82619,
+    "sha256": "e87409e9dbfc4c7f144ebf5e85419e4e8e04b8073c85a3dedf59c38cabca6b9d"
   },
   "pointers": [
     {
@@ -135,5 +135,18 @@
     "creativity": "certain uncertainty: imagined variations inside exact radius (unexplored/48)*(1/48), labeled INFERRED",
     "improvementLog": "per generation exact senses, distinct slots, resources, assertions, register rows, wobble, new data, fetches, with deltas",
     "liveChange": "light, orb size/glow, wobble bar, traversal scene, counters, engine status, and improvement log update live in browser"
+  },
+  "visual": {
+    "hero": "48-ring layered-arc canvas, no WebGL, no external assets/fonts",
+    "marks": {
+      "slots": 48,
+      "lit": 22,
+      "vacant": 26,
+      "decades": 16,
+      "swarm": 168,
+      "lynchpinDeg": 53.13010235415598
+    },
+    "lightSource": "living/fold/light.json",
+    "performance": "DPR capped 1.5, rAF paused offscreen/hidden, reduced-motion still plate, fps measured on page"
   }
 }

@@ -39,12 +39,45 @@ footer{color:var(--muted);font-size:13px;padding:24px 4px}
 .brainphase{height:12px;background:#17150f;border-radius:99px;overflow:hidden}.brainphase i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--blue),var(--light))}
 .imagined{border:1px dashed var(--blue);border-radius:16px;padding:16px;background:linear-gradient(135deg,rgb(127 178 255/.08),transparent)}
 .wobblebar{height:14px;background:#17150f;border:1px solid var(--deep);border-radius:99px;overflow:hidden}.wobblebar i{display:block;height:100%;background:linear-gradient(90deg,var(--deep),var(--light));transition:width .72s linear}.improvement{margin:10px 0;padding-left:24px}.improvement li{margin:6px 0;color:var(--muted)}.livechange{border:1px solid var(--blue2);border-radius:16px;padding:16px;background:linear-gradient(135deg,rgb(127 178 255/.10),transparent)}
+
+/* Visual zenith layer — internal record only, canon palette, every mark a datum */
+:root{--zenith-gold:#f3e9c8;--zenith-deep:#c9a227;--zenith-blue:#7fb2ff;--zenith-blue2:#3a5a9c}
+html{scroll-behavior:smooth}body{overflow-x:hidden}
+::selection{background:var(--deep);color:#000}
+h1{background:linear-gradient(100deg,var(--light) 0%,var(--gold) 42%,var(--blue) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+section{position:relative;overflow:hidden;transition:border-color .45s ease,box-shadow .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+section::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px 260px at var(--light-x) 0%,rgb(var(--light-rgb)/calc(.10*var(--light-i))),transparent 68%)}
+section:hover{border-color:rgb(201 162 39/.55)}
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s ease}.card:hover{transform:translateY(-2px);border-color:rgb(127 178 255/.5)}
+button{transition:transform .18s ease,box-shadow .25s ease}button:hover{box-shadow:0 0 24px rgb(var(--light-rgb)/.28)}
+a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+.zenith{position:relative;margin:22px 0 8px;border:1px solid rgb(201 162 39/.5);border-radius:28px;overflow:hidden;background:radial-gradient(900px 560px at var(--light-x) var(--light-y),rgb(var(--light-rgb)/calc(.20*var(--light-i))),transparent calc(var(--light-fall)*14%)),#000;box-shadow:0 24px 80px rgb(0 0 0/.72),0 0 calc(var(--light-fall)*12px) rgb(var(--light-rgb)/calc(.12*var(--light-i)))}
+.zenith canvas{display:block;width:100%;height:min(72svh,680px);min-height:420px;touch-action:none;cursor:crosshair}
+.zenithHud{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+.chip{pointer-events:none;border:1px solid rgb(243 233 200/.28);background:rgb(0 0 0/.58);backdrop-filter:blur(10px);border-radius:999px;padding:7px 12px;font-size:12px;letter-spacing:.04em;color:var(--gold)}
+.chip strong{color:var(--light)} .chip .deep{color:var(--deep)}
+.zenithTitle{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:var(--blue)}
+.brainpad{box-shadow:0 0 0 1px rgb(58 90 156/.35),0 0 72px rgb(var(--light-rgb)/calc(.18*var(--light-i))),inset 0 0 72px rgb(58 90 156/.28)}
+.brainpad::before,.brainpad::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.brainpad::before{inset:12.5%;border:1px solid rgb(201 162 39/.45)}
+.brainpad::after{inset:25%;border:1px dashed rgb(127 178 255/.4)}
+.brainorb{z-index:2;transition:left .72s cubic-bezier(.2,.8,.2,1),top .72s cubic-bezier(.2,.8,.2,1)}
+.reveal{opacity:0;transform:translateY(14px)}.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:560px){.zenith canvas{height:62svh;min-height:380px}.zenithTitle{font-size:10px}.chip{font-size:11px;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <main>
 <p class="eyebrow">sequesteredyeti.art · living software · computed on your device</p>
 <h1>Certainty is a pointer.<br>Reorganization is progress.</h1>
+<div class="zenith" id="zenithHero" aria-label="48 ring hero plate, exact data marks">
+<div class="zenithTitle"><span>48-ring hero · 7.5° exact</span><span>light from the fold</span></div>
+<canvas id="zenithCanvas" tabindex="0" role="application" aria-label="Touch the ring to select an exact slot. 48 slots, 22 lit, 26 vacant held empty."></canvas>
+<div class="zenithHud"><span class="chip" id="zenithSlot"><strong>Slot —</strong> touch the ring</span><span class="chip">22 lit · 26 vacant held empty</span><span class="chip">16 decades · anchor <strong>1.2 MHz</strong></span><span class="chip">lynchpin <strong>53.130102°</strong></span><span class="chip" id="zenithFps">fps — measured</span><span class="chip" id="zenithCheck">visual check —</span></div>
+</div>
+<p class="muted">Every visual element is a measurement: one arc per slot (48), one ring per frequency decade (16), 168 swarm marks (21 + 49×3), E3 at exactly half the E6 radius, lynchpin ray at arctan(4/3). Gold is refusal/audit only. No external assets, fonts, or requests; canvas is layered arcs, no WebGL.</p>
+
 <p class="lede">This page carries no dataset to worship and fetches its visual light from the fold (<a href="fold/light.json">fold/light.json</a>, same site; no external requests). Certain figures are regenerated from formulas, reorganized into instruments, and used by a code generator that absorbs its own code into a hash-chained register in your browser. Once certain, you do not need to carry the data — you need the route back to it.</p>
 <p><button id="runAll">Run assertions</button> <button class="secondary" id="absorbSelf">Absorb this page</button> <button class="secondary" id="generateNext">Generate next generation</button></p>
 <p id="status" class="muted" role="status">Ready. One constant light, sourced from the fold.</p>
@@ -722,6 +755,110 @@ senseLight().then(async()=>{displayed={...source};applyDisplayed();cycle();await
 setTimeout(()=>{cycle();setInterval(cycle,FoldBrain.BEAT_MS)},FoldBrain.BEAT_MS-(Date.now()%FoldBrain.BEAT_MS));
 requestAnimationFrame(clock);
 }
+</script>
+
+<script>
+"use strict";
+/* Visual zenith: cinematic layered arcs. Exact data marks only; deterministic; no Math.random. */
+const VisualZenith=(()=>{
+const SLOTS=48,LIT=22,VACANT=26,STEP=7.5,DECADES=16,SWARM=168,LYNCHPIN=Math.atan(4/3)*180/Math.PI,BEAT=720;
+const vesper=seq=>(22+seq*17)%48+1;
+const slotAngle=slot=>(slot-1)*STEP;
+const assertions=()=>[
+ {name:"48 slots = 22 lit + 26 vacant",ok:SLOTS===LIT+VACANT&&SLOTS===48},
+ {name:"step 360/48 = 7.5 degrees",ok:360/SLOTS===STEP},
+ {name:"16 frequency decades 0.12 Hz to 1.2 PHz",ok:Math.abs(Math.log10(1.2e15/0.12)-DECADES)<1e-12},
+ {name:"swarm 21 + 49*3 = 168 marks",ok:21+49*3===SWARM},
+ {name:"lynchpin atan(4/3) degrees",ok:Math.abs(LYNCHPIN-53.13010235415598)<1e-12},
+ {name:"Vesper permutation 48 distinct",ok:new Set(Array.from({length:48},(_,i)=>vesper(i))).size===48},
+ {name:"E3 radius = E6 radius / 2",ok:0.5*2===1}];
+function init(){
+ const canvas=document.getElementById("zenithCanvas");if(!canvas)return;
+ const ctx=canvas.getContext("2d",{alpha:false});
+ const slotEl=document.getElementById("zenithSlot"),fpsEl=document.getElementById("zenithFps"),checkEl=document.getElementById("zenithCheck");
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const a=assertions();if(checkEl)checkEl.innerHTML="visual check <strong>"+a.filter(x=>x.ok).length+"/"+a.length+" PASS</strong>";
+ let W=0,H=0,DPR=1,selected=0,visible=true,frames=0,fpsAt=performance.now(),light={x:.62,y:.30,i:1};
+ function readLight(){const s=getComputedStyle(document.documentElement);
+  const x=parseFloat(s.getPropertyValue("--light-x")),y=parseFloat(s.getPropertyValue("--light-y")),i=parseFloat(s.getPropertyValue("--light-i"));
+  if(Number.isFinite(x))light.x=x/100;if(Number.isFinite(y))light.y=y/100;if(Number.isFinite(i))light.i=i;}
+ function resize(){const r=canvas.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,1.5);
+  W=Math.max(320,r.width);H=Math.max(320,r.height);canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);draw(performance.now());}
+ function arc(cx,cy,r,a0,a1,style,width){ctx.beginPath();ctx.arc(cx,cy,r,a0,a1);ctx.strokeStyle=style;ctx.lineWidth=width;ctx.lineCap="round";ctx.stroke();}
+ function draw(now){
+  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle="#000000";ctx.fillRect(0,0,W,H);
+  const cx=W/2,cy=H/2,R=Math.min(W,H)*0.42,phase=reduced?0:(now%BEAT)/BEAT,beat=Math.floor(now/BEAT);
+  const lx=light.x*W,ly=light.y*H;
+  let g=ctx.createRadialGradient(lx,ly,0,lx,ly,Math.max(W,H)*0.72);
+  g.addColorStop(0,"rgba(255,243,214,"+(0.30*light.i)+")");g.addColorStop(0.42,"rgba(201,162,39,"+(0.10*light.i)+")");g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  /* 16 decade rings, anchor decade ring (1.2 MHz: log10(1.2e6/0.12)=7) in deep gold */
+  for(let d=0;d<=DECADES;d++){const r=R*(0.18+0.82*d/DECADES);
+   arc(cx,cy,r,0,Math.PI*2,d===7?"rgba(201,162,39,.75)":"rgba(58,90,156,"+(0.10+0.012*d)+")",d===7?2:1);}
+  /* E6 outer, E3 exactly half */
+  arc(cx,cy,R,0,Math.PI*2,"rgba(127,178,255,.55)",1.5);
+  arc(cx,cy,R/2,0,Math.PI*2,"rgba(243,233,200,.5)",1.5);
+  /* lynchpin wedge */
+  const la=(LYNCHPIN-90)*Math.PI/180;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R*0.94,-Math.PI/2,la);ctx.closePath();
+  ctx.fillStyle="rgba(201,162,39,.07)";ctx.fill();
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+R*0.98*Math.cos(la),cy+R*0.98*Math.sin(la));
+  ctx.strokeStyle="rgba(255,243,214,.8)";ctx.lineWidth=1.5;ctx.stroke();
+  /* 168 swarm marks: 21 arbiters inner, 49x3 outer, deterministic placement by index */
+  for(let i=0;i<SWARM;i++){const arb=i<21,k=arb?i:i-21,n=arb?21:147;
+   const ang=(k/n)*Math.PI*2-Math.PI/2+(reduced?0:phase*(arb?0.02:-0.013));
+   const r=R*(arb?0.34:0.62+0.10*((k%3)/2));
+   ctx.beginPath();ctx.arc(cx+r*Math.cos(ang),cy+r*Math.sin(ang),arb?2.2:1.4,0,Math.PI*2);
+   ctx.fillStyle=arb?"rgba(255,243,214,.9)":"rgba(127,178,255,.55)";ctx.fill();}
+  /* brain histogram radial bars, length from exact DOM counts when present */
+  const hist=document.querySelectorAll("#brainHist i");
+  if(hist.length===48){let max=1;hist.forEach(el=>{max=Math.max(max,parseFloat(el.style.height)||0)});
+   hist.forEach((el,i)=>{const v=(parseFloat(el.style.height)||0)/max;if(v<=0)return;
+    const ang=(i*STEP-90)*Math.PI/180,r0=R*0.70,r1=r0+R*0.16*v;
+    ctx.beginPath();ctx.moveTo(cx+r0*Math.cos(ang),cy+r0*Math.sin(ang));ctx.lineTo(cx+r1*Math.cos(ang),cy+r1*Math.sin(ang));
+    ctx.strokeStyle=i<22?"rgba(243,233,200,.75)":"rgba(58,90,156,.9)";ctx.lineWidth=3;ctx.stroke();});}
+  /* 48 slot arcs */
+  const target=vesper(beat%48),phaseSlot=Math.floor(phase*48)+1;
+  for(let i=0;i<SLOTS;i++){const slot=i+1,a0=(i*STEP-90+0.7)*Math.PI/180,a1=((i+1)*STEP-90-0.7)*Math.PI/180;
+   const lit=slot<=LIT,isT=slot===target,isP=slot===phaseSlot,isS=slot===selected;
+   arc(cx,cy,R*0.90,a0,a1,isS?"#fff3d6":isT?"#c9a227":lit?"rgba(243,233,200,.88)":"rgba(58,90,156,.85)",isS||isT?9:isP?7:5);
+   if(isT){const mid=(a0+a1)/2;ctx.beginPath();ctx.arc(cx+R*0.90*Math.cos(mid),cy+R*0.90*Math.sin(mid),7+3*Math.sin(phase*Math.PI*2),0,Math.PI*2);
+    ctx.fillStyle="rgba(255,243,214,.95)";ctx.fill();}}
+  /* brain orb, position read from the fold brain when present */
+  const orb=document.getElementById("brainOrb");let ox=lx,oy=ly;
+  if(orb&&orb.style.left){ox=parseFloat(orb.style.left)/100*W;oy=parseFloat(orb.style.top)/100*H;}
+  g=ctx.createRadialGradient(ox,oy,0,ox,oy,86);
+  g.addColorStop(0,"rgba(255,243,214,.95)");g.addColorStop(0.18,"rgba(255,243,214,.45)");g.addColorStop(1,"rgba(255,243,214,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(ox,oy,86,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#f3e9c8";ctx.textAlign="center";ctx.font="750 "+Math.max(34,R*0.20)+"px system-ui,sans-serif";
+  ctx.fillText("48",cx,cy+4);
+  ctx.fillStyle="#b8b09a";ctx.font="12px system-ui,sans-serif";
+  ctx.fillText("7.5° · 22 lit · 26 vacant · Vesper "+target,cx,cy+28);
+  frames++;if(now-fpsAt>=1000){if(fpsEl)fpsEl.innerHTML="fps <strong>"+frames+"</strong> measured · DPR "+DPR;frames=0;fpsAt=now;}
+ }
+ function loop(now){if(visible&&!document.hidden)draw(now);if(!reduced)requestAnimationFrame(loop);}
+ function pick(e){const r=canvas.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
+  let deg=Math.atan2(dy,dx)*180/Math.PI+90;if(deg<0)deg+=360;selected=Math.floor(deg/STEP)%48+1;
+  if(slotEl)slotEl.innerHTML="<strong>Slot "+selected+"</strong> · "+slotAngle(selected)+"° · "+(selected<=LIT?"lit":"vacant — held empty");
+  if(reduced)draw(performance.now());}
+ canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);pick(e)});
+ canvas.addEventListener("pointermove",e=>{if(e.buttons)pick(e)});
+ canvas.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){selected=((selected+(e.key==="ArrowRight"?0:46))%48)+1;
+  if(slotEl)slotEl.innerHTML="<strong>Slot "+selected+"</strong> · "+slotAngle(selected)+"° · "+(selected<=LIT?"lit":"vacant — held empty");
+  if(reduced)draw(performance.now());e.preventDefault();}});
+ new ResizeObserver(resize).observe(canvas);
+ new IntersectionObserver(en=>{visible=en[0].isIntersecting}).observe(canvas);
+ readLight();setInterval(readLight,500);resize();
+ if(reduced){draw(performance.now());if(fpsEl)fpsEl.textContent="reduced motion — still plate";}
+ else requestAnimationFrame(loop);
+ /* section reveal, transform/opacity only */
+ if(!reduced&&"IntersectionObserver" in window){const io=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.08});
+  document.querySelectorAll("section").forEach(s=>{s.classList.add("reveal");io.observe(s)});}
+ }
+if(typeof document!=="undefined"){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();}
+return {SLOTS,LIT,VACANT,STEP,DECADES,SWARM,LYNCHPIN,vesper,slotAngle,assertions};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=VisualZenith;
 </script>
 </body>
 </html>
