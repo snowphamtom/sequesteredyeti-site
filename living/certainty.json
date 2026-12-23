@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 157343,
-    "sha256": "30456a1c483e56bbce48663ff8eb557fdd4e78264841def24afda0540638db74"
+    "bytes": 177604,
+    "sha256": "b430ca4db42a799e25bdea1bf8390ee7928c72e65a1621d9962ff1e28fe146bd"
   },
   "pointers": [
     {
@@ -95,6 +95,12 @@
       "value": 1200000,
       "formula": "1.2 MHz; period 0.833333... us",
       "certainty": "REPORTED"
+    },
+    {
+      "name": "cube48",
+      "value": 110592,
+      "formula": "48^3; shell 13256=12696+552+8; interior 46^3=97336",
+      "certainty": "COMPUTED"
     }
   ],
   "sums": {
@@ -105,7 +111,8 @@
     "sigmaZ": 7021,
     "swarm": 168,
     "proof": 42,
-    "scale": 61
+    "scale": 61,
+    "cube48": 110592
   },
   "refused": [
     "plasma calculation REFUSED-UNHELD",
@@ -207,5 +214,42 @@
       "flowerTotal": 19
     },
     "light": "fold light x0.62 y0.30 #fff3d6"
+  },
+  "cube48": {
+    "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 \u00b7 Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
+    "cells": 110592,
+    "formula": "48^3",
+    "shell": 13256,
+    "interior": 97336,
+    "shellPartition": {
+      "faceInteriors": 12696,
+      "edges": 552,
+      "corners": 8
+    },
+    "coordinates": "doubled centered -47,-45,...,47 per axis; positions span 47 intervals, unit-cell union spans 48",
+    "formsSolidCenters": {
+      "cube": 110592,
+      "sphere": 54088,
+      "octahedron": 18400,
+      "tetrahedron": 36896,
+      "cuboctahedron": 92192,
+      "flowerColumns": 47424,
+      "torus": 11440,
+      "axesCross": 560
+    },
+    "formsDrawnShell": {
+      "cube": 13256,
+      "sphere": 12616,
+      "octahedron": 4232,
+      "tetrahedron": 8472,
+      "cuboctahedron": 11048,
+      "flowerColumns": 1976,
+      "torus": 3488,
+      "axesCross": 560
+    },
+    "flowerOfLifeCenters": 19,
+    "fieldOfVision": "spotlight radius 0.42, focal starts fold light x0.62 y0.30; visible+culled=drawn shell exact",
+    "perspective": "yaw/pitch exact 7.5-degree steps; arcs only; 3D measured cells",
+    "tiers": "IDN/ENUM/MOD/WIP stated in section; discrepancies first"
   }
 }

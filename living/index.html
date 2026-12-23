@@ -236,6 +236,78 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,sel
 <div id="photoAssertions" aria-label="Photoreal renderer assertions"></div>
 </section>
 
+
+<section aria-labelledby="cube48-h" id="cube48">
+<div class="eyebrow">Improved · Claude artifact Qa3EknJCAP7NewCkagRR5d rebuilt from measured data</div>
+<h2 id="cube48-h">Cube 48 · Measured Forms</h2>
+<p class="muted">48 places along each side. <strong>48³ = 110,592</strong> three-dimensional measured cells, pre-designed in the space, composed — not generated — with flower-of-life arcs and shown only inside your field of vision. Move the pointer or touch the canvas: the spotlight is the dancer's light, the focal point is yours, and only the cells inside line of sight are drawn, counted exactly. Everything outside is already there, held dark, shown when you look there.</p>
+<p role="group" aria-label="Measured form">
+<button type="button" class="secondary" data-cube-form="cube">Cube shell</button>
+<button type="button" class="secondary" data-cube-form="sphere">Sphere shell</button>
+<button type="button" class="secondary" data-cube-form="octa">Octahedron</button>
+<button type="button" class="secondary" data-cube-form="tetra">Tetrahedron</button>
+<button type="button" class="secondary" data-cube-form="cubocta">Cuboctahedron</button>
+<button type="button" class="secondary" data-cube-form="flower">Flower columns</button>
+<button type="button" class="secondary" data-cube-form="torus">Torus shell</button>
+<button type="button" class="secondary" data-cube-form="axes">Axes cross</button>
+</p>
+<p role="group" aria-label="Perspective in exact 7.5 degree steps">
+<button type="button" class="secondary" data-cube-rot="yaw-">Yaw −7.5°</button>
+<button type="button" class="secondary" data-cube-rot="yaw+">Yaw +7.5°</button>
+<button type="button" class="secondary" data-cube-rot="pitch-">Pitch −7.5°</button>
+<button type="button" class="secondary" data-cube-rot="pitch+">Pitch +7.5°</button>
+</p>
+<canvas id="cube48Canvas" width="960" height="640" style="width:100%;height:auto;border-radius:24px;border:1px solid #2a2618;background:#000;touch-action:none" aria-label="Cube 48 measured forms: 110592 cells, flower-of-life arcs, spotlight field of vision follows pointer or touch"></canvas>
+<p id="cube48Status" role="status">Cube 48: enumerating 110,592 cells…</p>
+
+<div class="how">
+<h3>Method and evidence tiers — discrepancies stated first</h3>
+<p class="muted"><strong>IDN</strong> identity: arithmetic that closes exactly. <strong>ENUM</strong> exhaustive enumeration of all 110,592 cell centers in this browser. <strong>MOD</strong> model/design value: a specified dimension, internally consistent. <strong>WIP</strong> open gap, quantified. Nothing is smuggled between tiers.</p>
+<ol class="muted">
+<li><strong>Source contents unheld [WIP].</strong> Claude artifact <code>Qa3EknJCAP7NewCkagRR5d</code> is held by title only — “Cube 48 · Measured Forms” — and <code>LmknA9t3sKkhYiuEF7TPcK</code> by neither title nor content. This rebuild therefore improves from the title and the measured house data; it does not claim to reproduce either artifact's interior. Paste/upload of either code closes the gap.</li>
+<li><strong>48 positions span 47 intervals [IDN].</strong> Cell centers sit at doubled coordinates −47, −45, …, 47 on each axis: center-to-center span 47 cell units, center hull volume 47³ = 103,823. The 48 unit cells themselves span 48 units, union volume 48³ = 110,592. Difference 6,769. Both figures are used, each in its own scope, never merged.</li>
+<li><strong>No center cell [IDN].</strong> 48 is even, so the cube center is a corner shared by exactly 8 central cells (doubled coordinates ±1 on each axis), not a cell. The flower-of-life center likewise falls between cells; its 19 arc centers are lattice points, not cell centers.</li>
+<li><strong>Center counts ≠ continuous volumes [ENUM vs IDN].</strong> Counting centers inside a form is sampling, not volume: sphere centers 54,088 vs continuous 57,905.836 (short 3,817.836); octahedron 18,400 vs 18,432 (short 32); tetrahedron 36,896 vs 36,864 (over 32); cuboctahedron 92,192 vs 92,160 (over 32). The ±32s are boundary parity, stated, not smoothed.</li>
+<li><strong>Straight edges are perceived arcs [MOD].</strong> The cube's edges are drawn as chains of cell arcs under perspective; the renderer contains no straight-line primitive. The measured straight quantities — side 48, face diagonal 48√2 = 67.882251, space diagonal 48√3 = 83.138439 — live in the tables, not in the drawing.</li>
+</ol>
+
+<h3>The lattice, counted step by step [IDN + ENUM]</h3>
+<table>
+<tr><th>Quantity</th><th>Exact figure</th><th>Derivation</th><th>Tier</th></tr>
+<tr><td>Cells</td><td>110,592</td><td>48³ = 48 × 2,304</td><td>IDN</td></tr>
+<tr><td>Outer shell</td><td>13,256</td><td>110,592 − 46³ = 110,592 − 97,336</td><td>IDN</td></tr>
+<tr><td>Shell partition</td><td>12,696 + 552 + 8</td><td>6 face interiors 6·46² + 12 edges 12·46 + 8 corners</td><td>IDN</td></tr>
+<tr><td>Interior</td><td>97,336</td><td>46³; 87.99…% of cells never touch the surface</td><td>IDN</td></tr>
+<tr><td>Concentric shells</td><td>24 shells</td><td>shell t (1…24) holds 24t² − 24t + 8 cells; cumulative 8t³; t=1: 8, t=2: 56, t=12: 3,176, t=24: 13,256</td><td>IDN</td></tr>
+<tr><td>Parity classes</td><td>55,296 + 55,296</td><td>checkerboard halves of 110,592, exact</td><td>ENUM</td></tr>
+<tr><td>Planes</td><td>48 per axis · 2,304 cells each</td><td>144 plane instances; every cell in exactly 3, incidences 331,776 = 3 × 110,592</td><td>IDN</td></tr>
+<tr><td>Axis lines</td><td>2,304 per axis · 6,912 total</td><td>each line 48 cells; incidences 331,776 again</td><td>IDN</td></tr>
+<tr><td>Face-neighbor pairs</td><td>324,864</td><td>3 axes × 47 joins × 48² lines</td><td>IDN</td></tr>
+<tr><td>Degrees</td><td>8×3 · 552×4 · 12,696×5 · 97,336×6</td><td>corners, edges, faces, interior; degree sum 649,728 = 2 × 324,864</td><td>IDN</td></tr>
+<tr><td>Symmetry</td><td>48 operations · 24 rotations</td><td>full octahedral group; the 48 here is group order, a different scope from the 48 places — preserved apart</td><td>IDN</td></tr>
+<tr><td>Euler</td><td>8 − 12 + 6 = 2</td><td>vertices − edges + faces</td><td>IDN</td></tr>
+<tr><td>Diagonals</td><td>67.882251 · 83.138439</td><td>face 48√2; space 48√3; center-to-center space diagonal 47√3 = 81.406388</td><td>IDN</td></tr>
+<tr><td>Lynchpin</td><td>53.130102°</td><td>arctan(4/3); the 3-4-5 tilt inside the 48 space, step 360/48 = 7.5°</td><td>IDN</td></tr>
+</table>
+
+<h3>Eight measured forms — solid centers, shell cells drawn, continuous volume</h3>
+<p class="muted">Doubled centered coordinates a, b, c ∈ {−47, −45, …, 47}. “Solid” counts centers satisfying the form's inequality [ENUM]; “drawn” is the shell subset rendered as 3D cells inside the spotlight; “continuous” is the exact volume of the form inscribed in the side-48 union [IDN]. Flower columns: 19 hexagonal-lattice centers (1 + 6 + 12, spacing 16 doubled units = 8 cells), column radius 8 doubled units = 4 cells, drawn where the columns meet the cube shell. Torus: ring radius 32, tube radius 12 doubled units (16 and 6 cells), drawn shell 10² &lt; d² ≤ 12². Axes cross: at least two coordinates within ±1 doubled unit — the three center bars, 560 cells.</p>
+<table>
+<tr><th>Form</th><th>Inequality (doubled coords)</th><th>Solid centers [ENUM]</th><th>Drawn shell [ENUM]</th><th>Continuous volume [IDN]</th></tr>
+<tr><td>Cube</td><td>max(|a|,|b|,|c|) ≤ 47</td><td>110,592</td><td>13,256</td><td>110,592</td></tr>
+<tr><td>Sphere</td><td>a² + b² + c² ≤ 47²</td><td>54,088</td><td>12,616 (43² &lt; r² ≤ 47²)</td><td>57,905.836 = (4/3)π·24³, ratio π/6 of cube</td></tr>
+<tr><td>Octahedron</td><td>|a| + |b| + |c| ≤ 48</td><td>18,400</td><td>4,232 (43 &lt; sum ≤ 48)</td><td>18,432 = 110,592/6</td></tr>
+<tr><td>Tetrahedron</td><td>max(a+b+c, −a−b+c, −a+b−c, a−b−c) ≤ 48</td><td>36,896</td><td>8,472 (44 &lt; max ≤ 48)</td><td>36,864 = 110,592/3</td></tr>
+<tr><td>Cuboctahedron</td><td>|a| + |b| + |c| ≤ 96</td><td>92,192</td><td>11,048 (sum &gt; 92 or on cube shell)</td><td>92,160 = 5·110,592/6</td></tr>
+<tr><td>Flower columns</td><td>distance in (a,b) to nearest of 19 centers ≤ 8</td><td>47,424</td><td>1,976 (∩ cube shell)</td><td>not claimed — overlapping columns, no closed form asserted [WIP]</td></tr>
+<tr><td>Torus</td><td>(√(a²+b²) − 32)² + c² ≤ 12²</td><td>11,440</td><td>3,488</td><td>11,369.784 = 2π²·16·6²</td></tr>
+<tr><td>Axes cross</td><td>≥2 of |a|,|b|,|c| ≤ 1</td><td>560</td><td>560</td><td>three 48×1×1 bars overlapping at the 2³ center: 3·48 − 3·2 + 8 = 134 cell-units [IDN, different scope from center count]</td></tr>
+</table>
+<p class="muted">Field of vision [MOD]: spotlight radius 0.42 of the canvas short side, focal point starting at the fold light (x 0.62, y 0.30, #fff3d6). Perspective yaw/pitch move in exact 7.5° slot steps from a measured start (yaw 37.5°, pitch −22.5°). Nearer cells draw larger; far-to-near painter order; arcs only. Visible + culled = drawn-shell total, exact, reported live under the canvas.</p>
+<div id="cube48Assertions" aria-label="Cube 48 assertions"></div>
+</div>
+</section>
+
 <section><h2>Refused, held gold</h2><div class="grid">
 <div class="goldslot">Plasma calculation — REFUSED-UNHELD. Missing: a closing calculation with stated inputs, volume, and operating point.</div>
 <div class="goldslot">Notebook contents behind sign-in — REFUSED-UNHELD until a share/export route lands.</div>
@@ -1113,6 +1185,7 @@ const TOPICS=[
 {id:"brain",keys:["brain","curiosity","gluttony","certainty","creativity","cleverness","wobble"],figure:"25/18 Hz",value:1.3888888888888888,parts:[["beat ms",720],["beats/generation",48],["generation s",34.56]],formula:"1000/720=25/18 Hz · 48 beats=34.56 s",route:"Gluttony engine → curiosity anywhere → sense → pattern → certainty balances wobble → creativity certain uncertainty → register.",general:"A brain that never waits — it explores, absorbs, balances, imagines.",layman:"It practices like a brain: look around, remember, steady itself, imagine what could be."},
 {id:"register",keys:["register","chain","1096","1,096","proof","42"],figure:"1,096",value:1096,parts:[["register rows",1096],["proof items",42],["intentional",25],["unintentional",17]],formula:"1,096 hash-chained rows · 0 breaks · proof 42=25+17",route:"Every row hash recomputed; tip de39fddd…b207; proof 28 MEASURED+10 COMPUTED+4 REPORTED.",general:"A memory that can prove it never rewrote itself.",layman:"Each memory is locked to the one before it, so changing the past breaks the chain visibly."},
 {id:"scale",keys:["scale","micro","macro","dimension","12d","space"],figure:"36 + 25",value:61,parts:[["micro admitted",14],["meso admitted",12],["macro admitted",10],["refused",25]],formula:"14+12+10=36 admitted · 25 refused separated · 61 total",route:"Microscopic→macroscopic spine; 36 admitted exact and 25 register entries measured separately.",general:"From the smallest pattern to the largest system, one spine.",layman:"Zoom out from tiny pieces to whole worlds — what is proven stays bright, what is not stays gold."},
+{id:"cube48",keys:["cube 48","cube48","measured forms","110592","110,592","48^3","48³"],figure:"110,592",value:110592,parts:[["outer shell cells",13256],["interior cells",97336],["face interiors",12696],["edge cells",552],["corners",8]],formula:"48³=110,592 · shell 13,256=12,696+552+8 · interior 46³=97,336",route:"Exhaustive enumeration of doubled centered coordinates −47,−45,…,47 on each axis; eight measured forms counted solid and shell in the Cube 48 section below.",general:"A cube of 110,592 measured cells, every form counted exactly.",layman:"48 places along each side makes 110,592 tiny rooms. The outside skin and the inside are counted separately, and they add up."},
 {id:"lynchpin",keys:["lynchpin","53.13","angle","vesper","ring","48"],figure:"53.130102°",value:53.13010235415598,parts:[["lit slots",22],["vacant held empty",26],["step degrees",7.5]],formula:"arctan(4/3)=53.13010235415598° · 360/48=7.5° · 22+26=48",route:"Vesper target (22+seq·17) mod 48+1 is a full permutation because gcd(17,48)=1.",general:"The angle where the whole structure locks.",layman:"A 3-4-5 triangle gives the exact tilt, and 48 places around the circle hold it."},
 {id:"plasma",keys:["plasma","mhd","24.759","fusion"],figure:"62.5–478.515625",value:478.515625,measuredBoundary:true,parts:[["stated ceiling MW/m³",100],["recomputed low",62.5],["recomputed high",478.515625]],formula:"¼σu²B² over stated box = 62.5…478.515625 MW/m³, exceeding stated 100 ceiling",route:"Measured marks: stated ceiling, recomputed low, and recomputed high from the stated input box. Active volume and operating point are not in the measured input, so no yield figure is calculated.",general:"The calculated range is exact from the stated inputs.",layman:"The checked numbers are shown exactly. No extra number is added."},
 {id:"notebook",keys:["notebook","notebooklm"],figure:"2 links",value:2,measuredBoundary:true,parts:[["links tried",2],["contents held",0]],formula:"Anyone-with-link still requires signed-in Google account before serving title/sources",route:"Measured marks: two links tried and zero contents held. No notebook content figure is calculated from link counts.",general:"Two links tried. Contents held: zero.",layman:"Two links were checked. Contents held: zero."}
@@ -1260,7 +1333,7 @@ function assertions(){
 const GREETING="Hello, I'll be your personal arbiter and escort. How can I help you?";
 function greetingFrame(count){return GREETING.slice(0,Math.max(0,Math.min(GREETING.length,count|0)))}
 const PROMPTS=["What can I do?","What are you looking for?","What can I show you?","How can I help you?"];
-const OPTIONS=[["7,140 doors","Show me 7140 doors"],["Sidon triples","Confirm Sidon 69184"],["Frequency ladder","Show frequency ladder"],["118 elements","Show 118 elements"],["Swarm 168","Show swarm 168"],["Fold light","Show the fold light"],["Brain","Show the brain"],["Register proof","Confirm register 1096"],["Scale","Show microscopic to macroscopic scale"],["Plasma","Confirm plasma"]];
+const OPTIONS=[["7,140 doors","Show me 7140 doors"],["Sidon triples","Confirm Sidon 69184"],["Frequency ladder","Show frequency ladder"],["118 elements","Show 118 elements"],["Swarm 168","Show swarm 168"],["Fold light","Show the fold light"],["Brain","Show the brain"],["Register proof","Confirm register 1096"],["Scale","Show microscopic to macroscopic scale"],["Cube 48 forms","Show Cube 48 measured forms 110592"],["Plasma","Confirm plasma"]];
 function suggest(explored){
  const seen=new Set(explored||[]);
  const fresh=OPTIONS.filter(o=>!seen.has(o[1]));
@@ -1798,6 +1871,206 @@ const html=checks.map(c=>"<p>"+(c.pass?"PASS":"FAIL")+" · "+c.name+"</p>").join
 if($("mirrorAssertions"))$("mirrorAssertions").innerHTML=html;
 if($("photoAssertions"))$("photoAssertions").innerHTML=html;
 window.LivingMirrorPhoto=LivingMirrorPhoto;
+}
+</script>
+
+<script id="cube48-script">
+"use strict";
+const Cube48MeasuredForms=(()=>{
+const VALS=[];for(let v=-47;v<=47;v+=2)VALS.push(v);
+const FLOWER=[];
+for(let m=-2;m<=2;m++)for(let n=-2;n<=2;n++)
+ if(Math.max(Math.abs(m),Math.abs(n),Math.abs(m+n))<=2)
+  FLOWER.push({x:16*m+8*n,y:8*Math.sqrt(3)*n});
+function flowerDist(a,b){let d=Infinity;
+ for(const c of FLOWER){const dd=Math.hypot(a-c.x,b-c.y);if(dd<d)d=dd}return d}
+const FORMS=[
+ {id:"cube",label:"Cube shell",hue:222,solid:p=>true,
+  shell:p=>Math.max(Math.abs(p[0]),Math.abs(p[1]),Math.abs(p[2]))===47,
+  solidCount:110592,shellCount:13256},
+ {id:"sphere",label:"Sphere shell",hue:205,
+  solid:p=>p[0]*p[0]+p[1]*p[1]+p[2]*p[2]<=2209,
+  shell:p=>{const r=p[0]*p[0]+p[1]*p[1]+p[2]*p[2];return r>1849&&r<=2209},
+  solidCount:54088,shellCount:12616},
+ {id:"octa",label:"Octahedron",hue:265,
+  solid:p=>Math.abs(p[0])+Math.abs(p[1])+Math.abs(p[2])<=48,
+  shell:p=>{const q=Math.abs(p[0])+Math.abs(p[1])+Math.abs(p[2]);return q>43&&q<=48},
+  solidCount:18400,shellCount:4232},
+ {id:"tetra",label:"Tetrahedron",hue:150,
+  solid:p=>tetraMax(p)<=48,
+  shell:p=>{const q=tetraMax(p);return q>44&&q<=48},
+  solidCount:36896,shellCount:8472},
+ {id:"cubocta",label:"Cuboctahedron",hue:35,
+  solid:p=>Math.abs(p[0])+Math.abs(p[1])+Math.abs(p[2])<=96,
+  shell:p=>{const q=Math.abs(p[0])+Math.abs(p[1])+Math.abs(p[2]);
+   return q<=96&&(q>92||Math.max(Math.abs(p[0]),Math.abs(p[1]),Math.abs(p[2]))===47)},
+  solidCount:92192,shellCount:11048},
+ {id:"flower",label:"Flower columns",hue:320,
+  solid:p=>flowerDist(p[0],p[1])<=8,
+  shell:p=>flowerDist(p[0],p[1])<=8&&
+   Math.max(Math.abs(p[0]),Math.abs(p[1]),Math.abs(p[2]))===47,
+  solidCount:47424,shellCount:1976},
+ {id:"torus",label:"Torus shell",hue:185,
+  solid:p=>torusD2(p)<=144,
+  shell:p=>{const d=torusD2(p);return d>100&&d<=144},
+  solidCount:11440,shellCount:3488},
+ {id:"axes",label:"Axes cross",hue:45,
+  solid:p=>axesCross(p),shell:p=>axesCross(p),
+  solidCount:560,shellCount:560}
+];
+function tetraMax(p){const[a,b,c]=p;
+ return Math.max(a+b+c,-a-b+c,-a+b-c,a-b-c)}
+function torusD2(p){const q=Math.hypot(p[0],p[1])-32;return q*q+p[2]*p[2]}
+function axesCross(p){return (Math.abs(p[0])<=1)+(Math.abs(p[1])<=1)+(Math.abs(p[2])<=1)>=2}
+let CELLS=null;
+function cells(){if(CELLS)return CELLS;const out=[];
+ for(const a of VALS)for(const b of VALS)for(const c of VALS)out.push([a,b,c]);
+ CELLS=out;return out}
+function counts(){const all=cells();const out={total:all.length,forms:{}};
+ for(const f of FORMS){let solid=0,shell=0;
+  for(const p of all){if(f.solid(p))solid++;if(f.shell(p))shell++}
+  out.forms[f.id]={solid,shell}}
+ let parity=[0,0],shellCells=0,central=0;
+ for(const p of all){
+  parity[(((p[0]+47)/2+(p[1]+47)/2+(p[2]+47)/2)%2+2)%2]++;
+  if(Math.max(Math.abs(p[0]),Math.abs(p[1]),Math.abs(p[2]))===47)shellCells++;
+  if(Math.max(Math.abs(p[0]),Math.abs(p[1]),Math.abs(p[2]))===1)central++}
+ out.parity=parity;out.shellCells=shellCells;out.central=central;
+ return out}
+function project(p,yawDeg,pitchDeg){
+ const yaw=yawDeg*Math.PI/180,pitch=pitchDeg*Math.PI/180;
+ const[a,b,c]=p;
+ const x1=a*Math.cos(yaw)+c*Math.sin(yaw);
+ const z1=-a*Math.sin(yaw)+c*Math.cos(yaw);
+ const y2=b*Math.cos(pitch)-z1*Math.sin(pitch);
+ const z2=b*Math.sin(pitch)+z1*Math.cos(pitch);
+ const persp=240/(240-z2);
+ return{x:x1*persp,y:y2*persp,z:z2,persp}}
+function view(formId,yawDeg,pitchDeg,focal,spotRadius){
+ const f=FORMS.find(q=>q.id===formId)||FORMS[0];
+ const selected=[];
+ for(const p of cells())if(f.shell(p)){
+  const q=project(p,yawDeg,pitchDeg);
+  selected.push({p,px:0.5+q.x/112,py:0.5-q.y/112,z:q.z,persp:q.persp,
+   shell:(Math.max(Math.abs(p[0]),Math.abs(p[1]),Math.abs(p[2]))+1)/2})}
+ const visible=selected.filter(q=>
+  Math.hypot(q.px-focal.x,(q.py-focal.y)*0.6666666666666666)<=spotRadius);
+ visible.sort((u,v)=>u.z-v.z);
+ const flower=FLOWER.map(c=>{
+  const q=project([c.x,c.y,0],yawDeg,pitchDeg);
+  return{x:0.5+q.x/112,y:0.5-q.y/112,persp:q.persp}});
+ const flowerVisible=flower.filter(q=>
+  Math.hypot(q.x-focal.x,(q.y-focal.y)*0.6666666666666666)<=spotRadius).length;
+ return{form:f,selected:selected.length,visible,visibleCount:visible.length,
+  culledCount:selected.length-visible.length,flower,flowerVisible,
+  flowerTotal:FLOWER.length,yawDeg,pitchDeg,focal,spotRadius}}
+function assertions(){
+ const c=counts();const out=[];
+ const ok=(name,pass)=>out.push({name,pass:!!pass});
+ ok("48^3 = 110,592 cells enumerated",c.total===110592&&48**3===110592);
+ ok("shell 13,256 = 12,696+552+8; interior 46^3 = 97,336",
+  c.shellCells===13256&&12696+552+8===13256&&46**3===97336&&13256+97336===110592);
+ let shellSum=0;for(let t=1;t<=24;t++)shellSum+=24*t*t-24*t+8;
+ ok("24 concentric shells sum to 110,592; cumulative 8t^3",shellSum===110592&&8*24**3===110592);
+ ok("parity halves 55,296 + 55,296",c.parity[0]===55296&&c.parity[1]===55296);
+ ok("no center cell: exactly 8 central cells",c.central===8);
+ ok("degree sum 649,728 = 2 x 324,864 face-neighbor pairs",
+  8*3+552*4+12696*5+97336*6===649728&&3*47*48*48===324864);
+ ok("flower-of-life centers 19 = 1+6+12",FLOWER.length===19);
+ for(const f of FORMS)
+  ok(f.label+" solid "+f.solidCount+" / drawn shell "+f.shellCount+" [ENUM]",
+   c.forms[f.id].solid===f.solidCount&&c.forms[f.id].shell===f.shellCount);
+ ok("continuous volumes: octa 18,432, tetra 36,864, cubocta 92,160 (center counts differ by 32, stated)",
+  110592/6===18432&&110592/3===36864&&5*110592/6===92160&&
+  c.forms.octa.solid===18432-32&&c.forms.tetra.solid===36864+32&&
+  c.forms.cubocta.solid===92160+32);
+ const v=view("cube",37.5,-22.5,{x:0.62,y:0.30},0.42);
+ const small=view("cube",37.5,-22.5,{x:0.62,y:0.30},0.18);
+ ok("field of vision: visible + culled = 13,256 exact",
+  v.visibleCount+v.culledCount===13256&&v.selected===13256);
+ ok("spotlight culling monotonic: smaller radius shows fewer",
+  small.visibleCount<v.visibleCount&&small.culledCount>v.culledCount);
+ ok("perspective steps exact 7.5 degrees; nearer cells larger",
+  360/48===7.5&&project([0,0,47],0,0).persp>project([0,0,-47],0,0).persp);
+ ok("lynchpin arctan(4/3) = 53.13010235415598 degrees",
+  Math.abs(Math.atan(4/3)*180/Math.PI-53.13010235415598)<1e-12);
+ return out}
+return{VALS,FLOWER,FORMS,cells,counts,project,view,assertions,
+ LIGHT:{x:0.62,y:0.30,color:"#fff3d6"}};
+})();
+if(typeof globalThis!=="undefined")globalThis.Cube48MeasuredForms=Cube48MeasuredForms;
+if(typeof document!=="undefined"&&document.getElementById("cube48Canvas")){
+ const $=id=>document.getElementById(id);
+ let formId="cube",yaw=37.5,pitch=-22.5,focal={x:0.62,y:0.30},queued=false;
+ function draw(){
+  const cv=$("cube48Canvas"),ctx=cv.getContext("2d");
+  const W=cv.width,H=cv.height,M=Math.min(W,H);
+  const v=Cube48MeasuredForms.view(formId,yaw,pitch,focal,0.42);
+  ctx.clearRect(0,0,W,H);
+  const bg=ctx.createRadialGradient(focal.x*W,focal.y*H,1,focal.x*W,focal.y*H,M*0.75);
+  bg.addColorStop(0,"rgba(255,243,214,0.20)");bg.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=bg;ctx.beginPath();ctx.arc(W/2,H/2,W,0,Math.PI*2);ctx.fill();
+  /* flower-of-life arcs: 19 centers, radius 16 doubled units, projected */
+  for(const c of v.flower){
+   const inside=Math.hypot(c.x-focal.x,(c.y-focal.y)*0.6666666666666666)<=0.42;
+   ctx.strokeStyle=inside?"rgba(201,162,39,0.55)":"rgba(201,162,39,0.10)";
+   ctx.lineWidth=1.2;
+   ctx.beginPath();
+   ctx.ellipse(c.x*W,c.y*H,16/112*W*c.persp,16/112*H*c.persp,0,0,Math.PI*2);
+   ctx.stroke()}
+  /* only visible 3D cells drawn, far to near, each an arc with measured light */
+  for(const q of v.visible){
+   const x=q.px*W,y=q.py*H;
+   const rad=Math.max(1.1,3.4*q.persp);
+   const lightDist=Math.hypot(q.px-0.62,q.py-0.30);
+   const L=Math.max(6,Math.min(86,74-58*lightDist+q.shell));
+   const g=ctx.createRadialGradient(x-rad*0.45,y-rad*0.5,0.5,x,y,rad);
+   g.addColorStop(0,"hsl("+v.form.hue+",80%,"+L+"%)");
+   g.addColorStop(0.6,"hsl("+v.form.hue+",70%,"+Math.max(5,L*0.55)+"%)");
+   g.addColorStop(1,"hsl("+v.form.hue+",75%,5%)");
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill()}
+  /* spotlight: dancer stage, world beyond held dark */
+  const sg=ctx.createRadialGradient(focal.x*W,focal.y*H,M*0.42*0.55,focal.x*W,focal.y*H,M*0.42*1.7);
+  sg.addColorStop(0,"rgba(255,243,214,0.10)");
+  sg.addColorStop(0.62,"rgba(0,0,0,0)");
+  sg.addColorStop(1,"rgba(0,0,0,0.80)");
+  ctx.fillStyle=sg;ctx.beginPath();ctx.arc(W/2,H/2,W,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="rgba(255,243,214,0.40)";ctx.lineWidth=1;
+  ctx.beginPath();ctx.ellipse(focal.x*W,focal.y*H,0.42*W,0.42*H,0,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.arc(focal.x*W,focal.y*H,5,0,Math.PI*2);ctx.stroke();
+  $("cube48Status").textContent=
+   v.form.label+" · 48³ = 110,592 cells · drawn shell "+v.selected+
+   " · visible in spotlight "+v.visibleCount+
+   " · held outside field of vision "+v.culledCount+
+   " · flower-of-life arcs lit "+v.flowerVisible+"/19"+
+   " · yaw "+yaw+"° pitch "+pitch+"° (7.5° steps)"+
+   " · focal x "+focal.x.toFixed(3)+" y "+focal.y.toFixed(3)+
+   " · spotlight radius 0.42 · arcs only · light x 0.62 y 0.30 #fff3d6.";
+  document.querySelectorAll("[data-cube-form]").forEach(b=>
+   b.setAttribute("aria-pressed",String(b.dataset.cubeForm===formId)))}
+ function queue(){if(queued)return;queued=true;
+  requestAnimationFrame(()=>{queued=false;draw()})}
+ document.querySelectorAll("[data-cube-form]").forEach(b=>
+  b.addEventListener("click",()=>{formId=b.dataset.cubeForm;queue()}));
+ document.querySelectorAll("[data-cube-rot]").forEach(b=>
+  b.addEventListener("click",()=>{
+   const r=b.dataset.cubeRot;
+   if(r==="yaw-")yaw-=7.5;if(r==="yaw+")yaw+=7.5;
+   if(r==="pitch-")pitch-=7.5;if(r==="pitch+")pitch+=7.5;
+   queue()}));
+ const cv=$("cube48Canvas");
+ const setFocal=e=>{const r=cv.getBoundingClientRect();
+  const t=e.touches&&e.touches[0]?e.touches[0]:e;
+  focal={x:Math.max(0,Math.min(1,(t.clientX-r.left)/r.width)),
+         y:Math.max(0,Math.min(1,(t.clientY-r.top)/r.height))};
+  queue()};
+ cv.addEventListener("pointermove",setFocal);
+ cv.addEventListener("pointerdown",setFocal);
+ cv.addEventListener("touchmove",setFocal,{passive:true});
+ draw();
+ const checks=Cube48MeasuredForms.assertions();
+ $("cube48Assertions").innerHTML=checks.map(c=>
+  "<p>"+(c.pass?"PASS":"FAIL")+" · "+c.name+"</p>").join("");
 }
 </script>
 </body>
