@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="index,follow"><title>Arbiter — Sequestered Yeti</title>
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><title>Arbiter — Sequestered Yeti</title>
 <meta name="description" content="Hello, I'll be your personal arbiter and escort. How can I help you?">
 <style>:root{--field:#000;--gold:#f3e9c8;--deep:#c9a227;--blue:#7fb2ff;--light:#fff3d6;--muted:#b8b09a;--light-rgb:255 243 214;--light-x:62%;--light-y:30%;--light-i:1}
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#000;color:var(--gold);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
@@ -3934,5 +3934,39 @@ if(typeof window!=="undefined")window.LivingCreativeCombinations=api;
 return api})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingCreativeCombinations;
 
+</script>
+<style id="arbiter-site-conductor-style">
+#arbiterStage canvas{transition:opacity 720ms linear;pointer-events:none}
+#arbiterDepth{z-index:5}#arbiterStage{--video-cx:48.744775691045233%;--video-cy:45.57849043384403%;--video-changed:0.2409676297391141}#homeHero{object-position:var(--video-cx) var(--video-cy);filter:drop-shadow(0 0 18px rgb(115 224 231/.28)) drop-shadow(0 0 42px rgb(248 219 237/.16))}
+#proactive,#askBar{box-shadow:0 0 0 1px rgb(255 243 214/.08),0 18px 60px rgb(0 0 0/.55)}
+</style>
+<script id="arbiter-site-conductor-script">
+const LivingSiteConductor=(()=>{"use strict";
+const CANVASES=["arbiterGeometry4","arbiterXYZVanishing","arbiterSilk","arbiterCubicPixels","arbiterColorPlacement","arbiterFieldVision","arbiterMaterialsLight","arbiterAfterimageManifold","arbiterVisualFieldDiagrams","arbiterDeltoidEnvelope","arbiterWeightlessReflection","arbiterMultispectrumHarp","arbiterOceanWireframe","arbiterEverythingHybrid","arbiterRawData","arbiterAnalyzeCompare","arbiterPersonalReaction","arbiterMirrorPossibilities","arbiterCreativeCombinations"];
+const MODEL=Object.freeze({canvases:19,beats:48,beatMs:720,masterMs:34560,focusOpacity:0.34,mirrorOpacity:0.20,restOpacity:0.025,visible:3,panels:0,touchHandlers:0,terminal:false,video:Object.freeze({frames:556,fps:30,durationS:18.531667,centroid:Object.freeze([0.48744775691045233,0.4557849043384403]),quadrants:Object.freeze([0.2902116092789556,0.2636178615520126,0.2262749224538185,0.21989560671521324]),madMean:13.985449555023775,changedGt16Mean:0.2409676297391141,lumaMean:106.91880154860486})});
+let current=null,rafId=0,startedAt=0;
+function schedule(elapsedMs){const beatFloat=((elapsedMs%MODEL.masterMs)+MODEL.masterMs)%MODEL.masterMs/MODEL.beatMs;
+ const beat=Math.floor(beatFloat),generation=Math.floor(elapsedMs/MODEL.masterMs);
+ const focus=beat%MODEL.canvases,mirror=(MODEL.canvases-1-focus+MODEL.canvases)%MODEL.canvases;
+ const opacities=CANVASES.map((_,i)=>i===focus?MODEL.focusOpacity:i===mirror?MODEL.mirrorOpacity:MODEL.restOpacity);
+ return Object.freeze({elapsedMs,beatFloat,beat,generation,focus,mirror,focusId:CANVASES[focus],mirrorId:CANVASES[mirror],opacities:Object.freeze(opacities),angleDeg:beatFloat*7.5,terminal:false});}
+function apply(elapsedMs){current=schedule(elapsedMs);
+ if(typeof document!=="undefined"){CANVASES.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.style.opacity=String(current.opacities[i])});
+  const stage=document.getElementById("arbiterStage");
+  if(stage){stage.dataset.conductorFocus=current.focusId;stage.dataset.conductorMirror=current.mirrorId;stage.dataset.conductorBeat=String(current.beat);stage.dataset.conductorGeneration=String(current.generation)}}
+ return current;}
+function assertions(){const a=schedule(0),b=schedule(MODEL.masterMs),c=schedule(24*MODEL.beatMs);
+ const checks=[CANVASES.length===19,MODEL.beats*MODEL.beatMs===MODEL.masterMs,a.focus===0&&a.mirror===18,
+  a.opacities.filter(x=>x===MODEL.focusOpacity).length===1,a.opacities.filter(x=>x===MODEL.mirrorOpacity).length===1,
+  a.opacities.filter(x=>x===MODEL.restOpacity).length===17,b.beat===0&&b.generation===1&&b.focus===a.focus,
+  c.beat===24&&c.focus===5,MODEL.visible===3&&MODEL.panels===0&&MODEL.touchHandlers===0,MODEL.terminal===false];
+ return Object.freeze({pass:checks.filter(Boolean).length,total:checks.length,checks:Object.freeze(checks)});}
+function startMotion(){if(typeof window==="undefined"||typeof document==="undefined"||rafId)return;
+ startedAt=performance.now();const frame=now=>{apply(now-startedAt);rafId=requestAnimationFrame(frame)};
+ rafId=requestAnimationFrame(frame);}
+if(typeof window!=="undefined"&&typeof document!=="undefined")startMotion();
+const api={MODEL,CANVASES,schedule,apply,startMotion,assertions,getState:()=>current};
+if(typeof window!=="undefined")window.LivingSiteConductor=api;return api})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingSiteConductor;
 </script>
 </body></html>
