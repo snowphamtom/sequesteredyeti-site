@@ -1,7 +1,7 @@
 /* MOD_STAIR - THE STAIR OF HEAVEN. A straight white-marble stair, true scale (rise 0.16, tread 0.32, clear width 10 m), climbing +z from a
    rock-cut temple at its foot to a tiered palace above the cloud deck. Local frame: x across, +y up, +z up the stair; the viewer is on -z.
    THE FOOT: a forecourt (y=0) before a rock-cut pillared hall (two rows of ten carved 9 m columns, dark within); over the hall a 45-degree
-     stepped face crossed by two great diagonal stairs (60 degrees in plan, so their own slope is the true 0.5) that rise from corner
+     stepped face crossed by two great diagonal stairs (60 degrees in plan, so their own pitch is the true 0.5) that rise from corner
      landings, fed by side flights from the forecourt, and converge at y=43.2 where the main stair begins. The main stair then climbs
      through a gorge cut between two cliff wings carved in 8 tiers of shrine niches (real ledges and cornices, niches in the shader).
    THE STAIR: 25 flights. Major landings (19.2 m) sit where, seen from the foot, their apparent sizes step by phi (slope distance 40 phi^n);
@@ -78,7 +78,7 @@ const MOD_STAIR={
         K.grid(10,y0===null?1:5,(u,v)=>{const z=zs+28.8*u,b=y0===null?dk(z):y0;return [x,b+(dk(z)+1.1-b)*v,z];},false,70,(p,n)=>n[0]*sx*s<0);
       for(const x of [xi-sx*.15,xo+sx*.15])K.grid(10,1,(u,v)=>{const z=zs+28.8*u;return [x+sx*.15*(2*v-1),dk(z)+1.1,z];},false,70,(p,n)=>n[1]<0);
       BX(Math.min(sx*50,sx*67.3),-12,0,Math.max(sx*50,sx*67.3),14.4,6,70,3);}
-    /* the two diagonal stairs: centre from (+-55.9, 14.4, 2.4) to (+-6, 43.2, 31.2); 60 degrees in plan, slope 0.5; 6 m wide */
+    /* the two diagonal stairs: centre from (+-55.9, 14.4, 2.4) to (+-6, 43.2, 31.2); 60 degrees in plan, pitch 0.5; 6 m wide */
     for(const sx of [-1,1]){const dx=-sx*49.9,dz=28.8,Ln=Math.hypot(dx,dz),px=dz/Ln,pz=-dx/Ln;
       const C=t=>[sx*55.9+dx*t,14.4+28.8*t,ZF+dz*t],at=(t,v)=>{const c=C(t);return [c[0]+3*v*px,c[1],c[2]+3*v*pz];},face=p=>YH+(p[2]-ZF);
       K.grid(20,2,(u,v)=>at(u,2*v-1),false,70,(p,n)=>n[1]<0);

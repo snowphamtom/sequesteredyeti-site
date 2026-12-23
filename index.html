@@ -1,319 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sequestered Altyerr — Front Door Fixed</title>
-<meta name="description" content="Living worlds, measured proof, one door. All nine generated plates live with interactive canvas parallax. Front door reconnected 2026-12-23.">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--obsidian:#07060b;--panel:#100d1a;--gold:#e8c476;--uv:#8b5cf6;--cyan:#5eead4;--ink:#f2ecdf;--mut:#a99fc0;--line:rgba(232,196,118,.25)}
-body{background:radial-gradient(1200px 700px at 75% -5%,rgba(139,92,246,.28),transparent 55%),radial-gradient(900px 500px at 10% 5%,rgba(232,196,118,.12),transparent 50%),var(--obsidian);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5;overflow-x:hidden}
-main{max-width:1120px;margin:0 auto;padding:48px 20px 80px}
-.eyebrow{letter-spacing:.38em;text-transform:uppercase;color:var(--gold);font-size:11px;margin-bottom:8px}
-h1{font-size:clamp(42px,8vw,82px);font-weight:400;line-height:1.02;margin:8px 0 12px}
-.lede{font-size:clamp(18px,2.8vw,26px);color:var(--mut);max-width:820px;margin-bottom:16px}
-.ledger{font-size:13px;letter-spacing:.12em;color:var(--mut);margin:6px 0;text-transform:uppercase}
-.seam{height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--uv),transparent);margin:36px 0}
-h2{font-size:clamp(22px,3.5vw,32px);font-weight:400;margin-bottom:16px}
-.nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}
-.nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px;letter-spacing:.08em;background:rgba(16,13,26,.6)}
-.nav a:hover{border-color:var(--gold);color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{display:block;padding:20px;border:1px solid var(--line);background:linear-gradient(155deg,rgba(139,92,246,.12),var(--panel));color:var(--ink);text-decoration:none;border-radius:12px;transition:border-color .2s}
-.card:hover{border-color:var(--gold)}
-.card strong{display:block;font-size:20px;font-weight:400;margin-bottom:4px}
-.card small{color:var(--mut);font-size:12px;letter-spacing:.06em}
-.heldrow{display:flex;flex-wrap:wrap;gap:8px}
-.held{border:1px dashed rgba(169,159,192,.45);color:var(--mut);padding:8px 14px;border-radius:999px;font-size:13px}
-.plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:12px}
-.plate{border:1px solid rgba(139,92,246,.4);background:var(--panel);border-radius:14px;overflow:hidden;position:relative}
-.plate header{padding:16px 18px 8px}
-.plate h3{font-size:22px;font-weight:400;color:var(--gold);margin-bottom:4px}
-.plate .meta{font-size:11px;letter-spacing:.14em;color:var(--uv);text-transform:uppercase}
-.plate p{padding:0 18px 12px;color:var(--mut);font-size:14px;line-height:1.55}
-.live-canvas{width:100%;height:260px;display:block;cursor:crosshair;background:#0a0810}
-.stats{display:flex;flex-wrap:wrap;gap:10px;padding:0 18px 16px;font-size:12px;color:var(--mut)}
-.stats span{border:1px solid var(--line);padding:4px 8px;border-radius:6px}
-.atlas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:12px}
-.atlas-item{font-size:12px;color:var(--mut);border:1px solid var(--line);padding:8px 10px;border-radius:8px;background:rgba(16,13,26,.5)}
-.atlas-item code{color:var(--gold);font-size:11px}
-footer{margin-top:48px;color:var(--mut);font-size:14px;line-height:1.7}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sequestered Yeti — Monsters Ink LLC</title>
+<meta name="description" content="Finished work from the Monsters Ink LLC studio: systems for serious settings, and worlds for play.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#030405">
+<link rel="canonical" href="https://sequesteredyeti.art/">
+<meta property="og:title" content="Sequestered Yeti — Monsters Ink LLC">
+<meta property="og:description" content="Finished work from the Monsters Ink LLC studio: systems for serious settings, and worlds for play.">
+<meta property="og:image" content="https://sequesteredyeti.art/assets/gallery/network-1280.jpg">
+<meta property="og:url" content="https://sequesteredyeti.art/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/gallery/network-640.avif 640w, /assets/gallery/network-1280.avif 1280w, /assets/gallery/network-1920.avif 1920w, /assets/gallery/network-2560.avif 2560w" imagesizes="100vw">
+<script type="speculationrules">{"prerender":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/work/*"}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/gate/"},"eagerness":"moderate"}]}</script>
+<link rel="stylesheet" href="/assets/ds/tokens.css">
+<link rel="stylesheet" href="/assets/ds/type.css">
+<link rel="stylesheet" href="/assets/ds/motion.css">
+<link rel="stylesheet" href="/assets/gallery/gallery.css">
+<style>/* from /assets/ds/components.css (ds:over-media) */
+:where(.ds-over-media){ position:relative; }
+.ds-over-media{ isolation:isolate; --scrim-a:.66;
+  text-shadow:0 0 2px rgb(0 0 0 / .6), 0 0 16px rgb(0 0 0 / .62), 0 2px 36px rgb(0 0 0 / .55); }
+.ds-over-media::before{ content:""; position:absolute; z-index:-1; inset:var(--scrim-inset, -14% -22% -18% -12%); pointer-events:none;
+  background:radial-gradient(closest-side, rgb(0 0 0 / var(--scrim-a)), rgb(0 0 0 / calc(var(--scrim-a) * .73)) 50%, rgb(0 0 0 / calc(var(--scrim-a) * .27)) 80%, transparent); }
+.ds-halo{ text-shadow:0 0 1px rgb(0 0 0 / .9), 0 0 3px rgb(0 0 0 / .85), 0 0 10px rgb(0 0 0 / .6); }
+.ds-over-media :is(.btn, .pill, button){ text-shadow:none; }
+@media (prefers-contrast: more){ .ds-over-media::before{ background:rgb(0 0 0 / .72); filter:blur(24px); }
+  .ds-halo{ text-shadow:0 0 1px #000, 0 0 3px #000, 0 0 12px rgb(0 0 0 / .85); } }
+@media (forced-colors: active){ .ds-over-media::before{ display:none; } .ds-over-media, .ds-halo{ text-shadow:none; } }
 </style>
 </head>
 <body>
-<main>
-<div class="eyebrow">Monsters Ink LLC · Sequestered Altyerr</div>
-<h1>Sequestered Altyerr</h1>
-<p class="lede">Living worlds, measured proof, one door.</p>
-<p class="lede">PLATE 00 · HERO DOOR · PLATE LIVE · THRESHOLD, NOT THE GATE</p>
-<p class="ledger">FRONT DOOR RECONNECTED · 2026-12-23 · NO CHAMBER TOUCHED</p>
-<p class="ledger">FILED LEDGER · 09 LIVE · 08 RECORDED · 07 HELD · 23 OPEN · 02 ACCESS · 24 SOURCE · 73 FILED · 09 GENERATED PLATES</p>
-<p class="ledger">09 + 08 + 07 + 23 + 02 + 24 = 73 FILED · 23 OPEN = 12 WALK + 11 FRONTIER</p>
-<div class="nav">
-<a href="#work">WORK</a>
-<a href="#proof">PROOF</a>
-<a href="#held">HELD</a>
-<a href="#walk">WALK</a>
-<a href="#frontier">FRONTIER</a>
-<a href="#access">ACCESS</a>
-<a href="#atlas">ATLAS</a>
-</div>
-<div class="seam"></div>
-<section id="work">
-<h2>01 · WORK · 09 LIVE</h2>
-<div class="grid">
-<a class="card" href="/work/colosseum/"><strong>Colosseum</strong><small>Two champions, one arena. W-01 LIVE</small></a>
-<a class="card" href="/work/roster/"><strong>Roster</strong><small>Four fighters, one world. W-02 LIVE</small></a>
-<a class="card" href="/work/specimen/"><strong>Specimen</strong><small>Faceted crystal, set in gold. W-03 LIVE</small></a>
-<a class="card" href="/work/the-king/"><strong>The King</strong><small>A chess king, drawn in light. W-04 LIVE</small></a>
-<a class="card" href="/work/lit-wall/"><strong>Lit Wall</strong><small>Gold against cobalt, at wall scale. W-05 LIVE</small></a>
-<a class="card" href="/work/bloom/"><strong>Bloom</strong><small>The same archive, seen whole. W-06 LIVE</small></a>
-<a class="card" href="/work/coil/"><strong>Coil</strong><small>Chrome in one continuous turn. W-07 LIVE</small></a>
-<a class="card" href="/work/sound-garden/"><strong>Sound Garden</strong><small>Touch the water. The garden answers. W-08 LIVE</small></a>
-<a class="card" href="/gate/"><strong>The Gate</strong><small>The Ground Gate. Eight-check refusal. W-09 LIVE</small></a>
-</div>
-</section>
-<div class="seam"></div>
-<section id="proof">
-<h2>02 · RECORDED PROOF · 08 RECORDED</h2>
-<p class="lede" style="font-size:16px;margin-bottom:20px">LIVE SYSTEMS · TOUCH AND DRAG · 09 GENERATED PLATES LIVE</p>
-<div class="plates">
-<div class="plate"><header><div class="meta">PLATE LIVE · P-01</div><h3>The Cell</h3></header><canvas class="live-canvas" data-type="cell"></canvas><p>One measured volume, three faces held in one silhouette — obsidian, gold, ultraviolet — flower-of-life lattice clipped to every face, gold and cyan diagonals crossing.</p><div class="stats"><span>VISIBLE 03</span><span>TOTAL 06</span><span>SILHOUETTE 01</span><span>DIAGONALS GOLD/CYAN</span></div></div>
-<div class="plate"><header><div class="meta">PLATE LIVE · P-03</div><h3>The Engine</h3></header><canvas class="live-canvas" data-type="engine"></canvas><p>Gyroscopic 3D × Sorting Engine. 48 perspectives, dot spectrum 48×48, placed flip gold. Quicksort 48 streams, 297 compares, 147 swaps, 519 events. Ends 48/48 GOLD.</p><div class="stats"><span>EVENT 519</span><span>COMPARES 297</span><span>SWAPS 147</span><span>GOLD 48/48</span><span>48×48=2304</span></div></div>
-<div class="plate"><header><div class="meta">PLATE LIVE · P-04</div><h3>The DR4GON</h3></header><canvas class="live-canvas" data-type="dragon"></canvas><p>FOUR LANES CHECK EACH OTHER. ALL FOUR OR NONE · ONE MISS REFUSES · PRIOR STATE KEPT · ADMISSION 4 OR 0 · NOT THE GATE.</p><div class="stats"><span>LANES 04/04</span><span>ADMISSION 4 OR 0</span><span>ON MISS REFUSES</span></div></div>
-<div class="plate"><header><div class="meta">PLATE LIVE · P-05</div><h3>The PLONK</h3></header><canvas class="live-canvas" data-type="plonk"></canvas><p>PLONK arithmetization binds the admission deficit in one public row: Δ=5, A[6]=5, qC=−5. Verification closes at z=218. GRANT.</p><div class="stats"><span>Δ 5</span><span>z 218</span><span>mod 257</span><span>VERDICT GRANT</span></div></div>
-<div class="plate"><header><div class="meta">PLATE LIVE · P-06</div><h3>The 48 Mappings</h3></header><canvas class="live-canvas" data-type="mappings"></canvas><p>One set of 48, five shapes. Spiral, grid, diamond, sphere, fold. The count never changes, the geometry does.</p><div class="stats"><span>POINTS 48</span><span>STATES 05</span><span>GRID 8×6=48</span><span>FOLD 48→24→12→6</span></div></div>
-<div class="plate"><header><div class="meta">PLATE LIVE · P-07</div><h3>The Perspective</h3></header><canvas class="live-canvas" data-type="perspective"></canvas><p>One vanishing point, dragged anywhere. Circles on the floor foreshorten into ellipses as they recede to the horizon.</p><div class="stats"><span>ELLIPSES 70</span><span>CIRCLE → ELLIPSE</span><span>DRAG VANISHING POINT</span></div></div>
-<div class="plate"><header><div class="meta">PLATE LIVE · P-08</div><h3>The Complete Graph</h3></header><canvas class="live-canvas" data-type="graph"></canvas><p>Every vertex joined to every other. E=n(n−1)/2 — K12 is 12×11/2=66. No edge drawn twice.</p><div class="stats"><span>K6 EDGES 15</span><span>MAX K12=66</span><span>TAP TO ADD VERTEX</span></div></div>
-<div class="plate"><header><div class="meta">PLATE LIVE · P-09</div><h3>The Cathedral</h3></header><canvas class="live-canvas" data-type="cathedral"></canvas><p>The architecture the proof lives in. Arches nested on one axis, drawn in emerald wire, lit from the floor to the apex.</p><div class="stats"><span>ARCHES NESTED</span><span>AXIS 01</span><span>EMERALD WIRE</span></div></div>
-</div>
-</section>
-<div class="seam"></div>
-<section id="held">
-<h2>03 · HELD · 07 HELD</h2>
-<div class="heldrow">
-<span class="held">H-01 Spades Sovereign Table</span>
-<span class="held">H-02 Monsters Ink Games Hub</span>
-<span class="held">H-03 Cube 48 Horizon</span>
-<span class="held">H-04 Chioni</span>
-<span class="held">H-05 Chameleon Pavilion</span>
-<span class="held">H-06 Glass</span>
-<span class="held">H-07 Tops</span>
-</div>
-<p style="margin-top:12px;color:var(--mut);font-size:14px">Held, not yet linked live. These names stay held until a live destination verifies. No dead cards.</p>
-</section>
-<div class="seam"></div>
-<section id="walk">
-<h2>04 · THE WALK · 12 OPEN</h2>
-<div class="nav">
-<a href="/vault/">Vault</a><a href="/data/">Data</a><a href="/swarm/">Swarm</a><a href="/matrixx/">Matrixx</a>
-<a href="/srat20/">SRAT20</a><a href="/rff1/">RFF1</a><a href="/forge/">Forge</a><a href="/djinn/">Djinn</a>
-<a href="/organism/">Organism</a><a href="/record/">Record</a><a href="/index/">Index</a><a href="/corpus/">Corpus</a>
-</div>
-</section>
-<div class="seam"></div>
-<section id="frontier">
-<h2>05 · THE FRONTIER · 11 OPEN</h2>
-<div class="nav">
-<a href="/stage/">Stage</a><a href="/seraphim/">Seraphim</a><a href="/value/">Value</a><a href="/fidelity/">Fidelity</a>
-<a href="/kimberling/">Kimberling</a><a href="/kimberling/walks/">Kimberling Walks</a><a href="/crossings/">Crossings</a>
-<a href="/decoder/">Decoder</a><a href="/census/">Census</a><a href="/lattice/">Lattice</a><a href="/perspectives/">Perspectives</a>
-</div>
-</section>
-<div class="seam"></div>
-<section id="access">
-<h2>06 · ACCESS · 02</h2>
-<p><a href="/pass/" style="color:var(--gold)">Pass — Access & NDA</a> · <a href="mailto:monstersink.business@gmail.com" style="color:var(--gold)">monstersink.business@gmail.com</a></p>
-<p style="margin-top:8px;color:var(--mut)">No sign-in. No pass. No wall. The NDA governs buyer use of the drops, not the public’s right to read this site.</p>
-</section>
-<div class="seam"></div>
-<section id="atlas">
-<h2>07 · SOURCE ATLAS · 24 FILED</h2>
-<p class="lede" style="font-size:16px">Source plates filed and hashed. Nine generated plates live above, each with its living system.</p>
-<div class="atlas">
-<div class="atlas-item">S-01 48 Mappings <code>7337c186</code></div>
-<div class="atlas-item">S-02 Topological Blueprint <code>d298dd9f</code></div>
-<div class="atlas-item">S-03 Weightless Reflection <code>24512e27</code></div>
-<div class="atlas-item">S-04 Sphere Vesica <code>92a743e4</code></div>
-<div class="atlas-item">S-05 Snow Hatchling <code>6397108b</code></div>
-<div class="atlas-item">S-06 Green Chamber <code>be31dd15</code></div>
-<div class="atlas-item">S-07 Timber Thermal <code>423822ba</code></div>
-<div class="atlas-item">S-08 Log Measurement <code>3f4942d2</code></div>
-<div class="atlas-item">S-09 Perspective Ellipses <code>ac87a175</code></div>
-<div class="atlas-item">S-10 Vanishing Point <code>c2274e80</code></div>
-<div class="atlas-item">S-11 Ellipse Foreshortening <code>309b1c4d</code></div>
-<div class="atlas-item">S-12 White Blue Marble <code>175526cc</code></div>
-<div class="atlas-item">S-13 Gold Vein Marble <code>d31ade47</code></div>
-<div class="atlas-item">S-14 Complete Graphs <code>f46bce2f</code></div>
-<div class="atlas-item">S-15 Flower Lattice Cube <code>37fb2080</code></div>
-<div class="atlas-item">S-16 Emerald Crystal Octahedra <code>f113f8b0</code></div>
-<div class="atlas-item">S-17 Emerald Cathedral Wireframe <code>473e7076</code></div>
-<div class="atlas-item">S-18 Tiered Temple Wireframe <code>3ffe2764</code></div>
-<div class="atlas-item">S-19 Floating Houses Measured ABC <code>a7045baa</code></div>
-<div class="atlas-item">S-20 Root Houses <code>a56aae8b</code></div>
-<div class="atlas-item">S-21 Timber Diamond Lattice <code>8902e840</code></div>
-<div class="atlas-item">S-22 Fractal Timber Temple <code>20f2e1f4</code></div>
-<div class="atlas-item">S-23 Root Arch Door Blueprint <code>0158c5df</code></div>
-<div class="atlas-item">S-24 Floating Pagoda City <code>6a427843</code></div>
-</div>
-</section>
-<footer>
-Cube, engine, dragon, plonk, mappings, perspective, graph, cathedral. The cell measured, the sort run to gold, the four lanes held lit, the deficit bound, the forty-eight remapped, the vanishing point dragged, every vertex joined, the arches lit to the apex.<br><br>
-73 ENTRIES FILED · 9+8+7+23+2+24=73 · 09 GENERATED PLATES LIVE<br>
-Monsters Ink LLC · Sequestered Altyerr · Front door reconnected 2026-12-23 · Every link above verified live before it was placed. Nothing held is presented as playable.
-</footer>
+<a class="skip" href="#main">Skip to the work</a>
+<header class="bar"><a class="mark" href="/" data-vt="site-title">Sequestered Yeti</a>
+<nav aria-label="Primary" data-vt="site-nav"><a href="/#systems">Systems</a><a href="/#play">Play</a><a href="/gate/">The Gate</a></nav></header>
+<main id="main">
+<section class="hero" aria-label="The Network"><picture><source type="image/avif" srcset="/assets/gallery/network-640.avif 640w, /assets/gallery/network-1280.avif 1280w, /assets/gallery/network-1920.avif 1920w, /assets/gallery/network-2560.avif 2560w" sizes="100vw"><source type="image/webp" srcset="/assets/gallery/network-640.webp 640w, /assets/gallery/network-1280.webp 1280w, /assets/gallery/network-1920.webp 1920w, /assets/gallery/network-2560.webp 2560w" sizes="100vw"><img src="/assets/gallery/network-1280.jpg" width="2560" height="1440" alt="Glowing teal and violet spheres strung along curving lines of light, receding into darkness." fetchpriority="high" loading="eager" decoding="async"></picture><video muted loop playsinline preload="none" data-src="/assets/gallery/network-1280.mp4" data-src-sm="/assets/gallery/network-720.mp4" data-src-sm-av1="/assets/gallery/network-720.av1.mp4" data-src-tall="/assets/gallery/network-tall-450.mp4" aria-hidden="true" tabindex="-1"></video><div class="hero-copy ds-over-media"><p class="eyebrow ds-halo">Monsters Ink LLC · Design studio</p><h1 data-vt="hero-title">Finished work.<span>Systems and worlds.</span></h1><p class="lede">Precise systems for serious settings, and worlds built for play. Only the outcome is shown.</p><div class="hero-links"><a class="pill solid" href="#systems">Systems</a><a class="pill" href="#play">Play</a><a class="pill" href="/work/the-network/">Watch The Network</a></div></div><button class="mtoggle" type="button" aria-label="Pause motion" aria-pressed="false"></button></section>
+<section class="group" id="systems" aria-labelledby="h-systems"><div class="ghead" data-reveal><span class="num">01</span><h2 id="h-systems">Systems</h2><p>Precise, finished visual work for serious settings.</p></div>
+<div class="wall">
+<figure class="piece s7" style="--scrim:0.53;--scrim0:0.73"><a href="/work/bloom/" aria-label="Bloom: The same archive, seen whole."><div class="media ratio-tall"><picture><source type="image/avif" srcset="/assets/gallery/bloom-640.avif 640w, /assets/gallery/bloom-1280.avif 1280w, /assets/gallery/bloom-1920.avif 1920w" sizes="(min-width:760px) 58vw, 100vw"><source type="image/webp" srcset="/assets/gallery/bloom-640.webp 640w, /assets/gallery/bloom-1280.webp 1280w, /assets/gallery/bloom-1920.webp 1920w" sizes="(min-width:760px) 58vw, 100vw"><img src="/assets/gallery/bloom-1280.jpg" width="1920" height="1440" alt="A dense radial bloom of violet and teal lines and points on black." loading="lazy" decoding="async" style="view-transition-name:p-bloom;view-transition-class:ds-piece"></picture></div><figcaption><div><h3>Bloom</h3><p class="line">The same archive, seen whole.</p></div><span class="kind">Still</span></figcaption></a></figure>
+<figure class="piece s5" style="--scrim:0.50;--scrim0:0.50"><a href="/work/specimen/" aria-label="Specimen: Faceted crystal, set in gold."><div class="media ratio-tall"><picture><source type="image/avif" srcset="/assets/gallery/crystal-480.avif 480w, /assets/gallery/crystal-784.avif 784w" sizes="(min-width:760px) 42vw, 100vw"><source type="image/webp" srcset="/assets/gallery/crystal-480.webp 480w, /assets/gallery/crystal-784.webp 784w" sizes="(min-width:760px) 42vw, 100vw"><img src="/assets/gallery/crystal-784.jpg" width="784" height="1168" alt="A faceted blue and clear crystal with gold seams, lit against black." loading="lazy" decoding="async" style="view-transition-name:p-specimen;view-transition-class:ds-piece"></picture></div><figcaption><div><h3>Specimen</h3><p class="line">Faceted crystal, set in gold.</p></div><span class="kind">Still</span></figcaption></a></figure>
+<figure class="piece s6" style="--scrim:0.80;--scrim0:0.87"><a href="/work/coil/" aria-label="Coil: Chrome in one continuous turn."><div class="media ratio-sq"><picture><source type="image/avif" srcset="/assets/gallery/coil-480.avif 480w, /assets/gallery/coil-900.avif 900w" sizes="(min-width:760px) 50vw, 100vw"><source type="image/webp" srcset="/assets/gallery/coil-480.webp 480w, /assets/gallery/coil-900.webp 900w" sizes="(min-width:760px) 50vw, 100vw"><img src="/assets/gallery/coil-900.jpg" width="900" height="1020" alt="A tunnel of polished chrome ribbons spiralling into a dark centre." loading="lazy" decoding="async" style="view-transition-name:p-coil;view-transition-class:ds-piece"></picture></div><figcaption><div><h3>Coil</h3><p class="line">Chrome in one continuous turn.</p></div><span class="kind">Still</span></figcaption></a></figure>
+<figure class="piece s6" style="--scrim:0.77;--scrim0:0.85"><a href="/work/lit-wall/" aria-label="Lit Wall: Gold against cobalt, at wall scale."><div class="media ratio-sq"><picture><source type="image/avif" srcset="/assets/gallery/lit-wall-640.avif 640w, /assets/gallery/lit-wall-1280.avif 1280w, /assets/gallery/lit-wall-1920.avif 1920w, /assets/gallery/lit-wall-2560.avif 2560w" sizes="(min-width:760px) 50vw, 100vw"><source type="image/webp" srcset="/assets/gallery/lit-wall-640.webp 640w, /assets/gallery/lit-wall-1280.webp 1280w, /assets/gallery/lit-wall-1920.webp 1920w, /assets/gallery/lit-wall-2560.webp 2560w" sizes="(min-width:760px) 50vw, 100vw"><img src="/assets/gallery/lit-wall-1280.jpg" width="2560" height="1440" alt="Swirling sculpted forms in deep cobalt blue and burnished gold around a bright light." loading="lazy" decoding="async" style="view-transition-name:p-lit-wall;view-transition-class:ds-piece"></picture></div><figcaption><div><h3>Lit Wall</h3><p class="line">Gold against cobalt, at wall scale.</p></div><span class="kind">Still</span></figcaption></a></figure>
+</div></section>
+<section class="group" id="play" aria-labelledby="h-play"><div class="ghead" data-reveal><span class="num">02</span><h2 id="h-play">Play</h2><p>Worlds, characters and pieces you can touch.</p></div>
+<div class="wall">
+<figure class="piece full" style="--scrim:0.79;--scrim0:0.85"><a href="/work/sound-garden/" aria-label="Sound Garden: Touch the water. The garden answers."><div class="media ratio-cine"><picture><source media="(max-width:759px)" type="image/avif" srcset="/assets/gallery/sound-garden-tall-390.avif 390w, /assets/gallery/sound-garden-tall-780.avif 780w" sizes="100vw" width="780" height="1688"><source type="image/avif" srcset="/assets/gallery/sound-garden-640.avif 640w, /assets/gallery/sound-garden-1280.avif 1280w, /assets/gallery/sound-garden-1600.avif 1600w" sizes="100vw"><source type="image/webp" srcset="/assets/gallery/sound-garden-640.webp 640w, /assets/gallery/sound-garden-1280.webp 1280w, /assets/gallery/sound-garden-1600.webp 1600w" sizes="100vw"><img src="/assets/gallery/sound-garden-1280.jpg" width="1600" height="1000" alt="A wooden board of glowing keys in bands of colour, ringed by a crowd of small toy animals." loading="lazy" decoding="async" style="view-transition-name:p-sound-garden;view-transition-class:ds-piece"></picture></div><figcaption><div><h3>Sound Garden</h3><p class="line">Touch the water. The garden answers.</p></div><span class="kind">Playable</span></figcaption></a></figure>
+<figure class="piece s6" style="--scrim:0.55;--scrim0:0.60"><a href="/glass/" aria-label="Glass: Unlimited rocks. Break everything."><div class="media ratio-wide"><img src="/glass/icon.svg" width="800" height="450" alt="Slingshot and glass shards." loading="lazy" decoding="async" style="background:#050208; object-fit:contain;"></div><figcaption><div><h3>Glass</h3><p class="line">Unlimited rocks. Break everything.</p></div><span class="kind">Playable</span></figcaption></a></figure>
+<figure class="piece s8" style="--scrim:0.50;--scrim0:0.50"><a href="/work/the-walker/" aria-label="The Walker: Weight, fur and stride."><div class="media ratio-wide"><picture><source type="image/avif" srcset="/assets/gallery/walker-640.avif 640w, /assets/gallery/walker-1280.avif 1280w" sizes="(min-width:760px) 67vw, 100vw"><source type="image/webp" srcset="/assets/gallery/walker-640.webp 640w, /assets/gallery/walker-1280.webp 1280w" sizes="(min-width:760px) 67vw, 100vw"><img src="/assets/gallery/walker-1280.jpg" width="1280" height="720" alt="A white-furred yeti walking across a black stage." loading="lazy" decoding="async" style="view-transition-name:p-the-walker;view-transition-class:ds-piece"></picture><video muted loop playsinline preload="none" data-src="/assets/gallery/walker-1280.mp4" data-src-sm="/assets/gallery/walker-720.mp4" aria-hidden="true" tabindex="-1"></video></div><figcaption><div><h3>The Walker</h3><p class="line">Weight, fur and stride.</p></div><span class="kind">Loop</span></figcaption></a><button class="mtoggle" type="button" aria-label="Pause motion" aria-pressed="false"></button></figure>
+<figure class="piece s4" style="--scrim:0.50;--scrim0:0.69"><a href="/work/the-king/" aria-label="The King: A chess king, drawn in light."><div class="media ratio-port"><picture><source type="image/avif" srcset="/assets/gallery/king-540.avif 540w, /assets/gallery/king-1080.avif 1080w" sizes="(min-width:760px) 33vw, 100vw"><source type="image/webp" srcset="/assets/gallery/king-540.webp 540w, /assets/gallery/king-1080.webp 1080w" sizes="(min-width:760px) 33vw, 100vw"><img src="/assets/gallery/king-1080.jpg" width="1080" height="1920" alt="A chess king drawn as a white wireframe with orbit rings, on black." loading="lazy" decoding="async" style="view-transition-name:p-the-king;view-transition-class:ds-piece"></picture></div><figcaption><div><h3>The King</h3><p class="line">A chess king, drawn in light.</p></div><span class="kind">Still</span></figcaption></a></figure>
+<figure class="piece s6" style="--scrim:0.50;--scrim0:0.50"><a href="/work/colosseum/" aria-label="Colosseum: Two champions, one arena."><div class="media ratio-wide"><picture><source type="image/avif" srcset="/assets/gallery/colosseum-480.avif 480w, /assets/gallery/colosseum-800.avif 800w" sizes="(min-width:760px) 50vw, 100vw"><source type="image/webp" srcset="/assets/gallery/colosseum-480.webp 480w, /assets/gallery/colosseum-800.webp 800w" sizes="(min-width:760px) 50vw, 100vw"><img src="/assets/gallery/colosseum-800.jpg" width="800" height="450" alt="Two armoured champions clash in a firelit arena." loading="lazy" decoding="async" style="view-transition-name:p-colosseum;view-transition-class:ds-piece"></picture></div><figcaption><div><h3>Colosseum</h3><p class="line">Two champions, one arena.</p></div><span class="kind">Series</span></figcaption></a></figure>
+<figure class="piece s6" style="--scrim:0.50;--scrim0:0.52"><a href="/work/roster/" aria-label="Roster: Four fighters, one world."><div class="media ratio-wide"><picture><source type="image/avif" srcset="/assets/gallery/foundation-640.avif 640w, /assets/gallery/foundation-1280.avif 1280w" sizes="(min-width:760px) 50vw, 100vw"><source type="image/webp" srcset="/assets/gallery/foundation-640.webp 640w, /assets/gallery/foundation-1280.webp 1280w" sizes="(min-width:760px) 50vw, 100vw"><img src="/assets/gallery/foundation-1280.jpg" width="1280" height="720" alt="A white and silver armoured figure with a translucent cape, standing on a dark stage." loading="lazy" decoding="async" style="view-transition-name:p-roster;view-transition-class:ds-piece"></picture></div><figcaption><div><h3>Roster</h3><p class="line">Four fighters, one world.</p></div><span class="kind">Series</span></figcaption></a></figure>
+</div></section>
 </main>
-<script>
-const canvases = document.querySelectorAll('.live-canvas');
-const state = {};
-function resize() {
-  canvases.forEach(c => {
-    const rect = c.getBoundingClientRect();
-    c.width = Math.max(1, rect.width * window.devicePixelRatio);
-    c.height = Math.max(1, rect.height * window.devicePixelRatio);
-    c.style.width = rect.width + 'px';
-    c.style.height = rect.height + 'px';
-  });
-}
-window.addEventListener('resize', resize);
-resize();
-canvases.forEach((canvas, i) => {
-  const ctx = canvas.getContext('2d');
-  const type = canvas.dataset.type;
-  let mx = 0.5, my = 0.5;
-  let verts = 6;
-  canvas.addEventListener('pointermove', e => {
-    const r = canvas.getBoundingClientRect();
-    mx = (e.clientX - r.left) / r.width;
-    my = (e.clientY - r.top) / r.height;
-  });
-  canvas.addEventListener('pointerdown', () => {
-    if (type === 'graph' && verts < 12) verts++;
-    if (type === 'mappings') state[i].shape = (state[i].shape + 1) % 5;
-  });
-  state[i] = { ctx, type, get mx(){return mx}, get my(){return my}, verts, shape: 0, t: 0 };
-});
-function drawCell(s) {
-  const { ctx } = s; const w = ctx.canvas.width, h = ctx.canvas.height; const mx = s.mx, my = s.my;
-  ctx.clearRect(0, 0, w, h);
-  const cx = w * (0.5 + (mx - 0.5) * 0.18); const cy = h * (0.5 + (my - 0.5) * 0.18);
-  const size = Math.min(w, h) * 0.26;
-  ctx.strokeStyle = '#e8c476'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(cx - size, cy - size * 0.55); ctx.lineTo(cx + size * 0.65, cy - size * 0.85);
-  ctx.lineTo(cx + size * 1.3, cy - size * 0.25); ctx.lineTo(cx + size * 0.65, cy + size * 0.35);
-  ctx.lineTo(cx - size, cy + size * 0.05); ctx.closePath(); ctx.stroke();
-  ctx.strokeStyle = '#8b5cf6';
-  ctx.beginPath(); ctx.moveTo(cx - size, cy + size * 0.05); ctx.lineTo(cx - size * 0.25, cy + size * 0.75);
-  ctx.lineTo(cx + size * 0.65, cy + size); ctx.lineTo(cx + size * 0.65, cy + size * 0.35); ctx.closePath(); ctx.stroke();
-  ctx.strokeStyle = mx > 0.5 ? '#e8c476' : '#5eead4'; ctx.globalAlpha = 0.75;
-  ctx.beginPath(); ctx.moveTo(cx - size, cy - size * 0.55); ctx.lineTo(cx + size * 0.65, cy + size * 0.35);
-  ctx.moveTo(cx + size * 0.65, cy - size * 0.85); ctx.lineTo(cx - size, cy + size * 0.05); ctx.stroke();
-  ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(232,196,118,0.18)';
-  for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.arc(cx + (i - 3) * 16, cy - 18 + Math.sin(s.t * 0.025 + i) * 7, 5.5, 0, Math.PI * 2); ctx.fill(); }
-}
-function drawEngine(s) {
-  const { ctx } = s; const w = ctx.canvas.width, h = ctx.canvas.height; const mx = s.mx;
-  ctx.clearRect(0, 0, w, h); const cx = w / 2, cy = h / 2; const rot = (mx - 0.5) * 1.4 + s.t * 0.009;
-  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
-  for (let i = 0; i < 48; i++) {
-    const a = (i / 48) * Math.PI * 2; const r = 70 + Math.sin(a * 3 + s.t * 0.06) * 22;
-    const x = Math.cos(a) * r, y = Math.sin(a) * r * 0.55;
-    ctx.fillStyle = i % 3 === 0 ? '#e8c476' : i % 3 === 1 ? '#8b5cf6' : '#5eead4';
-    ctx.globalAlpha = 0.55 + 0.45 * Math.sin(s.t * 0.035 + i);
-    ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.restore(); ctx.globalAlpha = 1; ctx.fillStyle = '#e8c476'; ctx.font = '13px Georgia'; ctx.fillText('48/48 GOLD', 16, 26);
-}
-function drawDragon(s) {
-  const { ctx } = s; const w = ctx.canvas.width, h = ctx.canvas.height; const mx = s.mx, my = s.my;
-  ctx.clearRect(0, 0, w, h);
-  const lanes = ['COMPUTE', 'MEMORY', 'POWER', 'THERMAL']; const colors = ['#e8c476', '#8b5cf6', '#5eead4', '#f2ecdf'];
-  lanes.forEach((lane, i) => {
-    const y = 32 + i * 52; const lit = (mx > i * 0.22) && (my > 0.15);
-    ctx.fillStyle = lit ? colors[i] : 'rgba(169,159,192,0.28)';
-    ctx.fillRect(32, y, w - 64, 34); ctx.fillStyle = '#07060b'; ctx.font = '15px Georgia'; ctx.fillText(lane, 46, y + 22);
-  });
-  ctx.fillStyle = '#e8c476'; ctx.font = '12px Georgia'; ctx.fillText('4 OR 0 · ONE MISS REFUSES', 32, h - 24);
-}
-function drawPlonk(s) {
-  const { ctx } = s; const w = ctx.canvas.width, h = ctx.canvas.height;
-  ctx.clearRect(0, 0, w, h);
-  const progress = Math.min(1, (s.t % 240) / 240);
-  const steps = ['ADMISSION', 'ARITHMETIZATION', 'GATE', 'QUOTIENT', 'TERMINAL'];
-  steps.forEach((step, i) => {
-    const x = 40 + i * ((w - 80) / 4); const y = h / 2; const done = progress > (i / 5);
-    ctx.strokeStyle = done ? '#e8c476' : '#a99fc0'; ctx.lineWidth = done ? 3 : 1;
-    ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI * 2); ctx.stroke();
-    if (done) { ctx.fillStyle = '#e8c476'; ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill(); }
-    ctx.fillStyle = '#f2ecdf'; ctx.font = '11px Georgia'; ctx.textAlign = 'center';
-    ctx.fillText(step.slice(0, 6), x, y + 38);
-  });
-  ctx.textAlign = 'left'; ctx.fillStyle = '#5eead4'; ctx.font = '13px Georgia';
-  ctx.fillText('z=218 · 13920 mod 257 = 42 · GRANT', 20, 30);
-}
-function drawMappings(s) {
-  const { ctx } = s; const w = ctx.canvas.width, h = ctx.canvas.height; const shape = s.shape;
-  ctx.clearRect(0, 0, w, h); const cx = w / 2, cy = h / 2;
-  const names = ['SPIRAL', 'GRID', 'DIAMOND', 'SPHERE', 'FOLD'];
-  ctx.fillStyle = '#e8c476'; ctx.font = '13px Georgia'; ctx.fillText(names[shape], 16, 24);
-  for (let i = 0; i < 48; i++) {
-    let x, y;
-    if (shape === 0) { const a = i * 0.35 + s.t * 0.01; const r = 15 + i * 2.2; x = cx + Math.cos(a) * r; y = cy + Math.sin(a) * r * 0.6; }
-    else if (shape === 1) { x = 40 + (i % 8) * ((w - 80) / 7); y = 40 + Math.floor(i / 8) * ((h - 80) / 5); }
-    else if (shape === 2) { const a = (i / 48) * Math.PI * 2; const r = 90 + Math.sin(a * 4) * 20; x = cx + Math.cos(a) * r; y = cy + Math.sin(a) * r * 0.5; }
-    else if (shape === 3) { const phi = Math.acos(1 - 2 * (i + 0.5) / 48); const theta = Math.PI * (1 + Math.sqrt(5)) * i; x = cx + Math.sin(phi) * Math.cos(theta) * 80; y = cy + Math.sin(phi) * Math.sin(theta) * 50; }
-    else { const stage = Math.floor(i / 12); const local = i % 12; x = cx + (local - 6) * 12 + stage * 8; y = cy + (stage - 1.5) * 30; }
-    ctx.fillStyle = i % 4 === 0 ? '#e8c476' : '#8b5cf6'; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.fillStyle = '#a99fc0'; ctx.font = '11px Georgia'; ctx.fillText('TAP TO MORPH', 16, h - 16);
-}
-function drawPerspective(s) {
-  const { ctx } = s; const w = ctx.canvas.width, h = ctx.canvas.height; const mx = s.mx, my = s.my;
-  ctx.clearRect(0, 0, w, h);
-  const vx = w * mx, vy = h * (0.22 + my * 0.35);
-  ctx.strokeStyle = 'rgba(232,196,118,0.45)'; ctx.lineWidth = 1;
-  for (let i = 1; i <= 7; i++) { const scale = 1 - i * 0.11; const y = vy + i * 26; const rw = 160 * scale; ctx.beginPath(); ctx.ellipse(vx, y, rw, rw * 0.26 * scale, 0, 0, Math.PI * 2); ctx.stroke(); }
-  ctx.fillStyle = '#e8c476'; ctx.beginPath(); ctx.arc(vx, vy, 3.5, 0, Math.PI * 2); ctx.fill();
-}
-function drawGraph(s) {
-  const { ctx } = s; const w = ctx.canvas.width, h = ctx.canvas.height; const n = s.verts;
-  ctx.clearRect(0, 0, w, h); const pts = [];
-  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 - Math.PI / 2; pts.push({ x: w/2 + Math.cos(a) * 90, y: h/2 + Math.sin(a) * 70 }); }
-  ctx.strokeStyle = 'rgba(232,196,118,0.55)'; ctx.lineWidth = 1;
-  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke(); }
-  ctx.fillStyle = '#e8c476'; pts.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fill(); });
-  ctx.fillStyle = '#f2ecdf'; ctx.font = '13px Georgia'; ctx.fillText('K' + n + ' · edges ' + (n*(n-1)/2), 16, 26);
-  ctx.fillStyle = '#a99fc0'; ctx.font = '11px Georgia'; ctx.fillText('TAP TO ADD VERTEX', 16, h - 16);
-}
-function drawCathedral(s) {
-  const { ctx } = s; const w = ctx.canvas.width, h = ctx.canvas.height; const mx = s.mx;
-  ctx.clearRect(0, 0, w, h); const cx = w / 2; const baseY = h - 30; const arches = 5;
-  for (let i = arches; i >= 1; i--) {
-    const scale = i / arches; const aw = 140 * scale + (mx - 0.5) * 30; const ah = 110 * scale; const top = baseY - ah;
-    ctx.strokeStyle = `rgba(16,185,129,${0.35 + scale * 0.5})`; ctx.lineWidth = 1.5 + scale;
-    ctx.beginPath(); ctx.moveTo(cx - aw, baseY); ctx.quadraticCurveTo(cx, top - 20 * scale, cx + aw, baseY); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx - aw * 0.6, baseY); ctx.lineTo(cx - aw * 0.6, top + 20);
-    ctx.moveTo(cx + aw * 0.6, baseY); ctx.lineTo(cx + aw * 0.6, top + 20); ctx.stroke();
-  }
-  ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(cx, baseY - 130, 3, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#e8c476'; ctx.font = '12px Georgia'; ctx.fillText('EMERALD WIRE · NESTED ARCHES', 16, 24);
-}
-function loop() {
-  canvases.forEach((canvas, i) => {
-    const s = state[i]; s.t++;
-    if (s.type === 'cell') drawCell(s);
-    else if (s.type === 'engine') drawEngine(s);
-    else if (s.type === 'dragon') drawDragon(s);
-    else if (s.type === 'plonk') drawPlonk(s);
-    else if (s.type === 'mappings') drawMappings(s);
-    else if (s.type === 'perspective') drawPerspective(s);
-    else if (s.type === 'graph') drawGraph(s);
-    else if (s.type === 'cathedral') drawCathedral(s);
-  });
-  requestAnimationFrame(loop);
-}
-loop();
-</script>
+<footer class="foot">
+<div><strong>Monsters Ink LLC</strong>Design studio. Sequestered Yeti.</div>
+<nav aria-label="Footer"><a href="/#systems">Systems</a><a href="/#play">Play</a><a href="/gate/">The Ground Gate</a><a href="/app/">The Living Site</a><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#109;&#111;&#110;&#115;&#116;&#101;&#114;&#115;&#105;&#110;&#107;&#46;&#98;&#117;&#115;&#105;&#110;&#101;&#115;&#115;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">Contact</a></nav>
+</footer>
+<script src="/assets/gallery/gallery.js" defer></script>
 </body>
 </html>
