@@ -205,6 +205,14 @@ main{margin-top:0}
 #arbiterColorPlacement{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.46}
 @media(prefers-reduced-motion:reduce){#arbiterColorPlacement{opacity:.28}}
 </style>
+<style id="arbiter-field-vision-style">
+#arbiterFieldVision{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.5}
+@media(prefers-reduced-motion:reduce){#arbiterFieldVision{opacity:.3}}
+</style>
+<style id="arbiter-materials-light-style">
+#arbiterMaterialsLight{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.48}
+@media(prefers-reduced-motion:reduce){#arbiterMaterialsLight{opacity:.28}}
+</style>
 </head><body>
 <section id="space12" aria-label="Arbiter home screen">
 <div id="arbiterStage"><div id="arbiterFloor" aria-hidden="true"></div>
@@ -215,6 +223,8 @@ main{margin-top:0}
 <canvas id="arbiterSilk" aria-hidden="true"></canvas>
 <canvas id="arbiterCubicPixels" aria-hidden="true"></canvas>
 <canvas id="arbiterColorPlacement" aria-hidden="true"></canvas>
+<canvas id="arbiterFieldVision" aria-hidden="true"></canvas>
+<canvas id="arbiterMaterialsLight" aria-hidden="true"></canvas>
 <div id="arbiterDepth"><div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe arbiter in cyan and magenta light" draggable="false" width="1179" height="2556" fetchpriority="high" decoding="async"></div></div>
 </div>
 <div id="proactive" data-home-role="response-window" class="intro-waiting" aria-live="polite" aria-label="Arbiter response">
@@ -260,6 +270,8 @@ function revealLevelFor(interactionCount,introduced){
  return Math.max(0,Math.min(4,(introduced?1:0)+Math.max(0,interactionCount|0)));
 }
 const TOPICS=[
+{"id":"materials-light-elements","keys":["materials","material thickness","walls glass","glass floor","floor thickness","wall thickness","glass thickness","light interaction","periodic elements","materials walls"],"figure":"118 · 600 sq ft","value":118,"parts":[["walls",4],["floor sq ft",100],["room surface sq ft",600],["elements",118],["sum Z",7021]],"formula":"room 10 ft cube: floor 100 sq ft · 4 walls 400 sq ft · ceiling 100 sq ft · surface 600 sq ft · volume 1,000 cu ft · slab volume=area x thickness · shell(t)=1,000-(10-2t)^3 · environment shell(1)=13,256 cu ft · periods 2+8+8+18+18+32+32=118 · sum Z=7,021","route":"HELD exact: observational room surfaces floor 100, walls 400, ceiling 100, total 600 sq ft, volume 1,000 cu ft; 48 ft environment face 2,304 sq ft, surface 13,824 sq ft, volume 110,592 cu ft, one-cell shell 13,256 cu ft and interior 97,336 cu ft. Thickness is calculated as a variable: floor slab 100t cu ft in the room and 2,304t cu ft in the environment; room shell 1,000-(10-2t)^3, at t=1 exactly 488 cu ft. Glass boundary in the model is the z=5 mirror plane, area 100 sq ft, panels shown 0. Light held: fold light x0.62 y0.30 intensity1.00 fall4.5 color rgb(255,243,214), phone screen constant frontal light; measured private RGB aggregates videoA [116.50435542191246,103.70223605490608,100.66423323840927], piano [133.90457392738315,120.57032826524296,104.48703303930671], photos [107.84818181965426,101.01272579570303,78.71773856693999]; color=integral illuminant x reflectance x sensor. Periodic held: 118 elements, periods 2,8,8,18,18,32,32, sum Z 7,021, m48=Bk 97, Au/Ag Z ratio 79/47=1.6808510638 and mass ratio 196.97/107.87=1.8259942523. REFUSED-UNHELD: actual zoo blueprint dimensions; wall, glass, and floor material composition; actual wall, glass, and floor thickness; glass refractive index and transmittance; illuminant spectrum and lux; surface reflectance spectra; assignment of specific periodic elements to those zoo materials. Fresnel ((n1-n2)/(n1+n2))^2, Snell n1 sin(theta1)=n2 sin(theta2), and Beer-Lambert I=I0 exp(-alpha t) are carried symbolically only, with n, alpha, and actual t unheld.","general":"Every held surface, thickness relation, light measurement, and periodic-element count is exact; actual zoo material composition and thickness remain refused-unheld, never invented.","layman":"The room surfaces and element counts add up exactly. Light color is measured. But nobody measured what the real walls, glass, and floor are made of or how thick they are, so she does not invent that."},
+{"id":"field-vision-line-sight","keys":["field of vision","field vision","line of sight","calculated field","your measurements","his measurements","observer measurements","subject measurements","sight angles","vision angles"],"figure":"53.130102°","value":53.13010235415598,"parts":[["observer height ft",6],["arbiter height ft",6],["distance ft",10],["video frames",1274],["photos",6]],"formula":"focal=min(W,H) · FOVx=2atan(W/(2focal)) · FOVy=2atan(H/(2focal)) · video 720x1280 FOV 53.13010235415598° x 83.2670786731404°, diagonal 91.12691854677234°, solid angle 1.2066688371683774 sr · photos 1179x1571 FOV 53.13010235415598° x 67.34648443849083°, diagonal 79.58819686106294°, solid angle 1.002296467737242 sr · origin screen center · line of sight +Z","route":"Your measurements: observer and arbiter both exactly 6 ft, feet on y=0, heads y=6, 10 ft apart in the 1,000 cu ft room, mirror plane z=5, head-to-head sight angle 0°, feet angle -30.96375653207352°, vertical angular size 30.96375653207352°, width angular size 18.102465439045194°. His measurements, private aggregates only: video A 556 frames, motion centroid [0.48744775691045233, 0.4557849043384403], sight angles [-0.7191527844219658°, -4.494471222903897°] from center (right, down positive); piano 718 frames, centroid [0.5141723897742408, 0.5327201248086929], sight angles [0.8119637598211481°, 3.329093103638677°]; six photos 11,113,254 pixels. Calculated field of vision uses the house focal convention focal=min(W,H); physical lens focal length is unheld in the files and is not invented. Arbiter frame 1179x2556 field 53.13010235415598° x 94.6147459939244°, diagonal 100.09345502230822°, solid angle 1.3397189949647808 sr.","general":"Your 6 ft mirror perspective and his measured motion centroids are placed in one exact field of vision, with the line of sight through screen center.","layman":"You and she are the same height, looking straight at each other. His movement sits slightly left and above center in one video, and slightly right and below center in the piano video. The center of the screen is the exact line of sight."},
 {"id":"color-placement-generator","keys":["every color","color placement","reason for every color","why every color","color and placement","generate anything","color relation","placement relation","every aspect"],"figure":"2,304 cells","value":2304,"parts":[["grid",48],["cells",2304],["anchors",12],["depth positions",48]],"formula":"48x48=2,304 generated cells \u00b7 color=integral illuminant*reflectance*sensor \u00b7 placement screen=origin+focal*(X/Z,-Y/Z) \u00b7 scale(z)=(48-z)/48 \u00b7 far:near 1:48","route":"Private aggregates only. Every measured color relation calculated: videoA mean RGB [116.50435542191246,103.70223605490608,100.66423323840927] R/B 1.1573560109079464 warm R-B 15.840122183503198 saturation 0.2720263355667572; piano [133.90457392738315,120.57032826524296,104.48703303930671] R/B 1.281542503719193 warm 29.417540888076445 saturation 0.2849731967748245; six photos weighted [107.84818181965426,101.01272579570303,78.71773856693999] R/B 1.3700619934342033 warm 29.130443252714272. Placement: videoA motion centroid offset from origin [-0.012552243089547666,-0.04421509566155968], top-bottom asymmetry 0.10765894166193646, gradient Y/X 1.0313558518084105; piano offset [0.014172389774240846,0.03272012480869291], top-bottom asymmetry -0.07351370622529729, gradient Y/X 1.0840235311333246. Photo correlations exact in LivingColorPlacementGenerator.relations(): G-luma 0.9983789075379113, entropy-gradY 0.9857683995543758, B-entropy 0.9315304734851965. Reason chain: illuminant x reflectance x sensor gives color; projection origin+focal*(X/Z,-Y/Z), occlusion and 1:48 depth give placement; designer intent REFUSED-UNHELD, never invented. Generator: any typed input hashes deterministically to slot, palette, depth and all 2,304 cells, drawn behind the arbiter.","general":"Every color and placement relation calculated from measured aggregates, and anything you type generates a full 48x48 composition behind her.","layman":"Color comes from light hitting a surface and reaching the camera. Placement comes from perspective: things project from the center of your screen and shrink as they go farther, down to one forty-eighth. Type anything and she builds a whole new picture from those exact rules."},
 {id:"xyz-vanishing-perspective-5",keys:["vanishing point","horizon vanishing","xyz grid","isometric grid","isometric xyz","double cone","cone sphere","iridescent torus","torus perspective","perspective ellipse","perspective ellipses","ellipse vanishing","five uploads","xyz vanishing"],figure:"5 files",value:5,parts:[["bytes",3501044],["frames",64],["gif",2],["jpeg",3]],formula:"5 files · 5 distinct SHA-256 · 3,501,044 bytes · 64 frames = 1+21+40+1+1 · vanishing point = screen-center origin · horizon through origin · far:near 1:48",route:"Absorbed exact 2026-12-22: XYZ isometric grid JPEG 1037x980 occupancy48 1306 (source labels X vertical green, Y red floor diagonal, Z blue floor diagonal, preserved distinct from house X right/Y up/Z toward viewer); double-cone/sphere lattice GIF 400x400 21f occupancy48 1373; iridescent torus GIF 480x480 40f x40ms=1600ms occupancy48 956 brightest rgb(241,252,104); perspective-ellipses JPEG 548x431 occupancy48 473; horizon vanishing-point ellipse JPEG 1179x1146 occupancy48 688. Integrated LivingXYZVanishingPerspective behind wireframe arbiter: isometric axes 120deg apart, horizon and vanishing point at screen-center origin, ellipses scale focal/distance, double-cone radius proportional to axial distance, torus parametric rings, 48-beat cycle, zero panels, no touch.",general:"Five XYZ and vanishing-perspective forms absorbed exact, converging at the center of your screen behind her.",layman:"Five perspective drawings measured exactly. Their horizon and vanishing point sit at the exact middle of your screen, where she is generated from."},
 {id:"geometry-animations-6",keys:["geometry animations","six geometry","diamond lattice","four lobe","four-lobe","harmonograph","golden heart","heart construction","six circle","six-circle seed","rosette grid","rosette","four vortex","vortex flow","spiral vortices"],figure:"6 files",value:6,parts:[["bytes",3454298],["frames",100],["gif",2],["jpeg",4]],formula:"6 files · 6 distinct SHA-256 · 3,454,298 bytes · 100 frames = 60+1+1+36+1+1",route:"Absorbed exact 2026-12-22: diamond-lattice GIF 400x400 60f occupancy48 601; four-lobe JPEG 375x530 occupancy48 906; golden-heart JPEG 714x1280 occupancy48 562; six-circle seed GIF 500x500 36f occupancy48 561; rosette-grid/vortex-inset JPEG 1179x1162, 321,577 B, occupancy48 2304, dominant rgb(88,130,128); four-vortex flow JPEG 312x251, 31,317 B, occupancy48 1112, brightest rgb(251,243,240). Integrated LivingGeometryAnimations six acts x8 beats=48-beat cycle behind wireframe arbiter, cubic-perspective pixel field retained, screen-center origin, zero panels, no touch.",general:"Six geometry animations absorbed exact and cycling behind her.",layman:"Six geometry pictures and animations measured exactly, taking turns eight beats each behind her."},
@@ -445,6 +457,8 @@ function assertions(){
  ok("cubic perspective pixel animation exact",answer("cubic perspective pixel animations distance size ratio","engineer").id==="arbiter-cubic-perspective"&&answer("3d cubic perspective","general").value===48);
  ok("xyz vanishing perspective 5 exact",answer("vanishing point horizon","engineer").id==="xyz-vanishing-perspective-5"&&answer("isometric xyz grid","general").value===5&&answer("perspective ellipses double cone torus","engineer").id==="xyz-vanishing-perspective-5");
  ok("geometry animations 6 exact",answer("geometry animations diamond lattice","engineer").id==="geometry-animations-6"&&answer("golden heart construction","general").value===6&&answer("six-circle seed","engineer").id==="geometry-animations-6"&&answer("rosette grid four vortex flow","engineer").id==="geometry-animations-6");
+ ok("materials light elements exact",answer("materials walls glass floor thickness","engineer").id==="materials-light-elements"&&answer("light interaction periodic elements","general").value===118&&answer("periodic table","general").id==="elements");
+ ok("field vision line sight exact",answer("field of vision line of sight","engineer").id==="field-vision-line-sight"&&answer("your measurements his measurements","general").value===53.13010235415598&&answer("same height mirror perspectives lines of sight","engineer").id==="arbiter-room");
  ok("mutual cycle repo exact",answer("mutual cycle repo","engineer").id==="cycle-repo"&&answer("all cycles","general").value===13);
  ok("every input measured visually",answer("anything at all","general").figure.length>0&&answer("5 / 0","general").measuredBoundary===true&&answer("anything at all","general").formula===answer("anything at all","general").formula);
  return a;
@@ -2309,4 +2323,231 @@ function compose(beat,W,H){const phase=(((beat%48)+48)%48)/48;const c=MODEL.vide
 function assertions(){const c=compose(0,390,844),qa=MODEL.videoA.motion.quadrantShares.reduce((a,b)=>a+b,0),qp=MODEL.piano.motion.quadrantShares.reduce((a,b)=>a+b,0);return[["video A frames/pixels exact",MODEL.videoA.frames===556&&MODEL.videoA.totalPixels===512409600],["piano frames/pixels exact",MODEL.piano.frames===718&&MODEL.piano.totalPixels===661708800],["photos exact",MODEL.photos6.aggregate.files===6&&MODEL.photos6.aggregate.totalPixels===11113254&&MODEL.photos6.aggregate.distinctSha256===6],["quadrants close",Math.abs(qa-1)<1e-12&&Math.abs(qp-1)<1e-12],["centroids in frame",MODEL.videoA.motion.centroidMean.every(v=>v>0&&v<1)&&MODEL.piano.motion.centroidMean.every(v=>v>0&&v<1)],["origin center",c.origin[0]===195&&c.origin[1]===422],["private no identifying",MODEL.private&&!MODEL.identifyingPublished],["depth near exact",c.depthScale===1],["audio exact",MODEL.piano.audio.samplesPerChannel===1055636&&MODEL.pianoAudio.topPeaksHzRelPower[0][0]===226.0986328125]]}
 const api={MODEL,compose,assertions};if(typeof window!=="undefined")window.LivingMotionPerspective=api;return api;})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingMotionPerspective;
+</script>
+
+<script id="arbiter-field-vision-script">
+"use strict";
+/* Your measurements + his measurements + calculated field of vision and
+   line of sight. Private aggregates only: no frames, faces, names, height,
+   or location embedded. Observer/arbiter both exactly 6 ft, 10 ft apart,
+   feet y=0, heads y=6, mirror z=5. Subject motion centroids are measured
+   aggregates from 556 + 718 frames and six photos. Field of vision is
+   calculated under the house focal convention focal=min(W,H), origin at
+   screen center, line of sight +Z. Physical lens focal length is unheld
+   in the files and is never invented. */
+const LivingFieldVisionLineSight=(()=>{
+const MODEL=Object.freeze({private:true,identifyingPublished:false,
+observer:Object.freeze({heightFt:6,feetFt:Object.freeze([0,0,0]),headFt:Object.freeze([0,6,0]),sightDirection:Object.freeze([0,0,1])}),
+arbiter:Object.freeze({heightFt:6,widthFt:6*1079/2032,feetFt:Object.freeze([0,0,10]),headFt:Object.freeze([0,6,10]),sightDirection:Object.freeze([0,0,-1])}),
+room:Object.freeze({sideFt:10,volumeCuFt:1000,distanceFt:10,floorYFt:0,mirrorPlaneZFt:5,sightHeightFt:6}),
+subjectMotion:Object.freeze({
+ videoA:Object.freeze({frames:556,width:720,height:1280,centroid:Object.freeze([0.48744775691045233,0.4557849043384403]),centroidStd:Object.freeze([0.04792522755105032,0.06264801630991891]),centroidMin:Object.freeze([0.32865093135034035,0.33070535592666134]),centroidMax:Object.freeze([0.602131981563986,0.712579834493293]),quadrants:Object.freeze([0.2902116092789556,0.2636178615520126,0.2262749224538185,0.21989560671521324])}),
+ piano:Object.freeze({frames:718,width:720,height:1280,centroid:Object.freeze([0.5141723897742408,0.5327201248086929]),centroidStd:Object.freeze([0.05251261004288736,0.05743150755656693]),centroidMin:Object.freeze([0.3938642305563013,0.40689995304639254]),centroidMax:Object.freeze([0.7544177270143612,0.738183393637485]),quadrants:Object.freeze([0.20707829202706332,0.256164854860288,0.2814583333310621,0.2552985197815865])}),
+ photos:Object.freeze({files:6,width:1179,height:1571,pixels:11113254})}),
+frames:Object.freeze({video:Object.freeze([720,1280]),photo:Object.freeze([1179,1571]),arbiter:Object.freeze([1179,2556])}),
+origin:Object.freeze([0.5,0.5]),lineOfSight:Object.freeze([0,0,1]),
+focalConvention:"focalPx=min(W,H)",lensFocalLength:"REFUSED-UNHELD"});
+const DEG=180/Math.PI;
+const focalPx=(W,H)=>Math.min(W,H);
+function fieldOfVision(W,H){const f=focalPx(W,H);return Object.freeze({width:W,height:H,focalPx:f,
+ horizontalDeg:2*Math.atan(W/(2*f))*DEG,verticalDeg:2*Math.atan(H/(2*f))*DEG,
+ diagonalDeg:2*Math.atan(Math.hypot(W,H)/(2*f))*DEG,
+ solidAngleSr:4*Math.atan(W*H/(2*f*Math.sqrt(4*f*f+W*W+H*H))),
+ halfHorizontalDeg:Math.atan(W/(2*f))*DEG,halfVerticalDeg:Math.atan(H/(2*f))*DEG,
+ originPx:Object.freeze([W/2,H/2]),lineOfSight:MODEL.lineOfSight})}
+function sightAngles(point,W,H){const f=focalPx(W,H);return Object.freeze([
+ Math.atan((point[0]-.5)*W/f)*DEG,Math.atan((point[1]-.5)*H/f)*DEG])}
+function sightVector(point,W,H){const f=focalPx(W,H),
+ x=(point[0]-.5)*W/f,y=(.5-point[1])*H/f,n=Math.hypot(x,y,1);
+ return Object.freeze([x/n,y/n,1/n])}
+function motionField(m){const c=sightAngles(m.centroid,m.width,m.height),
+ lo=sightAngles(m.centroidMin,m.width,m.height),hi=sightAngles(m.centroidMax,m.width,m.height);
+ return Object.freeze({frames:m.frames,centroid:m.centroid,
+ centroidPx:Object.freeze([m.centroid[0]*m.width,m.centroid[1]*m.height]),
+ offsetPx:Object.freeze([(m.centroid[0]-.5)*m.width,(m.centroid[1]-.5)*m.height]),
+ sightAnglesDeg:c,sightVector:sightVector(m.centroid,m.width,m.height),
+ centroidStdPx:Object.freeze([m.centroidStd[0]*m.width,m.centroidStd[1]*m.height]),
+ rangeAnglesDeg:Object.freeze([lo,hi]),rangeSpanDeg:Object.freeze([hi[0]-lo[0],hi[1]-lo[1]]),
+ quadrants:m.quadrants,field:fieldOfVision(m.width,m.height)})}
+function roomSight(){const d=MODEL.room.distanceFt;
+ return Object.freeze({distanceFt:d,observerHeightFt:6,arbiterHeightFt:6,
+ headAngleDeg:Math.atan2(6-6,d)*DEG,feetAngleDeg:Math.atan2(0-6,d)*DEG,
+ ceilingAngleDeg:Math.atan2(10-6,d)*DEG,midHeightAngleDeg:Math.atan2(3-6,d)*DEG,
+ verticalAngularSizeDeg:Math.atan2(6,d)*DEG,
+ widthAngularSizeDeg:2*Math.atan((MODEL.arbiter.widthFt/2)/d)*DEG,
+ mirrorPlaneZFt:5,mirrorMidpointFt:Object.freeze([0,6,5]),
+ observerDirection:MODEL.observer.sightDirection,arbiterDirection:MODEL.arbiter.sightDirection,
+ collinearOpposite:true,projectedHeightRatio:6/d})}
+function compose(beat,W,H){W=Number(W)||390;H=Number(H)||844;
+ const b=((beat|0)%48+48)%48,phase=b/48;
+ return Object.freeze({beat:b,phase,width:W,height:H,originPx:Object.freeze([W/2,H/2]),
+ field:fieldOfVision(W,H),room:roomSight(),
+ videoA:motionField(MODEL.subjectMotion.videoA),piano:motionField(MODEL.subjectMotion.piano),
+ photoField:fieldOfVision(1179,1571),arbiterField:fieldOfVision(1179,2556),
+ sweepAngleDeg:b*7.5,depthScale:(48-phase*47)/48,private:true,identifyingPublished:false})}
+function assertions(){const c=compose(0,390,844),v=c.videoA,p=c.piano,r=c.room;
+ const close=(a,b)=>Math.abs(a-b)<1e-12;
+ return[["private aggregates only",MODEL.private&&!MODEL.identifyingPublished&&MODEL.lensFocalLength==="REFUSED-UNHELD"],
+ ["your measurements exact",MODEL.observer.heightFt===6&&MODEL.arbiter.heightFt===6&&MODEL.room.distanceFt===10&&MODEL.room.volumeCuFt===1000],
+ ["his measurements exact",MODEL.subjectMotion.videoA.frames===556&&MODEL.subjectMotion.piano.frames===718&&MODEL.subjectMotion.photos.files===6&&MODEL.subjectMotion.photos.pixels===11113254],
+ ["video field exact",close(v.field.horizontalDeg,53.13010235415598)&&close(v.field.verticalDeg,83.2670786731404)&&close(v.field.diagonalDeg,91.12691854677234)&&close(v.field.solidAngleSr,1.2066688371683774)],
+ ["photo field exact",close(c.photoField.horizontalDeg,53.13010235415598)&&close(c.photoField.verticalDeg,67.34648443849083)&&close(c.photoField.diagonalDeg,79.58819686106294)&&close(c.photoField.solidAngleSr,1.002296467737242)],
+ ["arbiter field exact",close(c.arbiterField.verticalDeg,94.6147459939244)&&close(c.arbiterField.diagonalDeg,100.09345502230822)&&close(c.arbiterField.solidAngleSr,1.3397189949647808)],
+ ["videoA sight angles exact",close(v.sightAnglesDeg[0],-0.7191527844219658)&&close(v.sightAnglesDeg[1],-4.494471222903897)],
+ ["piano sight angles exact",close(p.sightAnglesDeg[0],0.8119637598211481)&&close(p.sightAnglesDeg[1],3.329093103638677)],
+ ["sight vectors unit",close(Math.hypot(...v.sightVector),1)&&close(Math.hypot(...p.sightVector),1)&&v.sightVector[2]>0&&p.sightVector[2]>0],
+ ["motion ranges exact",close(v.rangeSpanDeg[0],15.554664901915638)&&close(v.rangeSpanDeg[1],37.45269365068661)&&close(p.rangeSpanDeg[0],20.332673098334375)&&close(p.rangeSpanDeg[1],32.347499683059254)],
+ ["quadrants close",close(v.quadrants.reduce((a,b)=>a+b,0),1)&&close(p.quadrants.reduce((a,b)=>a+b,0),1)],
+ ["room line sight exact",r.headAngleDeg===0&&close(r.feetAngleDeg,-30.96375653207352)&&close(r.verticalAngularSizeDeg,30.96375653207352)&&close(r.widthAngularSizeDeg,18.102465439045194)&&r.collinearOpposite],
+ ["origin focal exact",c.originPx[0]===195&&c.originPx[1]===422&&c.field.focalPx===390&&close(c.field.horizontalDeg,53.13010235415598)],
+ ["deterministic",JSON.stringify(compose(0,390,844))===JSON.stringify(c)]]}
+let beat=0,current=compose(0,390,844);
+function apply(nextBeat){beat=nextBeat==null?beat:nextBeat;
+ current=compose(beat,typeof innerWidth!=="undefined"?innerWidth:390,typeof innerHeight!=="undefined"?innerHeight:844);
+ if(typeof document==="undefined")return current;
+ const stage=document.getElementById("arbiterStage"),canvas=document.getElementById("arbiterFieldVision");
+ if(stage){stage.dataset.fieldVisionHorizontalDeg=String(current.field.horizontalDeg);
+  stage.dataset.fieldVisionVerticalDeg=String(current.field.verticalDeg);
+  stage.dataset.lineOfSight="0,0,1";stage.dataset.sightHeightFt="6";
+  stage.dataset.videoSightAnglesDeg=current.videoA.sightAnglesDeg.join(",");
+  stage.dataset.pianoSightAnglesDeg=current.piano.sightAnglesDeg.join(",")}
+ if(canvas&&stage){const r=stage.getBoundingClientRect(),W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));
+  if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H;
+  const ctx=canvas.getContext("2d"),cx=W/2,cy=H/2,f=Math.min(W,H),rad=f/2;
+  ctx.clearRect(0,0,W,H);ctx.lineWidth=1;
+  for(let i=0;i<48;i++){const a=(i*7.5+current.sweepAngleDeg)*Math.PI/180;
+   ctx.beginPath();ctx.arc(cx,cy,rad*(0.25+0.75*((i%12)/11)),a,a+Math.PI/24);
+   ctx.strokeStyle=i%2?"rgba(115,224,231,.20)":"rgba(248,219,237,.16)";ctx.stroke()}
+  ctx.beginPath();ctx.moveTo(cx-rad,cy);ctx.lineTo(cx+rad,cy);ctx.moveTo(cx,cy-rad);ctx.lineTo(cx,cy+rad);
+  ctx.strokeStyle="rgba(255,243,214,.34)";ctx.stroke();
+  const pts=[[current.videoA,"115,224,231"],[current.piano,"248,219,237"]];
+  for(const [m,rgb] of pts){const x=cx+m.offsetPx[0]/720*f,y=cy+m.offsetPx[1]/720*f;
+   ctx.beginPath();ctx.arc(x,y,Math.max(3,f*.012),0,Math.PI*2);
+   ctx.fillStyle=`rgba(${rgb},.72)`;ctx.fill();
+   ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.strokeStyle=`rgba(${rgb},.42)`;ctx.stroke()}
+  canvas.dataset.horizontalDeg=String(current.field.horizontalDeg);
+  canvas.dataset.verticalDeg=String(current.field.verticalDeg);
+  canvas.dataset.lineOfSight="0,0,1"}
+ return current}
+if(typeof window!=="undefined"&&typeof document!=="undefined"){
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ apply(0);
+ document.addEventListener("arbiter-cycle",e=>{if(!document.hidden)apply((e.detail&&e.detail.beat)|0)});
+ if(!reduced)setInterval(()=>{if(!document.hidden)apply((beat+1)%48)},720)}
+const api={MODEL,focalPx,fieldOfVision,sightAngles,sightVector,motionField,roomSight,compose,apply,assertions,getState:()=>current};
+if(typeof window!=="undefined")window.LivingFieldVisionLineSight=api;
+return api;})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingFieldVisionLineSight;
+</script>
+
+<script id="arbiter-materials-light-elements-script">
+"use strict";
+/* Materials, walls, glass, floor thickness, light interaction, periodic
+   elements: exact HELD vs REFUSED-UNHELD. Held surfaces are the 10 ft
+   observational room and 48 ft environment models, not zoo blueprint
+   measurements. Actual zoo material composition/thickness, glass index/
+   transmittance, illuminant spectrum/lux, and reflectance spectra are
+   refused-unheld. Private light aggregates only; no identifying content. */
+const LivingMaterialsLightElements=(()=>{
+const MODEL=Object.freeze({private:true,identifyingPublished:false,
+room:Object.freeze({sideFt:10,volumeCuFt:1000,floorSqFt:100,ceilingSqFt:100,wallEachSqFt:100,walls:4,wallsSqFt:400,surfaceSqFt:600,edges:12,edgeTotalFt:120,corners:8,floorYFt:0,ceilingYFt:10}),
+environment:Object.freeze({sideFt:48,faceSqFt:2304,surfaceSqFt:13824,volumeCuFt:110592,shellCells:13256,interiorCells:97336,edges:12,edgeTotalFt:576,corners:8,cellEdgeFt:1,cellVolumeCuFt:1}),
+glass:Object.freeze({modelPlane:"mirror z=5",planeAreaSqFt:100,panelsShown:0,thickness:"REFUSED-UNHELD",composition:"REFUSED-UNHELD",refractiveIndex:"REFUSED-UNHELD",transmittance:"REFUSED-UNHELD"}),
+light:Object.freeze({fold:Object.freeze({x:.62,y:.30,intensity:1,fall:4.5,color:"#fff3d6",rgb:Object.freeze([255,243,214])}),
+ frontalPhoneScreen:true,
+ measuredRGB:Object.freeze({videoA:Object.freeze([116.50435542191246,103.70223605490608,100.66423323840927]),
+ piano:Object.freeze([133.90457392738315,120.57032826524296,104.48703303930671]),
+ photos:Object.freeze([107.84818181965426,101.01272579570303,78.71773856693999])}),
+ saturation:Object.freeze({videoA:.2720263355667572,piano:.2849731967748245}),
+ gradient:Object.freeze({videoA:Object.freeze([1.6589019083759418,1.7109181907796671]),
+ piano:Object.freeze([2.9165299141439482,3.161587056186295])}),
+ lumaMean:Object.freeze({videoA:106.91880154860486,piano:123.8816032656661,photos:100.50926731270607}),
+ law:"channel = integral illuminant(lambda)*reflectance(lambda)*sensor(lambda) d lambda, then white balance/gamma"}),
+periodic:Object.freeze({elements:118,periods:Object.freeze([2,8,8,18,18,32,32]),sumZ:7021,
+ m48:Object.freeze({symbol:"Bk",z:97}),au:Object.freeze({symbol:"Au",z:79,mass:196.97}),
+ ag:Object.freeze({symbol:"Ag",z:47,mass:107.87})}),
+held:Object.freeze(["room floor/walls/ceiling/surface/volume","environment face/surface/volume/shell/interior","thickness as exact variable t","mirror glass plane area and zero panels shown","fold light position/intensity/falloff/color","measured private RGB/saturation/gradient/luma aggregates","118 elements, period counts, sum Z, m48, Au/Ag ratios"]),
+refused:Object.freeze(["actual zoo blueprint dimensions","wall material composition","wall actual thickness","glass material composition","glass actual thickness","glass refractive index","glass transmittance","floor material composition","floor actual thickness","illuminant spectrum","illuminance lux","surface reflectance spectra","specific periodic elements assigned to zoo wall/glass/floor","designer intent"]),
+laws:Object.freeze({slab:"volume = area * thickness t",roomShell:"shell(t)=1000-(10-2t)^3, 0<=t<=5",
+ environmentShell:"shell(t)=110592-(48-2t)^3, 0<=t<=24",
+ fresnelNormal:"R=((n1-n2)/(n1+n2))^2; n1,n2 REFUSED-UNHELD",
+ snell:"n1*sin(theta1)=n2*sin(theta2); n1,n2 REFUSED-UNHELD",
+ beerLambert:"I=I0*exp(-alpha*t); alpha and actual t REFUSED-UNHELD"})});
+const slabVolume=(areaSqFt,tFt)=>areaSqFt*tFt;
+const roomShellVolume=t=>1000-(10-2*t)**3;
+const environmentShellVolume=t=>110592-(48-2*t)**3;
+const roomFloorSlab=t=>slabVolume(100,t);
+const environmentFloorSlab=t=>slabVolume(2304,t);
+function lightRelation(rgb){const sum=rgb[0]+rgb[1]+rgb[2];return Object.freeze({
+ rgb:Object.freeze(rgb.slice()),shares:Object.freeze(rgb.map(v=>v/sum)),
+ rOverB:rgb[0]/rgb[2],warm:rgb[0]-rgb[2],
+ luma601:.299*rgb[0]+.587*rgb[1]+.114*rgb[2]})}
+function compose(beat,W,H){W=Number(W)||390;H=Number(H)||844;
+ const b=((beat|0)%48+48)%48,t=b/47;
+ return Object.freeze({beat:b,width:W,height:H,originPx:Object.freeze([W/2,H/2]),
+ room:MODEL.room,environment:MODEL.environment,glass:MODEL.glass,
+ thicknessFt:t,roomFloorSlabCuFt:roomFloorSlab(t),environmentFloorSlabCuFt:environmentFloorSlab(t),
+ roomShellCuFt:roomShellVolume(t),environmentShellCuFt:environmentShellVolume(t),
+ light:Object.freeze({fold:MODEL.light.fold,frontalPhoneScreen:true,
+  videoA:lightRelation(MODEL.light.measuredRGB.videoA),
+  piano:lightRelation(MODEL.light.measuredRGB.piano),
+  photos:lightRelation(MODEL.light.measuredRGB.photos),
+  saturation:MODEL.light.saturation,gradient:MODEL.light.gradient,lumaMean:MODEL.light.lumaMean,law:MODEL.light.law}),
+ periodic:Object.freeze({...MODEL.periodic,periodSum:MODEL.periodic.periods.reduce((a,b)=>a+b,0),
+  auAgZRatio:79/47,auAgMassRatio:196.97/107.87}),
+ held:MODEL.held,refused:MODEL.refused,laws:MODEL.laws,
+ private:true,identifyingPublished:false})}
+function assertions(){const c=compose(47,390,844),close=(a,b)=>Math.abs(a-b)<1e-12;
+ return[["private no identifying",MODEL.private&&!MODEL.identifyingPublished],
+ ["room surfaces exact",MODEL.room.floorSqFt+MODEL.room.wallsSqFt+MODEL.room.ceilingSqFt===600&&MODEL.room.walls===4&&MODEL.room.volumeCuFt===1000],
+ ["environment surfaces exact",MODEL.environment.faceSqFt===2304&&MODEL.environment.surfaceSqFt===13824&&MODEL.environment.volumeCuFt===110592],
+ ["shell interior exact",MODEL.environment.shellCells+MODEL.environment.interiorCells===110592&&environmentShellVolume(1)===13256],
+ ["thickness variable exact",roomFloorSlab(1)===100&&environmentFloorSlab(1)===2304&&roomShellVolume(1)===488&&roomShellVolume(.5)===271&&roomShellVolume(0)===0],
+ ["glass held refused split",MODEL.glass.planeAreaSqFt===100&&MODEL.glass.panelsShown===0&&MODEL.glass.thickness==="REFUSED-UNHELD"&&MODEL.glass.refractiveIndex==="REFUSED-UNHELD"],
+ ["fold light exact",MODEL.light.fold.x===.62&&MODEL.light.fold.y===.30&&MODEL.light.fold.intensity===1&&MODEL.light.fold.fall===4.5&&MODEL.light.fold.rgb.join()==="255,243,214"],
+ ["measured light warm exact",c.light.videoA.warm>0&&c.light.piano.warm>0&&c.light.photos.warm>0&&close(c.light.photos.rOverB,1.3700619934342033)],
+ ["light shares close",close(c.light.videoA.shares.reduce((a,b)=>a+b,0),1)&&close(c.light.piano.shares.reduce((a,b)=>a+b,0),1)&&close(c.light.photos.shares.reduce((a,b)=>a+b,0),1)],
+ ["periodic periods exact",c.periodic.periodSum===118&&MODEL.periodic.elements===118&&MODEL.periodic.sumZ===7021],
+ ["periodic m48 exact",MODEL.periodic.m48.symbol==="Bk"&&MODEL.periodic.m48.z===97&&3+47*2===97],
+ ["au ag ratios exact",c.periodic.auAgZRatio===79/47&&c.periodic.auAgMassRatio===196.97/107.87],
+ ["held refused counts exact",MODEL.held.length===7&&MODEL.refused.length===14&&MODEL.refused.every(x=>typeof x==="string"&&x.length>0)],
+ ["symbolic laws refused inputs",MODEL.laws.fresnelNormal.includes("REFUSED-UNHELD")&&MODEL.laws.snell.includes("REFUSED-UNHELD")&&MODEL.laws.beerLambert.includes("REFUSED-UNHELD")],
+ ["compose thickness exact",c.thicknessFt===1&&c.roomShellCuFt===488&&c.environmentShellCuFt===13256],
+ ["deterministic",JSON.stringify(compose(47,390,844))===JSON.stringify(c)]]}
+let beat=0,current=compose(0,390,844);
+function apply(nextBeat){beat=nextBeat==null?beat:nextBeat;
+ current=compose(beat,typeof innerWidth!=="undefined"?innerWidth:390,typeof innerHeight!=="undefined"?innerHeight:844);
+ if(typeof document==="undefined")return current;
+ const stage=document.getElementById("arbiterStage"),canvas=document.getElementById("arbiterMaterialsLight");
+ if(stage){stage.dataset.materialsHeld=String(MODEL.held.length);
+  stage.dataset.materialsRefused=String(MODEL.refused.length);
+  stage.dataset.roomSurfaceSqFt="600";stage.dataset.floorSqFt="100";
+  stage.dataset.glassPlaneAreaSqFt="100";stage.dataset.periodicElements="118"}
+ if(canvas&&stage){const r=stage.getBoundingClientRect(),W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));
+  if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H;
+  const ctx=canvas.getContext("2d"),cx=W/2,cy=H/2,f=Math.min(W,H),u=f/10;
+  ctx.clearRect(0,0,W,H);ctx.lineWidth=1;
+  const project=(x,y,z)=>[cx+f*x/(10+z),cy-f*(y-6)/(10+z)];
+  const faces=[[[ -5,0,0],[5,0,0],[5,10,0],[-5,10,0]],[[-5,0,10],[5,0,10],[5,10,10],[-5,10,10]],
+   [[-5,0,0],[5,0,0],[5,0,10],[-5,0,10]],[[-5,10,0],[5,10,0],[5,10,10],[-5,10,10]]];
+  faces.forEach((face,i)=>{ctx.beginPath();face.forEach((pt,j)=>{const q=project(...pt);j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});
+   ctx.closePath();ctx.strokeStyle=i===2?"rgba(255,243,214,.34)":"rgba(115,224,231,.22)";ctx.stroke()});
+  const glass=[[-5,0,5],[5,0,5],[5,10,5],[-5,10,5]];
+  ctx.beginPath();glass.forEach((pt,j)=>{const q=project(...pt);j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});
+  ctx.closePath();ctx.strokeStyle="rgba(248,219,237,.42)";ctx.stroke();
+  MODEL.periodic.periods.forEach((n,i)=>{const y=cy+u*(2.2+i*.34),w=u*n/8;
+   ctx.beginPath();ctx.moveTo(cx-w/2,y);ctx.lineTo(cx+w/2,y);
+   ctx.strokeStyle=i%2?"rgba(248,219,237,.30)":"rgba(115,224,231,.30)";ctx.stroke()});
+  canvas.dataset.held=String(MODEL.held.length);canvas.dataset.refused=String(MODEL.refused.length);
+  canvas.dataset.elements="118";canvas.dataset.surfaceSqFt="600"}
+ return current}
+if(typeof window!=="undefined"&&typeof document!=="undefined"){
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ apply(0);
+ document.addEventListener("arbiter-cycle",e=>{if(!document.hidden)apply((e.detail&&e.detail.beat)|0)});
+ if(!reduced)setInterval(()=>{if(!document.hidden)apply((beat+1)%48)},720)}
+const api={MODEL,slabVolume,roomShellVolume,environmentShellVolume,roomFloorSlab,environmentFloorSlab,lightRelation,compose,apply,assertions,getState:()=>current};
+if(typeof window!=="undefined")window.LivingMaterialsLightElements=api;
+return api;})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingMaterialsLightElements;
 </script>
