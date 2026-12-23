@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 215105,
-    "sha256": "c927bd8cd947d90f785f17b75460fda46bfffa1086cf247f3ca5f76aac0ad67a"
+    "bytes": 221544,
+    "sha256": "518cd2335502f87b75f8532bf63bf4c8fbb6887d0665d4f8f9abe9e27356b6a8"
   },
   "pointers": [
     {
@@ -110,8 +110,8 @@
     },
     {
       "name": "publicSurfaces",
-      "value": 11,
-      "formula": "11 HTTP 200 recorded 2026-12-22; bytes sum 2790921",
+      "value": 40,
+      "formula": "40 canonical available surfaces measured live 2026-12-22 audit; duplicates unified; held/dead paths not shown",
       "certainty": "MEASURED"
     },
     {
@@ -125,6 +125,18 @@
       "value": 168,
       "formula": "21 arbiters + 49 builders + 49 runners + 49 other; 48 beats = 22 ADMIT + 26 HOLD",
       "certainty": "COMPUTED"
+    },
+    {
+      "name": "arbiterReaction",
+      "value": 48,
+      "formula": "one measured state: FNV-1a input hash -> slot hash%48, sample hash%288, pixel react exact; engineer/general/layman derived, no duplication; escort ask runs swarm beat live",
+      "certainty": "COMPUTED"
+    },
+    {
+      "name": "existingAudit",
+      "value": 219,
+      "formula": "219 surfaces checked; 196 live; real dead 4 pages + 1 asset outside staged living; staged register shows 40 canonical available",
+      "certainty": "MEASURED"
     }
   ],
   "sums": {
@@ -443,5 +455,30 @@
     "grid": "12x24=288 exact samples embedded",
     "reaction": "deterministic per pixel coordinates+color; slot/dx/dy/scale/hueShift/beatPhase formulas in LivingHome.react",
     "role": "base64 text carriage decoded to blob URL; SHA-256 verified in browser; full-screen home hero; escort over it; audience gate background"
+  },
+  "existingAudit": {
+    "file": "EXISTING_AUDIT.md",
+    "surfacesChecked": 219,
+    "live": 196,
+    "stagedRegisterCanonical": 40,
+    "shownUnavailableInStagedLiving": 0
+  },
+  "arbiterReaction": {
+    "oneMeasuredState": true,
+    "perspectives": [
+      "engineer",
+      "general",
+      "layman"
+    ],
+    "slotFormula": "FNV-1a(text)%48",
+    "sampleFormula": "FNV-1a(text)%288",
+    "swarm": "escort ask executes one beat live with exact input",
+    "typing": "pixel/home reaction live per keystroke",
+    "zenithVisual": {
+      "arcs": 48,
+      "rings": 16,
+      "marks": 168,
+      "canvas": "720x240"
+    }
   }
 }
