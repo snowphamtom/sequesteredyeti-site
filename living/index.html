@@ -193,12 +193,21 @@ main{margin-top:0}
 #arbiterGeometry4{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.52}
 @media(prefers-reduced-motion:reduce){#arbiterGeometry4{opacity:.32}}
 </style>
+<style id="arbiter-xyz-vanishing-style">
+/* Five XYZ vanishing-perspective uploads absorbed exact: isometric XYZ grid,
+   double-cone sphere lattice, iridescent torus, perspective ellipses,
+   horizon vanishing point. Forms redrawn behind wireframe arbiter from
+   screen-center origin; source files not embedded. No touch, zero panels. */
+#arbiterXYZVanishing{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.5}
+@media(prefers-reduced-motion:reduce){#arbiterXYZVanishing{opacity:.3}}
+</style>
 </head><body>
 <section id="space12" aria-label="Arbiter home screen">
 <div id="arbiterStage"><div id="arbiterFloor" aria-hidden="true"></div>
 <img id="arbiterReflection" alt="" aria-hidden="true" draggable="false" width="1179" height="2556" decoding="async">
 <div id="arbiterShadow" aria-hidden="true"></div>
 <canvas id="arbiterGeometry4" aria-hidden="true"></canvas>
+<canvas id="arbiterXYZVanishing" aria-hidden="true"></canvas>
 <canvas id="arbiterSilk" aria-hidden="true"></canvas>
 <canvas id="arbiterCubicPixels" aria-hidden="true"></canvas>
 <div id="arbiterDepth"><div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe arbiter in cyan and magenta light" draggable="false" width="1179" height="2556" fetchpriority="high" decoding="async"></div></div>
@@ -246,6 +255,7 @@ function revealLevelFor(interactionCount,introduced){
  return Math.max(0,Math.min(4,(introduced?1:0)+Math.max(0,interactionCount|0)));
 }
 const TOPICS=[
+{id:"xyz-vanishing-perspective-5",keys:["vanishing point","horizon vanishing","xyz grid","isometric grid","isometric xyz","double cone","cone sphere","iridescent torus","torus perspective","perspective ellipse","perspective ellipses","ellipse vanishing","five uploads","xyz vanishing"],figure:"5 files",value:5,parts:[["bytes",3501044],["frames",64],["gif",2],["jpeg",3]],formula:"5 files · 5 distinct SHA-256 · 3,501,044 bytes · 64 frames = 1+21+40+1+1 · vanishing point = screen-center origin · horizon through origin · far:near 1:48",route:"Absorbed exact 2026-12-22: XYZ isometric grid JPEG 1037x980 occupancy48 1306 (source labels X vertical green, Y red floor diagonal, Z blue floor diagonal, preserved distinct from house X right/Y up/Z toward viewer); double-cone/sphere lattice GIF 400x400 21f occupancy48 1373; iridescent torus GIF 480x480 40f x40ms=1600ms occupancy48 956 brightest rgb(241,252,104); perspective-ellipses JPEG 548x431 occupancy48 473; horizon vanishing-point ellipse JPEG 1179x1146 occupancy48 688. Integrated LivingXYZVanishingPerspective behind wireframe arbiter: isometric axes 120deg apart, horizon and vanishing point at screen-center origin, ellipses scale focal/distance, double-cone radius proportional to axial distance, torus parametric rings, 48-beat cycle, zero panels, no touch.",general:"Five XYZ and vanishing-perspective forms absorbed exact, converging at the center of your screen behind her.",layman:"Five perspective drawings measured exactly. Their horizon and vanishing point sit at the exact middle of your screen, where she is generated from."},
 {id:"geometry-animations-6",keys:["geometry animations","six geometry","diamond lattice","four lobe","four-lobe","harmonograph","golden heart","heart construction","six circle","six-circle seed","rosette grid","rosette","four vortex","vortex flow","spiral vortices"],figure:"6 files",value:6,parts:[["bytes",3454298],["frames",100],["gif",2],["jpeg",4]],formula:"6 files · 6 distinct SHA-256 · 3,454,298 bytes · 100 frames = 60+1+1+36+1+1",route:"Absorbed exact 2026-12-22: diamond-lattice GIF 400x400 60f occupancy48 601; four-lobe JPEG 375x530 occupancy48 906; golden-heart JPEG 714x1280 occupancy48 562; six-circle seed GIF 500x500 36f occupancy48 561; rosette-grid/vortex-inset JPEG 1179x1162, 321,577 B, occupancy48 2304, dominant rgb(88,130,128); four-vortex flow JPEG 312x251, 31,317 B, occupancy48 1112, brightest rgb(251,243,240). Integrated LivingGeometryAnimations six acts x8 beats=48-beat cycle behind wireframe arbiter, cubic-perspective pixel field retained, screen-center origin, zero panels, no touch.",general:"Six geometry animations absorbed exact and cycling behind her.",layman:"Six geometry pictures and animations measured exactly, taking turns eight beats each behind her."},
 {id:"arbiter-room",keys:["observational perspective","1000 cubic","1,000 cubic","square room","10 feet away","10 ft away","standing on the floor","both standing","room perspective","same height","mirror perspective","mirror perspectives","lines of sight","line of sight mirror"],figure:"1,000 cu ft",value:1000,parts:[["room side ft",10],["floor sq ft",100],["surface sq ft",600],["distance ft",10]],formula:"room volume 1,000 cu ft · side cube-root(1000)=10 ft exactly · floor 10x10=100 sq ft · surface 6*10^2=600 sq ft · observer feet (0,0,0), head (0,6,0), Arbiter feet (0,0,10), head (0,6,10), both exactly 6 ft, mirror plane z=5, distance 10 ft",route:"Observational perspective exact: square room bounds x -5..5 ft, y 0..10 ft, z 0..10 ft; floor plane y=0, ceiling y=10. Both observer and Arbiter stand on the floor, feet at y=0, separated exactly 10 ft along line of sight +Z from screen-center origin. Observer and Arbiter are exactly the same height, 6 ft: observer head (0,6,0), Arbiter head (0,6,10). Mirror plane z=5 maps (x,y,z) to (x,y,10-z), exchanging observer and Arbiter exactly; mirror perspectives are congruent. Head-to-head line of sight is horizontal at y=6: observer sight direction (0,0,1), Arbiter sight direction (0,0,-1), collinear and opposite. Feet-to-feet line is y=0. Each sees the other 6 ft tall at 10 ft: head level 0deg, feet atan(-6/10)=-30.963756532073521deg, vertical angular size 30.963756532073521deg, projected height 0.6*focal. Each is 3/5 of room height, ceiling clearance exactly 4 ft, width 3.186023622047244 ft, side clearance 3.406988188976378 ft each side. Face diagonal 10*sqrt(2)=14.142135623730951 ft; space diagonal 10*sqrt(3)=17.320508075688775 ft; 12 edges total 120 ft. Optical projection focal=min(W,H) px, projected height=focal*6/10=0.6*focal px (234 px at 390 px focal) identically in both mirror perspectives.",general:"You and she are exactly the same height, standing on the same floor of a 10-foot cube room, exactly 10 feet apart, mirror perspectives eye to eye.",layman:"The room is 10 feet wide, 10 feet tall and 10 feet deep. You and she are both 6 feet tall, standing on the same floor at opposite sides, looking straight at each other. A mirror halfway between you swaps your places exactly."},
 {id:"origin",keys:["origin","field of vision","line of sight","1:48","screen center","centre of my screen","center of my screen","perspective origin","fov"],figure:"1:48",value:48,parts:[["origin x",50],["origin y",50],["depth positions",48],["far scale x48",1]],formula:"origin=(W/2,H/2) · line of sight=(0,0,1) through origin · scale(z)=(48-z)/48 · scale(47)/scale(0)=1/48",route:"Center of screen is the perspective origin and vanishing point. Focal length=48 cells=min(W,H), so the smaller-axis field of vision is 2*atan(1/2)=53.130102deg, the lynchpin. Every point projects toward the origin as z goes 0 to 47, size shrinking exactly 1:48 far to near.",general:"She is generated from the exact center of your screen, down your line of sight.",layman:"The middle of your screen is the center of everything. As she moves away she shrinks toward that center point, down to one forty-eighth of her nearest size."},
@@ -426,6 +436,7 @@ function assertions(){
  ok("exact environment cubic sliding exact",answer("exact environment cubic sliding scaling","engineer").id==="arbiter-environment"&&answer("environment","general").value===110592);
  ok("observational room exact",answer("observational perspective 1000 cubic foot square room","engineer").id==="arbiter-room"&&answer("10 feet away standing on the floor","general").value===1000&&answer("same height mirror perspectives lines of sight","engineer").id==="arbiter-room");
  ok("cubic perspective pixel animation exact",answer("cubic perspective pixel animations distance size ratio","engineer").id==="arbiter-cubic-perspective"&&answer("3d cubic perspective","general").value===48);
+ ok("xyz vanishing perspective 5 exact",answer("vanishing point horizon","engineer").id==="xyz-vanishing-perspective-5"&&answer("isometric xyz grid","general").value===5&&answer("perspective ellipses double cone torus","engineer").id==="xyz-vanishing-perspective-5");
  ok("geometry animations 6 exact",answer("geometry animations diamond lattice","engineer").id==="geometry-animations-6"&&answer("golden heart construction","general").value===6&&answer("six-circle seed","engineer").id==="geometry-animations-6"&&answer("rosette grid four vortex flow","engineer").id==="geometry-animations-6");
  ok("mutual cycle repo exact",answer("mutual cycle repo","engineer").id==="cycle-repo"&&answer("all cycles","general").value===13);
  ok("every input measured visually",answer("anything at all","general").figure.length>0&&answer("5 / 0","general").measuredBoundary===true&&answer("anything at all","general").formula===answer("anything at all","general").formula);
@@ -2119,4 +2130,105 @@ getState:()=>current};
 if(typeof window!=="undefined")window.LivingArbiterRoom=api;
 return api;})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterRoom;
+</script>
+
+<script id="arbiter-xyz-vanishing-script">
+"use strict";
+const LivingXYZVanishingPerspective=(()=>{/* Five uploads absorbed exact.
+ XYZ isometric grid, double-cone sphere lattice, iridescent torus,
+ perspective ellipses, horizon vanishing-point ellipse: 5 files,
+ 3,501,044 B, 64 frames. Source axis labels preserved: X vertical,
+ Y/Z floor diagonals; house axes remain X right, Y up, Z toward viewer.
+ Vanishing point and horizon are pinned to screen-center origin. */
+const BEAT_MS=720,CYCLE_BEATS=48;
+const ITEMS=Object.freeze([
+ Object.freeze({id:"xyz-isometric-grid",bytes:161334,sha256:"87b1eb62a4f6912989fdbccb9c443ef55946b67114e6deabdd83b2dae8a42896",format:"JPEG",width:1037,height:980,frames:1,frameMs:0,durationMs:0,occupancy48:1306}),
+ Object.freeze({id:"double-cone-sphere-lattice",bytes:446741,sha256:"979cc6fb86b8865cbdcc385987d4c6646050d0c6521b441c8b2a4026fa28976b",format:"GIF",width:400,height:400,frames:21,frameMs:0,durationMs:0,occupancy48:1373}),
+ Object.freeze({id:"iridescent-torus",bytes:2741621,sha256:"c7d44fa0dc869f25af6445e99f726e711437cf0673fd04c83a410670ec50a58c",format:"GIF",width:480,height:480,frames:40,frameMs:40,durationMs:1600,occupancy48:956}),
+ Object.freeze({id:"perspective-ellipses-vanishing",bytes:32517,sha256:"c12e7da90c949111daaa37d174e23c464d0b3a75b9ebe178292947b71a44a515",format:"JPEG",width:548,height:431,frames:1,frameMs:0,durationMs:0,occupancy48:473}),
+ Object.freeze({id:"horizon-vanishing-point-ellipse",bytes:118831,sha256:"e3c108dd655c8ed2f35a009570ac4e7c7694cb0e130eb690b1fd3bdda6225eaa",format:"JPEG",width:1179,height:1146,frames:1,frameMs:0,durationMs:0,occupancy48:688})]);
+const MODEL=Object.freeze({files:5,distinctSha256:5,bytes:3501044,frames:64,gif:2,jpeg:3,
+ beatMs:BEAT_MS,cycleBeats:CYCLE_BEATS,panels:0,origin:"screen center",
+ vanishingPoint:Object.freeze([0.5,0.5]),horizon:"through origin",
+ sourceAxes:Object.freeze({X:"vertical",Y:"floor diagonal right",Z:"floor diagonal left"}),
+ houseAxes:Object.freeze({X:"right",Y:"up",Z:"toward viewer"}),
+ axisSeparationDeg:120,ratio:"1:48",
+ visible:Object.freeze(["arbiter-image","response-window","text-window"])});
+const ISO=Object.freeze({X:Object.freeze([0,-1]),Y:Object.freeze([Math.cos(Math.PI/6),Math.sin(Math.PI/6)]),Z:Object.freeze([-Math.cos(Math.PI/6),Math.sin(Math.PI/6)])});
+function axisAngleDeg(a,b){const d=a[0]*b[0]+a[1]*b[1];return Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI}
+function ellipseScale(distanceFt,focalPx){return focalPx/distanceFt}
+function coneRadius(axialFt,slope){return Math.abs(axialFt)*(slope===undefined?0.5:slope)}
+function torusPoint(u,v,R,r){R=R===undefined?3:R;r=r===undefined?1:r;
+ return Object.freeze([(R+r*Math.cos(v))*Math.cos(u),(R+r*Math.cos(v))*Math.sin(u),r*Math.sin(v)])}
+function compose(beat,width,height){const b=((Number(beat)||0)%CYCLE_BEATS+CYCLE_BEATS)%CYCLE_BEATS;
+ const w=width||390,h=height||844,focal=Math.min(w,h),slide=47*(1-Math.cos(2*Math.PI*b/48))/2;
+ return Object.freeze({beat:b,angleDeg:b*7.5,originPx:Object.freeze([w/2,h/2]),
+  vanishingPx:Object.freeze([w/2,h/2]),horizonYPx:h/2,focalPx:focal,slide,
+  scale:(48-slide)/48,ellipse10Px:ellipseScale(10,focal)*3,ellipse480Px:ellipseScale(480,focal)*3,
+  files:5,bytes:3501044,frames:64})}
+function assertions(){const c=compose(0,390,844),far=compose(24,390,844);
+ return [["five files exact",ITEMS.length===5&&MODEL.gif===2&&MODEL.jpeg===3],
+ ["bytes close exact",ITEMS.reduce((n,x)=>n+x.bytes,0)===3501044],
+ ["frames close exact",ITEMS.reduce((n,x)=>n+x.frames,0)===64&&1+21+40+1+1===64],
+ ["distinct hashes exact",new Set(ITEMS.map(x=>x.sha256)).size===5],
+ ["occupancy exact",ITEMS.map(x=>x.occupancy48).join(",")==="1306,1373,956,473,688"],
+ ["torus timing exact",ITEMS[2].frames*ITEMS[2].frameMs===1600&&ITEMS[2].durationMs===1600],
+ ["isometric axes 120 exact",Math.abs(axisAngleDeg(ISO.X,ISO.Y)-120)<1e-12&&Math.abs(axisAngleDeg(ISO.Y,ISO.Z)-120)<1e-12&&Math.abs(axisAngleDeg(ISO.Z,ISO.X)-120)<1e-12],
+ ["source house axes distinct",MODEL.sourceAxes.X==="vertical"&&MODEL.houseAxes.X==="right"&&MODEL.houseAxes.Y==="up"&&MODEL.houseAxes.Z==="toward viewer"],
+ ["vanishing origin horizon exact",c.originPx[0]===195&&c.originPx[1]===422&&c.vanishingPx[0]===195&&c.horizonYPx===422],
+ ["ellipse perspective ratio exact",Math.abs(c.ellipse10Px/c.ellipse480Px-48)<1e-12&&c.ellipse10Px===117],
+ ["double cone exact",coneRadius(0)===0&&coneRadius(10)===5&&coneRadius(-10)===5],
+ ["torus exact",JSON.stringify(torusPoint(0,0))==="[4,0,0]"&&Math.abs(torusPoint(Math.PI/2,Math.PI)[1]-2)<1e-12],
+ ["slide ratio exact",c.scale===1&&Math.abs(far.scale-1/48)<1e-12&&MODEL.ratio==="1:48"],
+ ["visible three no panels",MODEL.visible.length===3&&MODEL.panels===0],
+ ["deterministic",JSON.stringify(compose(12,390,844))===JSON.stringify(compose(12,390,844))]]}
+let current=compose(0),raf=0,start=0;
+function draw(state){if(typeof document==="undefined")return state;
+ const canvas=document.getElementById("arbiterXYZVanishing"),stage=document.getElementById("arbiterStage");
+ if(stage){stage.dataset.xyzVanishingFiles="5";stage.dataset.xyzVanishingBytes="3501044";
+  stage.dataset.xyzVanishingFrames="64";stage.dataset.vanishingPoint="screen-center";
+  stage.dataset.horizon="through-origin"}
+ if(!canvas||!canvas.getContext)return state;
+ const dpr=Math.min(2,window.devicePixelRatio||1),w=innerWidth,h=innerHeight;
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const cx=w/2,cy=h/2,R=Math.min(w,h)*.44,rot=state.angleDeg*Math.PI/180;
+ const line=(x1,y1,x2,y2)=>{ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
+ const ellipse=(x,y,rx,ry)=>{ctx.beginPath();ctx.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);ctx.stroke()};
+ ctx.lineWidth=1;
+ /* horizon + vanishing point at origin */
+ ctx.strokeStyle="rgb(255,243,214)";ctx.globalAlpha=.5;line(0,cy,w,cy);line(cx,0,cx,h);
+ ctx.fillStyle="rgb(255,180,0)";ctx.beginPath();ctx.arc(cx,cy,3,0,Math.PI*2);ctx.fill();
+ /* isometric XYZ grid, source labels X up, Y/Z floor diagonals */
+ const cols={X:"rgb(0,160,90)",Y:"rgb(220,40,50)",Z:"rgb(30,80,180)"};
+ for(const k of ["X","Y","Z"]){ctx.strokeStyle=cols[k];ctx.globalAlpha=.55;
+  line(cx,cy,cx+ISO[k][0]*R,cy+ISO[k][1]*R);
+  for(let i=1;i<=12;i++){const t=i/12,bx=cx+ISO[k][0]*R*t,by=cy+ISO[k][1]*R*t;
+   for(const m of ["X","Y","Z"])if(m!==k){ctx.globalAlpha=.14;line(bx,by,bx+ISO[m][0]*R*.5,by+ISO[m][1]*R*.5)}}}
+ /* perspective ellipses converging to vanishing point */
+ ctx.strokeStyle="rgb(115,224,231)";
+ for(const d of [10,20,40,80,160,320,480]){const s=state.focalPx/d;ctx.globalAlpha=.16+.5*(10/d);
+  ellipse(cx,cy+3*s,3*s,1.05*s);line(cx-3*s,cy+3*s,cx,cy);line(cx+3*s,cy+3*s,cx,cy)}
+ /* double cone + sphere lattice */
+ for(let i=-8;i<=8;i++){const t=i/8,y=cy+t*R*.72,r=R*Math.sqrt(Math.max(0,1-t*t))*.72;
+  ctx.strokeStyle="rgb(127,127,254)";ctx.globalAlpha=.28;ellipse(cx,y,r,r*.22);
+  ctx.strokeStyle="rgb(254,127,127)";ellipse(cx,y,Math.abs(t)*R*.72,Math.abs(t)*R*.18)}
+ /* iridescent torus rings */
+ const hues=["rgb(241,252,104)","rgb(115,224,231)","rgb(248,219,237)","rgb(180,120,255)"];
+ for(let k=0;k<24;k++){const u=rot+k*Math.PI/12,p=torusPoint(u,rot*2,3,1);
+  ctx.strokeStyle=hues[k%4];ctx.globalAlpha=.30;
+  ellipse(cx+p[0]*R/5,cy+p[1]*R/5,R*.16,R*.07)}
+ ctx.globalAlpha=1;canvas.dataset.files="5";canvas.dataset.frames="64";
+ canvas.dataset.vanishing="screen-center";return state}
+function apply(beat){current=compose(beat,typeof innerWidth!=="undefined"?innerWidth:390,typeof innerHeight!=="undefined"?innerHeight:844);return draw(current)}
+if(typeof window!=="undefined"&&typeof document!=="undefined"){
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduced)apply(0);else{start=performance.now();
+  const frame=now=>{if(!document.hidden)apply((now-start)/BEAT_MS);raf=requestAnimationFrame(frame)};
+  raf=requestAnimationFrame(frame);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}})}}
+const api={MODEL,ITEMS,ISO,BEAT_MS,CYCLE_BEATS,axisAngleDeg,ellipseScale,coneRadius,torusPoint,compose,apply,assertions,getState:()=>current};
+if(typeof window!=="undefined")window.LivingXYZVanishingPerspective=api;
+return api;})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingXYZVanishingPerspective;
 </script>

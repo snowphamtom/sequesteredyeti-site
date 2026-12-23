@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 202370,
-    "sha256": "72104975eac14e7918e9a64c72d7e761a5f67491f31f38a540472716f9b06294",
+    "bytes": 213374,
+    "sha256": "b1be8821c184ecdc85f87b94468054e95001586e646c3cd10a5b497748dec9b2",
     "rootCopy": "index.html byte-identical to living/index.html"
   },
   "pointers": [
@@ -1580,5 +1580,51 @@
       "four-vortex-flow 312x251 occupancy48 1112"
     ],
     "assertions": "LivingGeometryAnimations 12/12; LivingAsk 25/25; LivingCubicPerspective 17/17"
+  },
+  "arbiterXYZVanishing": {
+    "model": "LivingXYZVanishingPerspective",
+    "canvas": "arbiterXYZVanishing",
+    "files": 5,
+    "distinctSha256": 5,
+    "bytes": 3501044,
+    "frames": 64,
+    "gif": 2,
+    "jpeg": 3,
+    "beatMs": 720,
+    "cycleBeats": 48,
+    "origin": "screen center",
+    "vanishingPoint": [
+      0.5,
+      0.5
+    ],
+    "horizon": "through origin",
+    "sourceAxes": {
+      "X": "vertical green",
+      "Y": "red floor diagonal",
+      "Z": "blue floor diagonal"
+    },
+    "houseAxes": {
+      "X": "right",
+      "Y": "up",
+      "Z": "toward viewer"
+    },
+    "axisSeparationDeg": 120,
+    "ratio": "1:48",
+    "panels": 0,
+    "items": [
+      "xyz-isometric-grid 1037x980 1f occupancy48 1306",
+      "double-cone-sphere-lattice 400x400 21f occupancy48 1373",
+      "iridescent-torus 480x480 40f occupancy48 956",
+      "perspective-ellipses-vanishing 548x431 1f occupancy48 473",
+      "horizon-vanishing-point-ellipse 1179x1146 1f occupancy48 688"
+    ],
+    "sha256": [
+      "87b1eb62a4f6912989fdbccb9c443ef55946b67114e6deabdd83b2dae8a42896",
+      "979cc6fb86b8865cbdcc385987d4c6646050d0c6521b441c8b2a4026fa28976b",
+      "c7d44fa0dc869f25af6445e99f726e711437cf0673fd04c83a410670ec50a58c",
+      "c12e7da90c949111daaa37d174e23c464d0b3a75b9ebe178292947b71a44a515",
+      "e3c108dd655c8ed2f35a009570ac4e7c7694cb0e130eb690b1fd3bdda6225eaa"
+    ],
+    "assertions": "LivingXYZVanishingPerspective 15/15; LivingAsk 26/26"
   }
 }
