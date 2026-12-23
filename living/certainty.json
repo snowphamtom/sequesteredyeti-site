@@ -261,7 +261,7 @@
   "light": "fold light x0.62 y0.30 #fff3d6"
  },
  "cube48": {
-  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 \u00b7 Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
+  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 · Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
   "cells": 110592,
   "formula": "48^3",
   "shell": 13256,
@@ -2658,7 +2658,7 @@
     "occupancy48": 2129
    }
   ],
-  "reportedClaims": "48 masks/17s afterimage; H7 336 bits, H14 672 bits, m1=3 m48=97; masterpiece 1128=944+124+60, 7140 merges, 17 gold seams; manifold 240 roots, Fano 7, beta flip 48, Sidon 69184 \u2014 REPORTED from image text, not upgraded",
+  "reportedClaims": "48 masks/17s afterimage; H7 336 bits, H14 672 bits, m1=3 m48=97; masterpiece 1128=944+124+60, 7140 merges, 17 gold seams; manifold 240 roots, Fano 7, beta flip 48, Sidon 69184 — REPORTED from image text, not upgraded",
   "acts": [
    "afterimage",
    "parity",
@@ -5900,6 +5900,325 @@
   "preview": "snow_matrix_48_preview.png",
   "topics": 63,
   "registers": 89,
+  "terminal": false
+ },
+ "snowMovementMechanics": {
+  "directive": "Taylor 2026-12-22 23:44 CT every possible movement mechanic white Snow dragon",
+  "mechanics": 48,
+  "bones": 312,
+  "vertebrae": {
+   "total": 71,
+   "cervical": 9,
+   "trunk": 18,
+   "sacral": 2,
+   "caudal": 42
+  },
+  "muscles": {
+   "total": 108,
+   "axial": 28,
+   "tail": 22,
+   "forelimb": 14,
+   "hindlimb": 16,
+   "jaw": 8,
+   "neck": 12,
+   "gill": 8
+  },
+  "limbs": 4,
+  "digits": 20,
+  "clawCores": 20,
+  "gills": 6,
+  "gillFilaments": 252,
+  "scales": 3000,
+  "ridgeSegments": 140,
+  "palmNodes": 18,
+  "wings": 0,
+  "flight": false,
+  "neckFlexDeg": 70.2,
+  "tailCurlDeg": 336,
+  "tailTrimDeg": 3.2,
+  "jawGapeDeg": 38,
+  "kinesisDeg": 2.5,
+  "crawlCmS": 2.4,
+  "hopCm": 14.2,
+  "hopHz": 2.4,
+  "hopSpeedCmS": 34.08,
+  "gillRestHz": 0.8,
+  "gillExcitedHz": 2.4,
+  "heartBpm": 82,
+  "weightN": 0.41202,
+  "palmPressN": 0.42,
+  "hindPushN": 0.48,
+  "tiersPreserved": true,
+  "heldAirTier": "POS",
+  "preview": "snow_movement_mechanics_preview.png",
+  "topics": 64,
+  "registers": 90,
+  "terminal": false
+ },
+ "snowVolumeMovements": {
+  "directive": "Taylor 2026-12-22 23:44-23:47 CT every movement, entire volume, every atom cell tiers, everything Snow finish",
+  "domain": {
+   "beats": 96,
+   "beatMs": 360,
+   "acts": 6,
+   "lookX": [
+    -1,
+    0,
+    1
+   ],
+   "lookY": [
+    -1,
+    0,
+    1
+   ],
+   "progress": [
+    0,
+    1
+   ],
+   "poses": 10368,
+   "pointTransforms": 191693952
+  },
+  "envelopeFt": {
+   "globalMin": [
+    -1.4061663453677096,
+    -2.3068277343842887,
+    -1.4521415308722903
+   ],
+   "globalMax": [
+    2.334631721451725,
+    3.285161930675897,
+    1.6558257921007136
+   ],
+   "globalRange": [
+    3.7407980668194343,
+    5.5919896650601855,
+    3.107967322973004
+   ],
+   "rangeX": {
+    "min": 0.28186567971412685,
+    "p25": 0.5883646035920673,
+    "median": 0.7864340677634518,
+    "p75": 0.9511092818408997,
+    "p95": 1.1521003937740681,
+    "p99": 1.211451274815996,
+    "max": 1.4172510936881593,
+    "mean": 0.7701550277438055,
+    "sum": 14239.39630795522
+   },
+   "rangeY": {
+    "min": 0.33451201968013217,
+    "p25": 0.6080758481765574,
+    "median": 0.7016305268040796,
+    "p75": 0.833328999325109,
+    "p95": 1.0174726573816655,
+    "p99": 1.0981696120177649,
+    "max": 1.173629411805389,
+    "mean": 0.717047563105015,
+    "sum": 13257.492394248624
+   },
+   "rangeZ": {
+    "min": 0.22404564236732522,
+    "p25": 0.8315758964467366,
+    "median": 0.9717869960607542,
+    "p75": 1.3542979063585032,
+    "p95": 1.83678252485244,
+    "p99": 2.0881765864401984,
+    "max": 2.309756577910241,
+    "mean": 1.104050612557721,
+    "sum": 20412.791775579703
+   },
+   "rangeDiagonal": {
+    "min": 0.5077904515628419,
+    "p25": 1.2031304700362229,
+    "median": 1.4098302693162015,
+    "p75": 1.8396783267713732,
+    "p95": 2.3903721372781743,
+    "p99": 2.649247108652447,
+    "max": 2.8429905425155675,
+    "mean": 1.5327655804658091,
+    "sum": 28339.302817232347
+   },
+   "maxDisplacement": {
+    "min": 0.3082604401060953,
+    "p25": 0.652122836890312,
+    "median": 0.8101869211459778,
+    "p75": 0.9822609302847095,
+    "p95": 1.234755830736534,
+    "p99": 1.2715571817238145,
+    "max": 1.3503270640851535,
+    "mean": 0.8240841617215914,
+    "sum": 15236.492066070503
+   }
+  },
+  "chronological": {
+   "frames": 192,
+   "frameMs": 180,
+   "masterMs": 34560,
+   "pathFt": {
+    "min": 12.845657208768154,
+    "p25": 13.80158263008783,
+    "median": 14.035843784122836,
+    "p75": 14.41312698614591,
+    "p95": 16.041264316754358,
+    "p99": 22.875489511731722,
+    "max": 26.807430204974633,
+    "mean": 14.33460302226293,
+    "sum": 265032.4752786193
+   },
+   "maxSpeedFtS": {
+    "min": 1.1670106391149238,
+    "p25": 1.4001841177179286,
+    "median": 1.5414866237754503,
+    "p75": 1.6243193090711847,
+    "p95": 1.6940119672940455,
+    "p99": 1.7382748621922002,
+    "max": 1.9959423840532573,
+    "mean": 1.5114097473198778,
+    "sum": 27944.45481819722
+   },
+   "centroidPathFt": 12.666498865391222
+  },
+  "rotationDeg": {
+   "yaw": [
+    -21.199438419840458,
+    23.14258295218286
+   ],
+   "pitch": [
+    -10.45792364490619,
+    8.876178497428326
+   ],
+   "roll": [
+    -1.75,
+    1.75
+   ]
+  },
+  "snowScale": {
+   "lengthIn": 8.661417322834646,
+   "scaleInPerFt": 1.819625487990472,
+   "matrixCells": 110592,
+   "occupiedCells": 194,
+   "occupiedShare": 0.0017541956018518518,
+   "outsidePointTransforms": 0,
+   "envelopeIn": [
+    6.806851507810127,
+    10.175326923122816,
+    5.655336556723193
+   ],
+   "maxDisplacementIn": 2.457089542932689,
+   "meanMaxDisplacementIn": 1.4995245449178698,
+   "maxPathIn": 48.779483268497486,
+   "meanPathIn": 26.08360901953488,
+   "maxSpeedInS": 3.6318676345837746
+  },
+  "atomCellTiers": {
+   "tiers": {
+    "IDN": "identity closes exactly",
+    "MOD": "model/design value, unmeasured",
+    "POS": "postulated mechanism",
+    "WIP": "quantified open gap",
+    "THM": "proved enumeration",
+    "REFUSED": "not held, never fabricated"
+   },
+   "massG": {
+    "value": 42.0,
+    "tier": "IDN"
+   },
+   "cells": {
+    "value": 1435000000,
+    "tier": "MOD",
+    "meanCellMassG": 2.926829268292683e-08,
+    "meanCellMassTier": "IDN-from-MOD"
+   },
+   "genome": {
+    "bpPerScale": 14,
+    "scales": 3000,
+    "bp": 42000,
+    "tier": "IDN",
+    "bpIfEveryCellCarriesIndex": 60270000000000,
+    "bpIfEveryCellTier": "MOD"
+   },
+   "cellsPerScale": {
+    "value": 478333.3333333333,
+    "tier": "IDN-from-MOD"
+   },
+   "avogadro": {
+    "value": 6.02214076e+23,
+    "tier": "SI-exact"
+   },
+   "atomCountFormula": "N_atoms = mass_g / mean_molar_mass_g_per_mol * N_A",
+   "atomCountExact": {
+    "value": null,
+    "tier": "REFUSED",
+    "reason": "elemental composition / mean molar mass not held; no specimen"
+   },
+   "atomScenarios": [
+    {
+     "meanMolarMass": 12,
+     "atoms": 2.107749266e+24,
+     "atomsPerCell": 1468814819512195.0,
+     "tier": "MOD-scenario"
+    },
+    {
+     "meanMolarMass": 14,
+     "atoms": 1.806642228e+24,
+     "atomsPerCell": 1258984131010453.0,
+     "tier": "MOD-scenario"
+    },
+    {
+     "meanMolarMass": 16,
+     "atoms": 1.5808119495e+24,
+     "atomsPerCell": 1101611114634146.2,
+     "tier": "MOD-scenario"
+    },
+    {
+     "meanMolarMass": 6.005093333333334,
+     "atoms": 4.2119230772988257e+24,
+     "atomsPerCell": 2935138032960854.0,
+     "tier": "MOD-scenario"
+    },
+    {
+     "meanMolarMass": 20,
+     "atoms": 1.2646495596e+24,
+     "atomsPerCell": 881288891707317.0,
+     "tier": "MOD-scenario"
+    },
+    {
+     "meanMolarMass": 30,
+     "atoms": 8.430997064e+23,
+     "atomsPerCell": 587525927804878.0,
+     "tier": "MOD-scenario"
+    }
+   ],
+   "waterEquivalent": {
+    "molarMass": 18.01528,
+    "molecules": 1.4039743590996088e+24,
+    "atoms": 4.211923077298826e+24,
+    "moleculesPerCell": 978379344320284.9,
+    "atomsPerCell": 2935138032960854.5,
+    "tier": "MOD-scenario"
+   },
+   "neutralMatter": {
+    "protonsEqualsElectrons": true,
+    "tier": "IDN-physics",
+    "exactCountTier": "REFUSED"
+   },
+   "subatomicExact": {
+    "value": null,
+    "tier": "REFUSED",
+    "reason": "isotope/element inventory not held"
+   },
+   "heldAirPower": {
+    "needW": 17.0,
+    "muscleBurstW": 12.6,
+    "shortfallW": 4.4,
+    "factor": 1.3492063492063493,
+    "tier": "WIP"
+   },
+   "terminal": false
+  },
+  "preview": "snow_volume_movements_preview.png",
+  "topics": 65,
+  "registers": 91,
   "terminal": false
  }
 }

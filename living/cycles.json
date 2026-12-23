@@ -172,5 +172,29 @@
   "topics": 63,
   "registers": 89,
   "terminal": false
+ },
+ "snowMovementMechanics": {
+  "mechanics": 48,
+  "vertebrae": 71,
+  "muscles": 108,
+  "limbs": 4,
+  "digits": 20,
+  "gillFilaments": 252,
+  "wings": 0,
+  "topics": 64,
+  "registers": 90,
+  "terminal": false
+ },
+ "snowVolumeMovements": {
+  "voxels": 18489,
+  "poses": 10368,
+  "pointTransforms": 191693952,
+  "occupiedMatrixCells": 194,
+  "outsideTransforms": 0,
+  "cellsTier": "MOD",
+  "atomCountTier": "REFUSED",
+  "topics": 65,
+  "registers": 91,
+  "terminal": false
  }
 }
