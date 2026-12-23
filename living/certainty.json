@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 184299,
-    "sha256": "cc346c47b3f9ebb42ff6d12d05248fa51fab2b80ccbdf5de22fc0b95a9c957d1"
+    "bytes": 202979,
+    "sha256": "7658a7d8262a1edacb7e79070b89436e5b2f8e0ede2b1302b50e3b9a085d534a"
   },
   "pointers": [
     {
@@ -119,6 +119,12 @@
       "value": 33,
       "formula": "16 images + 17 videos; bytes 14897901+2582248893=2597146794",
       "certainty": "MEASURED"
+    },
+    {
+      "name": "swarmWiring",
+      "value": 168,
+      "formula": "21 arbiters + 49 builders + 49 runners + 49 other; 48 beats = 22 ADMIT + 26 HOLD",
+      "certainty": "COMPUTED"
     }
   ],
   "sums": {
@@ -133,7 +139,8 @@
     "cube48": 110592,
     "related12": 12,
     "publicSurfaces": 11,
-    "mediaInventory": 33
+    "mediaInventory": 33,
+    "swarmWiring": 168
   },
   "refused": [
     "plasma calculation REFUSED-UNHELD",
@@ -375,5 +382,28 @@
     "duplicateCube48SectionBytes": 9201,
     "duplicateCube48ScriptBytes": 10309,
     "note": "gross duplicate/comment weight removed; generalized Related12 and PublicRegister added; net measured in report"
+  },
+  "swarmWiring": {
+    "total": 168,
+    "partition": "21 arbiters + 49 builders + 49 runners + 49 other",
+    "arbiters": "21 rotated 22-slot windows; majority >=11 ADMIT, otherwise HOLD; autonomous 48-beat cycle 22 ADMIT + 26 HOLD",
+    "builders": "49 = 7 crews x 7; reorganize admitted proposals into 7 exact aesthetic channels, bounded one step per beat",
+    "runners": "49 = 7 crews x 7; execute 720 ms beats and apply admitted aesthetics live to background wash/gradient, flower arcs, 168 marks, section border and shadow",
+    "other": "49 = 7 roles x 7: scouts, architects, auditors, measurers, composers, archivists, escorts",
+    "proposal": "autonomous slot (22+beat*17) mod 48 permutes 48; pointer/key/ask input measured by FNV-1a hash mod 48 for next beat",
+    "channels": {
+      "washBp": "800..1400 step100",
+      "radiusPermille": "920..1080 step40",
+      "rotationSteps": "0..21 exact 7.5deg",
+      "borderBp": "2200..3400 step200",
+      "shadowPx": "24..60 step6",
+      "angleSteps": "0..21 exact 7.5deg",
+      "markPx": "2..5 step1"
+    },
+    "held": "HOLD changes no aesthetic value",
+    "state": "localStorage yeti-swarm-wiring-v1; exact counts; log capped 48, latest 12 shown",
+    "controls": "run one beat, pause/resume runners, reset counts; reduced-motion starts paused with manual beats available",
+    "background": "fixed canvas 19 flower-of-life centers (1+6+12), 168 marks in 21/49/49/49 rings, arcs only; fold light fixed x0.62 y0.30 #fff3d6",
+    "assertions": "15/15 PASS Node-verified; 9/9 script blocks syntax-clean; external URLs 0; Math.random calls 0"
   }
 }

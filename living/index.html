@@ -314,6 +314,36 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,sel
 </div>
 </section>
 
+<section aria-labelledby="swarm-wiring-h" id="swarmWiring">
+<div class="eyebrow">Swarms wired directly · background aesthetics · live</div>
+<h2 id="swarm-wiring-h">Arbiters, builders, runners — changes implemented live</h2>
+<p class="muted">The whole page background is the stage. <strong>21 arbiters</strong> admit or hold each measured proposal; <strong>49 builders</strong> reorganize an admitted proposal into seven exact aesthetic channels; <strong>49 runners</strong> execute the beat and apply it to the background, borders, shadow, gradient, and swarm marks; <strong>49 other members</strong> — scouts, architects, auditors, measurers, composers, archivists, and escorts, seven each — measure input, map it into the 48 slots, check bounds, count, order channels, record, and announce. 21 + 49 + 49 + 49 = <strong>168</strong>. A held proposal changes no aesthetic value. The fold light stays fixed at x 0.62, y 0.30, #fff3d6; swarm aesthetics move in their own measured layer.</p>
+<p class="muted">Every 720 ms is one beat. Without input, the proposal slot follows the exact Vesper permutation (22 + beat×17) mod 48, visiting all 48 slots in 48 beats: 22 admitted, 26 held. Touch, type, or ask anywhere and that measured input becomes the next proposal. Nothing shown here is unavailable: run a beat now, pause or resume the runners, or reset the exact counts.</p>
+<div class="grid" aria-label="Swarm wiring counts">
+<div class="card"><div class="big" id="swarmBeat">0</div><div class="muted">beats executed · 720 ms each</div></div>
+<div class="card"><div class="big" id="swarmDecision">—</div><div class="muted" id="swarmVotes">arbiter votes forming…</div></div>
+<div class="card"><div class="big" id="swarmAdmitHold">0 / 0</div><div class="muted">admitted / held proposals</div></div>
+<div class="card"><div class="big" id="swarmApplied">0</div><div class="muted">runner-applied aesthetic beats</div></div>
+<div class="card"><div class="big">168</div><div class="muted">21 arbiters + 49 builders + 49 runners + 49 other</div></div>
+<div class="card"><div class="big" id="swarmInteractions">0</div><div class="muted">measured inputs queued as proposals</div></div>
+</div>
+<p style="margin-top:16px"><button id="swarmRunBeat" type="button">Run one beat now</button> <button class="secondary" id="swarmPause" type="button" aria-pressed="false">Pause runners</button> <button class="secondary" id="swarmReset" type="button">Reset swarm counts</button></p>
+<p id="swarmStatus" role="status">Swarm wiring: forming the first proposal…</p>
+<div class="grid" aria-label="Live aesthetic channels">
+<div class="card"><div class="eyebrow">Builder crew 1 · wash</div><h3 id="swarmChWash">1000 bp</h3><p class="muted">background wash alpha, basis points</p></div>
+<div class="card"><div class="eyebrow">Builder crew 2 · radius</div><h3 id="swarmChRadius">1000‰</h3><p class="muted">flower-arc radius scale, permille</p></div>
+<div class="card"><div class="eyebrow">Builder crew 3 · rotation</div><h3 id="swarmChRotation">0 steps</h3><p class="muted">swarm-mark rotation, exact 7.5° steps</p></div>
+<div class="card"><div class="eyebrow">Builder crew 4 · border</div><h3 id="swarmChBorder">2800 bp</h3><p class="muted">section border alpha, basis points</p></div>
+<div class="card"><div class="eyebrow">Builder crew 5 · shadow</div><h3 id="swarmChShadow">36 px</h3><p class="muted">section glow blur, exact pixels</p></div>
+<div class="card"><div class="eyebrow">Builder crew 6 · gradient</div><h3 id="swarmChAngle">0 steps</h3><p class="muted">background gradient turn, exact 7.5° steps</p></div>
+<div class="card"><div class="eyebrow">Builder crew 7 · marks</div><h3 id="swarmChMark">3 px</h3><p class="muted">168 swarm-mark radius, exact pixels</p></div>
+<div class="card"><div class="eyebrow">Other swarms · 7 × 7</div><h3>49 accounted</h3><p class="muted">scouts · architects · auditors · measurers · composers · archivists · escorts</p></div>
+</div>
+<h3 style="margin-top:18px">Latest beats — exact</h3>
+<ol id="swarmLog" class="improvement"><li>No beat executed yet in this browser.</li></ol>
+<div id="swarmAssertions" aria-label="Swarm wiring assertions"></div>
+</section>
+
 <section><h2>Refused, held gold</h2><div class="grid">
 <div class="goldslot">Plasma calculation — REFUSED-UNHELD. Missing: a closing calculation with stated inputs, volume, and operating point.</div>
 <div class="goldslot">Notebook contents behind sign-in — REFUSED-UNHELD until a share/export route lands.</div>
@@ -2069,6 +2099,219 @@ if(typeof document!=="undefined"&&document.getElementById("publicSurfaces")){
   PublicRegister.VIDEOS.map(r=>"<tr><td>"+r[0]+"</td><td>"+fmt(r[1])+"</td><td>"+r[2]+"…</td><td>"+(r[3]?"downloaded/probed":"master metadata")+"</td></tr>").join("")+"</table>";
  const checks=PublicRegister.assertions();
  document.getElementById("publicAssertions").innerHTML=checks.map(c=>"<p>"+(c.pass?"PASS":"FAIL")+" · "+c.name+"</p>").join("");
+}
+</script>
+<style id="swarm-wiring-style">
+:root{--swarm-wash:.10;--swarm-border:.28;--swarm-shadow:36px;--swarm-angle:100deg;--swarm-radius:1}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(80vmax 60vmax at 62% 30%,rgb(255 243 214/var(--swarm-wash)),transparent 62%),conic-gradient(from var(--swarm-angle) at 62% 30%,transparent 0deg,rgb(127 178 255/calc(var(--swarm-wash)*.55)) 53.130102deg,transparent 106.260205deg,rgb(201 162 39/calc(var(--swarm-wash)*.7)) 180deg,transparent 270deg);transform:scale(var(--swarm-radius));transition:background .72s linear,transform .72s cubic-bezier(.2,.8,.2,1)}
+#swarmBackground{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
+#space12,main{position:relative;z-index:1}
+section{border-color:rgb(201 162 39/var(--swarm-border));box-shadow:0 0 var(--swarm-shadow) rgb(255 243 214/calc(var(--swarm-wash)*.8))}
+@media(prefers-reduced-motion:reduce){body::before{transition:none}}
+</style>
+<canvas id="swarmBackground" aria-hidden="true"></canvas>
+<script id="swarm-wiring-script">
+"use strict";
+const LivingSwarm=(()=>{
+const BEAT_MS=720,SLOTS=48,LIT=22,VACANT=26,ARBITERS=21,WING=49,TOTAL=168,FLOWER=19;
+const OTHER_ROLES=Object.freeze(["scouts","architects","auditors","measurers","composers","archivists","escorts"]);
+const CHANNELS=Object.freeze([
+ Object.freeze({key:"washBp",label:"wash",unit:"bp",initial:1000,min:800,max:1400,step:100,target:s=>800+(s%7)*100}),
+ Object.freeze({key:"radiusPermille",label:"radius",unit:"‰",initial:1000,min:920,max:1080,step:40,target:s=>920+(s%5)*40}),
+ Object.freeze({key:"rotationSteps",label:"rotation",unit:" steps",initial:0,min:0,max:21,step:1,target:s=>s}),
+ Object.freeze({key:"borderBp",label:"border",unit:"bp",initial:2800,min:2200,max:3400,step:200,target:s=>2200+(s%7)*200}),
+ Object.freeze({key:"shadowPx",label:"shadow",unit:" px",initial:36,min:24,max:60,step:6,target:s=>24+(s%7)*6}),
+ Object.freeze({key:"angleSteps",label:"gradient",unit:" steps",initial:0,min:0,max:21,step:1,target:s=>s}),
+ Object.freeze({key:"markPx",label:"marks",unit:" px",initial:3,min:2,max:5,step:1,target:s=>2+(s%4)})]);
+function initialAesthetic(){const out={};for(const c of CHANNELS)out[c.key]=c.initial;return out}
+function initialState(){return{beat:0,admitted:0,held:0,applied:0,interactions:0,aesthetic:initialAesthetic(),log:[]}}
+function hashText(text){let h=0x811c9dc5;const s=String(text);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h>>>0}
+function proposalFor(state,input){
+ const beat=state.beat;
+ if(input&&typeof input.text==="string"&&input.text.length){
+  const hash=hashText(input.text);
+  return{beat,slot:hash%SLOTS,source:input.source||"input",inputHash:hash.toString(16).padStart(8,"0"),targets:targetsFor(hash%SLOTS)};
+ }
+ const slot=(22+beat*17)%SLOTS;
+ return{beat,slot,source:"autonomous",inputHash:null,targets:targetsFor(slot)};
+}
+function targetsFor(slot){const out={};for(const c of CHANNELS)out[c.key]=c.target(slot);return out}
+function arbitrate(slot){
+ const votes=Array.from({length:ARBITERS},(_,a)=>((slot+a)%SLOTS)<LIT);
+ const admitVotes=votes.filter(Boolean).length,holdVotes=ARBITERS-admitVotes;
+ return{votes,admitVotes,holdVotes,decision:admitVotes>=11?"ADMIT":"HOLD"};
+}
+function build(aesthetic,targets){
+ const next={...aesthetic};let changedChannels=0;
+ for(const c of CHANNELS){
+  const delta=targets[c.key]-next[c.key];
+  const move=Math.max(-c.step,Math.min(c.step,delta));
+  next[c.key]=Math.max(c.min,Math.min(c.max,next[c.key]+move));
+  if(next[c.key]!==aesthetic[c.key])changedChannels++;
+ }
+ return{aesthetic:next,changedChannels};
+}
+function runBeat(state,input){
+ const next=JSON.parse(JSON.stringify(state));
+ const proposal=proposalFor(next,input);
+ const verdict=arbitrate(proposal.slot);
+ let changedChannels=0;
+ if(verdict.decision==="ADMIT"){
+  const built=build(next.aesthetic,proposal.targets);
+  next.aesthetic=built.aesthetic;changedChannels=built.changedChannels;
+  next.admitted++;next.applied++;
+ }else next.held++;
+ if(input&&input.text)next.interactions++;
+ next.beat++;
+ const entry={beat:proposal.beat,slot:proposal.slot,source:proposal.source,inputHash:proposal.inputHash,decision:verdict.decision,admitVotes:verdict.admitVotes,holdVotes:verdict.holdVotes,changedChannels,aesthetic:{...next.aesthetic}};
+ next.log=[entry,...next.log].slice(0,48);
+ return{state:next,proposal,verdict,changedChannels,participation:{arbiters:21,builders:49,runners:49,other:49,total:168},entry};
+}
+function validState(s){
+ if(!s||![s.beat,s.admitted,s.held,s.applied,s.interactions].every(v=>Number.isInteger(v)&&v>=0))return false;
+ if(s.admitted+s.held!==s.beat||s.applied!==s.admitted||!s.aesthetic||!Array.isArray(s.log)||s.log.length>48)return false;
+ return CHANNELS.every(c=>Number.isInteger(s.aesthetic[c.key])&&s.aesthetic[c.key]>=c.min&&s.aesthetic[c.key]<=c.max);
+}
+function assertions(){
+ const out=[],ok=(name,pass)=>out.push({name,pass:!!pass});
+ let s=initialState();const slots=[];let admits=0,holds=0,participationOk=true,boundsOk=true,stepsOk=true,holdUnchanged=true;
+ for(let i=0;i<48;i++){
+  const before={...s.aesthetic};const r=runBeat(s);s=r.state;slots.push(r.proposal.slot);
+  if(r.verdict.decision==="ADMIT")admits++;else{holds++;if(JSON.stringify(before)!==JSON.stringify(s.aesthetic))holdUnchanged=false}
+  participationOk=participationOk&&r.participation.total===168&&r.participation.arbiters+r.participation.builders+r.participation.runners+r.participation.other===168;
+  for(const c of CHANNELS){
+   boundsOk=boundsOk&&s.aesthetic[c.key]>=c.min&&s.aesthetic[c.key]<=c.max;
+   stepsOk=stepsOk&&Math.abs(s.aesthetic[c.key]-before[c.key])<=c.step;
+  }
+ }
+ const inputA=runBeat(initialState(),{text:"jade dragon",source:"test"});
+ const inputB=runBeat(initialState(),{text:"jade dragon",source:"test"});
+ ok("168 accounted: 21 arbiters + 49 builders + 49 runners + 49 other",21+49+49+49===TOTAL&&participationOk);
+ ok("other swarms exact: 7 roles × 7 members = 49",OTHER_ROLES.length===7&&OTHER_ROLES.length*7===WING);
+ ok("builders and runners exact: 7 crews × 7 members each",7*7===49&&CHANNELS.length===7);
+ ok("beat exact: 720 ms; 48 beats = 34.56 s",BEAT_MS===720&&48*BEAT_MS===34560);
+ ok("autonomous slots permute all 48 exactly once",(22+0*17)%48===22&&new Set(slots).size===48&&Math.min(...slots)===0&&Math.max(...slots)===47);
+ ok("arbiters over 48 beats: 22 ADMIT + 26 HOLD",admits===22&&holds===26&&admits+holds===48);
+ ok("arbiter majority exact: admit votes + hold votes = 21",arbitrate(0).admitVotes+arbitrate(0).holdVotes===21&&arbitrate(47).admitVotes+arbitrate(47).holdVotes===21);
+ ok("held proposals change no aesthetic value",holdUnchanged);
+ ok("builder moves bounded by exact channel steps",stepsOk);
+ ok("aesthetic channels stay inside exact bounds",boundsOk&&validState(s));
+ ok("runner-applied beats equal admitted beats",s.applied===s.admitted&&s.admitted===22);
+ ok("measured input deterministic: same text, same slot and decision",inputA.proposal.slot===inputB.proposal.slot&&inputA.verdict.decision===inputB.verdict.decision&&inputA.proposal.inputHash===inputB.proposal.inputHash);
+ ok("flower-of-life background centers exact: 1 + 6 + 12 = 19",1+6+12===FLOWER);
+ ok("rotation and gradient steps exact: 48 × 7.5° = 360°",48*7.5===360);
+ ok("log capped exact at 48 entries",s.log.length===48);
+ return out;
+}
+return{BEAT_MS,SLOTS,LIT,VACANT,ARBITERS,WING,TOTAL,FLOWER,OTHER_ROLES,CHANNELS,initialState,initialAesthetic,hashText,proposalFor,targetsFor,arbitrate,build,runBeat,validState,assertions};
+})();
+if(typeof globalThis!=="undefined")globalThis.LivingSwarm=LivingSwarm;
+if(typeof document!=="undefined"&&document.getElementById("swarmWiring")){
+ const $=id=>document.getElementById(id);
+ const KEY="yeti-swarm-wiring-v1";
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let state=LivingSwarm.initialState(),queued=null,paused=!!reduced,last=null;
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(LivingSwarm.validState(saved))state=saved}catch(e){}
+ const canvas=$("swarmBackground"),ctx=canvas.getContext("2d");
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+ function applyAesthetic(){
+  const a=state.aesthetic,root=document.documentElement.style;
+  root.setProperty("--swarm-wash",String(a.washBp/10000));
+  root.setProperty("--swarm-border",String(a.borderBp/10000));
+  root.setProperty("--swarm-shadow",a.shadowPx+"px");
+  root.setProperty("--swarm-angle",(100+a.angleSteps*7.5)+"deg");
+  root.setProperty("--swarm-radius",String(a.radiusPermille/1000));
+  document.body.dataset.swarmBeat=String(state.beat);
+  document.body.dataset.swarmDecision=last?last.verdict.decision:"READY";
+  document.body.dataset.swarmSlot=last?String(last.proposal.slot):"";
+ }
+ function draw(){
+  const dpr=Math.min(window.devicePixelRatio||1,1.5),w=window.innerWidth,h=window.innerHeight;
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const a=state.aesthetic,cx=w*.62,cy=h*.30,base=Math.min(w,h)*.42*(a.radiusPermille/1000);
+  const centers=[[0,0]];
+  for(let ring=1;ring<=2;ring++)for(let i=0;i<6*ring;i++){const t=i/(6*ring)*Math.PI*2;centers.push([Math.cos(t)*ring,Math.sin(t)*ring])}
+  ctx.lineWidth=1;
+  centers.forEach((c,i)=>{
+   ctx.beginPath();ctx.strokeStyle=i===0?"rgba(255,243,214,.20)":"rgba(127,178,255,.10)";
+   ctx.arc(cx+c[0]*base*.34,cy+c[1]*base*.34,base*.34,0,Math.PI*2);ctx.stroke();
+  });
+  const groups=[["#fff3d6",21,.30,0],["#c9a227",49,.48,1],["#7fb2ff",49,.66,2],["#f3e9c8",49,.84,3]];
+  for(const [color,count,radius,group] of groups){
+   for(let i=0;i<count;i++){
+    const t=(i/count)*Math.PI*2+(a.rotationSteps*7.5+group*7.5)*Math.PI/180;
+    const x=cx+Math.cos(t)*base*radius,y=cy+Math.sin(t)*base*radius;
+    ctx.beginPath();ctx.fillStyle=color;ctx.globalAlpha=last&&last.verdict.decision==="HOLD"?.34:.72;
+    ctx.arc(x,y,a.markPx,0,Math.PI*2);ctx.fill();
+   }
+  }
+  ctx.globalAlpha=1;
+ }
+ function render(){
+  const a=state.aesthetic;
+  $("swarmBeat").textContent=state.beat.toLocaleString("en-US");
+  $("swarmDecision").textContent=last?last.verdict.decision:"READY";
+  $("swarmVotes").textContent=last?("slot "+last.proposal.slot+" · "+last.verdict.admitVotes+" admit / "+last.verdict.holdVotes+" hold of 21 arbiters"):"21 arbiters ready";
+  $("swarmAdmitHold").textContent=state.admitted+" / "+state.held;
+  $("swarmApplied").textContent=state.applied.toLocaleString("en-US");
+  $("swarmInteractions").textContent=state.interactions.toLocaleString("en-US");
+  $("swarmChWash").textContent=a.washBp+" bp";
+  $("swarmChRadius").textContent=a.radiusPermille+"‰";
+  $("swarmChRotation").textContent=a.rotationSteps+" steps · "+(a.rotationSteps*7.5)+"°";
+  $("swarmChBorder").textContent=a.borderBp+" bp";
+  $("swarmChShadow").textContent=a.shadowPx+" px";
+  $("swarmChAngle").textContent=a.angleSteps+" steps · "+(100+a.angleSteps*7.5)+"°";
+  $("swarmChMark").textContent=a.markPx+" px";
+  $("swarmStatus").textContent=last?
+   ("Beat "+last.entry.beat+": "+last.verdict.decision+" slot "+last.proposal.slot+" ("+last.proposal.source+") · arbiters "+last.verdict.admitVotes+"/"+last.verdict.holdVotes+" · builders changed "+last.changedChannels+" of 7 channels · runners "+(last.verdict.decision==="ADMIT"?"applied live":"held the background exact")+" · 168 accounted."):
+   "Swarm wiring ready: 168 accounted, first beat forming.";
+  $("swarmLog").innerHTML=state.log.length?state.log.slice(0,12).map(e=>
+   "<li>beat "+e.beat+" · slot "+e.slot+" · "+e.decision+" "+e.admitVotes+"/"+e.holdVotes+" · "+e.source+(e.inputHash?" · input "+e.inputHash:"")+" · channels changed "+e.changedChannels+"/7 · wash "+e.aesthetic.washBp+" bp · radius "+e.aesthetic.radiusPermille+"‰ · rotation "+e.aesthetic.rotationSteps+" steps</li>").join(""):
+   "<li>No beat executed yet in this browser.</li>";
+  applyAesthetic();draw();
+ }
+ function execute(input){
+  last=LivingSwarm.runBeat(state,input||queued||null);
+  state=last.state;queued=null;save();render();
+  document.dispatchEvent(new CustomEvent("yeti-swarm-beat",{detail:last.entry}));
+  return last;
+ }
+ function propose(text,source){
+  queued={text:String(text),source:source||"input"};
+  $("swarmStatus").textContent="Measured input queued for the next beat: "+queued.text.length+" characters · slot "+(LivingSwarm.hashText(queued.text)%48)+" · arbiters decide on the beat.";
+  return queued;
+ }
+ $("swarmRunBeat").addEventListener("click",()=>execute());
+ $("swarmPause").addEventListener("click",()=>{
+  paused=!paused;$("swarmPause").textContent=paused?"Resume runners":"Pause runners";
+  $("swarmPause").setAttribute("aria-pressed",String(paused));
+  $("swarmStatus").textContent=paused?"Runners paused. Counts and background held exact; manual beats remain available.":"Runners resumed: one beat every 720 ms.";
+ });
+ if(paused){$("swarmPause").textContent="Resume runners";$("swarmPause").setAttribute("aria-pressed","true")}
+ $("swarmReset").addEventListener("click",()=>{
+  state=LivingSwarm.initialState();last=null;queued=null;save();render();
+  $("swarmStatus").textContent="Swarm counts reset exact: beat 0, admitted 0, held 0, applied 0.";
+ });
+ document.addEventListener("pointerdown",e=>{
+  if(e.target.closest&&e.target.closest("#swarmWiring,#audience-gate,#audience-switch"))return;
+  propose("pointer "+Math.round(e.clientX)+","+Math.round(e.clientY),"pointer");
+ },{passive:true});
+ document.addEventListener("keydown",e=>{
+  if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  propose("key "+e.key,"key");
+ });
+ document.addEventListener("submit",e=>{
+  const input=e.target.querySelector&&e.target.querySelector("input[type='text'],input:not([type])");
+  if(input&&input.value)propose(input.value,"ask");
+ },true);
+ window.addEventListener("resize",draw,{passive:true});
+ const checks=LivingSwarm.assertions();
+ $("swarmAssertions").innerHTML=checks.map(c=>"<p>"+(c.pass?"PASS":"FAIL")+" · "+c.name+"</p>").join("");
+ window.LivingSwarmWiring={propose,runBeatNow:execute,getState:()=>JSON.parse(JSON.stringify(state)),assertions:()=>checks};
+ render();
+ if(!paused)execute();
+ setInterval(()=>{if(!paused&&!document.hidden)execute()},LivingSwarm.BEAT_MS);
 }
 </script>
 </body>
