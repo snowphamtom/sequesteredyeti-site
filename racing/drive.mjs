@@ -2,7 +2,7 @@
 import { TICK, halfTick, workFor } from './engine/tick.js';
 import { CAR as BASE, carRate, wheelTorque } from './engine/car.js';
 import { grain } from './engine/road.js';
-import { paint } from './cockpit.mjs';
+import { paint, wingView } from './cockpit.mjs';
 
 const CAR = { ...BASE, ...(window.ROAD_CAR || {}) };
 const T = window.ROADWAY, n = T.xzh.length / 3, E = T.every, LAP = n * E, HALF = 5.0, EYE = 0.86, G = 9.81;
@@ -99,5 +99,6 @@ function frame(dt) {
   cam.yaw = Math.atan2(-cam.f[0], cam.f[2]); cam.pitch = Math.asin(clamp(cam.f[1], -1, 1)); return cam;
 }
 window.__race = frame;
+window.__raceWing = (gl, k) => chase ? null : wingView(gl, k, { body, steer: input.steer, spin: S.spin });
 window.__raceDraw = (gl, view) => paint(gl, view, { cam, body, chase, steer: input.steer, spin: S.spin, speed: car[3] });
 window.__drive = { car, S, input, step, place, road, curve, allowed, torque: () => wheelTorque(car, input.steer, CAR), LAP, get chase() { return chase; }, set chase(v) { chase = v; }, self: () => performance.now() - handsOn > 4000 };

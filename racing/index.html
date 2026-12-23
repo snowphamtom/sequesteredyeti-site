@@ -246,7 +246,8 @@ vec3 sky(vec3 d,bool clouds,vec3 o){vec3 d0=d;d.y=max(d.y,.0005);vec3 T;vec3 L=a
    float gap=smoothstep(.55,.8,n2)*smoothstep(top-.15,top,d0.y);
    L=mix(emit(fol)*uLF,L,gap);}}
  return L;}
-uniform sampler2D uRefl;uniform float uMR;
+uniform sampler2D uRefl;uniform float uMR;uniform mat3 uMRM;
+vec2 kept(vec2 p){if(uView<1.5)return p;vec2 k=vec2(uRes.x/uRes.y,1.)*tan(uVF*.5);vec3 q=uMRM*vec3((p*2.-1.)*k,1.);return q.xy/max(q.z,.01)/k*.5+.5;}
 /* ===== THE WATER: one physical model for every water surface (sea, lakes, plunge pools; the falls share its optics) =====
    Constants: g = 9.81 m/s2; refractive index n = 1.333, so normal-incidence reflectance F0 = ((n-1)/(n+1))^2 = 0.020 (Schlick);
    pure-water absorption a = (0.45, 0.065, 0.017) /m for R, G, B; pure-water backscatter bbw = (0.0003, 0.0007, 0.0019) /m. */
@@ -349,7 +350,7 @@ vec3 sea(vec3 d){bool P4=sc(4.);float t=(P4?1.6:EYE+uEyeS.y)/max(-d.y,1e-5);vec2
    A slope tips the reflected ray, so the image shifts by it; rough water spreads the ray, so the image blurs (a coarser mip): resolved slope
    plus the Cox-Munk rms of the slopes too small to draw. It replaces the sky in the reflection, so Fresnel is applied once, below. */
   float cy=cos(uYaw),sy=sin(uYaw),sl=(length(g)+sqrt(s2))*10.;vec2 off=vec2(n.x*cy+n.z*sy,n.z*cy-n.x*sy)*.55/(1.+t*.002);
-  vec4 mr=textureLod(uRefl,gl_FragCoord.xy/uRes+off,clamp(log2(1.+sl*4.)+t*.0004,0.,4.));
+  vec4 mr=textureLod(uRefl,kept(gl_FragCoord.xy/uRes)+off,clamp(log2(1.+sl*4.)+t*.0004,0.,4.));
   mrc=itone(mr.rgb)/uExp;mra=clamp(mr.a,0.,1.);}
  float ks=Fr*(1.-mra);
  vec3 c=(1.-Fr)*Lw+Fr*mra*mrc;
@@ -1976,13 +1977,18 @@ const $=id=>document.getElementById(id);
 if(!gl){$("clock").textContent="—";$("phase").textContent="This piece needs WebGL2.";}
 else{
 function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x;}
-const KP=gl.getExtension("KHR_parallel_shader_compile"),MADE=[],built=p=>{if(p.ok===undefined){if(KP&&!gl.getProgramParameter(p,KP.COMPLETION_STATUS_KHR))return false;p.ok=gl.getProgramParameter(p,gl.LINK_STATUS);if(!p.ok&&!gl.isContextLost())console.error("shader: "+gl.getProgramInfoLog(p)+gl.getAttachedShaders(p).map(q=>gl.getShaderInfoLog(q)).join(" "));}return p.ok;};
-let FORMED=false;const formed=()=>{if(FORMED)return true;if(gl.isContextLost())return false;MADE.forEach(built);const n=MADE.filter(p=>p.ok!==undefined).length;window.__formed=[n,MADE.length];return FORMED=n===MADE.length;};
-const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(P,0,"aP");gl.linkProgram(P);MADE.push(P);
+const KP=gl.getExtension("KHR_parallel_shader_compile"),MADE=[],make=p=>{const [v,f,a]=p.src;p.src=null;gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));a.forEach((n,i)=>gl.bindAttribLocation(p,i,n));gl.linkProgram(p);MADE.push(p);};
+const built=p=>{if(p.ok===undefined){if(p.src){make(p);return false;}if(KP&&!gl.getProgramParameter(p,KP.COMPLETION_STATUS_KHR))return false;p.ok=gl.getProgramParameter(p,gl.LINK_STATUS);if(!p.ok&&!gl.isContextLost())console.error("shader: "+gl.getProgramInfoLog(p)+gl.getAttachedShaders(p).map(q=>gl.getShaderInfoLog(q)).join(" "));}return p.ok;};
+/* staggered ignition: the essentials first, together; after them each finished part of the world is lit in its turn, one every eighth of a second */
+let CORE=null,FORMED=false,LIT=0,SKIP=false;const formed=()=>{if(FORMED)return true;if(gl.isContextLost())return false;const road=PMOD[ENAME.indexOf("The road")-16];if(!CORE){CORE=[P,PSC,PG,PT,PD,PDP];CORE.forEach(built);}if(road&&!CORE.includes(road))CORE.push(road);
+ const n=CORE.filter(p=>built(p)!==false||p.ok!==undefined).length;window.__formed=[n,7];if(n<7)return false;CORE.forEach(p=>{p.lit=p.ok;});return FORMED=true;};
+window.__rest=()=>MADE.filter(p=>!p.lit&&p.ok!==false).length;const lit=p=>{if(p.lit)return true;if(!built(p))return false;const now=Math.floor(Date.now()/125);if(!CAPQ&&now===LIT)return false;LIT=now;return p.lit=true;};
+for(const k of ["drawArrays","drawElements","drawArraysInstanced"]){const draw=gl[k].bind(gl);gl[k]=(...a)=>{if(!SKIP)draw(...a);};}
+const P=gl.createProgram();P.src=[VS,FS,["aP"]];built(P);
 const u={};const U=n=>u[n]??(u[n]=gl.getUniformLocation(P,n));
 const vao=gl.createVertexArray();gl.bindVertexArray(vao);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-function prog(v,fr,attrs){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fr));attrs.forEach((a,i)=>gl.bindAttribLocation(p,i,a));gl.linkProgram(p);p.u={};MADE.push(p);return p;}
-const UN=(p,n)=>p.u[n]??(p.u[n]=gl.getUniformLocation(p,n));
+function prog(v,fr,attrs){const p=gl.createProgram();p.src=[v,fr,attrs];p.u={};return p;}
+const UN=(p,n)=>p.lit?p.u[n]??(p.u[n]=gl.getUniformLocation(p,n)):null;
 /* THE SCOPE. The frame is drawn once, then seen through the eye. theta is the full angle of the cone, about your line of sight, that reaches a
    point; the coupling filter is C = |cos(theta - 53.130102 deg)| (53.13 deg = arctan 4/3, the 3-4-5 angle).
      theta 0 .. 53.13       the scope: C rises 0.6 -> 1, full acuity, full colour
@@ -2091,7 +2097,7 @@ function PAfor(ms){const keep=_MB.filter(b=>b[0].length?b[0].some(n=>ms.has(n)):
  if(!_PC.has(key)){let p=null;try{p=prog(AVS,AFS.replace(/\/\*M0\*\/[\s\S]*?\/\*V1\*\//,()=>" if(false){}"+keep.map(b=>" else if("+b[1]+")"+b[2]).join("")+"\n").replace(/\/\*L0\*\/[\s\S]*?\/\*L1\*\//,""),["aP","aN","aM"]);}catch(e){console.error("world part: "+e.message);}_PC.set(key,p);}
  return _PC.get(key);}
 const matSet=M=>{const S=new Set();for(let i=0;i<M.length;i++)S.add(Math.round(M[i]));return S;};
-const PV=null,PS=prog(SPVS,SPFS,[]);
+const PV=prog(AVS,AFSV,["aP","aN","aM"]),PS=prog(SPVS,SPFS,[]);
 const AFR=typeof AFSM!=="undefined"?AFSM:AFS,PRF=prog(AVS,AFR.slice(0,AFR.indexOf("void main(){vec3 w=vW;"))+"void main(){float dp;vec4 rc=riftCol(vW,dp);if(rc.a<0.)discard;o=rc;gl_FragDepth=dp;}",["aP","aN","aM"]);
 /* each built place gets a program of its own: the shared lighting, and only its own materials */
 const modProg=m=>{try{return prog(AVS,AFS.replace(/\/\*M0\*\/[\s\S]*?\/\*V1\*\//,()=>" if(false){}"+m.mats+"\n").replace(/\/\*L0\*\/[\s\S]*?\/\*L1\*\//,()=>m.light||""),["aP","aN","aM"]);}catch(e){console.error("part "+m.name+": "+e.message);return null;}};
@@ -3389,7 +3395,7 @@ let scene=9;const setScene=(v,jump)=>{scene=v;if(jump){t=SCENES[v].t0/1440;yaw=S
 for(let k=0;k<12;k++)if($("pl"+k))$("pl"+k).onclick=()=>setScene(k,true);
 
 const FIXED=+new URLSearchParams(location.search).get("scale")||0;   /* ?scale=1 holds full resolution */
-const CAPQ=/cap=1/.test(location.search);const DWU=new Float32Array(4);const DR={on:false,fly:false,p:[0,0,0],spd:0,pedal:.5,thr:false,keys:new Set(),beta0:null};const eyeAt=()=>scene===9?(DR.on?DR.p:EYEW):[0,0,0];let CLD=[0,0],WX=0,WZ=1,WS=2,FOG=0,TC=14,RH=.6,playing=true,t=960/1440,view=2,speed=0,yaw=0,elev=-.2,scale=.75,last=performance.now(),ft=16,cur="";
+const CAPQ=/cap=1/.test(location.search);const DWU=new Float32Array(4);const DR={on:false,fly:false,p:[0,0,0],spd:0,pedal:.5,thr:false,keys:new Set(),beta0:null};let WING=null,TURN=0,BEAT=0,MS=[1,0];const MRC=new Float32Array(9),MRM=new Float32Array(9);const eyeAt=()=>WING?WING.eye:scene===9?(DR.on?DR.p:EYEW):[0,0,0];let CLD=[0,0],WX=0,WZ=1,WS=2,FOG=0,TC=14,RH=.6,playing=true,t=960/1440,view=2,speed=0,yaw=0,elev=-.2,scale=.75,last=performance.now(),ft=16,cur="";
 const day=$("day");day.addEventListener("input",()=>{t=day.value/1440;});
 $("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"Pause":"Play";$("play").setAttribute("aria-pressed",playing);};
 $("speed").onclick=()=>{speed=1-speed;$("speed").textContent=speed?"1 day = 1.7 min":"1 day = 6.9 min";};
@@ -3706,12 +3712,13 @@ function weather(t,dt,pn){cycTick();GROW=1-Math.exp(-Math.max(0,Date.now()-GROWN
   const sb=Math.cos(TAU*(hr-14.5)/24),dx=-Math.sin(OCB),dz=Math.cos(OCB);let wx=-sb*dx+.25*dz*Math.sign(sb),wz=-sb*dz-.25*dx*Math.sign(sb);const l=Math.hypot(wx,wz)||1;
   WX=wx/l;WZ=wz/l;WS=(1.2+3.3*Math.max(0,sb)+.8*Math.max(0,-sb))*(1+.25*Math.sin(pn/1000*.7)*Math.sin(pn/1000*.23));
   if(playing){const sd=dt/DAYS[speed]*86400;CLD[0]-=WX*WS*2*sd/2600;CLD[1]-=WZ*WS*2*sd/2600;}}
-let SET0=true,FULL=1,FULLT=0,STEPT=0;function frame(){if(!formed()){requestAnimationFrame(frame);return;}if(SET0){SET0=false;setScene(9);last=performance.now();ft=16;}
+let LOCK=false,SET0=true,FULL=1,FULLT=0,FULLW=1e4,STEPT=0;function frame(){SKIP=false;if(!formed()){requestAnimationFrame(frame);return;}if(SET0){SET0=false;setScene(9);last=performance.now();ft=16;}
  const pn=performance.now(),dt=Math.min(.1,(pn-last)/1000);last=pn;ft=ft*.92+dt*1000*.08;
- if(FIXED)scale=FIXED;else if(ft>28&&scale>.4)scale=Math.max(.4,scale-.05);else if(pn-STEPT>400){if(ft>18.6&&scale>.4){scale=Math.max(.4,scale-.05);FULL=scale;FULLT=STEPT=pn;}else if(ft<17.4&&scale<(pn-FULLT>20000?1:FULL)){scale=Math.min(1,scale+.03);STEPT=pn;}}
+ if(FIXED)scale=FIXED;else if(ft>28&&scale>.4)scale=Math.max(.4,scale-.05);else if(pn-STEPT>400){if(ft>18.6&&scale>.4){scale=Math.max(.4,scale-.05);FULL=scale;FULLW=Math.min(320e3,FULLW*2);FULLT=STEPT=pn;}else if(ft<17.4&&scale<(pn-FULLT>FULLW?1:FULL)){scale=Math.min(1,scale+.03);STEPT=pn;}}
  const W=Math.round(innerWidth*Math.min(devicePixelRatio||1,1.5)*scale),H=Math.round(innerHeight*Math.min(devicePixelRatio||1,1.5)*scale);
  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
- if(playing){const nt=t+dt/DAYS[speed];if(nt>=1)DAYN++;t=nt%1;day.value=Math.round(t*1440);}
+ if(playing&&window.__race&&scene===9&&!CAPQ){const c=new Date(),now=((c.getHours()*60+c.getMinutes())*60+c.getSeconds()+c.getMilliseconds()/1000)/86400;DAYN=Math.floor((c.getTime()/6e4-c.getTimezoneOffset())/1440);if(!LOCK){LOCK=true;t=now;}t=(t+dt/86400+(((now-t+1.5)%1)-.5)*Math.min(1,dt*.5)+1)%1;}
+ else if(playing){const nt=t+dt/DAYS[speed];if(nt>=1)DAYN++;t=nt%1;day.value=Math.round(t*1440);}
  const STK=stormK(DAYN,t);
  const s=sunDir(t),el=Math.asin(s[1]);if(CAPQ){window.__s=s;window.__sunAt=sunDir;window.__g={GPW,EYEW,WT:WT.off,WC:WC.off,WO:WO.off,WH:WH.off,WF:WF_.off,WSC:WSC.off,GP};}
  let RQ=null;if(window.__race&&scene===9){RQ=window.__race(dt);DR.on=true;DR.fly=false;DR.p=RQ.eye;yaw=RQ.yaw;pitch=RQ.pitch;if(view!==2)setView(2);yaw=RQ.yaw;pitch=RQ.pitch;}weather(t,dt,pn);droneStep(dt,STK);studioStep(pn);
@@ -3726,7 +3733,7 @@ let SET0=true,FULL=1,FULLT=0,STEPT=0;function frame(){if(!formed()){requestAnima
   CAM.set([...r,...u,...f]);drawHUD(r,u,f,vf*W/H,vf);WSC.rot=pn/1000*.12;}
  gl.viewport(0,0,W,H);
  gl.uniform2f(U("uRes"),W,H);gl.uniform3fv(U("uEyeS"),eyeAt());gl.uniform3fv(U("uS"),s);gl.uniform3fv(U("uSunT"),trans(EYE,s));gl.uniform3fv(U("uSunTc"),trans(1800,s));
- gl.uniformMatrix3fv(U("uSky"),false,Rt);const zen=atmo([0,1,0],s);gl.uniform3fv(U("uAmb"),zen);gl.uniform1f(U("uT"),pn/1000%3600);gl.uniform1f(U("uDay"),t);gl.uniform1f(U("uBM"),BMv);gl.uniform1f(U("uFog"),FOG);gl.uniform3f(U("uWind"),WX,WZ,WS);gl.uniform2f(U("uCloud"),CLD[0],CLD[1]);
+ gl.uniformMatrix3fv(U("uSky"),false,Rt);const zen=atmo([0,1,0],s);gl.uniform3fv(U("uAmb"),zen);gl.uniform1f(U("uT"),(performance.timeOrigin+pn)/1000%3600);gl.uniform1f(U("uDay"),t);gl.uniform1f(U("uBM"),BMv);gl.uniform1f(U("uFog"),FOG);gl.uniform3f(U("uWind"),WX,WZ,WS);gl.uniform2f(U("uCloud"),CLD[0],CLD[1]);
  gl.uniform1f(U("uView"),view);gl.uniformMatrix3fv(U("uCam"),false,CAM);gl.uniform2f(U("uRip"),FEYE[0],FEYE[1]);gl.uniform1f(U("uYaw"),yaw);gl.uniform1f(U("uElev"),elev);gl.uniform1f(U("uVF"),vf);gl.uniform1f(U("uHF"),vf*W/H);const FISH=.5*Math.hypot(W,H)/1.5;gl.uniform1f(U("uFish"),FISH);   /* the dome: screen corners reach 86 deg from straight up, so the sky fills the whole screen */
  const sc=SCENES[scene],gw=Math.exp(-Math.pow((el-sc.el)/sc.w,2));gl.uniform1f(U("uGW"),gw);const EXP=Math.min(.55/(lum(zen)+1e-5),300)*(1+(sc.k-1)*gw);gl.uniform1f(U("uExp"),EXP);   /* the opal tree is seen as the photo was taken: exposed for the tree, so the night goes black */gl.uniform1f(U("uNight"),1-Math.min(1,Math.max(0,(el/D2R+14)/10)));
  gl.uniform1f(U("uStorm"),STK);const FLASH=scene===9&&STK>.35?flashAt(pn)*STK:0,LIGHT=1-sstep(-.04,.08,el),LF=Math.min(1,lum(zen)*EXP/.55);
@@ -3744,18 +3751,20 @@ let SET0=true,FULL=1,FULLT=0,STEPT=0;function frame(){if(!formed()){requestAnima
   LV2=lightMat(s,[(CPT[0]+CWR[0])/2,-2,(CPT[1]+CWR[2])/2],1000,1600);gl.bindFramebuffer(gl.FRAMEBUFFER,smF2);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(PD);gl.uniformMatrix4fv(UN(PD,"uLV"),false,LV2);
   for(let i=13;i<15;i++)tri(ARCH[i].vao,ARCH[i].n,WA[i]);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.DEPTH_TEST);gl.viewport(0,0,W,H);gl.useProgram(P);gl.bindVertexArray(vao);}
- scopeFB(W,H);mirFB(W,H);MRA=0;gl.bindFramebuffer(gl.FRAMEBUFFER,scF);gl.viewport(0,0,W,H);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);
- mrBind(()=>{});gl.uniform1i(U("uRefl"),5);gl.uniform1f(U("uMR"),scene===9&&MRV?1:0);
+ scopeFB(W,H);mirFB(W,H);MRA=0;BEAT++;TURN=0;for(let k=1;k<4&&!TURN;k++)if(BEAT%2**k===2**(k-1))TURN=k;MS=!MRV||TURN===1||!RQ?[1,0]:[0];gl.bindFramebuffer(gl.FRAMEBUFFER,scF);gl.viewport(0,0,W,H);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);
+ mrBind(()=>{});gl.uniform1i(U("uRefl"),5);gl.uniform1f(U("uMR"),scene===9&&MRV?1:0);for(let i=0;i<3;i++)for(let j=0;j<3;j++)MRM[3*j+i]=MRC[3*i]*CAM[3*j]+MRC[3*i+1]*CAM[3*j+1]+MRC[3*i+2]*CAM[3*j+2];gl.uniformMatrix3fv(U("uMRM"),false,MRM);
  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
  const sT=trans(EYE,s);
- const setU=(p,m)=>{
+ const inView=(A,W)=>{if(!RQ)return true;const b=A.bb,c=Math.cos(W.rot),n=Math.sin(W.rot),x=(b[0][0]+b[1][0])/2,z=(b[0][2]+b[1][2])/2,R=Math.hypot(b[1][0]-b[0][0],b[1][2]-b[0][2])/2*1.05+20,E=eyeAt(),dx=c*x-n*z+W.off[0]-E[0],dz=n*x+c*z+W.off[2]-E[2],D=Math.hypot(dx,dz);if(D<=R)return true;
+  const v=WING?Math.tan(WING.vf/2)*WING.w/WING.h:Math.tan(vf/2)*W0/H0;return Math.abs(Math.atan2(dx*CAM[8]-dz*CAM[6],dx*CAM[6]+dz*CAM[8]))<Math.atan(v)*1.15+Math.asin(R/D);},W0=W,H0=H;
+ const setU=(p,m)=>{const vf=WING?WING.vf:curVF(),W=WING?WING.w:cv.width,H=WING?WING.h:cv.height;
   if(scene===9){if(m===1){if(MRA!==1){gl.bindFramebuffer(gl.FRAMEBUFFER,mrF);gl.viewport(0,0,mrW,mrH);if(MRA===0){const cc=gl.getParameter(gl.COLOR_CLEAR_VALUE);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.clearColor(cc[0],cc[1],cc[2],cc[3]);}MRA=1;}}
-   else if(MRA===1){gl.bindFramebuffer(gl.FRAMEBUFFER,scF);gl.viewport(0,0,W,H);MRA=2;MRV=1;mrBind(()=>gl.generateMipmap(gl.TEXTURE_2D));}}
-  const MI=scene===9&&m===1;gl.useProgram(p);gl.uniform2f(UN(p,"uRes"),MI?mrW:W,MI?mrH:H);gl.uniform3fv(UN(p,"uEye"),eyeAt());gl.uniform3fv(UN(p,"uEyeF"),eyeAt());gl.uniform3fv(UN(p,"uS"),s);gl.uniform3fv(UN(p,"uSunT"),sT);gl.uniform3fv(UN(p,"uAmb"),zen);
-  gl.uniform1f(UN(p,"uT"),pn/1000%3600);gl.uniform1f(UN(p,"uView"),view);gl.uniform3f(UN(p,"uGust"),WX,WZ,WS);gl.uniform4fv(UN(p,"uDw"),DWU);gl.uniformMatrix3fv(UN(p,"uCam"),false,CAM);gl.uniform2f(UN(p,"uPC"),GPW[0],GPW[1]);gl.uniform4fv(UN(p,"uFT"),FTU);gl.uniform2f(UN(p,"uFO"),SPO[0],SPO[1]);gl.uniform1f(UN(p,"uFR"),SPR);gl.uniform1f(UN(p,"uCave"),scene===9?1:0);gl.uniform1f(UN(p,"uYaw"),yaw);gl.uniform1f(UN(p,"uElev"),elev);gl.uniform1f(UN(p,"uHF"),vf*W/H);gl.uniform1f(UN(p,"uVF"),vf);
+   else if(MRA===1){gl.bindFramebuffer(gl.FRAMEBUFFER,scF);gl.viewport(0,0,W,H);MRA=2;MRV=1;MRC.set(CAM);mrBind(()=>gl.generateMipmap(gl.TEXTURE_2D));}}
+  const MI=scene===9&&m===1;SKIP=!lit(p);if(SKIP)return;gl.useProgram(p);gl.uniform2f(UN(p,"uRes"),MI?mrW:W,MI?mrH:H);gl.uniform3fv(UN(p,"uEye"),eyeAt());gl.uniform3fv(UN(p,"uEyeF"),eyeAt());gl.uniform3fv(UN(p,"uS"),s);gl.uniform3fv(UN(p,"uSunT"),sT);gl.uniform3fv(UN(p,"uAmb"),zen);
+  gl.uniform1f(UN(p,"uT"),(performance.timeOrigin+pn)/1000%3600);gl.uniform1f(UN(p,"uView"),view);gl.uniform3f(UN(p,"uGust"),WX,WZ,WS);gl.uniform4fv(UN(p,"uDw"),DWU);gl.uniformMatrix3fv(UN(p,"uCam"),false,CAM);gl.uniform2f(UN(p,"uPC"),GPW[0],GPW[1]);gl.uniform4fv(UN(p,"uFT"),FTU);gl.uniform2f(UN(p,"uFO"),SPO[0],SPO[1]);gl.uniform1f(UN(p,"uFR"),SPR);gl.uniform1f(UN(p,"uCave"),scene===9?1:0);gl.uniform1f(UN(p,"uYaw"),yaw);gl.uniform1f(UN(p,"uElev"),elev);gl.uniform1f(UN(p,"uHF"),vf*W/H);gl.uniform1f(UN(p,"uVF"),vf);
   gl.uniform1f(UN(p,"uFish"),FISH);gl.uniform1f(UN(p,"uGrow"),GROW);gl.uniform4fv(UN(p,"uCyc"),CYC);gl.uniform2f(UN(p,"uCloud"),CLD[0],CLD[1]);gl.uniform3fv(UN(p,"uWC"),CWR);gl.uniformMatrix3fv(UN(p,"uWF"),false,WFR.M);gl.uniform1i(UN(p,"uSM2"),4);gl.uniformMatrix4fv(UN(p,"uLV2"),false,LV2);gl.uniform1f(UN(p,"uExp"),EXP);gl.uniform1f(UN(p,"uMirror"),scene===9&&m===1?2:m);gl.uniform1f(UN(p,"uLF"),LF);gl.uniform1f(UN(p,"uIR"),scene===4?1:0);gl.uniform3f(UN(p,"uLeafCol"),174/255,28/255,153/255);
   gl.uniform1f(UN(p,"uOld"),scene===8?1:0);gl.uniform4f(UN(p,"uOff"),0,0,0,1);gl.uniform1f(UN(p,"uRot"),0);gl.uniform3f(UN(p,"uClip"),0,0,1e9);
-  gl.uniform1i(UN(p,"uSM"),1);gl.uniform3fv(UN(p,"uEnv"),ENV);gl.uniformMatrix4fv(UN(p,"uLV"),false,LV);gl.uniform1f(UN(p,"uShOn"),scene===9?1:0);gl.uniform1f(UN(p,"uOpal"),scene===10?1:0);gl.uniform1f(UN(p,"uTO"),pn/1000%3600);gl.uniform1f(UN(p,"uBM"),BMv);gl.uniform1f(UN(p,"uFog"),FOG);gl.uniform3f(UN(p,"uWind"),WX,WZ,WS);gl.uniform1f(UN(p,"uLight"),LIGHT);
+  gl.uniform1i(UN(p,"uSM"),1);gl.uniform3fv(UN(p,"uEnv"),ENV);gl.uniformMatrix4fv(UN(p,"uLV"),false,LV);gl.uniform1f(UN(p,"uShOn"),scene===9?1:0);gl.uniform1f(UN(p,"uOpal"),scene===10?1:0);gl.uniform1f(UN(p,"uTO"),(performance.timeOrigin+pn)/1000%3600);gl.uniform1f(UN(p,"uBM"),BMv);gl.uniform1f(UN(p,"uFog"),FOG);gl.uniform3f(UN(p,"uWind"),WX,WZ,WS);gl.uniform1f(UN(p,"uLight"),LIGHT);
   if(scene===9)gl.uniform3f(UN(p,"uPet"),GPW[0],GPW[1],10);else gl.uniform3f(UN(p,"uPet"),1e4,1e4,1);
   if(scene===9){gl.uniform4f(UN(p,"uPT"),GPW[0],GPW[1],10,13);gl.uniform1f(UN(p,"uPG"),GY);}else if(scene===8){gl.uniform4f(UN(p,"uPT"),GP[0],GP[1],10,13);gl.uniform1f(UN(p,"uPG"),GY);}else{gl.uniform4f(UN(p,"uPT"),TREEP[0],TREEP[1],5.5,6);gl.uniform1f(UN(p,"uPG"),-EYE);}
   gl.uniform1f(UN(p,"uScene"),scene);gl.uniform3fv(UN(p,"uHole"),HOLE5);
@@ -3775,15 +3784,15 @@ let SET0=true,FULL=1,FULLT=0,STEPT=0;function frame(){if(!formed()){requestAnima
  else if(scene===9){   /* the one world: its reflection in the lake first, then the world itself */
   gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
   const go=(p,v,n,W,m,pt)=>{setU(p,m);if(W===WG)gl.uniform3f(UN(p,"uClip"),GP[0],GP[1],16);gl.uniform4f(UN(p,"uOff"),W.off[0],W.off[1],W.off[2],1);gl.uniform1f(UN(p,"uRot"),W.rot);gl.bindVertexArray(v);pt?gl.drawArrays(gl.POINTS,0,n):gl.drawElements(gl.TRIANGLES,n,gl.UNSIGNED_INT,0);};
-  for(const m of [1,0]){
+  for(const m of MS){
    if(m===0){setU(PRF,0);gl.uniform4f(UN(PRF,"uOff"),0,0,0,1);gl.uniform1f(UN(PRF,"uRot"),0);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.bindVertexArray(vaoRF);gl.drawElements(gl.TRIANGLES,nRF,gl.UNSIGNED_INT,0);gl.disable(gl.BLEND);}   /* the rift */
    if(m===0){setU(PFI,0);gl.uniform4fv(UN(PFI,"uFS"),FSH);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.bindVertexArray(vaoJ);gl.drawArrays(gl.POINTS,0,NFI);gl.depthMask(true);gl.disable(gl.BLEND);}   /* the fish, under the mirror */
    go(PG,vaoG,nG,I0,m);go(PG,vaoLD,nLD,I0,m);go(PT,vaoT,nT,I0,m);
-   if(m===1)stepBirds();setU(PBD,m);gl.bindVertexArray(vaoBird);gl.drawArraysInstanced(gl.TRIANGLES,0,birdMesh.n,NBIRD);   /* the living flock, and its reflection */
-   if(m===1)stepSea();gl.uniform1f(UN(PBD,"uBS"),4.4);gl.bindVertexArray(vaoSB[0]);gl.drawArraysInstanced(gl.TRIANGLES,0,birdMesh.n,32);gl.uniform1f(UN(PBD,"uBS"),2.);gl.bindVertexArray(vaoSB[1]);gl.drawArraysInstanced(gl.TRIANGLES,0,birdMesh.n,8);gl.uniform1f(UN(PBD,"uBS"),0);   /* gannets (1.76 m) and terns (0.8 m) over the sea, and their reflections */
+   if(m===MS[0])stepBirds();setU(PBD,m);gl.bindVertexArray(vaoBird);gl.drawArraysInstanced(gl.TRIANGLES,0,birdMesh.n,NBIRD);   /* the living flock, and its reflection */
+   if(m===MS[0])stepSea();gl.uniform1f(UN(PBD,"uBS"),4.4);gl.bindVertexArray(vaoSB[0]);gl.drawArraysInstanced(gl.TRIANGLES,0,birdMesh.n,32);gl.uniform1f(UN(PBD,"uBS"),2.);gl.bindVertexArray(vaoSB[1]);gl.drawArraysInstanced(gl.TRIANGLES,0,birdMesh.n,8);gl.uniform1f(UN(PBD,"uBS"),0);   /* gannets (1.76 m) and terns (0.8 m) over the sea, and their reflections */
    if(m===0){stepPod(sbC);setU(PSL,0);gl.uniform4fv(UN(PSL,"uDP"),DPU);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.bindVertexArray(vaoJ);gl.drawArrays(gl.POINTS,0,10);gl.depthMask(true);gl.disable(gl.BLEND);}   /* the dolphins and the whale */
    if(m===0){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);}   /* the jade floor lets the lake's reflection through */
-   ARCH.forEach((A,i)=>{if(i<4||i===15)return;   /* released: the cliff temple (1), the waterfall (2), the nave (15, now Chioni's door) */
+   ARCH.forEach((A,i)=>{if(i<4||i===15||!inView(A,WA[i]))return;   /* released: the cliff temple (1), the waterfall (2), the nave (15, now Chioni's door) */
    const PP=i===15?PV:(i>15?PMOD[i-16]:A.P);if(!PP||!built(PP))return;setU(PP,m);gl.uniform4f(UN(PP,"uOff"),WA[i].off[0],WA[i].off[1],WA[i].off[2],1);gl.uniform1f(UN(PP,"uRot"),WA[i].rot);gl.bindVertexArray(A.vao);gl.drawElements(gl.TRIANGLES,A.n,gl.UNSIGNED_INT,0);});gl.disable(gl.BLEND);
    if(PGL){setU(PGL,m);gl.uniform4f(UN(PGL,"uOff"),WCN.off[0],0,WCN.off[2],1);gl.uniform1f(UN(PGL,"uRot"),0);}gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.bindVertexArray(vaoGL);if(PGL)gl.drawElements(gl.TRIANGLES,nGL,gl.UNSIGNED_INT,0);gl.depthMask(true);gl.disable(gl.BLEND);   /* the glass house's glass, after all that stands inside it */
    if(0){   /* the fountain is now the cliff */
@@ -3800,12 +3809,18 @@ let SET0=true,FULL=1,FULLT=0,STEPT=0;function frame(){if(!formed()){requestAnima
   if(0)for(const m of [1,0]){const gop=(p,v,n,pt)=>{setU(p,m);gl.uniform1f(UN(p,"uOpal"),1);gl.uniform4f(UN(p,"uOff"),WO.off[0],0,WO.off[2],1);gl.uniform1f(UN(p,"uRot"),WO.rot);gl.bindVertexArray(v);pt?gl.drawArrays(gl.POINTS,0,n):gl.drawElements(gl.TRIANGLES,n,gl.UNSIGNED_INT,0);};
    gop(PG,vaoG,nG);gop(PT,vaoT,nT);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gop(PB,vaoB,nB,1);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gop(POS,vaoOS,nOS,1);gl.disable(gl.BLEND);}
   if(!vaoLG&&LAMPS.length){const A=[],B=[];for(let i=0;i<LAMPS.length;i+=6){A.push(LAMPS[i],LAMPS[i+1],LAMPS[i+2]);B.push(LAMPS[i+3],LAMPS[i+4],0);}[vaoLG]=mesh([A,B],[3,3],null);nLG=A.length/3;}
-  if(vaoLG){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);for(const m of [1,0]){setU(PLG,m);gl.bindVertexArray(vaoLG);gl.drawArrays(gl.POINTS,0,nLG);}gl.depthMask(true);gl.disable(gl.BLEND);}
+  if(vaoLG){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);for(const m of MS){setU(PLG,m);gl.bindVertexArray(vaoLG);gl.drawArrays(gl.POINTS,0,nLG);}gl.depthMask(true);gl.disable(gl.BLEND);}
   if(!vaoCD&&NCAND.length){const A=[],B=[];for(let i=0;i<NCAND.length;i+=3){A.push(NCAND[i],NCAND[i+1],NCAND[i+2]);B.push(.84,.009,0);}[vaoCD]=mesh([A,B],[3,3],null);nCD=A.length/3;}
-  if(vaoCD){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);for(const m of [1,0]){setU(PLG,m);gl.uniform1f(UN(PLG,"uLight"),1);gl.bindVertexArray(vaoCD);gl.drawArrays(gl.POINTS,0,nCD);}gl.depthMask(true);gl.disable(gl.BLEND);}
+  if(vaoCD){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);for(const m of MS){setU(PLG,m);gl.uniform1f(UN(PLG,"uLight"),1);gl.bindVertexArray(vaoCD);gl.drawArrays(gl.POINTS,0,nCD);}gl.depthMask(true);gl.disable(gl.BLEND);}
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
   setU(PW,0);gl.uniform3f(UN(PW,"uWA"),.62,.74,.78);gl.uniform3f(UN(PW,"uWB"),.95,.97,.98);gl.uniform4f(UN(PW,"uOff"),WC.off[0],0,WC.off[2],1);setU(PP,0);gl.bindVertexArray(pvao);gl.drawArrays(gl.POINTS,0,NP*2);
-  gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);}
+  gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);
+  if(RQ&&TURN>1&&window.__raceWing){SKIP=false;const w=window.__raceWing(gl,TURN-2),keep=CAM.slice();if(w){WING=w;CAM.set([...w.r,...w.u,...w.f]);   /* the mirror moves the eye, not the world */
+   gl.bindFramebuffer(gl.FRAMEBUFFER,w.fb);gl.viewport(0,0,w.w,w.h);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P);gl.bindVertexArray(vao);
+   gl.uniform2f(U("uRes"),w.w,w.h);gl.uniform3fv(U("uEyeS"),w.eye);gl.uniformMatrix3fv(U("uCam"),false,CAM);gl.uniform1f(U("uVF"),w.vf);gl.uniform1f(U("uHF"),w.vf*w.w/w.h);gl.uniform1f(U("uPixA"),w.vf/w.h);gl.uniform1f(U("uMR"),0);
+   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);go(PG,vaoG,nG,I0,0);go(PG,vaoLD,nLD,I0,0);go(PT,vaoT,nT,I0,0);
+   ARCH.forEach((A,i)=>{if(i<4||i===15||!inView(A,WA[i]))return;const Q=i>15?PMOD[i-16]:A.P;if(Q&&Q.lit)go(Q,A.vao,A.n,WA[i],0);});gl.disable(gl.DEPTH_TEST);SKIP=false;
+   w.car({W:w.w,H:w.h,vf:w.vf,sun:s,sunlight:sT,sky:zen,exposure:EXP});CAM.set(keep);WING=null;gl.bindFramebuffer(gl.FRAMEBUFFER,scF);gl.viewport(0,0,W,H);}}}
  else if(scene===4){
   gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
   setU(PM,0);gl.bindVertexArray(vaoR);gl.drawElements(gl.TRIANGLES,nR,gl.UNSIGNED_INT,0);
@@ -3826,7 +3841,7 @@ let SET0=true,FULL=1,FULLT=0,STEPT=0;function frame(){if(!formed()){requestAnima
  if(measure){setU(PL,0);gl.uniform1f(UN(PL,"uNightV"),NV);gl.uniform1f(UN(PL,"uZk"),view===1?1:zoom);
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
   gl.bindVertexArray(lvao);gl.drawArrays(gl.POINTS,0,NLAT*NLAT*NLAT);gl.depthMask(true);}
- if(RQ&&window.__raceDraw){gl.bindFramebuffer(gl.FRAMEBUFFER,scF);gl.viewport(0,0,W,H);window.__raceDraw(gl,{W,H,vf,sun:s,sunlight:sT,sky:zen,exposure:EXP});}
+ SKIP=false;if(RQ&&window.__raceDraw){gl.bindFramebuffer(gl.FRAMEBUFFER,scF);gl.viewport(0,0,W,H);window.__raceDraw(gl,{W,H,vf,sun:s,sunlight:sT,sky:zen,exposure:EXP});}
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
  {const pa=gl.getParameter(gl.ACTIVE_TEXTURE);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,scT);gl.generateMipmap(gl.TEXTURE_2D);gl.activeTexture(pa);
   const zk=view===1?1:zoom;gl.useProgram(PSC);gl.uniform1i(UN(PSC,"uImg"),3);gl.uniform2f(UN(PSC,"uRes"),W,H);gl.uniform1f(UN(PSC,"uView"),view);
