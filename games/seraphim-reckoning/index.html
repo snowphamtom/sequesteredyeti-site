@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>SERAPHIM 0x48A7: RECKONING</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #05050A;
+            font-family: 'Courier New', Courier, monospace;
+            color: #00F3FF;
+        }
+        #game-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #0F0F1F 0%, #030306 100%);
+        }
+        canvas {
+            display: block;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            background: #0A0A10;
+        }
+        /* Mobile Touch Overlay */
+        .touch-controls {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            width: 100%;
+            display: none;
+            justify-content: space-between;
+            padding: 0 20px;
+            pointer-events: none;
+        }
+        @media (max-width: 900px), (pointer: coarse) {
+            .touch-controls { display: flex; }
+        }
+        .touch-btn {
+            pointer-events: auto;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: rgba(0, 243, 255, 0.15);
+            border: 2px solid #00F3FF;
+            color: #FFF;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+        .touch-btn:active {
+            background: rgba(0, 243, 255, 0.5);
+            transform: scale(0.92);
+        }
+        .btn-gold { border-color: #FFD700; color: #FFD700; }
+        .btn-purple { border-color: #9D00FF; color: #9D00FF; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <canvas id="canvas"></canvas>
+    
+    <!-- Mobile Controls -->
+    <div class="touch-controls">
+        <div style="display: flex; gap: 10px;">
+            <div class="touch-btn" id="btn-left">◄</div>
+            <div class="touch-btn" id="btn-right">►</div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <div class="touch-btn btn-purple" id="btn-shield">Z</div>
+            <div class="touch-btn btn-gold" id="btn-surge">SHIFT</div>
+            <div class="touch-btn" id="btn-fire">FIRE</div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ==============================================================================
+// SERAPHIM 0x48A7: RECKONING - HYPER-NEON SYNTHWAVE ARCADE ENGINE
+// Grounded in Zenith Empirical Protocol (ZEP) & Cryptographic Architectures
+// ==============================================================================
+
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+let WIDTH = 900;
+let HEIGHT = 700;
+
+function resizeCanvas() {
+    const aspect = 900 / 700;
+    let w = window.innerWidth;
+    let h = window.innerHeight;
+    if (w / h > aspect) { w = h * aspect; } else { h = w / aspect; }
+    canvas.width = 900;
+    canvas.height = 700;
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+// --- WEB AUDIO PROCEDURAL SYNTHESIZER ---
+class SoundEngine {
+    constructor() {
+        this.ctx = null;
+    }
+    init() {
+        if (!this.ctx) {
+            this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+    }
+    playLaser() {
+        if (!this.ctx) return;
+        let osc = this.ctx.createOscillator();
+        let gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(800, this.ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(120, this.ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.12);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.12);
+    }
+    playExplosion() {
+        if (!this.ctx) return;
+        let bufSize = this.ctx.sampleRate * 0.25;
+        let buffer = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+        let data = buffer.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) { data[i] = Math.random() * 2 - 1; }
+        let noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+        let filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1000, this.ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(40, this.ctx.currentTime + 0.25);
+        let gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.25);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start();
+    }
+    playPowerup() {
+        if (!this.ctx) return;
+        let notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, i) => {
+            let osc = this.ctx.createOscillator();
+            let gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime + i * 0.05);
+            gain.gain.setValueAtTime(0.12, this.ctx.currentTime + i * 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + i * 0.05 + 0.1);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(this.ctx.currentTime + i * 0.05);
+            osc.stop(this.ctx.currentTime + i * 0.05 + 0.1);
+        });
+    }
+    playSurge() {
+        if (!this.ctx) return;
+        let osc = this.ctx.createOscillator();
+        let gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(150, this.ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(30, this.ctx.currentTime + 0.6);
+        gain.gain.setValueAtTime(0.4, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.6);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.6);
+    }
+}
+const audio = new SoundEngine();
+
+// --- GAME STATE & CONSTANTS ---
+const LYNCHPIN_RAD = 53.1301 * (Math.PI / 180);
+
+class Particle {
+    constructor(x, y, vx, vy, color, size, lifetime, pType = "spark", text = "") {
+        this.x = x; this.y = y; this.vx = vx; this.vy = vy;
+        this.color = color; this.size = size;
+        this.maxLifetime = lifetime; this.lifetime = lifetime;
+        this.pType = pType; this.text = text;
+    }
+    update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.lifetime--;
+        if (this.pType === "text") this.vy *= 0.96;
+    }
+    draw(ctx) {
+        let alpha = Math.max(0, this.lifetime / this.maxLifetime);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        if (this.pType === "text") {
+            ctx.fillStyle = this.color;
+            ctx.font = 'bold 16px "Courier New"';
+            ctx.fillText(this.text, this.x, this.y);
+        } else if (this.pType === "ring") {
+            let r = this.size * (1 - alpha);
+            ctx.strokeStyle = this.color;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
+            ctx.stroke();
+        } else {
+            ctx.fillStyle = this.color;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, Math.max(1, this.size * alpha), 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.restore();
+    }
+}
+
+class Laser {
+    constructor(x, y, angleRad, speed = 16, isPlayer = true, damage = 1, tier = 1) {
+        this.x = x; this.y = y;
+        this.vx = Math.cos(angleRad) * speed;
+        this.vy = Math.sin(angleRad) * speed;
+        this.isPlayer = isPlayer;
+        this.damage = damage;
+        this.tier = tier;
+        this.radius = 4;
+        this.color = isPlayer ? (tier === 3 ? '#FFD700' : '#00F3FF') : '#FF3366';
+    }
+    update() { this.x += this.vx; this.y += this.vy; }
+    draw(ctx) {
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = 3;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(this.x - this.vx * 0.7, this.y - this.vy * 0.7);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+    }
+}
+
+class Enemy {
+    constructor(type, wave) {
+        this.type = type;
+        this.x = Math.random() * (WIDTH - 100) + 50;
+        this.y = -40;
+        this.phase = Math.random() * Math.PI * 2;
+        
+        if (type === 'spectre') {
+            this.hp = 1 + Math.floor(wave / 3);
+            this.maxHp = this.hp;
+            this.speed = 3.5 + wave * 0.15;
+            this.score = 100;
+            this.color = '#FF3366';
+            this.radius = 14;
+        } else if (type === 'insolvent') {
+            this.hp = 4 + Math.floor(wave / 2);
+            this.maxHp = this.hp;
+            this.speed = 1.6;
+            this.score = 250;
+            this.color = '#9D00FF';
+            this.radius = 22;
+        } else if (type === 'shifter') {
+            this.hp = 2 + Math.floor(wave / 4);
+            this.maxHp = this.hp;
+            this.speed = 3.0;
+            this.score = 400;
+            this.color = '#FFD700';
+            this.radius = 16;
+        } else if (type === 'boss') {
+            this.hp = 40 + wave * 10;
+            this.maxHp = this.hp;
+            this.speed = 0.8;
+            this.score = 2000;
+            this.color = '#00FF66';
+            this.radius = 45;
+        }
+    }
+    update(playerX) {
+        this.phase += 0.08;
+        if (this.type === 'spectre') {
+            this.y += this.speed;
+            this.x += Math.sin(this.phase) * 3;
+        } else if (this.type === 'insolvent') {
+            this.y += this.speed;
+            this.x += (playerX > this.x ? 0.7 : -0.7);
+        } else if (this.type === 'shifter') {
+            this.y += this.speed;
+            this.x += Math.cos(this.phase * 2) * 6;
+        } else if (this.type === 'boss') {
+            if (this.y < 120) this.y += this.speed;
+            this.x += Math.sin(this.phase * 0.5) * 4;
+        }
+    }
+    draw(ctx) {
+        ctx.save();
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = this.color;
+        if (this.type === 'spectre') {
+            ctx.fillStyle = this.color;
+            ctx.beginPath();
+            ctx.moveTo(this.x, this.y + this.radius);
+            ctx.lineTo(this.x - this.radius, this.y - this.radius);
+            ctx.lineTo(this.x + this.radius, this.y - this.radius);
+            ctx.closePath();
+            ctx.fill();
+        } else if (this.type === 'insolvent' || this.type === 'boss') {
+            ctx.fillStyle = this.color;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#FFF';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        } else if (this.type === 'shifter') {
+            ctx.fillStyle = this.color;
+            ctx.fillRect(this.x - this.radius, this.y - this.radius, this.radius * 2, this.radius * 2);
+        }
+        
+        // HP Bar
+        if (this.hp < this.maxHp) {
+            let bw = this.radius * 2;
+            let fw = bw * (this.hp / this.maxHp);
+            ctx.fillStyle = '#333';
+            ctx.fillRect(this.x - this.radius, this.y - this.radius - 10, bw, 5);
+            ctx.fillStyle = '#00FF66';
+            ctx.fillRect(this.x - this.radius, this.y - this.radius - 10, fw, 5);
+        }
+        ctx.restore();
+    }
+}
+
+class PowerUp {
+    constructor(x, y, type) {
+        this.x = x; this.y = y; this.type = type;
+        this.vy = 2.0; this.radius = 14; this.phase = 0;
+    }
+    update() { this.y += this.vy; this.phase += 0.1; }
+    draw(ctx) {
+        let color = this.type === 'shield' ? '#00FF66' : (this.type === 'weapon' ? '#FFD700' : '#00F3FF');
+        ctx.save();
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = color;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y + Math.sin(this.phase) * 3, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#000';
+        ctx.font = 'bold 12px "Courier New"';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(this.type[0].toUpperCase(), this.x, this.y);
+        ctx.restore();
+    }
+}
+
+class Player {
+    constructor() {
+        this.x = WIDTH / 2;
+        this.y = HEIGHT - 100;
+        this.radius = 18;
+        this.speed = 7.5;
+        this.vx = 0; this.vy = 0;
+        
+        this.computeHp = 100;
+        this.memoryHp = 100;
+        this.powerHp = 100;
+        
+        this.shieldActive = false;
+        this.shieldTimer = 0;
+        this.coherenceCharge = 0;
+        this.weaponTier = 1;
+        this.fireCooldown = 0;
+    }
+    move(dx, dy) {
+        this.vx = dx * self.speed;
+        this.vy = dy * self.speed;
+        this.x = Math.max(20, Math.min(WIDTH - 20, this.x + dx * this.speed));
+        this.y = Math.max(20, Math.min(HEIGHT - 20, this.y + dy * this.speed));
+    }
+    update() {
+        if (this.fireCooldown > 0) this.fireCooldown--;
+        if (this.shieldTimer > 0) {
+            this.shieldTimer--;
+            if (this.shieldTimer === 0) this.shieldActive = false;
+        }
+    }
+    isSolvent() { return this.computeHp > 0 && this.memoryHp > 0 && this.powerHp > 0; }
+    takeDamage(amount) {
+        if (this.shieldActive) {
+            this.coherenceCharge = Math.min(100, this.coherenceCharge + amount * 2.5);
+            return false;
+        }
+        this.computeHp -= amount;
+        this.memoryHp -= amount * 0.8;
+        this.powerHp -= amount * 0.6;
+        return true;
+    }
+    shoot() {
+        if (this.fireCooldown > 0) return [];
+        this.fireCooldown = this.weaponTier === 3 ? 7 : 11;
+        audio.playLaser();
+        let lasers = [];
+        if (this.weaponTier === 1) {
+            lasers.push(new Laser(this.x, this.y - 20, -Math.PI / 2, 16, true, 1, 1));
+        } else if (this.weaponTier === 2) {
+            lasers.push(new Laser(this.x - 10, this.y - 15, -Math.PI / 2 - 0.15, 16, true, 1, 2));
+            lasers.push(new Laser(this.x + 10, this.y - 15, -Math.PI / 2 + 0.15, 16, true, 1, 2));
+        } else {
+            lasers.push(new Laser(this.x, this.y - 22, -Math.PI / 2, 18, true, 2, 3));
+            lasers.push(new Laser(this.x - 12, this.y - 15, -Math.PI / 2 - 0.3, 16, true, 1, 3));
+            lasers.push(new Laser(this.x + 12, this.y - 15, -Math.PI / 2 + 0.3, 16, true, 1, 3));
+        }
+        return lasers;
+    }
+    draw(ctx) {
+        ctx.save();
+        // 53.13° Lynchpin Target Guide Line
+        ctx.strokeStyle = 'rgba(0, 243, 255, 0.25)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(this.x + Math.cos(-LYNCHPIN_RAD) * 80, this.y + Math.sin(-LYNCHPIN_RAD) * 80);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Seraphim Ship Polygon
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = this.weaponTier === 3 ? '#FFD700' : '#00F3FF';
+        ctx.fillStyle = this.weaponTier === 3 ? '#FFD700' : '#00F3FF';
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y - 22);
+        ctx.lineTo(this.x - 18, this.y + 14);
+        ctx.lineTo(this.x, this.y + 6);
+        ctx.lineTo(this.x + 18, this.y + 14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#FFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Shield Bubble
+        if (this.shieldActive) {
+            ctx.strokeStyle = '#00FF66';
+            ctx.shadowColor = '#00FF66';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius + 12, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+        ctx.restore();
+    }
+}
+
+// --- GAME CORE ENGINE ---
+class Game {
+    constructor() {
+        this.player = new Player();
+        this.lasers = [];
+        this.enemies = [];
+        this.particles = [];
+        this.powerups = [];
+        this.score = 0;
+        this.highScore = parseInt(localStorage.getItem('seraphim_hi_score') || '0');
+        this.combo = 1;
+        this.comboTimer = 0;
+        this.wave = 1;
+        this.enemiesSpawned = 0;
+        this.maxEnemies = 12;
+        this.state = 'TITLE';
+        this.shake = 0;
+        this.keys = {};
+        
+        this.setupControls();
+    }
+    setupControls() {
+        window.addEventListener('keydown', (e) => {
+            audio.init();
+            this.keys[e.code] = true;
+            if (this.state === 'TITLE' && e.code === 'Space') this.state = 'PLAYING';
+            if (this.state === 'GAMEOVER' && e.code === 'KeyR') this.restart();
+            if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') this.triggerSurge();
+            if (e.code === 'KeyZ') this.activateShield();
+        });
+        window.addEventListener('keyup', (e) => { this.keys[e.code] = false; });
+        
+        // Touch Bindings
+        const bindTouch = (id, code) => {
+            let el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('pointerdown', (e) => {
+                e.preventDefault(); audio.init();
+                if (this.state === 'TITLE') this.state = 'PLAYING';
+                if (this.state === 'GAMEOVER') this.restart();
+                this.keys[code] = true;
+                if (code === 'ShiftLeft') this.triggerSurge();
+                if (code === 'KeyZ') this.activateShield();
+            });
+            el.addEventListener('pointerup', (e) => { e.preventDefault(); this.keys[code] = false; });
+        };
+        bindTouch('btn-left', 'KeyA');
+        bindTouch('btn-right', 'KeyD');
+        bindTouch('btn-fire', 'Space');
+        bindTouch('btn-surge', 'ShiftLeft');
+        bindTouch('btn-shield', 'KeyZ');
+    }
+    restart() {
+        this.player = new Player();
+        this.lasers = []; this.enemies = []; this.particles = []; this.powerups = [];
+        this.score = 0; this.combo = 1; this.wave = 1; this.enemiesSpawned = 0; this.maxEnemies = 12;
+        this.state = 'PLAYING';
+    }
+    spawnParticles(x, y, color, count = 12) {
+        for (let i = 0; i < count; i++) {
+            let ang = Math.random() * Math.PI * 2;
+            let sp = Math.random() * 4 + 1;
+            this.particles.push(new Particle(x, y, Math.cos(ang) * sp, Math.sin(ang) * sp, color, Math.random() * 4 + 2, 30));
+        }
+    }
+    activateShield() {
+        if (!this.player.shieldActive && this.player.powerHp >= 15) {
+            this.player.powerHp -= 15;
+            this.player.shieldActive = true;
+            this.player.shieldTimer = 240;
+            this.particles.push(new Particle(this.player.x, this.player.y - 30, 0, -1, '#00FF66', 16, 45, 'text', 'KECCAK SHIELD ON!'));
+        }
+    }
+    triggerSurge() {
+        if (this.player.coherenceCharge >= 100) {
+            this.player.coherenceCharge = 0;
+            this.shake = 25;
+            audio.playSurge();
+            this.particles.push(new Particle(this.player.x, this.player.y, 0, 0, '#FFD700', 450, 35, 'ring'));
+            this.particles.push(new Particle(this.player.x - 120, this.player.y - 40, 0, -1, '#FFD700', 20, 60, 'text', 'MAGPIE SURGE: r_OA* = 0.8365!'));
+            this.enemies.forEach(e => {
+                this.score += e.score * this.combo;
+                this.spawnParticles(e.x, e.y, e.color, 16);
+            });
+            this.enemies = [];
+        }
+    }
+    update() {
+        if (this.state !== 'PLAYING') return;
+        
+        let dx = (this.keys['KeyD'] || this.keys['ArrowRight'] ? 1 : 0) - (this.keys['KeyA'] || this.keys['ArrowLeft'] ? 1 : 0);
+        let dy = (this.keys['KeyS'] || this.keys['ArrowDown'] ? 1 : 0) - (this.keys['KeyW'] || this.keys['ArrowUp'] ? 1 : 0);
+        this.player.move(dx, dy);
+        this.player.update();
+
+        if (this.keys['Space']) {
+            let newLasers = this.player.shoot();
+            this.lasers.push(...newLasers);
+        }
+
+        if (this.comboTimer > 0) {
+            this.comboTimer--;
+            if (this.comboTimer === 0) this.combo = 1;
+        }
+
+        // Enemy Spawner
+        if (this.enemies.length < 6 && this.enemiesSpawned < this.maxEnemies) {
+            let type = (this.enemiesSpawned === this.maxEnemies - 1 && this.wave % 5 === 0) ? 'boss' : ['spectre', 'spectre', 'insolvent', 'shifter'][Math.floor(Math.random()*4)];
+            this.enemies.push(new Enemy(type, this.wave));
+            this.enemiesSpawned++;
+        }
+
+        // Wave Completion
+        if (this.enemiesSpawned >= this.maxEnemies && this.enemies.length === 0) {
+            this.wave++;
+            this.enemiesSpawned = 0;
+            this.maxEnemies += 5;
+            this.player.computeHp = Math.min(100, this.player.computeHp + 25);
+            this.player.memoryHp = Math.min(100, this.player.memoryHp + 25);
+            this.player.powerHp = Math.min(100, this.player.powerHp + 25);
+            this.particles.push(new Particle(WIDTH/2 - 100, HEIGHT/2, 0, -1, '#00F3FF', 20, 90, 'text', `WAVE ${this.wave} ENGAGED!`));
+        }
+
+        // Update Lasers
+        this.lasers.forEach((l, i) => {
+            l.update();
+            if (l.y < -20 || l.y > HEIGHT + 20) this.lasers.splice(i, 1);
+        });
+
+        // Update Enemies
+        this.enemies.forEach((e, ei) => {
+            e.update(this.player.x);
+            if (e.y > HEIGHT + 30) {
+                this.enemies.splice(ei, 1);
+                this.player.takeDamage(12);
+                return;
+            }
+            // Collision with Player
+            let dp = Math.hypot(e.x - this.player.x, e.y - this.player.y);
+            if (dp < e.radius + this.player.radius) {
+                if (this.player.takeDamage(20)) this.shake = 12;
+                audio.playExplosion();
+                this.spawnParticles(e.x, e.y, '#FF3366', 15);
+                this.enemies.splice(ei, 1);
+                return;
+            }
+            // Collision with Lasers
+            this.lasers.forEach((l, li) => {
+                if (l.isPlayer) {
+                    let dl = Math.hypot(e.x - l.x, e.y - l.y);
+                    if (dl < e.radius + l.radius) {
+                        e.hp -= l.damage;
+                        this.spawnParticles(l.x, l.y, '#00F3FF', 4);
+                        this.lasers.splice(li, 1);
+                        if (e.hp <= 0) {
+                            audio.playExplosion();
+                            let pts = e.score * this.combo;
+                            this.score += pts;
+                            if (this.score > this.highScore) {
+                                this.highScore = this.score;
+                                localStorage.setItem('seraphim_hi_score', this.highScore.toString());
+                            }
+                            this.combo = Math.min(16, this.combo + 1);
+                            this.comboTimer = 120;
+                            this.player.coherenceCharge = Math.min(100, this.player.coherenceCharge + 5);
+                            this.particles.push(new Particle(e.x, e.y - 10, 0, -1, '#FFD700', 16, 45, 'text', `+${pts}`));
+                            this.spawnParticles(e.x, e.y, e.color, 14);
+                            if (Math.random() < 0.28) {
+                                let ptype = ['shield', 'weapon', 'coherence'][Math.floor(Math.random()*3)];
+                                this.powerups.push(new PowerUp(e.x, e.y, ptype));
+                            }
+                            this.enemies.splice(ei, 1);
+                        }
+                    }
+                }
+            });
+        });
+
+        // Update Powerups
+        this.powerups.forEach((p, pi) => {
+            p.update();
+            if (Math.hypot(p.x - this.player.x, p.y - this.player.y) < p.radius + this.player.radius) {
+                audio.playPowerup();
+                if (p.type === 'shield') this.activateShield();
+                if (p.type === 'weapon') {
+                    this.player.weaponTier = Math.min(3, this.player.weaponTier + 1);
+                    this.particles.push(new Particle(this.player.x - 60, this.player.y - 30, 0, -1, '#FFD700', 16, 45, 'text', `WEAPON TIER ${this.player.weaponTier}!`));
+                }
+                if (p.type === 'coherence') {
+                    this.player.coherenceCharge = 100;
+                    this.particles.push(new Particle(this.player.x - 70, this.player.y - 30, 0, -1, '#00F3FF', 16, 45, 'text', 'COHERENCE 100%! [SHIFT]'));
+                }
+                this.powerups.splice(pi, 1);
+            } else if (p.y > HEIGHT + 30) this.powerups.splice(pi, 1);
+        });
+
+        // Update Particles
+        this.particles.forEach((pt, pti) => {
+            pt.update();
+            if (pt.lifetime <= 0) this.particles.splice(pti, 1);
+        });
+
+        if (!this.player.isSolvent()) this.state = 'GAMEOVER';
+    }
+    drawGrid() {
+        ctx.fillStyle = '#0A0A10';
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+        ctx.strokeStyle = '#19192D';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < WIDTH; x += 48) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, HEIGHT); ctx.stroke();
+        }
+        for (let y = 0; y < HEIGHT; y += 48) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WIDTH, y); ctx.stroke();
+        }
+    }
+    drawHUD() {
+        // Top Header Bar
+        ctx.fillStyle = '#0F0F19';
+        ctx.fillRect(0, 0, WIDTH, 45);
+        ctx.strokeStyle = '#FFD700';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(0, 45); ctx.lineTo(WIDTH, 45); ctx.stroke();
+
+        ctx.fillStyle = '#FFD700'; ctx.font = 'bold 16px "Courier New"';
+        ctx.fillText(`SCORE: ${this.score.toString().padStart(7, '0')}`, 20, 28);
+        ctx.fillStyle = '#00F3FF';
+        ctx.fillText(`HIGH: ${this.highScore.toString().padStart(7, '0')}`, 260, 28);
+        ctx.fillStyle = this.combo > 1 ? '#00FF66' : '#FFF';
+        ctx.fillText(`COMBO: x${this.combo}`, 500, 28);
+        ctx.fillStyle = '#9D00FF';
+        ctx.fillText(`WAVE: ${this.wave}`, 680, 28);
+
+        // Bottom Solvency & Coherence Meters
+        ctx.fillStyle = '#0F0F19';
+        ctx.fillRect(0, HEIGHT - 55, WIDTH, 55);
+        ctx.strokeStyle = '#00F3FF'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, HEIGHT - 55); ctx.lineTo(WIDTH, HEIGHT - 55); ctx.stroke();
+
+        ctx.fillStyle = '#FFF'; ctx.font = '11px "Courier New"';
+        ctx.fillText('SOLVENCY (COMPUTE / MEMORY / POWER):', 20, HEIGHT - 38);
+        
+        ctx.fillStyle = '#FF3366'; ctx.fillRect(20, HEIGHT - 28, Math.max(0, this.player.computeHp), 10);
+        ctx.fillStyle = '#00F3FF'; ctx.fillRect(130, HEIGHT - 28, Math.max(0, this.player.memoryHp), 10);
+        ctx.fillStyle = '#9D00FF'; ctx.fillRect(240, HEIGHT - 28, Math.max(0, this.player.powerHp), 10);
+
+        ctx.fillStyle = '#FFD700';
+        ctx.fillText(`MAGPIE SURGE: ${Math.floor(this.player.coherenceCharge)}% [SHIFT]`, 390, HEIGHT - 38);
+        ctx.fillStyle = this.player.coherenceCharge >= 100 ? '#FFD700' : '#00F3FF';
+        ctx.fillRect(390, HEIGHT - 28, this.player.coherenceCharge * 1.8, 10);
+        ctx.strokeStyle = '#FFF'; ctx.strokeRect(390, HEIGHT - 28, 180, 10);
+    }
+    render() {
+        ctx.save();
+        if (this.shake > 0) {
+            ctx.translate((Math.random() - 0.5) * this.shake, (Math.random() - 0.5) * this.shake);
+            this.shake--;
+        }
+        this.drawGrid();
+        this.powerups.forEach(p => p.draw(ctx));
+        this.lasers.forEach(l => l.draw(ctx));
+        this.enemies.forEach(e => e.draw(ctx));
+        if (this.state === 'PLAYING' || this.state === 'TITLE') this.player.draw(ctx);
+        this.particles.forEach(pt => pt.draw(ctx));
+        this.drawHUD();
+
+        if (this.state === 'TITLE') {
+            ctx.fillStyle = 'rgba(5, 5, 10, 0.85)';
+            ctx.fillRect(0, 0, WIDTH, HEIGHT);
+            ctx.fillStyle = '#FFD700'; ctx.font = 'bold 36px "Courier New"'; ctx.textAlign = 'center';
+            ctx.fillText('SERAPHIM 0x48A7: RECKONING', WIDTH/2, HEIGHT/2 - 70);
+            ctx.fillStyle = '#00F3FF'; ctx.font = 'bold 18px "Courier New"';
+            ctx.fillText('HYPER-NEON 4D SWARM ARCADE ENGINE', WIDTH/2, HEIGHT/2 - 25);
+            ctx.fillStyle = '#FFF'; ctx.font = '14px "Courier New"';
+            ctx.fillText('PRESS [SPACE] OR TAP FIRE TO START', WIDTH/2, HEIGHT/2 + 40);
+            ctx.fillStyle = '#888';
+            ctx.fillText('WASD/Arrows = Move | Space = Laser | Shift = Resonant Surge | Z = Keccak Shield', WIDTH/2, HEIGHT/2 + 80);
+        } else if (this.state === 'GAMEOVER') {
+            ctx.fillStyle = 'rgba(15, 2, 5, 0.90)';
+            ctx.fillRect(0, 0, WIDTH, HEIGHT);
+            ctx.fillStyle = '#FF3366'; ctx.font = 'bold 36px "Courier New"'; ctx.textAlign = 'center';
+            ctx.fillText('PSI_INSOLVENT! REFUSED', WIDTH/2, HEIGHT/2 - 50);
+            ctx.fillStyle = '#FFD700'; ctx.font = '22px "Courier New"';
+            ctx.fillText(`FINAL SCORE: ${this.score.toString().padStart(7, '0')}`, WIDTH/2, HEIGHT/2 + 10);
+            ctx.fillStyle = '#FFF'; ctx.font = '14px "Courier New"';
+            ctx.fillText('PRESS [R] OR TAP FIRE TO RE-IGNITE ENGINE', WIDTH/2, HEIGHT/2 + 65);
+        }
+        ctx.restore();
+    }
+    loop() {
+        this.update();
+        this.render();
+        requestAnimationFrame(() => this.loop());
+    }
+}
+
+const game = new Game();
+game.loop();
+</script>
+</body>
+</html>
