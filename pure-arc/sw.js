@@ -1,4 +1,4 @@
-const CACHE = 'pure-arc-v1';
+const CACHE = 'pure-arc-v2';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {

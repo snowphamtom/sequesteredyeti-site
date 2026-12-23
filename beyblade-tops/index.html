@@ -19,7 +19,7 @@
   <script type="importmap">
   {
     "imports": {
-      "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+      "three": "/assets/vendor/three-0.169.0.module.min.js"
     }
   }
   </script>
@@ -39,7 +39,7 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.9;
+    renderer.toneMappingExposure = 1.9;
     document.body.appendChild(renderer.domElement);
 
     function createTopTexture(hue = 0.0, variant = 0) {
@@ -87,7 +87,7 @@
     rim.receiveShadow = true;
     scene.add(rim);
 
-    function createBeyblade(radius = 0.55, height = 0.22, hue = 0, seed = 0) {
+    function createTop(radius = 0.55, height = 0.22, hue = 0, seed = 0) {
       const group = new THREE.Group();
       const bodyGeo = new THREE.CylinderGeometry(radius, radius * 0.92, height * 0.65, 32);
       const bodyMat = new THREE.MeshStandardMaterial({ map: createTopTexture(hue, 0), roughness: 0.35, metalness: 0.65, color: 0xffffff });
@@ -134,7 +134,7 @@
       { x: -0.3, z: -1.4, r: 0.55, h: 0.21, hue: 280, omega: 45, seed: 3.0, tilt: 0.15 }
     ];
     configs.forEach(cfg => {
-      const top = createBeyblade(cfg.r, cfg.h, cfg.hue, cfg.seed);
+      const top = createTop(cfg.r, cfg.h, cfg.hue, cfg.seed);
       top.position.set(cfg.x, cfg.h * 0.5 + 0.02, cfg.z);
       top.userData.omega = cfg.omega;
       top.userData.tilt = cfg.tilt;
@@ -166,7 +166,7 @@
     flashlight.shadow.camera.far = 32;
     scene.add(flashlight);
     scene.add(flashlight.target);
-    scene.add(new THREE.AmbientLight(0x0a1015, 0.12));
+    scene.add(new THREE.HemisphereLight(0x9fc4d8, 0x3a2a1c, 1.6));
 
     let yaw = 0, pitch = -0.15;
     let isDragging = false;

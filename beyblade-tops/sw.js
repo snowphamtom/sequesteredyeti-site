@@ -1,4 +1,4 @@
-const CACHE = 'tops-v1';
+const CACHE = 'tops-v2';
 const ASSETS = [
   './',
   './index.html',

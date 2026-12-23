@@ -16,7 +16,7 @@
 </head>
 <body>
   <script type="importmap">
-  { "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js" } }
+  { "imports": { "three": "/assets/vendor/three-0.169.0.module.min.js" } }
   </script>
   <script type="module">
     import * as THREE from 'three';
@@ -34,15 +34,15 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 2.4;
     document.body.appendChild(renderer.domElement);
 
-    const moon = new THREE.DirectionalLight(0xb8c8ff, 1.6);
+    const moon = new THREE.DirectionalLight(0xb8c8ff, 3.2);
     moon.position.set(-10, 14, -8);
     moon.castShadow = true;
     moon.shadow.mapSize.set(2048, 2048);
     scene.add(moon);
-    scene.add(new THREE.HemisphereLight(0x221144, 0x0a0508, 0.35));
+    scene.add(new THREE.HemisphereLight(0x6a5cc8, 0x2a1420, 1.5));
 
     const glow1 = new THREE.PointLight(0xff44aa, 3.2, 14, 1.8);
     glow1.position.set(0, 2.8, -5);

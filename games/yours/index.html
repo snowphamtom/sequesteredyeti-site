@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Your game · Sequestered Yeti</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/front-door/theme.css">
+<style>
+body{min-height:100dvh;display:grid;place-items:center;padding:24px}
+main{max-width:34rem;text-align:center}h1{font:300 clamp(2rem,7vw,3.2rem)/1.1 var(--display);margin:14px 0}
+p{color:var(--pearl-dim);margin:0 0 14px}
+#get{display:inline-block;margin:14px 0 22px;padding:15px 30px;border:1px solid var(--gold);border-radius:999px;color:#07080d;background:var(--gold-bright);font:500 14px var(--mono);cursor:pointer;text-decoration:none}
+#get[hidden]{display:none}
+</style>
+</head>
+<body><main>
+<p class="label">Sequestered Yeti</p>
+<h1 id="t">Your game</h1>
+<p id="say" role="status">Getting it ready…</p>
+<a id="get" hidden>Download</a>
+<p id="how" hidden>On a computer, unzip the download and open <b>Play.html</b>. It runs with no internet. Bookmark this page: it is how you download it again. Trouble? Reply to your Square receipt.</p>
+<p><a href="/games/">Back to the games</a></p>
+</main>
+<script>
+(async () => {
+  const names = {"thimble-hollow": "Thimble Hollow", "chameleon-pavilion": "Chameleon Pavilion", "sound-garden": "Sound Garden 48×48", "pool": "Pool", "web-of-48": "Web of 48", "glass": "Glass", "tops": "Tops", "spades": "Spades Sovereign Table", "pure-arc": "Pure Arc Window", "whole-set": "The Sequestered Yeti set"}, q = new URLSearchParams(location.search), g = q.get('g'), k = q.get('k'), $ = i => document.getElementById(i);
+  if (!Object.hasOwn(names, g || '') || !k) { $('say').textContent = 'This page opens from your Square checkout. If you paid and landed here without a download, reply to your Square receipt.'; return; }
+  $('t').textContent = names[g];
+  try {
+    const raw = Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    const r = await fetch(g + '.bin'); if (!r.ok) throw Error('missing');
+    const b = new Uint8Array(await r.arrayBuffer()), zip = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12), additionalData: new TextEncoder().encode(g) }, key, b.slice(12));
+    const a = $('get'); a.href = URL.createObjectURL(new Blob([zip], { type: 'application/zip' })); a.download = g + '.zip'; a.hidden = false; $('how').hidden = false;
+    $('say').textContent = 'Thank you. It is yours to keep.';
+  } catch { $('say').textContent = 'This download would not open. Reply to your Square receipt and it will be put right.'; }
+})();
+</script></body></html>

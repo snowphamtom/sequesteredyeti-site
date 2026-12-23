@@ -53,7 +53,7 @@ float opSmoothUnion(float d1, float d2, float k) {
   return mix(d2, d1, h) - k * h * (1.0 - h);
 }
 float opSmoothSubtract(float d1, float d2, float k) {
-  return opSmoothUnion(d1, -d2, k);
+  return -opSmoothUnion(-d1, d2, k);
 }
 
 float map(vec3 p) {
@@ -70,11 +70,11 @@ float map(vec3 p) {
 
 float march(vec3 ro, vec3 rd) {
   float t = 0.0;
-  for (int i = 0; i < 72; i++) {
+  for (int i = 0; i < 110; i++) {
     float d = map(ro + rd * t);
     if (d < 0.001) return t;
     if (t > 18.0) break;
-    t += d * (1.0 + t * 0.12);
+    t += d * 0.9;
   }
   return -1.0;
 }
@@ -143,8 +143,7 @@ const uCamPos = gl.getUniformLocation(prog, 'uCamPos');
 const uCamQuat = gl.getUniformLocation(prog, 'uCamQuat');
 const uZoom = gl.getUniformLocation(prog, 'uZoom');
 
-let camPos = [0, 0, 3.2];
-let camQuat = [0, 0, 0, 1];
+let camQuat = qNorm([-0.32, 0.22, 0.06, 1]);
 let zoom = 1.0;
 let dragging = false, lastX = 0, lastY = 0;
 
@@ -177,6 +176,8 @@ function onMove(e) {
   camQuat = qNorm(qMul(qY, qMul(qX, camQuat)));
 }
 function onUp() { dragging = false; }
+function look(k) { zoom = Math.min(6, Math.max(0.7, zoom * k)); }
+canvas.addEventListener('wheel', e => { e.preventDefault(); look(Math.exp(-e.deltaY * 0.001)); }, {passive:false});
 
 canvas.addEventListener('mousedown', onDown);
 canvas.addEventListener('mousemove', onMove);
@@ -197,7 +198,8 @@ resize();
 function frame(t) {
   gl.uniform2f(uRes, canvas.width, canvas.height);
   gl.uniform1f(uTime, t * 0.001);
-  gl.uniform3fv(uCamPos, camPos);
+  const q = camQuat, away = qMul(qMul(q, [0, 0, 3.2, 0]), [-q[0], -q[1], -q[2], q[3]]);
+  gl.uniform3fv(uCamPos, away.slice(0, 3));
   gl.uniform4fv(uCamQuat, camQuat);
   gl.uniform1f(uZoom, zoom);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
