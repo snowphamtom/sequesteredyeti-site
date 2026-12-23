@@ -157,13 +157,19 @@ main{margin-top:0}
 </style>
 #arbiterDepth,#arbiterWalker,#homeHero,#arbiterReflection,#arbiterFloor,#arbiterShadow,#arbiterHandCubes{pointer-events:none!important;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 main{display:none!important}
+<style id="arbiter-hologram-style">
+/* Arbiter inside 48x48x48 cube combined matrix: pixels are cubes, 3D hologram. */
+#arbiterHologram{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+#homeHero,#arbiterReflection,#arbiterFloor,#arbiterShadow,#arbiterHandCubes,#homeHeroShade{display:none!important}
+#arbiterStage{background:radial-gradient(90vmax 70vmax at 50% 42%,rgb(20 28 48/.55),#000 68%)}
+</style>
 </head><body>
 <section id="space12" aria-label="Arbiter home screen">
 <div id="arbiterStage"><div id="arbiterFloor" aria-hidden="true"></div>
 <img id="arbiterReflection" alt="" aria-hidden="true" draggable="false" width="1179" height="2556" decoding="async">
 <div id="arbiterShadow" aria-hidden="true"></div>
 <div id="arbiterDepth"><div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe arbiter in cyan and magenta light" draggable="false" width="1179" height="2556" fetchpriority="high" decoding="async"></div></div>
-<canvas id="arbiterHandCubes" aria-hidden="true"></canvas></div>
+<canvas id="arbiterHandCubes" aria-hidden="true"></canvas><canvas id="arbiterHologram" aria-label="Arbiter hologram inside a 48 by 48 by 48 cube matrix"></canvas></div>
 <div id="homeHeroShade" aria-hidden="true"></div>
 <div id="proactive" data-home-role="response-window" class="intro-waiting" aria-live="polite" aria-label="Arbiter response">
 <div id="proactivePrompt" class="greeting" aria-label="Hello, I'll be your personal arbiter and escort. How can I help you?"><span id="proactiveTyped" aria-hidden="true"></span><span id="proactiveCaret" aria-hidden="true"></span><noscript>Hello, I'll be your personal arbiter and escort. How can I help you?</noscript></div>
@@ -878,5 +884,61 @@ const LivingArbiterResting=(()=>{
  return {REST,idleAt,presenceAt,poseAt,getState,assertions};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterResting;
+</script>
+<script id="arbiter-hologram-script">
+const LivingHologram=(()=>{
+const N=48,CELLS=N*N*N;
+const lum=(r,g,b)=>(2126*r+7152*g+722*b)/10000;
+const depthOf=(r,g,b)=>Math.round(lum(r,g,b)/255*(N-1)); // bright = front z47, dark = back z0
+function build(data){ // data: 48x48 RGBA averages
+ const cubes=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4,r=data[i],g=data[i+1],b=data[i+2];
+  if(lum(r,g,b)>18)cubes.push({x,y,z:depthOf(r,g,b),r,g,b});}return cubes;}
+function rotate(c,yaw,pitch){const x=c.x-23.5,y=23.5-c.y,z=c.z-23.5;
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const x1=x*cy+z*sy,z1=-x*sy+z*cy,y2=y*cp-z1*sp,z2=y*sp+z1*cp;return{x:x1,y:y2,z:z2};}
+const scale48=z=>(48-z)/48; // 48:1 depth scaling, z0 screen .. z47 far
+function assertions(){const t=new Uint8ClampedArray(N*N*4);t[0]=255;t[1]=255;t[2]=255;t[3]=255;
+ const c=build(t),r0=rotate({x:47,y:0,z:47},0,0);
+ const checks=[["matrix 48^3=110592",CELLS===110592],["bright cube front z47",c.length===1&&c[0].z===47],
+ ["dark empty",build(new Uint8ClampedArray(N*N*4)).length===0],["48:1 scale",scale48(0)===1&&scale48(47)===1/48],
+ ["rotate identity",r0.x===23.5&&r0.y===23.5&&r0.z===23.5],["depth monotonic",depthOf(255,255,255)>depthOf(128,128,128)&&depthOf(128,128,128)>depthOf(0,0,0)]];
+ return{pass:checks.filter(c=>c[1]).length,total:checks.length,checks};}
+function draw(ctx,W,H,cubes,t){
+ ctx.clearRect(0,0,W,H);const yaw=Math.sin(t/7200)*0.55,pitch=0.32+Math.sin(t/9600)*0.08;
+ const S=Math.min(W,H)/78,cx=W/2,cy=H*0.52;
+ const proj=p=>{const d=1+p.z/240;return[cx+p.x*S*d,cy-p.y*S*d];};
+ // matrix shell: bounding cube + 48-grid floor/back, faint
+ ctx.lineWidth=1;
+ const corner=(x,y,z)=>proj(rotate({x,y,z},yaw,pitch));
+ for(let i=0;i<=N;i+=4){ctx.strokeStyle="rgba(115,224,231,.10)";ctx.beginPath();
+  let a=corner(i,N-1,0),b=corner(i,0,0);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
+  a=corner(0,i,0);b=corner(N-1,i,0);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
+  ctx.strokeStyle="rgba(248,219,237,.08)";a=corner(i,0,0);b=corner(i,0,N-1);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+ const items=cubes.map(c=>({c,p:rotate(c,yaw,pitch)})).sort((a,b)=>a.p.z-b.p.z);
+ const s=S*0.92;
+ for(const{c,p}of items){const[px,py]=proj(p),d=s*(1+p.z/240),o=d*0.42;
+  const face=(pts,f)=>{ctx.fillStyle=`rgba(${Math.round(c.r*f)},${Math.round(c.g*f)},${Math.round(c.b*f)},.92)`;
+   ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++)ctx.lineTo(pts[k][0],pts[k][1]);ctx.closePath();ctx.fill();};
+  face([[px,py],[px+o,py-o*0.5],[px+d+o,py-o*0.5],[px+d,py]],0.72);      // top
+  face([[px+d,py],[px+d+o,py-o*0.5],[px+d+o,py+d-o*0.5],[px+d,py+d]],0.5); // right
+  face([[px,py],[px+d,py],[px+d,py+d],[px,py+d]],1);                       // front exact rgb
+ }
+}
+function start(){const cv=document.getElementById("arbiterHologram"),img=document.getElementById("homeHero");
+ if(!cv||!img)return;const ctx=cv.getContext("2d");let cubes=[];
+ const sample=()=>{const off=document.createElement("canvas");off.width=N;off.height=N;
+  const o=off.getContext("2d",{willReadFrequently:true});
+  o.drawImage(img,img.naturalWidth*0.06,img.naturalHeight*0.08,img.naturalWidth*0.88,img.naturalHeight*0.86,0,0,N,N);
+  cubes=build(o.getImageData(0,0,N,N).data);cv.dataset.cubes=String(cubes.length);cv.dataset.matrix="48x48x48";};
+ if(img.complete&&img.naturalWidth)sample();else img.addEventListener("load",sample);
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const frame=t=>{const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+  if(cv.width!==Math.round(r.width*dpr)){cv.width=r.width*dpr;cv.height=r.height*dpr;}
+  if(cubes.length)draw(ctx,cv.width,cv.height,cubes,reduced?0:t);
+  if(!reduced)requestAnimationFrame(frame);};
+ requestAnimationFrame(frame);}
+if(typeof document!=="undefined")start();
+return{N,CELLS,build,rotate,scale48,depthOf,assertions};})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingHologram;
 </script>
 </body></html>
