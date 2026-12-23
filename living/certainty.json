@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 177604,
-    "sha256": "b430ca4db42a799e25bdea1bf8390ee7928c72e65a1621d9962ff1e28fe146bd"
+    "bytes": 184299,
+    "sha256": "cc346c47b3f9ebb42ff6d12d05248fa51fab2b80ccbdf5de22fc0b95a9c957d1"
   },
   "pointers": [
     {
@@ -101,6 +101,24 @@
       "value": 110592,
       "formula": "48^3; shell 13256=12696+552+8; interior 46^3=97336",
       "certainty": "COMPUTED"
+    },
+    {
+      "name": "related12",
+      "value": 12,
+      "formula": "3 spatial + 1 depth + 8 field axes; 48^3=110592 inside 48^4=5308416",
+      "certainty": "COMPUTED"
+    },
+    {
+      "name": "publicSurfaces",
+      "value": 11,
+      "formula": "11 HTTP 200 recorded 2026-12-22; bytes sum 2790921",
+      "certainty": "MEASURED"
+    },
+    {
+      "name": "mediaInventory",
+      "value": 33,
+      "formula": "16 images + 17 videos; bytes 14897901+2582248893=2597146794",
+      "certainty": "MEASURED"
     }
   ],
   "sums": {
@@ -112,7 +130,10 @@
     "swarm": 168,
     "proof": 42,
     "scale": 61,
-    "cube48": 110592
+    "cube48": 110592,
+    "related12": 12,
+    "publicSurfaces": 11,
+    "mediaInventory": 33
   },
   "refused": [
     "plasma calculation REFUSED-UNHELD",
@@ -137,9 +158,9 @@
     ],
     "capability": "anything that's been done, by recombining proven resources under the certainty gate; unheld named REFUSED-UNHELD with exact missing step, never claimed as done",
     "engine": "gluttony for new data: fetch certainty.json + fold/light.json + register every generation (48 beats / 34.56 s), count new vs unchanged by content hash, absorb into hash-chained register",
-    "curiosity": "takes it anywhere: least-explored slot sensing plus deterministic imagined world/scene traversal",
+    "curiosity": "takes it anywhere: least-explored slot sensing plus deterministic measured axis-layer traversal",
     "certainty": "balances the wobble: exact target-versus-displayed deviation, admitted bounded steps never increase combined wobble",
-    "creativity": "certain uncertainty: imagined variations inside exact radius (unexplored/48)*(1/48), labeled INFERRED",
+    "creativity": "bounded variation: measured positions inside exact radius (unexplored/48)*(1/48), calculated from slot and beat",
     "improvementLog": "per generation exact senses, distinct slots, resources, assertions, register rows, wobble, new data, fetches, with deltas",
     "liveChange": "light, orb size/glow, wobble bar, traversal scene, counters, engine status, and improvement log update live in browser"
   },
@@ -251,5 +272,108 @@
     "fieldOfVision": "spotlight radius 0.42, focal starts fold light x0.62 y0.30; visible+culled=drawn shell exact",
     "perspective": "yaw/pitch exact 7.5-degree steps; arcs only; 3D measured cells",
     "tiers": "IDN/ENUM/MOD/WIP stated in section; discrepancies first"
+  },
+  "related12": {
+    "axes": [
+      "D1 x lattice",
+      "D2 y lattice",
+      "D3 z lattice",
+      "D4 w depth",
+      "D5 angle/slot",
+      "D6 frequency decade",
+      "D7 swarm index",
+      "D8 element Z",
+      "D9 scale",
+      "D10 beat phase",
+      "D11 light incidence",
+      "D12 leftover"
+    ],
+    "partition": "3 spatial + 1 depth + 8 field = 12",
+    "sizes": [
+      12,
+      16,
+      24,
+      32,
+      40,
+      48
+    ],
+    "default": {
+      "N": 48,
+      "form": "tesseract",
+      "w": 0,
+      "sliceCells": 110592,
+      "boundary": 13256,
+      "hypercells": 5308416
+    },
+    "formsSolid48w0": {
+      "tesseract": 110592,
+      "hypersphere": 54088,
+      "cell16": 18400,
+      "tetra": 36896,
+      "cell24": 92192,
+      "flower": 47424,
+      "torus": 11440,
+      "axes": 560
+    },
+    "formsBoundary48w0": {
+      "tesseract": 13256,
+      "hypersphere": 5600,
+      "cell16": 2208,
+      "tetra": 4420,
+      "cell24": 9024,
+      "flower": 14304,
+      "torus": 3064,
+      "axes": 552
+    },
+    "projection": "x-w rotation phi 7.5deg steps; scale4=d4/(d4-w'), d4 in {2N,3N,4N,orthographic}; yaw/pitch 7.5deg; scale3=5N/(5N-z'); px=1/2+x/(7N/3), py=1/2-y/(7N/3)",
+    "fieldOfVision": "spotlight radius 0.42; visible+culled=boundary exact",
+    "scope": "constructed 12-coordinate space [MOD]; counts/slices/projections exact [IDN/ENUM]; Cube 48 is N=48 tesseract w=0 default, duplicate section/script removed"
+  },
+  "publicRegister": {
+    "surfaces": {
+      "count": 11,
+      "recordedBytes": 2790921,
+      "recorded": "2026-12-22 fetch HTTP 200 11/11",
+      "paths": [
+        "/",
+        "/vault/",
+        "/record/",
+        "/index/",
+        "/corpus/",
+        "/djinn/",
+        "/organism/",
+        "/app/",
+        "/working-copy/",
+        "/relay/",
+        "/boards/"
+      ],
+      "hrefs": "same-origin relative"
+    },
+    "images": {
+      "count": 16,
+      "bytes": 14897901,
+      "distinctSha256": 16,
+      "viewed": 16
+    },
+    "videos": {
+      "count": 17,
+      "bytes": 2582248893,
+      "downloadedProbed": 8,
+      "mastersMetadataOnly": 9,
+      "frames": 40
+    },
+    "mediaTotal": {
+      "count": 33,
+      "bytes": 2597146794
+    },
+    "hotlinks": "none; same-origin swarm/icon.svg only image element",
+    "scope": "Drive media are held inventory records, not public URLs; business Drive interior named gap"
+  },
+  "stripped": {
+    "commentsBytes": 2844,
+    "unusedBlueCssBytes": 25,
+    "duplicateCube48SectionBytes": 9201,
+    "duplicateCube48ScriptBytes": 10309,
+    "note": "gross duplicate/comment weight removed; generalized Related12 and PublicRegister added; net measured in report"
   }
 }

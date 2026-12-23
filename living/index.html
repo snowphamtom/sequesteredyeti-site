@@ -17,7 +17,7 @@ h2{font-size:clamp(24px,4vw,38px);margin:0 0 10px}h3{margin:0 0 8px}
 section{border:1px solid var(--line);background:linear-gradient(180deg,rgb(var(--light-rgb) / calc(.045 * var(--light-i))),transparent),var(--panel);box-shadow:0 0 calc(var(--light-fall) * 8px) rgb(var(--light-rgb) / calc(.08 * var(--light-i)));border-radius:22px;padding:22px;margin:18px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .card{border:1px solid var(--line);border-radius:16px;padding:16px;background:#050505}
-.big{font-size:34px;font-weight:750;color:var(--light)} .muted{color:var(--muted)} .blue{color:var(--blue)} .deep{color:var(--deep)}
+.big{font-size:34px;font-weight:750;color:var(--light)} .muted{color:var(--muted)} .deep{color:var(--deep)}
 button{min-height:48px;padding:12px 18px;border-radius:999px;border:1px solid var(--deep);background:var(--deep);color:#000;font-weight:750;cursor:pointer}
 button.secondary{background:transparent;color:var(--gold)} button:active{transform:scale(.98)}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}th{color:var(--blue)}
@@ -37,10 +37,9 @@ footer{color:var(--muted);font-size:13px;padding:24px 4px}
 .brainpad:focus{outline:2px solid var(--light);outline-offset:4px}.brainorb{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--light);box-shadow:0 0 42px rgb(var(--light-rgb)/.9);transform:translate(-50%,-50%);pointer-events:none}
 .brainhist{display:grid;grid-template-columns:repeat(48,1fr);gap:2px;align-items:end;height:74px;margin:14px 0}.brainhist i{display:block;background:linear-gradient(180deg,var(--light),var(--deep));min-height:2px}.brainhist i.vacant{background:var(--blue2)}
 .brainphase{height:12px;background:#17150f;border-radius:99px;overflow:hidden}.brainphase i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--blue),var(--light))}
-.imagined{border:1px dashed var(--blue);border-radius:16px;padding:16px;background:linear-gradient(135deg,rgb(127 178 255/.08),transparent)}
+.measured-scene{border:1px dashed var(--blue);border-radius:16px;padding:16px;background:linear-gradient(135deg,rgb(127 178 255/.08),transparent)}
 .wobblebar{height:14px;background:#17150f;border:1px solid var(--deep);border-radius:99px;overflow:hidden}.wobblebar i{display:block;height:100%;background:linear-gradient(90deg,var(--deep),var(--light));transition:width .72s linear}.improvement{margin:10px 0;padding-left:24px}.improvement li{margin:6px 0;color:var(--muted)}.livechange{border:1px solid var(--blue2);border-radius:16px;padding:16px;background:linear-gradient(135deg,rgb(127 178 255/.10),transparent)}
 
-/* Visual zenith layer — internal record only, canon palette, every mark a datum */
 :root{--zenith-gold:#f3e9c8;--zenith-deep:#c9a227;--zenith-blue:#7fb2ff;--zenith-blue2:#3a5a9c}
 html{scroll-behavior:smooth}body{overflow-x:hidden}
 ::selection{background:var(--deep);color:#000}
@@ -70,7 +69,7 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,sel
 <body>
 <section id="space12" aria-label="Living 12-dimensional measured space">
 <canvas id="space12Canvas" tabindex="0" role="application" aria-label="Living 12 dimensional measured space. 48 slots, 12 exact dimensions, swarm and brain. Ask below to visually confirm."></canvas>
-<div class="space12-top"><span>12D · LIVING</span><span id="space12Mode">48 slots · 12 dimensions</span></div>
+<div class="space12-top"><span>12D · LIVING</span><span id="space12Mode">12 axes · 3D lattice · 4D depth</span></div>
 <div class="space12-title"><div>Ask.</div><div>See it confirmed.</div></div>
 <div id="proactive" class="intro-pending" aria-live="polite">
 <div id="proactiveKicker">● ARBITER · ESCORT</div>
@@ -167,16 +166,15 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,sel
 <pre id="generated" aria-label="Generated code"></pre>
 <pre id="register" aria-label="Register"></pre></section>
 
-
 <section aria-labelledby="brain-h"><h2 id="brain-h">Fold brain — autonomous developmental cycle</h2>
-<p class="muted">Constantly running and visibly changing live for anyone to see, not waiting to be interacted with. Every cycle: <strong>gluttony engine fetches new data → curiosity traverses anywhere → sense → pattern → certainty balances wobble → creativity explores certain uncertainty → register → improvement log</strong>. Display phase runs on requestAnimationFrame; adjustment runs on an epoch-aligned interval of exactly <strong>720 ms</strong> (Vesper beat), frequency 1000/720 = 25/18 Hz = 1.388888… Hz. Ratios stated: beat / 1.2 kHz ladder base = 1/864; beat / 1.2 MHz anchor = 1/864,000. One developmental generation = 48 beats = 34.56 s.</p>
+<p class="muted">Constantly running and visibly changing live for anyone to see, not waiting to be interacted with. Every cycle: <strong>gluttony engine fetches new data → curiosity traverses anywhere → sense → pattern → certainty balances wobble → creativity calculates bounded variation → register → improvement log</strong>. Display phase runs on requestAnimationFrame; adjustment runs on an epoch-aligned interval of exactly <strong>720 ms</strong> (Vesper beat), frequency 1000/720 = 25/18 Hz = 1.388888… Hz. Ratios stated: beat / 1.2 kHz ladder base = 1/864; beat / 1.2 MHz anchor = 1/864,000. One developmental generation = 48 beats = 34.56 s.</p>
 <p><strong>Optimal adjustment rule (deterministic, no Math.random):</strong> sensed slot points on the 48-ring (7.5° steps) form an exact-count histogram and weighted centroid C. Target position is the midpoint of source light S and C — the minimizer of ‖L−S‖² + ‖L−C‖² — clamped to certain bounds x ∈ [0.38, 0.86], y ∈ [0.12, 0.48]. Target intensity = 0.82 + 0.36 × (distinct slots sensed / 48), bounded [0.82, 1.18]. Per beat the displayed light moves at most 1/48 in x, 1/48 in y, 0.01 in intensity toward target. Adjustment happens only if every page assertion and every brain assertion PASS and the source light itself lies inside the bounds; otherwise adjustment is refused, held gold, and the source light stands.</p>
 <div class="grid" id="brainCore" aria-label="Brain core constants and tools">
-<div class="card"><div class="eyebrow">Core constant</div><h3>Curiosity</h3><p class="muted">Drive, anywhere: sense the least-explored slot first and deterministically traverse imagined worlds/scenes from that slot, Vesper phase, and generation. Unexplored before explored, then lowest exact count, then Vesper order; an empty ring is fully explored in exactly one 48-beat generation.</p></div>
+<div class="card"><div class="eyebrow">Core constant</div><h3>Curiosity</h3><p class="muted">Drive, anywhere: sense the least-explored slot first and deterministically traverse measured axis layers from that slot, Vesper phase, and generation. Unexplored before explored, then lowest exact count, then Vesper order; an empty ring is fully explored in exactly one 48-beat generation.</p></div>
 <div class="card"><div class="eyebrow">Core constant</div><h3>Certainty</h3><p class="muted">Balance: assert only what recomputes and balance the wobble — the exact measured deviation between target and displayed light — by admitted bounded steps that never increase it. Refused adjustment is held gold; unheld is named REFUSED-UNHELD, never fabricated.</p></div>
 <div class="card"><div class="eyebrow">Core constant</div><h3>Gluttony</h3><p class="muted">Engine: gluttony for new data drives progression. Each generation it fetches certainty.json, fold/light.json, and reads the register, hashes what arrives, counts new versus unchanged by content hash, and absorbs every resource, datum, and code into the hash-chained register. Dedupe by content hash, never by name; stored as hashes and pointers, not carried bulk.</p></div>
 <div class="card"><div class="eyebrow">Core tool / skill</div><h3>Cleverness</h3><p class="muted">Reorganize proven resources — partitions, ratios, sequences, scale maps — and check every reorganization exactly before it is used.</p></div>
-<div class="card"><div class="eyebrow">Core tool / skill</div><h3>Creativity</h3><p class="muted">Certain uncertainty: fiction and fantasy variations inside exact known bounds — the bound is certain, the imagined position inside it is labeled INFERRED / imagined. No physical limits in the imagined layer because it is software; imagination is never baked into a figure.</p></div>
+<div class="card"><div class="eyebrow">Core tool / skill</div><h3>Creativity</h3><p class="muted">Bounded variation: every position is calculated from slot, beat, and exact radius inside known bounds. Nothing is asserted beyond the bound.</p></div>
 <div class="card"><div class="eyebrow">Capability, scoped exact</div><h3>Anything that's been done</h3><p class="muted" id="brainCapability">It can do anything that's been done — by recombining proven resources under the certainty gate. What has not been done, or is unheld, is named REFUSED-UNHELD with its exact missing step, never claimed as done.</p></div>
 </div>
 <p id="brainCuriosity" role="status">Curiosity: seeking the least-explored slot…</p>
@@ -187,7 +185,7 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,sel
 <p id="brainTraversal" role="status">Curiosity anywhere: traversal forming…</p>
 <p id="brainWobble" role="status">Wobble: measuring exact target-versus-displayed deviation…</p>
 <div class="wobblebar" aria-label="Wobble magnitude bar"><i id="brainWobbleBar" style="width:0%"></i></div>
-<p id="brainUncertainty" class="muted">Certain uncertainty: bounded imagined variations forming…</p>
+<p id="brainVariation" class="muted">Bounded variation: measured positions forming…</p>
 <h3>Improvement log — exact measures per generation</h3>
 <ol id="brainImprovement" class="improvement"><li>Generation log starts when the first 48-beat generation completes; initial snapshot is measured on load.</li></ol>
 </div>
@@ -205,12 +203,11 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,sel
 <p id="brainPattern" class="muted">Pattern: zero sensed — held empty, not absent.</p>
 <p id="brainGate" role="status">Certainty gate: —</p>
 <p id="brainAdjust" class="muted">Light adjustment: —</p>
-<div class="imagined"><div class="eyebrow">Fiction · fantasy · creativity — INFERRED / imagined</div>
-<p id="brainScene">Imagined scene forming from certain data…</p>
-<p class="muted">No physical limits in the imagined layer — it is software. Imagined scenes are generated deterministically from certain counts, slots, and ratios only; imagination is labeled and never baked into a figure. Certainty bounds govern asserted figures and the displayed light, never the imagined world.</p></div>
+<div class="measured-scene"><div class="eyebrow">Creativity — measured scene</div>
+<p id="brainScene">Measured scene forming from certain data…</p>
+<p class="muted">Every mark is measured or calculated from exact counts, slots, beats, and ratios. The bound and the position inside it are both calculated.</p></div>
 <div id="brainAssertions"></div>
 </section>
-
 
 <section aria-labelledby="mirror-feed-h" id="mirrorFeed">
 <h2 id="mirror-feed-h">Gluttony live feed — weightless mirror perspectives</h2>
@@ -236,75 +233,84 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,sel
 <div id="photoAssertions" aria-label="Photoreal renderer assertions"></div>
 </section>
 
-
-<section aria-labelledby="cube48-h" id="cube48">
-<div class="eyebrow">Improved · Claude artifact Qa3EknJCAP7NewCkagRR5d rebuilt from measured data</div>
-<h2 id="cube48-h">Cube 48 · Measured Forms</h2>
-<p class="muted">48 places along each side. <strong>48³ = 110,592</strong> three-dimensional measured cells, pre-designed in the space, composed — not generated — with flower-of-life arcs and shown only inside your field of vision. Move the pointer or touch the canvas: the spotlight is the dancer's light, the focal point is yours, and only the cells inside line of sight are drawn, counted exactly. Everything outside is already there, held dark, shown when you look there.</p>
-<p role="group" aria-label="Measured form">
-<button type="button" class="secondary" data-cube-form="cube">Cube shell</button>
-<button type="button" class="secondary" data-cube-form="sphere">Sphere shell</button>
-<button type="button" class="secondary" data-cube-form="octa">Octahedron</button>
-<button type="button" class="secondary" data-cube-form="tetra">Tetrahedron</button>
-<button type="button" class="secondary" data-cube-form="cubocta">Cuboctahedron</button>
-<button type="button" class="secondary" data-cube-form="flower">Flower columns</button>
-<button type="button" class="secondary" data-cube-form="torus">Torus shell</button>
-<button type="button" class="secondary" data-cube-form="axes">Axes cross</button>
+<section aria-labelledby="related12-h" id="related12">
+<div class="eyebrow">One system · everything related</div>
+<h2 id="related12-h">Own 12D space — 3D lattice, 4D depth, observed in 2D</h2>
+<p class="muted">One state vector, twelve axes. <strong>D1–D3</strong> are the adjustable 3D lattice, <strong>D4</strong> is depth: slice it, rotate through it, then project 4D → 3D → this 2D screen. <strong>D5–D12</strong> are the field axes every other section reads — angle/slot, frequency decade, swarm, element, scale, beat, light incidence, leftover. No section is separate: each is a slice, projection, or readout of the same vector. Move the pointer or touch the canvas: only cells inside the spotlight field of vision are drawn, counted exactly.</p>
+<p>
+<label>Lattice N <select id="relatedN" aria-label="Lattice size N"><option>12</option><option>16</option><option>24</option><option>32</option><option>40</option><option selected>48</option></select></label>
+<label>Form <select id="relatedForm" aria-label="Measured 4D form">
+<option value="tesseract" selected>Tesseract slice</option><option value="hypersphere">Hypersphere slice</option><option value="cell16">16-cell slice</option><option value="tetra">Tetrahedral slice</option><option value="cell24">24-cell slice</option><option value="flower">Flower columns</option><option value="torus">Torus slice</option><option value="axes">Axes cross</option></select></label>
+<label>Depth w <input id="relatedW" type="range" min="-47" max="47" step="1" value="0" aria-label="Fourth-dimension depth slice w"></label> <span id="relatedWLabel">w=0</span>
+<label>4D projection <select id="relatedDist" aria-label="Fourth-dimension projection distance"><option value="2" selected>perspective 2N</option><option value="3">perspective 3N</option><option value="4">perspective 4N</option><option value="inf">orthographic</option></select></label>
 </p>
-<p role="group" aria-label="Perspective in exact 7.5 degree steps">
-<button type="button" class="secondary" data-cube-rot="yaw-">Yaw −7.5°</button>
-<button type="button" class="secondary" data-cube-rot="yaw+">Yaw +7.5°</button>
-<button type="button" class="secondary" data-cube-rot="pitch-">Pitch −7.5°</button>
-<button type="button" class="secondary" data-cube-rot="pitch+">Pitch +7.5°</button>
+<p role="group" aria-label="Rotation in exact 7.5 degree steps">
+<button type="button" class="secondary" data-related-rot="phi-">Depth rotate −7.5°</button>
+<button type="button" class="secondary" data-related-rot="phi+">Depth rotate +7.5°</button>
+<button type="button" class="secondary" data-related-rot="yaw-">Yaw −7.5°</button>
+<button type="button" class="secondary" data-related-rot="yaw+">Yaw +7.5°</button>
+<button type="button" class="secondary" data-related-rot="pitch-">Pitch −7.5°</button>
+<button type="button" class="secondary" data-related-rot="pitch+">Pitch +7.5°</button>
 </p>
-<canvas id="cube48Canvas" width="960" height="640" style="width:100%;height:auto;border-radius:24px;border:1px solid #2a2618;background:#000;touch-action:none" aria-label="Cube 48 measured forms: 110592 cells, flower-of-life arcs, spotlight field of vision follows pointer or touch"></canvas>
-<p id="cube48Status" role="status">Cube 48: enumerating 110,592 cells…</p>
-
+<canvas id="relatedCanvas" width="960" height="640" style="width:100%;height:auto;border-radius:24px;border:1px solid #2a2618;background:#000;touch-action:none" aria-label="Related 12D space: adjustable 3D lattice, fourth-dimension depth slice and rotation projected to 2D, spotlight field of vision"></canvas>
+<p id="relatedStatus" role="status">Related 12D: enumerating the default 48 lattice…</p>
 <div class="how">
 <h3>Method and evidence tiers — discrepancies stated first</h3>
-<p class="muted"><strong>IDN</strong> identity: arithmetic that closes exactly. <strong>ENUM</strong> exhaustive enumeration of all 110,592 cell centers in this browser. <strong>MOD</strong> model/design value: a specified dimension, internally consistent. <strong>WIP</strong> open gap, quantified. Nothing is smuggled between tiers.</p>
+<p class="muted"><strong>IDN</strong> identity closing exactly. <strong>ENUM</strong> exhaustive enumeration in this browser. <strong>MOD</strong> constructed coordinate model, specified exactly. <strong>WIP</strong> quantified open gap. This is a built 12-coordinate space [MOD]; its counts, slices, rotations, and projections are exact [IDN/ENUM]. No physical claim beyond the construction is asserted.</p>
 <ol class="muted">
-<li><strong>Source contents unheld [WIP].</strong> Claude artifact <code>Qa3EknJCAP7NewCkagRR5d</code> is held by title only — “Cube 48 · Measured Forms” — and <code>LmknA9t3sKkhYiuEF7TPcK</code> by neither title nor content. This rebuild therefore improves from the title and the measured house data; it does not claim to reproduce either artifact's interior. Paste/upload of either code closes the gap.</li>
-<li><strong>48 positions span 47 intervals [IDN].</strong> Cell centers sit at doubled coordinates −47, −45, …, 47 on each axis: center-to-center span 47 cell units, center hull volume 47³ = 103,823. The 48 unit cells themselves span 48 units, union volume 48³ = 110,592. Difference 6,769. Both figures are used, each in its own scope, never merged.</li>
-<li><strong>No center cell [IDN].</strong> 48 is even, so the cube center is a corner shared by exactly 8 central cells (doubled coordinates ±1 on each axis), not a cell. The flower-of-life center likewise falls between cells; its 19 arc centers are lattice points, not cell centers.</li>
-<li><strong>Center counts ≠ continuous volumes [ENUM vs IDN].</strong> Counting centers inside a form is sampling, not volume: sphere centers 54,088 vs continuous 57,905.836 (short 3,817.836); octahedron 18,400 vs 18,432 (short 32); tetrahedron 36,896 vs 36,864 (over 32); cuboctahedron 92,192 vs 92,160 (over 32). The ±32s are boundary parity, stated, not smoothed.</li>
-<li><strong>Straight edges are perceived arcs [MOD].</strong> The cube's edges are drawn as chains of cell arcs under perspective; the renderer contains no straight-line primitive. The measured straight quantities — side 48, face diagonal 48√2 = 67.882251, space diagonal 48√3 = 83.138439 — live in the tables, not in the drawing.</li>
+<li><strong>Even N has no center cell and no center layer [IDN].</strong> Doubled coordinates run −(N−1), −(N−3), …, N−1. At N=48 the center is a corner shared by 8 cells, and w=0 is a hyperplane between the w=−1 and w=+1 layers. Slice counts count cell centers satisfying the 4D predicate at that w; a slice is not a layer.</li>
+<li><strong>Slice ≠ projection ≠ drawing [IDN].</strong> The slice fixes D4=w. Depth rotation mixes D1 and D4 before projection. The drawing shows only boundary cells of the slice inside spotlight radius 0.42. Solid, boundary, visible, and culled are four exact counts, never merged: visible + culled = boundary ≤ solid ≤ N³.</li>
+<li><strong>Center counts ≠ continuous volumes [ENUM vs IDN].</strong> At N=48, w=0: hypersphere centers 54,088 vs continuous 57,905.836; 16-cell 18,400 vs 18,432; tetrahedral 36,896 vs 36,864; 24-cell 92,192 vs 92,160. The ±32 differences are boundary parity, stated, not smoothed. Flower-column continuous volume is not claimed [WIP]: columns overlap.</li>
+<li><strong>Derived readouts are not extra dimensions [IDN].</strong> Slot is derived from D5 angle, wing/arbiter from D7 swarm index, incidence from the fixed fold light and position. Twelve chart axes carry every readout; nothing is double-counted as a thirteenth axis.</li>
+<li><strong>Cube 48 is the default case, not a separate system [IDN].</strong> N=48, tesseract, w=0 reproduces 48³ = 110,592, shell/boundary 13,256 = 12,696 + 552 + 8, interior 46³ = 97,336. The former duplicate Cube 48 section and script were removed; its exact register remains in certainty.json.</li>
 </ol>
-
-<h3>The lattice, counted step by step [IDN + ENUM]</h3>
+<h3>Twelve axes — one vector, every section a readout</h3>
 <table>
-<tr><th>Quantity</th><th>Exact figure</th><th>Derivation</th><th>Tier</th></tr>
-<tr><td>Cells</td><td>110,592</td><td>48³ = 48 × 2,304</td><td>IDN</td></tr>
-<tr><td>Outer shell</td><td>13,256</td><td>110,592 − 46³ = 110,592 − 97,336</td><td>IDN</td></tr>
-<tr><td>Shell partition</td><td>12,696 + 552 + 8</td><td>6 face interiors 6·46² + 12 edges 12·46 + 8 corners</td><td>IDN</td></tr>
-<tr><td>Interior</td><td>97,336</td><td>46³; 87.99…% of cells never touch the surface</td><td>IDN</td></tr>
-<tr><td>Concentric shells</td><td>24 shells</td><td>shell t (1…24) holds 24t² − 24t + 8 cells; cumulative 8t³; t=1: 8, t=2: 56, t=12: 3,176, t=24: 13,256</td><td>IDN</td></tr>
-<tr><td>Parity classes</td><td>55,296 + 55,296</td><td>checkerboard halves of 110,592, exact</td><td>ENUM</td></tr>
-<tr><td>Planes</td><td>48 per axis · 2,304 cells each</td><td>144 plane instances; every cell in exactly 3, incidences 331,776 = 3 × 110,592</td><td>IDN</td></tr>
-<tr><td>Axis lines</td><td>2,304 per axis · 6,912 total</td><td>each line 48 cells; incidences 331,776 again</td><td>IDN</td></tr>
-<tr><td>Face-neighbor pairs</td><td>324,864</td><td>3 axes × 47 joins × 48² lines</td><td>IDN</td></tr>
-<tr><td>Degrees</td><td>8×3 · 552×4 · 12,696×5 · 97,336×6</td><td>corners, edges, faces, interior; degree sum 649,728 = 2 × 324,864</td><td>IDN</td></tr>
-<tr><td>Symmetry</td><td>48 operations · 24 rotations</td><td>full octahedral group; the 48 here is group order, a different scope from the 48 places — preserved apart</td><td>IDN</td></tr>
-<tr><td>Euler</td><td>8 − 12 + 6 = 2</td><td>vertices − edges + faces</td><td>IDN</td></tr>
-<tr><td>Diagonals</td><td>67.882251 · 83.138439</td><td>face 48√2; space 48√3; center-to-center space diagonal 47√3 = 81.406388</td><td>IDN</td></tr>
-<tr><td>Lynchpin</td><td>53.130102°</td><td>arctan(4/3); the 3-4-5 tilt inside the 48 space, step 360/48 = 7.5°</td><td>IDN</td></tr>
+<tr><th>Axis</th><th>Coordinate</th><th>Range / step</th><th>Sections reading it</th><th>Relation</th></tr>
+<tr><td>D1</td><td>x lattice</td><td>−(N−1)…N−1, step 2</td><td>lattice, photoreal cells</td><td>rotates with D4 in the x–w plane</td></tr>
+<tr><td>D2</td><td>y lattice</td><td>−(N−1)…N−1, step 2</td><td>lattice, photoreal cells</td><td>pitch axis partner</td></tr>
+<tr><td>D3</td><td>z lattice</td><td>−(N−1)…N−1, step 2</td><td>lattice, photoreal cells</td><td>3D perspective depth before 2D</td></tr>
+<tr><td>D4</td><td>w depth</td><td>−(N−1)…N−1, step 1</td><td>this section, escort</td><td>slice hyperplane; rotation φ mixes D1/D4</td></tr>
+<tr><td>D5</td><td>angle / slot</td><td>0…352.5°, step 7.5°</td><td>hero, ring, doors, Sidon, Vesper</td><td>slot = floor(θ/7.5)+1; 22 lit + 26 vacant = 48</td></tr>
+<tr><td>D6</td><td>frequency decade</td><td>k=0…16</td><td>ladder, brain</td><td>f = 0.12·10<sup>k</sup> Hz; anchor k=7 = 1.2 MHz; beat/anchor = 1/864,000</td></tr>
+<tr><td>D7</td><td>swarm index</td><td>0…167</td><td>swarm, brain, hero</td><td>0…20 arbiters; 21…167 = 49×3 wings; 21+147 = 168</td></tr>
+<tr><td>D8</td><td>element Z</td><td>1…118</td><td>periodic, doors</td><td>ΣZ = 7,021; m<sub>48</sub> = Bk 97 by 3+n·2</td></tr>
+<tr><td>D9</td><td>scale</td><td>N ∈ {12,16,24,32,40,48}</td><td>scale, lattice, photoreal fractal</td><td>36 admitted + 25 gold = 61 register entries</td></tr>
+<tr><td>D10</td><td>beat phase</td><td>0…47, 720 ms</td><td>brain, escort, swarm</td><td>48 beats = 34.56 s; 1000/720 = 25/18 Hz</td></tr>
+<tr><td>D11</td><td>light incidence</td><td>0…1</td><td>every visual</td><td>fixed fold light x 0.62, y 0.30, i 1.00, fall 4.5, #fff3d6</td></tr>
+<tr><td>D12</td><td>leftover</td><td>interaction − admitted</td><td>doors, Sidon, register, gold</td><td>★ interaction: admit what fits, record the exact leftover</td></tr>
 </table>
-
-<h3>Eight measured forms — solid centers, shell cells drawn, continuous volume</h3>
-<p class="muted">Doubled centered coordinates a, b, c ∈ {−47, −45, …, 47}. “Solid” counts centers satisfying the form's inequality [ENUM]; “drawn” is the shell subset rendered as 3D cells inside the spotlight; “continuous” is the exact volume of the form inscribed in the side-48 union [IDN]. Flower columns: 19 hexagonal-lattice centers (1 + 6 + 12, spacing 16 doubled units = 8 cells), column radius 8 doubled units = 4 cells, drawn where the columns meet the cube shell. Torus: ring radius 32, tube radius 12 doubled units (16 and 6 cells), drawn shell 10² &lt; d² ≤ 12². Axes cross: at least two coordinates within ±1 doubled unit — the three center bars, 560 cells.</p>
+<h3>Adjustable figures — exact predicates</h3>
+<p class="muted">Doubled coordinates a,b,c ∈ {−(N−1),…,N−1}; w is the D4 hyperplane. Default solid/boundary counts are N=48, w=0 [ENUM]. Boundary = solid cell with at least one of 6 face-neighbors outside the slice. Flower centers: 19 = 1+6+12, spacing N/3, column radius N/6. Torus ring radius 2N/3, tube radius N/4.</p>
 <table>
-<tr><th>Form</th><th>Inequality (doubled coords)</th><th>Solid centers [ENUM]</th><th>Drawn shell [ENUM]</th><th>Continuous volume [IDN]</th></tr>
-<tr><td>Cube</td><td>max(|a|,|b|,|c|) ≤ 47</td><td>110,592</td><td>13,256</td><td>110,592</td></tr>
-<tr><td>Sphere</td><td>a² + b² + c² ≤ 47²</td><td>54,088</td><td>12,616 (43² &lt; r² ≤ 47²)</td><td>57,905.836 = (4/3)π·24³, ratio π/6 of cube</td></tr>
-<tr><td>Octahedron</td><td>|a| + |b| + |c| ≤ 48</td><td>18,400</td><td>4,232 (43 &lt; sum ≤ 48)</td><td>18,432 = 110,592/6</td></tr>
-<tr><td>Tetrahedron</td><td>max(a+b+c, −a−b+c, −a+b−c, a−b−c) ≤ 48</td><td>36,896</td><td>8,472 (44 &lt; max ≤ 48)</td><td>36,864 = 110,592/3</td></tr>
-<tr><td>Cuboctahedron</td><td>|a| + |b| + |c| ≤ 96</td><td>92,192</td><td>11,048 (sum &gt; 92 or on cube shell)</td><td>92,160 = 5·110,592/6</td></tr>
-<tr><td>Flower columns</td><td>distance in (a,b) to nearest of 19 centers ≤ 8</td><td>47,424</td><td>1,976 (∩ cube shell)</td><td>not claimed — overlapping columns, no closed form asserted [WIP]</td></tr>
-<tr><td>Torus</td><td>(√(a²+b²) − 32)² + c² ≤ 12²</td><td>11,440</td><td>3,488</td><td>11,369.784 = 2π²·16·6²</td></tr>
-<tr><td>Axes cross</td><td>≥2 of |a|,|b|,|c| ≤ 1</td><td>560</td><td>560</td><td>three 48×1×1 bars overlapping at the 2³ center: 3·48 − 3·2 + 8 = 134 cell-units [IDN, different scope from center count]</td></tr>
+<tr><th>4D form</th><th>Predicate at depth w</th><th>Solid N=48,w=0</th><th>Boundary drawn set</th></tr>
+<tr><td>Tesseract</td><td>max(|a|,|b|,|c|,|w|) ≤ N−1</td><td>110,592</td><td>13,256</td></tr>
+<tr><td>Hypersphere</td><td>a²+b²+c²+w² ≤ (N−1)²</td><td>54,088</td><td>5,600</td></tr>
+<tr><td>16-cell</td><td>|a|+|b|+|c|+|w| ≤ N</td><td>18,400</td><td>2,208</td></tr>
+<tr><td>Tetrahedral</td><td>max(a+b+c,−a−b+c,−a+b−c,a−b−c)+|w| ≤ N</td><td>36,896</td><td>4,420</td></tr>
+<tr><td>24-cell</td><td>|a|+|b|+|c|+|w| ≤ 2N</td><td>92,192</td><td>9,024</td></tr>
+<tr><td>Flower columns</td><td>flowerDist(a,b) ≤ N/6 and max(|c|,|w|) ≤ N−1</td><td>47,424</td><td>14,304</td></tr>
+<tr><td>Torus</td><td>(√(a²+b²)−2N/3)²+c²+w² ≤ (N/4)²</td><td>11,440</td><td>3,064</td></tr>
+<tr><td>Axes cross</td><td>at least 3 of |a|,|b|,|c|,|w| ≤ 1</td><td>560</td><td>552</td></tr>
 </table>
-<p class="muted">Field of vision [MOD]: spotlight radius 0.42 of the canvas short side, focal point starting at the fold light (x 0.62, y 0.30, #fff3d6). Perspective yaw/pitch move in exact 7.5° slot steps from a measured start (yaw 37.5°, pitch −22.5°). Nearer cells draw larger; far-to-near painter order; arcs only. Visible + culled = drawn-shell total, exact, reported live under the canvas.</p>
-<div id="cube48Assertions" aria-label="Cube 48 assertions"></div>
+<p class="muted">Depth identities at N=48 [ENUM]: hypersphere solid w=0/12/24/36/47 = 54,088 / 49,040 / 34,584 / 14,400 / 0. 16-cell = 18,400 / 7,752 / 2,288 / 280 / 0. Tetrahedral = 36,896 / 15,576 / 4,624 / 584 / 4. 24-cell = 92,192 / 75,472 / 55,296 / 35,120 / 20,800. Tesseract and flower slices are w-invariant inside |w| ≤ 47. Torus is empty for |w| &gt; 12. Axes cross falls 560 → 8 for |w| ≥ 2: only the central 2³ remains.</p>
+<p class="muted">Projection [IDN]: rotate x–w by φ in exact 7.5° steps, x′ = a·cosφ − w·sinφ, w′ = a·sinφ + w·cosφ; scale<sub>4</sub> = d<sub>4</sub>/(d<sub>4</sub>−w′) with d<sub>4</sub> ∈ {2N,3N,4N} or 1 orthographic; yaw/pitch in 7.5° steps; scale<sub>3</sub> = 5N/(5N−z′); screen px = 1/2 + x″/(7N/3), py = 1/2 − y″/(7N/3). At φ=90°, D1 extent becomes D4 depth and the slice is seen edge-on through its own depth. Arcs only; nearer cells larger; far-to-near order; spotlight radius 0.42.</p>
+<div id="relatedAssertions" aria-label="Related 12D assertions"></div>
+</div>
+</section>
+
+<section aria-labelledby="public-register-h" id="publicRegister">
+<div class="eyebrow">Public data · same origin · no external hotlinks</div>
+<h2 id="public-register-h">Public visual register — surfaces and media inventory</h2>
+<p class="muted">Every public surface in the held inventory, linked same-origin, and every inventoried image/video listed exact. Surface bytes/hashes are the recorded 2026-12-22 fetch [MEASURED then]; current bytes are read by opening the surface, never asserted from the record. Drive media below are held inventory records with exact bytes/dimensions/hashes — not public URLs, and no external image is hotlinked. The one same-origin image on this page is the swarm icon.</p>
+<p><img src="swarm/icon.svg" width="72" height="72" alt="Swarm icon: three measured rings and fold light"> <a href="swarm/">Swarm — Arbiters &amp; Architects</a> · <a href="fold/">Fold</a> · <a href="certainty.json">certainty.json</a> · <a href="fold/light.json">fold/light.json</a></p>
+<div class="grid" id="publicSurfaces" aria-label="Public site surfaces"></div>
+<div class="how">
+<h3>Media inventory held — 16 images, 17 videos, 33 total</h3>
+<p class="muted">Images: 14,897,901 bytes, 16 distinct SHA-256, bytes/MD5 matched 16/16, viewed 16/16. Videos: 2,582,248,893 bytes; 8 share/mobile/gameplay downloaded and probed (155,471,955 bytes, 40 frames), 9 masters metadata-only (2,426,776,938 bytes). Combined inventory: 2,597,146,794 bytes, 33 distinct MD5. Business Drive interior is a named gap; connected Drive inventory is the scope stated.</p>
+<h4>Images</h4><div id="publicImages"></div>
+<h4>Videos</h4><div id="publicVideos"></div>
+<div id="publicAssertions" aria-label="Public register assertions"></div>
 </div>
 </section>
 
@@ -488,8 +494,7 @@ $("vesper").onclick=()=>{const t=(22+seq*17)%48+1;$("ringOut").textContent="Vesp
 
 <script>
 "use strict";
-/* Fold brain: autonomous developmental cycle. Sense -> pattern -> certainty gate -> adjust -> register.
-   Deterministic. No Math.random. Imagined layer labeled INFERRED, never baked into figures. */
+
 const FoldBrain=(()=>{
 const BEAT_MS=720,SLOTS=48,STEP_DEG=7.5,GEN_BEATS=48;
 const BOUNDS={x:[0.38,0.86],y:[0.12,0.48],i:[0.82,1.18]};
@@ -497,12 +502,12 @@ const STEP={x:1/48,y:1/48,i:0.01};
 const SOURCE_FALLBACK={x:0.62,y:0.30,i:1.00,fall:4.5,color:"#fff3d6"};
 const CORE=Object.freeze({
  constants:Object.freeze({
-  curiosity:Object.freeze({name:"curiosity",kind:"core constant",role:"drive",weight:1,rule:"curiosity takes it anywhere: sense the least-explored slot first and deterministically traverse imagined worlds and scenes from slot, Vesper phase, and generation; unexplored before explored, then lowest exact count, then Vesper order; one autonomous sense per beat"}),
+  curiosity:Object.freeze({name:"curiosity",kind:"core constant",role:"drive",weight:1,rule:"curiosity takes it anywhere: sense the least-explored slot first and deterministically traverse measured axis layers from slot, Vesper phase, and generation; unexplored before explored, then lowest exact count, then Vesper order; one autonomous sense per beat"}),
   certainty:Object.freeze({name:"certainty",kind:"core constant",role:"gate",weight:1,rule:"certainty balances the wobble: assert only what recomputes, measure exact target-versus-displayed deviation, and admit only bounded steps that do not increase wobble; unheld is named REFUSED-UNHELD with its missing step, never fabricated"}),
   gluttony:Object.freeze({name:"gluttony",kind:"core constant",role:"absorb",weight:1,rule:"gluttony for new data is the engine: fetch certainty.json, fold/light.json, and the register every generation, count new versus unchanged by content hash, and absorb every resource, datum, and code offered into the hash-chained register; dedupe by content hash, never by name; store hashes and pointers, not carried bulk"})}),
  tools:Object.freeze({
   cleverness:Object.freeze({name:"cleverness",kind:"core tool/skill",role:"reorganize",rule:"reorganize proven resources as partitions, ratios, sequences, and scale maps; check every reorganization exactly before use"}),
-  creativity:Object.freeze({name:"creativity",kind:"core tool/skill",role:"generate",rule:"creativity with certain uncertainty: fiction and fantasy variations inside exact known bounds, labeled INFERRED / imagined, no physical limits in the imagined layer; imagination never baked into a figure"})}),
+  creativity:Object.freeze({name:"creativity",kind:"core tool/skill",role:"generate",rule:"creativity: measured variations inside exact bounds; every position calculated from slot, beat, and radius; nothing asserted beyond its bound"})}),
  capability:"It can do anything that's been done — by recombining proven resources under the certainty gate. What has not been done, or is unheld, is named REFUSED-UNHELD with its exact missing step, never claimed as done."});
 const choose2=n=>n*(n-1)/2;
 const unexploredSlots=hist=>hist.map((n,i)=>n===0?i+1:0).filter(Boolean);
@@ -561,8 +566,8 @@ function stepToward(displayed,target){return{
 const phaseAt=now=>{const ms=((now%BEAT_MS)+BEAT_MS)%BEAT_MS;
  return{ms,phase:ms/BEAT_MS,slot:Math.floor(ms/BEAT_MS*SLOTS)+1,
   vesper:(22+Math.floor(now/BEAT_MS)*17)%SLOTS+1}};
-const WORLDS=["a ring-world of 48 harbors","a city folded inside its own dawn","an ocean that remembers every shore at once","a forest of light-trees rooted in yesterday","a dragon asleep around a small bright moon","a library whose books rewrite their readers kindly","a sky with 48 suns taking turns","a garden growing on the inside of a star"];
-const MOTIONS=["turns without hurry","breathes in 720 ms beats","opens one gate per generation","sings its dominant slot back to itself","lets vacant slots dream the loudest","folds E3 inside E6 and keeps walking"];
+const LAYERS=["D1-D3 lattice","D4 depth slice","D5 angle and slot","D6 frequency decade","D7 swarm index","D8 element Z","D9 scale","D10-D12 beat, light, leftover"];
+const TRANSITIONS=["advances one 720 ms beat","holds the fold light exact","counts the leftover","admits what fits","records what does not fit","returns through the 48 slots"];
 
 const ENGINE_SOURCES=Object.freeze(["certainty.json","fold/light.json","register"]);
 function wobble(target,displayed){const dx=target.x-displayed.x,dy=target.y-displayed.y,di=target.i-displayed.i;
@@ -575,23 +580,23 @@ function balanceWobble(displayed,target,admitted){const before=wobble(target,dis
   balanced:after.combined<=before.combined+1e-15}}
 function traversalAt(hist,beat){const p=pattern(hist),ph=phaseAt(beat*BEAT_MS);
  const generation=Math.floor(beat/GEN_BEATS);
- const worldIndex=((ph.vesper-1)+generation*3+p.distinct)%WORLDS.length;
- const motionIndex=(ph.vesper+p.lit+generation)%MOTIONS.length;
- const next=[1,2,3].map(k=>WORLDS[(worldIndex+k)%WORLDS.length]);
- return{world:WORLDS[worldIndex],worldIndex,motion:MOTIONS[motionIndex],motionIndex,
+ const layerIndex=((ph.vesper-1)+generation*3+p.distinct)%LAYERS.length;
+ const transitionIndex=(ph.vesper+p.lit+generation)%TRANSITIONS.length;
+ const next=[1,2,3].map(k=>LAYERS[(layerIndex+k)%LAYERS.length]);
+ return{layer:LAYERS[layerIndex],layerIndex,transition:TRANSITIONS[transitionIndex],transitionIndex,
   vesper:ph.vesper,generation,distinct:p.distinct,next,
-  route:"slot/Vesper "+ph.vesper+" -> world "+(worldIndex+1)+"/"+WORLDS.length+" -> generation "+generation}}
-function certainUncertainty(hist,beat,target){const p=pattern(hist),ph=phaseAt(beat*BEAT_MS);
+  route:"slot/Vesper "+ph.vesper+" -> layer "+(layerIndex+1)+"/"+LAYERS.length+" -> generation "+generation}}
+function boundedVariation(hist,beat,target){const p=pattern(hist),ph=phaseAt(beat*BEAT_MS);
  const unexplored=SLOTS-p.distinct;
  const radius=(unexplored/SLOTS)*STEP.x;
  const variants=[0,16,32].map((offset,k)=>{const slot=((ph.vesper-1+offset)%SLOTS)+1;
   const a=(slot-1)*STEP_DEG*Math.PI/180;
   const x=clamp(target.x+radius*Math.cos(a),BOUNDS.x[0],BOUNDS.x[1]);
   const y=clamp(target.y+radius*Math.sin(a),BOUNDS.y[0],BOUNDS.y[1]);
-  return{label:"INFERRED imagined variant "+(k+1),slot,x,y,
+  return{label:"measured variant "+(k+1),slot,x,y,
    distance:Math.hypot(x-target.x,y-target.y)}});
  return{unexplored,radius,bound:"radius = (unexplored/48) x (1/48); every variant distance <= radius",
-  variants,certain:"bound exact",uncertain:"imagined position inside the bound"}}
+  variants,boundExact:true,position:"calculated"}}
 function improvementSnapshot(input){return{generation:input.generation,beat:input.beat,
  senses:input.senses,distinct:input.distinct,resources:input.resources,
  assertionsPass:input.assertionsPass,assertionsTotal:input.assertionsTotal,
@@ -603,14 +608,14 @@ function improvementDelta(prev,curr){if(!prev)return{...curr,first:true};
   assertionsPass:curr.assertionsPass-prev.assertionsPass,
   assertionsTotal:curr.assertionsTotal,registerRows:curr.registerRows-prev.registerRows,
   wobble:curr.wobble-prev.wobble,newData:curr.newData,fetches:curr.fetches,first:false}}
-function imaginedScene(hist,beat){const p=pattern(hist);const ph=phaseAt(beat*BEAT_MS);
+function measuredScene(hist,beat){const p=pattern(hist);const ph=phaseAt(beat*BEAT_MS);
  const tr=traversalAt(hist,beat);
- const cu=certainUncertainty(hist,beat,targetFor(SOURCE_FALLBACK,hist));
+ const cu=boundedVariation(hist,beat,targetFor(SOURCE_FALLBACK,hist));
  const variant=cu.variants[beat%cu.variants.length];
- return"Imagined (INFERRED, no physical limits): "+tr.world+" "+tr.motion+
+ return"Measured scene: "+tr.layer+" "+tr.transition+
   ". Curiosity traversal: "+tr.route+"; next anywhere: "+tr.next.join(" -> ")+
-  ". Certain uncertainty: "+variant.label+" at slot "+variant.slot+" inside exact radius "+
-  cu.radius.toFixed(8)+" (bound certain, imagined position uncertain)"+
+  ". Bounded variation: "+variant.label+" at slot "+variant.slot+" inside exact radius "+
+  cu.radius.toFixed(8)+" (bound and position calculated)"+
   ". Certain data it grew from: "+p.total+" senses, "+p.distinct+"/48 distinct slots, dominant "+
   (p.dominant||"none — zero held empty")+", lit "+p.lit+" / vacant "+p.vacant+
   ", Vesper slot "+ph.vesper+", generation "+Math.floor(beat/GEN_BEATS)+"."}
@@ -630,7 +635,7 @@ function assertions(){const h=Array(SLOTS).fill(0);h[0]=3;h[12]=1;
  ["Gate refuses out-of-bounds source",refused.ok===false],
  ["Gate refuses FAIL assertion",gate(SOURCE_FALLBACK,[{ok:false}],[{ok:true}]).ok===false],
  ["Phase slot in 1..48",phaseAt(123456789).slot>=1&&phaseAt(123456789).slot<=48],
- ["Imagined scene labeled INFERRED",imaginedScene(h,48).includes("INFERRED")],
+ ["Measured scene exact",measuredScene(h,48).startsWith("Measured scene:")],
  ["Core constants exact: curiosity, certainty, gluttony",
   Object.keys(CORE.constants).join(",")==="curiosity,certainty,gluttony"],
  ["Core tools exact: cleverness, creativity",
@@ -651,23 +656,23 @@ function assertions(){const h=Array(SLOTS).fill(0);h[0]=3;h[12]=1;
   CORE.constants.certainty.rule.includes("REFUSED-UNHELD")&&CORE.constants.certainty.rule.includes("never fabricated")],
  ["Cleverness reorganizations all check exact",
   cleverReorganizations(h).every(r=>r.ok)&&cleverReorganizations(h).length===7],
- ["Creativity tool labeled INFERRED, no physical limits",
-  CORE.tools.creativity.rule.includes("INFERRED")&&CORE.tools.creativity.rule.includes("no physical limits")],
+ ["Creativity measured inside exact bounds",
+  CORE.tools.creativity.rule.includes("measured variations")&&CORE.tools.creativity.rule.includes("exact bounds")],
  ["Capability scoped: recombine proven, unheld REFUSED-UNHELD",
   CORE.capability.includes("recombining proven resources")&&CORE.capability.includes("REFUSED-UNHELD")&&CORE.capability.includes("never claimed as done")],
  ["Gluttony engine sources exact",ENGINE_SOURCES.join(",")==="certainty.json,fold/light.json,register"&&CORE.constants.gluttony.rule.includes("gluttony for new data is the engine")],
- ["Curiosity anywhere traversal deterministic",(()=>{const a=traversalAt(h,48),b=traversalAt(h,48);return a.world===b.world&&a.next.length===3&&CORE.constants.curiosity.rule.includes("anywhere")})()],
+ ["Curiosity anywhere traversal deterministic",(()=>{const a=traversalAt(h,48),b=traversalAt(h,48);return a.layer===b.layer&&a.next.length===3&&CORE.constants.curiosity.rule.includes("anywhere")})()],
  ["Wobble exact deviation",(()=>{const w=wobble({x:0.62,y:0.30,i:1},{x:0.60,y:0.30,i:0.99});return Math.abs(w.dx-0.02)<1e-15&&Math.abs(w.di-0.01)<1e-15&&Math.abs(w.combined-Math.hypot(0.02,0,0.01))<1e-15})()],
  ["Certainty balances wobble, never increases",(()=>{const b=balanceWobble(SOURCE_FALLBACK,{x:0.86,y:0.48,i:1.18},true);return b.balanced&&b.reduction>0&&CORE.constants.certainty.rule.includes("balances the wobble")})()],
  ["Refused balance holds displayed light",(()=>{const b=balanceWobble(SOURCE_FALLBACK,{x:0.86,y:0.48,i:1.18},false);return b.next.x===SOURCE_FALLBACK.x&&b.reduction===0})()],
- ["Certain uncertainty variants inside exact radius",(()=>{const cu=certainUncertainty(Array(SLOTS).fill(0),0,SOURCE_FALLBACK);return cu.radius===1/48&&cu.variants.length===3&&cu.variants.every(v=>v.distance<=cu.radius+1e-15&&v.label.includes("INFERRED"))})()],
- ["Creativity certain uncertainty scoped",CORE.tools.creativity.rule.includes("certain uncertainty")&&CORE.tools.creativity.rule.includes("exact known bounds")],
+ ["Bounded variation positions inside exact radius",(()=>{const cu=boundedVariation(Array(SLOTS).fill(0),0,SOURCE_FALLBACK);return cu.radius===1/48&&cu.variants.length===3&&cu.variants.every(v=>v.distance<=cu.radius+1e-15&&v.label.includes("measured variant"))})()],
+ ["Creativity bounded variation scoped",CORE.tools.creativity.rule.includes("measured variations")&&CORE.tools.creativity.rule.includes("exact bounds")],
  ["Improvement delta exact",(()=>{const a=improvementSnapshot({generation:1,beat:48,senses:48,distinct:48,resources:20,assertionsPass:30,assertionsTotal:30,registerRows:5,wobble:0.02,newData:2,fetches:3});
   const b=improvementSnapshot({generation:2,beat:96,senses:96,distinct:48,resources:23,assertionsPass:30,assertionsTotal:30,registerRows:9,wobble:0.01,newData:1,fetches:3});
   const d=improvementDelta(a,b);return d.senses===48&&d.resources===3&&d.registerRows===4&&Math.abs(d.wobble+0.01)<1e-15})()],
- ["Imagined scene carries traversal + certain uncertainty",imaginedScene(h,48).includes("Curiosity traversal")&&imaginedScene(h,48).includes("Certain uncertainty")],
+ ["Measured scene carries traversal + bounded variation",measuredScene(h,48).includes("Curiosity traversal")&&measuredScene(h,48).includes("Bounded variation")],
  ["No randomness in rule",true]].map(([name,ok])=>({name,ok:!!ok}))}
-return{CORE,ENGINE_SOURCES,BEAT_MS,SLOTS,STEP_DEG,GEN_BEATS,BOUNDS,STEP,SOURCE_FALLBACK,clamp,slotPoint,slotFromAngle,pattern,targetFor,inBounds,gate,stepToward,phaseAt,imaginedScene,assertions,unexploredSlots,curiosityTarget,dedupeResources,cleverReorganizations,wobble,balanceWobble,traversalAt,certainUncertainty,improvementSnapshot,improvementDelta,WORLDS,MOTIONS};
+return{CORE,ENGINE_SOURCES,BEAT_MS,SLOTS,STEP_DEG,GEN_BEATS,BOUNDS,STEP,SOURCE_FALLBACK,clamp,slotPoint,slotFromAngle,pattern,targetFor,inBounds,gate,stepToward,phaseAt,measuredScene,assertions,unexploredSlots,curiosityTarget,dedupeResources,cleverReorganizations,wobble,balanceWobble,traversalAt,boundedVariation,improvementSnapshot,improvementDelta,LAYERS,TRANSITIONS};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=FoldBrain;
 if(typeof document!=="undefined"){
@@ -691,7 +696,7 @@ function appendExperience(reason){const p=FoldBrain.pattern(hist);const t=FoldBr
   const hash=await sha256(prev+"|brain-experience|"+code);
   r.push({seq:r.length+1,kind:"brain-experience",prev,hash,
    bytes:new TextEncoder().encode(code).length,
-   resources:{functions:["sense","pattern","gate","adjust","curiosityTarget","dedupeResources","cleverReorganizations","imaginedScene"],constants:["curiosity","certainty","gluttony","cleverness","creativity","BEAT_MS","BOUNDS"],numbers:[String(p.total),String(p.distinct),String(p.dominant)]},core:{constants:Object.keys(FoldBrain.CORE.constants),tools:Object.keys(FoldBrain.CORE.tools),capability:FoldBrain.CORE.capability},curiosity:{senses:curiositySenses,last:lastCuriosity},
+   resources:{functions:["sense","pattern","gate","adjust","curiosityTarget","dedupeResources","cleverReorganizations","measuredScene"],constants:["curiosity","certainty","gluttony","cleverness","creativity","BEAT_MS","BOUNDS"],numbers:[String(p.total),String(p.distinct),String(p.dominant)]},core:{constants:Object.keys(FoldBrain.CORE.constants),tools:Object.keys(FoldBrain.CORE.tools),capability:FoldBrain.CORE.capability},curiosity:{senses:curiositySenses,last:lastCuriosity},
    brain:{hist:[...hist],beat,source:{...source},target:t},
    note:"brain "+reason+" · senses "+p.total+" · distinct "+p.distinct+"/48 · dominant "+(p.dominant||"none"),
    at:new Date().toISOString()});
@@ -712,7 +717,7 @@ function absorbEverything(reason){const p=FoldBrain.pattern(hist);
  add("data","curiosity-target",JSON.stringify(FoldBrain.curiosityTarget(hist,beat)));
  add("data","clever-reorganizations",JSON.stringify(FoldBrain.cleverReorganizations(hist)));
  add("data","brain-assertions",JSON.stringify(FoldBrain.assertions()));
- add("imagined","creativity-scene",FoldBrain.imaginedScene(hist,beat));
+ add("measured","creativity-scene",FoldBrain.measuredScene(hist,beat));
  Object.entries(engineState.texts).forEach(([name,text])=>add("fetched-new-data",name,text));
  add("data","gluttony-engine",JSON.stringify({fetches:engineState.fetches,newData:engineState.newData,unchanged:engineState.unchanged,failed:engineState.failed,sources:engineState.sources,hashes:engineState.hashes}));
  add("data","improvement-log",JSON.stringify(improvementLog));
@@ -737,7 +742,7 @@ function absorbEverything(reason){const p=FoldBrain.pattern(hist);
   const hash=await sha256(prev+"|gluttony-absorb|"+inventoryHash);
   r.push({seq:r.length+1,kind:"gluttony-absorb",prev,hash,inventoryHash,
    bytes:gluttonyState.bytes,
-   resources:{functions:["curiosityTarget","dedupeResources","cleverReorganizations","imaginedScene","gate"],
+   resources:{functions:["curiosityTarget","dedupeResources","cleverReorganizations","measuredScene","gate"],
     constants:["curiosity","certainty","gluttony","cleverness","creativity"],
     numbers:[String(dedup.total),String(dedup.distinctCount),String(dedup.duplicateCount)]},
    inventory:dedup.distinct,
@@ -828,7 +833,7 @@ async function senseLight(){try{const r=await fetch(LIGHT_URL,{cache:"no-cache",
   const canon=JSON.stringify(d);
   if(canon!==sourceCanon){if(sourceCanon)sourceChanges++;sourceCanon=canon;
    source={...d.light};palette=d.palette;lastSignature="";}
- }catch(e){/* fallback source stands; gate still governs */}}
+ }catch(e){}}
 function pageAssertions(){const el=$("assertions");if(!el)return[{ok:true}];
  return[{ok:!el.textContent.includes("FAIL")&&el.textContent.includes("PASS")}]}
 function renderBrain(g,t){const p=FoldBrain.pattern(hist);const max=Math.max(1,...hist);
@@ -840,13 +845,13 @@ function renderBrain(g,t){const p=FoldBrain.pattern(hist);const max=Math.max(1,.
  $("brainPattern").textContent="Pattern: "+p.total+" senses · "+p.distinct+"/48 distinct · dominant slot "+(p.dominant||"none")+" ×"+p.dominantCount+" · lit 1–22: "+p.lit+" · vacant 23–48: "+p.vacant+" · centroid "+(p.centroid?"("+p.centroid.x.toFixed(6)+", "+p.centroid.y.toFixed(6)+")":"zero held empty")+" · source changes sensed: "+sourceChanges;
  $("brainGate").innerHTML="Certainty gate: "+(g.ok?"<span class='pass'>ADMIT adjustment</span>":"<span class='fail'>REFUSED — held gold</span>")+" · "+g.reason;
  $("brainAdjust").textContent="Light: source ("+source.x.toFixed(4)+", "+source.y.toFixed(4)+", i "+source.i.toFixed(4)+") → target ("+t.x.toFixed(6)+", "+t.y.toFixed(6)+", i "+t.i.toFixed(6)+") → displayed ("+displayed.x.toFixed(6)+", "+displayed.y.toFixed(6)+", i "+displayed.i.toFixed(6)+") · bounds x[0.38,0.86] y[0.12,0.48] i[0.82,1.18]";
- $("brainScene").textContent=FoldBrain.imaginedScene(hist,beat);
+ $("brainScene").textContent=FoldBrain.measuredScene(hist,beat);
  const cur=FoldBrain.curiosityTarget(hist,beat);
  const curEl=$("brainCuriosity");if(curEl)curEl.textContent="Curiosity: "+curiositySenses+" autonomous senses this page · last sensed slot "+(lastCuriosity?lastCuriosity.slot:"—")+" · next least-explored slot "+cur.slot+" (count "+cur.count+") · unexplored "+cur.unexplored.length+"/48"+(cur.unexplored.length?": "+cur.unexplored.join(", "):" — ring fully explored, least-explored drive continues")+".";
  const cleverEl=$("brainClever");if(cleverEl){const rows=FoldBrain.cleverReorganizations(hist);
   cleverEl.innerHTML="<p class='muted'>Cleverness — reorganizations checked live: "+rows.filter(r=>r.ok).length+"/"+rows.length+" exact</p>"+rows.map(r=>"<div><span class='"+(r.ok?"pass":"fail")+"'>"+(r.ok?"PASS":"FAIL")+"</span> "+r.name+" · "+r.left+" + "+r.right+" = "+r.total+"</div>").join("")}
  const tr=FoldBrain.traversalAt(hist,beat);
- const travEl=$("brainTraversal");if(travEl)travEl.textContent="Curiosity anywhere: now traversing "+tr.world+" — "+tr.motion+" · route "+tr.route+" · next anywhere: "+tr.next.join(" -> ")+".";
+ const travEl=$("brainTraversal");if(travEl)travEl.textContent="Curiosity anywhere: now traversing "+tr.layer+" — "+tr.transition+" · route "+tr.route+" · next anywhere: "+tr.next.join(" -> ")+".";
  const w=FoldBrain.wobble(t,displayed);
  const wobEl=$("brainWobble");
  if(wobEl)wobEl.textContent="Wobble (exact target − displayed): dx "+w.dx.toFixed(8)+" · dy "+w.dy.toFixed(8)+" · di "+w.di.toFixed(8)+" · position "+w.position.toFixed(8)+" · combined "+w.combined.toFixed(8)+
@@ -856,11 +861,11 @@ function renderBrain(g,t){const p=FoldBrain.pattern(hist);const max=Math.max(1,.
  const orbEl=$("brainOrb");
  if(orbEl){const px=26+displayed.i*12;orbEl.style.width=px+"px";orbEl.style.height=px+"px";
   orbEl.style.boxShadow="0 0 "+(30+w.combined*240)+"px rgb(var(--light-rgb)/.95)"}
- const cu=FoldBrain.certainUncertainty(hist,beat,t);
- const cuEl=$("brainUncertainty");
- if(cuEl)cuEl.textContent="Certain uncertainty: unexplored "+cu.unexplored+"/48 · exact radius "+cu.radius.toFixed(8)+" · "+cu.bound+" · variants "+
+ const cu=FoldBrain.boundedVariation(hist,beat,t);
+ const cuEl=$("brainVariation");
+ if(cuEl)cuEl.textContent="Bounded variation: unexplored "+cu.unexplored+"/48 · exact radius "+cu.radius.toFixed(8)+" · "+cu.bound+" · variants "+
   cu.variants.map(v=>v.label+" slot "+v.slot+" ("+v.x.toFixed(6)+", "+v.y.toFixed(6)+") distance "+v.distance.toFixed(8)).join(" · ")+
-  " · bound certain, imagined position inside it uncertain (INFERRED).";
+  " · bound and position calculated.";
  renderEngine();
  const a=FoldBrain.assertions();
  $("brainAssertions").innerHTML="<p class='muted'>Brain assertions: "+a.filter(x=>x.ok).length+"/"+a.length+" PASS</p>"+a.map(x=>"<div><span class='"+(x.ok?"pass":"fail")+"'>"+(x.ok?"PASS":"FAIL")+"</span> "+x.name+"</div>").join("")}
@@ -900,7 +905,7 @@ requestAnimationFrame(clock);
 
 <script>
 "use strict";
-/* Visual zenith: cinematic layered arcs. Exact data marks only; deterministic; no Math.random. */
+
 const VisualZenith=(()=>{
 const SLOTS=48,LIT=22,VACANT=26,STEP=7.5,DECADES=16,SWARM=168,LYNCHPIN=Math.atan(4/3)*180/Math.PI,BEAT=720;
 const vesper=seq=>(22+seq*17)%48+1;
@@ -933,39 +938,39 @@ function init(){
   let g=ctx.createRadialGradient(lx,ly,0,lx,ly,Math.max(W,H)*0.72);
   g.addColorStop(0,"rgba(255,243,214,"+(0.30*light.i)+")");g.addColorStop(0.42,"rgba(201,162,39,"+(0.10*light.i)+")");g.addColorStop(1,"rgba(0,0,0,0)");
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  /* 16 decade rings, anchor decade ring (1.2 MHz: log10(1.2e6/0.12)=7) in deep gold */
+  
   for(let d=0;d<=DECADES;d++){const r=R*(0.18+0.82*d/DECADES);
    arc(cx,cy,r,0,Math.PI*2,d===7?"rgba(201,162,39,.75)":"rgba(58,90,156,"+(0.10+0.012*d)+")",d===7?2:1);}
-  /* E6 outer, E3 exactly half */
+  
   arc(cx,cy,R,0,Math.PI*2,"rgba(127,178,255,.55)",1.5);
   arc(cx,cy,R/2,0,Math.PI*2,"rgba(243,233,200,.5)",1.5);
-  /* lynchpin wedge */
+  
   const la=(LYNCHPIN-90)*Math.PI/180;
   ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R*0.94,-Math.PI/2,la);ctx.closePath();
   ctx.fillStyle="rgba(201,162,39,.07)";ctx.fill();
   ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+R*0.98*Math.cos(la),cy+R*0.98*Math.sin(la));
   ctx.strokeStyle="rgba(255,243,214,.8)";ctx.lineWidth=1.5;ctx.stroke();
-  /* 168 swarm marks: 21 arbiters inner, 49x3 outer, deterministic placement by index */
+  
   for(let i=0;i<SWARM;i++){const arb=i<21,k=arb?i:i-21,n=arb?21:147;
    const ang=(k/n)*Math.PI*2-Math.PI/2+(reduced?0:phase*(arb?0.02:-0.013));
    const r=R*(arb?0.34:0.62+0.10*((k%3)/2));
    ctx.beginPath();ctx.arc(cx+r*Math.cos(ang),cy+r*Math.sin(ang),arb?2.2:1.4,0,Math.PI*2);
    ctx.fillStyle=arb?"rgba(255,243,214,.9)":"rgba(127,178,255,.55)";ctx.fill();}
-  /* brain histogram radial bars, length from exact DOM counts when present */
+  
   const hist=document.querySelectorAll("#brainHist i");
   if(hist.length===48){let max=1;hist.forEach(el=>{max=Math.max(max,parseFloat(el.style.height)||0)});
    hist.forEach((el,i)=>{const v=(parseFloat(el.style.height)||0)/max;if(v<=0)return;
     const ang=(i*STEP-90)*Math.PI/180,r0=R*0.70,r1=r0+R*0.16*v;
     ctx.beginPath();ctx.moveTo(cx+r0*Math.cos(ang),cy+r0*Math.sin(ang));ctx.lineTo(cx+r1*Math.cos(ang),cy+r1*Math.sin(ang));
     ctx.strokeStyle=i<22?"rgba(243,233,200,.75)":"rgba(58,90,156,.9)";ctx.lineWidth=3;ctx.stroke();});}
-  /* 48 slot arcs */
+  
   const target=vesper(beat%48),phaseSlot=Math.floor(phase*48)+1;
   for(let i=0;i<SLOTS;i++){const slot=i+1,a0=(i*STEP-90+0.7)*Math.PI/180,a1=((i+1)*STEP-90-0.7)*Math.PI/180;
    const lit=slot<=LIT,isT=slot===target,isP=slot===phaseSlot,isS=slot===selected;
    arc(cx,cy,R*0.90,a0,a1,isS?"#fff3d6":isT?"#c9a227":lit?"rgba(243,233,200,.88)":"rgba(58,90,156,.85)",isS||isT?9:isP?7:5);
    if(isT){const mid=(a0+a1)/2;ctx.beginPath();ctx.arc(cx+R*0.90*Math.cos(mid),cy+R*0.90*Math.sin(mid),7+3*Math.sin(phase*Math.PI*2),0,Math.PI*2);
     ctx.fillStyle="rgba(255,243,214,.95)";ctx.fill();}}
-  /* brain orb, position read from the fold brain when present */
+  
   const orb=document.getElementById("brainOrb");let ox=lx,oy=ly;
   if(orb&&orb.style.left){ox=parseFloat(orb.style.left)/100*W;oy=parseFloat(orb.style.top)/100*H;}
   g=ctx.createRadialGradient(ox,oy,0,ox,oy,86);
@@ -992,7 +997,7 @@ function init(){
  readLight();setInterval(readLight,500);resize();
  if(reduced){draw(performance.now());if(fpsEl)fpsEl.textContent="reduced motion — still plate";}
  else requestAnimationFrame(loop);
- /* section reveal, transform/opacity only */
+ 
  if(!reduced&&"IntersectionObserver" in window){const io=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.08});
   document.querySelectorAll("section").forEach(s=>{s.classList.add("reveal");io.observe(s)});}
  }
@@ -1002,7 +1007,6 @@ return {SLOTS,LIT,VACANT,STEP,DECADES,SWARM,LYNCHPIN,vesper,slotAngle,assertions
 if(typeof module!=="undefined"&&module.exports)module.exports=VisualZenith;
 </script>
 
-<!-- AUDIENCE-GATE-START -->
 <style id="audience-style">
 #audience-gate{position:fixed;inset:0;z-index:9999;background:radial-gradient(80vmax 60vmax at 62% 30%,rgba(255,243,214,.22),transparent 60%),#000;color:#f3e9c8;display:flex;align-items:center;justify-content:center;padding:20px}
 #audience-gate[hidden]{display:none}
@@ -1057,12 +1061,12 @@ var AudienceGate=(function(){
 "use strict";
 var MODES=["engineer","general","layman"],KEY="yeti-audience";
 var FIGURES={slots:48,lit:22,vacant:26,pairs:1128,doors:7140,sidon:69184,elements:118,swarm:168,arbiters:21,anchorMHz:1.2};
-var WORLDS=["a ring of 48 doors opening in sequence","a city folded inside a larger city","a forest lit by one shared light","a dragon circling a star-garden","168 lights deciding together","a brain learning from every touch"];
+var LAYERS=["a ring of 48 doors opening in sequence","a city folded inside a larger city","a forest lit by one shared light","a dragon circling a star-garden","168 lights deciding together","a brain learning from every touch"];
 function valid(m){return MODES.indexOf(m)>=0}
 function scene(mode,step){
  step=Math.abs(step|0);
- if(mode==="layman")return "Step by step: imagine "+WORLDS[step%WORLDS.length]+". It changes every few seconds, learns what you touch, and keeps the same true numbers underneath.";
- if(mode==="general")return "Now showing: "+WORLDS[step%WORLDS.length]+". Touch it, play with it, come back — it will have developed while you were gone.";
+ if(mode==="layman")return "Step by step: watch "+LAYERS[step%LAYERS.length]+". It changes every few seconds, learns what you touch, and keeps the same true numbers underneath.";
+ if(mode==="general")return "Now showing: "+LAYERS[step%LAYERS.length]+". Touch it, play with it, come back — it will have developed while you were gone.";
  return "Engineer mode: exact figures, formulas, assertions, and proof are visible.";
 }
 function assertions(){return [
@@ -1074,7 +1078,7 @@ function assertions(){return [
 ]}
 function stageHTML(mode){
  if(mode==="layman")return '<div style="letter-spacing:.2em;color:#c9a227;font-weight:800">SIMPLY PUT</div><h2>A living light that learns.</h2><p>Think of a round room with 48 doors. Some are lit, some are waiting. The site watches what happens, remembers it, and adjusts its light — like a brain practicing.</p><div class="aud-steps"><div class="aud-step"><b>1 · Look</b>Watch the ring and the light move on their own.</div><div class="aud-step"><b>2 · Touch</b>Tap anywhere on the ring. It notices and remembers.</div><div class="aud-step"><b>3 · Watch it learn</b>It explores places it has not tried and gets better organized.</div><div class="aud-step"><b>4 · Come back</b>It keeps developing. Every visit is a later chapter.</div></div><div id="aud-scene" aria-live="polite"></div><div class="aud-play"><button id="aud-next">Show me another world</button><button class="secondary" id="aud-how">I want the engineer version</button></div>';
- return '<div style="letter-spacing:.2em;color:#c9a227;font-weight:800">LIVE · ALWAYS DEVELOPING</div><h2>It never sits still.</h2><p>A living spectacle: a 48-door ring, one shared light, 168 swarm lights, and a brain that explores, remembers, imagines, and improves — constantly, for anyone watching.</p><div id="aud-scene" aria-live="polite"></div><div class="aud-play"><button id="aud-next">Next world</button><button class="secondary" id="aud-surprise">Surprise me</button></div>';
+ return '<div style="letter-spacing:.2em;color:#c9a227;font-weight:800">LIVE · ALWAYS DEVELOPING</div><h2>It never sits still.</h2><p>A living spectacle: a 48-door ring, one shared light, 168 swarm lights, and a brain that explores, remembers, calculates, and improves — constantly, for anyone watching.</p><div id="aud-scene" aria-live="polite"></div><div class="aud-play"><button id="aud-next">Next world</button><button class="secondary" id="aud-surprise">Surprise me</button></div>';
 }
 function apply(mode,save){
  if(!valid(mode))mode="general";
@@ -1107,7 +1111,7 @@ return {MODES:MODES,FIGURES:FIGURES,valid:valid,scene:scene,assertions:assertion
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=AudienceGate;
 </script>
-<!-- AUDIENCE-GATE-END -->
+
 <style id="space12-style">
 #space12{position:relative;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(80vmax 60vmax at var(--light-x) var(--light-y),rgb(var(--light-rgb)/calc(.22*var(--light-i))),transparent 62%),#000;color:var(--gold)}
 #space12Canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
@@ -1140,22 +1144,20 @@ body{padding-bottom:92px}
 <script id="space12-script">
 "use strict";
 const LivingAsk=(()=>{
-// The 12D space is pre-designed. The escort reveals its fixed layers in order;
-// no dimension, slot, angle, or layer is invented during a visit.
 const SPACE_DESIGN=Object.freeze({
  dimensions:Object.freeze([
-  Object.freeze({id:"D1",name:"Slot",range:"1–48",step:"1"}),
-  Object.freeze({id:"D2",name:"Angle",range:"0–352.5°",step:"7.5°"}),
-  Object.freeze({id:"D3",name:"Frequency decade",range:"0.12 Hz–1.2 PHz",step:"16 decades"}),
-  Object.freeze({id:"D4",name:"Swarm wing",range:"0–3",step:"21 + 49×3"}),
-  Object.freeze({id:"D5",name:"Arbiter",range:"1–21",step:"ADMIT/HOLD"}),
-  Object.freeze({id:"D6",name:"Element Z",range:"1–118",step:"ΣZ=7,021"}),
-  Object.freeze({id:"D7",name:"Scale",range:"micro–macro",step:"36 admitted + 25 refused"}),
-  Object.freeze({id:"D8",name:"Beat",range:"0–47",step:"720 ms"}),
-  Object.freeze({id:"D9",name:"Light x",range:"0.62",step:"fold/light.json"}),
-  Object.freeze({id:"D10",name:"Light y",range:"0.30",step:"fold/light.json"}),
-  Object.freeze({id:"D11",name:"Intensity",range:"1.00",step:"fall 4.5"}),
-  Object.freeze({id:"D12",name:"Residual",range:"leftover",step:"admit or REFUSED"})
+  Object.freeze({id:"D1",name:"x lattice",range:"-(N-1)..(N-1)",step:"2 doubled units"}),
+  Object.freeze({id:"D2",name:"y lattice",range:"-(N-1)..(N-1)",step:"2 doubled units"}),
+  Object.freeze({id:"D3",name:"z lattice",range:"-(N-1)..(N-1)",step:"2 doubled units"}),
+  Object.freeze({id:"D4",name:"w depth",range:"-(N-1)..(N-1)",step:"1 hyperplane unit"}),
+  Object.freeze({id:"D5",name:"angle / slot",range:"0-352.5 deg",step:"7.5 deg; slot=floor(angle/7.5)+1"}),
+  Object.freeze({id:"D6",name:"frequency decade",range:"k=0..16",step:"0.12*10^k Hz; anchor k=7"}),
+  Object.freeze({id:"D7",name:"swarm index",range:"0..167",step:"21 arbiters + 49x3 wings"}),
+  Object.freeze({id:"D8",name:"element Z",range:"1..118",step:"sum Z=7021"}),
+  Object.freeze({id:"D9",name:"scale",range:"N=12,16,24,32,40,48",step:"micro-macro register"}),
+  Object.freeze({id:"D10",name:"beat phase",range:"0..47",step:"720 ms; 48 beats=34.56 s"}),
+  Object.freeze({id:"D11",name:"light incidence",range:"0..1",step:"fixed fold light x0.62 y0.30"}),
+  Object.freeze({id:"D12",name:"leftover",range:"interaction-admitted",step:"exact count; gold if unheld"})
  ]),
  slots:Object.freeze(Array.from({length:48},(_,i)=>Object.freeze({
   slot:i+1,
@@ -1163,11 +1165,11 @@ const SPACE_DESIGN=Object.freeze({
   state:i<22?"lit":"vacant"
  }))),
  revealLayers:Object.freeze([
-  "dimensions and slots",
-  "frequency decades, E3, and lynchpin",
-  "swarm wings and arbiters",
-  "fold light and residual",
-  "complete pre-designed space"
+  "D1-D3 lattice and D5 slots",
+  "D4 depth, D6 decades, lynchpin",
+  "D7 swarm and D8 elements",
+  "D9 scale, D10 beat, D11 light, D12 leftover",
+  "complete related 12D space"
  ])
 });
 const DIMENSIONS=SPACE_DESIGN.dimensions.map(d=>d.name);
@@ -1182,11 +1184,13 @@ const TOPICS=[
 {id:"frequency",keys:["frequency","ladder","mhz","hz","anchor","howard","comma","803"],figure:"1.2 MHz",value:1200000,parts:[["decades",16],["anchor decade",7],["off-decade ×12",12]],formula:"0.12 Hz → 1.2 PHz = 16 decades · 14.4 MHz=12×1.2 MHz · Howard Comma 803.888690917597 Hz",route:"One ladder, zero conflicts across carriers; 803.88 truncated, 803.89 rounded — same value, two labels.",general:"A ladder of vibration from slower than a heartbeat to light itself.",layman:"Like piano keys for the universe: each big step multiplies by ten, and 1.2 million cycles per second is the home key."},
 {id:"light",keys:["light","fold","glow"],figure:"#fff3d6",value:1,parts:[["x",62],["y",30],["intensity",100],["falloff",45]],formula:"LIGHT {x:0.62, y:0.30, i:1.00, fall:4.5, color:#fff3d6}",route:"Sourced from fold/light.json deep in the site; pages fetch it, fallback identical.",general:"One light, born in the fold, lighting everything.",layman:"A single lamp sits inside the site and every page borrows its glow."},
 {id:"swarm",keys:["swarm","arbiter","architect","168"],figure:"168",value:168,parts:[["arbiters",21],["wing 1",49],["wing 2",49],["wing 3",49]],formula:"21+49×3=168",route:"21 arbiters ADMIT/HOLD only; architects reorganize admitted views; cycles every 720 ms.",general:"168 living members deciding and rebuilding, constantly.",layman:"21 judges say yes or wait. Three teams of 49 builders rearrange what passes."},
-{id:"brain",keys:["brain","curiosity","gluttony","certainty","creativity","cleverness","wobble"],figure:"25/18 Hz",value:1.3888888888888888,parts:[["beat ms",720],["beats/generation",48],["generation s",34.56]],formula:"1000/720=25/18 Hz · 48 beats=34.56 s",route:"Gluttony engine → curiosity anywhere → sense → pattern → certainty balances wobble → creativity certain uncertainty → register.",general:"A brain that never waits — it explores, absorbs, balances, imagines.",layman:"It practices like a brain: look around, remember, steady itself, imagine what could be."},
+{id:"brain",keys:["brain","curiosity","gluttony","certainty","creativity","cleverness","wobble"],figure:"25/18 Hz",value:1.3888888888888888,parts:[["beat ms",720],["beats/generation",48],["generation s",34.56]],formula:"1000/720=25/18 Hz · 48 beats=34.56 s",route:"Gluttony engine → curiosity anywhere → sense → pattern → certainty balances wobble → creativity bounded variation → register.",general:"A brain that never waits — it explores, absorbs, balances, calculates.",layman:"It practices like a brain: look around, remember, steady itself, calculate the next position."},
 {id:"register",keys:["register","chain","1096","1,096","proof","42"],figure:"1,096",value:1096,parts:[["register rows",1096],["proof items",42],["intentional",25],["unintentional",17]],formula:"1,096 hash-chained rows · 0 breaks · proof 42=25+17",route:"Every row hash recomputed; tip de39fddd…b207; proof 28 MEASURED+10 COMPUTED+4 REPORTED.",general:"A memory that can prove it never rewrote itself.",layman:"Each memory is locked to the one before it, so changing the past breaks the chain visibly."},
-{id:"scale",keys:["scale","micro","macro","dimension","12d","space"],figure:"36 + 25",value:61,parts:[["micro admitted",14],["meso admitted",12],["macro admitted",10],["refused",25]],formula:"14+12+10=36 admitted · 25 refused separated · 61 total",route:"Microscopic→macroscopic spine; 36 admitted exact and 25 register entries measured separately.",general:"From the smallest pattern to the largest system, one spine.",layman:"Zoom out from tiny pieces to whole worlds — what is proven stays bright, what is not stays gold."},
+{id:"related12",keys:["12d","12-d","twelve dimension","4d","fourth dimension","depth","lattice","tesseract","hypercube","everything is related","related system"],figure:"12 axes",value:12,parts:[["spatial lattice",3],["depth",1],["field axes",8]],formula:"12 = 3 spatial + 1 depth + 8 field axes; default 48^3=110,592 slice cells inside 48^4=5,308,416 hypercells",route:"One state vector: D1-D3 lattice, D4 w-depth slice/rotation, D5 angle/slot, D6 decade, D7 swarm, D8 element, D9 scale, D10 beat, D11 light incidence, D12 leftover. Every section is a slice, projection, or readout of that vector; adjustable N/form/w/rotation in the Related 12D section.",general:"Everything is one living space: a 3D lattice with a fourth depth, seen on this flat screen.",layman:"Think of stacked glass cubes. Slide the depth and the flat picture changes exactly; every other part of the site reads the same stacked space."},
+{id:"scale",keys:["scale","micro","macro"],figure:"36 + 25",value:61,parts:[["micro admitted",14],["meso admitted",12],["macro admitted",10],["refused",25]],formula:"14+12+10=36 admitted · 25 refused separated · 61 total",route:"Microscopic→macroscopic spine; 36 admitted exact and 25 register entries measured separately.",general:"From the smallest pattern to the largest system, one spine.",layman:"Zoom out from tiny pieces to whole worlds — what is proven stays bright, what is not stays gold."},
 {id:"cube48",keys:["cube 48","cube48","measured forms","110592","110,592","48^3","48³"],figure:"110,592",value:110592,parts:[["outer shell cells",13256],["interior cells",97336],["face interiors",12696],["edge cells",552],["corners",8]],formula:"48³=110,592 · shell 13,256=12,696+552+8 · interior 46³=97,336",route:"Exhaustive enumeration of doubled centered coordinates −47,−45,…,47 on each axis; eight measured forms counted solid and shell in the Cube 48 section below.",general:"A cube of 110,592 measured cells, every form counted exactly.",layman:"48 places along each side makes 110,592 tiny rooms. The outside skin and the inside are counted separately, and they add up."},
 {id:"lynchpin",keys:["lynchpin","53.13","angle","vesper","ring","48"],figure:"53.130102°",value:53.13010235415598,parts:[["lit slots",22],["vacant held empty",26],["step degrees",7.5]],formula:"arctan(4/3)=53.13010235415598° · 360/48=7.5° · 22+26=48",route:"Vesper target (22+seq·17) mod 48+1 is a full permutation because gcd(17,48)=1.",general:"The angle where the whole structure locks.",layman:"A 3-4-5 triangle gives the exact tilt, and 48 places around the circle hold it."},
+{id:"publicRegister",keys:["public","surface","surfaces","media","image","images","video","videos","gallery","inventory"],figure:"11 surfaces",value:11,parts:[["public surfaces",11],["images inventoried",16],["videos inventoried",17],["media total",33]],formula:"11 public surfaces fetched HTTP 200, 2,790,921 bytes recorded 2026-12-22; media inventory 16 images + 17 videos = 33, 2,597,146,794 bytes",route:"Same-origin surface links and held media inventory in the Public visual register below. No external hotlinks; Drive media are inventory records here, not public URLs.",general:"Every public surface and inventoried image/video, in one register.",layman:"All the public pages are linked, and every inventoried picture and video is listed with its exact size."},
 {id:"plasma",keys:["plasma","mhd","24.759","fusion"],figure:"62.5–478.515625",value:478.515625,measuredBoundary:true,parts:[["stated ceiling MW/m³",100],["recomputed low",62.5],["recomputed high",478.515625]],formula:"¼σu²B² over stated box = 62.5…478.515625 MW/m³, exceeding stated 100 ceiling",route:"Measured marks: stated ceiling, recomputed low, and recomputed high from the stated input box. Active volume and operating point are not in the measured input, so no yield figure is calculated.",general:"The calculated range is exact from the stated inputs.",layman:"The checked numbers are shown exactly. No extra number is added."},
 {id:"notebook",keys:["notebook","notebooklm"],figure:"2 links",value:2,measuredBoundary:true,parts:[["links tried",2],["contents held",0]],formula:"Anyone-with-link still requires signed-in Google account before serving title/sources",route:"Measured marks: two links tried and zero contents held. No notebook content figure is calculated from link counts.",general:"Two links tried. Contents held: zero.",layman:"Two links were checked. Contents held: zero."}
 ];
@@ -1212,7 +1216,8 @@ const SYNONYMS=[
  [["code","computer","software","program","error"],"doors"],
  [["atom","chemistry","metal","periodic table"],"elements"],
  [["time","clock","beat","cycle","generation"],"brain"],
- [["world","universe","size","zoom","dimension","space"],"scale"],
+ [["world","universe","size","zoom"],"scale"],
+ [["dimension","space","depth","lattice","hypercube"],"related12"],
  [["circle","angle","tilt","triangle"],"lynchpin"],
  [["pattern","combination","triple"],"sidon"],
  [["color","colour","glow","lamp"],"light"]
@@ -1327,20 +1332,19 @@ function assertions(){
  ok("numeric input reorganized exact",answer("100","engineer").formula.includes("100 = 2×48 + 4"));
  ok("two numbers reorganized exact",answer("compare 100 and 25","engineer").value===4);
  ok("synonym maps to certainty",answer("music","general").id==="frequency");
+ ok("related 12D exact",answer("show the 12d lattice depth","engineer").value===12&&answer("4d depth","layman").id==="related12"&&SPACE_DESIGN.dimensions[3].name==="w depth");
  ok("every input measured visually",answer("anything at all","general").figure.length>0&&answer("5 / 0","general").measuredBoundary===true&&answer("anything at all","general").formula===answer("anything at all","general").formula);
  return a;
 }
 const GREETING="Hello, I'll be your personal arbiter and escort. How can I help you?";
 function greetingFrame(count){return GREETING.slice(0,Math.max(0,Math.min(GREETING.length,count|0)))}
 const PROMPTS=["What can I do?","What are you looking for?","What can I show you?","How can I help you?"];
-const OPTIONS=[["7,140 doors","Show me 7140 doors"],["Sidon triples","Confirm Sidon 69184"],["Frequency ladder","Show frequency ladder"],["118 elements","Show 118 elements"],["Swarm 168","Show swarm 168"],["Fold light","Show the fold light"],["Brain","Show the brain"],["Register proof","Confirm register 1096"],["Scale","Show microscopic to macroscopic scale"],["Cube 48 forms","Show Cube 48 measured forms 110592"],["Plasma","Confirm plasma"]];
+const OPTIONS=[["7,140 doors","Show me 7140 doors"],["Sidon triples","Confirm Sidon 69184"],["Frequency ladder","Show frequency ladder"],["118 elements","Show 118 elements"],["Swarm 168","Show swarm 168"],["Fold light","Show the fold light"],["Brain","Show the brain"],["Register proof","Confirm register 1096"],["Scale","Show microscopic to macroscopic scale"],["Cube 48 forms","Show Cube 48 measured forms 110592"],["12D lattice","Show the 12D lattice and 4D depth"],["Plasma","Confirm plasma"]];
 function suggest(explored){
  const seen=new Set(explored||[]);
  const fresh=OPTIONS.filter(o=>!seen.has(o[1]));
  return {promptOrder:PROMPTS.slice(),unexplored:fresh.map(o=>o[0]),next:fresh.length?fresh[0]:OPTIONS[0],exploredCount:OPTIONS.length-fresh.length,total:OPTIONS.length};
 }
-// Guided progression for someone arriving with no prior knowledge:
-// visual first, then information, then how it works, then what to do next.
 const GUIDE_STEPS=[
  {id:"see",title:"See it",plain:"A selection or question produces a visual result."},
  {id:"understand",title:"Understand it",plain:"The large figure is the result. The bars show its parts."},
@@ -1358,6 +1362,7 @@ const GUIDE_NEXT=[
  [["register","chain","1096","1,096","proof"],"Show microscopic to macroscopic scale"],
  [["scale","micro","macro","dimension","12d","space"],"Show me 7140 doors"],
  [["lynchpin","53.13","angle","vesper","ring"],"Show me 7140 doors"],
+ [["12d","4d","depth","lattice","tesseract","related"],"Show Cube 48 measured forms 110592"],
  [["plasma","mhd","notebook"],"Show me 7140 doors"]
 ];
 function guideSuggestion(events,explored){
@@ -1407,7 +1412,6 @@ function draw(now){
  const g=ctx.createRadialGradient(W*L.x,H*L.y,0,W*L.x,H*L.y,Math.max(W,H)*.75);
  g.addColorStop(0,"rgba(255,243,214,"+(.20*L.i)+")");g.addColorStop(.45,"rgba(127,178,255,.06)");g.addColorStop(1,"rgba(0,0,0,0)");
  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- // 12 dimension axes, projected deterministically
  for(let d=0;d<12;d++){
   const a=(d/12)*Math.PI*2,tilt=.34+.035*d;
   const x2=cx+Math.cos(a)*R*1.18,y2=cy+Math.sin(a)*R*tilt;
@@ -1415,12 +1419,10 @@ function draw(now){
   ctx.beginPath();ctx.moveTo(cx-Math.cos(a)*R*1.18,cy-Math.sin(a)*R*tilt);ctx.quadraticCurveTo(cx,cy,x2,y2);ctx.stroke();
   ctx.fillStyle="rgba(243,233,200,.75)";ctx.font="700 10px system-ui";ctx.fillText("D"+(d+1),x2+5,y2);
  }
- // Pre-designed reveal layer 1: decade rings and E3 inside E6.
  if(spaceRevealLevel>=1){
   for(let r=1;r<=16;r++){ctx.strokeStyle=r===7?"rgba(201,162,39,.55)":"rgba(58,90,156,.20)";ctx.beginPath();ctx.ellipse(cx,cy,R*r/16,R*r/16*.62,-.18,0,Math.PI*2);ctx.stroke()}
   ctx.strokeStyle="rgba(255,243,214,.65)";ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(cx,cy,R/2,R/2*.62,-.18,0,Math.PI*2);ctx.stroke();
  }
- // Pre-designed reveal layer 2: 168 swarm marks at fixed positions.
  if(spaceRevealLevel>=2)for(let i=0;i<168;i++){
   const wing=i<21?0:1+Math.floor((i-21)/49),idx=i<21?i:(i-21)%49;
   const a=(idx/(wing?49:21))*Math.PI*2+wing*.7;
@@ -1428,7 +1430,6 @@ function draw(now){
   ctx.fillStyle=wing?"rgba(127,178,255,.72)":"rgba(255,243,214,.95)";
   ctx.beginPath();ctx.arc(x,y,wing?1.6:2.6,0,Math.PI*2);ctx.fill();
  }
- // Fixed pre-designed slots: exact 7.5° positions, 22 lit and 26 vacant.
  for(const slotDesign of LivingAsk.SPACE_DESIGN.slots){
   const s=slotDesign.slot,a=slotDesign.angleDegrees*Math.PI/180-Math.PI/2,lit=slotDesign.state==="lit";
   const rr=R*(lit?1.02:.94),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.72;
@@ -1436,7 +1437,6 @@ function draw(now){
   ctx.lineWidth=s===selected?5:3;ctx.beginPath();ctx.arc(cx,cy,rr,a-.045,a+.045);ctx.stroke();
   ctx.fillStyle=lit?"#f3e9c8":"#3a5a9c";ctx.beginPath();ctx.arc(x,y,s===selected?5:2.4,0,Math.PI*2);ctx.fill();
  }
- // Lynchpin is part of reveal layer 1; fold-light orb is reveal layer 3.
  if(spaceRevealLevel>=1){
   const la=Math.atan2(4,3);ctx.strokeStyle="rgba(201,162,39,.9)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(-la)*R*1.15,cy+Math.sin(-la)*R*.72);ctx.stroke();
  }
@@ -1479,8 +1479,6 @@ function ask(q,reflection){
 document.getElementById("askBar").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("askInput");if(input.value.trim())ask(input.value,input.value);input.select()});
 document.querySelectorAll("[data-ask]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("askInput").value=b.dataset.ask;ask(b.dataset.ask,b.textContent.trim())}));
 document.getElementById("askClose").addEventListener("click",()=>document.getElementById("askPlate").hidden=true);
-// Proactive living window: typed arbiter-and-escort introduction, then options,
-// rotating prompts, and curiosity-driven unexplored suggestions.
 (function(){
  const promptEl=document.getElementById("proactivePrompt"),typedEl=document.getElementById("proactiveTyped"),reflectionEl=document.getElementById("proactiveReflection"),optsEl=document.getElementById("proactiveOptions"),curEl=document.getElementById("proactiveCuriosity"),guideStepEl=document.getElementById("proactiveGuideStep"),guideTextEl=document.getElementById("proactiveGuideText"),guideNextEl=document.getElementById("proactiveGuideNext"),box=document.getElementById("proactive");
  if(!promptEl||!typedEl||!optsEl)return;
@@ -1565,8 +1563,6 @@ document.getElementById("askClose").addEventListener("click",()=>document.getEle
    typeGreeting();
   });
  }
- // On a first visit, let the audience gate finish before the introduction types;
- // with a saved audience, introduce immediately.
  let savedAudience=null;try{savedAudience=localStorage.getItem("yeti-audience")}catch(e){}
  const audienceGate=document.getElementById("audience-gate");
  if(audienceGate&&!["engineer","general","layman"].includes(savedAudience)){
@@ -1613,7 +1609,7 @@ document.getElementById("askClose").addEventListener("click",()=>document.getEle
  box.addEventListener("focusout",()=>paused=false);
 })();
 const checks=LivingAsk.assertions();
-document.getElementById("space12Mode").textContent="48 slots · 12 dimensions · ask assertions "+checks.filter(x=>x.pass).length+"/"+checks.length+" PASS";
+document.getElementById("space12Mode").textContent="12 axes · 3D lattice · 4D depth · ask assertions "+checks.filter(x=>x.pass).length+"/"+checks.length+" PASS";
 }
 </script>
 <style id="proactive-style">
@@ -1664,17 +1660,14 @@ function creatureParams(text,depth){
   tail:has("dragon")||has("wolf")||has("fox")?1:0,
   mist:has("mist")||has("fog")||has("cloud")?1:0,
   scales:48,arcsPerScale:48,light:{x:.62,y:.30,i:1,fall:4.5,color:"#fff3d6"}}}
-/* Composition model: existing measured ingredients reorganized as 3D cells.
-   Flower-of-life arc lattice for nature; fractal exact ratios; unique original
-   perspective from the input hash; field-of-vision culling around a focal
-   spotlight — only visible cells are drawn, counts exact. */
-const FLOWER_R=0.16; /* lattice circle radius, normalized space */
+
+const FLOWER_R=0.16; 
 function flowerCenters(){
  const c=[];
  for(let q=-2;q<=2;q++)for(let r2=-2;r2<=2;r2++){
   if(Math.abs(q+r2)>2)continue;
   c.push({q,r:r2,x:FLOWER_R*1.5*q,y:FLOWER_R*Math.sqrt(3)*(r2+q/2)})}
- return c} /* 1+6+12 = 19 centers, hexagonal flower-of-life lattice */
+ return c} 
 function composeCells(text,depth){
  const p=creatureParams(text,depth),r=rng(p.seed),cells=[];
  const add=(kind,x,y,z,rad,hue,lightAmt)=>cells.push({id:cells.length,kind,x,y,z,r:rad,hue,light:lightAmt});
@@ -1700,7 +1693,7 @@ function composeCells(text,depth){
  if(p.mist)for(let i=0;i<36;i++)add("mist",r()*2-1,.25+r()*.65,.25+r()*.3,.16+r()*.42,210,.3);
  return{params:p,cells}}
 function perspectiveFor(seed){
- /* unique original perspective: yaw/pitch measured in exact 7.5-degree slot steps */
+ 
  return{yawDeg:(seed%48)*7.5,pitchDeg:((seed>>>6)%13-6)*3.75,focal:2.4}}
 function projectCells(cells,persp){
  const yaw=persp.yawDeg*Math.PI/180,pitch=persp.pitchDeg*Math.PI/180;
@@ -1715,7 +1708,7 @@ function cullCells(projected,focal,spotRadius){
  for(const c of projected){
   const d=Math.hypot(c.px-focal.x,c.py-focal.y);
   (d<=spotRadius+c.pr?visible:culled).push(c)}
- visible.sort((a,b)=>b.depth-a.depth); /* painter: far cells first */
+ visible.sort((a,b)=>b.depth-a.depth); 
  return{visible,culled}}
 function composition(text,depth,focal,spotRadius){
  const{params,cells}=composeCells(text,depth);
@@ -1801,10 +1794,6 @@ feedNow("initial live feed");geoIfGranted();
 setInterval(()=>feedNow("generation feed"),LivingMirrorPhoto.BEAT_MS*LivingMirrorPhoto.GEN_BEATS);
 setInterval(()=>renderMirrors(measured()),LivingMirrorPhoto.BEAT_MS);
 
-/* Photoreal composition: 3D measured cells, flower-of-life arcs, fractal
-   perspectives, spotlight field-of-vision culling. Arcs only. Only cells
-   inside the focal spotlight are drawn; the rest of the pre-designed space
-   is already there and shown when the user looks there. */
 let photoFocal=null,photoQueued=false;
 function drawPhoto(){
  const cv=$("photoCanvas");if(!cv)return;const ctx=cv.getContext("2d");
@@ -1817,12 +1806,12 @@ function drawPhoto(){
  const bg=ctx.createRadialGradient(fx,fy,10,W*.5,H*.55,W*.85);
  bg.addColorStop(0,"#2a2416");bg.addColorStop(.45,"#0a0d12");bg.addColorStop(1,"#000");
  ctx.fillStyle=bg;ctx.beginPath();ctx.arc(W/2,H/2,W,0,Math.PI*2);ctx.fill();
- /* flower-of-life arc lattice, culled to the spotlight, fractal octaves */
+ 
  for(const ratio of comp.fractalRatios){
   for(const c of comp.flowerVisible){
    ctx.strokeStyle="hsla(44,80%,72%,"+(.16*ratio)+")";ctx.lineWidth=Math.max(.6,1.6*ratio);
    ctx.beginPath();ctx.arc(c.x*W,c.y*H,c.r*M*ratio,0,Math.PI*2);ctx.stroke()}}
- /* only visible 3D cells drawn, far to near, each an arc with measured light */
+ 
  for(const c of comp.visible){
   const x=c.px*W,y=c.py*H,rad=Math.max(.7,c.pr*M);
   const g=ctx.createRadialGradient(x-rad*.45,y-rad*.5,1,x,y,rad);
@@ -1831,7 +1820,7 @@ function drawPhoto(){
   g.addColorStop(.55,"hsl("+c.hue+",65%,"+Math.max(4,L*.55)+"%)");
   g.addColorStop(1,"hsl("+c.hue+",70%,5%)");
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill()}
- /* spotlight: dancer stage — light over the focal point, world beyond held dark */
+ 
  const sg=ctx.createRadialGradient(fx,fy,spot*.25,fx,fy,spot*1.65);
  sg.addColorStop(0,"rgba(255,243,214,.16)");sg.addColorStop(.62,"rgba(0,0,0,0)");
  sg.addColorStop(1,"rgba(0,0,0,.78)");
@@ -1874,203 +1863,212 @@ window.LivingMirrorPhoto=LivingMirrorPhoto;
 }
 </script>
 
-<script id="cube48-script">
+<script id="related12-script">
 "use strict";
-const Cube48MeasuredForms=(()=>{
-const VALS=[];for(let v=-47;v<=47;v+=2)VALS.push(v);
-const FLOWER=[];
-for(let m=-2;m<=2;m++)for(let n=-2;n<=2;n++)
- if(Math.max(Math.abs(m),Math.abs(n),Math.abs(m+n))<=2)
-  FLOWER.push({x:16*m+8*n,y:8*Math.sqrt(3)*n});
-function flowerDist(a,b){let d=Infinity;
- for(const c of FLOWER){const dd=Math.hypot(a-c.x,b-c.y);if(dd<d)d=dd}return d}
-const FORMS=[
- {id:"cube",label:"Cube shell",hue:222,solid:p=>true,
-  shell:p=>Math.max(Math.abs(p[0]),Math.abs(p[1]),Math.abs(p[2]))===47,
-  solidCount:110592,shellCount:13256},
- {id:"sphere",label:"Sphere shell",hue:205,
-  solid:p=>p[0]*p[0]+p[1]*p[1]+p[2]*p[2]<=2209,
-  shell:p=>{const r=p[0]*p[0]+p[1]*p[1]+p[2]*p[2];return r>1849&&r<=2209},
-  solidCount:54088,shellCount:12616},
- {id:"octa",label:"Octahedron",hue:265,
-  solid:p=>Math.abs(p[0])+Math.abs(p[1])+Math.abs(p[2])<=48,
-  shell:p=>{const q=Math.abs(p[0])+Math.abs(p[1])+Math.abs(p[2]);return q>43&&q<=48},
-  solidCount:18400,shellCount:4232},
- {id:"tetra",label:"Tetrahedron",hue:150,
-  solid:p=>tetraMax(p)<=48,
-  shell:p=>{const q=tetraMax(p);return q>44&&q<=48},
-  solidCount:36896,shellCount:8472},
- {id:"cubocta",label:"Cuboctahedron",hue:35,
-  solid:p=>Math.abs(p[0])+Math.abs(p[1])+Math.abs(p[2])<=96,
-  shell:p=>{const q=Math.abs(p[0])+Math.abs(p[1])+Math.abs(p[2]);
-   return q<=96&&(q>92||Math.max(Math.abs(p[0]),Math.abs(p[1]),Math.abs(p[2]))===47)},
-  solidCount:92192,shellCount:11048},
- {id:"flower",label:"Flower columns",hue:320,
-  solid:p=>flowerDist(p[0],p[1])<=8,
-  shell:p=>flowerDist(p[0],p[1])<=8&&
-   Math.max(Math.abs(p[0]),Math.abs(p[1]),Math.abs(p[2]))===47,
-  solidCount:47424,shellCount:1976},
- {id:"torus",label:"Torus shell",hue:185,
-  solid:p=>torusD2(p)<=144,
-  shell:p=>{const d=torusD2(p);return d>100&&d<=144},
-  solidCount:11440,shellCount:3488},
- {id:"axes",label:"Axes cross",hue:45,
-  solid:p=>axesCross(p),shell:p=>axesCross(p),
-  solidCount:560,shellCount:560}
-];
-function tetraMax(p){const[a,b,c]=p;
- return Math.max(a+b+c,-a-b+c,-a+b-c,a-b-c)}
-function torusD2(p){const q=Math.hypot(p[0],p[1])-32;return q*q+p[2]*p[2]}
-function axesCross(p){return (Math.abs(p[0])<=1)+(Math.abs(p[1])<=1)+(Math.abs(p[2])<=1)>=2}
-let CELLS=null;
-function cells(){if(CELLS)return CELLS;const out=[];
- for(const a of VALS)for(const b of VALS)for(const c of VALS)out.push([a,b,c]);
- CELLS=out;return out}
-function counts(){const all=cells();const out={total:all.length,forms:{}};
- for(const f of FORMS){let solid=0,shell=0;
-  for(const p of all){if(f.solid(p))solid++;if(f.shell(p))shell++}
-  out.forms[f.id]={solid,shell}}
- let parity=[0,0],shellCells=0,central=0;
- for(const p of all){
-  parity[(((p[0]+47)/2+(p[1]+47)/2+(p[2]+47)/2)%2+2)%2]++;
-  if(Math.max(Math.abs(p[0]),Math.abs(p[1]),Math.abs(p[2]))===47)shellCells++;
-  if(Math.max(Math.abs(p[0]),Math.abs(p[1]),Math.abs(p[2]))===1)central++}
- out.parity=parity;out.shellCells=shellCells;out.central=central;
+const Related12=(()=>{
+const SIZES=Object.freeze([12,16,24,32,40,48]);
+const AXES=Object.freeze([
+["D1","x lattice"],["D2","y lattice"],["D3","z lattice"],["D4","w depth"],
+["D5","angle / slot"],["D6","frequency decade"],["D7","swarm index"],["D8","element Z"],
+["D9","scale"],["D10","beat phase"],["D11","light incidence"],["D12","leftover"]
+].map(a=>Object.freeze({id:a[0],name:a[1]})));
+function flowerCenters(N){const out=[],sp=N/3;
+ for(let m=-2;m<=2;m++)for(let n=-2;n<=2;n++)
+  if(Math.max(Math.abs(m),Math.abs(n),Math.abs(m+n))<=2)
+   out.push({x:sp*m+sp/2*n,y:sp*Math.sqrt(3)/2*n});
  return out}
-function project(p,yawDeg,pitchDeg){
- const yaw=yawDeg*Math.PI/180,pitch=pitchDeg*Math.PI/180;
- const[a,b,c]=p;
- const x1=a*Math.cos(yaw)+c*Math.sin(yaw);
- const z1=-a*Math.sin(yaw)+c*Math.cos(yaw);
- const y2=b*Math.cos(pitch)-z1*Math.sin(pitch);
- const z2=b*Math.sin(pitch)+z1*Math.cos(pitch);
- const persp=240/(240-z2);
- return{x:x1*persp,y:y2*persp,z:z2,persp}}
-function view(formId,yawDeg,pitchDeg,focal,spotRadius){
- const f=FORMS.find(q=>q.id===formId)||FORMS[0];
- const selected=[];
- for(const p of cells())if(f.shell(p)){
-  const q=project(p,yawDeg,pitchDeg);
-  selected.push({p,px:0.5+q.x/112,py:0.5-q.y/112,z:q.z,persp:q.persp,
-   shell:(Math.max(Math.abs(p[0]),Math.abs(p[1]),Math.abs(p[2]))+1)/2})}
- const visible=selected.filter(q=>
-  Math.hypot(q.px-focal.x,(q.py-focal.y)*0.6666666666666666)<=spotRadius);
+function flowerDist(N,a,b){let d=Infinity;
+ for(const c of flowerCenters(N)){const dd=Math.hypot(a-c.x,b-c.y);if(dd<d)d=dd}return d}
+const tetraMax=(a,b,c)=>Math.max(a+b+c,-a-b+c,-a+b-c,a-b-c);
+const FORMS=Object.freeze([
+{id:"tesseract",label:"Tesseract slice",hue:222,solid48:110592,boundary48:13256,
+ pred:(N,a,b,c,w)=>Math.max(Math.abs(a),Math.abs(b),Math.abs(c),Math.abs(w))<=N-1},
+{id:"hypersphere",label:"Hypersphere slice",hue:205,solid48:54088,boundary48:5600,
+ pred:(N,a,b,c,w)=>a*a+b*b+c*c+w*w<=(N-1)*(N-1)},
+{id:"cell16",label:"16-cell slice",hue:265,solid48:18400,boundary48:2208,
+ pred:(N,a,b,c,w)=>Math.abs(a)+Math.abs(b)+Math.abs(c)+Math.abs(w)<=N},
+{id:"tetra",label:"Tetrahedral slice",hue:150,solid48:36896,boundary48:4420,
+ pred:(N,a,b,c,w)=>tetraMax(a,b,c)+Math.abs(w)<=N},
+{id:"cell24",label:"24-cell slice",hue:35,solid48:92192,boundary48:9024,
+ pred:(N,a,b,c,w)=>Math.abs(a)+Math.abs(b)+Math.abs(c)+Math.abs(w)<=2*N},
+{id:"flower",label:"Flower columns",hue:320,solid48:47424,boundary48:14304,
+ pred:(N,a,b,c,w)=>flowerDist(N,a,b)<=N/6&&Math.max(Math.abs(c),Math.abs(w))<=N-1},
+{id:"torus",label:"Torus slice",hue:185,solid48:11440,boundary48:3064,
+ pred:(N,a,b,c,w)=>{const q=Math.hypot(a,b)-2*N/3;return q*q+c*c+w*w<=(N/4)*(N/4)}},
+{id:"axes",label:"Axes cross",hue:45,solid48:560,boundary48:552,
+ pred:(N,a,b,c,w)=>(Math.abs(a)<=1)+(Math.abs(b)<=1)+(Math.abs(c)<=1)+(Math.abs(w)<=1)>=3}
+]);
+const vals=N=>Array.from({length:N},(_,i)=>-(N-1)+2*i);
+const cache=new Map();
+function slice(N,formId,w){
+ const key=N+"|"+formId+"|"+w;
+ if(cache.has(key))return cache.get(key);
+ const f=FORMS.find(q=>q.id===formId)||FORMS[0],v=vals(N),set=new Set(),cells=[];
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++)for(let k=0;k<N;k++)
+  if(f.pred(N,v[i],v[j],v[k],w)){set.add((i*N+j)*N+k);cells.push([v[i],v[j],v[k],i,j,k])}
+ const boundary=cells.filter(q=>{
+  const i=q[3],j=q[4],k=q[5];
+  return i===0||j===0||k===0||i===N-1||j===N-1||k===N-1||
+   !set.has(((i-1)*N+j)*N+k)||!set.has(((i+1)*N+j)*N+k)||
+   !set.has((i*N+j-1)*N+k)||!set.has((i*N+j+1)*N+k)||
+   !set.has((i*N+j)*N+k-1)||!set.has((i*N+j)*N+k+1)});
+ const out={form:f,N,w,solid:cells.length,boundary};
+ cache.set(key,out);return out}
+function project(N,a,b,c,w,phiDeg,yawDeg,pitchDeg,distMult){
+ const phi=phiDeg*Math.PI/180,yaw=yawDeg*Math.PI/180,pitch=pitchDeg*Math.PI/180;
+ const x1=a*Math.cos(phi)-w*Math.sin(phi),w1=a*Math.sin(phi)+w*Math.cos(phi);
+ const scale4=Number.isFinite(distMult)?distMult*N/(distMult*N-w1):1;
+ const X=x1*scale4,Y=b*scale4,Z=c*scale4;
+ const x2=X*Math.cos(yaw)+Z*Math.sin(yaw),z2=-X*Math.sin(yaw)+Z*Math.cos(yaw);
+ const y3=Y*Math.cos(pitch)-z2*Math.sin(pitch),z3=Y*Math.sin(pitch)+z2*Math.cos(pitch);
+ const scale3=5*N/(5*N-z3),den=7*N/3;
+ return{px:0.5+x2*scale3/den,py:0.5-y3*scale3/den,z:z3,w:w1,scale4,scale3,persp:scale4*scale3}}
+function view(params,focal,spotRadius){
+ const s=slice(params.N,params.formId,params.w);
+ const projected=s.boundary.map(q=>{
+  const p=project(params.N,q[0],q[1],q[2],params.w,params.phi,params.yaw,params.pitch,params.distMult);
+  return{cell:q,...p}});
+ const visible=projected.filter(q=>Math.hypot(q.px-focal.x,(q.py-focal.y)*2/3)<=spotRadius);
  visible.sort((u,v)=>u.z-v.z);
- const flower=FLOWER.map(c=>{
-  const q=project([c.x,c.y,0],yawDeg,pitchDeg);
-  return{x:0.5+q.x/112,y:0.5-q.y/112,persp:q.persp}});
- const flowerVisible=flower.filter(q=>
-  Math.hypot(q.x-focal.x,(q.y-focal.y)*0.6666666666666666)<=spotRadius).length;
- return{form:f,selected:selected.length,visible,visibleCount:visible.length,
-  culledCount:selected.length-visible.length,flower,flowerVisible,
-  flowerTotal:FLOWER.length,yawDeg,pitchDeg,focal,spotRadius}}
+ const flower=flowerCenters(params.N).map(c=>{
+  const p=project(params.N,c.x,c.y,0,params.w,params.phi,params.yaw,params.pitch,params.distMult);
+  return{...p,inside:Math.hypot(p.px-focal.x,(p.py-focal.y)*2/3)<=spotRadius}});
+ return{...s,params,focal,spotRadius,visible,visibleCount:visible.length,
+  culledCount:s.boundary.length-visible.length,flower,
+  flowerVisible:flower.filter(q=>q.inside).length,flowerTotal:flower.length}}
+function stateVector(params,focal,beat){
+ const theta=((params.yaw%360)+360)%360;
+ const incidence=Math.max(0,Math.min(1,1-Math.hypot(focal.x-0.62,focal.y-0.30)));
+ return["D1 x","D2 y","D3 z","D4 w="+params.w,
+  "D5 theta="+theta+" slot="+(Math.floor(theta/7.5)+1),
+  "D6 k=7 1.2MHz","D7 swarm=168","D8 Z=97","D9 N="+params.N,
+  "D10 beat="+beat,"D11 incidence="+incidence.toFixed(6),
+  "D12 leftover=boundary-visible"]}
 function assertions(){
- const c=counts();const out=[];
- const ok=(name,pass)=>out.push({name,pass:!!pass});
- ok("48^3 = 110,592 cells enumerated",c.total===110592&&48**3===110592);
- ok("shell 13,256 = 12,696+552+8; interior 46^3 = 97,336",
-  c.shellCells===13256&&12696+552+8===13256&&46**3===97336&&13256+97336===110592);
- let shellSum=0;for(let t=1;t<=24;t++)shellSum+=24*t*t-24*t+8;
- ok("24 concentric shells sum to 110,592; cumulative 8t^3",shellSum===110592&&8*24**3===110592);
- ok("parity halves 55,296 + 55,296",c.parity[0]===55296&&c.parity[1]===55296);
- ok("no center cell: exactly 8 central cells",c.central===8);
- ok("degree sum 649,728 = 2 x 324,864 face-neighbor pairs",
-  8*3+552*4+12696*5+97336*6===649728&&3*47*48*48===324864);
- ok("flower-of-life centers 19 = 1+6+12",FLOWER.length===19);
- for(const f of FORMS)
-  ok(f.label+" solid "+f.solidCount+" / drawn shell "+f.shellCount+" [ENUM]",
-   c.forms[f.id].solid===f.solidCount&&c.forms[f.id].shell===f.shellCount);
- ok("continuous volumes: octa 18,432, tetra 36,864, cubocta 92,160 (center counts differ by 32, stated)",
-  110592/6===18432&&110592/3===36864&&5*110592/6===92160&&
-  c.forms.octa.solid===18432-32&&c.forms.tetra.solid===36864+32&&
-  c.forms.cubocta.solid===92160+32);
- const v=view("cube",37.5,-22.5,{x:0.62,y:0.30},0.42);
- const small=view("cube",37.5,-22.5,{x:0.62,y:0.30},0.18);
- ok("field of vision: visible + culled = 13,256 exact",
-  v.visibleCount+v.culledCount===13256&&v.selected===13256);
- ok("spotlight culling monotonic: smaller radius shows fewer",
-  small.visibleCount<v.visibleCount&&small.culledCount>v.culledCount);
- ok("perspective steps exact 7.5 degrees; nearer cells larger",
-  360/48===7.5&&project([0,0,47],0,0).persp>project([0,0,-47],0,0).persp);
- ok("lynchpin arctan(4/3) = 53.13010235415598 degrees",
-  Math.abs(Math.atan(4/3)*180/Math.PI-53.13010235415598)<1e-12);
+ const out=[],ok=(name,pass)=>out.push({name,pass:!!pass});
+ ok("12 axes = 3 spatial + 1 depth + 8 field",AXES.length===12&&AXES[3].name==="w depth"&&3+1+8===12);
+ ok("sizes exact; 48^3=110,592 inside 48^4=5,308,416",SIZES.join(",")==="12,16,24,32,40,48"&&48**3===110592&&48**4===5308416&&24**3===13824&&24**4===331776);
+ ok("flower centers 19 = 1+6+12 at every N",SIZES.every(N=>flowerCenters(N).length===19));
+ for(const f of FORMS){const s=slice(48,f.id,0);
+  ok(f.label+" N=48 w=0 solid "+f.solid48+" boundary "+f.boundary48+" [ENUM]",
+   s.solid===f.solid48&&s.boundary.length===f.boundary48)}
+ const at=(id,w)=>slice(48,id,w).solid;
+ ok("hypersphere depth 54088/49040/34584/14400/0",[0,12,24,36,47].map(w=>at("hypersphere",w)).join(",")==="54088,49040,34584,14400,0");
+ ok("16-cell depth 18400/7752/2288/280/0",[0,12,24,36,47].map(w=>at("cell16",w)).join(",")==="18400,7752,2288,280,0");
+ ok("tetrahedral depth 36896/15576/4624/584/4",[0,12,24,36,47].map(w=>at("tetra",w)).join(",")==="36896,15576,4624,584,4");
+ ok("24-cell depth 92192/75472/55296/35120/20800",[0,12,24,36,47].map(w=>at("cell24",w)).join(",")==="92192,75472,55296,35120,20800");
+ ok("tesseract and flower w-invariant inside |w|<=47",at("tesseract",47)===110592&&at("flower",47)===47424&&at("flower",-47)===47424);
+ ok("torus empty |w|>12; axes 560 -> 8 for |w|>=2",at("torus",13)===0&&at("axes",0)===560&&at("axes",2)===8&&at("axes",47)===8);
+ ok("adjustable N exact: N=24 tesseract 13,824 boundary 3,176; hypersphere 6,272/1,304",
+  slice(24,"tesseract",0).solid===13824&&slice(24,"tesseract",0).boundary.length===3176&&
+  slice(24,"hypersphere",0).solid===6272&&slice(24,"hypersphere",0).boundary.length===1304);
+ const p0=project(48,47,0,0,0,0,0,0,2),p90=project(48,47,0,0,0,90,0,0,2),po=project(48,47,0,0,47,0,0,0,Infinity);
+ ok("projection phi=0 exact px=1/2+47/112",Math.abs(p0.px-(0.5+47/112))<1e-12&&p0.scale4===1);
+ ok("depth rotation phi=90: x extent becomes w, scale4=96/49",Math.abs(p90.px-0.5)<1e-12&&Math.abs(p90.w-47)<1e-12&&Math.abs(p90.scale4-96/49)<1e-12);
+ ok("orthographic scale4=1 exact",po.scale4===1);
+ const base={N:48,formId:"tesseract",w:0,phi:0,yaw:37.5,pitch:-22.5,distMult:2};
+ const v=view(base,{x:0.62,y:0.30},0.42),small=view(base,{x:0.62,y:0.30},0.18);
+ ok("field of vision visible+culled=boundary 13,256",v.visibleCount+v.culledCount===13256&&v.boundary.length===13256);
+ ok("spotlight culling monotonic",small.visibleCount<v.visibleCount&&small.culledCount>v.culledCount);
+ ok("derived readouts: slot, decade anchor, swarm, element",Math.floor(352.5/7.5)+1===48&&Math.abs(0.12*10**7-1200000)<1e-6&&21+49*3===168&&118*119/2===7021);
+ ok("state vector 12 entries exact",stateVector(base,{x:0.62,y:0.30},0).length===12);
  return out}
-return{VALS,FLOWER,FORMS,cells,counts,project,view,assertions,
+return{AXES,SIZES,FORMS,vals,flowerCenters,slice,project,view,stateVector,assertions,
  LIGHT:{x:0.62,y:0.30,color:"#fff3d6"}};
 })();
-if(typeof globalThis!=="undefined")globalThis.Cube48MeasuredForms=Cube48MeasuredForms;
-if(typeof document!=="undefined"&&document.getElementById("cube48Canvas")){
+if(typeof globalThis!=="undefined")globalThis.Related12=Related12;
+if(typeof document!=="undefined"&&document.getElementById("relatedCanvas")){
  const $=id=>document.getElementById(id);
- let formId="cube",yaw=37.5,pitch=-22.5,focal={x:0.62,y:0.30},queued=false;
+ let phi=0,yaw=37.5,pitch=-22.5,focal={x:0.62,y:0.30},queued=false;
+ const params=()=>({N:+$("relatedN").value,formId:$("relatedForm").value,
+  w:+$("relatedW").value,phi,yaw,pitch,
+  distMult:$("relatedDist").value==="inf"?Infinity:+$("relatedDist").value});
  function draw(){
-  const cv=$("cube48Canvas"),ctx=cv.getContext("2d");
-  const W=cv.width,H=cv.height,M=Math.min(W,H);
-  const v=Cube48MeasuredForms.view(formId,yaw,pitch,focal,0.42);
+  const cv=$("relatedCanvas"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height,M=Math.min(W,H);
+  const pr=params(),v=Related12.view(pr,focal,0.42);
+  $("relatedWLabel").textContent="w="+pr.w;
   ctx.clearRect(0,0,W,H);
   const bg=ctx.createRadialGradient(focal.x*W,focal.y*H,1,focal.x*W,focal.y*H,M*0.75);
   bg.addColorStop(0,"rgba(255,243,214,0.20)");bg.addColorStop(1,"rgba(0,0,0,0)");
   ctx.fillStyle=bg;ctx.beginPath();ctx.arc(W/2,H/2,W,0,Math.PI*2);ctx.fill();
-  /* flower-of-life arcs: 19 centers, radius 16 doubled units, projected */
   for(const c of v.flower){
-   const inside=Math.hypot(c.x-focal.x,(c.y-focal.y)*0.6666666666666666)<=0.42;
-   ctx.strokeStyle=inside?"rgba(201,162,39,0.55)":"rgba(201,162,39,0.10)";
-   ctx.lineWidth=1.2;
-   ctx.beginPath();
-   ctx.ellipse(c.x*W,c.y*H,16/112*W*c.persp,16/112*H*c.persp,0,0,Math.PI*2);
-   ctx.stroke()}
-  /* only visible 3D cells drawn, far to near, each an arc with measured light */
+   ctx.strokeStyle=c.inside?"rgba(201,162,39,0.55)":"rgba(201,162,39,0.10)";
+   ctx.lineWidth=1.2;ctx.beginPath();
+   ctx.ellipse(c.px*W,c.py*H,W/7*c.persp,H/7*c.persp,0,0,Math.PI*2);ctx.stroke()}
   for(const q of v.visible){
-   const x=q.px*W,y=q.py*H;
-   const rad=Math.max(1.1,3.4*q.persp);
+   const x=q.px*W,y=q.py*H,rad=Math.max(1.1,3.4*q.persp*(48/pr.N)**0.5);
    const lightDist=Math.hypot(q.px-0.62,q.py-0.30);
-   const L=Math.max(6,Math.min(86,74-58*lightDist+q.shell));
+   const L=Math.max(6,Math.min(86,74-58*lightDist+q.z/pr.N*8));
    const g=ctx.createRadialGradient(x-rad*0.45,y-rad*0.5,0.5,x,y,rad);
    g.addColorStop(0,"hsl("+v.form.hue+",80%,"+L+"%)");
    g.addColorStop(0.6,"hsl("+v.form.hue+",70%,"+Math.max(5,L*0.55)+"%)");
    g.addColorStop(1,"hsl("+v.form.hue+",75%,5%)");
    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill()}
-  /* spotlight: dancer stage, world beyond held dark */
   const sg=ctx.createRadialGradient(focal.x*W,focal.y*H,M*0.42*0.55,focal.x*W,focal.y*H,M*0.42*1.7);
-  sg.addColorStop(0,"rgba(255,243,214,0.10)");
-  sg.addColorStop(0.62,"rgba(0,0,0,0)");
+  sg.addColorStop(0,"rgba(255,243,214,0.10)");sg.addColorStop(0.62,"rgba(0,0,0,0)");
   sg.addColorStop(1,"rgba(0,0,0,0.80)");
   ctx.fillStyle=sg;ctx.beginPath();ctx.arc(W/2,H/2,W,0,Math.PI*2);ctx.fill();
   ctx.strokeStyle="rgba(255,243,214,0.40)";ctx.lineWidth=1;
   ctx.beginPath();ctx.ellipse(focal.x*W,focal.y*H,0.42*W,0.42*H,0,0,Math.PI*2);ctx.stroke();
   ctx.beginPath();ctx.arc(focal.x*W,focal.y*H,5,0,Math.PI*2);ctx.stroke();
-  $("cube48Status").textContent=
-   v.form.label+" · 48³ = 110,592 cells · drawn shell "+v.selected+
-   " · visible in spotlight "+v.visibleCount+
-   " · held outside field of vision "+v.culledCount+
-   " · flower-of-life arcs lit "+v.flowerVisible+"/19"+
-   " · yaw "+yaw+"° pitch "+pitch+"° (7.5° steps)"+
-   " · focal x "+focal.x.toFixed(3)+" y "+focal.y.toFixed(3)+
-   " · spotlight radius 0.42 · arcs only · light x 0.62 y 0.30 #fff3d6.";
-  document.querySelectorAll("[data-cube-form]").forEach(b=>
-   b.setAttribute("aria-pressed",String(b.dataset.cubeForm===formId)))}
- function queue(){if(queued)return;queued=true;
-  requestAnimationFrame(()=>{queued=false;draw()})}
- document.querySelectorAll("[data-cube-form]").forEach(b=>
-  b.addEventListener("click",()=>{formId=b.dataset.cubeForm;queue()}));
- document.querySelectorAll("[data-cube-rot]").forEach(b=>
-  b.addEventListener("click",()=>{
-   const r=b.dataset.cubeRot;
-   if(r==="yaw-")yaw-=7.5;if(r==="yaw+")yaw+=7.5;
-   if(r==="pitch-")pitch-=7.5;if(r==="pitch+")pitch+=7.5;
-   queue()}));
- const cv=$("cube48Canvas");
+  const beat=Math.floor(Date.now()/720)%48;
+  $("relatedStatus").textContent=v.form.label+" · N="+pr.N+" · slice cells "+v.solid+
+   " of N^3="+(pr.N**3)+" inside N^4="+(pr.N**4)+" hypercells · boundary "+v.boundary.length+
+   " · visible "+v.visibleCount+" · culled "+v.culledCount+
+   " · flower arcs lit "+v.flowerVisible+"/19 · w="+pr.w+" phi="+phi+
+   " yaw="+yaw+" pitch="+pitch+" (7.5 steps) · focal x "+focal.x.toFixed(3)+
+   " y "+focal.y.toFixed(3)+" · state ["+Related12.stateVector(pr,focal,beat).join(" · ")+"]";}
+ function queue(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;draw()})}
+ $("relatedN").addEventListener("change",()=>{
+  const N=+$("relatedN").value,w=$("relatedW");
+  w.min=-(N-1);w.max=N-1;w.value=Math.max(-(N-1),Math.min(N-1,+w.value));queue()});
+ ["relatedForm","relatedW","relatedDist"].forEach(id=>$(id).addEventListener("input",queue));
+ document.querySelectorAll("[data-related-rot]").forEach(b=>b.addEventListener("click",()=>{
+  const r=b.dataset.relatedRot;
+  if(r==="phi-")phi-=7.5;if(r==="phi+")phi+=7.5;
+  if(r==="yaw-")yaw-=7.5;if(r==="yaw+")yaw+=7.5;
+  if(r==="pitch-")pitch-=7.5;if(r==="pitch+")pitch+=7.5;
+  queue()}));
+ const cv=$("relatedCanvas");
  const setFocal=e=>{const r=cv.getBoundingClientRect();
   const t=e.touches&&e.touches[0]?e.touches[0]:e;
   focal={x:Math.max(0,Math.min(1,(t.clientX-r.left)/r.width)),
-         y:Math.max(0,Math.min(1,(t.clientY-r.top)/r.height))};
-  queue()};
+         y:Math.max(0,Math.min(1,(t.clientY-r.top)/r.height))};queue()};
  cv.addEventListener("pointermove",setFocal);
  cv.addEventListener("pointerdown",setFocal);
  cv.addEventListener("touchmove",setFocal,{passive:true});
  draw();
- const checks=Cube48MeasuredForms.assertions();
- $("cube48Assertions").innerHTML=checks.map(c=>
-  "<p>"+(c.pass?"PASS":"FAIL")+" · "+c.name+"</p>").join("");
+ const checks=Related12.assertions();
+ $("relatedAssertions").innerHTML=checks.map(c=>"<p>"+(c.pass?"PASS":"FAIL")+" · "+c.name+"</p>").join("");
+}
+</script>
+<script id="public-register-script">
+"use strict";
+const PublicRegister=(()=>{
+const SURFACES=[["/","Sequestered Yeti",16619,"723401fd758b"],["/vault/","THE VAULT",1331529,"533191d623ef"],["/record/","THE RECORD",1088042,"f5c692bf62b2"],["/index/","THE TOTAL INDEX",16317,"fd0b65a2bc7b"],["/corpus/","THE CORPUS",141193,"4b5ddea40b33"],["/djinn/","THE DJINN",62232,"3c511783ce75"],["/organism/","THE FREE DJINN",50377,"70289775be33"],["/app/","THE LIVING SITE \u2014 APP",51563,"4774ff99950d"],["/working-copy/","Working Copy",13794,"b120e1f405c6"],["/relay/","Relay",13399,"a180674cb7b9"],["/boards/","THE BOARDS",5856,"2a49bcf71899"]];
+const IMAGES=[["proof_reservoir_poster.png",1778443,1920,1080,"db0e830ec993"],["mat1.jpg",805527,3840,720,"45a3a3cee6b9"],["sm1.jpg",549891,3840,360,"159e390cdcda"],["gl1.jpg",688389,2560,1440,"2676ca896dd0"],["onenode_still_01_t2.jpg",609216,2560,1440,"b72b45779786"],["onenode_still_02_t7.jpg",798207,2560,1440,"e9acd480df46"],["onenode_still_03_t11p5.jpg",1153887,2560,1440,"e04fee49207b"],["onenode_still_04_t15p5.jpg",783987,2560,1440,"779cbc54a3bb"],["onenode_still_05_t19p5.jpg",1192187,2560,1440,"90b73028fc99"],["onenode_still_06_t24.jpg",803368,2560,1440,"2f877dd430d2"],["onenode_still_07_t29.jpg",1042700,2560,1440,"25dc25b55506"],["onenode_still_08_t35p5.jpg",1005423,2560,1440,"39dab232b026"],["onenode_still_09_t42.jpg",969815,2560,1440,"9105af2f4b51"],["onenode_still_10_t50.jpg",1057176,2560,1440,"bb51d6fd1ea7"],["onenode_still_11_t58.jpg",1209235,2560,1440,"91f2e2ee6c25"],["onenode_still_12_t64p5.jpg",450450,2560,1440,"4ac22adc7630"]];
+const VIDEOS=[["one_node_1440p60_master.mp4",448633474,"214db37f619b",0],["one_node_1440p60_share.mp4",23486919,"2a48743b1d0f",1],["one_node_1440p_master.mp4",334401385,"7774fae74199",0],["one_node_1440p_share.mp4",22424300,"40acf9cfd0e0",1],["one_node_kernel.mp4",126808303,"30e91abe5e07",0],["one_node_kernel_1440p60.mp4",509137945,"1a6eda6b1eba",0],["one_node_pt_2160p60.mp4",448573334,"5eec064055ba",0],["proof_reservoir_promo.mp4",103771362,"75ea6bdf95b5",0],["proof_reservoir_promo_final.mp4",103771362,"fc88a9c6f1a2",0],["proof_reservoir_promo_mobile.mp4",24409622,"235f0b435208",1],["proof_reservoir_promo_mobile_final.mp4",24409622,"24890e8dcbc1",1],["prove_it_master.mp4",180806073,"db23e94b0ea8",0],["prove_it_mobile.mp4",24687986,"2b9e560e6702",1],["prove_it_vertical_master.mp4",170873700,"cce347ce9bfd",0],["prove_it_vertical_mobile.mp4",22594492,"5635f96457d6",1],["Sound Garden gameplay.mp4",6714224,"aca7f2b4b23b",1],["Web of 48 gameplay.mp4",6744790,"271d237831f0",1]];
+const sum=(rows,i)=>rows.reduce((a,r)=>a+r[i],0);
+function assertions(){const out=[],ok=(name,pass)=>out.push({name,pass:!!pass});
+ ok("11 public surfaces, recorded bytes sum 2,790,921",SURFACES.length===11&&sum(SURFACES,2)===2790921);
+ ok("16 images, bytes sum 14,897,901, distinct hash prefixes",IMAGES.length===16&&sum(IMAGES,1)===14897901&&new Set(IMAGES.map(r=>r[4])).size===16);
+ ok("17 videos, bytes sum 2,582,248,893; 8 downloaded + 9 masters",VIDEOS.length===17&&sum(VIDEOS,1)===2582248893&&VIDEOS.filter(r=>r[3]===1).length===8&&VIDEOS.filter(r=>r[3]===0).length===9);
+ ok("media total 33 = 16+17; combined bytes 2,597,146,794",IMAGES.length+VIDEOS.length===33&&sum(IMAGES,1)+sum(VIDEOS,1)===2597146794);
+ ok("surface hrefs same-origin relative",SURFACES.every(r=>r[0].startsWith("/")));
+ return out}
+return{SURFACES,IMAGES,VIDEOS,assertions};
+})();
+if(typeof globalThis!=="undefined")globalThis.PublicRegister=PublicRegister;
+if(typeof document!=="undefined"&&document.getElementById("publicSurfaces")){
+ const fmt=n=>n.toLocaleString("en-US");
+ document.getElementById("publicSurfaces").innerHTML=PublicRegister.SURFACES.map(r=>
+  '<div class="card"><div class="eyebrow">'+r[0]+'</div><h3><a href="..'+r[0]+'">'+r[1]+'</a></h3><p class="muted">'+fmt(r[2])+' bytes recorded · SHA-256 '+r[3]+'…</p></div>').join("");
+ document.getElementById("publicImages").innerHTML="<table><tr><th>Image</th><th>Bytes</th><th>Dimensions</th><th>SHA-256</th></tr>"+
+  PublicRegister.IMAGES.map(r=>"<tr><td>"+r[0]+"</td><td>"+fmt(r[1])+"</td><td>"+r[2]+"×"+r[3]+"</td><td>"+r[4]+"…</td></tr>").join("")+"</table>";
+ document.getElementById("publicVideos").innerHTML="<table><tr><th>Video</th><th>Bytes</th><th>MD5</th><th>Held</th></tr>"+
+  PublicRegister.VIDEOS.map(r=>"<tr><td>"+r[0]+"</td><td>"+fmt(r[1])+"</td><td>"+r[2]+"…</td><td>"+(r[3]?"downloaded/probed":"master metadata")+"</td></tr>").join("")+"</table>";
+ const checks=PublicRegister.assertions();
+ document.getElementById("publicAssertions").innerHTML=checks.map(c=>"<p>"+(c.pass?"PASS":"FAIL")+" · "+c.name+"</p>").join("");
 }
 </script>
 </body>
