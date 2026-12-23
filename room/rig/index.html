@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rig check</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Reads a steering wheel, pedals, screen and graphics card, and tells you what works.">
+<style>
+:root{--night:#101a24;--deep:#0a1118;--ink:#efe6d6;--quiet:#a9b0b3;--sun:#f2b25c;--sea:#5f8f9d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 90% at 50% 0,var(--night),var(--deep));color:var(--ink);font:17px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:820px;margin:0 auto;padding:32px 24px 56px}
+h1{font-size:30px;font-weight:400;margin:0 0 4px}
+p{margin:0 0 12px;max-width:62ch}
+.quiet{color:var(--quiet)}
+canvas{display:block;width:100%;height:auto;margin:8px 0}
+#say{font-size:23px;min-height:2.9em;margin:0}
+button{font:inherit;color:var(--deep);background:var(--sun);border:0;border-radius:24px;padding:10px 22px;cursor:pointer;margin:0 10px 10px 0}
+button.second{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--sea)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 20px;margin:20px 0}
+dt{color:var(--quiet)}dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:520px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Rig check</h1>
+<p class="quiet">This finds out what the rig is made of. It only listens: it never moves the wheel, and nothing leaves this computer.</p>
+<canvas id="view" width="1640" height="620" role="img" aria-label="The sun follows the steering wheel. The two arcs below it follow the pedals."></canvas>
+<p id="say" aria-live="polite"></p>
+<div>
+<button id="next" hidden></button>
+<button id="motor" class="second">Check the wheel's motor</button>
+<button id="copy" class="second">Copy results</button>
+</div>
+<dl id="out"></dl>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), out=new Map(), say=t=>{if($("say").textContent!==t)$("say").textContent=t;};
+function put(k,v){ if(out.get(k)===v)return; out.set(k,v); const d=$("out"); d.textContent=""; for(const [a,b] of out){const t=document.createElement("dt"),e=document.createElement("dd");t.textContent=a;e.textContent=b;d.append(t,e);} }
+
+/* ---- the computer ---- */
+(function(){
+  const g=document.createElement("canvas").getContext("webgl2");
+  if(!g) put("Graphics card","No WebGL2, so the game cannot draw here");
+  else { const x=g.getExtension("WEBGL_debug_renderer_info"); put("Graphics card",g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER)); }
+  put("This screen",`${Math.round(screen.width*devicePixelRatio)} x ${Math.round(screen.height*devicePixelRatio)}`+(screen.isExtended?", with another screen attached":""));
+  if(navigator.xr) navigator.xr.isSessionSupported("immersive-vr").then(y=>put("Headset",y?"Ready for VR in this browser":"Not found. Start Quest Link, then reload this page")).catch(()=>put("Headset","The browser would not say"));
+  else put("Headset","This browser has no VR support. Use Chrome or Edge");
+  if(navigator.mediaDevices?.enumerateDevices) navigator.mediaDevices.enumerateDevices().then(d=>put("Webcam",d.some(c=>c.kind==="videoinput")?"Found. It has not been turned on":"Not found")).catch(()=>{});
+})();
+
+/* ---- the wheel: find each control by asking for one movement at a time ---- */
+const STEPS=[
+  {key:"steer",ask:"Turn the wheel slowly all the way left, all the way right, then back to the middle.",need:1.2},
+  {key:"go",ask:"Press the accelerator all the way down, then let go.",need:.6},
+  {key:"stop",ask:"Press the brake as hard as you would for a corner, then let go.",need:.3}];
+let pad=null, step=-1, lo=[],hi=[],rest=[],found={}, last=0, gaps=[], frames=[], waitUntil=0;
+const median=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1];};
+const pads=()=>[...(navigator.getGamepads?.()||[])].filter(Boolean);
+/* a wheel is preferred over an ordinary controller when both are plugged in */
+const choose=l=>l.find(p=>/wheel|racing|driving|base|fanatec|moza|simucube|thrustmaster|logitech|simagic/i.test(p.id)&&p.mapping!=="standard")||l.find(p=>p.mapping!=="standard")||l[0];
+function begin(i){ step=i; const p=pads().find(q=>q.index===pad); if(!p)return; rest=[...p.axes,...p.buttons.map(b=>b.value)]; lo=[...rest]; hi=[...rest]; }
+function read(p,f){ return f<p.axes.length?p.axes[f]:p.buttons[f-p.axes.length]?.value??0; }
+function norm(p,key){ const c=found[key]; if(!c)return 0; const v=read(p,c.i); return key==="steer"?Math.max(-1,Math.min(1,(2*v-c.lo-c.hi)/(c.hi-c.lo))):Math.max(0,Math.min(1,(v-c.rest)/(c.far-c.rest))); }
+function poll(){
+  const list=pads(), p=pad===null?null:list.find(q=>q.index===pad);
+  if(!p){ if(pad!==null){pad=null;step=-1;found={};gaps=[];last=0;out.delete("Wheel speed");put("Wheel","Unplugged");}
+    const c=choose(list); if(c){pad=c.index;put("Wheel",c.id.replace(/\s+/g," "));put("Controls",`${c.axes.length} axes, ${c.buttons.length} buttons`);begin(0);} return; }
+  if(p.timestamp!==last){ if(last){const g=p.timestamp-last; if(g>0&&g<100){gaps.push(g); if(gaps.length>2000)gaps.shift();}} last=p.timestamp; }
+  if(step<0||step>=STEPS.length||performance.now()<waitUntil)return;
+  const n=p.axes.length+p.buttons.length; let best=-1,span=0;
+  for(let i=0;i<n;i++){ if(Object.values(found).some(f=>f.i===i))continue; if(STEPS[step].key==="steer"&&i>=p.axes.length)continue;
+    const v=read(p,i);
+    /* browsers report 0 for a pedal until it first moves, then jump to its real resting value */
+    if(STEPS[step].key!=="steer"&&rest[i]===0&&lo[i]===0&&hi[i]===0&&Math.abs(v)>.4){rest[i]=lo[i]=hi[i]=v;continue;}
+    lo[i]=Math.min(lo[i],v); hi[i]=Math.max(hi[i],v); if(hi[i]-lo[i]>span){span=hi[i]-lo[i];best=i;} }
+  if(best<0||span<STEPS[step].need)return;
+  const v=read(p,best), both=hi[best]-rest[best]>.4&&rest[best]-lo[best]>.4, home=Math.abs(v-rest[best])<.12*span;
+  if(home&&(STEPS[step].key!=="steer"||both)){
+    const far=hi[best]-rest[best]>rest[best]-lo[best]?hi[best]:lo[best];
+    found[STEPS[step].key]={i:best,lo:lo[best],hi:hi[best],rest:rest[best],far};
+    put({steer:"Steering",go:"Accelerator",stop:"Brake"}[STEPS[step].key],`Works, control ${best+1}, travel ${lo[best].toFixed(2)} to ${hi[best].toFixed(2)}`);
+    waitUntil=performance.now()+600; begin(step+1);
+  }
+}
+/* poll faster than any frame: a message to ourselves returns in well under a millisecond, held to one look per half millisecond */
+const ch=new MessageChannel(); let look=0; ch.port1.onmessage=()=>{const t=performance.now(); if(t-look>=.5){look=t;poll();} document.hidden?setTimeout(()=>ch.port2.postMessage(0),200):ch.port2.postMessage(0);}; ch.port2.postMessage(0);
+
+/* ---- the motor: read what the wheel says it can do, send nothing ---- */
+const walk=(c,f)=>c.forEach(x=>{f(x);walk(x.children||[],f);});
+$("motor").onclick=async()=>{
+  if(!navigator.hid){put("Motor","This browser cannot see it. Use Chrome or Edge on the computer");return;}
+  let d; try{ d=await navigator.hid.requestDevice({filters:[{usagePage:1,usage:4},{usagePage:1,usage:5},{usagePage:1,usage:8},{usagePage:2},{usagePage:15}]}); }catch(e){put("Motor","The browser refused: "+e.message);return;}
+  if(!d.length){put("Motor","Nothing chosen yet. Pick the wheel in the browser's list");return;}
+  let std=false,own=false,effects=new Set(),sends=0; const names={0x26:"constant force",0x27:"ramp",0x30:"square",0x31:"sine",0x32:"triangle",0x40:"spring",0x41:"damper",0x42:"inertia",0x43:"friction"};
+  for(const h of d) walk(h.collections,c=>{ if(c.usagePage===15)std=true; if(c.usagePage>=0xff00)own=true; sends+=(c.outputReports||[]).length;
+    for(const r of c.outputReports||[])for(const it of r.items||[])for(const u of it.usages||[]) if(u>>>16===15&&names[u&0xffff])effects.add(names[u&0xffff]); });
+  const hex=n=>n.toString(16).padStart(4,"0");
+  put("Wheel's own name",d.map(h=>`${h.productName||"unnamed"} (${hex(h.vendorId)}:${hex(h.productId)})`).filter((x,i,a)=>a.indexOf(x)===i).join(", "));
+  put("Motor",std?"Standard motor controls found"+(effects.size?": "+[...effects].join(", "):""):own||sends?"The maker's own controls. They need a match written for this model":"No motor controls visible to the browser. It needs our Windows helper");
+};
+$("copy").onclick=async()=>{ const t=[...out].map(([a,b])=>a+": "+b).join("\n"); try{await navigator.clipboard.writeText(t);}catch{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove();} $("copy").textContent="Copied"; setTimeout(()=>$("copy").textContent="Copy results",1500); };
+$("next").onclick=()=>{ if(step>=0&&step<STEPS.length){ put({steer:"Steering",go:"Accelerator",stop:"Brake"}[STEPS[step].key],"Skipped"); begin(step+1);} };
+
+/* ---- the picture: the sun is the steering, two arcs are the pedals. No straight lines. ---- */
+const cv=$("view"),cx=cv.getContext("2d"); let sunA=0,prevA=0,tPrev=0,told=0;
+function arc(x,y,r,a,b,w,c){cx.beginPath();cx.arc(x,y,r,a,b);cx.lineWidth=w;cx.strokeStyle=c;cx.lineCap="round";cx.stroke();}
+function draw(t){
+  if(tPrev){frames.push(t-tPrev); if(frames.length>240)frames.shift();} tPrev=t;
+  const p=pad===null?null:pads().find(q=>q.index===pad), s=p?norm(p,"steer"):0;
+  const X=820,Y=1500,R=1230,ang=-Math.PI/2+s*.55; cx.clearRect(0,0,1640,620);
+  arc(X,Y,R,-Math.PI/2-.6,-Math.PI/2+.6,3,"#5f8f9d");
+  const sx=X+R*Math.cos(ang),sy=Y+R*Math.sin(ang),g=cx.createRadialGradient(sx,sy,8,sx,sy,190); g.addColorStop(0,"rgba(242,178,92,.55)"); g.addColorStop(1,"rgba(242,178,92,0)");
+  cx.fillStyle=g;cx.beginPath();cx.arc(sx,sy,190,0,7);cx.fill(); cx.fillStyle="#f2b25c";cx.beginPath();cx.arc(sx,sy,34,0,7);cx.fill();
+  const go=p?norm(p,"go"):0,st=p?norm(p,"stop"):0,a0=-Math.PI/2;
+  arc(X,Y,R-130,a0+.04,a0+.34,16,"rgba(95,143,157,.3)"); if(go>.01)arc(X,Y,R-130,a0+.04,a0+.04+.3*go,16,"#efe6d6");
+  arc(X,Y,R-130,a0-.34,a0-.04,16,"rgba(95,143,157,.3)"); if(st>.01)arc(X,Y,R-130,a0-.04-.3*st,a0-.04,16,"#f2b25c");
+  cx.fillStyle="#a9b0b3";cx.font="26px Georgia, serif";cx.textAlign="center";cx.fillText("brake",X-215,Y-R+205);cx.fillText("accelerator",X+215,Y-R+205);
+  if(t-told>300){ told=t;
+    if(!navigator.getGamepads)say("This browser cannot read a wheel. Use Chrome or Edge.");
+    else if(pad===null)say("Plug in the wheel and press any button on it.");
+    else if(step<STEPS.length)say(STEPS[step].ask);
+    else say("That is everything it can hear. Now check the motor, then copy the results.");
+    const n=$("next"); n.hidden=!(pad!==null&&step<STEPS.length); n.textContent="Skip this one";
+    if(frames.length>60)put("Picture rate",`${Math.round(1000/median(frames))} a second`);
+    if(gaps.length>100)put("Wheel speed",`New reading every ${median(gaps).toFixed(1)} ms, slowest one in twenty ${[...gaps].sort((a,b)=>a-b)[Math.floor(gaps.length*.95)].toFixed(1)} ms`);
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

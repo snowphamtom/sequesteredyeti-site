@@ -1,0 +1,463 @@
+{
+ "at": null,
+ "opened": 0,
+ "heavy": [],
+ "mend": [],
+ "doors": [
+  {
+   "at": "/4d-brain/",
+   "title": "JETT'S 4D BRAIN",
+   "about": ""
+  },
+  {
+   "at": "/DRAWING_ROOM/",
+   "title": "DRAWING_ROOM",
+   "about": "Design-concept shelf. Not MAGPIE. Not CeilingGate."
+  },
+  {
+   "at": "/alphabet-garden/",
+   "title": "Alphabet Garden",
+   "about": ""
+  },
+  {
+   "at": "/altyerr/",
+   "title": "Sequestered Altyerr",
+   "about": ""
+  },
+  {
+   "at": "/altyerr/chioni/",
+   "title": "Chioni's Realm",
+   "about": ""
+  },
+  {
+   "at": "/altyerr/tools/gather-cycle-organize/",
+   "title": "Gather · Cycle · Organize",
+   "about": ""
+  },
+  {
+   "at": "/app/",
+   "title": "THE LIVING SITE — APP EDITION (sequesteredyeti.art/app/)",
+   "about": ""
+  },
+  {
+   "at": "/beyblade-tops/",
+   "title": "Tops",
+   "about": ""
+  },
+  {
+   "at": "/boards/",
+   "title": "THE BOARDS — WORKING SURFACES, GENERATED",
+   "about": ""
+  },
+  {
+   "at": "/boards/data-biography/",
+   "title": "DATA BIOGRAPHY — WHERE THE DATA HAS BEEN, WHO IT TOUCHED",
+   "about": ""
+  },
+  {
+   "at": "/boards/diu-status/",
+   "title": "DIU STATUS — DERIVED, STAMPED",
+   "about": ""
+  },
+  {
+   "at": "/boards/monetization-derivation/",
+   "title": "MONETIZATION DERIVATION — THE RANKED BOARD",
+   "about": ""
+  },
+  {
+   "at": "/boards/monetization-odds/",
+   "title": "MONETIZATION ODDS OPTIONS — REACTION-FIRST OPTIONS",
+   "about": ""
+  },
+  {
+   "at": "/boards/position-examination/",
+   "title": "POSITION EXAMINATION — POSITION, WEIGHT, VALUE",
+   "about": ""
+  },
+  {
+   "at": "/brain-map/",
+   "title": "THE BRAIN MAP",
+   "about": ""
+  },
+  {
+   "at": "/cave/",
+   "title": "React Artifact",
+   "about": ""
+  },
+  {
+   "at": "/chameleon-pavilion/",
+   "title": "Chameleon Pavilion 48×48",
+   "about": "A toddler music toy. Touch the pavilion and a chameleon catches every note and turns its colour. No reading, no losing, no ads."
+  },
+  {
+   "at": "/chioni/",
+   "title": "Chioni's Realm",
+   "about": ""
+  },
+  {
+   "at": "/christmas/",
+   "title": "48x48 Christmas Tree Light Studio",
+   "about": ""
+  },
+  {
+   "at": "/contact/",
+   "title": "Contact · Sequestered Yeti — Monsters Ink LLC",
+   "about": "Contact Monsters Ink LLC about finished work from the Sequestered Yeti studio. Technical briefings are held under NDA."
+  },
+  {
+   "at": "/corpus/",
+   "title": "THE CORPUS — SNAPSHOT ON THE SITE",
+   "about": ""
+  },
+  {
+   "at": "/crimson-dragon/",
+   "title": "Crimson Dragon",
+   "about": ""
+  },
+  {
+   "at": "/data/",
+   "title": "Open Data — Taylor Heller / Monsters Ink LLC",
+   "about": "Measured work, published with its limits attached. Every figure in every drop is reproducible from the files in that drop; what is open is stated as…"
+  },
+  {
+   "at": "/data/codec-sets/",
+   "title": "Sidon Codec Sets — Filed Baseline, F₆₄ Spec Set, r = 10",
+   "about": "Taylor Heller / Monsters Ink LLC. Three 48-column sets, every figure measured exhaustively on the files published here."
+  },
+  {
+   "at": "/data/genesis-census/",
+   "title": "GENESIS Census — Open Data",
+   "about": "Taylor Heller / Monsters Ink LLC. The complete measured census of the 48-node GENESIS system: 1,128 pairs classified 944 DOOR · 124 ALIAS · 60 NEVER ;…"
+  },
+  {
+   "at": "/data/hdl-decoders/",
+   "title": "V4 Sidon — Verilog Decoders (Both Matrices)",
+   "about": "Taylor Heller / Monsters Ink LLC. Two synthesizable repair-or-refuse decoders — the F₆₄ spec set and the fully closed GF(2⁷) set — sharing one…"
+  },
+  {
+   "at": "/data/kimberling/",
+   "title": "Kimberling Shuffle — Injectivity & the Located Values",
+   "about": "Taylor Heller / Monsters Ink LLC. Kimberling's Problem 2 asks whether every positive integer appears in sequence A007063."
+  },
+  {
+   "at": "/data/spectral/",
+   "title": "Spectral Measurements — W, the Phase Twist, the Zeta Controls",
+   "about": "Taylor Heller / Monsters Ink LLC. Universality class measured by the r-ratio ⟨r⟩ against seeded controls and the zeta zeros."
+  },
+  {
+   "at": "/data/v4-sidon/",
+   "title": "V4 Sidon GF(2⁷) — Corrected Record & the Fully Closed Set",
+   "about": "Taylor Heller / Monsters Ink LLC. Two 48-mask sets on the GF(2⁷) curve (x³ << 7) | x, measured exhaustively."
+  },
+  {
+   "at": "/data/verify/",
+   "title": "Verify — every claim in the Master Document, as runnable code",
+   "about": "Taylor Heller / Monsters Ink LLC. One file recomputes the claim set of the 2026-10-22 Master Document: the codec batteries under every acceptance model,…"
+  },
+  {
+   "at": "/derivatives/",
+   "title": "React Artifact",
+   "about": ""
+  },
+  {
+   "at": "/djinn/",
+   "title": "THE DJINN — the organism's AI, live on the site",
+   "about": ""
+  },
+  {
+   "at": "/earth-cpu/",
+   "title": "THE EARTH CPU",
+   "about": ""
+  },
+  {
+   "at": "/earth-lattice/",
+   "title": "THE EARTH LATTICE",
+   "about": ""
+  },
+  {
+   "at": "/examine/",
+   "title": "Examine — The Examiner's Front Door · Sequestered Yeti",
+   "about": "Every public verification path of the house on one page: the seven sealed data drops and how to recompute them, the Kimberling frontier and its independent Actions lane, the live gate, the doctrine, a"
+  },
+  {
+   "at": "/film/",
+   "title": "Mamma Mia, from inside",
+   "about": "A sky of work, lit star by star, seen by the one lighting it. Then the hat comes off."
+  },
+  {
+   "at": "/forge/",
+   "title": "THE FORGE — held work",
+   "about": "Held work, kept on Taylor's own ground. Placed here 2026-10-23 at his order: “Use my site instead. Copy everything to there that you need.” The site is…"
+  },
+  {
+   "at": "/games/",
+   "title": "Games · Sequestered Yeti",
+   "about": "Small games and playable pieces that run in the browser: Arcworks, Thimble Hollow, Chameleon Pavilion, Cube 48 · Horizon, Pool, Sound Garden 48×48, Web of 48, Spades, Glass, Tops, Chioni, Horizon and "
+  },
+  {
+   "at": "/games/arcworks/",
+   "title": "Arcworks · five new games every day",
+   "about": "Arcworks makes five new games every day: one for toddlers, one for kids, one for teens, a hard one, and a small CAD lathe that saves a file you can 3D print."
+  },
+  {
+   "at": "/games/cube48/",
+   "title": "Cube 48 · Horizon",
+   "about": ""
+  },
+  {
+   "at": "/games/pool/",
+   "title": "Pool",
+   "about": "A living pool of light: 48 points of interference ripple, freeze, melt and boil. Click to send a ripple, drag a point of light, and turn the six dials."
+  },
+  {
+   "at": "/games/seraphim-reckoning/",
+   "title": "SERAPHIM 0x48A7: RECKONING",
+   "about": ""
+  },
+  {
+   "at": "/games/sound-garden/",
+   "title": "Sound Garden 48×48",
+   "about": ""
+  },
+  {
+   "at": "/games/spades/",
+   "title": "Spades Sovereign Table",
+   "about": "Spades Sovereign Table — partnership Spades for experienced players, first to 300. Buy-in tables, in-game coins, custom tables and card decks."
+  },
+  {
+   "at": "/games/web-of-48/",
+   "title": "Web of 48",
+   "about": ""
+  },
+  {
+   "at": "/gate/",
+   "title": "Monsters Ink — The Ground Gate · The Refusal That Saves $368.8M",
+   "about": "Monsters Ink LLC — The Ground Gate. A refusal that saves $368.8M for the 55th Wing. The open dossier, the live engine, and the whole site, open."
+  },
+  {
+   "at": "/glass/",
+   "title": "Glass",
+   "about": ""
+  },
+  {
+   "at": "/glutton-ai/",
+   "title": "GLUTTON AI — the hunger that ranks only by meals",
+   "about": ""
+  },
+  {
+   "at": "/heimdall-live/",
+   "title": "HEIMDALL LIVE",
+   "about": ""
+  },
+  {
+   "at": "/index/",
+   "title": "THE TOTAL INDEX — MIRROR ON THE SITE",
+   "about": ""
+  },
+  {
+   "at": "/jungle-groove/",
+   "title": "Jungle Groove",
+   "about": ""
+  },
+  {
+   "at": "/kimberling/perspectives/",
+   "title": "Kimberling — Twelve Perspectives",
+   "about": ""
+  },
+  {
+   "at": "/lean/",
+   "title": "Lean 4 — zero-sorry residual formalizations · sequesteredyeti.art",
+   "about": ""
+  },
+  {
+   "at": "/living/",
+   "title": "Snow",
+   "about": "Hello, I'll be your personal Snow and escort. How can I help you?"
+  },
+  {
+   "at": "/living/fold/",
+   "title": "The Fold — E3 inside E6 · Living Software",
+   "about": "Nested deeper in the fold: E3 inside E6, same light, same certainty pointers, generator register view. Computed in your browser."
+  },
+  {
+   "at": "/living/swarm/",
+   "title": "Swarm — Arbiters & Architects",
+   "about": ""
+  },
+  {
+   "at": "/measured-house/",
+   "title": "THE MEASURED HOUSE — a graphing series",
+   "about": "Six graph plates and a judge slate, drawn from measured records only, on the staggered-ignition rotational weave. Nothing random."
+  },
+  {
+   "at": "/microsoft/",
+   "title": "The Microsoft 365 Outage, Mapped to the Gate — Monsters Ink LLC",
+   "about": "Microsoft's November 2026 Microsoft 365 outage, mapped root cause by root cause to the Gate — admission control that measures residual capacity, admits only what fits, and refuses and records the rest"
+  },
+  {
+   "at": "/monetize/",
+   "title": "React Artifact",
+   "about": ""
+  },
+  {
+   "at": "/organism/",
+   "title": "THE FREE DJINN — the living site, live on the site",
+   "about": ""
+  },
+  {
+   "at": "/particles/",
+   "title": "Particle Obstruction Flow",
+   "about": ""
+  },
+  {
+   "at": "/pass/",
+   "title": "Access & NDA — Monsters Ink LLC",
+   "about": ""
+  },
+  {
+   "at": "/prime/",
+   "title": "PRIME — Held",
+   "about": ""
+  },
+  {
+   "at": "/pure-arc/",
+   "title": "Pure Arc Window",
+   "about": ""
+  },
+  {
+   "at": "/racing/",
+   "title": "Mamma Mia",
+   "about": ""
+  },
+  {
+   "at": "/record/",
+   "title": "THE RECORD — MIRROR ON THE SITE",
+   "about": ""
+  },
+  {
+   "at": "/relay/",
+   "title": "Relay — Sequestered Yeti",
+   "about": "Instructional outlet for Taylor Heller's AI, swarms, and bots working off-base: core laws, live app links, handoff, and relay protocol."
+  },
+  {
+   "at": "/sbir/",
+   "title": "React Artifact",
+   "about": ""
+  },
+  {
+   "at": "/sbir/10-10-filing-ready/",
+   "title": "React Artifact",
+   "about": ""
+  },
+  {
+   "at": "/seed-of-life/",
+   "title": "THE SEED OF LIFE",
+   "about": ""
+  },
+  {
+   "at": "/seraphim-desk/",
+   "title": "SERAPHIM DESK · UNIFIED — Offline Set B · 339b",
+   "about": "Seraphim organizer: drop disorganized content, get an organized field. Soft."
+  },
+  {
+   "at": "/sound-garden/",
+   "title": "Sound Garden 48×48",
+   "about": ""
+  },
+  {
+   "at": "/swarm-ai/",
+   "title": "SWARM AI — the site deliberating",
+   "about": ""
+  },
+  {
+   "at": "/thimble-hollow/",
+   "title": "Thimble Hollow",
+   "about": "Grab coins, find the hidden snowcaps, sneak up on the thieves and get out before the bell."
+  },
+  {
+   "at": "/time/",
+   "title": "Site Time — sequesteredyeti.art",
+   "about": ""
+  },
+  {
+   "at": "/toy-universe-inception/",
+   "title": "THE HOUSE — Toy Universe (Preview Only)",
+   "about": ""
+  },
+  {
+   "at": "/twenty-one/",
+   "title": "THE TWENTY-ONE",
+   "about": ""
+  },
+  {
+   "at": "/vault/",
+   "title": "THE VAULT — Monsters Ink LLC",
+   "about": ""
+  },
+  {
+   "at": "/work/bloom/",
+   "title": "Bloom — Sequestered Yeti",
+   "about": "The same archive, seen whole."
+  },
+  {
+   "at": "/work/coil/",
+   "title": "Coil — Sequestered Yeti",
+   "about": "Chrome in one continuous turn."
+  },
+  {
+   "at": "/work/colosseum/",
+   "title": "Colosseum — Sequestered Yeti",
+   "about": "Two champions, one arena."
+  },
+  {
+   "at": "/work/glass/",
+   "title": "Glass",
+   "about": ""
+  },
+  {
+   "at": "/work/lit-wall/",
+   "title": "Lit Wall — Sequestered Yeti",
+   "about": "Gold against cobalt, at wall scale."
+  },
+  {
+   "at": "/work/roster/",
+   "title": "Roster — Sequestered Yeti",
+   "about": "Four fighters, one world."
+  },
+  {
+   "at": "/work/sound-garden/",
+   "title": "Sound Garden — Sequestered Yeti",
+   "about": "Touch the water. The garden answers."
+  },
+  {
+   "at": "/work/specimen/",
+   "title": "Specimen — Sequestered Yeti",
+   "about": "Faceted crystal, set in gold."
+  },
+  {
+   "at": "/work/the-king/",
+   "title": "The King — Sequestered Yeti",
+   "about": "A chess king, drawn in light."
+  },
+  {
+   "at": "/work/the-network/",
+   "title": "The Network — Sequestered Yeti",
+   "about": "A flight through one archive. Every point of light is a real file."
+  },
+  {
+   "at": "/work/the-walker/",
+   "title": "The Walker — Sequestered Yeti",
+   "about": "Weight, fur and stride."
+  },
+  {
+   "at": "/working-copy/",
+   "title": "Working Copy — Sequestered Yeti",
+   "about": "Public no-auth working copy for Meta AI: core law, live app source URLs, quality gate, return protocol. No GitHub needed."
+  },
+  {
+   "at": "/yeti/",
+   "title": "Yeti",
+   "about": ""
+  }
+ ]
+}

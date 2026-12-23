@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The room</title>
+<meta name="description" content="Say what you need. If there is a door for it, it opens here.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/front-door/theme.css?v=2">
+<style>
+body{min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 50% 108%,#2a1b10 0,#120f14 38%,var(--obsidian) 72%)}
+.home{align-self:flex-start;padding:18px max(20px,4vw);color:var(--pearl-dim);text-decoration:none;font-size:15px}.home:hover{color:var(--gold-bright)}
+.ask{width:min(100% - 40px,760px);margin:clamp(12px,5vh,56px) auto 0}
+.ask label{display:block;font:300 clamp(2.3rem,8vw,4.2rem)/1.05 var(--display);text-align:center;text-wrap:balance}
+.ask input{display:block;width:100%;margin-top:clamp(14px,3vh,28px);padding:12px 6px 14px;font:300 clamp(1.35rem,4.4vw,1.9rem)/1.2 var(--display);text-align:center;color:var(--gold-bright);caret-color:var(--lantern);background:none;border:0;border-bottom:1px solid var(--gold-line);border-radius:0}
+.ask input::-webkit-search-cancel-button{display:none}.ask input::placeholder{color:#8d97a0;opacity:1}.ask input:focus{outline:0;border-color:var(--gold-bright);box-shadow:0 14px 22px -18px var(--lantern)}
+#why{min-height:3.2em;margin:16px auto 0;padding:0 20px;max-width:calc(46ch + 40px);text-align:center;color:var(--pearl-dim);font-size:16px}
+#why a{color:var(--gold-bright);text-underline-offset:4px}
+/* the wall: every door is an arch, and the better it fits the need the taller it stands */
+#wall{flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;align-content:flex-end;gap:28px clamp(14px,2.6vw,38px);list-style:none;padding:26px max(20px,4vw) max(34px,env(safe-area-inset-bottom))}
+#wall li{width:var(--w);max-width:44vw}
+#wall a{display:block;text-decoration:none;text-align:center}
+.arch{position:relative;display:block;height:var(--h);margin-top:var(--up);border-radius:50% 50% 3px 3px/38% 38% 3px 3px;overflow:hidden;background:#04050a;box-shadow:0 0 0 1px rgba(255,233,168,.2),0 0 0 9px #16131a,0 0 0 10px rgba(201,164,92,.36),0 22px 40px rgba(0,0,0,.6)}
+/* two leaves over the light behind them; the light widens as the leaves draw back */
+.arch::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 100%,#ffe3a6 0,var(--lantern) 26%,#8a4a1c 58%,#24130c 100%)}
+.leaf{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(180deg,#1b1d2b 0,#0f111b 40%,#0a0b12 100%);box-shadow:inset 0 0 0 1px rgba(238,242,245,.07);transition:transform .52s cubic-bezier(.16,1,.3,1)}
+.leaf:first-child{left:0;transform-origin:left;transform:scaleX(.95)}.leaf:last-child{right:0;transform-origin:right;transform:scaleX(.95)}
+#wall a:is(:hover,:focus-visible) .leaf{transform:scaleX(.58)}
+#wall strong{display:block;margin-top:24px;font:300 clamp(1.1rem,3.6vw,1.4rem)/1.15 var(--display);overflow-wrap:break-word}
+#wall small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:14px;line-height:1.4;color:var(--pearl-dim)}
+@media (prefers-reduced-motion:no-preference){#wall.new .arch{animation:rise .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*70ms)}@keyframes rise{from{clip-path:ellipse(0 60% at 50% 100%)}to{clip-path:ellipse(120% 130% at 50% 100%)}}}
+@media (max-width:560px){#wall{gap:26px 26px}}
+</style>
+</head>
+<body>
+<a class="home" href="/">Sequestered Altyerr</a>
+<main style="display:contents">
+<form class="ask" role="search"><label for="need">What do you need?</label><input id="need" type="search" autocomplete="off" enterkeyhint="go" placeholder="a race, a quiet place, proof"></form>
+<p id="why" role="status"></p>
+<ul id="wall" aria-label="Doors"></ul>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), box=$("need"), wall=$("wall"), why=$("why");
+let doors=[], state=null, shown="";
+/* words people use, and the words the pages use */
+const ALSO={race:"racing car drive road",car:"racing drive",drive:"racing road",wheel:"rig racing drive",fast:"racing",play:"game games",fun:"game play",game:"games play",kid:"games toddler play",kids:"games toddler play",child:"games play",buy:"games own",quiet:"sound garden film",calm:"garden water sound",rest:"garden film",music:"sound garden tones",watch:"film cinema",movie:"film",proof:"proofs verified lean theorem record",math:"lattice theorem matrix kimberling measured",art:"gallery drawn drawing",data:"record open corpus",dragon:"dragon chioni",code:"software engine",download:"software",talk:"contact",email:"contact",help:"contact",time:"clock time cycle",light:"lit light lantern",space:"dome sky lattice"};
+const words=s=>(s.toLowerCase().normalize("NFKD").match(/[a-z0-9]{2,}/g)||[]), DULL=new Set("an the to of and or for me my in on is it with some something need want place thing please where can you show find".split(" "));
+const name=d=>d.title.split(/ [—–|·] | \| /)[0].trim();                 // one door for each thing, even when it lives at two addresses
+function fit(need){
+  const said=words(need).filter(w=>!DULL.has(w)); if(!said.length)return null;
+  return doors.map(d=>{ const t=words(d.title),p=words(d.at),a=words(d.about); let s=0;
+    const hit=(w,k)=>{ const near=l=>l.some(x=>x===w||(w.length>3&&x.startsWith(w))||(x.length>3&&w.startsWith(x)&&w.length-x.length<4)); s+=k*(near(t)*4+near(p)*3+near(a)*1.5); };
+    for(const w of said){ hit(w,1); for(const x of (ALSO[w]||"").split(" ").filter(Boolean))hit(x,.55); }
+    return {d,s:s/(1+.12*(p.length-1))}; }).filter(x=>x.s>1).sort((x,y)=>y.s-x.s||(x.d.at<y.d.at?-1:1)).filter((x,i,l)=>l.findIndex(y=>name(y.d)===name(x.d))===i).slice(0,5);
+}
+/* nothing said yet: the room looks at what came in with you. It stays on this device */
+function guess(){
+  const h=new Date().getHours(), pads=[...(navigator.getGamepads?.()||[])].filter(Boolean), pick=(at,s)=>({d:doors.find(d=>d.at===at),s});
+  if(pads.length)return ["You brought something to steer with.",[pick("/racing/",9),pick("/room/rig/",6),pick("/games/",4)]];
+  if(h>=21||h<6)return ["It is late where you are, so these are the quiet ones.",[pick("/film/",9),pick("/work/sound-garden/",7),pick("/work/lit-wall/",4)]];
+  return ["Say it in your own words, or take one of these.",[pick("/racing/",9),pick("/games/",7),pick("/work/sound-garden/",4),pick("/film/",5)]];
+}
+function build(list){
+  list=list.filter(x=>x.d); const key=list.map(x=>x.d.at).join(); if(key===shown)return; shown=key; const top=Math.max(...list.map(x=>x.s),1);
+  /* the best fit stands off centre, the rest step down around it */
+  const order=[3,1,0,2,4].filter(i=>i<list.length).map(i=>list[i]);
+  wall.replaceChildren(...order.map(({d,s},i)=>{ const li=document.createElement("li"),a=document.createElement("a"),arch=document.createElement("span"),b=document.createElement("strong"),c=document.createElement("small"),k=.55+.45*s/top;
+    li.style.cssText=`--w:${Math.round(178*Math.sqrt(k))}px;--h:${Math.round(286*k)}px;--up:${Math.round(286*(1-k))}px;--i:${i}`; arch.className="arch"; for(let n=0;n<2;n++){const l=document.createElement("span");l.className="leaf";arch.append(l);}
+    a.href=d.at; b.textContent=name(d); c.textContent=d.about; a.append(arch,b,c); li.append(a); return li; }));
+  wall.classList.remove("new"); void wall.offsetWidth; wall.classList.add("new");
+}
+function look(){
+  if(!doors.length)return; const need=box.value.trim(), got=fit(need); why.textContent="";
+  if(!got){ const [t,l]=guess(); why.textContent=t; build(l); return; }
+  build(got); if(got.length){ why.textContent=got.length===1?"One door fits.":`${got.length} doors fit. The tallest fits best.`; return; }
+  /* no door yet: the need can be left where the keeper reads it */
+  const a=document.createElement("a"); a.textContent="Ask for one"; a.rel="noopener"; a.href="https://github.com/snowphamtom/sequesteredyeti-site/issues/new?title="+encodeURIComponent("Room: "+need.slice(0,80)); why.append("No door fits that yet. ",a," on GitHub, or try other words.");
+}
+box.addEventListener("input",()=>{ clearTimeout(look.t); look.t=setTimeout(look,160); history.replaceState(null,"",box.value.trim()?"#"+encodeURIComponent(box.value.trim()):location.pathname); });
+document.querySelector("form").addEventListener("submit",e=>{ e.preventDefault(); clearTimeout(look.t); look(); wall.querySelector("a")?.focus(); });
+addEventListener("gamepadconnected",()=>{ if(!box.value)look(); });
+fetch("state.json",{cache:"no-cache"}).then(r=>{ if(!r.ok)throw 0; return r.json(); }).then(s=>{ state=s; doors=[...s.doors,{at:"/room/rig/",title:"Rig check",about:"Reads a steering wheel, pedals, screen and graphics card, and tells you what works."}]; try{ box.value=decodeURIComponent(location.hash.slice(1)); }catch{} look(); }).catch(()=>{ why.textContent="The room could not read its list of doors. Reload the page, or go back to the front door."; });
+</script>
+</body>
+</html>

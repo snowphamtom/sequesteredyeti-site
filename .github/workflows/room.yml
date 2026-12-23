@@ -1,0 +1,44 @@
+name: room
+
+# The keeper of the room: after every publish it walks through the live site as a phone would, and files what it found in room/state.json.
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: room
+  cancel-in-progress: true
+
+jobs:
+  keep:
+    # its own filing publishes too, and that is not news
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && !startsWith(github.event.workflow_run.head_commit.message, 'Room:'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm i --prefix /tmp/pw playwright@1 && /tmp/pw/node_modules/.bin/playwright install --with-deps --only-shell chromium
+      - name: Walk through the live site
+        run: NODE_PATH=/tmp/pw/node_modules node room/watch.cjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: File what was found
+        run: |
+          # only when something changed, or once a day so the date stays true
+          same() { python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dumps([d['mend'],d['doors'],d['heavy']]))"; }
+          old=$(git show HEAD:room/state.json 2>/dev/null || echo '{"mend":0,"doors":0,"heavy":0}')
+          age=$(( $(date +%s) - $(git log -1 --format=%ct -- room/state.json | grep . || echo 0) ))
+          [ "$(echo "$old" | same)" = "$(same < room/state.json)" ] && [ "$age" -lt 72000 ] && exit 0
+          cp room/state.json /tmp/state.json
+          git config user.name "Mamma Mia"; git config user.email "conductor@users.noreply.github.com"
+          for try in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard FETCH_HEAD && cp /tmp/state.json room/state.json
+            git add room/state.json && git commit -qm "Room: $(python3 -c "import json; d=json.load(open('room/state.json')); print(f\"{len(d['doors'])} doors, {len(d['mend'])} to mend\")")" && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
