@@ -1626,5 +1626,28 @@
       "e3c108dd655c8ed2f35a009570ac4e7c7694cb0e130eb690b1fd3bdda6225eaa"
     ],
     "assertions": "LivingXYZVanishingPerspective 15/15; LivingAsk 26/26"
+  },
+  "motionPerspectivePrivate": {
+    "frames": 556,
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "durationSeconds": 18.531667,
+    "madMean": 13.687098285785787,
+    "changedMean": 0.23662518768768767,
+    "centroidNormalized": [
+      0.4844070477295817,
+      0.4539711862843614
+    ],
+    "quadrants": [
+      0.29091692,
+      0.26381049,
+      0.22615877,
+      0.21911382
+    ],
+    "private": true,
+    "identifyingPublished": false,
+    "sourceBytes": 215657,
+    "sourceSha256": "f91fdd4fce2924f24c80b083adb4b059b791e9fbcda0e94e2d7798ccf7ad18ac"
   }
 }
