@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 55947,
-    "sha256": "fde590344f9d68f1dd24285f16419a9dd1799950ec130d08ab8369bfe33eee9c"
+    "bytes": 70177,
+    "sha256": "0159d5fdab65eb5733e1a91d43ca78401ec05b59ce9877ff8a59d8fbde1ddfdc"
   },
   "pointers": [
     {
@@ -128,6 +128,12 @@
       "cleverness",
       "creativity"
     ],
-    "capability": "anything that's been done, by recombining proven resources under the certainty gate; unheld named REFUSED-UNHELD with exact missing step, never claimed as done"
+    "capability": "anything that's been done, by recombining proven resources under the certainty gate; unheld named REFUSED-UNHELD with exact missing step, never claimed as done",
+    "engine": "gluttony for new data: fetch certainty.json + fold/light.json + register every generation (48 beats / 34.56 s), count new vs unchanged by content hash, absorb into hash-chained register",
+    "curiosity": "takes it anywhere: least-explored slot sensing plus deterministic imagined world/scene traversal",
+    "certainty": "balances the wobble: exact target-versus-displayed deviation, admitted bounded steps never increase combined wobble",
+    "creativity": "certain uncertainty: imagined variations inside exact radius (unexplored/48)*(1/48), labeled INFERRED",
+    "improvementLog": "per generation exact senses, distinct slots, resources, assertions, register rows, wobble, new data, fetches, with deltas",
+    "liveChange": "light, orb size/glow, wobble bar, traversal scene, counters, engine status, and improvement log update live in browser"
   }
 }

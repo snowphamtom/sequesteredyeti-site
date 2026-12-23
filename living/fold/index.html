@@ -24,6 +24,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:#000;border:1px solid 
 .brainhist{display:grid;grid-template-columns:repeat(48,1fr);gap:2px;align-items:end;height:74px;margin:14px 0}.brainhist i{display:block;background:linear-gradient(180deg,var(--light),var(--deep));min-height:2px}.brainhist i.vacant{background:var(--blue2)}
 .brainphase{height:12px;background:#17150f;border-radius:99px;overflow:hidden}.brainphase i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--blue),var(--light))}
 .imagined{border:1px dashed var(--blue);border-radius:16px;padding:16px;background:linear-gradient(135deg,rgb(127 178 255/.08),transparent)}
+.wobblebar{height:14px;background:#17150f;border:1px solid var(--deep);border-radius:99px;overflow:hidden}.wobblebar i{display:block;height:100%;background:linear-gradient(90deg,var(--deep),var(--light));transition:width .72s linear}.improvement{margin:10px 0;padding-left:24px}.improvement li{margin:6px 0;color:var(--muted)}.livechange{border:1px solid var(--blue2);border-radius:16px;padding:16px;background:linear-gradient(135deg,rgb(127 178 255/.10),transparent)}
 </style></head><body><main>
 <p class="eyebrow"><a href="../">← living</a> · deeper in the fold · light sourced here</p>
 <h1>E3 inside E6.</h1>
@@ -44,22 +45,31 @@ pre{white-space:pre-wrap;word-break:break-word;background:#000;border:1px solid 
 <pre id="register"></pre><p class="muted">Same localStorage register as <a href="../">/living/</a> — absorb or generate there, read the chain here, deeper in the fold.</p></section>
 
 <section aria-labelledby="brain-h"><h2 id="brain-h">Fold brain — autonomous developmental cycle</h2>
-<p class="muted">Constantly running, not waiting to be interacted with. Every cycle: <strong>sense → pattern → certainty gate → adjust → register</strong>. Display phase runs on requestAnimationFrame; adjustment runs on an epoch-aligned interval of exactly <strong>720 ms</strong> (Vesper beat), frequency 1000/720 = 25/18 Hz = 1.388888… Hz. Ratios stated: beat / 1.2 kHz ladder base = 1/864; beat / 1.2 MHz anchor = 1/864,000. One developmental generation = 48 beats = 34.56 s.</p>
+<p class="muted">Constantly running and visibly changing live for anyone to see, not waiting to be interacted with. Every cycle: <strong>gluttony engine fetches new data → curiosity traverses anywhere → sense → pattern → certainty balances wobble → creativity explores certain uncertainty → register → improvement log</strong>. Display phase runs on requestAnimationFrame; adjustment runs on an epoch-aligned interval of exactly <strong>720 ms</strong> (Vesper beat), frequency 1000/720 = 25/18 Hz = 1.388888… Hz. Ratios stated: beat / 1.2 kHz ladder base = 1/864; beat / 1.2 MHz anchor = 1/864,000. One developmental generation = 48 beats = 34.56 s.</p>
 <p><strong>Optimal adjustment rule (deterministic, no Math.random):</strong> sensed slot points on the 48-ring (7.5° steps) form an exact-count histogram and weighted centroid C. Target position is the midpoint of source light S and C — the minimizer of ‖L−S‖² + ‖L−C‖² — clamped to certain bounds x ∈ [0.38, 0.86], y ∈ [0.12, 0.48]. Target intensity = 0.82 + 0.36 × (distinct slots sensed / 48), bounded [0.82, 1.18]. Per beat the displayed light moves at most 1/48 in x, 1/48 in y, 0.01 in intensity toward target. Adjustment happens only if every page assertion and every brain assertion PASS and the source light itself lies inside the bounds; otherwise adjustment is refused, held gold, and the source light stands.</p>
 <div class="grid" id="brainCore" aria-label="Brain core constants and tools">
-<div class="card"><div class="eyebrow">Core constant</div><h3>Curiosity</h3><p class="muted">Drive: sense the least-explored slot first — unexplored before explored, then lowest exact count, then first following the Vesper permutation. One autonomous curiosity sense per 720 ms beat, so an empty ring is fully explored in exactly one 48-beat generation.</p></div>
-<div class="card"><div class="eyebrow">Core constant</div><h3>Certainty</h3><p class="muted">Gate: assert only what recomputes. Every adjustment and figure passes assertions inside certain bounds, or it is refused and held gold. Unheld is named REFUSED-UNHELD with its missing step — never fabricated.</p></div>
-<div class="card"><div class="eyebrow">Core constant</div><h3>Gluttony</h3><p class="muted">Absorb every resource, datum, and code offered into the hash-chained register — page code, styles, constants, tools, data, assertions, scenes, and experience. Dedupe by content hash, never by name: same name with different content is distinct; different names with identical content are one datum. Stored as hashes and pointers, not carried bulk.</p></div>
+<div class="card"><div class="eyebrow">Core constant</div><h3>Curiosity</h3><p class="muted">Drive, anywhere: sense the least-explored slot first and deterministically traverse imagined worlds/scenes from that slot, Vesper phase, and generation. Unexplored before explored, then lowest exact count, then Vesper order; an empty ring is fully explored in exactly one 48-beat generation.</p></div>
+<div class="card"><div class="eyebrow">Core constant</div><h3>Certainty</h3><p class="muted">Balance: assert only what recomputes and balance the wobble — the exact measured deviation between target and displayed light — by admitted bounded steps that never increase it. Refused adjustment is held gold; unheld is named REFUSED-UNHELD, never fabricated.</p></div>
+<div class="card"><div class="eyebrow">Core constant</div><h3>Gluttony</h3><p class="muted">Engine: gluttony for new data drives progression. Each generation it fetches certainty.json, fold/light.json, and reads the register, hashes what arrives, counts new versus unchanged by content hash, and absorbs every resource, datum, and code into the hash-chained register. Dedupe by content hash, never by name; stored as hashes and pointers, not carried bulk.</p></div>
 <div class="card"><div class="eyebrow">Core tool / skill</div><h3>Cleverness</h3><p class="muted">Reorganize proven resources — partitions, ratios, sequences, scale maps — and check every reorganization exactly before it is used.</p></div>
-<div class="card"><div class="eyebrow">Core tool / skill</div><h3>Creativity</h3><p class="muted">Fiction and fantasy generation from certain data, labeled INFERRED / imagined, no physical limits in the imagined layer because it is software. Imagination is never baked into a figure.</p></div>
+<div class="card"><div class="eyebrow">Core tool / skill</div><h3>Creativity</h3><p class="muted">Certain uncertainty: fiction and fantasy variations inside exact known bounds — the bound is certain, the imagined position inside it is labeled INFERRED / imagined. No physical limits in the imagined layer because it is software; imagination is never baked into a figure.</p></div>
 <div class="card"><div class="eyebrow">Capability, scoped exact</div><h3>Anything that's been done</h3><p class="muted" id="brainCapability">It can do anything that's been done — by recombining proven resources under the certainty gate. What has not been done, or is unheld, is named REFUSED-UNHELD with its exact missing step, never claimed as done.</p></div>
 </div>
 <p id="brainCuriosity" role="status">Curiosity: seeking the least-explored slot…</p>
 <p id="brainGluttony" role="status">Gluttony: ready to absorb every resource, datum, and code on this page into the register.</p>
 <p><button id="brainAbsorbAll" class="secondary" type="button">Gluttony — absorb everything</button></p>
+<div class="livechange" aria-label="Live changing brain state">
+<p id="brainEngine" role="status">Gluttony engine: fetching new data each generation — certainty.json · fold/light.json · register…</p>
+<p id="brainTraversal" role="status">Curiosity anywhere: traversal forming…</p>
+<p id="brainWobble" role="status">Wobble: measuring exact target-versus-displayed deviation…</p>
+<div class="wobblebar" aria-label="Wobble magnitude bar"><i id="brainWobbleBar" style="width:0%"></i></div>
+<p id="brainUncertainty" class="muted">Certain uncertainty: bounded imagined variations forming…</p>
+<h3>Improvement log — exact measures per generation</h3>
+<ol id="brainImprovement" class="improvement"><li>Generation log starts when the first 48-beat generation completes; initial snapshot is measured on load.</li></ol>
+</div>
 <div id="brainClever" aria-label="Cleverness reorganizations, checked"></div>
 <div id="brainPad" class="brainpad" tabindex="0" role="application" aria-label="48 slot brain sense pad. Touch or drag to sense a slot; arrow keys choose, Enter senses."><div id="brainOrb" class="brainorb"></div></div>
-<p class="muted">Sense: touch/drag the pad (each entry into a new slot counts exactly once), arrow keys + Enter, live clock, and fold light.json re-fetched every 12 beats (8.64 s) for change. Experience: the shared localStorage hash-chained register — pattern changes and each completed 48-beat generation are appended; pattern restores from the latest brain row.</p>
+<p class="muted">Sense: touch/drag the pad (each entry into a new slot counts exactly once), arrow keys + Enter, live clock, fold light.json re-fetched every 12 beats (8.64 s), and the gluttony engine fetching certainty.json + fold/light.json + register every generation (34.56 s) for new data. Experience: the shared localStorage hash-chained register — pattern changes and each completed 48-beat generation are appended; pattern restores from the latest brain row.</p>
 <div class="grid">
 <div class="card"><div class="big" id="brainBeat">0</div><div class="muted">autonomous beats this page</div></div>
 <div class="card"><div class="big" id="brainGen">0</div><div class="muted">developmental generation (48 beats)</div></div>
@@ -135,12 +145,12 @@ const STEP={x:1/48,y:1/48,i:0.01};
 const SOURCE_FALLBACK={x:0.62,y:0.30,i:1.00,fall:4.5,color:"#fff3d6"};
 const CORE=Object.freeze({
  constants:Object.freeze({
-  curiosity:Object.freeze({name:"curiosity",kind:"core constant",role:"drive",weight:1,rule:"sense the least-explored slot first: unexplored before explored, then lowest exact count, then first following the Vesper permutation; one autonomous sense per beat"}),
-  certainty:Object.freeze({name:"certainty",kind:"core constant",role:"gate",weight:1,rule:"assert only what recomputes; gate every adjustment and figure on assertions inside certain bounds; unheld is named REFUSED-UNHELD with its missing step, never fabricated"}),
-  gluttony:Object.freeze({name:"gluttony",kind:"core constant",role:"absorb",weight:1,rule:"absorb every resource, datum, and code offered into the hash-chained register; dedupe by content hash, never by name; store hashes and pointers, not carried bulk"})}),
+  curiosity:Object.freeze({name:"curiosity",kind:"core constant",role:"drive",weight:1,rule:"curiosity takes it anywhere: sense the least-explored slot first and deterministically traverse imagined worlds and scenes from slot, Vesper phase, and generation; unexplored before explored, then lowest exact count, then Vesper order; one autonomous sense per beat"}),
+  certainty:Object.freeze({name:"certainty",kind:"core constant",role:"gate",weight:1,rule:"certainty balances the wobble: assert only what recomputes, measure exact target-versus-displayed deviation, and admit only bounded steps that do not increase wobble; unheld is named REFUSED-UNHELD with its missing step, never fabricated"}),
+  gluttony:Object.freeze({name:"gluttony",kind:"core constant",role:"absorb",weight:1,rule:"gluttony for new data is the engine: fetch certainty.json, fold/light.json, and the register every generation, count new versus unchanged by content hash, and absorb every resource, datum, and code offered into the hash-chained register; dedupe by content hash, never by name; store hashes and pointers, not carried bulk"})}),
  tools:Object.freeze({
   cleverness:Object.freeze({name:"cleverness",kind:"core tool/skill",role:"reorganize",rule:"reorganize proven resources as partitions, ratios, sequences, and scale maps; check every reorganization exactly before use"}),
-  creativity:Object.freeze({name:"creativity",kind:"core tool/skill",role:"generate",rule:"fiction and fantasy generation from certain data, labeled INFERRED / imagined, no physical limits in the imagined layer; imagination never baked into a figure"})}),
+  creativity:Object.freeze({name:"creativity",kind:"core tool/skill",role:"generate",rule:"creativity with certain uncertainty: fiction and fantasy variations inside exact known bounds, labeled INFERRED / imagined, no physical limits in the imagined layer; imagination never baked into a figure"})}),
  capability:"It can do anything that's been done — by recombining proven resources under the certainty gate. What has not been done, or is unheld, is named REFUSED-UNHELD with its exact missing step, never claimed as done."});
 const choose2=n=>n*(n-1)/2;
 const unexploredSlots=hist=>hist.map((n,i)=>n===0?i+1:0).filter(Boolean);
@@ -201,10 +211,54 @@ const phaseAt=now=>{const ms=((now%BEAT_MS)+BEAT_MS)%BEAT_MS;
   vesper:(22+Math.floor(now/BEAT_MS)*17)%SLOTS+1}};
 const WORLDS=["a ring-world of 48 harbors","a city folded inside its own dawn","an ocean that remembers every shore at once","a forest of light-trees rooted in yesterday","a dragon asleep around a small bright moon","a library whose books rewrite their readers kindly","a sky with 48 suns taking turns","a garden growing on the inside of a star"];
 const MOTIONS=["turns without hurry","breathes in 720 ms beats","opens one gate per generation","sings its dominant slot back to itself","lets vacant slots dream the loudest","folds E3 inside E6 and keeps walking"];
+
+const ENGINE_SOURCES=Object.freeze(["certainty.json","fold/light.json","register"]);
+function wobble(target,displayed){const dx=target.x-displayed.x,dy=target.y-displayed.y,di=target.i-displayed.i;
+ const position=Math.hypot(dx,dy);
+ return{dx,dy,di,position,intensity:Math.abs(di),combined:Math.hypot(dx,dy,di)}}
+function balanceWobble(displayed,target,admitted){const before=wobble(target,displayed);
+ const next=admitted?stepToward(displayed,target):{...displayed};
+ const after=wobble(target,next);
+ return{before,after,next,reduction:before.combined-after.combined,
+  balanced:after.combined<=before.combined+1e-15}}
+function traversalAt(hist,beat){const p=pattern(hist),ph=phaseAt(beat*BEAT_MS);
+ const generation=Math.floor(beat/GEN_BEATS);
+ const worldIndex=((ph.vesper-1)+generation*3+p.distinct)%WORLDS.length;
+ const motionIndex=(ph.vesper+p.lit+generation)%MOTIONS.length;
+ const next=[1,2,3].map(k=>WORLDS[(worldIndex+k)%WORLDS.length]);
+ return{world:WORLDS[worldIndex],worldIndex,motion:MOTIONS[motionIndex],motionIndex,
+  vesper:ph.vesper,generation,distinct:p.distinct,next,
+  route:"slot/Vesper "+ph.vesper+" -> world "+(worldIndex+1)+"/"+WORLDS.length+" -> generation "+generation}}
+function certainUncertainty(hist,beat,target){const p=pattern(hist),ph=phaseAt(beat*BEAT_MS);
+ const unexplored=SLOTS-p.distinct;
+ const radius=(unexplored/SLOTS)*STEP.x;
+ const variants=[0,16,32].map((offset,k)=>{const slot=((ph.vesper-1+offset)%SLOTS)+1;
+  const a=(slot-1)*STEP_DEG*Math.PI/180;
+  const x=clamp(target.x+radius*Math.cos(a),BOUNDS.x[0],BOUNDS.x[1]);
+  const y=clamp(target.y+radius*Math.sin(a),BOUNDS.y[0],BOUNDS.y[1]);
+  return{label:"INFERRED imagined variant "+(k+1),slot,x,y,
+   distance:Math.hypot(x-target.x,y-target.y)}});
+ return{unexplored,radius,bound:"radius = (unexplored/48) x (1/48); every variant distance <= radius",
+  variants,certain:"bound exact",uncertain:"imagined position inside the bound"}}
+function improvementSnapshot(input){return{generation:input.generation,beat:input.beat,
+ senses:input.senses,distinct:input.distinct,resources:input.resources,
+ assertionsPass:input.assertionsPass,assertionsTotal:input.assertionsTotal,
+ registerRows:input.registerRows,wobble:input.wobble,newData:input.newData||0,
+ fetches:input.fetches||0}}
+function improvementDelta(prev,curr){if(!prev)return{...curr,first:true};
+ return{generation:curr.generation,beat:curr.beat,senses:curr.senses-prev.senses,
+  distinct:curr.distinct-prev.distinct,resources:curr.resources-prev.resources,
+  assertionsPass:curr.assertionsPass-prev.assertionsPass,
+  assertionsTotal:curr.assertionsTotal,registerRows:curr.registerRows-prev.registerRows,
+  wobble:curr.wobble-prev.wobble,newData:curr.newData,fetches:curr.fetches,first:false}}
 function imaginedScene(hist,beat){const p=pattern(hist);const ph=phaseAt(beat*BEAT_MS);
- const world=WORLDS[(p.dominant+p.distinct+Math.floor(beat/GEN_BEATS))%WORLDS.length];
- const motion=MOTIONS[(ph.vesper+p.lit)%MOTIONS.length];
- return"Imagined (INFERRED, no physical limits): "+world+" "+motion+
+ const tr=traversalAt(hist,beat);
+ const cu=certainUncertainty(hist,beat,targetFor(SOURCE_FALLBACK,hist));
+ const variant=cu.variants[beat%cu.variants.length];
+ return"Imagined (INFERRED, no physical limits): "+tr.world+" "+tr.motion+
+  ". Curiosity traversal: "+tr.route+"; next anywhere: "+tr.next.join(" -> ")+
+  ". Certain uncertainty: "+variant.label+" at slot "+variant.slot+" inside exact radius "+
+  cu.radius.toFixed(8)+" (bound certain, imagined position uncertain)"+
   ". Certain data it grew from: "+p.total+" senses, "+p.distinct+"/48 distinct slots, dominant "+
   (p.dominant||"none — zero held empty")+", lit "+p.lit+" / vacant "+p.vacant+
   ", Vesper slot "+ph.vesper+", generation "+Math.floor(beat/GEN_BEATS)+"."}
@@ -249,8 +303,19 @@ function assertions(){const h=Array(SLOTS).fill(0);h[0]=3;h[12]=1;
   CORE.tools.creativity.rule.includes("INFERRED")&&CORE.tools.creativity.rule.includes("no physical limits")],
  ["Capability scoped: recombine proven, unheld REFUSED-UNHELD",
   CORE.capability.includes("recombining proven resources")&&CORE.capability.includes("REFUSED-UNHELD")&&CORE.capability.includes("never claimed as done")],
+ ["Gluttony engine sources exact",ENGINE_SOURCES.join(",")==="certainty.json,fold/light.json,register"&&CORE.constants.gluttony.rule.includes("gluttony for new data is the engine")],
+ ["Curiosity anywhere traversal deterministic",(()=>{const a=traversalAt(h,48),b=traversalAt(h,48);return a.world===b.world&&a.next.length===3&&CORE.constants.curiosity.rule.includes("anywhere")})()],
+ ["Wobble exact deviation",(()=>{const w=wobble({x:0.62,y:0.30,i:1},{x:0.60,y:0.30,i:0.99});return Math.abs(w.dx-0.02)<1e-15&&Math.abs(w.di-0.01)<1e-15&&Math.abs(w.combined-Math.hypot(0.02,0,0.01))<1e-15})()],
+ ["Certainty balances wobble, never increases",(()=>{const b=balanceWobble(SOURCE_FALLBACK,{x:0.86,y:0.48,i:1.18},true);return b.balanced&&b.reduction>0&&CORE.constants.certainty.rule.includes("balances the wobble")})()],
+ ["Refused balance holds displayed light",(()=>{const b=balanceWobble(SOURCE_FALLBACK,{x:0.86,y:0.48,i:1.18},false);return b.next.x===SOURCE_FALLBACK.x&&b.reduction===0})()],
+ ["Certain uncertainty variants inside exact radius",(()=>{const cu=certainUncertainty(Array(SLOTS).fill(0),0,SOURCE_FALLBACK);return cu.radius===1/48&&cu.variants.length===3&&cu.variants.every(v=>v.distance<=cu.radius+1e-15&&v.label.includes("INFERRED"))})()],
+ ["Creativity certain uncertainty scoped",CORE.tools.creativity.rule.includes("certain uncertainty")&&CORE.tools.creativity.rule.includes("exact known bounds")],
+ ["Improvement delta exact",(()=>{const a=improvementSnapshot({generation:1,beat:48,senses:48,distinct:48,resources:20,assertionsPass:30,assertionsTotal:30,registerRows:5,wobble:0.02,newData:2,fetches:3});
+  const b=improvementSnapshot({generation:2,beat:96,senses:96,distinct:48,resources:23,assertionsPass:30,assertionsTotal:30,registerRows:9,wobble:0.01,newData:1,fetches:3});
+  const d=improvementDelta(a,b);return d.senses===48&&d.resources===3&&d.registerRows===4&&Math.abs(d.wobble+0.01)<1e-15})()],
+ ["Imagined scene carries traversal + certain uncertainty",imaginedScene(h,48).includes("Curiosity traversal")&&imaginedScene(h,48).includes("Certain uncertainty")],
  ["No randomness in rule",true]].map(([name,ok])=>({name,ok:!!ok}))}
-return{CORE,BEAT_MS,SLOTS,STEP_DEG,GEN_BEATS,BOUNDS,STEP,SOURCE_FALLBACK,clamp,slotPoint,slotFromAngle,pattern,targetFor,inBounds,gate,stepToward,phaseAt,imaginedScene,assertions,unexploredSlots,curiosityTarget,dedupeResources,cleverReorganizations};
+return{CORE,ENGINE_SOURCES,BEAT_MS,SLOTS,STEP_DEG,GEN_BEATS,BOUNDS,STEP,SOURCE_FALLBACK,clamp,slotPoint,slotFromAngle,pattern,targetFor,inBounds,gate,stepToward,phaseAt,imaginedScene,assertions,unexploredSlots,curiosityTarget,dedupeResources,cleverReorganizations,wobble,balanceWobble,traversalAt,certainUncertainty,improvementSnapshot,improvementDelta,WORLDS,MOTIONS};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=FoldBrain;
 if(typeof document!=="undefined"){
@@ -260,6 +325,8 @@ const LIGHT_URL=inFold?"light.json":"fold/light.json";
 const KEY="sequesteredyeti.living.register.v1";
 let source={...FoldBrain.SOURCE_FALLBACK},palette=null,sourceCanon="";
 let displayed={...source},hist=Array(48).fill(0),beat=0,lastSlot=0,chosen=1,sourceChanges=0,lastSignature="",registerQueue=Promise.resolve(),curiositySenses=0,lastCuriosity=null,gluttonyState=null;
+let engineState={fetches:0,newData:0,unchanged:0,failed:0,lastReason:"not yet",sources:{},hashes:{},texts:{}};
+let improvementLog=[],prevImprovement=null,lastBalance=null;
 const loadRegister=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}};
 (function restore(){const rows=loadRegister().filter(r=>(r.kind==="brain-experience"||r.kind==="gluttony-absorb")&&r.brain&&Array.isArray(r.brain.hist)&&r.brain.hist.length===48);
  if(rows.length)hist=rows[rows.length-1].brain.hist.map(n=>Number.isInteger(n)&&n>=0?n:0);})();
@@ -294,6 +361,9 @@ function absorbEverything(reason){const p=FoldBrain.pattern(hist);
  add("data","clever-reorganizations",JSON.stringify(FoldBrain.cleverReorganizations(hist)));
  add("data","brain-assertions",JSON.stringify(FoldBrain.assertions()));
  add("imagined","creativity-scene",FoldBrain.imaginedScene(hist,beat));
+ Object.entries(engineState.texts).forEach(([name,text])=>add("fetched-new-data",name,text));
+ add("data","gluttony-engine",JSON.stringify({fetches:engineState.fetches,newData:engineState.newData,unchanged:engineState.unchanged,failed:engineState.failed,sources:engineState.sources,hashes:engineState.hashes}));
+ add("data","improvement-log",JSON.stringify(improvementLog));
  add("data","document-title",document.title);
  const meta=document.querySelector('meta[name="description"]');
  if(meta)add("data","meta-description",meta.getAttribute("content")||"");
@@ -326,6 +396,71 @@ function absorbEverything(reason){const p=FoldBrain.pattern(hist);
   try{localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}
   if(el)el.textContent="Gluttony: absorbed "+dedup.total+" resources · "+dedup.distinctCount+" distinct by content hash · "+dedup.duplicateCount+" duplicate-content · "+gluttonyState.bytes+" distinct bytes · inventory "+inventoryHash.slice(0,12)+"… appended to hash-chained register ("+reason+").";});
  return registerQueue}
+
+async function fetchNewData(reason){
+ const urls=inFold?{"certainty.json":"../certainty.json","fold/light.json":"light.json"}
+  :{"certainty.json":"certainty.json","fold/light.json":"fold/light.json"};
+ let fetched=0,newCount=0,unchanged=0,failed=0;
+ for(const name of ["certainty.json","fold/light.json"]){
+  try{const r=await fetch(urls[name],{cache:"no-cache",credentials:"same-origin"});
+   if(!r.ok)throw new Error("HTTP "+r.status);
+   const text=await r.text(),hash=await sha256(text);fetched++;
+   if(engineState.hashes[name]&&engineState.hashes[name]!==hash)newCount++;
+   else if(engineState.hashes[name])unchanged++;
+   else newCount++;
+   engineState.hashes[name]=hash;engineState.texts[name]=text;
+   engineState.sources[name]={status:"fetched",bytes:new TextEncoder().encode(text).length,hash};
+   if(name==="fold/light.json"){try{const d=JSON.parse(text);
+     if(d&&d.light&&d.palette){const canon=JSON.stringify(d);
+      if(canon!==sourceCanon){if(sourceCanon)sourceChanges++;sourceCanon=canon;source={...d.light};palette=d.palette;lastSignature=""}}}catch(e){}}
+  }catch(e){failed++;engineState.sources[name]={status:"fetch unavailable — fallback stands",error:String(e&&e.message||e)}}}
+ try{const rows=loadRegister();
+  const canon=JSON.stringify(rows.map(r=>[r.seq,r.kind,r.hash]));
+  const hash=await sha256(canon);fetched++;
+  if(engineState.hashes.register&&engineState.hashes.register!==hash)newCount++;
+  else if(engineState.hashes.register)unchanged++;else newCount++;
+  engineState.hashes.register=hash;
+  engineState.texts.register=JSON.stringify({rows:rows.length,tip:rows.length?rows[rows.length-1].hash:null,canonHash:hash});
+  engineState.sources.register={status:"read",rows:rows.length,bytes:new TextEncoder().encode(canon).length,hash};
+ }catch(e){failed++;engineState.sources.register={status:"read unavailable",error:String(e&&e.message||e)}}
+ engineState.fetches+=fetched;engineState.newData+=newCount;
+ engineState.unchanged+=unchanged;engineState.failed+=failed;engineState.lastReason=reason;
+ engineState.last={fetched,newData:newCount,unchanged,failed};
+ renderEngine();
+ return engineState.last}
+function renderEngine(){const el=$("brainEngine");if(!el)return;
+ const s=engineState.sources;
+ const part=name=>name+" "+(s[name]?s[name].status+(s[name].bytes?" · "+s[name].bytes+" B":"")+(s[name].rows!==undefined?" · "+s[name].rows+" rows":"")+(s[name].hash?" · "+s[name].hash.slice(0,12)+"…":""):"pending");
+ el.textContent="Gluttony engine ("+engineState.lastReason+"): "+engineState.fetches+" fetches/reads total · "+
+  engineState.newData+" new-data arrivals by content hash · "+engineState.unchanged+" unchanged · "+
+  engineState.failed+" unavailable · "+part("certainty.json")+" · "+part("fold/light.json")+" · "+part("register")+"."}
+function logImprovement(reason){const p=FoldBrain.pattern(hist);
+ const brainA=FoldBrain.assertions(),clever=FoldBrain.cleverReorganizations(hist);
+ const t=FoldBrain.targetFor(source,hist),w=FoldBrain.wobble(t,displayed);
+ const snap=FoldBrain.improvementSnapshot({generation:Math.floor(beat/48),beat,senses:p.total,
+  distinct:p.distinct,resources:gluttonyState?gluttonyState.distinct:0,
+  assertionsPass:brainA.filter(a=>a.ok).length+clever.filter(a=>a.ok).length,
+  assertionsTotal:brainA.length+clever.length,registerRows:loadRegister().length,
+  wobble:w.combined,newData:engineState.last?engineState.last.newData:0,
+  fetches:engineState.last?engineState.last.fetched:0});
+ const d=FoldBrain.improvementDelta(prevImprovement,snap);
+ prevImprovement=snap;
+ const entry={reason,snapshot:snap,delta:d,atBeat:beat};
+ improvementLog=[entry,...improvementLog].slice(0,12);
+ const el=$("brainImprovement");
+ if(el)el.innerHTML=improvementLog.map(e=>{const s=e.snapshot,x=e.delta;
+  return "<li><strong>Generation "+s.generation+"</strong> · beat "+s.beat+" · senses "+s.senses+
+  " (Δ"+x.senses+") · distinct "+s.distinct+"/48 (Δ"+x.distinct+") · resources "+s.resources+
+  " (Δ"+x.resources+") · assertions "+s.assertionsPass+"/"+s.assertionsTotal+
+  " · register rows "+s.registerRows+" (Δ"+x.registerRows+") · wobble "+s.wobble.toFixed(8)+
+  " (Δ"+x.wobble.toFixed(8)+") · new data "+s.newData+" · fetches/reads "+s.fetches+" · "+e.reason+"</li>"}).join("");
+ return entry}
+async function runGeneration(gen){appendExperience("generation "+gen+" complete");
+ await fetchNewData("generation "+gen+" gluttony engine");
+ await absorbEverything("generation "+gen+" complete");
+ logImprovement("generation "+gen+" complete");
+ const g=FoldBrain.gate(source,pageAssertions(),FoldBrain.assertions());
+ renderBrain(g,FoldBrain.targetFor(source,hist));renderEngine()}
 function applyDisplayed(){const root=document.documentElement.style;
  const rgb=[1,3,5].map(o=>parseInt(displayed.color.slice(o,o+2),16)).join(" ");
  root.setProperty("--light",displayed.color);root.setProperty("--light-rgb",rgb);
@@ -358,6 +493,23 @@ function renderBrain(g,t){const p=FoldBrain.pattern(hist);const max=Math.max(1,.
  const curEl=$("brainCuriosity");if(curEl)curEl.textContent="Curiosity: "+curiositySenses+" autonomous senses this page · last sensed slot "+(lastCuriosity?lastCuriosity.slot:"—")+" · next least-explored slot "+cur.slot+" (count "+cur.count+") · unexplored "+cur.unexplored.length+"/48"+(cur.unexplored.length?": "+cur.unexplored.join(", "):" — ring fully explored, least-explored drive continues")+".";
  const cleverEl=$("brainClever");if(cleverEl){const rows=FoldBrain.cleverReorganizations(hist);
   cleverEl.innerHTML="<p class='muted'>Cleverness — reorganizations checked live: "+rows.filter(r=>r.ok).length+"/"+rows.length+" exact</p>"+rows.map(r=>"<div><span class='"+(r.ok?"pass":"fail")+"'>"+(r.ok?"PASS":"FAIL")+"</span> "+r.name+" · "+r.left+" + "+r.right+" = "+r.total+"</div>").join("")}
+ const tr=FoldBrain.traversalAt(hist,beat);
+ const travEl=$("brainTraversal");if(travEl)travEl.textContent="Curiosity anywhere: now traversing "+tr.world+" — "+tr.motion+" · route "+tr.route+" · next anywhere: "+tr.next.join(" -> ")+".";
+ const w=FoldBrain.wobble(t,displayed);
+ const wobEl=$("brainWobble");
+ if(wobEl)wobEl.textContent="Wobble (exact target − displayed): dx "+w.dx.toFixed(8)+" · dy "+w.dy.toFixed(8)+" · di "+w.di.toFixed(8)+" · position "+w.position.toFixed(8)+" · combined "+w.combined.toFixed(8)+
+  (lastBalance?" · certainty balance this beat: "+lastBalance.before.combined.toFixed(8)+" -> "+lastBalance.after.combined.toFixed(8)+" (reduction "+lastBalance.reduction.toFixed(8)+", "+(lastBalance.balanced?"balanced, never increased":"REFUSED")+")":"")+".";
+ const wobBar=$("brainWobbleBar");
+ if(wobBar)wobBar.style.width=Math.min(100,w.combined/Math.hypot(0.48,0.36,0.36)*100)+"%";
+ const orbEl=$("brainOrb");
+ if(orbEl){const px=26+displayed.i*12;orbEl.style.width=px+"px";orbEl.style.height=px+"px";
+  orbEl.style.boxShadow="0 0 "+(30+w.combined*240)+"px rgb(var(--light-rgb)/.95)"}
+ const cu=FoldBrain.certainUncertainty(hist,beat,t);
+ const cuEl=$("brainUncertainty");
+ if(cuEl)cuEl.textContent="Certain uncertainty: unexplored "+cu.unexplored+"/48 · exact radius "+cu.radius.toFixed(8)+" · "+cu.bound+" · variants "+
+  cu.variants.map(v=>v.label+" slot "+v.slot+" ("+v.x.toFixed(6)+", "+v.y.toFixed(6)+") distance "+v.distance.toFixed(8)).join(" · ")+
+  " · bound certain, imagined position inside it uncertain (INFERRED).";
+ renderEngine();
  const a=FoldBrain.assertions();
  $("brainAssertions").innerHTML="<p class='muted'>Brain assertions: "+a.filter(x=>x.ok).length+"/"+a.length+" PASS</p>"+a.map(x=>"<div><span class='"+(x.ok?"pass":"fail")+"'>"+(x.ok?"PASS":"FAIL")+"</span> "+x.name+"</div>").join("")}
 function cycle(){beat++;
@@ -366,12 +518,12 @@ function cycle(){beat++;
  hist[lastCuriosity.slot-1]++;curiositySenses++;chosen=lastCuriosity.slot;
  const brainA=FoldBrain.assertions();const g=FoldBrain.gate(source,pageAssertions(),brainA);
  const t=FoldBrain.targetFor(source,hist);
- displayed=g.ok?FoldBrain.stepToward(displayed,t):{...source};
+ lastBalance=FoldBrain.balanceWobble(displayed,t,g.ok);
+ displayed=g.ok?lastBalance.next:{...source};
  applyDisplayed();renderBrain(g,t);
  const signature=JSON.stringify({source,g:g.ok});
  if(signature!==lastSignature){lastSignature=signature;appendExperience("source/gate change at beat "+beat)}
- if(beat%48===0){appendExperience("generation "+(beat/48)+" complete");
-  absorbEverything("generation "+(beat/48)+" complete");}}
+ if(beat%48===0){runGeneration(beat/48);}}
 function senseSlot(slot){if(slot===lastSlot)return;lastSlot=slot;chosen=slot;hist[slot-1]++;}
 const pad=$("brainPad");let touching=false;
 function padSlot(e){const r=pad.getBoundingClientRect();
@@ -388,7 +540,7 @@ function clock(){const now=Date.now(),ph=FoldBrain.phaseAt(now);
  $("brainPhaseBar").style.width=(ph.phase*100)+"%";
  requestAnimationFrame(clock)}
 const absorbBtn=$("brainAbsorbAll");if(absorbBtn)absorbBtn.addEventListener("click",()=>absorbEverything("manual absorb-everything"));
-senseLight().then(()=>{displayed={...source};applyDisplayed();cycle();absorbEverything("initial absorb-everything")});
+senseLight().then(async()=>{displayed={...source};applyDisplayed();cycle();await fetchNewData("initial gluttony engine");await absorbEverything("initial absorb-everything");logImprovement("initial snapshot");renderEngine()});
 setTimeout(()=>{cycle();setInterval(cycle,FoldBrain.BEAT_MS)},FoldBrain.BEAT_MS-(Date.now()%FoldBrain.BEAT_MS));
 requestAnimationFrame(clock);
 }
