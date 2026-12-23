@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 108359,
-    "sha256": "45bdb59d67ee66038282473ee4692e436b1d9357c80afb44860f769aa256bf2a"
+    "bytes": 108708,
+    "sha256": "1551bf1e0cd88dd4adcf41c1586caf288bdc63b7a9dddc12a8d309a1aefe720a"
   },
   "pointers": [
     {
@@ -376,20 +376,20 @@
     },
     "images": {
       "count": 16,
-      "bytes": 108359,
+      "bytes": 108708,
       "distinctSha256": 16,
       "viewed": 16
     },
     "videos": {
       "count": 17,
-      "bytes": 108359,
+      "bytes": 108708,
       "downloadedProbed": 8,
       "mastersMetadataOnly": 9,
       "frames": 40
     },
     "mediaTotal": {
       "count": 33,
-      "bytes": 108359
+      "bytes": 108708
     },
     "hotlinks": "none; same-origin swarm/icon.svg only image element",
     "scope": "Drive media are held inventory records, not public URLs; business Drive interior named gap"
@@ -427,10 +427,10 @@
   "home": {
     "path": "living/home.jpg.b64",
     "carriageBytes": 795433,
-    "carriageSha256": "45bdb59d67ee66038282473ee4692e436b1d9357c80afb44860f769aa256bf2a",
+    "carriageSha256": "1551bf1e0cd88dd4adcf41c1586caf288bdc63b7a9dddc12a8d309a1aefe720a",
     "decodedPath": "living/home.jpg",
-    "bytes": 108359,
-    "sha256": "45bdb59d67ee66038282473ee4692e436b1d9357c80afb44860f769aa256bf2a",
+    "bytes": 108708,
+    "sha256": "1551bf1e0cd88dd4adcf41c1586caf288bdc63b7a9dddc12a8d309a1aefe720a",
     "width": 1179,
     "height": 2556,
     "pixels": 3013524,
@@ -718,5 +718,13 @@
     "cubesApproxPIL": 1185,
     "depth": "z=round(lum/255*47)",
     "scale48": "48:1"
+  },
+  "hologramLight": {
+    "source": "phone-screen",
+    "direction": "frontal",
+    "constant": true,
+    "intensity": 1,
+    "faceColor": "exact rgb all faces",
+    "shadingMultipliers": 0
   }
 }

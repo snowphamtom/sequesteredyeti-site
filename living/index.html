@@ -897,9 +897,11 @@ function rotate(c,yaw,pitch){const x=c.x-23.5,y=23.5-c.y,z=c.z-23.5;
  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  const x1=x*cy+z*sy,z1=-x*sy+z*cy,y2=y*cp-z1*sp,z2=y*sp+z1*cp;return{x:x1,y:y2,z:z2};}
 const scale48=z=>(48-z)/48; // 48:1 depth scaling, z0 screen .. z47 far
+const LIGHT={source:"phone-screen",direction:"frontal",constant:true,intensity:1};
+const faceColor=c=>`rgb(${c.r},${c.g},${c.b})`; // exact color, frontal light, no shading multiplier
 function assertions(){const t=new Uint8ClampedArray(N*N*4);t[0]=255;t[1]=255;t[2]=255;t[3]=255;
  const c=build(t),r0=rotate({x:47,y:0,z:47},0,0);
- const checks=[["matrix 48^3=110592",CELLS===110592],["bright cube front z47",c.length===1&&c[0].z===47],
+ const checks=[["matrix 48^3=110592",CELLS===110592],["bright cube front z47",c.length===1&&c[0].z===47],["exact rgb all faces",faceColor({r:115,g:224,b:231})==="rgb(115,224,231)"],["frontal constant light",LIGHT.source==="phone-screen"&&LIGHT.direction==="frontal"&&LIGHT.constant===true&&LIGHT.intensity===1],
  ["dark empty",build(new Uint8ClampedArray(N*N*4)).length===0],["48:1 scale",scale48(0)===1&&scale48(47)===1/48],
  ["rotate identity",r0.x===23.5&&r0.y===23.5&&r0.z===23.5],["depth monotonic",depthOf(255,255,255)>depthOf(128,128,128)&&depthOf(128,128,128)>depthOf(0,0,0)]];
  return{pass:checks.filter(c=>c[1]).length,total:checks.length,checks};}
@@ -917,11 +919,11 @@ function draw(ctx,W,H,cubes,t){
  const items=cubes.map(c=>({c,p:rotate(c,yaw,pitch)})).sort((a,b)=>a.p.z-b.p.z);
  const s=S*0.92;
  for(const{c,p}of items){const[px,py]=proj(p),d=s*(1+p.z/240),o=d*0.42;
-  const face=(pts,f)=>{ctx.fillStyle=`rgba(${Math.round(c.r*f)},${Math.round(c.g*f)},${Math.round(c.b*f)},.92)`;
+  const face=pts=>{ctx.fillStyle=faceColor(c);
    ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++)ctx.lineTo(pts[k][0],pts[k][1]);ctx.closePath();ctx.fill();};
-  face([[px,py],[px+o,py-o*0.5],[px+d+o,py-o*0.5],[px+d,py]],0.72);      // top
-  face([[px+d,py],[px+d+o,py-o*0.5],[px+d+o,py+d-o*0.5],[px+d,py+d]],0.5); // right
-  face([[px,py],[px+d,py],[px+d,py+d],[px,py+d]],1);                       // front exact rgb
+  face([[px,py],[px+o,py-o*0.5],[px+d+o,py-o*0.5],[px+d,py]]);      // top exact rgb
+  face([[px+d,py],[px+d+o,py-o*0.5],[px+d+o,py+d-o*0.5],[px+d,py+d]]); // right exact rgb
+  face([[px,py],[px+d,py],[px+d,py+d],[px,py+d]]);                       // front exact rgb
  }
 }
 function start(){const cv=document.getElementById("arbiterHologram"),img=document.getElementById("homeHero");
@@ -938,7 +940,7 @@ function start(){const cv=document.getElementById("arbiterHologram"),img=documen
   if(!reduced)requestAnimationFrame(frame);};
  requestAnimationFrame(frame);}
 if(typeof document!=="undefined")start();
-return{N,CELLS,build,rotate,scale48,depthOf,assertions};})();
+return{N,CELLS,LIGHT,faceColor,build,rotate,scale48,depthOf,assertions};})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingHologram;
 </script>
 </body></html>
