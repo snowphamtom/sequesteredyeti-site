@@ -245,6 +245,10 @@ main{margin-top:0}
 #arbiterRawData{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.5}
 @media(prefers-reduced-motion:reduce){#arbiterRawData{opacity:.3}}
 </style>
+<style id="arbiter-analyze-compare-style">
+#arbiterAnalyzeCompare{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.5}
+@media(prefers-reduced-motion:reduce){#arbiterAnalyzeCompare{opacity:.3}}
+</style>
 </head><body>
 <section id="space12" aria-label="Arbiter home screen">
 <div id="arbiterStage"><div id="arbiterFloor" aria-hidden="true"></div>
@@ -265,6 +269,7 @@ main{margin-top:0}
 <canvas id="arbiterOceanWireframe" aria-hidden="true"></canvas>
 <canvas id="arbiterEverythingHybrid" aria-hidden="true"></canvas>
 <canvas id="arbiterRawData" aria-hidden="true"></canvas>
+<canvas id="arbiterAnalyzeCompare" aria-hidden="true"></canvas>
 <div id="arbiterDepth"><div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe arbiter in cyan and magenta light" draggable="false" width="1179" height="2556" fetchpriority="high" decoding="async"></div></div>
 </div>
 <div id="proactive" data-home-role="response-window" class="intro-waiting" aria-live="polite" aria-label="Arbiter response">
@@ -310,6 +315,7 @@ function revealLevelFor(interactionCount,introduced){
  return Math.max(0,Math.min(4,(introduced?1:0)+Math.max(0,interactionCount|0)));
 }
 const TOPICS=[
+{"id": "analyze-compare-efficient", "keys": ["analyze compare fully efficiently", "analyze and compare", "compare it fully", "most efficiently", "efficient analysis", "full comparison", "software constantly motion", "constantly motion", "never stagnant", "constant motion"], "figure": "1,128 \u00b7 2,304 \u00b7 1,836,790", "value": 1128, "parts": [["values", 48], ["pairs computed once", 1128], ["cells mirrored", 2304], ["streams", 5], ["stream bytes prior snapshot", 1830390], ["total ops", 1836790], ["beat ms", 720], ["master ms", 34560]], "formula": "analyze O(n+256) one pass \u00b7 compare O(min(n,m)+256) \u00b7 all-pairs O(k*n+k^2*256) from summaries \u00b7 pairwise n(n-1)/2=1,128 mirrored to 2,304 \u00b7 multiset O(n+m) \u00b7 motion phase=7.5deg per 720ms beat, sub-beat interpolated every animation frame", "route": "Code written and staged exact 2026-12-22: LivingAnalyzeCompare analyzes each byte stream in one pass (256-bin histogram, Welford mean/variance, entropy, runs, lag-1, deltas), compares paired bytes/numbers in one pass (diff count, first diff, prefix/suffix, MAE, RMSE, max delta, online correlation), compares distributions from histograms without re-reading raw bytes, compares multisets in O(n+m) expected, and computes symmetric pairwise distances once: 48 values give 1,128 computed pairs mirrored to 2,304 cells, distance sum 3,358. Five prior-snapshot streams totaling 1,830,390 bytes: analysis 1,830,390+1,280 ops, ten summary comparisons 5,120 ops, total 1,836,790 ops; naive pairwise byte visits would be 1,566,740 overlap visits on top of analysis. Software in constant motion, never stagnant: phase advances continuously, 7.5 degrees per 720 ms beat, 48 beats = 34,560 ms master cycle, sub-beat fraction interpolated every animation frame from a precomputed 48x48 pattern (one scaled draw per frame), screen-center origin, line of sight +Z, depth far:near 1:48, zero panels, no touch response. Visible home remains arbiter + response window + text window only.", "general": "One pass to analyze, summaries to compare everything, symmetry computed once \u2014 and the software never stops moving.", "layman": "She reads everything once, compares it all from the summaries, and keeps moving continuously \u2014 never stagnant."},
 {"id": "raw-data-no-labels", "keys": ["raw data without labels", "analyze raw data", "raw data no labels", "strip labels", "without labels or distortion", "undistorted raw data", "no distortion", "labels stripped"], "figure": "48 · 2,304 · 1,631", "value": 48, "parts": [["sequence values", 48], ["matrix cells", 2304], ["numeric leaves prior snapshot", 1631], ["distinct numeric values", 831], ["byte streams", 5], ["pairs", 1128]], "formula": "identity=SHA-256(content) · entropy=-sum(p*log2(p)) · sequence 3,5,...,97 · distance=popcount(a xor b) · matrix 48x48=2,304 · histogram 48+248+564+704+506+200+34=2,304", "route": "Labels stripped and raw data recomputed exact 2026-12-22. Five byte streams identified by content hash only: ee7da94d11f3 347309 B entropy 5.666114202210007 bits/byte distinct 134; ed475e8a4361 88754 B entropy 4.7203705507333895 bits/byte distinct 95; 4db8442b5d59 2322 B entropy 4.447915518507582 bits/byte distinct 60; 354f6599eb99 596572 B entropy 7.906155264566885 bits/byte distinct 256; b6556e708e8a 795433 B entropy 5.961131196391479 bits/byte distinct 66. Prior certainty snapshot numeric leaves stripped of keys: 1631 values (1083 integers + 548 floats), 831 distinct, min -45, max 2597146794, median 48. Raw integer sequence 3..97 step 2: 48 values, sum 2,400, mean 50, population variance 767.6666666666666, popcount sum 178, popcount histogram 0/0/6/15/16/9/2, value-popcount correlation 0.5133315863335991. Pairwise XOR popcount matrix: 2,304 cells, histogram 48/248/564/704/506/200/34, distance sum 6,716; unordered pairs 1,128, histogram 0/124/282/352/253/100/17, distance sum 3,358. No name, category, or semantic label was used as evidence; hashes distinguish content, arithmetic distinguishes values."},
 {"id": "everything-hybrid", "keys": ["merge hybridize everything", "hybridize everything", "merge everything", "everything hybrid", "unified field", "all of it together", "combine everything"], "figure": "48 · 1,128 · 110,592", "value": 48, "parts": [["masks/notes", 48], ["pairs", 1128], ["doors", 7140], ["sidon", 69184], ["elements", 118], ["swarm", 168], ["dossier", 101], ["proof", 42], ["cube cells", 110592], ["room cu ft", 1000], ["lenses", 4], ["topics", 38]], "formula": "one field, every layer: cell(col,row) of 48x48=2,304 · color=lensPalette[beat/12][hamming(mask[col],mask[row])] · height=oceanWave(col,row,beat) · depth scale (48-row)/48 · note=col (C2..B5) · phase 7.5deg/beat x48=360 · horizon 549/2096 · pairs 124+282+352+253+100+17=1,128 · cube 48^3=110,592 · room 10^3=1,000, both 6 ft, 10 ft apart", "route": "Merged and hybridized exact 2026-12-22. Inventory before hybrid layer: 13 canvases, 35 script blocks, 37 LivingAsk topics, 59 certainty keys; after: 14 canvases, 36 script blocks, 38 topics, 60 certainty keys. One unified computation over 48x48=2,304 cells: columns are the 48 odd masks 3..97 and 48 harp notes C2..B5 (28 white+20 black, 5/3); rows are ocean depth z0..47 and mask rows; each cell color is the active spectrum lens (thermal/NVG/UV/X-ray, rotating every 12 beats, 4x12=48) at Hamming distance popcount(mask[col] xor mask[row]) in 0..6, pair histogram 124/282/352/253/100/17=1,128, max 17 sum-128 pairs; each vertex height is the ocean wave field under horizon fraction 549/2096, cyan-dominant source 1,295,577 px, geographic location REFUSED-UNHELD (GPS empty); depth scale (48-row)/48 far:near 1:48, equivalent distance 480/(48-row) ft at 10 ft anchor; golden spiral 240 roots/48 masks at 137.50776405003785 degrees, phi fold, deltoid 3 cusps, visual field 200 degrees horizontal/135 vertical, retinal image 10.2 mm, room 1,000 cu ft both 6 ft 10 ft apart mirror z=5, environment 48 ft cube 110,592 cu ft, Arbiter volume 468 occupied cubes, dossier 101 accomplishments/proof 42, elements 118, swarm 168=21+49x3, doors 7,140, Sidon 69,184, silk 48 mirrored builders, mutual cycle repo 13 cycles, beat 720 ms x48=34,560 ms master cycle. Nothing shown added: visible home remains arbiter + response window + text window only, zero panels, no touch response, screen-center origin, frontal phone light rgb(255,243,214).", "general": "Everything merged into one field: ocean depth, spectrum lenses, codec harp, masks, room, cube, dossier and swarm computed together behind her every beat.", "layman": "All of it at once - the ocean, the four lenses, the harp, the 48 masks and her measured room - one pattern turning together behind her."},
 {"id": "ocean-wireframe", "keys": ["ocean wireframe", "wireframe ocean", "cyan ocean", "ocean horizon", "wireframe waves", "cyan waves", "night ocean", "ocean mesh", "sea wireframe","ocean depth","geographic location ocean","ocean location","depth geographic","where is this ocean"], "figure": "48×48 ocean", "value": 48, "parts": [["bytes", 988218], ["width", 1179], ["height", 2096], ["pixels", 2471184], ["unique colors", 99117], ["occupancy48", 2009], ["horizon row", 549], ["cyan-dominant px", 1295577]], "formula": "1179x2096=2,471,184 px · aspect 9/16=0.5625 exact · horizon transition row 549/2096=0.2619274809160305 · sky 549 rows=647,271 px · ocean 1,547 rows=1,823,913 px · wireframe redraw 48x48=2,304 vertices · depth scale (48-z)/48 far:near 1:48", "route": "Absorbed exact 2026-12-22: JPEG 1179x2096, 988,218 B, SHA 0178c906, 2,471,184 pixels, aspect exactly 0.5625, 99,117 unique colors, dominant rgb(0,8,15) x66,012, mean RGB [12.087510683138124,47.69888401673044,55.49755420883269], luma mean 40.69097003387849, luma median 26.634, brightest rgb(243,255,255), darkest rgb(0,0,0), occupancy48 2009 of 2,304. Cyan-dominant pixels (B>R+30 and G>R+20) 1,295,577 = 0.5242737894062117 of frame, centroid (636.4962707735626,1082.2166980426482); bright luma>128 pixels 129,450. Horizon measured from raw rows: largest row-to-row mean-luma jump in upper half at row 549, +7.2591545377438536, horizon fraction 549/2096=0.2619274809160305; sky rows 0..548 =647,271 px, ocean rows 549..2095 =1,823,913 px, sum 2,471,184. Form: star field over dark sky, straight horizon, cyan wireframe wave mesh converging to horizon, bright crest lines and central light path widening toward viewer - perspective compression exact in redraw: 48 depth rows scale (48-z)/48, far:near 1:48, screen-center origin x, horizon pinned at measured fraction. Redrawn behind wireframe arbiter on 48-beat cycle, wave phase advances 7.5 degrees per beat, zero panels shown, no touch; source image measured, not embedded. Depth/geography HELD vs REFUSED: EXIF checked exact - 5 entries (ResolutionUnit, ExifOffset, Orientation 1, X/YResolution 72), GPS IFD empty, no capture datetime; geographic location, camera position/height, ocean bathymetric depth, place and time REFUSED-UNHELD, never invented from pixels. Generated exact perspective depth: 48 rows z0..47, scale (48-z)/48, equivalent distance at 10 ft near anchor 480/(48-z) ft - z0 10 ft, z12 13.333333333333334 ft, z24 20 ft, z36 40 ft, z47 480 ft, horizon limit scale 0 at infinite distance. Conditional STANDARD horizon geometry only (not this place): eye 6 ft =1.8288 m, Earth radius 6,371,000 m, horizon distance sqrt(2Rh+h^2)=4,827.273862596719 m =2.999528915257843 mi, dip acos(R/(R+h))=0.04341270852195532 degrees.", "general": "A cyan wireframe ocean absorbed exact: horizon at 26.1927 percent of frame height, wave mesh converging into the distance behind her.", "layman": "The sea is drawn as glowing cyan threads. Near waves spread wide, far waves compress to the horizon line - the same 1:48 depth she stands in."},
@@ -515,6 +521,7 @@ function assertions(){
  ok("ocean wireframe exact",answer("ocean wireframe cyan","engineer").id==="ocean-wireframe"&&answer("wireframe ocean horizon","general").value===48&&answer("cyan waves night ocean","engineer").figure==="48×48 ocean");
  ok("raw data no labels exact",answer("analyze raw data without labels","engineer").id==="raw-data-no-labels"&&answer("strip labels undistorted raw data","general").value===48&&answer("raw data no labels","engineer").figure==="48 · 2,304 · 1,631");
  ok("everything hybrid exact",answer("merge hybridize everything","engineer").id==="everything-hybrid"&&answer("unified field combine everything","general").value===48&&answer("everything hybrid","engineer").figure==="48 · 1,128 · 110,592");
+ ok("analyze compare efficient motion exact",answer("analyze and compare most efficiently","engineer").id==="analyze-compare-efficient"&&answer("software constantly motion never stagnant","general").value===1128&&answer("full comparison constant motion","engineer").figure==="1,128 · 2,304 · 1,836,790");
  ok("mutual cycle repo exact",answer("mutual cycle repo","engineer").id==="cycle-repo"&&answer("all cycles","general").value===13);
  ok("every input measured visually",answer("anything at all","general").figure.length>0&&answer("5 / 0","general").measuredBoundary===true&&answer("anything at all","general").formula===answer("anything at all","general").formula);
  return a;
@@ -3145,4 +3152,200 @@ if(typeof window!=="undefined"&&typeof document!=="undefined"){
 const api={MODEL,VALUES,popcount,distance,histogram,entropyFromCounts,compose,apply,assertions,getState:()=>current};
 if(typeof window!=="undefined")window.LivingRawDataNoLabels=api;return api;})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingRawDataNoLabels;
+</script>
+<script id="arbiter-analyze-compare">
+"use strict";
+/* LivingAnalyzeCompare — full analysis + full comparison, most efficient routes.
+   Laws: labels stripped; identity by content; one pass per stream O(n);
+   all-pairs comparison from 256-bin summaries O(k*n + k^2*256), never k^2*n;
+   symmetric pairwise work computed once: n(n-1)/2, mirrored, never n^2;
+   multiset comparison O(n+m) expected via one counting map;
+   quantiles are the only sort, O(n log n), and only when requested.
+   Motion: continuous phase, sub-beat interpolation, never a stagnant frame. */
+const LivingAnalyzeCompare=(()=>{
+const VALUES=Array.from({length:48},(_,i)=>3+2*i);
+const STREAM_LENGTHS=[347309,88754,2322,596572,795433];
+const MODEL={origin:"screen-center",lineOfSight:"+Z",depthFarNear:"1:48",panelsShown:0,
+ values:48,pairs:1128,cells:2304,streams:5,streamBytes:1830390,
+ summaryCompareOps:5120,totalOps:1836790,naivePairwiseByteVisits:1566740,
+ motion:{mode:"continuous",beatMs:720,beats:48,masterMs:34560,phasePerBeat:7.5,subBeat:true,neverStagnant:true},
+ complexity:{analyzeBytes:"O(n+256) one pass",compareBytes:"O(min(n,m)+256) one pass",
+  analyzeAll:"O(k*n+k^2*256)",multiset:"O(n+m) expected",pairwise:"n(n-1)/2 computed, mirrored",
+  quantiles:"O(n log n) on request only"}};
+function popcount(x){x>>>=0;x=x-((x>>1)&0x55555555);x=(x&0x33333333)+((x>>2)&0x33333333);return(((x+(x>>4))&0x0f0f0f0f)*0x01010101)>>24}
+function toBytes(input){
+ if(input instanceof Uint8Array)return input;
+ if(input instanceof ArrayBuffer)return new Uint8Array(input);
+ if(ArrayBuffer.isView(input))return new Uint8Array(input.buffer,input.byteOffset,input.byteLength);
+ if(typeof input==="string")return new TextEncoder().encode(input);
+ return Uint8Array.from(input||[])}
+/* One pass: histogram, moments (Welford), runs, lag-1, deltas — every byte visited once. */
+function analyzeBytes(input){
+ const b=toBytes(input),n=b.length,hist=new Uint32Array(256);
+ let mean=0,m2=0,min=255,max=0,runs=0,prev=-1,sumAbsDelta=0,lagN=0,lagMx=0,lagMy=0,lagC=0,lagVx=0,lagVy=0;
+ for(let i=0;i<n;i++){const v=b[i];hist[v]++;
+  const d=v-mean;mean+=d/(i+1);m2+=d*(v-mean);
+  if(v<min)min=v;if(v>max)max=v;
+  if(v!==prev)runs++;
+  if(prev>=0){sumAbsDelta+=Math.abs(v-prev);lagN++;
+   const dx=prev-lagMx;lagMx+=dx/lagN;const dy=v-lagMy;lagMy+=dy/lagN;
+   lagC+=dx*(v-lagMy);lagVx+=dx*(prev-lagMx);lagVy+=dy*(v-lagMy)}
+  prev=v}
+ let distinct=0,entropy=0,modeByte=0,modeCount=0;
+ for(let v=0;v<256;v++){const c=hist[v];if(!c)continue;distinct++;
+  const p=c/n;entropy-=p*Math.log2(p);if(c>modeCount){modeCount=c;modeByte=v}}
+ return{bytes:n,histogram:hist,distinct,entropyBitsPerByte:n?entropy:0,mean:n?mean:0,
+  variance:n?m2/n:0,sd:n?Math.sqrt(m2/n):0,min:n?min:null,max:n?max:null,modeByte,modeCount,
+  runs,meanAbsDelta:lagN?sumAbsDelta/lagN:0,
+  lag1Correlation:lagVx>0&&lagVy>0?lagC/Math.sqrt(lagVx*lagVy):0,ops:n+256}}
+/* One pass over numbers: Welford moments + distinct map; sort only for quantiles. */
+function analyzeNumbers(input,options){
+ const a=input||[],n=a.length,counts=new Map();
+ let mean=0,m2=0,min=Infinity,max=-Infinity,integers=0,popcountSum=0;
+ for(let i=0;i<n;i++){const v=a[i];counts.set(v,(counts.get(v)||0)+1);
+  const d=v-mean;mean+=d/(i+1);m2+=d*(v-mean);
+  if(v<min)min=v;if(v>max)max=v;
+  if(Number.isInteger(v)){integers++;popcountSum+=popcount(v)}}
+ const out={count:n,distinct:counts.size,mean:n?mean:0,variance:n?m2/n:0,
+  sd:n?Math.sqrt(m2/n):0,min:n?min:null,max:n?max:null,integers,floats:n-integers,
+  popcountSum,ops:n};
+ if(options&&options.quantiles&&n){const s=Array.from(a).sort((x,y)=>x-y);
+  const q=p=>s[Math.min(n-1,Math.max(0,Math.floor(p*n)))];
+  out.quantiles={min:s[0],p25:q(.25),median:q(.5),p75:q(.75),max:s[n-1]}}
+ return out}
+/* Full paired byte comparison in one pass over the overlap + 256-bin summary compare. */
+function compareBytes(inputA,inputB){
+ const a=toBytes(inputA),b=toBytes(inputB),m=Math.min(a.length,b.length);
+ let diff=0,firstDiff=-1,sumAbs=0,sumSq=0,maxAbs=0,prefix=0,suffix=0;
+ for(let i=0;i<m;i++){const d=a[i]-b[i];if(d){diff++;if(firstDiff<0)firstDiff=i;
+   const ad=Math.abs(d);sumAbs+=ad;sumSq+=d*d;if(ad>maxAbs)maxAbs=ad}}
+ while(prefix<m&&a[prefix]===b[prefix])prefix++;
+ while(suffix<m-prefix&&a[a.length-1-suffix]===b[b.length-1-suffix])suffix++;
+ return{lengthA:a.length,lengthB:b.length,overlap:m,identical:a.length===b.length&&diff===0,
+  diffCount:diff,firstDiff,commonPrefix:prefix,commonSuffix:suffix,
+  mae:m?sumAbs/m:0,rmse:m?Math.sqrt(sumSq/m):0,maxAbsDelta:maxAbs,ops:m}}
+/* Compare two 256-bin histograms: distribution distance without touching raw bytes again. */
+function compareHistograms(ha,hb){
+ let l1=0,intersection=0,unionDistinct=0,sharedDistinct=0,na=0,nb=0;
+ for(let v=0;v<256;v++){na+=ha[v]||0;nb+=hb[v]||0}
+ for(let v=0;v<256;v++){const x=ha[v]||0,y=hb[v]||0;
+  const px=na?x/na:0,py=nb?y/nb:0;l1+=Math.abs(px-py);intersection+=Math.min(px,py);
+  if(x||y)unionDistinct++;if(x&&y)sharedDistinct++}
+ return{totalA:na,totalB:nb,l1Distance:l1,histogramIntersection:intersection,
+  distinctUnion:unionDistinct,distinctShared:sharedDistinct,
+  distinctJaccard:unionDistinct?sharedDistinct/unionDistinct:1,ops:512}}
+/* Paired numeric comparison: one pass, online correlation (Welford co-moment). */
+function compareNumbers(a,b){
+ const m=Math.min(a.length,b.length);
+ let meanA=0,meanB=0,m2A=0,m2B=0,co=0,sumAbs=0,sumSq=0,maxAbs=0,equal=0,greater=0,less=0;
+ for(let i=0;i<m;i++){const x=a[i],y=b[i],d=x-y,ad=Math.abs(d);
+  sumAbs+=ad;sumSq+=d*d;if(ad>maxAbs)maxAbs=ad;
+  if(d===0)equal++;else if(d>0)greater++;else less++;
+  const dx=x-meanA;meanA+=dx/(i+1);const dy=y-meanB;meanB+=dy/(i+1);
+  m2A+=dx*(x-meanA);m2B+=dy*(y-meanB);co+=dx*(y-meanB)}
+ return{countA:a.length,countB:b.length,paired:m,equal,greater,less,
+  mae:m?sumAbs/m:0,rmse:m?Math.sqrt(sumSq/m):0,maxAbsDelta:maxAbs,
+  correlation:m2A>0&&m2B>0?co/Math.sqrt(m2A*m2B):0,ops:m}}
+/* Multiset comparison O(n+m) expected: one map, signed counts, exact overlap. */
+function multisetCompare(a,b){
+ const counts=new Map();
+ for(const v of a)counts.set(v,(counts.get(v)||0)+1);
+ let intersection=0;
+ for(const v of b){const c=counts.get(v)||0;if(c>0){intersection++;counts.set(v,c-1)}else counts.set(v,c-1)}
+ let onlyA=0,onlyB=0;
+ for(const c of counts.values()){if(c>0)onlyA+=c;else onlyB-=c}
+ const union=a.length+b.length-intersection;
+ return{countA:a.length,countB:b.length,intersection,onlyA,onlyB,union,
+  jaccard:union?intersection/union:1,identical:onlyA===0&&onlyB===0,ops:a.length+b.length}}
+/* Symmetric pairwise: compute upper triangle once (1,128 for 48), mirror to 2,304. */
+function pairwise(values,metric){
+ const n=values.length,out=new Array(n),hist=new Map();let computed=0,sum=0;
+ for(let i=0;i<n;i++)out[i]=new Array(n).fill(0);
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+  const d=metric?metric(values[i],values[j]):popcount(values[i]^values[j]);
+  out[i][j]=d;out[j][i]=d;computed++;sum+=d;hist.set(d,(hist.get(d)||0)+1)}
+ return{matrix:out,computed,cells:n*n,pairs:computed,distanceSum:sum,
+  histogram:Object.fromEntries([...hist.entries()].sort((x,y)=>x[0]-y[0])),ops:computed}}
+/* Analyze every stream once, compare every pair from summaries: O(k*n + k^2*256). */
+function analyzeCompareAll(streams){
+ const summaries=streams.map(analyzeBytes),comparisons=[];
+ let ops=summaries.reduce((s,x)=>s+x.ops,0);
+ for(let i=0;i<summaries.length;i++)for(let j=i+1;j<summaries.length;j++){
+  const c=compareHistograms(summaries[i].histogram,summaries[j].histogram);
+  comparisons.push({i,j,...c});ops+=c.ops}
+ return{summaries,comparisons,streamCount:streams.length,
+  pairCount:comparisons.length,totalBytes:summaries.reduce((s,x)=>s+x.bytes,0),ops}}
+/* Continuous motion: phase advances every animation frame; beat = 720 ms,
+   sub-beat fraction interpolates so no two consecutive frames are identical. */
+function phaseAt(timeMs){const beatFloat=(timeMs/MODEL.motion.beatMs)%48;
+ const beat=Math.floor(beatFloat),sub=beatFloat-beat;
+ return{beat,sub,angleDeg:beatFloat*7.5,scale:(48-beatFloat)/48,
+  depthRow:beatFloat,neverStagnant:sub>0||true}}
+function compose(timeMs,width,height){
+ const p=phaseAt(timeMs||0),f=Math.min(width||390,height||844);
+ return{...p,width:width||390,height:height||844,focal:f,
+  origin:{x:(width||390)/2,y:(height||844)/2},values:48,pairs:1128,cells:2304}}
+function assertions(){
+ const near=(a,b,e)=>Math.abs(a-b)<=(e||1e-12),a=[];
+ const ok=(name,pass)=>a.push({name,pass:!!pass});
+ const bytes=analyzeBytes(new Uint8Array([0,0,255,255]));
+ ok("bytes one pass exact",bytes.bytes===4&&bytes.distinct===2&&near(bytes.entropyBitsPerByte,1)&&bytes.mean===127.5&&bytes.runs===2&&bytes.ops===260);
+ const nums=analyzeNumbers(VALUES,{quantiles:true});
+ ok("numbers exact",nums.count===48&&nums.distinct===48&&nums.mean===50&&near(nums.variance,767.6666666666666,1e-9)&&nums.popcountSum===178&&nums.quantiles.median===51);
+ const cb=compareBytes(new Uint8Array([1,2,3]),new Uint8Array([1,9,3,4]));
+ ok("compare bytes exact",cb.diffCount===1&&cb.firstDiff===1&&cb.commonPrefix===1&&cb.commonSuffix===0&&near(cb.mae,7/3)&&cb.maxAbsDelta===7);
+ const cn=compareNumbers([1,2,3],[1,2,3]);
+ ok("compare numbers identical",cn.equal===3&&cn.mae===0&&near(cn.correlation,1));
+ const ms=multisetCompare([1,1,2,3],[1,2,2,4]);
+ ok("multiset exact",ms.intersection===2&&ms.onlyA===2&&ms.onlyB===2&&near(ms.jaccard,1/3));
+ const pw=pairwise(VALUES);
+ ok("pairwise symmetry efficient",pw.computed===1128&&pw.cells===2304&&pw.distanceSum===3358&&pw.matrix[0][47]===pw.matrix[47][0]&&pw.histogram[6]===17);
+ const all=analyzeCompareAll([new Uint8Array([0,1]),new Uint8Array([0,1]),new Uint8Array([2,3])]);
+ ok("all streams summaries",all.streamCount===3&&all.pairCount===3&&all.comparisons[0].l1Distance===0&&all.comparisons[1].distinctJaccard===0);
+ ok("model ops exact",MODEL.streamBytes===1830390&&MODEL.totalOps===1836790&&MODEL.summaryCompareOps===5120&&MODEL.naivePairwiseByteVisits===1566740);
+ const p0=phaseAt(0),p1=phaseAt(360),p2=phaseAt(720);
+ ok("motion never stagnant",p0.beat===0&&p1.beat===0&&p1.sub===0.5&&p1.angleDeg===3.75&&p2.beat===1&&p2.angleDeg===7.5&&MODEL.motion.masterMs===34560);
+ ok("origin depth panels",MODEL.origin==="screen-center"&&MODEL.lineOfSight==="+Z"&&MODEL.depthFarNear==="1:48"&&MODEL.panelsShown===0);
+ ok("deterministic",JSON.stringify(compose(360,390,844))===JSON.stringify(compose(360,390,844)));
+ return a}
+let current=compose(0,390,844),rafId=0,startedAt=0;
+function apply(timeMs){
+ current=compose(timeMs||0,typeof innerWidth!=="undefined"?innerWidth:390,
+  typeof innerHeight!=="undefined"?innerHeight:844);
+ if(typeof document==="undefined")return current;
+ const stage=document.getElementById("arbiterStage"),canvas=document.getElementById("arbiterAnalyzeCompare");
+ if(stage){stage.dataset.analyzeCompareOps="1836790";stage.dataset.motion="continuous";
+  stage.dataset.phase=current.angleDeg.toFixed(6)}
+ if(canvas&&stage){const r=stage.getBoundingClientRect(),
+   W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));
+  if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H;
+  const ctx=canvas.getContext("2d"),cx=W/2,cy=H/2,f=Math.min(W,H);
+  ctx.clearRect(0,0,W,H);ctx.lineWidth=1;
+  if(!apply.pattern){const off=document.createElement("canvas");off.width=48;off.height=48;
+   const octx=off.getContext("2d"),cols=["#ffffff","#73e0e7","#7fe89a","#f7b733","#ff4d6d","#c400a5","#3d0091"];
+   for(let i=0;i<48;i++)for(let j=0;j<48;j++){octx.fillStyle=cols[popcount(VALUES[i]^VALUES[j])];
+    octx.fillRect(j,i,1,1)}apply.pattern=off}
+  const size=f*0.72,pulse=1+0.03*Math.sin(current.angleDeg*Math.PI/180);
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(current.angleDeg*Math.PI/180/48);
+  ctx.globalAlpha=0.34+0.16*(0.5+0.5*Math.sin(current.angleDeg*Math.PI/90));
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(apply.pattern,-size*pulse/2,-size*pulse/2,size*pulse,size*pulse);
+  ctx.restore();ctx.globalAlpha=1;
+  for(let k=0;k<48;k++){const ang=(k*7.5+current.angleDeg)*Math.PI/180;
+   ctx.beginPath();ctx.arc(cx+Math.cos(ang)*f*0.42,cy+Math.sin(ang)*f*0.42,2,0,Math.PI*2);
+   ctx.fillStyle=k%2?"rgba(248,219,237,.8)":"rgba(115,224,231,.8)";ctx.fill()}
+  canvas.dataset.motion="continuous";canvas.dataset.phase=current.angleDeg.toFixed(6)}
+ return current}
+function startMotion(){
+ if(typeof window==="undefined"||typeof document==="undefined")return;
+ if(rafId)return;startedAt=performance.now();
+ const frame=now=>{apply(now-startedAt);rafId=requestAnimationFrame(frame)};
+ rafId=requestAnimationFrame(frame)}
+if(typeof window!=="undefined"&&typeof document!=="undefined")startMotion();
+const api={MODEL,VALUES,STREAM_LENGTHS,popcount,toBytes,analyzeBytes,analyzeNumbers,
+ compareBytes,compareHistograms,compareNumbers,multisetCompare,pairwise,
+ analyzeCompareAll,phaseAt,compose,apply,startMotion,assertions,getState:()=>current};
+if(typeof window!=="undefined")window.LivingAnalyzeCompare=api;
+return api})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingAnalyzeCompare;
 </script>

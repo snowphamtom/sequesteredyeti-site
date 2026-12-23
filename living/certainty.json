@@ -13,8 +13,8 @@
   "color": "#fff3d6"
  },
  "source": {
-  "bytes": 358031,
-  "sha256": "76e7d887dc804d2863a4a90e5a7897052f5f986f188a55379328c84379b6077f"
+  "bytes": 373992,
+  "sha256": "0980d87826e2cb6235ab7afc9d3412bed6cae3e8f91242e55870f76833d9d2a2"
  },
  "pointers": [
   {
@@ -261,7 +261,7 @@
   "light": "fold light x0.62 y0.30 #fff3d6"
  },
  "cube48": {
-  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 · Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
+  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 \u00b7 Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
   "cells": 110592,
   "formula": "48^3",
   "shell": 13256,
@@ -2658,7 +2658,7 @@
     "occupancy48": 2129
    }
   ],
-  "reportedClaims": "48 masks/17s afterimage; H7 336 bits, H14 672 bits, m1=3 m48=97; masterpiece 1128=944+124+60, 7140 merges, 17 gold seams; manifold 240 roots, Fano 7, beta flip 48, Sidon 69184 — REPORTED from image text, not upgraded",
+  "reportedClaims": "48 masks/17s afterimage; H7 336 bits, H14 672 bits, m1=3 m48=97; masterpiece 1128=944+124+60, 7140 merges, 17 gold seams; manifold 240 roots, Fano 7, beta flip 48, Sidon 69184 \u2014 REPORTED from image text, not upgraded",
   "acts": [
    "afterimage",
    "parity",
@@ -3388,6 +3388,90 @@
   ],
   "pairs": 1128,
   "pairDistanceSum": 3358,
+  "origin": "screen-center",
+  "lineOfSight": "+Z",
+  "depthFarNear": "1:48",
+  "panelsShown": 0
+ },
+ "analyzeCompareEfficientMotion": {
+  "inventoryBefore": {
+   "canvases": 15,
+   "scriptBlocks": 37,
+   "topics": 39,
+   "certaintyKeys": 61
+  },
+  "inventoryAfter": {
+   "canvases": 16,
+   "scriptBlocks": 38,
+   "topics": 40,
+   "certaintyKeys": 62
+  },
+  "code": {
+   "bytes": 13010,
+   "sha256": "1fbc017a49ba59e77cdc8e9ddf3568a5355e8995670d5323c92fc04d0f913316",
+   "functions": [
+    "analyzeBytes",
+    "analyzeNumbers",
+    "compareBytes",
+    "compareHistograms",
+    "compareNumbers",
+    "multisetCompare",
+    "pairwise",
+    "analyzeCompareAll",
+    "phaseAt",
+    "compose",
+    "apply",
+    "startMotion",
+    "assertions"
+   ]
+  },
+  "complexity": {
+   "analyzeBytes": "O(n+256) one pass",
+   "compareBytes": "O(min(n,m)+256) one pass",
+   "analyzeCompareAll": "O(k*n+k^2*256)",
+   "multisetCompare": "O(n+m) expected",
+   "pairwise": "n(n-1)/2 computed once, mirrored",
+   "quantiles": "O(n log n) on request only"
+  },
+  "priorSnapshot": {
+   "streamLengths": [
+    347309,
+    88754,
+    2322,
+    596572,
+    795433
+   ],
+   "streamBytes": 1830390,
+   "analysisOps": 1831670,
+   "summaryComparisonOps": 5120,
+   "totalOps": 1836790,
+   "naivePairwiseByteVisits": 1566740,
+   "pairs": 10
+  },
+  "pairwise48": {
+   "values": 48,
+   "computed": 1128,
+   "cells": 2304,
+   "distanceSum": 3358,
+   "histogram": {
+    "1": 124,
+    "2": 282,
+    "3": 352,
+    "4": 253,
+    "5": 100,
+    "6": 17
+   }
+  },
+  "motion": {
+   "mode": "continuous",
+   "neverStagnant": true,
+   "beatMs": 720,
+   "beats": 48,
+   "masterMs": 34560,
+   "phasePerBeatDeg": 7.5,
+   "subBeatInterpolation": true,
+   "render": "precomputed 48x48 pattern, one scaled draw per animation frame"
+  },
   "origin": "screen-center",
   "lineOfSight": "+Z",
   "depthFarNear": "1:48",
