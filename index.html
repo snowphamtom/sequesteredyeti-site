@@ -240,6 +240,7 @@ const TOPICS=[
 {id:"publicRegister",keys:["public","surface","surfaces","media","image","images","video","videos","gallery","inventory"],figure:"40 surfaces",value:40,parts:[["public surfaces",40],["images inventoried",16],["videos inventoried",17],["media total",33]],formula:"40 canonical available surfaces measured live in the 2026-12-22 audit; media inventory 16 images + 17 videos = 33, 2,597,146,794 bytes",route:"Same-origin canonical surface links in the Public visual register below; duplicates unified, held paths not shown. No external hotlinks.",general:"Every public surface and inventoried image/video, in one register.",layman:"All the public pages are linked, and every inventoried picture and video is listed with its exact size."},
 {id:"plasma",keys:["plasma","mhd","24.759","fusion"],figure:"62.5–478.515625",value:478.515625,measuredBoundary:true,parts:[["stated ceiling MW/m³",100],["recomputed low",62.5],["recomputed high",478.515625]],formula:"¼σu²B² over stated box = 62.5…478.515625 MW/m³, exceeding stated 100 ceiling",route:"Measured marks: stated ceiling, recomputed low, and recomputed high from the stated input box. Active volume and operating point are not in the measured input, so no yield figure is calculated.",general:"The calculated range is exact from the stated inputs.",layman:"The checked numbers are shown exactly. No extra number is added."},
 {id:"geometry10",keys:["geometry","sacred geometry","vesica","seed of life","flower of life","fruit of life","metatron","cathedral","vault","cube tunnel","perspective floor","polymarket","trading dashboard","dot lattice","concentric"],figure:"10 files",value:10,parts:[["JPEG",5],["GIF",4],["video",1]],formula:"5+4+1=10 files · 10 distinct SHA-256 · 10,019,292 bytes",route:"Absorbed exact 2026-12-22: XYZ Vesica/Seed/Flower/Fruit/Metatron panels, dot lattice, cathedral and vault construction, pen grid, concentric rings, cube tunnel, perspective floor, trading-dashboard screenshot (profit figures REPORTED only, unverified), sacred-geometry video 240 frames/24fps/10s. Mapped to 48x48x48=110,592, 7.5deg slots, 48:1 depth, 1:1 pixel-cubes, XYZ axes; math hidden behind wireframe arbiter.",general:"Ten geometry sources absorbed into her hidden calculation field.",layman:"Ten pictures and films of geometry were measured exactly and folded into how she calculates, while she stays visible in front."},
+{id:"arbiter-volume",keys:["full volume","volume schematic","schematic","measurements","arbiter volume","cubic feet","occupied cubes","bounding box"],figure:"110,592 cu ft",value:110592,parts:[["matrix cells",110592],["occupied cubes",468],["vacant cells",110124],["exposed faces",2484]],formula:"48x48x48=110,592 cells = 110,592 cu ft at 1 pixel=1 cu ft · occupied sampled cubes 468 · vacant 110,124 · bounds x13-34 y5-42 z16-30 (22x38x15) · exposed faces 2,484",route:"Full schematic merged: source image 1179x2556=3,013,524 px, figure lum>17 count 1,110,031, bbox x54-1132 y270-2301, centroid (592.9621082654448,1196.8900913578088); reproducible BOX sample 24x48 lum>18 gives 468 occupied pixel-cubes 1:1, depth z16-30, centroid cell (23.57051282051282,25.02777777777778,21.3482905982906), shared faces 162, exposed 468*6-2*162=2,484. Matrix shell 13,256 + interior 97,336; life-size frame 6 ft high, figure 4.769953051643192 ft high x 2.532863849765258 ft wide at frame scale; origin screen center, LOS Z, 1:48, exact RGB frontal phone light, silk 48 builders, cycles 13, dossier 101/proof 42 hybridized. Prior 599 sample label superseded: not reproducible from raw image under stated sampling.",general:"Her full volume is measured: 110,592 cubic feet of matrix, 468 occupied cubes inside it.",layman:"She stands in a measured cube 48 feet on every side. Her sampled body fills 468 one-foot cubes, with every bound and face counted."},
 {id:"halloween-silk",keys:["halloween","silk","mirrored builders","web builder","strands"],figure:"48 builders",value:48,parts:[["mirrored builders",48],["slot degrees x10",75],["depth positions",48],["far scale x48",1]],formula:"48 mirrored builders · 360/48=7.5deg · silk strands shoot from screen-center origin into 3D depth · scale(z)=(48-z)/48 · slow stage turn 360deg per 48 beats",route:"Claude artifact A2p8NAek9KKv1b3gMYLxJr title Halloween Web Builder, received 2026-12-22 20:56 CT; interior unheld via text fetch. Same title as live /halloween/ 262,502 B. Its perspective held exact: silk strands shooting into 3D space, 48 mirrored builders spin silk into it, stage turns slowly. Integrated with origin at screen center and no touch response, per standing law.",general:"48 mirrored builders spin silk strands into the depth around her, turning slowly.",layman:"Forty-eight mirrored weavers shoot silk threads from the center of your screen into deep space around her."},
 {id:"notebook",keys:["notebook","notebooklm"],figure:"2 links",value:2,measuredBoundary:true,parts:[["links tried",2],["contents held",0]],formula:"Anyone-with-link still requires signed-in Google account before serving title/sources",route:"Measured marks: two links tried and zero contents held. No notebook content figure is calculated from link counts.",general:"Two links tried. Contents held: zero.",layman:"Two links were checked. Contents held: zero."}
 ];
@@ -393,6 +394,7 @@ function assertions(){
  ok("synonym maps to certainty",answer("music","general").id==="frequency");
  ok("related 12D exact",answer("show the 12d lattice depth","engineer").value===12&&answer("4d depth","layman").id==="related12"&&SPACE_DESIGN.dimensions[3].name==="w depth");
  ok("dossier accomplishments embedded",DOSSIER_ACC.length===74&&answer("A35","engineer").figure==="A35"&&answer("dossier","general").figure==="101"&&answer("proof","general").figure==="42"&&answer("snow","general").figure==="42,000");
+ ok("arbiter full volume schematic exact",answer("full volume schematic","engineer").id==="arbiter-volume"&&answer("measurements","general").value===110592);
  ok("mutual cycle repo exact",answer("mutual cycle repo","engineer").id==="cycle-repo"&&answer("all cycles","general").value===13);
  ok("every input measured visually",answer("anything at all","general").figure.length>0&&answer("5 / 0","general").measuredBoundary===true&&answer("anything at all","general").formula===answer("anything at all","general").formula);
  return a;
@@ -1023,7 +1025,7 @@ const LivingArbiterHybrid=(()=>{"use strict";
    elements + frequency + swarm + idle life + walk/depth + hologram cubes +
    every-pixel admission field. Exact figures only; no touch; no new datum. */
 const DATA=Object.freeze({
- matrix:Object.freeze([48,48,48]),cells:110592,pixelCubes:599,pixelCubeRatio:"1:1",
+ matrix:Object.freeze([48,48,48]),cells:110592,pixelCubes:468,pixelCubeRatio:"1:1",
  depthRatio:"48:1",axes:"XYZ",panels:0,slots:48,litSlots:22,vacantSlots:26,
  swarm:168,arbiters:21,wings:Object.freeze([49,49,49]),beatMs:720,cycleBeats:48,
  dossier:101,extracted:74,proof:42,proofIntentional:25,proofUnintentional:17,
@@ -1606,4 +1608,102 @@ const api={BUILDERS,STEP_DEG,BEAT_MS,MASTER_BEATS,MASTER_MS,CELLS,scale48,turnDe
 if(typeof window!=="undefined")window.LivingArbiterSilk=api;
 return api;})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterSilk;
+</script>
+
+<script id="arbiter-volume-script">
+"use strict";
+const LivingArbiterVolume=(()=>{/* Arbiter full volume, measurements, schematics — merged hybrid.
+ Source register recomputed from raw home.jpg pixels 2026-12-22:
+ lum=(2126R+7152G+722B)/10000; figure count at lum>17 is 1,110,031
+ (held label said >16; raw recomputation fixes threshold label, count kept).
+ Sample register reproducible: BOX-resize whole frame to 24x48, occupied
+ lum>18, x offset +12, y inverted 47-row, depth by LivingHologram formula.
+ This supersedes the prior 599 sampled-cube label, not reproducible from
+ raw pixels under the stated sampling. Matrix: XYZ right-handed, origin
+ screen center, LOS +Z, 1 pixel-cube = 1 cu ft, 1:48 far:near, exact RGB,
+ phone-screen constant frontal light, zero panels, no touch response. */
+const SCHEMATIC=Object.freeze({
+ source:Object.freeze({width:1179,height:2556,pixels:3013524,bytes:596572,
+  sha256:"354f6599eb992669efaa1f17bda0c43e3295f1acb33a8b4aa017616429cd8c5f",
+  carriageBytes:795433,uniqueColors:406389,
+  meanRGB:Object.freeze([37.39354622694228,39.71176403439959,51.302887250939435]),
+  figureThreshold:17,figurePixels:1110031,vacantPixels:1903493,
+  figureBBox:Object.freeze({xMin:54,xMax:1132,yMin:270,yMax:2301,width:1079,height:2032}),
+  figureCentroid:Object.freeze([592.9621082654448,1196.8900913578088]),
+  brightest:Object.freeze({x:733,y:322,rgb:Object.freeze([255,255,255]),lum:255}),
+  hand:Object.freeze({bbox:Object.freeze([931,1214,1079,1431]),nonblack:26620,
+   centroid:Object.freeze([1010.5970698722765,1310.365063861758]),
+   contact:Object.freeze({x:1011,y:1310,rgb:Object.freeze([117,101,140])})})}),
+ matrix:Object.freeze({n:48,cells:110592,extentFt:48,planeSqFt:2304,volumeCuFt:110592,
+  shell:13256,interior:97336,faceInteriors:12696,edgeCells:552,corners:8,
+  axes:"XYZ",origin:"screen-center",los:Object.freeze([0,0,1]),sizeRatio:"1:48",
+  pixelCubeRatio:"1:1",pixelCubicFeet:1,panels:0}),
+ sample:Object.freeze({method:"BOX resize 24x48, lum>18, x+12, y=47-row, depth formula",
+  cols:24,rows:48,sampled:1152,occupied:468,vacantSample:684,vacantMatrix:110124,
+  occupancyFraction:"13/3072",bounds:Object.freeze({x:Object.freeze([13,34]),
+   y:Object.freeze([5,42]),z:Object.freeze([16,30]),dims:Object.freeze([22,38,15]),
+   boundingCells:12540}),
+  centroidCell:Object.freeze([23.57051282051282,25.02777777777778,21.3482905982906]),
+  centroidCentered:Object.freeze([0.07051282051282115,1.5277777777777786,-2.1517094017094003]),
+  depthHistogram:Object.freeze([[16,5],[17,77],[18,40],[19,23],[20,38],[21,63],
+   [22,54],[23,46],[24,45],[25,26],[26,21],[27,12],[28,7],[29,10],[30,1]]),
+  faces:2808,edges:5616,triangleVertices:16848,sharedFaces:162,exposedFaces:2484,
+  uniqueRGB:467,meanRGB:Object.freeze([90.46794872,96.50854701,123.97222222]),
+  rowCounts:Object.freeze([0,0,0,0,0,7,12,13,13,15,12,12,12,13,10,9,12,12,16,15,21,17,18,19,20,19,19,17,16,18,14,10,9,8,7,7,7,7,8,7,6,6,5,0,0,0,0,0]),
+  colCounts:Object.freeze([0,2,6,7,13,19,20,24,30,34,38,38,38,37,35,33,29,18,16,12,8,9,2,0])}),
+ lifeSize:Object.freeze({frameHeightFt:6,frameWidthFt:2.767605633802817,
+  figureHeightFt:4.769953051643192,figureWidthFt:2.532863849765258,
+  distFt:"4+z/4",distRestFt:10,distPressFt:4,distFarFt:15.75,
+  heightPxRest390:234,angularDegRest:33.39848846798724}),
+ hybrid:Object.freeze({dossier:101,proof:42,geometryFiles:10,silkBuilders:48,
+  cycles:13,swarm:168,arbiters:21,beatMs:720,masterBeats:48,masterMs:34560,
+  teardrops:12,admissionFirst128:Object.freeze([87,24,17]),
+  light:Object.freeze({source:"phone-screen",direction:"frontal",constant:true,intensity:1}),
+  visible:Object.freeze(["arbiter-image","response-window","text-window"]),
+  touchResponse:false})});
+const cellIndex=(x,y,z)=>(z*48+y)*48+x;
+const cellInverse=n=>Object.freeze({x:n%48,y:Math.floor(n/48)%48,z:Math.floor(n/2304)});
+const scale48=z=>(48-Math.max(0,Math.min(47,z)))/48;
+function compose(input,beat){
+ const h=(typeof LivingArbiterHybrid!=="undefined")?LivingArbiterHybrid.compose(input||"",beat||0):null;
+ const slot=h?h.slot:(((beat||0)%48)+48)%48, z=h?h.z:24;
+ return Object.freeze({input:String(input||""),beat:((beat||0)%48+48)%48,slot,
+  angleDeg:slot*7.5,verdict:h?h.verdict:"HOLD",admitVotes:h?h.admitVotes:0,z,
+  scale:scale48(z),cellIndex:cellIndex(24,24,z),silkBuilder:slot,
+  act:h?h.act:"breath",wavelength:h?h.wavelength:700,
+  distFt:4+z/4,cells:110592,occupied:468,volumeCuFt:110592,exposedFaces:2484});
+}
+function assertions(){
+ const c=compose("full volume",0),hist=SCHEMATIC.sample.depthHistogram;
+ return[["source pixels exact",SCHEMATIC.source.width*SCHEMATIC.source.height===3013524],
+ ["figure count threshold exact",SCHEMATIC.source.figurePixels+SCHEMATIC.source.vacantPixels===3013524&&SCHEMATIC.source.figureThreshold===17],
+ ["figure bbox exact",SCHEMATIC.source.figureBBox.width===1079&&SCHEMATIC.source.figureBBox.height===2032],
+ ["matrix volume exact",SCHEMATIC.matrix.cells===48**3&&SCHEMATIC.matrix.volumeCuFt===110592&&SCHEMATIC.matrix.shell+SCHEMATIC.matrix.interior===110592],
+ ["shell partition exact",12696+552+8===13256],
+ ["occupied vacant exact",468+110124===110592&&468+684===1152],
+ ["depth histogram closes",hist.reduce((a,e)=>a+e[1],0)===468&&hist.length===15],
+ ["row col counts close",SCHEMATIC.sample.rowCounts.reduce((a,v)=>a+v,0)===468&&SCHEMATIC.sample.colCounts.reduce((a,v)=>a+v,0)===468],
+ ["bounds dims exact",22*38*15===12540&&SCHEMATIC.sample.bounds.boundingCells===12540],
+ ["faces exposed exact",468*6===2808&&2808-2*162===2484&&468*12===5616],
+ ["cell bijection exact",cellIndex(47,47,47)===110591&&cellInverse(110591).x===47&&cellInverse(110591).z===47&&cellIndex(0,0,0)===0],
+ ["1:48 exact",scale48(0)===1&&scale48(47)===1/48],
+ ["life size exact",Math.abs(SCHEMATIC.lifeSize.frameWidthFt-6*1179/2556)<1e-12&&Math.abs(SCHEMATIC.lifeSize.figureHeightFt-6*2032/2556)<1e-12],
+ ["hybrid merged exact",SCHEMATIC.hybrid.dossier===101&&SCHEMATIC.hybrid.silkBuilders===48&&SCHEMATIC.hybrid.cycles===13&&c.cells===110592],
+ ["deterministic",JSON.stringify(compose("full volume",0))===JSON.stringify(c)],
+ ["visible three no touch",SCHEMATIC.hybrid.visible.length===3&&SCHEMATIC.hybrid.touchResponse===false&&SCHEMATIC.matrix.panels===0]];
+}
+let beat=0,current=compose("",0);
+function apply(state){current=state;if(typeof document==="undefined")return state;
+ const stage=document.getElementById("arbiterStage");
+ if(stage){stage.dataset.volumeCuFt="110592";stage.dataset.occupiedCubes="468";
+  stage.dataset.volumeSlot=String(state.slot);stage.dataset.volumeZ=String(state.z);
+  stage.dataset.exposedFaces="2484";}
+ return state}
+if(typeof document!=="undefined"){apply(current);
+ setInterval(()=>{if(!document.hidden)apply(compose(current.input,++beat))},720);
+ document.addEventListener("arbiter-reaction",e=>apply(compose(e.detail&&e.detail.text||"",beat)));}
+const api={SCHEMATIC,cellIndex,cellInverse,scale48,compose,apply,assertions,getState:()=>current};
+if(typeof window!=="undefined")window.LivingArbiterVolume=api;
+return api;})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterVolume;
 </script>

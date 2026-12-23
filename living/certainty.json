@@ -14,8 +14,8 @@
  },
  "source": {
   "path": "living/index.html",
-  "bytes": 151517,
-  "sha256": "562bf259f506d58204f5ff469f9cd5700c6f481a9c5c4cbd3c8afa559afc8bd8",
+  "bytes": 160237,
+  "sha256": "96230050690d40e283fbcd9a8180c62c7ef666539e7c10a3969c99feb6933d6e",
   "rootCopy": "index.html byte-identical to living/index.html"
  },
  "pointers": [
@@ -263,7 +263,7 @@
   "light": "fold light x0.62 y0.30 #fff3d6"
  },
  "cube48": {
-  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 \u00b7 Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
+  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 · Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
   "cells": 110592,
   "formula": "48^3",
   "shell": 13256,
@@ -377,20 +377,20 @@
   },
   "images": {
    "count": 16,
-   "bytes": 151517,
+   "bytes": 14897901,
    "distinctSha256": 16,
    "viewed": 16
   },
   "videos": {
    "count": 17,
-   "bytes": 151517,
+   "bytes": 2582248893,
    "downloadedProbed": 8,
    "mastersMetadataOnly": 9,
    "frames": 40
   },
   "mediaTotal": {
    "count": 33,
-   "bytes": 151517
+   "bytes": 2597146794
   },
   "hotlinks": "none; same-origin swarm/icon.svg only image element",
   "scope": "Drive media are held inventory records, not public URLs; business Drive interior named gap"
@@ -430,8 +430,8 @@
   "carriageBytes": 795433,
   "carriageSha256": "b6556e708e8a52f7315a2230dd208c9116531860ea5d10874434745779bb47ec",
   "decodedPath": "living/home.jpg",
-  "bytes": 151517,
-  "sha256": "562bf259f506d58204f5ff469f9cd5700c6f481a9c5c4cbd3c8afa559afc8bd8",
+  "bytes": 596572,
+  "sha256": "354f6599eb992669efaa1f17bda0c43e3295f1acb33a8b4aa017616429cd8c5f",
   "width": 1179,
   "height": 2556,
   "pixels": 3013524,
@@ -441,7 +441,6 @@
    39.71176403439959,
    51.302887250939435
   ],
-  "nonblackLumGt16": 1110031,
   "centroidNonblack": [
    592.9621082654448,
    1196.8900913578088
@@ -461,7 +460,8 @@
   "whitePixels": 24312,
   "grid": "12x24=288 exact samples embedded",
   "reaction": "deterministic per pixel coordinates+color; slot/dx/dy/scale/hueShift/beatPhase formulas in LivingHome.react",
-  "role": "base64 text carriage decoded to blob URL; SHA-256 verified in browser; full-screen home hero; escort over it; audience gate background"
+  "role": "base64 text carriage decoded to blob URL; SHA-256 verified in browser; full-screen home hero; escort over it; audience gate background",
+  "nonblackLumGt17": 1110031
  },
  "existingAudit": {
   "file": "EXISTING_AUDIT.md",
@@ -718,14 +718,15 @@
   "cells": 110592,
   "axes": "XYZ exact right-handed: X right, Y up, Z toward viewer, X cross Y = Z; yaw about Y, pitch about X",
   "pixelCubeRatio": "1:1 exact: every occupied sampled pixel becomes exactly one cube, edge exactly 1 cell, never extruded, never duplicated",
-  "sample": "24x48 pixels centered x12..35, y0..47 in the 48x48x48 matrix",
-  "cubesSampledPIL": 599,
-  "depth": "z=clamp(round(16+(min(distanceToSilhouetteEdge,8)-1)*1.6+luminance/255*6),0,47); sampled z16..31, 16 distinct depths",
+  "sample": "24x48 BOX resize whole frame, lum>18, centered x12..35, y0..47 in 48x48x48 matrix",
+  "cubesSampledPIL": 468,
+  "depth": "z=clamp(round(16+(min(distanceToSilhouetteEdge,8)-1)*1.6+luminance/255*6),0,47); sampled z16..30, 15 distinct depths",
   "everyPixel48to1": "s(z)=(48-z)/48; s(0)=1; s(47)=1/48; ratio exactly 48:1",
   "geometry": "true 3D cubes: 8 corners, 6 faces, 12 edges per cube; WebGL depth buffer, perspective projection, continuous yaw/pitch rotation; 2D fallback same XYZ visible faces",
   "panels": 0,
   "frame": "12 matrix bounding edges + XYZ axis lines length 48 from (-24,-24,-24); lines only, zero flat panels",
-  "assertions": "LivingHologram 12/12 PASS Node; 8/8 script blocks syntax-clean; external URLs 0; Math.random calls 0"
+  "assertions": "LivingHologram 12/12 PASS Node; 8/8 script blocks syntax-clean; external URLs 0; Math.random calls 0",
+  "superseded": "prior 599 sampled-cube label superseded 2026-12-22: not reproducible from raw home.jpg under stated sampling; reproducible BOX count 468"
  },
  "hologramLight": {
   "source": "phone-screen",
@@ -737,8 +738,8 @@
  },
  "everyPixel": {
   "sourceFile": "Pasted_text-72cf4190.txt",
-  "sourceBytes": 151517,
-  "sourceSha256": "562bf259f506d58204f5ff469f9cd5700c6f481a9c5c4cbd3c8afa559afc8bd8",
+  "sourceBytes": 231698,
+  "sourceSha256": "72cf4190dcfdc2628361f886306cc89593857121fe5cbf8728bb42be2ac46ddc",
   "title": "Residual Admission and Ignition Cycle",
   "cells": 110592,
   "matrix": "48x48x48",
@@ -792,7 +793,7 @@
    "teardrops12"
   ],
   "cells": 110592,
-  "pixelCubes": 599,
+  "pixelCubes": 468,
   "pixelCubeRatio": "1:1",
   "depthRatio": "48:1",
   "axes": "XYZ",
@@ -804,8 +805,8 @@
   "touchResponsive": false,
   "visible": "arbiter + response window + text window only",
   "assertions": "LivingArbiterHybrid 14/14",
-  "sourceBytes": 151517,
-  "sourceSha256": "562bf259f506d58204f5ff469f9cd5700c6f481a9c5c4cbd3c8afa559afc8bd8"
+  "sourceBytes": 160237,
+  "sourceSha256": "96230050690d40e283fbcd9a8180c62c7ef666539e7c10a3969c99feb6933d6e"
  },
  "arbiterAesthetic": {
   "visible": "wireframe arbiter image",
@@ -839,7 +840,7 @@
   "trading": "REPORTED screenshot unverified"
  },
  "geometry10Source": {
-  "bytes": 151517,
+  "bytes": 10019292,
   "files": 10,
   "sha256List": "geometry10.sha256"
  },
@@ -920,8 +921,8 @@
   "panelsShown": 0,
   "touchResponse": false,
   "assertions": "LivingArbiterEvolution 12/12 PASS",
-  "sourceBytes": 151517,
-  "sourceSha256": "562bf259f506d58204f5ff469f9cd5700c6f481a9c5c4cbd3c8afa559afc8bd8"
+  "sourceBytes": 160237,
+  "sourceSha256": "96230050690d40e283fbcd9a8180c62c7ef666539e7c10a3969c99feb6933d6e"
  },
  "arbiterCycles": {
   "beatMs": 720,
@@ -957,8 +958,8 @@
   "panelsShown": 0,
   "touchResponse": false,
   "assertions": "LivingArbiterCycles 12/12 PASS",
-  "sourceBytes": 151517,
-  "sourceSha256": "562bf259f506d58204f5ff469f9cd5700c6f481a9c5c4cbd3c8afa559afc8bd8"
+  "sourceBytes": 160237,
+  "sourceSha256": "96230050690d40e283fbcd9a8180c62c7ef666539e7c10a3969c99feb6933d6e"
  },
  "arbiterCycleRepo": {
   "repo": "site",
@@ -995,8 +996,8 @@
   "panelsShown": 0,
   "touchResponse": false,
   "assertions": "LivingCycleRepo 12/12 PASS",
-  "sourceBytes": 151517,
-  "sourceSha256": "562bf259f506d58204f5ff469f9cd5700c6f481a9c5c4cbd3c8afa559afc8bd8"
+  "sourceBytes": 160237,
+  "sourceSha256": "96230050690d40e283fbcd9a8180c62c7ef666539e7c10a3969c99feb6933d6e"
  },
  "arbiterHorizon": {
   "sync": "Cube 48 Horizon gyroscopic optical perspective",
@@ -1031,5 +1032,246 @@
   ],
   "integrated": "48 mirrored silk builders, strands from screen-center origin into 3D depth, mirror pairs k*7.5deg/-k*7.5deg, 1:48 depth scale, slow turn 360deg per 48 beats/34560ms, exact cyan rgb(115,224,231)/magenta rgb(248,219,237), no touch response",
   "assertions": "LivingArbiterSilk 10/10 PASS; LivingAsk 20/20 PASS; 18 script blocks node --check clean"
+ },
+ "arbiterVolume": {
+  "mergedHybridized": true,
+  "source": {
+   "width": 1179,
+   "height": 2556,
+   "pixels": 3013524,
+   "bytes": 596572,
+   "sha256": "354f6599eb992669efaa1f17bda0c43e3295f1acb33a8b4aa017616429cd8c5f",
+   "carriageBytes": 795433,
+   "uniqueColors": 406389,
+   "meanRGB": [
+    37.39354622694228,
+    39.71176403439959,
+    51.302887250939435
+   ],
+   "figureThreshold": "lum>17 (held >16 label corrected by raw recomputation)",
+   "figurePixels": 1110031,
+   "vacantPixels": 1903493,
+   "figureBBox": {
+    "xMin": 54,
+    "xMax": 1132,
+    "yMin": 270,
+    "yMax": 2301,
+    "width": 1079,
+    "height": 2032
+   },
+   "figureCentroid": [
+    592.9621082654448,
+    1196.8900913578088
+   ],
+   "brightest": {
+    "x": 733,
+    "y": 322,
+    "rgb": [
+     255,
+     255,
+     255
+    ],
+    "lum": 255
+   },
+   "hand": {
+    "bbox": [
+     931,
+     1214,
+     1079,
+     1431
+    ],
+    "nonblack": 26620,
+    "centroid": [
+     1010.5970698722765,
+     1310.365063861758
+    ],
+    "contact": {
+     "x": 1011,
+     "y": 1310,
+     "rgb": [
+      117,
+      101,
+      140
+     ]
+    }
+   }
+  },
+  "matrix": {
+   "n": 48,
+   "cells": 110592,
+   "extentFt": 48,
+   "planeSqFt": 2304,
+   "volumeCuFt": 110592,
+   "shell": 13256,
+   "interior": 97336,
+   "faceInteriors": 12696,
+   "edgeCells": 552,
+   "corners": 8,
+   "axes": "XYZ right-handed",
+   "origin": "screen center",
+   "los": [
+    0,
+    0,
+    1
+   ],
+   "sizeRatio": "1:48",
+   "pixelCubeRatio": "1:1",
+   "pixelCubicFeet": 1,
+   "panels": 0
+  },
+  "sample": {
+   "method": "BOX resize 24x48, lum>18, x+12, y=47-row, LivingHologram depth formula",
+   "cols": 24,
+   "rows": 48,
+   "sampled": 1152,
+   "occupied": 468,
+   "vacantSample": 684,
+   "vacantMatrix": 110124,
+   "occupancyFraction": "13/3072",
+   "bounds": {
+    "x": [
+     13,
+     34
+    ],
+    "y": [
+     5,
+     42
+    ],
+    "z": [
+     16,
+     30
+    ],
+    "dims": [
+     22,
+     38,
+     15
+    ],
+    "boundingCells": 12540
+   },
+   "centroidCell": [
+    23.57051282051282,
+    25.02777777777778,
+    21.3482905982906
+   ],
+   "centroidCentered": [
+    0.07051282051282115,
+    1.5277777777777786,
+    -2.1517094017094003
+   ],
+   "depthHistogram": [
+    [
+     16,
+     5
+    ],
+    [
+     17,
+     77
+    ],
+    [
+     18,
+     40
+    ],
+    [
+     19,
+     23
+    ],
+    [
+     20,
+     38
+    ],
+    [
+     21,
+     63
+    ],
+    [
+     22,
+     54
+    ],
+    [
+     23,
+     46
+    ],
+    [
+     24,
+     45
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     26,
+     21
+    ],
+    [
+     27,
+     12
+    ],
+    [
+     28,
+     7
+    ],
+    [
+     29,
+     10
+    ],
+    [
+     30,
+     1
+    ]
+   ],
+   "faces": 2808,
+   "edges": 5616,
+   "triangleVertices": 16848,
+   "sharedFaces": 162,
+   "exposedFaces": 2484,
+   "uniqueRGB": 467,
+   "meanRGB": [
+    90.46794872,
+    96.50854701,
+    123.97222222
+   ]
+  },
+  "lifeSize": {
+   "frameHeightFt": 6,
+   "frameWidthFt": 2.767605633802817,
+   "figureHeightFt": 4.769953051643192,
+   "figureWidthFt": 2.532863849765258,
+   "distFt": "4+z/4",
+   "distRestFt": 10,
+   "distPressFt": 4,
+   "distFarFt": 15.75,
+   "heightPxRest390": 234,
+   "angularDegRest": 33.39848846798724
+  },
+  "hybrid": {
+   "dossier": 101,
+   "proof": 42,
+   "geometryFiles": 10,
+   "silkBuilders": 48,
+   "cycles": 13,
+   "swarm": 168,
+   "arbiters": 21,
+   "beatMs": 720,
+   "masterBeats": 48,
+   "masterMs": 34560,
+   "teardrops": 12,
+   "admissionFirst128": [
+    87,
+    24,
+    17
+   ],
+   "light": "phone-screen constant frontal exact rgb",
+   "visible": [
+    "arbiter-image",
+    "response-window",
+    "text-window"
+   ],
+   "touchResponse": false
+  },
+  "answerRoute": "full volume / schematic / measurements -> 110,592 cu ft",
+  "assertions": "LivingArbiterVolume 16/16 PASS; LivingAsk 21/21; total sweep 211/211; 19 script blocks syntax-clean; external URLs 0; Math.random 0; pointer/touch handlers 0",
+  "sourceBytes": 160237,
+  "sourceSha256": "96230050690d40e283fbcd9a8180c62c7ef666539e7c10a3969c99feb6933d6e"
  }
 }
