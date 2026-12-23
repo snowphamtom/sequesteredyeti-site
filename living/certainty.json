@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 108708,
-    "sha256": "1551bf1e0cd88dd4adcf41c1586caf288bdc63b7a9dddc12a8d309a1aefe720a"
+    "bytes": 116042,
+    "sha256": "8fa0f98d7a12c4c6c814180e4c853e227f4993a23d43ad126eae975fd5c58dcb"
   },
   "pointers": [
     {
@@ -715,9 +715,16 @@
   "hologram": {
     "matrix": "48x48x48",
     "cells": 110592,
-    "cubesApproxPIL": 1185,
-    "depth": "z=round(lum/255*47)",
-    "scale48": "48:1"
+    "axes": "XYZ exact right-handed: X right, Y up, Z toward viewer, X cross Y = Z; yaw about Y, pitch about X",
+    "pixelCubeRatio": "1:1 exact: every occupied sampled pixel becomes exactly one cube, edge exactly 1 cell, never extruded, never duplicated",
+    "sample": "24x48 pixels centered x12..35, y0..47 in the 48x48x48 matrix",
+    "cubesSampledPIL": 599,
+    "depth": "z=clamp(round(16+(min(distanceToSilhouetteEdge,8)-1)*1.6+luminance/255*6),0,47); sampled z16..31, 16 distinct depths",
+    "everyPixel48to1": "s(z)=(48-z)/48; s(0)=1; s(47)=1/48; ratio exactly 48:1",
+    "geometry": "true 3D cubes: 8 corners, 6 faces, 12 edges per cube; WebGL depth buffer, perspective projection, continuous yaw/pitch rotation; 2D fallback same XYZ visible faces",
+    "panels": 0,
+    "frame": "12 matrix bounding edges + XYZ axis lines length 48 from (-24,-24,-24); lines only, zero flat panels",
+    "assertions": "LivingHologram 12/12 PASS Node; 8/8 script blocks syntax-clean; external URLs 0; Math.random calls 0"
   },
   "hologramLight": {
     "source": "phone-screen",

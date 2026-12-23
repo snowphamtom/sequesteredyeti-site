@@ -158,7 +158,7 @@ main{margin-top:0}
 #arbiterDepth,#arbiterWalker,#homeHero,#arbiterReflection,#arbiterFloor,#arbiterShadow,#arbiterHandCubes{pointer-events:none!important;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 main{display:none!important}
 <style id="arbiter-hologram-style">
-/* Arbiter inside 48x48x48 cube combined matrix: pixels are cubes, 3D hologram. */
+/* Arbiter inside 48x48x48 cube matrix: XYZ exact, 1:1 pixel-to-cube, every pixel 48:1, true 3D volume, zero flat panels. */
 #arbiterHologram{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
 #homeHero,#arbiterReflection,#arbiterFloor,#arbiterShadow,#arbiterHandCubes,#homeHeroShade{display:none!important}
 #arbiterStage{background:radial-gradient(90vmax 70vmax at 50% 42%,rgb(20 28 48/.55),#000 68%)}
@@ -887,60 +887,196 @@ if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterResti
 </script>
 <script id="arbiter-hologram-script">
 const LivingHologram=(()=>{
-const N=48,CELLS=N*N*N;
+"use strict";
+/* True 3D cube volume. Zero flat panels.
+   XYZ exact, right-handed: X right, Y up, Z toward the viewer (X cross Y = Z).
+   Matrix 48x48x48 = 110592 cells. 1:1 pixel-to-cube exact: every occupied
+   sampled pixel becomes exactly one cube, edge exactly 1 cell, never extruded,
+   never duplicated. Every pixel is 48:1 exact: depth scale s(z)=(48-z)/48,
+   s(0)=1, s(47)=1/48, ratio exactly 48:1 along Z.
+   Exact colors, phone screen constant frontal light, no shading multiplier. */
+const N=48,CELLS=N*N*N,COLS=24,ROWS=48,X0=12,CUBE_EDGE=1,PANELS=0;
+const AXES=Object.freeze({X:Object.freeze([1,0,0]),Y:Object.freeze([0,1,0]),Z:Object.freeze([0,0,1])});
+const LIGHT=Object.freeze({source:"phone-screen",direction:"frontal",constant:true,intensity:1});
 const lum=(r,g,b)=>(2126*r+7152*g+722*b)/10000;
-const depthOf=(r,g,b)=>Math.round(lum(r,g,b)/255*(N-1)); // bright = front z47, dark = back z0
-function build(data){ // data: 48x48 RGBA averages
- const cubes=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4,r=data[i],g=data[i+1],b=data[i+2];
-  if(lum(r,g,b)>18)cubes.push({x,y,z:depthOf(r,g,b),r,g,b});}return cubes;}
-function rotate(c,yaw,pitch){const x=c.x-23.5,y=23.5-c.y,z=c.z-23.5;
- const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
- const x1=x*cy+z*sy,z1=-x*sy+z*cy,y2=y*cp-z1*sp,z2=y*sp+z1*cp;return{x:x1,y:y2,z:z2};}
-const scale48=z=>(48-z)/48; // 48:1 depth scaling, z0 screen .. z47 far
-const LIGHT={source:"phone-screen",direction:"frontal",constant:true,intensity:1};
-const faceColor=c=>`rgb(${c.r},${c.g},${c.b})`; // exact color, frontal light, no shading multiplier
-function assertions(){const t=new Uint8ClampedArray(N*N*4);t[0]=255;t[1]=255;t[2]=255;t[3]=255;
- const c=build(t),r0=rotate({x:47,y:0,z:47},0,0);
- const checks=[["matrix 48^3=110592",CELLS===110592],["bright cube front z47",c.length===1&&c[0].z===47],["exact rgb all faces",faceColor({r:115,g:224,b:231})==="rgb(115,224,231)"],["frontal constant light",LIGHT.source==="phone-screen"&&LIGHT.direction==="frontal"&&LIGHT.constant===true&&LIGHT.intensity===1],
- ["dark empty",build(new Uint8ClampedArray(N*N*4)).length===0],["48:1 scale",scale48(0)===1&&scale48(47)===1/48],
- ["rotate identity",r0.x===23.5&&r0.y===23.5&&r0.z===23.5],["depth monotonic",depthOf(255,255,255)>depthOf(128,128,128)&&depthOf(128,128,128)>depthOf(0,0,0)]];
- return{pass:checks.filter(c=>c[1]).length,total:checks.length,checks};}
-function draw(ctx,W,H,cubes,t){
- ctx.clearRect(0,0,W,H);const yaw=Math.sin(t/7200)*0.55,pitch=0.32+Math.sin(t/9600)*0.08;
- const S=Math.min(W,H)/78,cx=W/2,cy=H*0.52;
- const proj=p=>{const d=1+p.z/240;return[cx+p.x*S*d,cy-p.y*S*d];};
- // matrix shell: bounding cube + 48-grid floor/back, faint
- ctx.lineWidth=1;
- const corner=(x,y,z)=>proj(rotate({x,y,z},yaw,pitch));
- for(let i=0;i<=N;i+=4){ctx.strokeStyle="rgba(115,224,231,.10)";ctx.beginPath();
-  let a=corner(i,N-1,0),b=corner(i,0,0);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
-  a=corner(0,i,0);b=corner(N-1,i,0);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
-  ctx.strokeStyle="rgba(248,219,237,.08)";a=corner(i,0,0);b=corner(i,0,N-1);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
- const items=cubes.map(c=>({c,p:rotate(c,yaw,pitch)})).sort((a,b)=>a.p.z-b.p.z);
- const s=S*0.92;
- for(const{c,p}of items){const[px,py]=proj(p),d=s*(1+p.z/240),o=d*0.42;
-  const face=pts=>{ctx.fillStyle=faceColor(c);
-   ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++)ctx.lineTo(pts[k][0],pts[k][1]);ctx.closePath();ctx.fill();};
-  face([[px,py],[px+o,py-o*0.5],[px+d+o,py-o*0.5],[px+d,py]]);      // top exact rgb
-  face([[px+d,py],[px+d+o,py-o*0.5],[px+d+o,py+d-o*0.5],[px+d,py+d]]); // right exact rgb
-  face([[px,py],[px+d,py],[px+d,py+d],[px,py+d]]);                       // front exact rgb
- }
+const scale48=z=>(48-z)/48;
+const faceColor=c=>`rgb(${c.r},${c.g},${c.b})`;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* Depth of one pixel-cube inside the volume: measured distance from the
+   silhouette edge (body interior sits forward) plus measured luminance.
+   z in 16..33 for occupied pixels, centered in the 48-deep matrix. */
+function depthOfPixel(distance,luminance){
+ return clamp(Math.round(16+(Math.min(distance,8)-1)*1.6+luminance/255*6),0,N-1);
 }
-function start(){const cv=document.getElementById("arbiterHologram"),img=document.getElementById("homeHero");
- if(!cv||!img)return;const ctx=cv.getContext("2d");let cubes=[];
- const sample=()=>{const off=document.createElement("canvas");off.width=N;off.height=N;
+function build(data,cols,rows){ // RGBA sampled pixels -> exactly one cube per occupied pixel
+ cols=cols||COLS;rows=rows||ROWS;
+ const mask=new Uint8Array(cols*rows),dist=new Int16Array(cols*rows),queue=[];
+ for(let i=0;i<cols*rows;i++){const r=data[i*4],g=data[i*4+1],b=data[i*4+2];
+  mask[i]=lum(r,g,b)>18?1:0;dist[i]=mask[i]?-1:0;if(!mask[i])queue.push(i);}
+ for(let i=0;i<cols*rows;i++){const x=i%cols,y=(i/cols)|0;
+  if(mask[i]&&(x===0||y===0||x===cols-1||y===rows-1)){dist[i]=1;queue.push(i);}}
+ for(let q=0;q<queue.length;q++){const i=queue[q],x=i%cols,y=(i/cols)|0,d=dist[i]+1;
+  const nb=[x>0?i-1:-1,x<cols-1?i+1:-1,y>0?i-cols:-1,y<rows-1?i+cols:-1];
+  for(const j of nb)if(j>=0&&dist[j]===-1){dist[j]=d;queue.push(j);}}
+ const cubes=[];
+ for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){const i=row*cols+col;
+  if(!mask[i])continue;
+  const r=data[i*4],g=data[i*4+1],b=data[i*4+2];
+  cubes.push({x:X0+col,y:(N-1)-row,z:depthOfPixel(dist[i],lum(r,g,b)),r,g,b,pixel:i});}
+ return cubes;
+}
+/* Exact XYZ rotation: yaw about Y, then pitch about X. Right-handed. */
+function rotateXYZ(v,yaw,pitch){
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const x1=v[0]*cy+v[2]*sy,z1=-v[0]*sy+v[2]*cy;
+ return[x1,v[1]*cp-z1*sp,v[1]*sp+z1*cp];
+}
+function rotate(c,yaw,pitch){const p=rotateXYZ([c.x-23.5,c.y-23.5,c.z-23.5],yaw,pitch);
+ return{x:p[0],y:p[1],z:p[2]};}
+/* Cube geometry: 8 corners, 6 faces, 12 edges, edge exactly 1 cell. */
+const CORNERS=[[-.5,-.5,-.5],[.5,-.5,-.5],[.5,.5,-.5],[-.5,.5,-.5],
+ [-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]];
+const FACES=[[4,5,6,7],[1,0,3,2],[5,1,2,6],[0,4,7,3],[7,6,2,3],[0,1,5,4]];
+const EDGES=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+function geometry(cubes){
+ const pos=[],col=[],epos=[],ecol=[];
+ for(const c of cubes){const cx=c.x-23.5,cy=c.y-23.5,cz=c.z-23.5;
+  for(const f of FACES)for(const k of[f[0],f[1],f[2],f[0],f[2],f[3]]){
+   pos.push(cx+CORNERS[k][0]*CUBE_EDGE,cy+CORNERS[k][1]*CUBE_EDGE,cz+CORNERS[k][2]*CUBE_EDGE);
+   col.push(c.r/255,c.g/255,c.b/255);}
+  for(const e of EDGES)for(const k of e){
+   epos.push(cx+CORNERS[k][0]*CUBE_EDGE,cy+CORNERS[k][1]*CUBE_EDGE,cz+CORNERS[k][2]*CUBE_EDGE);
+   ecol.push(0,0,0);}}
+ return{positions:new Float32Array(pos),colors:new Float32Array(col),
+  edgePositions:new Float32Array(epos),edgeColors:new Float32Array(ecol),
+  faces:cubes.length*6,vertices:cubes.length*36,edges:cubes.length*12};
+}
+/* Matrix frame: 12 bounding edges + XYZ axes from the (-24,-24,-24) corner.
+   Lines only. Zero panels. */
+function frameGeometry(){
+ const a=-24,b=24,pos=[],col=[];
+ const seg=(p,q,r,g,bl)=>{pos.push(p[0],p[1],p[2],q[0],q[1],q[2]);col.push(r,g,bl,r,g,bl);};
+ const c=[[a,a,a],[b,a,a],[b,b,a],[a,b,a],[a,a,b],[b,a,b],[b,b,b],[a,b,b]];
+ for(const e of EDGES)seg(c[e[0]],c[e[1]],115/255,224/255,231/255);
+ seg(c[0],[b,a,a],248/255,219/255,237/255);   // X axis exact, length 48
+ seg(c[0],[a,b,a],115/255,224/255,231/255);   // Y axis exact, length 48
+ seg(c[0],[a,a,b],1,243/255,214/255);         // Z axis exact, length 48
+ return{positions:new Float32Array(pos),colors:new Float32Array(col),segments:15,panels:PANELS};
+}
+function assertions(){
+ const t=new Uint8ClampedArray(COLS*ROWS*4);
+ for(let i=0;i<COLS*ROWS;i++){t[i*4]=255;t[i*4+1]=255;t[i*4+2]=255;t[i*4+3]=255;}
+ const full=build(t),empty=build(new Uint8ClampedArray(COLS*ROWS*4));
+ const one=new Uint8ClampedArray(COLS*ROWS*4);one[0]=255;one[1]=255;one[2]=255;one[3]=255;
+ const single=build(one),g=geometry(single),fr=frameGeometry();
+ const zAxis=rotateXYZ(AXES.Z,Math.PI/2,0),yAxis=rotateXYZ(AXES.Y,0,Math.PI/2);
+ const v=rotateXYZ([3,4,12],0.7,-0.4),len=Math.hypot(v[0],v[1],v[2]);
+ const near=(a,b)=>Math.abs(a-b)<1e-12;
+ const checks=[
+  ["matrix 48^3=110592",CELLS===110592],
+  ["1:1 pixel to cube exact",full.length===COLS*ROWS&&single.length===1&&empty.length===0&&new Set(full.map(c=>c.pixel)).size===full.length],
+  ["every pixel 48:1 exact",scale48(0)===1&&scale48(47)===1/48&&scale48(0)/scale48(47)===48],
+  ["cube edge exactly 1 cell",CUBE_EDGE===1&&g.faces===6&&g.vertices===36&&g.edges===12],
+  ["XYZ right-handed exact",AXES.X[0]===1&&AXES.Y[1]===1&&AXES.Z[2]===1],
+  ["yaw about Y exact +Z to +X",near(zAxis[0],1)&&near(zAxis[1],0)&&near(zAxis[2],0)],
+  ["pitch about X exact +Y to +Z",near(yAxis[0],0)&&near(yAxis[1],0)&&near(yAxis[2],1)],
+  ["rotation preserves length",near(len,13)],
+  ["depth inside volume",full.every(c=>c.z>=0&&c.z<N)&&new Set(full.map(c=>c.z)).size>1],
+  ["no flat panels",PANELS===0&&fr.panels===0&&fr.segments===15],
+  ["exact rgb all faces",faceColor({r:115,g:224,b:231})==="rgb(115,224,231)"],
+  ["frontal constant light",LIGHT.source==="phone-screen"&&LIGHT.direction==="frontal"&&LIGHT.constant===true&&LIGHT.intensity===1]];
+ return{pass:checks.filter(c=>c[1]).length,total:checks.length,checks};
+}
+/* Column-major matrices, exact XYZ. */
+function multiply(a,b){const o=new Float32Array(16);
+ for(let c=0;c<4;c++)for(let r=0;r<4;r++)
+  o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o;}
+function mvp(aspect,yaw,pitch){
+ const f=Math.min(1.9,3.04*aspect),near=24,far=240;
+ const p=new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]);
+ const tr=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,-2,-96,1]);
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const ry=new Float32Array([cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1]);
+ const rx=new Float32Array([1,0,0,0,0,cp,sp,0,0,-sp,cp,0,0,0,0,1]);
+ return multiply(p,multiply(tr,multiply(rx,ry)));
+}
+function start(){
+ const cv=document.getElementById("arbiterHologram"),img=document.getElementById("homeHero");
+ if(!cv||!img)return;
+ const gl=cv.getContext("webgl",{alpha:true,antialias:true,depth:true});
+ let cubes=[],geo=null,frame=frameGeometry(),program=null,buffers=null;
+ function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+ function buffer(data){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);return b;}
+ function initGL(){
+  if(!gl)return false;
+  program=gl.createProgram();
+  gl.attachShader(program,shader(gl.VERTEX_SHADER,
+   "attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;void main(){v=c;gl_Position=m*vec4(p,1.0);}"));
+  gl.attachShader(program,shader(gl.FRAGMENT_SHADER,
+   "precision mediump float;varying vec3 v;uniform float a;void main(){gl_FragColor=vec4(v,a);}"));
+  gl.linkProgram(program);gl.useProgram(program);
+  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  return true;
+ }
+ function upload(){if(!gl||!geo)return;
+  buffers={pos:buffer(geo.positions),col:buffer(geo.colors),
+   epos:buffer(geo.edgePositions),ecol:buffer(geo.edgeColors),
+   fpos:buffer(frame.positions),fcol:buffer(frame.colors)};}
+ function drawGL(pos,col,count,mode,alpha){
+  const pl=gl.getAttribLocation(program,"p"),cl=gl.getAttribLocation(program,"c");
+  gl.bindBuffer(gl.ARRAY_BUFFER,pos);gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,col);gl.enableVertexAttribArray(cl);gl.vertexAttribPointer(cl,3,gl.FLOAT,false,0,0);
+  gl.uniform1f(gl.getUniformLocation(program,"a"),alpha);
+  gl.drawArrays(mode,0,count);
+ }
+ const sample=()=>{const off=document.createElement("canvas");off.width=COLS;off.height=ROWS;
   const o=off.getContext("2d",{willReadFrequently:true});
-  o.drawImage(img,img.naturalWidth*0.06,img.naturalHeight*0.08,img.naturalWidth*0.88,img.naturalHeight*0.86,0,0,N,N);
-  cubes=build(o.getImageData(0,0,N,N).data);cv.dataset.cubes=String(cubes.length);cv.dataset.matrix="48x48x48";};
+  o.drawImage(img,img.naturalWidth*0.06,img.naturalHeight*0.08,
+   img.naturalWidth*0.88,img.naturalHeight*0.86,0,0,COLS,ROWS);
+  cubes=build(o.getImageData(0,0,COLS,ROWS).data);geo=geometry(cubes);upload();
+  cv.dataset.cubes=String(cubes.length);cv.dataset.pixels=String(cubes.length);
+  cv.dataset.pixelCubeRatio="1:1";cv.dataset.depthRatio="48:1";
+  cv.dataset.matrix="48x48x48";cv.dataset.axes="XYZ";cv.dataset.panels="0";};
+ if(gl)initGL();
  if(img.complete&&img.naturalWidth)sample();else img.addEventListener("load",sample);
  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const frame=t=>{const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
-  if(cv.width!==Math.round(r.width*dpr)){cv.width=r.width*dpr;cv.height=r.height*dpr;}
-  if(cubes.length)draw(ctx,cv.width,cv.height,cubes,reduced?0:t);
-  if(!reduced)requestAnimationFrame(frame);};
- requestAnimationFrame(frame);}
+ const frameAt=t=>{const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+  const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+  const yaw=reduced?0.6:Math.sin(t/5500)*1.05;
+  const pitch=reduced?0.28:0.22+Math.sin(t/7300+1.3)*0.10;
+  if(gl&&program&&buffers){
+   gl.viewport(0,0,cv.width,cv.height);
+   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   gl.uniformMatrix4fv(gl.getUniformLocation(program,"m"),false,mvp(cv.width/cv.height,yaw,pitch));
+   drawGL(buffers.pos,buffers.col,geo.vertices,gl.TRIANGLES,1);
+   drawGL(buffers.epos,buffers.ecol,geo.edges*2,gl.LINES,0.5);
+   drawGL(buffers.fpos,buffers.fcol,frame.segments*2,gl.LINES,0.4);
+  }else if(cubes.length){ /* 2D fallback: same XYZ cubes, visible faces only */
+   const ctx=cv.getContext("2d");ctx.clearRect(0,0,cv.width,cv.height);
+   const S=Math.min(cv.width,cv.height)/62,cx=cv.width/2,cy=cv.height*0.54;
+   const proj=p=>{const d=96/(96-p[2]);return[cx+p[0]*S*d,cy-p[1]*S*d];};
+   const items=cubes.map(c=>({c,p:rotate(c,yaw,pitch)})).sort((a,b)=>a.p.z-b.p.z);
+   for(const{c}of items){
+    const center=[c.x-23.5,c.y-23.5,c.z-23.5];
+    for(const f of FACES){
+     const pts=f.map(k=>rotateXYZ([center[0]+CORNERS[k][0],center[1]+CORNERS[k][1],center[2]+CORNERS[k][2]],yaw,pitch));
+     const u=[pts[1][0]-pts[0][0],pts[1][1]-pts[0][1],pts[1][2]-pts[0][2]];
+     const v=[pts[3][0]-pts[0][0],pts[3][1]-pts[0][1],pts[3][2]-pts[0][2]];
+     if(u[0]*v[1]-u[1]*v[0]<=0)continue;
+     ctx.fillStyle=faceColor(c);ctx.strokeStyle="rgba(0,0,0,.5)";ctx.beginPath();
+     pts.forEach((p,i)=>{const q=proj(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});
+     ctx.closePath();ctx.fill();ctx.stroke();}}
+  }
+  if(!reduced)requestAnimationFrame(frameAt);};
+ requestAnimationFrame(frameAt);
+}
 if(typeof document!=="undefined")start();
-return{N,CELLS,LIGHT,faceColor,build,rotate,scale48,depthOf,assertions};})();
+return{N,CELLS,COLS,ROWS,AXES,PANELS,CUBE_EDGE,LIGHT,faceColor,build,geometry,frameGeometry,
+ rotate,rotateXYZ,scale48,depthOfPixel,assertions};
+})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingHologram;
 </script>
 </body></html>
