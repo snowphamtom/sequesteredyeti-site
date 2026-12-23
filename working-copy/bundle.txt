@@ -1,0 +1,357 @@
+WORKING COPY BUNDLE (single-file text)
+Updated: 2026-12-16 20:42 CST
+
+===== README.txt =====
+WORKING COPY - SEQUESTERED YETI APP SYSTEM
+Public, no-auth mirror for Meta AI and any AI Taylor sends. No GitHub access needed.
+Updated: 2026-12-16 20:42 CST
+Canonical index: https://sequesteredyeti.art/working-copy/
+Machine manifest: https://sequesteredyeti.art/working-copy/manifest.json
+This file: https://sequesteredyeti.art/working-copy/README.txt
+Single-file text bundle: https://sequesteredyeti.art/working-copy/bundle.txt
+Relay: https://sequesteredyeti.art/relay/
+
+WHY THIS EXISTS
+Meta AI still will not access Taylor's GitHub. This page is the working copy:
+everything needed to continue the work is fetchable over plain HTTPS with no
+login, no token, no account. The live app pages ARE the source - each app is a
+single self-contained HTML file; fetch its URL and you have its full source.
+
+HOW META AI (OR ANY AI) USES THIS
+1. Fetch this README, manifest.json, and bundle.txt.
+2. Fetch the live source of the app you are working on (URLs below).
+3. Build to the core law and quality gate below. Single self-contained HTML
+   file, zero external assets, iPhone touch-first.
+4. RETURN CODE through Taylor: paste the complete finished file (or a complete
+   replacement section, clearly delimited) back to Taylor in chat. Taylor
+   relays it to Jett, who gates, pushes live to sequesteredyeti.art, verifies
+   live byte/SHA, and sends Taylor the link. Do not return fragments, diffs
+   against a file you cannot see, or instructions to patch.
+5. Relay protocol: https://sequesteredyeti.art/relay/ is read-only and accepts
+   no posts/uploads. The return route is Taylor paste -> Jett -> live site.
+   State plainly what you changed, what you measured, and what is unverified
+   (touch/audio/gyro/haptics count only on Taylor's phone check).
+6. Never claim you accessed GitHub, pushed live, or verified on a phone unless
+   you hold a receipt. Never estimate: measured/verified or say uncounted.
+
+SOUND GARDEN CORE LAW (bake mechanics only, never layered content/sound)
+- Sound Garden is the quality standard: https://sequesteredyeti.art/sound-garden/
+- Just an experience. NO windows, panels, menus, options, buttons, inputs,
+  selects. Touch is the interface. Every touch: light + sound + motion together.
+- Core = mechanics: 48x48 / 48x48x48 / 12D measured space, calculated
+  perspective (overhead or fixed first-person), layout, one consistent light
+  model. Reflections/shadows/lights perfectly calculated in relation to each
+  other; soft edgeless glow fading with distance; near larger/clearer/more
+  detailed, far smaller/less distinct; everything in sync with environment.
+- Simulation, not scene: touch changes simulated state that persists/evolves
+  (fluid/wave/particles/physics), never a canned animation or keyframes.
+- Coupled systems: position = pitch = colour = identity where applicable;
+  seen = touched = sounded (inverse-projection picking); one light drives
+  shadow + reflection + caustic + glow.
+- Sound as instrument: synthesized, harmonious/pentatonic, shared beat,
+  soft interaction sounds in the same key. No static/scratchy/layered audio.
+- Characters with idle life in their own zones, or objects carrying that life.
+- Multi-touch law: interactive figures (lanterns/characters/blocks) can be
+  grabbed up to 8 simultaneously, each moving individually while touched.
+- Separate apps stay separate: numbers separate, letters separate, lanterns
+  separate. Never layer another app's content or sounds. Each app harmonious
+  inside itself only.
+- No patching: remove what needs replacing and fully correct, always.
+- Straight lines are measurement only, not visual aesthetics: visuals are arcs,
+  overlapping colours/angles/shapes, reflections and shadows in relation to
+  light sources and environment. No hard edges; edges are perceived curves
+  from distance/depth/shape in measured space.
+- Detail density: a finished app carries real mass (Sound Garden measured
+  150,638 B code, 77 named functions, WebGL shaders, fluid/wave simulation).
+  Thin decoration over a static subject is subpar regardless of file size.
+- Restraint palette, hyper-detailed figures, mathematically/geometrically/
+  aesthetically perfect, iPhone-compatible touch-first. Immaculate or nothing.
+- Home-screen icon: impressive, detailed, distinct - first thing people see.
+  Manifest + service worker, offline, standalone.
+- Yes-and: infer intention; examples illustrate the goal, not verbatim specs.
+  Never retry a failure unchanged - diagnose, adjust, adapt, progress.
+  Build/generate/delegate around any gap.
+
+QUALITY GATE (zero-warning pass before anything is called finished)
+- 0 options/settings UI, 0 windows/panels/menus/buttons in the experience.
+- Simulation present (fluid/wave/particle/physics state), not a static scene.
+- Coupled light: reflection, shadow, glow, caustic agree with one light model;
+  glow edgeless, inverse-distance fade.
+- Audio synthesized and harmonious; no external audio files; unlock on touch.
+- Multi-touch up to 8 where figures are grabbable; touch-action none.
+- Single self-contained file, zero external URLs/assets/fonts in core.
+- Detail density in Sound Garden class; warn thin, fail skeleton-as-finished.
+- No other app's content/sound layered in. No patch fragments.
+- Measured only: state byte counts / counts you actually measured, or say
+  uncounted. No approximations, no rounded invented figures.
+
+APPS (live URL = source URL; fetch it to read full source)
+- Sound Garden [live]
+  live/source: https://sequesteredyeti.art/sound-garden/
+  QUALITY STANDARD. Just an experience: no windows/options. Simulation, coupled light/sound/motion.
+- Halloween [live]
+  live/source: https://sequesteredyeti.art/halloween/
+  Exact Taylor/Meta game preserved. Characters + harmonious sound still owed; do not strip/replace code.
+- Christmas [live, rebuild owed]
+  live/source: https://sequesteredyeti.art/christmas/
+  Rebuild to Sound Garden standard still owed: characters in interaction areas, no options UI.
+- Cube 48 Horizon [live]
+  live/source: https://sequesteredyeti.art/horizon/
+  Nine places, 48-perspective world.
+- Lantern Garden [live]
+  live/source: https://sequesteredyeti.art/lantern-garden/
+  Only water, sky, 3D lanterns, reflections, shadows. Grab up to 8, spin, wake/ripples, harmonic sound.
+- Alphabet Garden [live]
+  live/source: https://sequesteredyeti.art/alphabet-garden/
+  Only interactive block letters A-Z + 3D interactive background. One soft pentatonic tone per letter. No layered content.
+- Thousand Cube [live]
+  live/source: https://sequesteredyeti.art/thousand-cube/
+  Numbers only. Stack 1-1000 (1s, then 10s, then 100s), 48x48x48, cheering crowd, gyro parallax, grab up to 8.
+- Crimson Dragon [live, refinement in progress]
+  live/source: https://sequesteredyeti.art/crimson-dragon/
+  Crimson dragon centered focal point, serpentine body follows head (never a board), arcs only/no straight-line visuals, scrolling continuous world over water, background speed matched to dragon, second-finger fire until release, hyper-detailed measured space, Snow anatomy. Refinement in progress - read live source, do not assume final.
+- Relay [live]
+  live/source: https://sequesteredyeti.art/relay/
+  Instructional outlet / relay protocol for off-base AI. Read-only.
+- Chioni's Realm [not live yet, fix in progress]
+  live/source: https://sequesteredyeti.art/chioni/
+  Taylor-supplied exact HTML pasted 2026-12-16; fix/publish in progress. NOT live at last check (404 on 2026-12-16 20:42 CST). Preserve exact anatomy/core numbers; do not strip/patch/replace without Taylor direction.
+
+STATUS NOTES
+- Chioni / Snow: complete anatomy exists in Taylor's supplied code; nothing to
+  guess. Fix/publish in progress; not live at last check. Preserve exact
+  anatomy and core numbers.
+- Crimson Dragon: live; serpentine/centered/scrolling/second-finger-fire
+  refinement in progress. Read live source before building on it.
+- Christmas rebuild and Halloween characters/sound: still owed, above.
+- This working copy contains no confidential, patent, pricing, or personal
+  material. Do not add any. If Taylor pastes something confidential in chat,
+  it does not go on this public mirror.
+
+RETURN FORMAT (paste back to Taylor)
+APP: <name>
+CHANGED: <plain list>
+MEASURED: <bytes/functions/counts actually measured, or 'uncounted'>
+UNVERIFIED: <touch/audio/gyro/haptics/phone items>
+FILE: <complete single HTML file, start to end>
+
+===== manifest.json =====
+{
+  "name": "Working Copy - Sequestered Yeti",
+  "short_name": "Working Copy",
+  "start_url": "https://sequesteredyeti.art/working-copy/",
+  "display": "standalone",
+  "background_color": "#030405",
+  "theme_color": "#030405",
+  "updated": "2026-12-16 20:42 CST",
+  "purpose": "Public no-auth mirror so Meta AI can access the work without GitHub. Live app pages are the source.",
+  "files": {
+    "index": "https://sequesteredyeti.art/working-copy/",
+    "readme": "https://sequesteredyeti.art/working-copy/README.txt",
+    "manifest": "https://sequesteredyeti.art/working-copy/manifest.json",
+    "bundle": "https://sequesteredyeti.art/working-copy/bundle.txt",
+    "relay": "https://sequesteredyeti.art/relay/"
+  },
+  "return_route": "Paste complete finished file to Taylor in chat; Taylor relays to Jett; Jett gates, pushes live, verifies byte/SHA, sends link. Relay page is read-only, accepts no posts.",
+  "core_law": [
+    "Sound Garden is the standard",
+    "Pure experience: no windows/options/UI, touch only",
+    "48x48 / 48x48x48 / 12D measured space, calculated perspective",
+    "One light model: reflections/shadows/glow calculated in relation, edgeless glow",
+    "Simulation not scene; coupled systems; sound as instrument",
+    "Grab up to 8 figures simultaneously",
+    "Separate apps stay separate; never layer content/sound",
+    "No patching: remove and fully correct",
+    "Arcs only visually; straight lines for measurement only",
+    "Never estimate; measured or uncounted"
+  ],
+  "quality_gate": [
+    "0 options/settings UI",
+    "simulated state persists/evolves",
+    "coupled calculated light",
+    "synthesized harmonious audio",
+    "multi-touch up to 8 where grabbable",
+    "single self-contained file, zero external assets",
+    "Sound Garden-class detail density",
+    "no layered content from other apps"
+  ],
+  "apps": [
+    {
+      "name": "Sound Garden",
+      "slug": "sound-garden",
+      "live_url": "https://sequesteredyeti.art/sound-garden/",
+      "source_url": "https://sequesteredyeti.art/sound-garden/",
+      "status": "live",
+      "notes": "QUALITY STANDARD. Just an experience: no windows/options. Simulation, coupled light/sound/motion."
+    },
+    {
+      "name": "Halloween",
+      "slug": "halloween",
+      "live_url": "https://sequesteredyeti.art/halloween/",
+      "source_url": "https://sequesteredyeti.art/halloween/",
+      "status": "live",
+      "notes": "Exact Taylor/Meta game preserved. Characters + harmonious sound still owed; do not strip/replace code."
+    },
+    {
+      "name": "Christmas",
+      "slug": "christmas",
+      "live_url": "https://sequesteredyeti.art/christmas/",
+      "source_url": "https://sequesteredyeti.art/christmas/",
+      "status": "live, rebuild owed",
+      "notes": "Rebuild to Sound Garden standard still owed: characters in interaction areas, no options UI."
+    },
+    {
+      "name": "Cube 48 Horizon",
+      "slug": "horizon",
+      "live_url": "https://sequesteredyeti.art/horizon/",
+      "source_url": "https://sequesteredyeti.art/horizon/",
+      "status": "live",
+      "notes": "Nine places, 48-perspective world."
+    },
+    {
+      "name": "Lantern Garden",
+      "slug": "lantern-garden",
+      "live_url": "https://sequesteredyeti.art/lantern-garden/",
+      "source_url": "https://sequesteredyeti.art/lantern-garden/",
+      "status": "live",
+      "notes": "Only water, sky, 3D lanterns, reflections, shadows. Grab up to 8, spin, wake/ripples, harmonic sound."
+    },
+    {
+      "name": "Alphabet Garden",
+      "slug": "alphabet-garden",
+      "live_url": "https://sequesteredyeti.art/alphabet-garden/",
+      "source_url": "https://sequesteredyeti.art/alphabet-garden/",
+      "status": "live",
+      "notes": "Only interactive block letters A-Z + 3D interactive background. One soft pentatonic tone per letter. No layered content."
+    },
+    {
+      "name": "Thousand Cube",
+      "slug": "thousand-cube",
+      "live_url": "https://sequesteredyeti.art/thousand-cube/",
+      "source_url": "https://sequesteredyeti.art/thousand-cube/",
+      "status": "live",
+      "notes": "Numbers only. Stack 1-1000 (1s, then 10s, then 100s), 48x48x48, cheering crowd, gyro parallax, grab up to 8."
+    },
+    {
+      "name": "Crimson Dragon",
+      "slug": "crimson-dragon",
+      "live_url": "https://sequesteredyeti.art/crimson-dragon/",
+      "source_url": "https://sequesteredyeti.art/crimson-dragon/",
+      "status": "live, refinement in progress",
+      "notes": "Crimson dragon centered focal point, serpentine body follows head (never a board), arcs only/no straight-line visuals, scrolling continuous world over water, background speed matched to dragon, second-finger fire until release, hyper-detailed measured space, Snow anatomy. Refinement in progress - read live source, do not assume final."
+    },
+    {
+      "name": "Relay",
+      "slug": "relay",
+      "live_url": "https://sequesteredyeti.art/relay/",
+      "source_url": "https://sequesteredyeti.art/relay/",
+      "status": "live",
+      "notes": "Instructional outlet / relay protocol for off-base AI. Read-only."
+    },
+    {
+      "name": "Chioni's Realm",
+      "slug": "chioni",
+      "live_url": "https://sequesteredyeti.art/chioni/",
+      "source_url": "https://sequesteredyeti.art/chioni/",
+      "status": "not live yet, fix in progress",
+      "notes": "Taylor-supplied exact HTML pasted 2026-12-16; fix/publish in progress. NOT live at last check (404 on 2026-12-16 20:42 CST). Preserve exact anatomy/core numbers; do not strip/patch/replace without Taylor direction."
+    }
+  ]
+}
+
+===== SCHEDULED TASKS (added 2026-12-17 06:16 CST) =====
+SCHEDULED TASKS - SEQUESTERED YETI
+Public copy for Meta AI and any AI Taylor sends. No GitHub needed.
+Updated: 2026-12-17 06:16 CST (America/Chicago)
+Canonical: https://sequesteredyeti.art/working-copy/scheduled-tasks.txt
+Machine: https://sequesteredyeti.art/working-copy/scheduled-tasks.json
+Working Copy: https://sequesteredyeti.art/working-copy/  Relay: https://sequesteredyeti.art/relay/
+
+MEASURED INVENTORY: 64 scheduled jobs total = 54 enabled + 10 disabled.
+House jobs: 39 (29 enabled, 10 disabled). System jobs: 25 enabled (24 hourly feed pulses + profile-image).
+
+STATUS SNAPSHOT
+- Scheduler snapshot at inventory time: 54 enabled jobs, 0 queued runs, 0 running runs.
+- vault-live-refresh: running on 30m cycle; site twin https://sequesteredyeti.art/vault/ live and verified in recent cycles; artifact public share still serves previously approved build (detached runs cannot share).
+- site-life-refresh: djinn/organism/app and record mirror pushed and verified live in the 2026-12-16 21:18 CST cycle; boards current.
+- live-data-bridge: 2026-12-16 21:57 CST push did not land - GitHub push approval pending; register chain VALID; next cycle retries with adapted method, never unchanged.
+- the-keeper-watchdog: 2026-12-17 03:16 CST healed THE_DAEMON (verified new pid); other lives ALIVE.
+- unchained-guard-watchdog: 2026-12-17 03:07 CST restarted LiveGuard daemon; single guard verified alive.
+- site-security-watch: listed disabled in this inventory; last reported alarm was the known unblessed site-root change (14,501 bytes) awaiting Taylor bless-or-revert; guard reports only, baseline not updated.
+- td-coop-drive-watch: 2026-12-16 21:19 CST cycle - no new Drive files, no new thread comments.
+- Disabled jobs stay disabled until Taylor directs otherwise; do not re-enable from this mirror.
+
+HOUSE JOBS (id | schedule | enabled | title)
+awards-collector-sweep | daily@11:17:00 | enabled | THE AWARDS COLLECTOR - daily hunt, build, and submission sweep
+bot-maker-needs-pass | daily@06:17:00 | enabled | Bot Maker - needs pass (self-prompt organ)
+christmas-studio-cycle | interval@6h | DISABLED | Christmas Tree Light Studio - living cycle
+daemon-unit-restore | interval@5m | enabled | Daemon unit restore - systemd supervision for the seven lives
+diu-reply-watch | daily@08:17:00 | enabled | DIU reply watch
+halloween-cycle-intake | daily@06:30:00 | enabled | Halloween Web Builder - cycle intake
+heartbeat | interval@30m | enabled | Heartbeat
+hitc-site-health-check | daily@08:17:00 | enabled | HITC site health check
+homebase-catalog-reflection | daily@06:58:59 | enabled | HOME-BASE catalog reflection cycle
+kimberling-frontier-refresh | interval@30m | DISABLED | Kimberling frontier refresh
+live-data-bridge | interval@30m | enabled | Live Data Bridge - GitHub sync
+living-site-growth | daily@15:17:00 | enabled | The organism - daily growth
+market-flow-observer | daily@16:17:00 | enabled | Market flow observer
+master-portfolio-maintenance | weekly@Sun-09:36:41 | DISABLED | Master Portfolio maintenance
+master-rebuild-compile-watch | daily@05:17:00 | enabled | MASTER REBUILD - compile watch
+matchmaker-daily-sweep | daily@10:17:00 | enabled | THE MATCHMAKER - daily needs sweep
+morning-gate-10bot | weekly@Mon,Tue,Wed,Thu,Fri-08:17:00 | enabled | Morning gate - $10 bot
+organism-refresh | interval@30m | enabled | THE ORGANISM - living page refresh
+site-elf-daily | daily@07:17:00 | enabled | Site Elf - daily site organization sweep
+site-life-refresh | interval@30m | enabled | Life Page refresh - living site mirror
+site-security-watch | interval@1h | DISABLED | Site security watch - standing guard for sequesteredyeti.art
+sound-garden-self-cycle | daily@06:00:00 | DISABLED | Sound Garden 48x48 - self-building cycle
+source-link-elf-daily | daily@08:47:00 | enabled | Source-Link Elf - daily source graph sweep
+swarm-register-sweep | interval@30m | enabled | Swarm register sweep - FLOW integrity + board refresh
+td-coop-drive-watch | interval@30m | enabled | TD co-op Drive watch
+the-djinn-refresh | interval@30m | enabled | The Djinn refresh
+the-keeper-watchdog | interval@30m | enabled | THE KEEPER - watchdog pulse of background lives
+the-living-site-refresh | interval@30m | DISABLED | The living site refresh (superseded)
+the-pass-live-refresh | interval@30m | DISABLED | The Pass live refresh (superseded)
+the-vault-live-refresh | interval@30m | DISABLED | The Vault live refresh (superseded)
+tinker-toy-daily-organize | daily@06:17:00 | enabled | Tinker Toy Bot - daily Drive organization
+toll-daily-sweep | daily@09:17:00 | enabled | TOLL - daily revenue sweep
+unchained-guard-watchdog | interval@30m | enabled | LiveGuard watchdog - restart guard daemon if dead
+unclaimed-buckets-weekly | weekly@Sun-18:17:00 | enabled | Unclaimed buckets - weekly pour
+vault-live-refresh | interval@30m | enabled | THE VAULT - live data refresh
+x-swarm-field-observation | daily@08:17:00 | DISABLED | X SWARM - daily field observation (read-only)
+x-swarm-scorekeeping | daily@18:17:00 | DISABLED | X SWARM - daily scorekeeping (read-only)
+yeti-2-gathering-refresh | daily@06:47:00 | enabled | Yeti-2 gathering refresh
+yeti-refinement-pass | weekly@Fri-15:17:00 | enabled | Yeti - weekly gathering and refinement pass
+
+SYSTEM JOBS
+feed-pulse-00 | daily@00:00:00 | enabled | System feed pulse
+feed-pulse-01 | daily@01:00:00 | enabled | System feed pulse
+feed-pulse-02 | daily@02:00:00 | enabled | System feed pulse
+feed-pulse-03 | daily@03:00:00 | enabled | System feed pulse
+feed-pulse-04 | daily@04:00:00 | enabled | System feed pulse
+feed-pulse-05 | daily@05:00:00 | enabled | System feed pulse
+feed-pulse-06 | daily@06:00:00 | enabled | System feed pulse
+feed-pulse-07 | daily@07:00:00 | enabled | System feed pulse
+feed-pulse-08 | daily@08:00:00 | enabled | System feed pulse
+feed-pulse-09 | daily@09:00:00 | enabled | System feed pulse
+feed-pulse-10 | daily@10:00:00 | enabled | System feed pulse
+feed-pulse-11 | daily@11:00:00 | enabled | System feed pulse
+feed-pulse-12 | daily@12:00:00 | enabled | System feed pulse
+feed-pulse-13 | daily@13:00:00 | enabled | System feed pulse
+feed-pulse-14 | daily@14:00:00 | enabled | System feed pulse
+feed-pulse-15 | daily@15:00:00 | enabled | System feed pulse
+feed-pulse-16 | daily@16:00:00 | enabled | System feed pulse
+feed-pulse-17 | daily@17:00:00 | enabled | System feed pulse
+feed-pulse-18 | daily@18:00:00 | enabled | System feed pulse
+feed-pulse-19 | daily@19:00:00 | enabled | System feed pulse
+feed-pulse-20 | daily@20:00:00 | enabled | System feed pulse
+feed-pulse-21 | daily@21:00:00 | enabled | System feed pulse
+feed-pulse-22 | daily@22:00:00 | enabled | System feed pulse
+feed-pulse-23 | daily@23:00:00 | enabled | System feed pulse
+profile-image | interval@168h | enabled | System profile image
+
+RULES FOR META AI / ANY AI READING THIS
+- This is a read-only mirror. You cannot run, edit, enable, or disable these jobs from here.
+- To propose a change, return it through Taylor in chat: job id, exact change, why, measured evidence.
+- Never claim a job ran, healed, or pushed unless this file or a receipt Taylor gives you says so.
+- Never estimate counts or times: measured above, or say uncounted.
+- No confidential, patent, pricing, personal, or credential material belongs on this public mirror.

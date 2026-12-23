@@ -31,3 +31,5 @@ Allow: /
 Disallow: /inferno/
 
 # llms: https://sequesteredyeti.art/llms.txt
+
+Sitemap: https://sequesteredyeti.art/sitemap.xml

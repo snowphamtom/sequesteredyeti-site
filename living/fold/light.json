@@ -1,0 +1,28 @@
+{
+  "light": {
+    "color": "#fff3d6",
+    "fall": 4.5,
+    "i": 1.0,
+    "x": 0.62,
+    "y": 0.3
+  },
+  "palette": {
+    "blue": "#7fb2ff",
+    "blue2": "#3a5a9c",
+    "deep": "#c9a227",
+    "field": "#000000",
+    "gold": "#f3e9c8",
+    "light": "#fff3d6",
+    "line": "#2a2618",
+    "muted": "#b8b09a",
+    "panel": "#0a0a08"
+  },
+  "perspective": {
+    "inner": "E3",
+    "outer": "E6",
+    "relation": "E3 inside E6; the fold is deeper in the site and shares its perspective, so the light is sourced from the fold"
+  },
+  "role": "source of the visual light displayed on the site; living and fold pages fetch this file and apply it, with an embedded fallback identical to this file",
+  "schema": "sequesteredyeti.living.fold-light/v1",
+  "source": "living/fold/light.json"
+}

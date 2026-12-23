@@ -1,0 +1,40 @@
+name: site-guard
+
+# Public site guard for snowphamtom/sequesteredyeti-site (serves sequesteredyeti.art).
+# Fails when a generated public page (app/, organism/, djinn/, record/, app/live.json) carries a
+# honey-category term, or when a commit adds custody/family terms or secret patterns.
+# Honey-category terms elsewhere on the site are reported as warnings only (review zone).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Find the base of this change
+        id: base
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          else
+            BASE="${{ github.event.before }}"
+          fi
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            BASE="$(git rev-parse HEAD~1 2>/dev/null || git rev-parse HEAD)"
+          fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+      - name: Honey fence on the generated public pages (fails)
+        run: python3 .github/scripts/honey_public_redact.py --check .
+      - name: Honey report across public files (warnings only)
+        run: python3 .github/scripts/honey_public_redact.py --scan-all . || true
+      - name: Custody / secret fence on added lines (fails)
+        run: python3 .github/scripts/site_guard.py --base "${{ steps.base.outputs.base }}" --head "${{ github.sha }}" --no-warn-scan
