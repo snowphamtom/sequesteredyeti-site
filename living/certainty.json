@@ -13,8 +13,8 @@
   "color": "#fff3d6"
  },
  "source": {
-  "bytes": 373992,
-  "sha256": "0980d87826e2cb6235ab7afc9d3412bed6cae3e8f91242e55870f76833d9d2a2"
+  "bytes": 392886,
+  "sha256": "84b4428c6aa106969591b1d9181247e71cc7a71227c4e524e5d9b06854de495c"
  },
  "pointers": [
   {
@@ -261,7 +261,7 @@
   "light": "fold light x0.62 y0.30 #fff3d6"
  },
  "cube48": {
-  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 \u00b7 Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
+  "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 · Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
   "cells": 110592,
   "formula": "48^3",
   "shell": 13256,
@@ -2658,7 +2658,7 @@
     "occupancy48": 2129
    }
   ],
-  "reportedClaims": "48 masks/17s afterimage; H7 336 bits, H14 672 bits, m1=3 m48=97; masterpiece 1128=944+124+60, 7140 merges, 17 gold seams; manifold 240 roots, Fano 7, beta flip 48, Sidon 69184 \u2014 REPORTED from image text, not upgraded",
+  "reportedClaims": "48 masks/17s afterimage; H7 336 bits, H14 672 bits, m1=3 m48=97; masterpiece 1128=944+124+60, 7140 merges, 17 gold seams; manifold 240 roots, Fano 7, beta flip 48, Sidon 69184 — REPORTED from image text, not upgraded",
   "acts": [
    "afterimage",
    "parity",
@@ -3476,5 +3476,41 @@
   "lineOfSight": "+Z",
   "depthFarNear": "1:48",
   "panelsShown": 0
+ },
+ "personalReaction": {
+  "law": "R=sum valence*similarity*weight*(f/(f+1))*(48/(48+d))*((1+cos(delta))/2)",
+  "workedExample": "11/8",
+  "slots": 48,
+  "decayHalfBeats": 48
+ },
+ "todayDigest": {
+  "date": "2026-12-22",
+  "inventoryEntries": 40,
+  "topicsAfter": 43,
+  "registersAfter": 65,
+  "canvasesAfter": 17,
+  "scriptsAfter": 39,
+  "dossier": 101,
+  "proof": 42,
+  "drive": 372,
+  "metaChats": 91,
+  "metaTurns": 8789,
+  "private": "aggregates only"
+ },
+ "cycledTask": {
+  "tasks": 16,
+  "slots": 48,
+  "beatMs": 720,
+  "masterMs": 34560,
+  "dropped": 0,
+  "stagnant": 0,
+  "finishLine": "beat47 finish = beat0 start cycle+1, generation increments, never terminal"
+ },
+ "frozenCertainties": {
+  "frozenAt": "2026-12-22",
+  "digest": 1111868282,
+  "immutable": true,
+  "recheckHistory": false,
+  "retrace": false
  }
 }

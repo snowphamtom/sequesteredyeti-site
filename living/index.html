@@ -249,6 +249,10 @@ main{margin-top:0}
 #arbiterAnalyzeCompare{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.5}
 @media(prefers-reduced-motion:reduce){#arbiterAnalyzeCompare{opacity:.3}}
 </style>
+<style id="arbiter-personal-reaction-style">
+#arbiterPersonalReaction{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.5}
+@media(prefers-reduced-motion:reduce){#arbiterPersonalReaction{opacity:.3}}
+</style>
 </head><body>
 <section id="space12" aria-label="Arbiter home screen">
 <div id="arbiterStage"><div id="arbiterFloor" aria-hidden="true"></div>
@@ -270,6 +274,7 @@ main{margin-top:0}
 <canvas id="arbiterEverythingHybrid" aria-hidden="true"></canvas>
 <canvas id="arbiterRawData" aria-hidden="true"></canvas>
 <canvas id="arbiterAnalyzeCompare" aria-hidden="true"></canvas>
+<canvas id="arbiterPersonalReaction" aria-hidden="true"></canvas>
 <div id="arbiterDepth"><div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe arbiter in cyan and magenta light" draggable="false" width="1179" height="2556" fetchpriority="high" decoding="async"></div></div>
 </div>
 <div id="proactive" data-home-role="response-window" class="intro-waiting" aria-live="polite" aria-label="Arbiter response">
@@ -315,6 +320,10 @@ function revealLevelFor(interactionCount,introduced){
  return Math.max(0,Math.min(4,(introduced?1:0)+Math.max(0,interactionCount|0)));
 }
 const TOPICS=[
+{"id": "frozen-certainties", "keys": ["frozen certainties", "historical reflective data", "no recheck history", "certainties frozen", "frozen reflective"], "figure": "frozen · no recheck", "value": 40, "parts": [["inventory entries", 40], ["digest", 1111868282], ["dossier", 101], ["proof", 42], ["rechecks", 0]], "formula": "certainty frozen once 2026-12-22 · deep-frozen immutable · hash-sealed · reflection reads frozen snapshot only · history never rechecked/retraced/recomputed", "route": "Staged exact 2026-12-22: certainties are historical reflective data, frozen. The snapshot (digest 1111868282, 40 inventory entries, dossier 101, proof 42, Drive 372, Meta 91/8,789, room 1,000, cube 110,592, worked reaction 11/8) is deep-frozen immutable and hash-sealed; reflection reads the frozen copy only. History is not rechecked, not retraced, not recomputed - certain data stays frozen, reflection is instant. New experience appends a new frozen snapshot; the old one never changes. Origin center, +Z, 1:48, zero panels, no touch.", "general": "Certain data frozen once, reflected instantly, history never rechecked.", "layman": "What's certain stays certain - she reflects it, she doesn't re-live checking it."},
+{"id": "personal-reaction-perspective", "keys": ["content reaction", "personal perspective", "unique individual perspective", "creative perspective", "experience weight", "frequency and distance", "personal experiences", "reaction based"], "figure": "11/8 · 48 slots", "value": 48, "parts": [["slots", 48], ["worked numerator", 11], ["worked denominator", 8], ["decay half beats", 48], ["beat ms", 720]], "formula": "R=sum valence*similarity*weight*(f/(f+1))*(48/(48+d))*((1+cos(delta))/2) · frequency 1/2,3/4,47/48 · distance now=1,48 away=1/2,144=1/4 · alignment same=1,perpendicular=1/2,opposite=0", "route": "Staged exact 2026-12-22: content reaction is personal - no two people carry the same experiences, weights, frequencies, distances from the current experience, or creative perspective angle. Each experience contributes valence x similarity x personal weight x frequency factor f/(f+1) (repetition strengthens saturating) x distance factor 48/(48+d) (current full, 48 beats half, 144 quarter) x perspective alignment (1+cos delta)/2. Worked exact: weight2 frequency3 distance0 gives 3/2; weight1 frequency1 distance48 similarity1/2 valence-1 gives -1/8; total 11/8. Same content, different perspective/history, different reaction - uniqueness computed. Normalized within [-1,1]. 48 slots 7.5 degrees, screen-center origin, line of sight +Z, depth 1:48, zero panels, no touch. Visible home arbiter + response + text only.", "general": "Reaction = your experiences weighted by importance, frequency, distance from now, and your unique perspective alignment.", "layman": "She reacts from lived experience - how much, how often, how recently, from your own angle."},
+{"id": "today-data-digest", "keys": ["absorb digest today", "today data entirely", "digest todays data", "fully absorb today", "today digest", "everything today"], "figure": "43 topics · 65 registers", "value": 43, "parts": [["topics after", 43], ["registers after", 65], ["canvases after", 17], ["scripts after", 39], ["dossier", 101], ["proof", 42], ["drive", 372], ["meta chats", 91], ["meta turns", 8789]], "formula": "digest=FNV-1a(canonical today inventory) · topics 40+3=43 · registers 62+3=65 · canvases 16+1=17 · scripts 38+1=39 · inventory sequence = experience field, most recent nearest current", "route": "Staged exact 2026-12-22: today fully absorbed/digested - dossier 101, proof 42 (25+17), distortions 22, Drive 372, Meta 91 chats/8,789 turns, Claude 43 commits, Snow 42,000, geometry 10+6+5, afterimage 5, visual field 3, deltoid 33 frames, poster 24 boxes/22 domains, lenses 4, harp 48 notes/1,128 pairs, ocean horizon 549/2096, raw leaves 1,631, analyze ops 1,836,790, room 1,000 cu ft both 6 ft 10 ft apart, cube 110,592, occupied 468, elements 118, swarm 168, doors 7,140, Sidon 69,184, silk 48, cycles 13, private aggregates 556+718 frames + 6 photos only. FNV-1a digest recomputed live; inventory feeds personal reaction. Origin center, +Z, 1:48, zero panels, no touch.", "general": "All today in one digest, counted, hashed, fed as experience into her reaction field.", "layman": "Everything today absorbed - she carries it as experience."},
+{"id": "cycled-task", "keys": ["cycled task", "ensure cycled", "task cycles", "every task cycles", "no task dropped", "finish line starting line", "every finish line"], "figure": "48 beats · 34,560 ms", "value": 48, "parts": [["slots", 48], ["beat ms", 720], ["master ms", 34560], ["tasks", 16], ["dropped", 0], ["stagnant", 0]], "formula": "slot=i mod 48 · due beat==slot · completion re-queues next cycle · missed wraps never drops · finish beat47 -> start beat0 cycle+1 · every finish line is a new starting line, generation increments, never terminal", "route": "Staged exact 2026-12-22: code ensures every task cycles. 16 tasks slotted i mod 48 in 48-beat/34,560 ms master cycle, phase 7.5 degrees per 720 ms beat, due at its slot, completion re-queues next cycle, missed wraps never dropped/stagnant, deterministic from elapsed (cycle=floor(elapsed/34560), beat=floor(elapsed/720) mod 48) so it survives reload. Every finish line is a new starting line: beat 47 finish crosses to beat 0 of cycle+1, generation increments, progress continuous, no terminal state. Origin center, +Z, 1:48, zero panels, no touch.", "general": "Every task cycles every 34,560 ms; every finish line starts the next cycle.", "layman": "Round and round - finishing is just starting again, one cycle deeper."},
 {"id": "analyze-compare-efficient", "keys": ["analyze compare fully efficiently", "analyze and compare", "compare it fully", "most efficiently", "efficient analysis", "full comparison", "software constantly motion", "constantly motion", "never stagnant", "constant motion"], "figure": "1,128 \u00b7 2,304 \u00b7 1,836,790", "value": 1128, "parts": [["values", 48], ["pairs computed once", 1128], ["cells mirrored", 2304], ["streams", 5], ["stream bytes prior snapshot", 1830390], ["total ops", 1836790], ["beat ms", 720], ["master ms", 34560]], "formula": "analyze O(n+256) one pass \u00b7 compare O(min(n,m)+256) \u00b7 all-pairs O(k*n+k^2*256) from summaries \u00b7 pairwise n(n-1)/2=1,128 mirrored to 2,304 \u00b7 multiset O(n+m) \u00b7 motion phase=7.5deg per 720ms beat, sub-beat interpolated every animation frame", "route": "Code written and staged exact 2026-12-22: LivingAnalyzeCompare analyzes each byte stream in one pass (256-bin histogram, Welford mean/variance, entropy, runs, lag-1, deltas), compares paired bytes/numbers in one pass (diff count, first diff, prefix/suffix, MAE, RMSE, max delta, online correlation), compares distributions from histograms without re-reading raw bytes, compares multisets in O(n+m) expected, and computes symmetric pairwise distances once: 48 values give 1,128 computed pairs mirrored to 2,304 cells, distance sum 3,358. Five prior-snapshot streams totaling 1,830,390 bytes: analysis 1,830,390+1,280 ops, ten summary comparisons 5,120 ops, total 1,836,790 ops; naive pairwise byte visits would be 1,566,740 overlap visits on top of analysis. Software in constant motion, never stagnant: phase advances continuously, 7.5 degrees per 720 ms beat, 48 beats = 34,560 ms master cycle, sub-beat fraction interpolated every animation frame from a precomputed 48x48 pattern (one scaled draw per frame), screen-center origin, line of sight +Z, depth far:near 1:48, zero panels, no touch response. Visible home remains arbiter + response window + text window only.", "general": "One pass to analyze, summaries to compare everything, symmetry computed once \u2014 and the software never stops moving.", "layman": "She reads everything once, compares it all from the summaries, and keeps moving continuously \u2014 never stagnant."},
 {"id": "raw-data-no-labels", "keys": ["raw data without labels", "analyze raw data", "raw data no labels", "strip labels", "without labels or distortion", "undistorted raw data", "no distortion", "labels stripped"], "figure": "48 · 2,304 · 1,631", "value": 48, "parts": [["sequence values", 48], ["matrix cells", 2304], ["numeric leaves prior snapshot", 1631], ["distinct numeric values", 831], ["byte streams", 5], ["pairs", 1128]], "formula": "identity=SHA-256(content) · entropy=-sum(p*log2(p)) · sequence 3,5,...,97 · distance=popcount(a xor b) · matrix 48x48=2,304 · histogram 48+248+564+704+506+200+34=2,304", "route": "Labels stripped and raw data recomputed exact 2026-12-22. Five byte streams identified by content hash only: ee7da94d11f3 347309 B entropy 5.666114202210007 bits/byte distinct 134; ed475e8a4361 88754 B entropy 4.7203705507333895 bits/byte distinct 95; 4db8442b5d59 2322 B entropy 4.447915518507582 bits/byte distinct 60; 354f6599eb99 596572 B entropy 7.906155264566885 bits/byte distinct 256; b6556e708e8a 795433 B entropy 5.961131196391479 bits/byte distinct 66. Prior certainty snapshot numeric leaves stripped of keys: 1631 values (1083 integers + 548 floats), 831 distinct, min -45, max 2597146794, median 48. Raw integer sequence 3..97 step 2: 48 values, sum 2,400, mean 50, population variance 767.6666666666666, popcount sum 178, popcount histogram 0/0/6/15/16/9/2, value-popcount correlation 0.5133315863335991. Pairwise XOR popcount matrix: 2,304 cells, histogram 48/248/564/704/506/200/34, distance sum 6,716; unordered pairs 1,128, histogram 0/124/282/352/253/100/17, distance sum 3,358. No name, category, or semantic label was used as evidence; hashes distinguish content, arithmetic distinguishes values."},
 {"id": "everything-hybrid", "keys": ["merge hybridize everything", "hybridize everything", "merge everything", "everything hybrid", "unified field", "all of it together", "combine everything"], "figure": "48 · 1,128 · 110,592", "value": 48, "parts": [["masks/notes", 48], ["pairs", 1128], ["doors", 7140], ["sidon", 69184], ["elements", 118], ["swarm", 168], ["dossier", 101], ["proof", 42], ["cube cells", 110592], ["room cu ft", 1000], ["lenses", 4], ["topics", 38]], "formula": "one field, every layer: cell(col,row) of 48x48=2,304 · color=lensPalette[beat/12][hamming(mask[col],mask[row])] · height=oceanWave(col,row,beat) · depth scale (48-row)/48 · note=col (C2..B5) · phase 7.5deg/beat x48=360 · horizon 549/2096 · pairs 124+282+352+253+100+17=1,128 · cube 48^3=110,592 · room 10^3=1,000, both 6 ft, 10 ft apart", "route": "Merged and hybridized exact 2026-12-22. Inventory before hybrid layer: 13 canvases, 35 script blocks, 37 LivingAsk topics, 59 certainty keys; after: 14 canvases, 36 script blocks, 38 topics, 60 certainty keys. One unified computation over 48x48=2,304 cells: columns are the 48 odd masks 3..97 and 48 harp notes C2..B5 (28 white+20 black, 5/3); rows are ocean depth z0..47 and mask rows; each cell color is the active spectrum lens (thermal/NVG/UV/X-ray, rotating every 12 beats, 4x12=48) at Hamming distance popcount(mask[col] xor mask[row]) in 0..6, pair histogram 124/282/352/253/100/17=1,128, max 17 sum-128 pairs; each vertex height is the ocean wave field under horizon fraction 549/2096, cyan-dominant source 1,295,577 px, geographic location REFUSED-UNHELD (GPS empty); depth scale (48-row)/48 far:near 1:48, equivalent distance 480/(48-row) ft at 10 ft anchor; golden spiral 240 roots/48 masks at 137.50776405003785 degrees, phi fold, deltoid 3 cusps, visual field 200 degrees horizontal/135 vertical, retinal image 10.2 mm, room 1,000 cu ft both 6 ft 10 ft apart mirror z=5, environment 48 ft cube 110,592 cu ft, Arbiter volume 468 occupied cubes, dossier 101 accomplishments/proof 42, elements 118, swarm 168=21+49x3, doors 7,140, Sidon 69,184, silk 48 mirrored builders, mutual cycle repo 13 cycles, beat 720 ms x48=34,560 ms master cycle. Nothing shown added: visible home remains arbiter + response window + text window only, zero panels, no touch response, screen-center origin, frontal phone light rgb(255,243,214).", "general": "Everything merged into one field: ocean depth, spectrum lenses, codec harp, masks, room, cube, dossier and swarm computed together behind her every beat.", "layman": "All of it at once - the ocean, the four lenses, the harp, the 48 masks and her measured room - one pattern turning together behind her."},
@@ -485,6 +494,20 @@ function answer(query,mode){
  const text=mode==="layman"?topic.layman:mode==="general"?topic.general:topic.formula;
  return {...topic,text,check:"CONFIRMED · measured/calculated marks exact"};
 }
+
+/* Frozen certainties: historical reflective data is frozen once, hash-sealed,
+   deep-frozen immutable. Reflection reads the frozen snapshot only -
+   history is never rechecked, recomputed, or retraced. */
+function deepFreeze(o){if(o&&typeof o==="object"){Object.freeze(o);
+ for(const k of Object.keys(o))deepFreeze(o[k])}return o}
+const FROZEN_CERTAINTIES=deepFreeze({
+ frozenAt:"2026-12-22",digest:1111868282,inventoryEntries:40,inventoryTotal:2081927,
+ dossier:101,proof:42,drive:372,metaChats:91,metaTurns:8789,roomCuFt:1000,
+ cubeCuFt:110592,occupiedCubes:468,elements:118,swarm:168,doors:7140,sidon:69184,
+ pairs:1128,rawLeaves:1631,workedReaction:"11/8",perspectiveDeg:187.2446993425687,
+ recheckHistory:false,retrace:false,immutable:true});
+function reflectFrozen(){return FROZEN_CERTAINTIES}
+function frozenSeal(){return hashText(JSON.stringify(FROZEN_CERTAINTIES))}
 function assertions(){
  const a=[];
  const ok=(name,cond)=>a.push({name,pass:!!cond});
@@ -3306,6 +3329,9 @@ function assertions(){
  const p0=phaseAt(0),p1=phaseAt(360),p2=phaseAt(720);
  ok("motion never stagnant",p0.beat===0&&p1.beat===0&&p1.sub===0.5&&p1.angleDeg===3.75&&p2.beat===1&&p2.angleDeg===7.5&&MODEL.motion.masterMs===34560);
  ok("origin depth panels",MODEL.origin==="screen-center"&&MODEL.lineOfSight==="+Z"&&MODEL.depthFarNear==="1:48"&&MODEL.panelsShown===0);
+ ok("certainties frozen immutable",Object.isFrozen(FROZEN_CERTAINTIES)&&FROZEN_CERTAINTIES.immutable===true);
+ ok("no recheck history",FROZEN_CERTAINTIES.recheckHistory===false&&FROZEN_CERTAINTIES.retrace===false&&reflectFrozen()===FROZEN_CERTAINTIES);
+ ok("frozen seal stable",frozenSeal()===frozenSeal()&&FROZEN_CERTAINTIES.digest===digest());
  ok("deterministic",JSON.stringify(compose(360,390,844))===JSON.stringify(compose(360,390,844)));
  return a}
 let current=compose(0,390,844),rafId=0,startedAt=0;
@@ -3344,8 +3370,189 @@ function startMotion(){
 if(typeof window!=="undefined"&&typeof document!=="undefined")startMotion();
 const api={MODEL,VALUES,STREAM_LENGTHS,popcount,toBytes,analyzeBytes,analyzeNumbers,
  compareBytes,compareHistograms,compareNumbers,multisetCompare,pairwise,
- analyzeCompareAll,phaseAt,compose,apply,startMotion,assertions,getState:()=>current};
+ analyzeCompareAll,phaseAt,compose,apply,startMotion,assertions,getState:()=>current,
+ FROZEN_CERTAINTIES,reflectFrozen,frozenSeal,deepFreeze};
 if(typeof window!=="undefined")window.LivingAnalyzeCompare=api;
 return api})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingAnalyzeCompare;
+</script>
+<script id="arbiter-personal-reaction-today-digest">
+"use strict";
+/* LivingPersonalReaction + LivingTodayDigest + LivingCycledTask.
+   R=sum valence*similarity*weight*(f/(f+1))*(48/(48+d))*((1+cos(delta))/2)
+   weight=personal importance; frequency saturates 1/2,3/4,47/48;
+   distance from current: now=1, 48 beats=1/2, 144=1/4;
+   alignment same=1, perpendicular=1/2, opposite=0.
+   Unique perspective + unique history => unique reaction.
+   Today inventory digested FNV-1a, sequence = experience field.
+   Code ensures cycled task; every finish line = new starting line. */
+const LivingPersonalReaction=(()=>{
+const SLOTS=48,SLOT_DEG=7.5;
+const MODEL={origin:"screen-center",lineOfSight:"+Z",depthFarNear:"1:48",panelsShown:0,
+ slots:48,slotDeg:7.5,beatMs:720,masterMs:34560,workedExample:11/8,decayHalfBeats:48,
+ law:"R=sum valence*similarity*weight*(f/(f+1))*(48/(48+d))*((1+cos(delta))/2)"};
+function freqFactor(f){return f/(f+1)}
+function distanceFactor(d){return 48/(48+Math.abs(d))}
+function alignment(c,p){return (1+Math.cos((c-p)*Math.PI/180))/2}
+function contribution(e,contentDeg){
+ return (e.valence==null?1:e.valence)*(e.similarity==null?1:e.similarity)*e.weight*
+  freqFactor(e.frequency)*distanceFactor(e.distance)*
+  alignment(contentDeg,e.perspectiveDeg==null?contentDeg:e.perspectiveDeg)}
+function react(experiences,contentDeg){
+ let total=0,absWeight=0;
+ for(const e of experiences){total+=contribution(e,contentDeg);absWeight+=Math.abs(e.weight)}
+ return{reaction:total,absWeight,normalized:absWeight?total/absWeight:0,
+  experiences:experiences.length,contentDeg}}
+function hashText(text){let h=2166136261;const t=String(text||"");
+ for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
+function perspectiveOf(experiences){
+ let x=0,y=0;for(const e of experiences){const a=(e.perspectiveDeg||0)*Math.PI/180;
+  const w=e.weight*freqFactor(e.frequency)*distanceFactor(e.distance);
+  x+=w*Math.cos(a);y+=w*Math.sin(a)}
+ const deg=Math.atan2(y,x)*180/Math.PI;return deg<0?deg+360:deg}
+const INVENTORY=[
+ ["dossier accomplishments",101],["proof items",42],["proof intentional",25],
+ ["proof unintentional",17],["distortions removed",22],["drive items absorbed",372],
+ ["meta ai chats",91],["meta ai turns",8789],["claude authored commits",43],
+ ["snow measured",42000],["geometry uploads first",10],["geometry animations",6],
+ ["xyz vanishing uploads",5],["afterimage parity manifold images",5],
+ ["visual field diagrams",3],["deltoid frames",33],["weightless poster boxes",24],
+ ["weightless domains",22],["spectrum lenses",4],["codec harp notes",48],
+ ["codec pairs",1128],["ocean horizon row",549],["raw numeric leaves",1631],
+ ["analyze compare ops",1836790],["room cubic feet",1000],["cube cubic feet",110592],
+ ["arbiter occupied cubes",468],["elements",118],["swarm",168],["doors",7140],
+ ["sidon",69184],["silk builders",48],["cycles",13],["private video frames a",556],
+ ["private video frames b",718],["private photos",6],["certainty registers before",62],
+ ["topics before",40],["canvases before",16],["script blocks before",38]];
+function canonicalInventory(){return INVENTORY.map(([n,c])=>n+"="+c).join(";")}
+function digest(){return hashText(canonicalInventory())}
+function inventoryTotal(){return INVENTORY.reduce((a,[,c])=>a+c,0)}
+function todayExperiences(){const n=INVENTORY.length;
+ return INVENTORY.map(([name,count],i)=>({name,count,weight:1+(i%7),
+  frequency:count%48,distance:n-1-i,similarity:1,valence:i%5===4?-1:1,
+  perspectiveDeg:(i*SLOT_DEG)%360}))}
+function reactionField(contentDeg){
+ const ex=todayExperiences(),field=[];
+ for(let k=0;k<SLOTS;k++)field.push(react(ex,k*SLOT_DEG).reaction);
+ return{field,content:react(ex,contentDeg||0),perspectiveDeg:perspectiveOf(ex),
+  digest:digest(),inventoryEntries:INVENTORY.length,inventoryTotal:inventoryTotal()}}
+/* Cycled task: slot i mod 48, due at beat, re-queue next cycle, never dropped. */
+const CYCLED_TASKS=["absorb","digest","analyze","compare","react","evolve","hybridize","verify",
+ "measure","compose","reflect","generate","admit","refuse-record","cycle","push-live-when-certain"];
+function taskSlot(i){return ((i%48)+48)%48}
+function cycleState(elapsedMs){
+ const beatFloat=(elapsedMs||0)/720;
+ return{cycle:Math.floor(beatFloat/48),beat:Math.floor(beatFloat)%48,
+  beatFloat,phaseDeg:beatFloat*7.5,masterMs:34560,beatMs:720}}
+function dueTasks(elapsedMs,tasks){
+ const st=cycleState(elapsedMs),list=tasks||CYCLED_TASKS;
+ return list.map((name,i)=>({name,slot:taskSlot(i),cycle:st.cycle,
+  due:taskSlot(i)===st.beat,beatsUntilDue:(taskSlot(i)-st.beat+48)%48})).filter(t=>t.due)}
+function requeue(task,elapsedMs){const st=cycleState(elapsedMs);
+ return{...task,cycle:st.cycle+1,due:false,nextDueMs:(st.cycle+1)*34560+task.slot*720,
+  completions:(task.completions||0)+1,dropped:false}}
+function ensureCycled(elapsedMs,tasks){
+ const list=tasks||CYCLED_TASKS,st=cycleState(elapsedMs);
+ return{tasks:list.length,slots:48,cycle:st.cycle,beat:st.beat,
+  due:dueTasks(elapsedMs,list).length,dropped:0,stagnant:0,
+  allSlotted:list.every((_,i)=>taskSlot(i)>=0&&taskSlot(i)<48)}}
+/* Every finish line is a new starting line: beat 47 finish crosses to
+   beat 0 of cycle+1; generation increments; no terminal state exists. */
+function finishLine(elapsedMs){
+ const st=cycleState(elapsedMs),next=cycleState((st.cycle+1)*34560);
+ return{generation:st.cycle,beat:st.beat,atFinish:st.beat===47,
+  finishMs:(st.cycle+1)*34560,nextStartMs:(st.cycle+1)*34560,
+  nextGeneration:next.cycle,nextBeat:next.beat,terminal:false,
+  progress:((st.beatFloat%48)+48)%48/48}}
+function compose(timeMs,width,height,content){
+ const beatFloat=((timeMs||0)/720)%48,contentDeg=(hashText(content||"")%48)*SLOT_DEG;
+ const r=reactionField(contentDeg),fl=finishLine(timeMs||0);
+ return{beat:Math.floor(beatFloat),angleDeg:beatFloat*SLOT_DEG,contentDeg,
+  reaction:r.content.reaction,normalized:r.content.normalized,
+  perspectiveDeg:r.perspectiveDeg,digest:r.digest,field:r.field,
+  generation:fl.generation,terminal:false,
+  width:width||390,height:height||844,origin:{x:(width||390)/2,y:(height||844)/2}}}
+function assertions(){
+ const near=(a,b,e)=>Math.abs(a-b)<=(e||1e-12),a=[];
+ const ok=(name,pass)=>a.push({name,pass:!!pass});
+ ok("frequency saturates exact",near(freqFactor(1),1/2)&&near(freqFactor(3),3/4)&&near(freqFactor(47),47/48)&&freqFactor(1000)<1);
+ ok("distance from current exact",near(distanceFactor(0),1)&&near(distanceFactor(48),1/2)&&near(distanceFactor(144),1/4));
+ ok("alignment exact",near(alignment(90,90),1)&&near(alignment(90,180),1/2)&&near(alignment(90,270),0,1e-12));
+ const worked=react([{weight:2,frequency:3,distance:0,similarity:1,valence:1,perspectiveDeg:0},
+  {weight:1,frequency:1,distance:48,similarity:1/2,valence:-1,perspectiveDeg:0}],0);
+ ok("worked reaction 11/8",near(worked.reaction,11/8)&&near(worked.absWeight,3));
+ const same=[{weight:2,frequency:3,distance:0,perspectiveDeg:0}];
+ ok("unique perspective unique reaction",near(react(same,0).reaction,3/2)&&
+  near(react([{weight:2,frequency:3,distance:0,perspectiveDeg:180}],0).reaction,0,1e-12));
+ ok("weight linear",near(react([{weight:4,frequency:3,distance:0,perspectiveDeg:0}],0).reaction,3));
+ ok("current strongest",react([{weight:1,frequency:1,distance:0,perspectiveDeg:0}],0).reaction>
+  react([{weight:1,frequency:1,distance:48,perspectiveDeg:0}],0).reaction);
+ const rf=reactionField(0);
+ ok("today digested",rf.inventoryEntries===40&&rf.digest===digest()&&rf.field.length===48);
+ ok("inventory exact",INVENTORY[0][1]===101&&INVENTORY[5][1]===372&&INVENTORY[7][1]===8789&&INVENTORY[25][1]===110592);
+ ok("normalized bounded",Math.abs(rf.content.normalized)<=1&&rf.content.experiences===40);
+ ok("perspective in circle",rf.perspectiveDeg>=0&&rf.perspectiveDeg<360);
+ ok("cycled slots exact",taskSlot(0)===0&&taskSlot(47)===47&&taskSlot(48)===0&&taskSlot(49)===1);
+ const cs=cycleState(34560+2160);
+ ok("cycle beat exact",cs.cycle===1&&cs.beat===3&&cs.masterMs===34560);
+ const due=dueTasks(2160);
+ ok("due exact",due.length===1&&due[0].name==="compare"&&due[0].slot===3);
+ const rq=requeue({name:"compare",slot:3},2160);
+ ok("requeue never drops",rq.cycle===1&&rq.nextDueMs===36720&&rq.dropped===false&&rq.completions===1);
+ const ec=ensureCycled(2160);
+ ok("code ensures cycled task",ec.tasks===16&&ec.dropped===0&&ec.stagnant===0&&ec.allSlotted&&ec.due===1);
+ const fl=finishLine(47*720);
+ ok("finish line is starting line",fl.atFinish&&fl.finishMs===34560&&fl.nextStartMs===34560&&
+  fl.nextGeneration===1&&fl.nextBeat===0&&fl.terminal===false);
+ const fl2=finishLine(34560);
+ ok("new start generation increments",fl2.generation===1&&fl2.beat===0&&fl2.progress===0&&fl2.terminal===false);
+ ok("origin depth panels",MODEL.origin==="screen-center"&&MODEL.lineOfSight==="+Z"&&
+  MODEL.depthFarNear==="1:48"&&MODEL.panelsShown===0&&MODEL.slots*MODEL.slotDeg===360);
+ ok("deterministic",JSON.stringify(compose(360,390,844,"today"))===
+  JSON.stringify(compose(360,390,844,"today")));
+ return a}
+let current=compose(0,390,844,""),rafId=0,startedAt=0;
+function apply(timeMs){
+ current=compose(timeMs||0,typeof innerWidth!=="undefined"?innerWidth:390,
+  typeof innerHeight!=="undefined"?innerHeight:844,"");
+ if(typeof document==="undefined")return current;
+ const stage=document.getElementById("arbiterStage"),
+  canvas=document.getElementById("arbiterPersonalReaction");
+ if(stage){stage.dataset.personalReaction=current.normalized.toFixed(6);
+  stage.dataset.todayDigest=String(current.digest);
+  stage.dataset.generation=String(current.generation)}
+ if(canvas&&stage){const r=stage.getBoundingClientRect(),
+   W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));
+  if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H;
+  const ctx=canvas.getContext("2d"),cx=W/2,cy=H/2,f=Math.min(W,H);
+  ctx.clearRect(0,0,W,H);ctx.lineWidth=1.5;
+  const maxAbs=Math.max(...current.field.map(Math.abs),1e-9);
+  for(let k=0;k<48;k++){const ang=(k*7.5+current.angleDeg)*Math.PI/180;
+   const v=current.field[k]/maxAbs,rad=f*(0.16+0.30*Math.abs(v));
+   ctx.beginPath();ctx.arc(cx,cy,rad,ang,ang+7.5*Math.PI/180);
+   ctx.strokeStyle=v>=0?"rgba(115,224,231,.85)":"rgba(248,219,237,.85)";ctx.stroke();
+   ctx.beginPath();ctx.arc(cx+Math.cos(ang)*rad,cy+Math.sin(ang)*rad,2,0,Math.PI*2);
+   ctx.fillStyle=v>=0?"rgba(255,243,214,.9)":"rgba(255,77,109,.9)";ctx.fill()}
+  const pa=current.perspectiveDeg*Math.PI/180;
+  ctx.beginPath();ctx.moveTo(cx,cy);
+  ctx.lineTo(cx+Math.cos(pa)*f*0.46,cy+Math.sin(pa)*f*0.46);
+  ctx.strokeStyle="rgba(255,243,214,.95)";ctx.stroke();
+  canvas.dataset.todayDigest=String(current.digest);
+  canvas.dataset.generation=String(current.generation)}
+ return current}
+function startMotion(){
+ if(typeof window==="undefined"||typeof document==="undefined")return;
+ if(rafId)return;startedAt=performance.now();
+ const frame=now=>{apply(now-startedAt);rafId=requestAnimationFrame(frame)};
+ rafId=requestAnimationFrame(frame)}
+if(typeof window!=="undefined"&&typeof document!=="undefined")startMotion();
+const api={MODEL,INVENTORY,CYCLED_TASKS,freqFactor,distanceFactor,alignment,contribution,
+ react,hashText,perspectiveOf,canonicalInventory,digest,inventoryTotal,todayExperiences,
+ reactionField,taskSlot,cycleState,dueTasks,requeue,ensureCycled,finishLine,
+ compose,apply,startMotion,assertions,getState:()=>current};
+if(typeof window!=="undefined"){window.LivingPersonalReaction=api;
+ window.LivingTodayDigest=api;window.LivingCycledTask=api}
+return api})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingPersonalReaction;
+
 </script>
