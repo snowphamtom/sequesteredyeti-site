@@ -228,11 +228,11 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,sel
 </section>
 
 <section aria-labelledby="photo-h" id="photoRender">
-<h2 id="photo-h">Photoreal renderer — measured arcs, fractal scale</h2>
-<p class="muted">Anything fictional or fantasy is a combination of calculable figures, ingredients, elements, and interactions inside the pre-designed measured 12-dimensional space. Nature is perceived in arcs and perspective — this renderer draws arcs only, no straight lines. Scale changes fractally: the same measured form repeats at exact ratios. Light, shadow, gradient, and texture are measured and deterministic from the input hash. Type ingredients below — a creature, a place, a combination — and it is generated photorealistically from those measured ingredients.</p>
-<p><label>Ingredients <input id="photoInput" type="text" value="jade dragon, gold light, mist" size="36" aria-label="Creature or scene ingredients"></label> <button id="photoGenerate" type="button">Generate</button> <label>Scale <input id="photoScale" type="range" min="1" max="7" step="1" value="4" aria-label="Fractal scale depth"></label> <span id="photoScaleLabel">depth 4</span></p>
-<canvas id="photoCanvas" width="960" height="640" style="width:100%;height:auto;border-radius:24px;border:1px solid #2a2618;background:#000" aria-label="Photorealistic measured-arc rendering"></canvas>
-<p id="photoStatus" role="status">Measured rendering: ready.</p>
+<h2 id="photo-h">Photoreal composition — 3D cells, flower-of-life arcs, spotlight field of vision</h2>
+<p class="muted">Composing, not generating: what has been done — a movie, a concept design, a photograph of an animal — already exists as data. It is creatively reorganized and reformatted for the need, not invented. Instead of two-dimensional stickers, the composition is built from three-dimensional measured cells with depth, nature drawn with the arcs of the flower of life, fractal at exact scale ratios, from a unique original perspective measured from the input. Only the field of vision is accounted for: line of sight and focal point, like a dancer on a stage with a spotlight only over them. The rest of the pre-designed space is not rendered — it is already there, and shown when you look there. Move the pointer or touch the canvas: the spotlight follows your focal point, and only the cells inside it are drawn, counted exactly.</p>
+<p><label>Ingredients <input id="photoInput" type="text" value="jade dragon, gold light, mist" size="36" aria-label="Creature or scene ingredients"></label> <button id="photoGenerate" type="button">Compose</button> <label>Scale <input id="photoScale" type="range" min="1" max="7" step="1" value="4" aria-label="Fractal scale depth"></label> <span id="photoScaleLabel">depth 4</span></p>
+<canvas id="photoCanvas" width="960" height="640" style="width:100%;height:auto;border-radius:24px;border:1px solid #2a2618;background:#000" aria-label="Photorealistic 3D-cell flower-of-life composition; move pointer to move the spotlight focal point"></canvas>
+<p id="photoStatus" role="status">Measured composition: ready. Spotlight at the fold light.</p>
 <div id="photoAssertions" aria-label="Photoreal renderer assertions"></div>
 </section>
 
@@ -298,6 +298,7 @@ const pointers=[
 ["accomplishments",101,"A1–A101 register","MEASURED"],
 ["f64Remainder",1258,"69,184 − 67,926","COMPUTED"],
 ["anchorHz",1200000,"1.2 MHz; period 0.833333… µs","REPORTED"]];
+
 function assertions(){
  const h=hammingHistogram();const histSum=Object.values(h).reduce((a,b)=>a+b,0);
  const vesper=new Set(Array.from({length:48},(_,s)=>(22+s*17)%48+1));
@@ -1590,6 +1591,72 @@ function creatureParams(text,depth){
   tail:has("dragon")||has("wolf")||has("fox")?1:0,
   mist:has("mist")||has("fog")||has("cloud")?1:0,
   scales:48,arcsPerScale:48,light:{x:.62,y:.30,i:1,fall:4.5,color:"#fff3d6"}}}
+/* Composition model: existing measured ingredients reorganized as 3D cells.
+   Flower-of-life arc lattice for nature; fractal exact ratios; unique original
+   perspective from the input hash; field-of-vision culling around a focal
+   spotlight — only visible cells are drawn, counts exact. */
+const FLOWER_R=0.16; /* lattice circle radius, normalized space */
+function flowerCenters(){
+ const c=[];
+ for(let q=-2;q<=2;q++)for(let r2=-2;r2<=2;r2++){
+  if(Math.abs(q+r2)>2)continue;
+  c.push({q,r:r2,x:FLOWER_R*1.5*q,y:FLOWER_R*Math.sqrt(3)*(r2+q/2)})}
+ return c} /* 1+6+12 = 19 centers, hexagonal flower-of-life lattice */
+function composeCells(text,depth){
+ const p=creatureParams(text,depth),r=rng(p.seed),cells=[];
+ const add=(kind,x,y,z,rad,hue,lightAmt)=>cells.push({id:cells.length,kind,x,y,z,r:rad,hue,light:lightAmt});
+ for(let i=0;i<90;i++)add("atmosphere",r()*2-1,r()*1.4-.7,-.9+r()*.5,.05+r()*.22,p.hue+40,.35);
+ for(let d=0;d<p.depth;d++)for(let i=0;i<48;i++){const t=i/47;
+  add("landscape",-1+t*2,.42+d*.09+Math.sin(i*.7+p.seed%7)*.05*(1-t*.5),-.55+d*.14,.07+((i*37)%70)/900,150+d*8,.5+d*.08)}
+ if(p.wings)for(const side of[-1,1])for(let layer=0;layer<p.depth+2;layer++)for(let i=0;i<16;i++){
+  const t=i/15;add("wing",side*(.1+t*.78-layer*.045),-.16-Math.sin(t*Math.PI)*(.4-layer*.04)+layer*.055,-.18-layer*.05,.13-layer*.014,p.hue,1-layer*.1)}
+ if(p.tail)for(let i=0;i<24;i++){const t=i/23;
+  add("tail",-.38-t*.58,.16+Math.sin(t*4.2)*.13,-.05,.085*(1-t*.65),p.hue,.85)}
+ for(let l=0;l<p.legs;l++)for(let i=0;i<10;i++)
+  add("leg",-.27+l*.18+Math.sin(i*.6)*.025,.25+i*.032,.08,.05-i*.0025,p.hue,.8);
+ for(let i=0;i<48;i++){const t=i/47;
+  add("spine",-.48+t*.96,Math.sin(t*Math.PI*1.2)*.085-.045,Math.cos(t*Math.PI*2)*.09,.145*Math.sin(Math.PI*(.18+t*.72))+.045,p.hue,.75+Math.sin(t*Math.PI)*.45)}
+ for(let i=0;i<16;i++){const t=i/15;
+  add("neck",.45+t*.27,-.07-t*.27,.04,.11-t*.045,p.hue,1.05)}
+ for(let i=0;i<20;i++){const a=i/20*Math.PI*2;
+  add("head",.75+Math.cos(a)*.105,-.36+Math.sin(a)*.075,.06,.075,p.hue,1.1)}
+ if(p.horns)for(const side of[-1,1])for(let i=0;i<12;i++){const t=i/11;
+  add("horn",.70+side*.06-t*side*.115,-.45-t*.2,.05,.038*(1-t*.6),p.hue,1.15)}
+ add("eye",.805,-.385,.14,.04,44,1.4);
+ for(let i=0;i<2600;i++)add("texture",r()*2-1,r()*1.5-.75,-.4+r()*.9,.002+r()*.006,p.hue+30,.6+r()*.5);
+ if(p.mist)for(let i=0;i<36;i++)add("mist",r()*2-1,.25+r()*.65,.25+r()*.3,.16+r()*.42,210,.3);
+ return{params:p,cells}}
+function perspectiveFor(seed){
+ /* unique original perspective: yaw/pitch measured in exact 7.5-degree slot steps */
+ return{yawDeg:(seed%48)*7.5,pitchDeg:((seed>>>6)%13-6)*3.75,focal:2.4}}
+function projectCells(cells,persp){
+ const yaw=persp.yawDeg*Math.PI/180,pitch=persp.pitchDeg*Math.PI/180;
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ return cells.map(c=>{
+  const x1=c.x*cy-c.z*sy,z1=c.x*sy+c.z*cy;
+  const y2=c.y*cp-z1*sp,z2=c.y*sp+z1*cp;
+  const scale=persp.focal/(persp.focal+z2);
+  return{...c,px:.5+x1*.46*scale,py:.5+y2*.46*scale,depth:z2,pr:c.r*.46*scale,scale}})}
+function cullCells(projected,focal,spotRadius){
+ const visible=[],culled=[];
+ for(const c of projected){
+  const d=Math.hypot(c.px-focal.x,c.py-focal.y);
+  (d<=spotRadius+c.pr?visible:culled).push(c)}
+ visible.sort((a,b)=>b.depth-a.depth); /* painter: far cells first */
+ return{visible,culled}}
+function composition(text,depth,focal,spotRadius){
+ const{params,cells}=composeCells(text,depth);
+ const persp=perspectiveFor(params.seed);
+ const projected=projectCells(cells,persp);
+ const f=focal||{x:params.light.x,y:params.light.y};
+ const spot=spotRadius==null?.42:spotRadius;
+ const{visible,culled}=cullCells(projected,f,spot);
+ const flower=flowerCenters().map(c=>({x:.5+c.x,y:.5+c.y,r:FLOWER_R}));
+ const flowerVisible=flower.filter(c=>Math.hypot(c.x-f.x,c.y-f.y)<=spot+c.r);
+ return{params,persp,focal:f,spotRadius:spot,total:cells.length,
+  visible,culled,visibleCount:visible.length,culledCount:culled.length,
+  flower,flowerVisible,flowerVisibleCount:flowerVisible.length,
+  fractalRatios:Array.from({length:params.depth},(_,i)=>1/Math.pow(2,i))}}
 function assertions(){
  const p=creatureParams("jade dragon, gold light, mist",4);
  const checks=[
@@ -1602,9 +1669,17 @@ function assertions(){
   ["ingredients measured",p.words.length===5&&p.wings===2&&p.horns===2&&p.legs===4],
   ["48 scales measured",p.scales===48],
   ["light exact fold",p.light.x===.62&&p.light.y===.30&&p.light.color==="#fff3d6"],
-  ["no external tracking",SOURCES.every(s=>!s.includes("://"))]];
+  ["no external tracking",SOURCES.every(s=>!s.includes("://"))],
+  ["flower-of-life centers 19=1+6+12",flowerCenters().length===19],
+  ["3D cells total exact default",composition("jade dragon, gold light, mist",4).total===3283],
+  ["visible+culled=total exact",(()=>{const c=composition("jade dragon, gold light, mist",4);return c.visibleCount+c.culledCount===c.total})()],
+  ["spotlight culls: smaller spot, no more visible",composition("jade dragon",4,null,.18).visibleCount<=composition("jade dragon",4,null,.42).visibleCount],
+  ["only visible drawn: culled held outside spotlight",composition("jade dragon",4).culledCount>0],
+  ["perspective nearer cell larger",(()=>{const pr=projectCells([{id:0,kind:"t",x:0,y:0,z:-.5,r:.1,hue:0,light:1},{id:1,kind:"t",x:0,y:0,z:.5,r:.1,hue:0,light:1}],{yawDeg:0,pitchDeg:0,focal:2.4});return pr[0].pr>pr[1].pr})()],
+  ["fractal ratios exact halves",composition("x",4).fractalRatios.join(",")==="1,0.5,0.25,0.125"],
+  ["unique perspective in 7.5-degree slot steps",perspectiveFor(12345).yawDeg%7.5===0]];
  return checks.map(([name,pass])=>({name,pass:!!pass}))}
-return{SOURCES,MODES,BEAT_MS,GEN_BEATS,fnv,rng,sha,ingredients,creatureParams,assertions};
+return{SOURCES,MODES,BEAT_MS,GEN_BEATS,FLOWER_R,fnv,rng,sha,ingredients,creatureParams,flowerCenters,composeCells,perspectiveFor,projectCells,cullCells,composition,assertions};
 })();
 if(typeof document!=="undefined"){
 const $=id=>document.getElementById(id);
@@ -1653,79 +1728,66 @@ feedNow("initial live feed");geoIfGranted();
 setInterval(()=>feedNow("generation feed"),LivingMirrorPhoto.BEAT_MS*LivingMirrorPhoto.GEN_BEATS);
 setInterval(()=>renderMirrors(measured()),LivingMirrorPhoto.BEAT_MS);
 
-/* Photoreal measured-arc renderer: arcs only, fractal, deterministic. */
+/* Photoreal composition: 3D measured cells, flower-of-life arcs, fractal
+   perspectives, spotlight field-of-vision culling. Arcs only. Only cells
+   inside the focal spotlight are drawn; the rest of the pre-designed space
+   is already there and shown when the user looks there. */
+let photoFocal=null,photoQueued=false;
 function drawPhoto(){
  const cv=$("photoCanvas");if(!cv)return;const ctx=cv.getContext("2d");
  const text=$("photoInput")?$("photoInput").value:"jade dragon";
  const depth=$("photoScale")?+$("photoScale").value:4;
  if($("photoScaleLabel"))$("photoScaleLabel").textContent="depth "+depth;
- const p=LivingMirrorPhoto.creatureParams(text,depth),r=LivingMirrorPhoto.rng(p.seed);
- const W=cv.width,H=cv.height;
- const bg=ctx.createRadialGradient(W*p.light.x,H*p.light.y,10,W*.5,H*.55,W*.85);
+ const comp=LivingMirrorPhoto.composition(text,depth,photoFocal,.42);
+ const p=comp.params,W=cv.width,H=cv.height,M=Math.min(W,H);
+ const fx=comp.focal.x*W,fy=comp.focal.y*H,spot=comp.spotRadius*M;
+ const bg=ctx.createRadialGradient(fx,fy,10,W*.5,H*.55,W*.85);
  bg.addColorStop(0,"#2a2416");bg.addColorStop(.45,"#0a0d12");bg.addColorStop(1,"#000");
  ctx.fillStyle=bg;ctx.beginPath();ctx.arc(W/2,H/2,W,0,Math.PI*2);ctx.fill();
- // atmosphere arcs
- for(let i=0;i<90;i++){const x=r()*W,y=r()*H,rad=20+r()*180;
-  const g=ctx.createRadialGradient(x,y,0,x,y,rad);
-  g.addColorStop(0,"hsla("+(p.hue+40)+",70%,70%,"+(.015+r()*.05)+")");g.addColorStop(1,"transparent");
-  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill()}
- // fractal landscape arcs
- function ridge(base,amp,d,hue){
-  for(let i=0;i<48;i++){const x=(i/47)*W,y=base+Math.sin(i*.7+p.seed%7)*amp*(1-i/90);
-   const rad=30+((i*37)%70);
-   const g=ctx.createRadialGradient(x-rad*.3,y-rad*.4,2,x,y,rad);
-   g.addColorStop(0,"hsl("+hue+",45%,"+(22+d*4)+"%)");g.addColorStop(1,"hsl("+hue+",55%,5%)");
-   ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y+rad*.55,rad,Math.PI,Math.PI*2);ctx.fill()}
-  if(d>1)ridge(base+amp*.55,amp*.62,d-1,hue+8)}
- ridge(H*.78,42,depth,150);
- // creature body from arcs: spine curve of overlapping scale arcs
- const cx=W*.5,cy=H*.52;
- function scaleArc(x,y,rad,ang,lightAmt){
+ /* flower-of-life arc lattice, culled to the spotlight, fractal octaves */
+ for(const ratio of comp.fractalRatios){
+  for(const c of comp.flowerVisible){
+   ctx.strokeStyle="hsla(44,80%,72%,"+(.16*ratio)+")";ctx.lineWidth=Math.max(.6,1.6*ratio);
+   ctx.beginPath();ctx.arc(c.x*W,c.y*H,c.r*M*ratio,0,Math.PI*2);ctx.stroke()}}
+ /* only visible 3D cells drawn, far to near, each an arc with measured light */
+ for(const c of comp.visible){
+  const x=c.px*W,y=c.py*H,rad=Math.max(.7,c.pr*M);
   const g=ctx.createRadialGradient(x-rad*.45,y-rad*.5,1,x,y,rad);
-  g.addColorStop(0,"hsl("+p.hue+",75%,"+(58*lightAmt+18)+"%)");
-  g.addColorStop(.55,"hsl("+p.hue+",65%,"+(30*lightAmt+10)+"%)");
-  g.addColorStop(1,"hsl("+p.hue+",70%,6%)");
-  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,rad,ang,ang+Math.PI*1.25);ctx.arc(x,y,rad*.55,ang+Math.PI*1.25,ang,true);ctx.closePath();ctx.fill()}
- // wings: fractal feather arcs
- if(p.wings)for(const side of[-1,1]){
-  for(let layer=0;layer<depth+2;layer++)for(let i=0;i<16;i++){
-   const t=i/15,x=cx+side*(40+t*300-layer*18),y=cy-70-Math.sin(t*Math.PI)*(150-layer*16)+layer*22;
-   scaleArc(x,y,54-layer*6,side>0?-.5:Math.PI-.8,1-layer*.1)}}
- // tail arcs
- if(p.tail)for(let i=0;i<24;i++){const t=i/23;
-  scaleArc(cx-150-t*230,cy+70+Math.sin(t*4.2)*55,34*(1-t*.65),2.6,.85)}
- // legs
- for(let l=0;l<p.legs;l++){const x=cx-110+l*72;
-  for(let i=0;i<10;i++)scaleArc(x+Math.sin(i*.6)*10,cy+105+i*13,20-i,1.2,.8)}
- // body spine
- for(let i=0;i<48;i++){const t=i/47,x=cx-190+t*380,y=cy+Math.sin(t*Math.PI*1.2)*34-18;
-  const rad=58*Math.sin(Math.PI*(.18+t*.72))+18;
-  scaleArc(x,y,rad,-.4,.75+Math.sin(t*Math.PI)*.45)}
- // neck + head
- for(let i=0;i<16;i++){const t=i/15;scaleArc(cx+180+t*105,cy-28-t*105,44-t*18,-.7,1.05)}
- const hx=cx+300,hy=cy-145;
- for(let i=0;i<20;i++){const a=i/20*Math.PI*2;scaleArc(hx+Math.cos(a)*42,hy+Math.sin(a)*30,30,a,1.1)}
- // horns: arc chains
- if(p.horns)for(const side of[-1,1])for(let i=0;i<12;i++){const t=i/11;
-  scaleArc(hx-18+side*24-t*side*46,hy-34-t*78,15*(1-t*.6),-1.4,1.15)}
- // eye: measured light
- const eg=ctx.createRadialGradient(hx+22,hy-8,0,hx+22,hy-8,16);
- eg.addColorStop(0,"#fff3d6");eg.addColorStop(.35,"hsl(44,95%,62%)");eg.addColorStop(1,"transparent");
- ctx.fillStyle=eg;ctx.beginPath();ctx.arc(hx+22,hy-8,16,0,Math.PI*2);ctx.fill();
- // texture noise deterministic
- for(let i=0;i<2600;i++){const x=r()*W,y=r()*H,rad=.6+r()*2.2;
-  ctx.fillStyle="hsla("+(p.hue+30)+",80%,"+(55+r()*35)+"%, "+(.03+r()*.10)+")";
-  ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill()}
- // mist arcs
- if(p.mist)for(let i=0;i<36;i++){const x=r()*W,y=H*.62+r()*H*.3,rad=60+r()*170;
-  const g=ctx.createRadialGradient(x,y,0,x,y,rad);
-  g.addColorStop(0,"rgba(240,246,255,.10)");g.addColorStop(1,"transparent");
+  const L=Math.max(4,Math.min(88,58*c.light+14));
+  g.addColorStop(0,"hsl("+c.hue+",75%,"+L+"%)");
+  g.addColorStop(.55,"hsl("+c.hue+",65%,"+Math.max(4,L*.55)+"%)");
+  g.addColorStop(1,"hsl("+c.hue+",70%,5%)");
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill()}
- // vignette + fold light wash
- const vg=ctx.createRadialGradient(W*p.light.x,H*p.light.y,40,W*.5,H*.5,W*.78);
- vg.addColorStop(0,"rgba(255,243,214,.20)");vg.addColorStop(.55,"transparent");vg.addColorStop(1,"rgba(0,0,0,.62)");
- ctx.fillStyle=vg;ctx.beginPath();ctx.arc(W/2,H/2,W,0,Math.PI*2);ctx.fill();
- if($("photoStatus"))$("photoStatus").textContent="Measured rendering: “"+text+"” · ingredients "+p.words.join(", ")+" · seed "+p.seed.toString(16)+" · depth "+p.depth+" · wings "+p.wings+" · horns "+p.horns+" · legs "+p.legs+" · 48 scales · arcs only · light x "+p.light.x+" y "+p.light.y+" "+p.light.color+".";
+ /* spotlight: dancer stage — light over the focal point, world beyond held dark */
+ const sg=ctx.createRadialGradient(fx,fy,spot*.25,fx,fy,spot*1.65);
+ sg.addColorStop(0,"rgba(255,243,214,.16)");sg.addColorStop(.62,"rgba(0,0,0,0)");
+ sg.addColorStop(1,"rgba(0,0,0,.78)");
+ ctx.fillStyle=sg;ctx.beginPath();ctx.arc(W/2,H/2,W,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle="rgba(255,243,214,.35)";ctx.lineWidth=1;
+ ctx.beginPath();ctx.arc(fx,fy,spot,0,Math.PI*2);ctx.stroke();
+ ctx.beginPath();ctx.arc(fx,fy,5,0,Math.PI*2);ctx.stroke();
+ if($("photoStatus"))$("photoStatus").textContent=
+  "Measured composition: “"+text+"” · ingredients "+p.words.join(", ")+
+  " · 3D cells "+comp.total+" · drawn in spotlight "+comp.visibleCount+
+  " · held outside field of vision "+comp.culledCount+
+  " · flower-of-life arcs shown "+comp.flowerVisibleCount+"/19"+
+  " · perspective yaw "+comp.persp.yawDeg+"° pitch "+comp.persp.pitchDeg+"°"+
+  " · fractal depth "+p.depth+" ratios "+comp.fractalRatios.join(", ")+
+  " · focal x "+comp.focal.x.toFixed(3)+" y "+comp.focal.y.toFixed(3)+
+  " · spotlight radius "+comp.spotRadius+" · arcs only · light x "+p.light.x+" y "+p.light.y+" "+p.light.color+".";
+}
+function queuePhoto(){if(photoQueued)return;photoQueued=true;
+ requestAnimationFrame(()=>{photoQueued=false;drawPhoto()})}
+if($("photoCanvas")){
+ const cv=$("photoCanvas");
+ const setFocal=e=>{const r=cv.getBoundingClientRect();
+  const t=e.touches&&e.touches[0]?e.touches[0]:e;
+  photoFocal={x:Math.max(0,Math.min(1,(t.clientX-r.left)/r.width)),
+              y:Math.max(0,Math.min(1,(t.clientY-r.top)/r.height))};
+  queuePhoto()};
+ cv.addEventListener("pointermove",setFocal);
+ cv.addEventListener("pointerdown",setFocal);
+ cv.addEventListener("touchmove",setFocal,{passive:true});
 }
 if($("photoGenerate"))$("photoGenerate").addEventListener("click",drawPhoto);
 if($("photoScale"))$("photoScale").addEventListener("input",drawPhoto);

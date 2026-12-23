@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 152757,
-    "sha256": "8cb33fb47155843100248bdb969812a01088c1e5a1aa11338f94769d9f7ef659"
+    "bytes": 157343,
+    "sha256": "30456a1c483e56bbce48663ff8eb557fdd4e78264841def24afda0540638db74"
   },
   "pointers": [
     {
@@ -193,10 +193,19 @@
     "evolutionLog": "exact per feed, localStorage capped 48"
   },
   "photoreal": {
-    "renderer": "canvas arcs only, no straight lines",
-    "fractal": "depth 1..7 exact scale repetition",
-    "deterministic": "input hash seed",
-    "ingredients": "creature/scene generated from measured ingredients",
+    "composition": "composing not generating: existing data creatively reorganized and reformatted",
+    "cells": "3D measured cells with depth; default jade dragon depth4 total 3283",
+    "nature": "flower-of-life arc lattice, 19 centers=1+6+12, arcs only",
+    "fractal": "depth 1..7 exact ratios 1,1/2,1/4,1/8...",
+    "perspective": "unique original yaw in exact 7.5-degree slot steps from input hash; nearer cells larger",
+    "fieldOfVision": "spotlight focal point pointer/touch, radius 0.42; only visible cells drawn, visible+culled=total exact; rest pre-designed, shown when looked there",
+    "defaultCounts": {
+      "total": 3283,
+      "visible": 1970,
+      "culled": 1313,
+      "flowerVisible": 12,
+      "flowerTotal": 19
+    },
     "light": "fold light x0.62 y0.30 #fff3d6"
   }
 }
