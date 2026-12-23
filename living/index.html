@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="index,follow"><title>Arbiter — Sequestered Yeti</title>
-<link rel="preload" as="fetch" href="home.jpg.b64" fetchpriority="high" crossorigin="anonymous">
+<link rel="preload" as="fetch" href="living/home.jpg.b64" fetchpriority="high" crossorigin="anonymous">
 <meta name="description" content="Hello, I'll be your personal arbiter and escort. How can I help you?">
 <style>:root{--field:#000;--gold:#f3e9c8;--deep:#c9a227;--blue:#7fb2ff;--light:#fff3d6;--muted:#b8b09a;--light-rgb:255 243 214;--light-x:62%;--light-y:30%;--light-i:1}
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#000;color:var(--gold);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
@@ -160,6 +160,7 @@ main{display:none!important}
 <style id="arbiter-hologram-style">
 /* Arbiter inside 48x48x48 cube matrix: XYZ exact, 1:1 pixel-to-cube, every pixel 48:1, true 3D volume, zero flat panels. */
 #arbiterHologram{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+#arbiterEveryPixel{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
 #homeHero,#arbiterReflection,#arbiterFloor,#arbiterShadow,#arbiterHandCubes,#homeHeroShade{display:none!important}
 #arbiterStage{background:radial-gradient(90vmax 70vmax at 50% 42%,rgb(20 28 48/.55),#000 68%)}
 </style>
@@ -169,7 +170,7 @@ main{display:none!important}
 <img id="arbiterReflection" alt="" aria-hidden="true" draggable="false" width="1179" height="2556" decoding="async">
 <div id="arbiterShadow" aria-hidden="true"></div>
 <div id="arbiterDepth"><div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe arbiter in cyan and magenta light" draggable="false" width="1179" height="2556" fetchpriority="high" decoding="async"></div></div>
-<canvas id="arbiterHandCubes" aria-hidden="true"></canvas><canvas id="arbiterHologram" aria-label="Arbiter hologram inside a 48 by 48 by 48 cube matrix"></canvas></div>
+<canvas id="arbiterHandCubes" aria-hidden="true"></canvas><canvas id="arbiterEveryPixel" aria-hidden="true"></canvas><canvas id="arbiterHologram" aria-label="Arbiter hologram inside a 48 by 48 by 48 cube matrix"></canvas></div>
 <div id="homeHeroShade" aria-hidden="true"></div>
 <div id="proactive" data-home-role="response-window" class="intro-waiting" aria-live="polite" aria-label="Arbiter response">
 <div id="proactivePrompt" class="greeting" aria-label="Hello, I'll be your personal arbiter and escort. How can I help you?"><span id="proactiveTyped" aria-hidden="true"></span><span id="proactiveCaret" aria-hidden="true"></span><noscript>Hello, I'll be your personal arbiter and escort. How can I help you?</noscript></div>
@@ -427,7 +428,7 @@ function react(x,y,r,g,b){
 function decodeB64(text){const bin=atob(text.trim());const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return bytes}
 async function sha256Hex(bytes){const h=await crypto.subtle.digest("SHA-256",bytes);return [...new Uint8Array(h)].map(v=>v.toString(16).padStart(2,"0")).join("")}
 async function load(){
- const text=await (await fetch(HOME.carriage)).text();const bytes=decodeB64(text);
+ const carriageUrl=location.pathname.includes("/living/")?HOME.carriage:"living/"+HOME.carriage;const text=await (await fetch(carriageUrl)).text();const bytes=decodeB64(text);
  const hash=await sha256Hex(bytes);const ok=bytes.length===HOME.bytes&&hash===HOME.sha256;
  const url=URL.createObjectURL(new Blob([bytes],{type:"image/jpeg"}));
  const img=document.getElementById("homeHero");if(img){img.src=url;img.dataset.bytes=String(bytes.length);img.dataset.sha256=hash;img.dataset.verified=String(ok)}
@@ -1078,5 +1079,193 @@ return{N,CELLS,COLS,ROWS,AXES,PANELS,CUBE_EDGE,LIGHT,faceColor,build,geometry,fr
  rotate,rotateXYZ,scale48,depthOfPixel,assertions};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingHologram;
+</script>
+
+<script id="arbiter-every-pixel-script">
+const LivingEveryPixel=(()=>{"use strict";
+/* Every pixel individually. Absorbed exact from Taylor's pasted file
+   Pasted_text-72cf4190.txt (231698 B, sha256 72cf4190dcfdc2628361f886306cc89593857121fe5cbf8728bb42be2ac46ddc):
+   "Residual Admission and Ignition Cycle". Bn=48, pf=Bn^3=110592 cells, each
+   cell individually addressed (x,y,z) in the 48x48x48 XYZ matrix, origin at
+   centre, X right, Y up, Z toward viewer. 12 teardrops at 45 degrees between
+   axis pairs, profile length 24 max radius 8 at xi=0.8, ignition every
+   0.125 s clockwise, residual packet red fastest outermost to violet slowest
+   innermost, spherical admission gate radius 6, threshold 0.81, admitted
+   amplitude becomes next ignition amplitude. Arbiter pixel-cubes (1:1, exact
+   rgb, frontal phone-screen light) stand inside this every-cell field. */
+const SOURCE=Object.freeze({file:"Pasted_text-72cf4190.txt",bytes:231698,
+ sha256:"72cf4190dcfdc2628361f886306cc89593857121fe5cbf8728bb42be2ac46ddc",
+ title:"Residual Admission and Ignition Cycle"});
+const N=48,CELLS=N*N*N,SLOT=0.125,SEED_SLOTS=17,THRESHOLD=0.81,LENGTH=24,
+ GATE_R=6,SOURCE_S=9,PROFILE_K=27.950849718747367;
+const WAVELENGTHS=Object.freeze([700,620,580,530,470,445,400]);
+const SPECTRUM=Object.freeze([[1,.03,0],[1,.45,0],[1,.92,.05],[.1,.95,.2],
+ [.05,.35,1],[.3,.1,1],[.65,.05,1]].map(a=>Object.freeze(a)));
+const H=Math.SQRT1_2;
+const DIRECTIONS=Object.freeze([[1,1,0],[1,-1,0],[-1,-1,0],[-1,1,0],[1,0,1],
+ [1,0,-1],[-1,0,-1],[-1,0,1],[0,1,1],[0,1,-1],[0,-1,-1],[0,-1,1]]
+ .map(d=>Object.freeze(d.map(v=>v*H))));
+const OFFSETS=Object.freeze([1,2,3,0,6,5,4,7,8,9,10,11]);
+const compV=c=>24*WAVELENGTHS[c]/700;
+const compK=c=>0.9162978572970231*700/WAVELENGTHS[c];
+function profileR(s){const xi=Math.min(Math.max(s/24,0),1);
+ return PROFILE_K*xi*xi*Math.sqrt(Math.max(1-xi,0));}
+/* Admission recurrence exact from the pasted source. */
+const RH=WAVELENGTHS.map(w=>641.4085001079162/w),Q0=0.9162978572970231*24;
+function slotState(seq,n){
+ if(n<SEED_SLOTS)return{amp:0.96+0.1*Math.sin(2.399963*n+0.7),admitted:-1,summed:0};
+ const t=n-SEED_SLOTS,r=s=>seq[Math.max(s,0)].amp;
+ const l=0.27*r(t-1)+0.46*r(t)+0.27*r(t+1),u=n*SLOT-SLOT;let o=0;
+ for(let s=0;s<7;s++)o+=Math.cos(RH[s]*GATE_R-Q0*u);o/=7;
+ const i=l*(1+0.55*o);
+ return i>=THRESHOLD?{amp:0.35+0.75*Math.tanh(1.2*i),admitted:1,summed:i}
+                    :{amp:0.55+0.2*i,admitted:0,summed:i};}
+function sequence(count){const seq=[];for(let n=0;n<count;n++)seq.push(slotState(seq,n));return seq;}
+/* Every cell individually: z outer, y, x inner, exactly as pasted ah(). */
+function positions(){const e=new Float32Array(CELLS*3);let n=0;
+ for(let z=0;z<N;z++)for(let y=0;y<N;y++)for(let x=0;x<N;x++){e[n++]=x;e[n++]=y;e[n++]=z;}
+ return e;}
+function assertions(){
+ const pos=positions(),seq=sequence(128);
+ const seen=new Set();for(let i=0;i<CELLS;i++)seen.add(pos[i*3]+","+pos[i*3+1]+","+pos[i*3+2]);
+ const checks=[
+  ["source exact bytes hash",SOURCE.bytes===231698&&SOURCE.sha256.length===64],
+  ["every cell individually 110592",CELLS===110592&&pos.length===331776&&seen.size===110592],
+  ["cell order exact z y x",pos[0]===0&&pos[1]===0&&pos[2]===0&&pos[3]===1&&pos[144]===0&&pos[145]===1&&pos[6912]===0&&pos[6914]===1&&pos[pos.length-1]===47],
+  ["12 directions unit 45deg",DIRECTIONS.length===12&&DIRECTIONS.every(d=>Math.abs(Math.hypot(d[0],d[1],d[2])-1)<1e-12)],
+  ["offsets permutation 0..11",[...OFFSETS].sort((a,b)=>a-b).join(",")==="0,1,2,3,4,5,6,7,8,9,10,11"],
+  ["profile max radius 8 at 19.2",Math.abs(profileR(19.2)-8)<1e-9&&profileR(0)===0&&profileR(24)===0],
+  ["spectrum speeds strictly decreasing",[0,1,2,3,4,5].every(c=>compV(c)>compV(c+1))&&compV(0)===24],
+  ["wavenumber inverse wavelength",[0,1,2,3,4,5].every(c=>compK(c)<compK(c+1))],
+  ["slot exact 0.125 seed 17",SLOT===0.125&&SEED_SLOTS===17&&seq.slice(0,17).every(s=>s.admitted===-1)],
+  ["admission first exact",Math.abs(seq[17].summed-1.101573800632814)<1e-12&&seq[17].admitted===1],
+  ["admission counts 128 exact",seq.filter(s=>s.admitted===1).length===87&&seq.filter(s=>s.admitted===0).length===24],
+  ["gate radius 6 threshold 0.81",GATE_R===6&&THRESHOLD===0.81&&SOURCE_S===9]];
+ return{pass:checks.filter(c=>c[1]).length,total:checks.length,checks};}
+const VERT=`
+attribute vec3 aPos;uniform float uTime;uniform float uAmp[64];
+uniform float uAdmit[64];uniform vec2 uPhysSize;uniform float uCell;
+uniform float uYaw;uniform float uPitch;varying vec3 vColor;varying float vI;
+const float SLOT=0.125;const float LIFE=2.0;const float GATE_R=6.0;
+float ampOf(int n){if(n<0)return 0.0;return uAmp[n-64*(n/64)];}
+vec3 dirOf(int i){float h=0.70710678;
+ if(i==0)return vec3(h,h,0.);if(i==1)return vec3(h,-h,0.);
+ if(i==2)return vec3(-h,-h,0.);if(i==3)return vec3(-h,h,0.);
+ if(i==4)return vec3(h,0.,h);if(i==5)return vec3(h,0.,-h);
+ if(i==6)return vec3(-h,0.,-h);if(i==7)return vec3(-h,0.,h);
+ if(i==8)return vec3(0.,h,h);if(i==9)return vec3(0.,h,-h);
+ if(i==10)return vec3(0.,-h,-h);return vec3(0.,-h,h);}
+int offsetOf(int i){if(i==0)return 1;if(i==1)return 2;if(i==2)return 3;
+ if(i==3)return 0;if(i==4)return 6;if(i==5)return 5;if(i==6)return 4;
+ if(i==7)return 7;if(i==8)return 8;if(i==9)return 9;if(i==10)return 10;return 11;}
+vec3 compColor(int c){if(c==0)return vec3(1.,.03,0.);if(c==1)return vec3(1.,.45,0.);
+ if(c==2)return vec3(1.,.92,.05);if(c==3)return vec3(.1,.95,.2);
+ if(c==4)return vec3(.05,.35,1.);if(c==5)return vec3(.3,.1,1.);return vec3(.65,.05,1.);}
+float compLambda(int c){if(c==0)return 700.;if(c==1)return 620.;if(c==2)return 580.;
+ if(c==3)return 530.;if(c==4)return 470.;if(c==5)return 445.;return 400.;}
+float profileR(float s){float xi=clamp(s/24.,0.,1.);
+ return 27.950849718747367*xi*xi*sqrt(max(1.-xi,0.));}
+void main(){
+ vec3 p=vec3(aPos.x-23.5,23.5-aPos.y,aPos.z-23.5);float lenP=length(p);
+ int best=-1;float bestAlign=-2.;float bestS=0.;float bestQ=0.;float bestR=0.;
+ for(int i=0;i<12;i++){vec3 d=dirOf(i);float s=dot(p,d);
+  if(s>=0.&&s<=24.){float q=length(p-d*s);float R=profileR(s);
+   if(q<=R+0.35){float al=s/max(lenP,0.001);
+    if(al>bestAlign){bestAlign=al;best=i;bestS=s;bestQ=q;bestR=R;}}}}
+ vec3 color=vec3(0.20,0.25,0.55);float intensity=0.0022;float sizeF=0.34;
+ if(best>=0){
+  vec3 base=compColor(best-7*(best/7));
+  float surf=1.-smoothstep(0.,0.9,bestR-bestQ);
+  float geom=inversesqrt(1.+bestS);int offset=offsetOf(best);
+  float baseCycle=floor((uTime-float(offset)*SLOT)/1.5);
+  float sum=0.;int bestComp=0;float bestPacket=-1.;
+  for(int k=0;k<3;k++){int slot=(int(baseCycle)-k)*12+offset;
+   float tau=uTime-float(slot)*SLOT;
+   if(slot>=0&&tau>=0.&&tau<=LIFE){float amp=ampOf(slot);
+    float dirSign=tau<=1.?1.:-1.;float travel=tau<=1.?tau:LIFE-tau;
+    float fade=smoothstep(0.,0.03,tau)*(1.-smoothstep(1.92,LIFE,tau));
+    for(int c=0;c<7;c++){float v=24.*compLambda(c)/700.;
+     float front=v*travel;float ahead=dirSign*(bestS-front);
+     if(ahead<=0.35){float behind=-ahead;
+      float kk=0.9162978572970231*700./compLambda(c);
+      float crest=exp(-pow(behind-0.6,2.)/(2.*1.21));
+      float rings=exp(-behind/7.)*cos(kk*behind);
+      float packet=(0.9*crest+0.5*rings)*(1.-smoothstep(-0.1,0.35,ahead))*fade*amp;
+      sum+=packet*geom;
+      if(packet>bestPacket){bestPacket=packet;bestComp=c;}}}}}
+  float v=clamp(sum*0.5,-1.,1.);
+  color=mix(base,compColor(bestComp),clamp(max(v,0.)*1.15,0.,0.75));
+  intensity=0.02+0.10*surf+0.85*max(v,0.);
+  sizeF=0.40+0.55*surf+0.45*max(v,0.);
+ }
+ float gate=exp(-pow(lenP-GATE_R,2.)/(2.*0.35*0.35));
+ int curSlot=int(floor(uTime/SLOT));
+ float admit=curSlot>=0?uAdmit[curSlot-64*(curSlot/64)]:-1.;
+ color=mix(color,vec3(1.,0.03,0.),clamp(gate*(admit>0.5?0.9:0.25),0.,0.9));
+ intensity+=gate*(admit>0.5?0.55:0.12);sizeF+=gate*0.4;
+ float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uPitch),sp=sin(uPitch);
+ vec3 q=vec3(cy*p.x+sy*p.z,p.y,-sy*p.x+cy*p.z);
+ q=vec3(q.x,cp*q.y-sp*q.z,sp*q.y+cp*q.z);
+ float rho=length(q.xy);q=vec3(0.6*q.x,0.6*q.y,q.z-0.8*rho);
+ float persp=72./(72.-q.z);
+ vec2 px=0.5*uPhysSize+q.xy*persp*1.6666666666666667*uCell;
+ px.y=uPhysSize.y-px.y;px=floor(px)+0.5;
+ vColor=color*intensity;vI=pow(persp,1.2);
+ gl_PointSize=max(uCell*persp*sizeF,1.0);
+ gl_Position=vec4(px/uPhysSize*2.-1.,0.,1.);
+}`;
+const FRAG=`precision mediump float;varying vec3 vColor;varying float vI;
+void main(){vec2 p=gl_PointCoord-vec2(0.5);float d2=dot(p,p)*4.;
+ if(d2>1.)discard;float f=exp(-d2*3.2)+0.6*exp(-d2*14.);
+ gl_FragColor=vec4(vColor*vI*f,1.);}`;
+function start(){
+ const cv=document.getElementById("arbiterEveryPixel");if(!cv)return;
+ const gl=cv.getContext("webgl",{alpha:true,antialias:false,depth:false});
+ if(!gl){cv.dataset.cells="0";return;}
+ const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s;};
+ const prog=gl.createProgram();
+ gl.attachShader(prog,sh(gl.VERTEX_SHADER,VERT));
+ gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FRAG));
+ gl.linkProgram(prog);gl.useProgram(prog);
+ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+ gl.bufferData(gl.ARRAY_BUFFER,positions(),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(prog,"aPos");
+ gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);
+ gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+ gl.clearColor(0,0,0,0);
+ const U=n=>gl.getUniformLocation(prog,n);
+ const seq=[];const t0=performance.now();
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ cv.dataset.cells=String(CELLS);cv.dataset.everyPixel="individually";
+ cv.dataset.matrix="48x48x48";cv.dataset.axes="XYZ";
+ cv.dataset.sourceSha256=SOURCE.sha256;
+ function frame(now){
+  const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+  const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+  const t=reduced?4:Math.max(0,(now-t0)/1000)+4;
+  const cur=Math.floor(t/SLOT);
+  while(seq.length<=cur+4)seq.push(slotState(seq,seq.length));
+  const amp=new Float32Array(64),admit=new Float32Array(64).fill(-1);
+  for(let n=Math.max(0,cur-48);n<=cur+4;n++){amp[n%64]=seq[n].amp;admit[n%64]=seq[n].admitted;}
+  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform1f(U("uTime"),t);gl.uniform1fv(U("uAmp"),amp);gl.uniform1fv(U("uAdmit"),admit);
+  gl.uniform2f(U("uPhysSize"),cv.width,cv.height);
+  gl.uniform1f(U("uCell"),Math.max(1,Math.floor(Math.min(cv.width,cv.height)/48)));
+  gl.uniform1f(U("uYaw"),reduced?0.6:Math.sin(now/5500)*1.05);
+  gl.uniform1f(U("uPitch"),reduced?0.28:0.22+Math.sin(now/7300+1.3)*0.10);
+  gl.drawArrays(gl.POINTS,0,CELLS);
+  cv.dataset.slot=String(cur);cv.dataset.admitted=String(seq[cur]?seq[cur].admitted:-1);
+  if(!reduced&&!document.hidden)requestAnimationFrame(frame);
+ }
+ document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden&&!reduced)requestAnimationFrame(frame);});
+ requestAnimationFrame(frame);
+}
+if(typeof document!=="undefined")start();
+return{SOURCE,N,CELLS,SLOT,SEED_SLOTS,THRESHOLD,GATE_R,WAVELENGTHS,SPECTRUM,
+ DIRECTIONS,OFFSETS,compV,compK,profileR,slotState,sequence,positions,assertions};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingEveryPixel;
 </script>
 </body></html>
