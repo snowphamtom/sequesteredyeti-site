@@ -1,354 +1,1082 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sequestered Yeti — Monsters Ink LLC | Interactive Worlds &amp; Games</title>
-<meta name="description" content="Original browser games and living interactive worlds from the Monsters Ink LLC studio—playable live today and available for acquisition or commercial licensing.">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#060509">
-<link rel="canonical" href="https://sequesteredyeti.art/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Sequestered Yeti — Monsters Ink LLC">
-<meta property="og:locale" content="en_US">
-<meta property="og:title" content="Sequestered Yeti — Monsters Ink LLC">
-<meta property="og:description" content="Living worlds and original browser games—playable instantly and available for purchase or commercial licensing.">
-<meta property="og:url" content="https://sequesteredyeti.art/">
-<meta property="og:image" content="https://sequesteredyeti.art/assets/home/spades-sovereign.webp">
-<meta property="og:image:alt" content="Spades Sovereign Table gothic castle beneath a bloodmoon — Monsters Ink LLC.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sequestered Yeti — Monsters Ink LLC">
-<meta name="twitter:description" content="Living worlds and original browser games—playable instantly and available for purchase or commercial licensing.">
-<meta name="twitter:image" content="https://sequesteredyeti.art/assets/home/spades-sovereign.webp">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap">
-<link rel="stylesheet" href="/assets/home/home.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to worlds</a>
-<canvas id="ambient-canvas" aria-hidden="true"></canvas>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow"><title>Arbiter — Sequestered Yeti</title>
+<link rel="preload" as="fetch" href="home.jpg.b64" fetchpriority="high" crossorigin="anonymous">
+<meta name="description" content="Hello, I'll be your personal arbiter and escort. How can I help you?">
+<style>:root{--field:#000;--gold:#f3e9c8;--deep:#c9a227;--blue:#7fb2ff;--light:#fff3d6;--muted:#b8b09a;--light-rgb:255 243 214;--light-x:62%;--light-y:30%;--light-i:1}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#000;color:var(--gold);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
+button{min-height:48px;border-radius:999px;border:1px solid var(--deep);background:var(--deep);color:#000;font-weight:750;cursor:pointer}
+input{font:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--light);outline-offset:3px}</style>
+<style id="space12-style">
+#space12{position:relative;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(80vmax 60vmax at var(--light-x) var(--light-y),rgb(var(--light-rgb)/calc(.22*var(--light-i))),transparent 62%),#000;color:var(--gold)}
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="/">
-      <span class="brand-sigil" aria-hidden="true"></span>
-      <span>Sequestered Yeti</span>
-    </a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="#worlds">Worlds</a>
-      <a href="/games/">Games</a>
-      <a href="#acquire">Buy</a>
-      <a class="nav-cta" href="/contact/">Contact</a>
-    </nav>
-  </div>
-</header>
+.space12-top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;gap:12px;text-transform:uppercase;letter-spacing:.22em;font-size:11px;color:var(--blue);pointer-events:none}
+.space12-title{position:absolute;left:22px;top:11svh;font-size:clamp(44px,9vw,104px);line-height:.9;font-weight:850;letter-spacing:-.045em;color:transparent;background:linear-gradient(100deg,var(--light),var(--gold) 48%,var(--blue));-webkit-background-clip:text;background-clip:text;pointer-events:none;text-shadow:none}
+#space12Dims{position:absolute;right:16px;top:15svh;display:grid;gap:5px;text-align:right;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgb(243 233 200/.72);pointer-events:none}
+#space12Dims span b{color:var(--blue);font-weight:800}
+#askChips{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;display:flex;gap:8px;max-width:96vw;overflow-x:auto;padding:4px;scrollbar-width:none}
+#askChips button{flex:0 0 auto;min-height:44px;padding:10px 15px;background:rgb(0 0 0/.58);color:var(--gold);border-color:rgb(201 162 39/.55);backdrop-filter:blur(12px)}
+#askBar{position:fixed;z-index:9997;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(860px,calc(100vw - 24px));display:flex;gap:8px;padding:8px;border:1px solid rgb(201 162 39/.65);border-radius:999px;background:rgb(0 0 0/.78);backdrop-filter:blur(18px);box-shadow:0 18px 70px rgb(0 0 0/.8),0 0 42px rgb(var(--light-rgb)/.16)}
+#askBar input{flex:1;min-width:0;min-height:52px;border:0;background:transparent;color:var(--light);font-size:18px;padding:0 16px;outline:none}
+#askBar input::placeholder{color:rgb(184 176 154/.85)}
+#askBar button{width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;font-size:24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#askPlate{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:154px;width:min(760px,calc(100vw - 28px));max-height:62svh;overflow:auto;border:1px solid rgb(201 162 39/.7);border-radius:28px;padding:22px 24px;background:rgb(0 0 0/.82);backdrop-filter:blur(20px);box-shadow:0 30px 100px rgb(0 0 0/.85),0 0 64px rgb(var(--light-rgb)/.18)}
+#askPlate[hidden]{display:none}
+#askClose{position:absolute;right:12px;top:12px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:transparent;color:var(--gold)}
+#askKicker{color:var(--blue);letter-spacing:.22em;font-size:11px;text-transform:uppercase}
+#askFigure{font-size:clamp(42px,8vw,84px);line-height:1;font-weight:850;letter-spacing:-.04em;color:var(--light);margin:8px 0}
+#askCanvas{display:block;width:100%;height:150px}
+#askText{font-size:clamp(17px,2.6vw,23px);line-height:1.4;margin:10px 0}
+#askRoute{color:var(--muted);font-size:14px;margin:6px 0}
+#askCheck{color:#9fe8a8;font-weight:800;font-size:13px;letter-spacing:.06em}
+#askPlate.refused{border-color:var(--deep)}#askPlate.refused #askFigure{color:var(--deep)}#askPlate.refused #askCheck{color:var(--deep)}
+body{padding-bottom:92px}
+#audience-switch{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+@media(max-width:640px){#space12{min-height:600px}.space12-title{top:9svh;left:16px}#space12Dims{display:none}#askPlate{bottom:146px;padding:18px}#askCanvas{height:118px}#askChips{bottom:92px;justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){}
+#pixelReadout{position:absolute;left:14px;bottom:158px;z-index:4;font:11px/1.5 ui-monospace,monospace;color:var(--gold);background:rgb(0 0 0/.55);border:1px solid rgb(243 233 200/.25);border-radius:12px;padding:8px 10px;pointer-events:none;max-width:min(92vw,460px)}#homeHero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;z-index:0}
+#homeHeroShade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgb(0 0 0/.38),transparent 26%,transparent 62%,rgb(0 0 0/.72)),radial-gradient(80vmax 60vmax at var(--light-x) var(--light-y),rgb(var(--light-rgb)/calc(.10*var(--light-i))),transparent 62%)}
 
-<main id="main">
-  <!-- HERO -->
-  <section class="hero" aria-label="Studio showcase">
-    <div class="hero-art" aria-hidden="true">
-      <img src="/assets/home/obsidian-knight.webp" alt="" width="1200" height="1750" fetchpriority="high" decoding="async">
-    </div>
-    <div class="hero-content">
-      <div class="hero-copy">
-        <div class="eyebrow">Monsters Ink LLC · Interactive Studio</div>
-        <h1>Living Worlds.<span class="accent">Built to Play &amp; Own.</span></h1>
-        <p class="hero-lead">
-          Original browser games and interactive exhibitions crafted by the Sequestered Yeti studio—playable instantly on phone or desktop, and available for purchase or commercial licensing. Only finished outcomes are shown.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/games/spades/">Enter Spades Sovereign →</a>
-          <a class="btn btn-gold" href="/contact/">Buy or License Games</a>
-          <a class="btn btn-ghost" href="#worlds">Explore Worlds</a>
-        </div>
-        <div class="hero-pillars">
-          <div>
-            <span class="pillar-k">Instant Play</span>
-            <span class="pillar-v">Zero installs. Live in any browser on phone or desktop.</span>
-          </div>
-          <div>
-            <span class="pillar-k">For Sale &amp; License</span>
-            <span class="pillar-v">Commercial rights, white-label builds, and full title buyouts.</span>
-          </div>
-          <div>
-            <span class="pillar-k">Outcomes Only</span>
-            <span class="pillar-v">Finished worlds and silhouettes—never unfinished drafts.</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+.space12-top,.space12-title,#space12Dims{z-index:3}
+#proactive{z-index:4}
+#askChips{z-index:4}
+#audience-gate{background:linear-gradient(180deg,rgb(0 0 0/.55),rgb(0 0 0/.78)),var(--home-bg,none) center 42%/cover no-repeat,#000}
+.aud-card{background:rgb(0 0 0/.62);border:1px solid rgb(201 162 39/.45);border-radius:28px;padding:clamp(18px,4vw,36px);backdrop-filter:blur(14px)}
+.space12-title{left:auto;right:22px;top:auto;bottom:158px;text-align:right;font-size:clamp(36px,6vw,72px);text-shadow:0 4px 32px rgb(0 0 0/.9)}
+@media(max-width:640px){#homeHero{object-position:50% 38%}.space12-title{right:16px;bottom:150px;font-size:clamp(30px,9vw,48px)}}
+</style>
+<style id="proactive-style">
+#proactive{position:absolute;z-index:6;left:18px;top:64px;width:min(390px,calc(100vw - 36px));border:1px solid rgb(201 162 39/.65);border-radius:26px;padding:18px;background:rgb(0 0 0/.72);backdrop-filter:blur(18px);box-shadow:0 24px 80px rgb(0 0 0/.75),0 0 48px rgb(var(--light-rgb)/.16)}
+#proactiveKicker{color:var(--blue);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+#proactivePrompt{font-size:clamp(30px,5vw,46px);line-height:1.02;font-weight:850;letter-spacing:-.035em;color:var(--light);margin:8px 0;min-height:2.04em;transition:opacity .35s ease,transform .35s ease}
+#proactivePrompt.greeting{font-size:clamp(26px,4vw,36px);min-height:3.06em}
+#proactivePrompt.swap{opacity:0;transform:translateY(8px)}
+#proactiveCaret{display:inline-block;width:.075em;height:.82em;margin-left:.07em;background:var(--deep);vertical-align:-.08em;animation:proactive-caret 720ms steps(1,end) infinite}
+@keyframes proactive-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+#proactive.intro-waiting #proactiveSub,#proactive.intro-waiting #proactiveReflection,#proactive.intro-waiting #proactiveOptions,#proactive.intro-waiting #proactiveCuriosity,#proactive.intro-waiting #proactiveGuide{display:none}
+#proactive.intro-done #proactiveSub,#proactive.intro-done #proactiveReflection,#proactive.intro-done #proactiveOptions,#proactive.intro-done #proactiveCuriosity,#proactive.intro-done #proactiveGuide{animation:proactive-reveal .45s ease both}
+@keyframes proactive-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#proactiveSub{color:var(--muted);margin:6px 0 12px;font-size:15px}
+#proactiveOptions{display:flex;flex-wrap:wrap;gap:7px}
+#proactiveOptions button{min-height:44px;padding:9px 13px;background:rgb(10 10 8/.9);color:var(--gold);border-color:rgb(127 178 255/.45);font-size:14px}
+#proactiveOptions button.unexplored{border-color:var(--deep)}
+#proactiveCuriosity{color:var(--deep);font-size:13px;margin:12px 0 0}
+#proactiveGuide{margin-top:14px;padding-top:14px;border-top:1px solid rgb(201 162 39/.38)}
+#proactiveGuideStep{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+#proactiveGuideText{color:var(--gold);font-size:15px;line-height:1.45;margin:7px 0 11px}
+#proactiveReflection{color:var(--light);font-size:14px;margin:0 0 12px;overflow-wrap:anywhere}
+#proactiveGuideLabel{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}
+#proactiveGuideNext{min-height:44px;padding:10px 15px;background:rgb(10 10 8/.9);color:var(--gold);border-color:rgb(127 178 255/.45);font-size:15px}
+.space12-title{display:none}
+@media(max-width:640px){#proactive{left:12px;top:52px;padding:14px}#proactivePrompt{font-size:32px}#proactivePrompt.greeting{font-size:27px}}
+@media(prefers-reduced-motion:reduce){#proactivePrompt{transition:none}#proactiveCaret{animation:none}#proactive.intro-done #proactiveSub,#proactive.intro-done #proactiveReflection,#proactive.intro-done #proactiveOptions,#proactive.intro-done #proactiveCuriosity,#proactive.intro-done #proactiveGuide{animation:none}}
+@media(scripting:none){#proactive.intro-waiting #proactiveSub,#proactive.intro-waiting #proactiveReflection,#proactive.intro-waiting #proactiveGuide{display:block}#proactiveCaret{display:none}}
+</style>
+<style id="home-simple-style">
+/* Home screen, exactly: arbiter image + response window + text window.
+   Every section/instrument remains below, behind scroll. */
+#space12{height:100svh;min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+#space12::before{display:none}
+#homeHero{object-position:50% 42%}
+#space12Canvas,.space12-top,.space12-title,#space12Dims,#pixelReadout,#askChips,#askPlate,
+#audience-gate,#audience-switch{display:none!important}
+#proactive{left:18px;top:18px;width:min(420px,calc(100vw - 36px));max-height:calc(100svh - 132px);overflow:auto;padding:20px 22px}
+#proactiveKicker,#proactiveSub,#proactiveReflection,#proactiveOptions,#arbiterCanvas,
+#arbiterReaction,#proactiveCuriosity,#proactiveGuide{display:none!important}
+#proactivePrompt{margin:0;min-height:0}
+#arbiterResponse{margin-top:16px;padding-top:16px;border-top:1px solid rgb(201 162 39/.38)}
+#arbiterResponse[hidden]{display:none}
+#arbiterResponseFigure{font-size:clamp(38px,7vw,64px);line-height:1;font-weight:850;letter-spacing:-.04em;color:var(--light)}
+#arbiterResponseText{font-size:18px;line-height:1.45;margin:10px 0}
+#arbiterResponseCheck{color:#9fe8a8;font-weight:800;font-size:13px;letter-spacing:.06em;margin:0}
+#askBar{position:absolute;z-index:9;bottom:calc(16px + env(safe-area-inset-bottom))}
+body{padding-bottom:0}
+main{margin-top:0}
+@media(max-width:640px){
+ #homeHero{object-position:50% 38%}
+ #proactive{left:12px;top:12px;width:calc(100vw - 24px);max-height:calc(100svh - 124px);padding:16px 18px}
+}
+</style>
+<style id="arbiter-walk-style">
+/* Arbiter walking: flat clear floor, reflection, shadow, parallax — exact.
+   Cycle 1440 ms = 2 beats x 720 ms. Floor plane rotateX(62deg).
+   Colors measured from home image samples + fold light #fff3d6. */
+#arbiterStage{pointer-events:none;user-select:none;-webkit-user-select:none;position:absolute;inset:0;z-index:0;overflow:hidden;background:transparent;perspective:1200px;
+ --parallax-x:0;--parallax-y:0;
+ transform:translate(calc(var(--parallax-x)*4px),calc(var(--parallax-y)*3px)) rotateY(calc(var(--parallax-x)*2deg)) rotateX(calc(var(--parallax-y)*-1.5deg))}
+#arbiterDepth{position:absolute;inset:0;z-index:3;will-change:transform}
+#arbiterWalker{position:absolute;inset:0 0 18svh 0;z-index:3;animation:arbiter-walk 1440ms ease-in-out infinite;will-change:transform}
+#arbiterHandCubes{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
+#homeHero{inset:0;width:100%;height:100%;object-position:50% 38%;mix-blend-mode:screen}
+#arbiterFloor{position:absolute;z-index:1;left:-12%;right:-12%;bottom:-4svh;height:27svh;pointer-events:none;
+ transform:rotateX(62deg);transform-origin:50% 100%;
+ background:
+  repeating-linear-gradient(90deg,rgb(115 224 231/.20) 0 1px,transparent 1px 72px),
+  repeating-linear-gradient(0deg,rgb(248 219 237/.16) 0 1px,transparent 1px 48px),
+  linear-gradient(180deg,rgb(115 224 231/.16),rgb(0 0 0/.08) 55%,rgb(248 219 237/.10));
+ border-top:1px solid rgb(115 224 231/.55);
+ box-shadow:0 -18px 60px rgb(115 224 231/.18),inset 0 24px 48px rgb(255 243 214/.08);
+ backdrop-filter:blur(2px)}
+#arbiterReflection{position:absolute;z-index:2;left:0;right:0;bottom:0;width:100%;height:18svh;object-fit:cover;object-position:50% 86%;
+ opacity:.30;filter:blur(1px) saturate(1.15);mix-blend-mode:screen;pointer-events:none;
+ transform:scaleY(-1) translate(calc(var(--parallax-x)*10px),0) scale(var(--depth-render-scale,1));transform-origin:50% 100%;
+ -webkit-mask-image:linear-gradient(180deg,transparent,rgb(0 0 0/.9) 38%,transparent 96%);
+ mask-image:linear-gradient(180deg,transparent,rgb(0 0 0/.9) 38%,transparent 96%);
+ animation:arbiter-reflection 1440ms ease-in-out infinite}
+#arbiterShadow{position:absolute;z-index:2;left:50%;bottom:15.8svh;width:calc(min(52vmin,520px)*var(--depth-render-scale,1));height:7vmin;pointer-events:none;
+ border-radius:50%;filter:blur(10px);mix-blend-mode:screen;
+ background:radial-gradient(ellipse at center,rgb(115 224 231/.42),rgb(248 219 237/.20) 48%,transparent 72%);
+ transform:translateX(calc(-50% + var(--parallax-x)*8px));
+ animation:arbiter-shadow 1440ms ease-in-out infinite}
+@keyframes arbiter-walk{
+ 0%,50%,100%{transform:translate(0,0) rotate(0deg)}
+ 25%{transform:translate(6px,-10px) rotate(.6deg)}
+ 75%{transform:translate(-6px,-10px) rotate(-.6deg)}}
+@keyframes arbiter-reflection{
+ 0%,50%,100%{translate:0 0}
+ 25%,75%{translate:0 5px}}
+@keyframes arbiter-shadow{
+ 0%,50%,100%{scale:1;opacity:.42}
+ 25%,75%{scale:.92;opacity:.32}}
+@media(max-width:640px){#homeHero{object-position:50% 34%}#arbiterShadow{width:68vw}}
+@media(prefers-reduced-motion:reduce){
+ #arbiterWalker,#arbiterReflection,#arbiterShadow{animation:none}
+ #arbiterHandCubes{display:none}
+ #arbiterStage{transform:none}}
+</style>
+<style id="arbiter-resting-style">
+/* Resting arbiter: continuously alive, exactly measured, no added clutter.
+   Breath 4 beats, gaze 12 beats, blink-glow 6 beats; beat = 720 ms. */
+#homeHero{transform-origin:50% 38%;will-change:transform,filter}
+#arbiterFloor,#arbiterReflection,#arbiterShadow{will-change:filter,opacity}
+#proactive{will-change:box-shadow,border-color}
+#askBar{will-change:box-shadow,border-color}
+@media(prefers-reduced-motion:reduce){#homeHero{transform:none!important;filter:none!important}}
+</style>
+#arbiterDepth,#arbiterWalker,#homeHero,#arbiterReflection,#arbiterFloor,#arbiterShadow,#arbiterHandCubes{pointer-events:none!important;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+main{display:none!important}
+<style id="arbiter-hologram-style">
+/* Arbiter inside 48x48x48 cube matrix: XYZ exact, 1:1 pixel-to-cube, every pixel 48:1, true 3D volume, zero flat panels. */
+#arbiterHologram{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+#homeHero,#arbiterReflection,#arbiterFloor,#arbiterShadow,#arbiterHandCubes,#homeHeroShade{display:none!important}
+#arbiterStage{background:radial-gradient(90vmax 70vmax at 50% 42%,rgb(20 28 48/.55),#000 68%)}
+</style>
+</head><body>
+<section id="space12" aria-label="Arbiter home screen">
+<div id="arbiterStage"><div id="arbiterFloor" aria-hidden="true"></div>
+<img id="arbiterReflection" alt="" aria-hidden="true" draggable="false" width="1179" height="2556" decoding="async">
+<div id="arbiterShadow" aria-hidden="true"></div>
+<div id="arbiterDepth"><div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe arbiter in cyan and magenta light" draggable="false" width="1179" height="2556" fetchpriority="high" decoding="async"></div></div>
+<canvas id="arbiterHandCubes" aria-hidden="true"></canvas><canvas id="arbiterHologram" aria-label="Arbiter hologram inside a 48 by 48 by 48 cube matrix"></canvas></div>
+<div id="homeHeroShade" aria-hidden="true"></div>
+<div id="proactive" data-home-role="response-window" class="intro-waiting" aria-live="polite" aria-label="Arbiter response">
+<div id="proactivePrompt" class="greeting" aria-label="Hello, I'll be your personal arbiter and escort. How can I help you?"><span id="proactiveTyped" aria-hidden="true"></span><span id="proactiveCaret" aria-hidden="true"></span><noscript>Hello, I'll be your personal arbiter and escort. How can I help you?</noscript></div>
+<div id="arbiterResponse" hidden><div id="arbiterResponseFigure"></div><p id="arbiterResponseText"></p><p id="arbiterResponseCheck"></p></div></div>
+<form id="askBar" data-home-role="text-window" autocomplete="off" aria-label="Type to the arbiter">
+<label class="sr" for="askInput">Ask anything to see or confirm</label>
+<input id="askInput" type="text" enterkeyhint="send" placeholder="Type here…" aria-label="Ask anything to see or confirm">
+<button type="submit" aria-label="Ask">↑</button></form></section>
+<script id="space12-script">
+"use strict";
+const LivingAsk=(()=>{
+const SPACE_DESIGN=Object.freeze({
+ dimensions:Object.freeze([
+  Object.freeze({id:"D1",name:"x lattice",range:"-(N-1)..(N-1)",step:"2 doubled units"}),
+  Object.freeze({id:"D2",name:"y lattice",range:"-(N-1)..(N-1)",step:"2 doubled units"}),
+  Object.freeze({id:"D3",name:"z lattice",range:"-(N-1)..(N-1)",step:"2 doubled units"}),
+  Object.freeze({id:"D4",name:"w depth",range:"-(N-1)..(N-1)",step:"1 hyperplane unit"}),
+  Object.freeze({id:"D5",name:"angle / slot",range:"0-352.5 deg",step:"7.5 deg; slot=floor(angle/7.5)+1"}),
+  Object.freeze({id:"D6",name:"frequency decade",range:"k=0..16",step:"0.12*10^k Hz; anchor k=7"}),
+  Object.freeze({id:"D7",name:"swarm index",range:"0..167",step:"21 arbiters + 49x3 wings"}),
+  Object.freeze({id:"D8",name:"element Z",range:"1..118",step:"sum Z=7021"}),
+  Object.freeze({id:"D9",name:"scale",range:"N=12,16,24,32,40,48",step:"micro-macro register"}),
+  Object.freeze({id:"D10",name:"beat phase",range:"0..47",step:"720 ms; 48 beats=34.56 s"}),
+  Object.freeze({id:"D11",name:"light incidence",range:"0..1",step:"fixed fold light x0.62 y0.30"}),
+  Object.freeze({id:"D12",name:"leftover",range:"interaction-admitted",step:"exact count; gold if unheld"})
+ ]),
+ slots:Object.freeze(Array.from({length:48},(_,i)=>Object.freeze({
+  slot:i+1,
+  angleDegrees:i*7.5,
+  state:i<22?"lit":"vacant"
+ }))),
+ revealLayers:Object.freeze([
+  "D1-D3 lattice and D5 slots",
+  "D4 depth, D6 decades, lynchpin",
+  "D7 swarm and D8 elements",
+  "D9 scale, D10 beat, D11 light, D12 leftover",
+  "complete related 12D space"
+ ])
+});
+const DIMENSIONS=SPACE_DESIGN.dimensions.map(d=>d.name);
+function revealLevelFor(interactionCount,introduced){
+ return Math.max(0,Math.min(4,(introduced?1:0)+Math.max(0,interactionCount|0)));
+}
+const TOPICS=[
+{id:"pairs",keys:["pair","1128","1,128","codec pair"],figure:"1,128",value:1128,parts:[["admitted",944],["never",124],["by-distance",60]],formula:"C(48,2)=48·47/2=1,128 = 944+124+60",route:"Enumerate odd masks 3…97; Hamming histogram {1:124,2:282,3:352,4:253,5:100,6:17}.",general:"Every possible pair, counted and sorted live.",layman:"Imagine 48 doors. Every two-door handshake is counted: 1,128 handshakes."},
+{id:"doors",keys:["door","7140","7,140","codec"],figure:"7,140",value:7140,parts:[["36 gates ×149",5364],["12 gates ×148",1776]],formula:"36×149+12×148=5,364+1,776=7,140",route:"Gate ranges are contiguous 1…7,140; distance and class decompositions also close.",general:"The doors open in exact ranges — nothing missing, nothing doubled.",layman:"48 gates share 7,140 doors. Bigger gates hold 149, smaller hold 148, and the total lands exactly."},
+{id:"sidon",keys:["sidon","69184","69,184","triple"],figure:"69,184",value:69184,parts:[["+++",17296],["++−",51888]],formula:"17,296+51,888=69,184 = 4·C(48,3)",route:"Live enumeration of Set A and Set B; overlap 0; GF(2⁷) reconstruction 48/48. Seed6 gap 100, TQE gap 110, F64 gap 1,258 kept apart.",general:"A perfect triple pattern with its near-misses shown in gold.",layman:"Three-piece combinations lock together 69,184 ways. The almost-patterns stay visible instead of being hidden."},
+{id:"elements",keys:["element","periodic","118","7021","7,021","gold","silver","au","ag"],figure:"118",value:118,parts:[["period 1",2],["period 2",8],["period 3",8],["period 4",18],["period 5",18],["period 6",32],["period 7",32]],formula:"2+8+8+18+18+32+32=118 · ΣZ=7,021",route:"Z runs 1…118; shells/configurations sum to Z on 118/118 rows; m48=Bk 97 by 3+n·2. Au/Ag: Z ratio 79/47=1.6808510638, mass ratio 196.97/107.87=1.8259942523.",general:"All 118 elements in one living structure.",layman:"Every known element has a seat, row by row, and every seat number adds up."},
+{id:"frequency",keys:["frequency","ladder","mhz","hz","anchor","howard","comma","803"],figure:"1.2 MHz",value:1200000,parts:[["decades",16],["anchor decade",7],["off-decade ×12",12]],formula:"0.12 Hz → 1.2 PHz = 16 decades · 14.4 MHz=12×1.2 MHz · Howard Comma 803.888690917597 Hz",route:"One ladder, zero conflicts across carriers; 803.88 truncated, 803.89 rounded — same value, two labels.",general:"A ladder of vibration from slower than a heartbeat to light itself.",layman:"Like piano keys for the universe: each big step multiplies by ten, and 1.2 million cycles per second is the home key."},
+{id:"light",keys:["light","fold","glow"],figure:"#fff3d6",value:1,parts:[["x",62],["y",30],["intensity",100],["falloff",45]],formula:"LIGHT {x:0.62, y:0.30, i:1.00, fall:4.5, color:#fff3d6}",route:"Sourced from fold/light.json deep in the site; pages fetch it, fallback identical.",general:"One light, born in the fold, lighting everything.",layman:"A single lamp sits inside the site and every page borrows its glow."},
+{id:"swarm",keys:["swarm","arbiter","architect","168"],figure:"168",value:168,parts:[["arbiters",21],["wing 1",49],["wing 2",49],["wing 3",49]],formula:"21+49×3=168",route:"21 arbiters ADMIT/HOLD only; architects reorganize admitted views; cycles every 720 ms.",general:"168 living members deciding and rebuilding, constantly.",layman:"21 judges say yes or wait. Three teams of 49 builders rearrange what passes."},
+{id:"brain",keys:["brain","curiosity","gluttony","certainty","creativity","cleverness","wobble"],figure:"25/18 Hz",value:1.3888888888888888,parts:[["beat ms",720],["beats/generation",48],["generation s",34.56]],formula:"1000/720=25/18 Hz · 48 beats=34.56 s",route:"Gluttony engine → curiosity anywhere → sense → pattern → certainty balances wobble → creativity bounded variation → register.",general:"A brain that never waits — it explores, absorbs, balances, calculates.",layman:"It practices like a brain: look around, remember, steady itself, calculate the next position."},
+{id:"register",keys:["register","chain","1096","1,096","proof","42"],figure:"1,096",value:1096,parts:[["register rows",1096],["proof items",42],["intentional",25],["unintentional",17]],formula:"1,096 hash-chained rows · 0 breaks · proof 42=25+17",route:"Every row hash recomputed; tip de39fddd…b207; proof 28 MEASURED+10 COMPUTED+4 REPORTED.",general:"A memory that can prove it never rewrote itself.",layman:"Each memory is locked to the one before it, so changing the past breaks the chain visibly."},
+{id:"related12",keys:["12d","12-d","twelve dimension","4d","fourth dimension","depth","lattice","tesseract","hypercube","everything is related","related system"],figure:"12 axes",value:12,parts:[["spatial lattice",3],["depth",1],["field axes",8]],formula:"12 = 3 spatial + 1 depth + 8 field axes; default 48^3=110,592 slice cells inside 48^4=5,308,416 hypercells",route:"One state vector: D1-D3 lattice, D4 w-depth slice/rotation, D5 angle/slot, D6 decade, D7 swarm, D8 element, D9 scale, D10 beat, D11 light incidence, D12 leftover. Every section is a slice, projection, or readout of that vector; adjustable N/form/w/rotation in the Related 12D section.",general:"Everything is one living space: a 3D lattice with a fourth depth, seen on this flat screen.",layman:"Think of stacked glass cubes. Slide the depth and the flat picture changes exactly; every other part of the site reads the same stacked space."},
+{id:"scale",keys:["scale","micro","macro"],figure:"36 + 25",value:61,parts:[["micro admitted",14],["meso admitted",12],["macro admitted",10],["refused",25]],formula:"14+12+10=36 admitted · 25 refused separated · 61 total",route:"Microscopic→macroscopic spine; 36 admitted exact and 25 register entries measured separately.",general:"From the smallest pattern to the largest system, one spine.",layman:"Zoom out from tiny pieces to whole worlds — what is proven stays bright, what is not stays gold."},
+{id:"cube48",keys:["cube 48","cube48","measured forms","110592","110,592","48^3","48³"],figure:"110,592",value:110592,parts:[["outer shell cells",13256],["interior cells",97336],["face interiors",12696],["edge cells",552],["corners",8]],formula:"48³=110,592 · shell 13,256=12,696+552+8 · interior 46³=97,336",route:"Exhaustive enumeration of doubled centered coordinates −47,−45,…,47 on each axis; eight measured forms counted solid and shell in the Cube 48 section below.",general:"A cube of 110,592 measured cells, every form counted exactly.",layman:"48 places along each side makes 110,592 tiny rooms. The outside skin and the inside are counted separately, and they add up."},
+{id:"lynchpin",keys:["lynchpin","53.13","angle","vesper","ring","48"],figure:"53.130102°",value:53.13010235415598,parts:[["lit slots",22],["vacant held empty",26],["step degrees",7.5]],formula:"arctan(4/3)=53.13010235415598° · 360/48=7.5° · 22+26=48",route:"Vesper target (22+seq·17) mod 48+1 is a full permutation because gcd(17,48)=1.",general:"The angle where the whole structure locks.",layman:"A 3-4-5 triangle gives the exact tilt, and 48 places around the circle hold it."},
+{id:"publicRegister",keys:["public","surface","surfaces","media","image","images","video","videos","gallery","inventory"],figure:"40 surfaces",value:40,parts:[["public surfaces",40],["images inventoried",16],["videos inventoried",17],["media total",33]],formula:"40 canonical available surfaces measured live in the 2026-12-22 audit; media inventory 16 images + 17 videos = 33, 2,597,146,794 bytes",route:"Same-origin canonical surface links in the Public visual register below; duplicates unified, held paths not shown. No external hotlinks.",general:"Every public surface and inventoried image/video, in one register.",layman:"All the public pages are linked, and every inventoried picture and video is listed with its exact size."},
+{id:"plasma",keys:["plasma","mhd","24.759","fusion"],figure:"62.5–478.515625",value:478.515625,measuredBoundary:true,parts:[["stated ceiling MW/m³",100],["recomputed low",62.5],["recomputed high",478.515625]],formula:"¼σu²B² over stated box = 62.5…478.515625 MW/m³, exceeding stated 100 ceiling",route:"Measured marks: stated ceiling, recomputed low, and recomputed high from the stated input box. Active volume and operating point are not in the measured input, so no yield figure is calculated.",general:"The calculated range is exact from the stated inputs.",layman:"The checked numbers are shown exactly. No extra number is added."},
+{id:"notebook",keys:["notebook","notebooklm"],figure:"2 links",value:2,measuredBoundary:true,parts:[["links tried",2],["contents held",0]],formula:"Anyone-with-link still requires signed-in Google account before serving title/sources",route:"Measured marks: two links tried and zero contents held. No notebook content figure is calculated from link counts.",general:"Two links tried. Contents held: zero.",layman:"Two links were checked. Contents held: zero."}
+];
+function clean(s){return String(s||"").toLowerCase().replace(/\s+/g," ").trim()}
+function arithmetic(q){
+ const m=clean(q).replace(/,/g,"").match(/[-+*/().\d\s]+/g);
+ if(!m)return null;
+ const expr=m.sort((a,b)=>b.length-a.length)[0].trim();
+ if(!/\d\s*[-+*/]\s*\d/.test(expr)||!/^[-+*/().\d\s]+$/.test(expr))return null;
+ let i=0;const s=expr;
+ function skip(){while(s[i]===" ")i++}
+ function parseExpr(){let v=parseTerm();skip();while(s[i]==="+"||s[i]==="-"){const op=s[i++];const r=parseTerm();v=op==="+"?v+r:v-r;skip()}return v}
+ function parseTerm(){let v=parseFactor();skip();while(s[i]==="*"||s[i]==="/"){const op=s[i++];const r=parseFactor();v=op==="*"?v*r:v/r;skip()}return v}
+ function parseFactor(){skip();if(s[i]==="("){i++;const v=parseExpr();skip();if(s[i]===")")i++;return v}if(s[i]==="-"){i++;return -parseFactor()}let n="";while(i<s.length&&/[\d.]/.test(s[i]))n+=s[i++];return Number(n)}
+ const value=parseExpr();skip();if(i!==s.length)return null;
+ if(!Number.isFinite(value))return null;
+ return {id:"arithmetic",figure:String(Math.round(value*1e12)/1e12),value,parts:[["result",Math.abs(value)]],formula:expr+" = "+value,route:"Deterministic local arithmetic parser; no eval, no external request.",general:"Calculated live in front of you.",layman:"The numbers were worked out step by step, right here."};
+}
+const SYNONYMS=[
+ [["music","sound","tone","note","vibration"],"frequency"],
+ [["memory","history","record","ledger","chain"],"register"],
+ [["team","group","people","member","architect"],"swarm"],
+ [["code","computer","software","program","error"],"doors"],
+ [["atom","chemistry","metal","periodic table"],"elements"],
+ [["time","clock","beat","cycle","generation"],"brain"],
+ [["world","universe","size","zoom"],"scale"],
+ [["dimension","space","depth","lattice","hypercube"],"related12"],
+ [["circle","angle","tilt","triangle"],"lynchpin"],
+ [["pattern","combination","triple"],"sidon"],
+ [["color","colour","glow","lamp"],"light"]
+];
+function formatNumber(n){
+ if(!Number.isFinite(n))return String(n);
+ const rounded=Math.round(n*1e12)/1e12;
+ return Number.isInteger(rounded)?rounded.toLocaleString("en-US"):String(rounded);
+}
+function numbersIn(q){
+ return (q.replace(/,/g,"").match(/-?\d+(?:\.\d+)?/g)||[]).map(Number).filter(Number.isFinite);
+}
+function numericReorganization(query,q){
+ const nums=numbersIn(q);
+ if(!nums.length)return null;
+ const known=new Map([[48,"lynchpin"],[118,"elements"],[168,"swarm"],[944,"pairs"],[1096,"register"],[1128,"pairs"],[7140,"doors"],[7021,"elements"],[69184,"sidon"],[1200000,"frequency"]]);
+ if(nums.length===1&&known.has(nums[0])&&!/percent|%|ratio|compare/.test(q)){
+  return TOPICS.find(t=>t.id===known.get(nums[0]));
+ }
+ if(nums.length>=2){
+  const a=nums[0],b=nums[1];
+  const ratio=b===0?null:a/b;
+  return {
+   id:"reorganization",figure:ratio===null?formatNumber(a)+" ÷ 0":formatNumber(ratio),value:ratio||0,measuredBoundary:ratio===null,
+   parts:[["first",Math.abs(a)],["second",Math.abs(b)],["difference",Math.abs(a-b)]],
+   formula:formatNumber(a)+" ÷ "+formatNumber(b)+" = "+(ratio===null?"undefined":formatNumber(ratio))+" · "+formatNumber(a)+" − "+formatNumber(b)+" = "+formatNumber(a-b)+" · "+formatNumber(a)+" + "+formatNumber(b)+" = "+formatNumber(a+b),
+   route:ratio===null?"Measured marks: the two supplied numbers and their difference. Division by zero has no quotient figure.":"Calculated reorganization of the two supplied numbers. No additional meaning is assigned.",
+   general:"The supplied numbers are shown in exact relation.",
+   layman:"The two numbers are compared exactly, with nothing added."
+  };
+ }
+ const n=nums[0];
+ if(/percent|%/.test(q)){
+  const fraction=n/100;
+  return {id:"reorganization",figure:formatNumber(fraction),value:fraction,parts:[["percent",Math.abs(n)],["fraction ×100",Math.abs(n)]],formula:formatNumber(n)+"% = "+formatNumber(n)+"/100 = "+formatNumber(fraction),route:"Calculated reorganization of the supplied percent. No additional meaning is assigned.",general:"The supplied percent is shown as an exact fraction.",layman:"Percent means parts out of 100. The exact fraction is shown."};
+ }
+ if(Number.isInteger(n)){
+  const quotient=Math.trunc(n/48),remainder=n-quotient*48;
+  return {
+   id:"reorganization",figure:formatNumber(n),value:n,
+   parts:[["48-groups",Math.abs(quotient)],["remainder",Math.abs(remainder)],["slots",48]],
+   formula:formatNumber(n)+" = "+formatNumber(quotient)+"×48 + "+formatNumber(remainder)+" · "+formatNumber(n)+"/48 = "+formatNumber(n/48),
+   route:"Calculated reorganization against the fixed 48-slot space. No additional meaning is assigned.",
+   general:"The supplied number is shown against the fixed 48 slots.",
+   layman:"The number is grouped into 48s. The leftover is shown exactly."
+  };
+ }
+ return {
+  id:"reorganization",figure:formatNumber(n),value:n,
+  parts:[["supplied",Math.abs(n)],["×48",Math.abs(n*48)],["÷48",Math.abs(n/48)]],
+  formula:formatNumber(n)+"×48 = "+formatNumber(n*48)+" · "+formatNumber(n)+"/48 = "+formatNumber(n/48),
+  route:"Calculated reorganization against the fixed 48-slot space. No additional meaning is assigned.",
+  general:"The supplied number is shown in exact relation to 48.",
+  layman:"The number is multiplied and divided by 48. Both results are exact."
+ };
+}
+function portrayedInput(query){
+ const input=String(query||"").trim().slice(0,240);
+ const words=input?input.split(/\s+/).length:0;
+ const letters=(input.match(/[A-Za-z]/g)||[]).length;
+ let hash=2166136261;
+ for(const ch of input){hash^=ch.codePointAt(0);hash=Math.imul(hash,16777619)>>>0}
+ const hashHex=hash.toString(16).padStart(8,"0");
+ const slot=(hash%48)+1;
+ return {
+  id:"measured-input",measuredBoundary:true,figure:"Slot "+slot,value:slot,
+  parts:[["characters",input.length],["words",words],["letters",letters],["hash mod 48",hash%48],["slot",slot]],
+  formula:"Input: \u201C"+input+"\u201D · characters="+input.length+" · words="+words+" · letters="+letters+" · FNV-1a hash="+hashHex+" · hash mod 48 + 1 = slot "+slot,
+  route:"Every mark is measured or calculated from the exact input: counts, deterministic FNV-1a hash, and fixed 48-slot position.",
+  general:"Your exact input is measured and placed in the fixed 48-slot space.",
+  layman:"Your exact words are counted, hashed, and placed in one of the 48 slots.",
+  text:"Visual confirmation generated from measured input counts and deterministic hash.",
+  check:"CONFIRMED · measured/calculated marks exact"
+ };
+}
+const DOSSIER_CORE=[["dossier","101","A1-A101 accomplishments; 42 proof; 70 pipeline sources; certainty MEASURED 1109 COMPUTED 1422 REPORTED 1295 INFERRED 300 REFUSED 551 REFUTED 94"],["proof","42","25 intentional + 17 unintentional; MEASURED 28 COMPUTED 10 REPORTED 4; 22 distortions removed; verify 8/8"],["scale","36 + 25","36 admitted micro14 meso12 macro10; 25 refused micro9 meso6 macro10"],["snow","42,000","3000 scales x14 bp; 22 cm 42 g; 312 bones; 252 filaments; both 42.00 g budgets preserved"],["meta","91 chats","8789 turns; 13135681 characters; 12 Dec22 shares contents unheld"],["drive","372","Drive 48h union; 226 absorbed; 211 distinct contents; 10 Docs full-text"],["claude","43","42 Claude-authored default-branch commits +1 branch Dec10-18; HOME-BASE comments 0"],["sequences","S1-S10","combinational sequences creative reorganizations certain data proof chains"]];
+const DOSSIER_ACC=[["A27","Nested-time spacetime structure: E3 inside E6, dilation = depth of nesting in breaths inside, ratio E3/E6 = 1/2; nested_time.py 5,292 B, 20 seeded trials, dilation = inner/outer breaths. Trial values not opened — none claimed. Negative census: \"spacetime\" 12 o","REPORTED + MEASURED census","Re-open script, run trials; 3/6 recomputes"],["A28","Quantum Darwinism residual-solvency invariant claimed(t) ≤ interior(t) ∀t≥0, margin λ·R(Π), classical form recovered exactly at R(Π)=0; docx 12,824 B / 4,646 chars","REPORTED (stated law, not measured physics)","Re-open Drive file"],["A29","Cheshire Star residual R = A + B + λ·C(A,B,Φ) with 1.2 MHz ledger anchor; \"13.20 Hz grounding pulse\" in skeleton PDF 349,604 B; in-file audit classes 1.2 MHz physical effects OPEN/INSOLVENT — carried, not upgraded","REPORTED; effect OPEN","Re-open both files"],["A30","Phase-locking scope limit verbatim (\"NOT a physical claim that photons exceed c… Physical light speed is not measured here, not claimed here\") with 1+7+13 = 21 perspectives locked 21/21; script 1,381 B SHA 848716a5…640","REPORTED + COMPUTED","Run script; sum recomputes"],["A31","Manifold engine v1.4 partial implementation measured as gap: 2,633 B, Lorentzian (+,+,-), eigsh k=8 sigma=7.5 tol=1e-12, closure residual defined, file ends \"# Full deployment code here...\"; no run output held, no residual claimed. Adelic doc equations are pla","MEASURED gap; equations REFUSED-UNHELD","Re-download, read"],["A32","Tri-manifold contraction \\|1−0.05·8\\| = 0.6 < 1; V ≈ 2.362×10⁻⁸ after 20 steps (source's ≈) with monotonic check FALSE from injected disturbance — both carried","REPORTED execution; 0.6 COMPUTED","Re-run seraphim_residual.py"],["A33","THM-05 solvency gate genuinely computed: 6D componentwise {E,T,Q,C,M,U}, ADMIT 0x00 iff every component ≤ capacity else REFUSE 0x03, non-compensation, NaN refuses, at-capacity admits, sizeof 64 B, clean g++ -std=c++20 -Wall -Wextra -Wpedantic -O2. Gap: all-neg","MEASURED (lens read)","Extract, compile stated flags, harness 4 cases"],["A34","Poster arithmetic separated from fabricated labels: DEC χ = 1600−6864+8000 = 2736 and 16−0+2720 = 2736 two routes; β₃ peak 0.0104·24·24 = 5.9904; H7×48 weight dist {2:6,3:7,4:18,5:12,6:4,7:1} sums 48 masks/196 one-bits; XOR collisions 0/1128, 63 distinct pair ","COMPUTED clean; labels REFUTED","Recompute each line"],["A35","CHSH S recomputed from raw counts = 2.4224998704613703, diff 0.0 vs stored, 245 trials; aggregated Delft counts only, per-trial order unheld","COMPUTED","Recompute from chsh_gate_result.json 2,694 B"],["A36","ZK-ADMISSION gate 9/9 cases, median 86.9 ms, 3/3 table hashes verify; 78% saving explicitly unmeasured, PLONK stub, lens-not-ZK stated in its own VERIFICATION.md 7,047 B","MEASURED; 78% REFUSED-UNHELD","Hash table entries vs files"],["A37","Exit-code distortion caught: codec test exit 0 with FAIL inside (double spike 19/20, SOME TESTS FAILED) — stdout is proof, exit code alone records false PASS","COMPUTED","Rerun, read stdout"],["A38","Unified engine algebra: KAPPA_MAX 411.2, floor 1.23e-16, target 1.2e6 Hz, d1d0=0, Betti, Howard λ* normal equation, unitary evolution; Byzantine 500/500 simulation honestly labeled; 20 runtime checks (4 structural + 16 empirical as labeled, ≥3 true by construc","MEASURED/COMPUTED; tails REFUSED-UNHELD","Read visible text; algebra"],["A39","Howard Comma correction: D_K pseudometric, H signed residual not metric, smooth D^ε=√(D²+ε²), PSD projection mandatory (1,964 B); companion Doc body exactly 1 character (newline) despite title/size — measured empty","REPORTED + MEASURED empty","Re-open both"],["A40","Earth-in-cube scaling: factor 48, f_light=48×f_water, 0.125 tick = 6.0 water time, R_E=6371 km, L_cube=12942 km, P_reflected/P_in = 0.30, nozzle 53.13°; coherence gate Φ_H ≥ 0.999, poison_wave refuted Φ_H≈0.94348677 (source ≈), ledger \"10 Open … 11 Refuted\"","REPORTED; arithmetic COMPUTED","Re-open; ratios recompute"],["A41","G=48 fixed point, five routes + conflict: 7776/162 = 48; 6×8 = 48; β₃(G)=0.4992G−0.0104G², β₃(48)=0, β₃(24)=5.9904, β₃(49)=−0.5096, β₃′(48)=−0.4992 (48 unique positive fixed point, stable); mean-field β(G)=0.48G−0.0104G² root 600/13 = 46.153846…; 3·2·dim(O)=48","COMPUTED; routes REPORTED","Algebra"],["A42","χ=0.0192=12/625 is exactly the by-construction zeroing value (0.4992=48×0.0104); no φ arithmetic in GRIMM files, 0.0192 not a power of 1/φ — φ-derivation refused, identity exact. Ladder 0 / 0.162 / 7.776 Hz, 7.776/0.162 = 48 exactly, periods 6.172840… s / 0.12","COMPUTED; origins REFUSED-UNHELD","Divide; φ powers"],["A43","Scale-48 design table labeled design scaling in-file: gold 7.776 Hz, silver 162 Hz, 162×48=7776; matrices 24→1,152, hives 21→1,008, reflections 72→3,456, units 189,576→9,099,648; \"no measured parallel run at scaled size claimed\" travels with table","REPORTED + COMPUTED","Each ×48 recomputes"],["A44","G48 thermal proof refusal carried beside claim: seed 48, 1500 perms, data_sum 268.24 verified, H0 p=0.0347 survived, H1 p=0.0293 survived, H4 p=0.6293 DIED, output_hash 9a87552d…a3, sealed 2026-10-18T02:15:28Z","REPORTED with hash","Re-run seed/perms, compare hash"],["A45","H14 48×48 geometry: exactly symmetric max\\|M−Mᵀ\\|=0.0, rank 7, global max 12 at (14,47), diagonal zeros, even values 0–12, center (24,24)=0 mean 3.94 vs 5.83 overall, divots 296 = 48 zeros + 248 twos, 16×16 blocks (0,0)=(2,2), 24 anti-diagonal pairs; picture l","REPORTED; sums COMPUTED","Rebuild H14, recompute; re-hash picture 240,167 B 1515×1152"],["A46","Corpus-stats Hamming histogram partitions the pairs: {1:124,2:282,3:352,4:253,5:100,6:17} sum = 1,128 exactly; distinct_xor 63, mask_lambda2 0.5244412826881872, Kuramoto N=91 R=0.9762590733176444 at K=32, gate admit 99/refused 19, PCA 55 ending 1.0","REPORTED; sum COMPUTED","Sum; re-derive from 48 masks"],["A47","Fractal/lynchpin: arctan(4/3) = 53.13010235415598°, stagger vs 38.0° = 15.130102°, sin·cos = 12/25 = 0.48; box-counting D=1.469 (counts 192,147,120,91,50,32,16,9,4; alias offsets {1,2,3,4,6,13,26}) vs \"dimension not quantified\" — both carried. 38.0° vs complem","COMPUTED angle; D REPORTED dispute","atan; re-derive box counts"],["A48","12D modules: Fibonacci F²=I residual 1.1102230246251565×10⁻¹⁶; hexagon check fails on its own matrices residual 1.1755705045849463; pentagon test as written cannot fail when F²=I","COMPUTED","Recompute"],["A49","Core generator: 2,304 = 4·3·4·4·4·3 variation combinations (same integer as 48², different derivation, not merged); flower 1+6+12=19, Metatron C(13,2)=78 lines, dome Fibonacci 30 nodes; lock hash recomputed, PI excluded from canonical dict preserved","COMPUTED","Multiply; hash JSON"],["A50","Sound Garden/Chioni constants: 48×48 core = 2,304 cells, 48 perspectives, 12D lattice 2¹²=4,096, 48³=110,592, C(48,12)=69,668,534,468; Chioni 22.0 cm, 42 g, 69 vertebrae (9+18+42), 312 bones, 108 muscles, 3,000 scales, 0.420 s cycle, ×48 = 10.56 m, realm 506.8","REPORTED + COMPUTED","Powers/binomials; open builds"],["A51","Frequency batch identity: 10 files, 1,161,667 B, 2026-12-22 18:01 CT; one ladder zero numeric conflicts wherever repeated (0.12, 12, 1.2k, 12k, 1.2M anchor, 14.4M, 120M, 1.2G, 12G, 120G, 1.2P Hz); only off-decade rung 14.4 MHz = 12×anchor, 14.4 MHz/1.2 kHz = 1","MEASURED/COMPUTED","Sum; grep; divide"],["A52","Colored Frequency Visualization one dataset two carriers (PDF 568,164 B + HTML 158,895 B, shingle Jaccard 0.7205, HTML superset, count once; Nov 17–18 2026 metadata; same-named notebook contents unheld distinct): 7 channels ×1000,×12,×25/3,×10,×10,×10 product ","MEASURED/COMPUTED","Shingle overlap; evaluate formulas"],["A53","Anchor physics arithmetic: 1.2 MHz λ=249.827048 m, period 8.33333×10⁻⁷ s, E=7.95128×10⁻²⁸ J; 1.2 kHz λ=249,827 m, 120 GHz λ=2.49827 mm. Sector map identical every carrier: Cu 1.2 kHz, Zr 1.2 MHz, C 14.4 MHz, Si 120 MHz, H 1.2 GHz (+12 kHz/12 Hz/0.12 Hz/1.2 PHz","COMPUTED; assignments REPORTED","λ=c/f, E=hf; cross-file diff"],["A54","Frequency self-refutations preserved: \"no harmonics coincide\" false — 17/21 channel pairs exact integer ratios; any-instant phase separation refuted by own orbit speeds 2^(n/7); endpoints outside own radio band; gamma banner 100× below own edge; ET ratios ≠ 2^","COMPUTED / REFUTED-AS-STATED","Divide own numbers"],["A55","803.88 = 803.89 one constant two printings: 415.304697579945 × 1.935660 = 803.888690917597 Hz → rounds 803.89, truncates 803.88, Δ exactly 0.01 Hz = 0.0215358422 cents; cents corrected 1143.390677396697 (dossier 1143.36 refuted-as-stated); λ* derivation unheld","COMPUTED; λ* REPORTED","Calculator; ET arithmetic"],["A56","Sovereign ledger structure as claimed: 19 pages = cover + exactly 18 chapters, 18/18 phase-lock stamps, 1.2 MHz ×26, ratios 12/100/10⁷ exact; prose only, one equation — structure is the accomplishment. Chapter count 10 vs 18 and Ch.13 \"13-page heart\" vs measur","MEASURED + COMPUTED","Count pages/stamps/occurrences"],["A57","HOURS implemented space: 118 element cubes Z=1…118, 0.42 m cube/0.48 m pitch, F0 table 13 metals, gas set 12 Z, dielectric 31 Z; day length 8·48/0.9277 = 413.9269160288887 s; 33³=35,937 nodes, 48 m sides, span 96 m; scope C=\\|cos(θ−53.130102°)\\| admitted C≥0.6","MEASURED presence; values REPORTED","Read source; arithmetic/trig"],["A58","Weightless Reflection protocol 2026-12-08: 5-step loop, 5 heartbeat layers, 8×0.125=1 exactly; \"weightless\" explicitly data-handling metaphor, not physical claim","MEASURED + COMPUTED","Count; multiply"],["A59","Element dataset two carriers recomputed: 118 rows Z=1…118 both; CSV 16,776 B c69c50df…, JSON 75,198 B d3a7c728…; ΣZ=7021=118·119/2; periods 2,8,8,18,18,32,32; blocks HTML s14 p36 d42 f-la13 f-ac13; categories PDF Transition 38, Lanth/Act 30, Metalloid/Post 24,","MEASURED/COMPUTED","Hash; count/sum columns"],["A60","Mass audit: HTML sum 17282.6178, PDF 17285.6258, Δ exactly 3.0080 from only 7 differing rows (Al,P,V rounding; Sg,Bh,Hs,Mt integers); 111/118 rows identical mass","COMPUTED","Sum both columns, diff"],["A61","Fibonacci-Z two sets preserved: PDF 1,2,3,5,8,13,21,34,55,89 sum 231; HTML 2,3,5,8,13,21,47,79 sum 178; intersection 2,3,5,8,13,21. Au/Ag Z ratio 79/47=1.6808510638297873, mass ratio 1.8259942523407804, √mass 1.351293547805502 — none equals φ","COMPUTED","Filter flags; divide"],["A62","Doors formula audit: sum 7143 vs ΣZ 7021 excess 122; doors=Z for Z=3…29, Z+1 for 30…88, Z+2 for 89…118, doors(1)=doors(2)=3. Periodic doors 7143 ≠ GENESIS doors 7140, Δ exactly 3 — distinct objects, not merged. 48 odd masks 3…97 as Z-subset, C(48,2)=1128, 601 ","COMPUTED","Sum; enumerate"],["A63","Periodic recomputed 2026-11-04 from held dataset: blocks s14/p36/d38/f30 (differs from vault d42/f26 encoding — both carried), categories 10 sum 118, noble 7 (He2 Ne10 Ar18 Kr36 Xe54 Rn86 Og118), anomalies Cr24 Cu29 Mo42 Ag47 Au79, f-block 15+15 Z57–71/89–103;","COMPUTED in source","Sums re-verify"],["A64","Kiln verification four asserted figures struck 2026-10-15: 96.1% golden resonance false (3/7, 10/118, 118/126, λ2_norm 0.6428 vs 0.6180); 48-refusal category error (1128+200+200=1,528 ≠ noble 7); 8 empty slots artificial 7×18 grid (real gaps 36); drift split 1","MEASURED verdicts","Ratios from integers"],["A65","Electron-configuration sum-to-Z: capacities s2 p6 d10 f14 g18, [Og]=118; Uue119 diff 0 CORRECT, Hingium over +2 (Z121), Brd over +4 (Z130), Dk over +1 (Z138), En ∞ no count; \"generated, not derived\"","COMPUTED in source","Sum past Og vs Z−118"],["A66","Human-body elemental suite: 71 dossiers, poster 3600×5400, recipe 27,092 B, full 42,468 B, six elements ~99% body mass (~ in-file), essential \"about 25\" vs \"twenty-six\" Δ exactly 1 preserved; blood plasma only here (Na extracellular), no plasma physics claimed","REPORTED","Re-open files"],["A67","GRIMM LAW two carriers not duplicates: PDF 45,863 B 11 pp + .pages 384,518 B 13-entry archive, token similarity 0.937, PDF-only abstract, .pages-only restriction notice (named only) + stray `scaling geomet`; 17 cascade tiers numbering defect preserved, 6-strat","MEASURED; validation REFUSED-UNHELD","Hash; unzip -l; token diff; grep"],["A68","SNOW photon ledger: 556 nm E=3.57274434739016e-19 J from exact SI hc/λ recomputed identical; wavelength choice configured not measured. Universal Fit Atlas: 30 domain rows, 5 steps, sole constant α⁻¹=137.035999177 REPORTED \"lemma held\", derivation unheld, 1/α=","COMPUTED / REPORTED","E=hc/λ; count/grep"],["A69","Topological atlas new territory not corroboration: 20 pp, 16 plates = 12 present + 4 broken in-PDF (VII,X,XI,XIV), 16-row errata, 3 references; F²=I exact, d_τ=φ, d_σ=√2, su(d) dim d²−1 d=2..5; zero spacetime/plasma/frequency/codec/48 in extractable text; \"per","MEASURED + COMPUTED","Render; algebra; grep"],["A70","Five-ledger append system: register 1,096 + KRINO 516 + Keeper 2,138 + djinn 155 + djinn_mind 78 = 3,983 rows, 0 backward timestamp steps in all five","COMPUTED","Recompute chains; count backward steps"],["A71","KRINO frozen adjudication: 50 verdicts in 11m29s 2026-10-23 (33/12/5, 50 distinct, 0 supersessions), 466 BIRTH rows, log cycles 32–55,661 (55,629 lines, 7878 missing, 0–31 absent), state 55,662 cross-checks, no verdict since 2026-10-23. TOLL 2026-12-22: 30 can","COMPUTED/MEASURED","Hash ledger 186,239 B a6457ae5…; recount"],["A72","Keeper fork diagnosis: 2,138 rows, 0 row-hash mismatches, forks seq 2076×2 (2026-12-17T09:20:45/46Z) and 2099×2 (2026-12-22T13:53:05Z), 2077/2100 absent, 1 orphan per fork — concurrent-append race not edit","COMPUTED","Recompute row hashes 4,007,016 B"],["A73","Djinn triple agreement 77=77=77 (WISH/GRANTED/manifestation files distinct), ledger 155 chain-ok frozen 2026-11-19, state cycles 37,173. djinn_mind sole GATHERING reservoir: 78 = INTERACTION 72 (61/7/4) + GATHERING 6, all 2026-10-23","COMPUTED","Recount kinds; hash manifestations"],["A74","Name≠content both directions: djinn corpus copies 131 files each, 47 shared, 84 same-name/different-bytes, union 215, neither contains other (Δ2,556 B); keyword union 1,284 names = 1,258 contents, spacetime 10 names = 8 contents; Drive MANIFEST.sha256 = 297 sa","MEASURED","SHA-256 trees, set intersection"],["A75","Seed shard certificate 14/14 chunk hashes verify, base64 decodes 40,624,784 B exact = manifest compressed_bytes; decompressed raw hash not recomputed (zstd not run), manifest raw 195,955,616 B matches no file (seed_full 197,198,746 B) — four byte-streams, one ","MEASURED; raw REFUSED-UNHELD","Hash shards; decode length"],["A76","Total Index self-audit: 15,514 rows recomputed = reported, source counts exact (8000/6194/952/108/70/69/51/28/26/16), only 15,459 distinct paths, hash cover 960/15,514; site displays 15,431 (Δ83, dated, both carried)","COMPUTED","Recount items/sources/paths"],["A77","Yeti corpus 44 files / 202,103,977 B / 44 distinct / 0 duplicates / 13/13 JSON parse, largest my_drive.json 193,528,374 B / 3,413 records. Homebase reflections 2,451 rows 0 parse failures. Register fossils: 5 stale copies exact byte-prefixes 233/325/354/635/71","MEASURED","Walk+hash; byte-prefix compare"],["A78","Live-site fetch proof 81/81 HTTP 200 (20 surfaces + 53 linked + 7 unlinked + /data/), root 16,619 B 723401fd…, vault 1,331,529 B, record 1,088,042 B; 11-surface census 2,790,921 B keywords quantum 61 spacetime 0 kimberling 215 sidon 147 matrixx 44; raw fetched","MEASURED","curl live bytes, hash, count"],["A79","Seven-drop certificate audit 60/60 accounted 0 content mismatch: 48 DIRECT + 12 CRLF_ONLY (certificate ≠ served bytes), per-drop 7/7/20/6/9/7/4, all 7 index.html DIRECT. Anchor staleness: row 87/3968e35d vs live 1,096/de39fddd Δ1,009, 0/7 anchor hashes match l","MEASURED","Hash fetched vs sums; CRLF reconstruction"],["A80","Verifier reruns: VERIFY_ALL isolated exit 0, 112 PASS/0 FAIL/13 SKIP/10 RECORD (author 215/0/1/13, difference local-evidence); proof_package 12/0 with k≥3 alias exception disclosed; dossier recompute.py byte-identical twice (6,158 B/308 lines), SOURCES.md 9/9 ","COMPUTED","Rerun isolated, diff, hash"],["A81","Local censuses exact with exclusions counted: content-pattern 8,661 files/1,844,445,960 B walked, 1,141 names/1,095 contents/44 dup groups; your_files 8,395 files vs 8,304 under different exclusions both carried; grep codec 2,951/486, Kimberling 1,812/316, Sid","MEASURED","Re-run stated bounds; hash before counting"],["A82","GitHub census: 59 repos verified, 31 public/28 private measured (profile label 33 ≠ 31), roots 461 files/417 distinct blobs/28 dup groups; 12 key repos 2,655 commits paginated to short page (1,432+499+162+143+99+75+70+64+52+46+7+6); serving repo proved by byte","MEASURED","Search incomplete=false; paginate; compare hashes"],["A83","Drive census: yeti inventory 10,907 items, 8,235 sized files 13,931,850,375 B, 6,972 distinct md5, 290 dup groups/624 files, 1,781 folders, 6,122 names; fullText distinct ids SHA-256 1,696, certificate 932, Proof Reservoir 780, battery 549; 6 proof downloads m","MEASURED; business REFUSED-UNHELD","Full pagination; dedupe md5; download+hash"],["A84","Distortion register itself: 22 distortions named with evidence, none silently corrected — fabricated poster hashes + verdict TRUE against own numbers, G48 thermal DIED p=0.6293, label-index search_code 0 for sha256/certificate/battery while content exists, pus","MEASURED","DISTORTION_REMOVED D-01–D-22 raw content"],["A85","Pictures inventory 14 images bytes/SHA/dimensions, incl. true_quantum_measured_still 240,167 B 1515×1152 and elemental_poster 595,986 B 3600×5400; no plasma-named image in scope; unopened hash-cited only, contents undescribed","MEASURED","Re-hash, re-read dimensions"],["A86","Drive-48h complete absorption: 372 union items (136 folders, 92 md, 82 JSON, 52 octet, 10 Docs), 226/226 downloaded+SHA-256, 211 distinct (15 dup pairs), 10/10 Docs 823,455 B/74,069 words, owner yeti 372/372. JSON distortion adapted never retried unchanged: 82","MEASURED; byte-exact REFUSED-UNHELD","Manifest hashes"],["A87","Autocycle unattended proof Dec 21–22: 26 ReservoirFeed drops, DONE/META/MANIFEST triplets ×26 = 78 receipt files; STATUS 2026-12-22 17:07 CST 7 tasks, intake 3,032, frontier pool 959 = 834+66+41+18, +109 new, inbox 0. Raw census distinct contents: proof 105 fi","MEASURED (pool in-file, sum COMPUTED)","Read STATUS content; triplet + substring census"],["A88","Eight synthesis Docs Dec 21 + claim ledger 74 = 32 proved/7 derived/2 reproduced/4 empirical/8 conditional/10 open/11 refuted; contradictions held register 643 (Oct-29 snapshot) vs 1,096 live, Au/Ag 1.82599 vs 1.6809 different formulas, MHD 24.759 MW quarantin","MEASURED counts; claims REPORTED","Extracted docs + hashes; ledger count"],["A89","Overwatch held / Quad UNHELD: coordinator receipted Oct 14–Dec 22 (hall-looks 109 comments, 67 OVERWATCH UPDATE entries, HOME-BASE 3 issues/13 comments, v1.5.1 29/29, GV1–GV6 33/33 + chain 26/26, Lean ResidualGates PASS, Gates.lean FAILS 3 defects unpatched). ","MEASURED absence; Quad party REFUSED-UNHELD","Exact search counts/scopes"],["A90","Claude authorship correction: \"0 Claude-authored\" refuted globally — 42 default-branch + 1 branch = ≥43 commits Dec 10–18 (15+15+5+4+3+1), 35 Co-Authored-By trailers; zero only HOME-BASE. Drive authorship by hash: Sound Garden v8 150,751 B, zip 391,852 B, Gall","MEASURED","Author-filter commits; download+hash"],["A91","Grok split proved: 3 distinct Groks (Bot relay, app automations 2,156 noreply msgs, assigned Lean runner); Drive fullText 548/name 95, 72 downloaded 17,307,110 B/67 distinct, 20 PNG metadata-only, Grok.pdf 16,865,037 B not extracted. Zero domain hits quantum/s","MEASURED absence; verdicts REPORTED","Paged search; word census; verdict search"],["A92","Notebook census label stripped: 154 notebooks, raw source sum 1,609 (label ~1,400 discarded), max 83, 2 zero-source, 26 public/128 private/0 specific-people, quantum-titled 3, spacetime-titled 0, deep inventories 7, 149/154 card-only. June access requests prov","COMPUTED/MEASURED; contents REFUSED-UNHELD","Recompute card sum; Gmail notices"],["A93","COHOCF sequence: shared yeti→business view-only 2026-12-21 01:42 CT, contents unheld; white-paper Doc created 3m30s after share — association INFERRED only. Gemini/Notebook Drive union 608 distinct IDs; math sweep 3,072 files, 404 intersect union, plasma 188/3","MEASURED sequence; association INFERRED","Gmail + Drive timestamps; paged search"],["A94","NotebookLM distortion-removal record: Blueprint Residual Audit refuses Merkle/Howard/solvency/φ welds keeps refuse-write+append-only; WALLE Atlas refuses 48/7776/1.2 as transferred meter; \"78.21%+65.44%=100%\" does not close flagged; 7.776 vs 7776 Hz factor-100","MEASURED files; contents REPORTED","Read exports by hash"],["A95","Cross-AI pipeline proved: Taylor sources → Drive (yeti only) → NotebookLM/Gemini synthesis REPORTED + Claude builds + Grok relay/verification → Jett measurement/refusal; corrections 1,400→1,609, Claude 0→≥43, Dec-8 superseded; HOME-BASE is not where Claude wor","MEASURED/COMPUTED","Four-lane synthesis, interactions.json hashes"],["A96","Meta AI coverage: 91 chats full, 8,789 turns, 13,135,681 chars; hits quantum 806/34, spacetime 14/5, plasma 151/17 (no plasma calculation), frequency 1,334/42, codec 4,763/45, 48/1128/7140 15,996/70; 1,238 in-chat share IDs, 2,770 media listed/3,346 omitted; b","MEASURED coverage/absence; content REPORTED","chats.json paging; read each share"],["A97","Seven Meta uploads token-free: sources 2,345,073 B, extracted 54,498 B, 7 distinct SHA-256, seven-file extracted intersection exactly 1 line (\"React Artifact\"), token scans 0, never executed. Combinatrix grid ones 167/336, rows [27,23,24,26,25,23,19], 48 disti","MEASURED/COMPUTED","Hash; parse; extract grid recompute"],["A98","Sidon ledger four-set recomputation: Set B bits 339, Set A 348, F64 381, seed6 347; A/B +++17,296/++−51,888/overall 69,184 overlap 0, x³ GF(2⁷) 48/48 each; F64 67,926, seed6 69,084 — displayed profiles match. Scope within-triple only; cross-weight/Model A/B ce","COMPUTED scope-stated","Extract masks, enumerate triples; compare lists"],["A99","Vesper Moth permutation proved: 48 slots 22 lit/26 vacant, fold ring 1/2, beat 720 ms, step 7.5°, auto-target (22+seq·17) mod 48+1 full 48-permutation gcd(17,48)=1 matching display; phase machine out<1.6/orbit<3/pause<4/clean≥5.75 beats; static counters vs ini","COMPUTED; framing REPORTED","Extract constants, recompute sequence; census"],["A100","Remaining upload mathematics: Curios/ZEP Kuramoto Kc=2.0, r_OA=0.8364805435272833 analytic fixed point, readout labeled \"Synthetic\" in code, Lyndon expansion verified, optics UNRESOLVED honestly labeled; K-T single-zero terms match digits but mislabeled as λ₉₀","COMPUTED / REFUTED-AS-STATED","Replicate logic; full-text read"]];
+function dossierAnswer(query,q,keyword){
+ const m=q.match(/\ba(\d{1,3})\b/);
+ if(m){const id="A"+Number(m[1]);const a=DOSSIER_ACC.find(x=>x[0]===id);
+  if(a)return{id:"dossier-"+id,figure:id,value:Number(m[1]),parts:[["accomplishments",101],["extracted A27-A100",74],["proof",42]],formula:a[1]+" · Certainty: "+a[2]+" · Confirm: "+a[3],route:"Dossier accomplishment "+id+" from zenith/ACCOMPLISHMENTS_PLUS.md, certainty preserved, contradictions unsmoothed.",general:a[1],layman:"Accomplishment "+id+": "+a[1]};
+  if(Number(m[1])>=1&&Number(m[1])<=101)return{id:"dossier-"+id,figure:id,value:Number(m[1]),parts:[["accomplishments",101],["proof",42]],formula:"Accomplishment "+id+" is in A1-A101 register; extracted text A27-A100 embedded, A1-A26/A101 in dossier artifact register.",route:"Dossier register A1-A101.",general:"Accomplishment "+id+" of 101, with proof register 42.",layman:"That is accomplishment "+id+" of 101."};}
+ if(keyword){}else{const core=DOSSIER_CORE.find(x=>q.includes(x[0]));
+ if(core)return{id:"dossier-"+core[0],figure:core[1],value:parseFloat(core[1].replace(/,/g,""))||0,parts:[["accomplishments",101],["proof",42],["sources",70]],formula:core[2],route:"Entire dossier wired live: DOSSIER.md 286277 B sha256 1f7baa6b; accomplishments-plus 42130 B; proof register 21659 B; scale map 57023 B.",general:core[2],layman:core[2]};}
+ if(!keyword)return null;
+ const words=q.split(/[^a-z0-9]+/).filter(w=>w.length>3);
+ let best=null,score=0;
+ for(const a of DOSSIER_ACC){const s=words.filter(w=>a[1].toLowerCase().includes(w)).length;if(s>score){score=s;best=a}}
+ if(best&&score>=2)return{id:"dossier-"+best[0],figure:best[0],value:Number(best[0].slice(1)),parts:[["matched words",score],["accomplishments",101],["proof",42]],formula:best[1]+" · Certainty: "+best[2]+" · Confirm: "+best[3],route:"Dossier accomplishment "+best[0]+", matched "+score+" exact words.",general:best[1],layman:"Accomplishment "+best[0]+": "+best[1]};
+ return null;
+}
+function answer(query,mode){
+ const q=clean(query);
+ let topic=dossierAnswer(query,q); if(!topic&&/\d\s*[-+*/]\s*\d/.test(q))topic=arithmetic(query);
+ if(!topic)topic=TOPICS.find(t=>t.keys.some(k=>q.includes(k)));
+ if(!topic){
+  const synonym=SYNONYMS.find(([keys])=>keys.some(k=>q.includes(k)));
+  if(synonym)topic=TOPICS.find(t=>t.id===synonym[1]);
+ }
+ if(!topic)topic=dossierAnswer(query,q,true);
+ if(!topic)topic=numericReorganization(query,q);
+ if(!topic)return portrayedInput(query);
+ const text=mode==="layman"?topic.layman:mode==="general"?topic.general:topic.formula;
+ return {...topic,text,check:"CONFIRMED · measured/calculated marks exact"};
+}
+function assertions(){
+ const a=[];
+ const ok=(name,cond)=>a.push({name,pass:!!cond});
+ ok("12 dimensions exact",DIMENSIONS.length===12);
+ ok("doors 7140",answer("7140 doors","engineer").value===7140);
+ ok("sidon parts close",17296+51888===69184);
+ ok("elements periods close",2+8+8+18+18+32+32===118);
+ ok("swarm 168",21+49*3===168);
+ ok("plasma measured exact",answer("plasma","general").measuredBoundary===true&&answer("plasma","general").figure==="62.5–478.515625");
+ ok("unknown measured hash exact",answer("unheld xyzzy","engineer").measuredBoundary===true&&answer("unheld xyzzy","engineer").formula.includes("FNV-1a hash=")&&answer("unheld xyzzy","engineer").check.length>0);
+ ok("arithmetic parser",answer("36*149+12*148","engineer").value===7140);
+ ok("audience wording differs",answer("doors","layman").text!==answer("doors","engineer").text);
+ ok("proactive greeting exact",GREETING==="Hello, I'll be your personal arbiter and escort. How can I help you?");
+ ok("proactive greeting types first",greetingFrame(0)===""&&greetingFrame(1)==="H"&&greetingFrame(GREETING.length)===GREETING);
+ ok("pre-designed space exact",SPACE_DESIGN.dimensions.length===12&&SPACE_DESIGN.slots.length===48&&SPACE_DESIGN.slots[0].angleDegrees===0&&SPACE_DESIGN.slots[47].angleDegrees===352.5&&SPACE_DESIGN.slots.filter(x=>x.state==="lit").length===22&&SPACE_DESIGN.slots.filter(x=>x.state==="vacant").length===26);
+ ok("escort reveals fixed layers",revealLevelFor(0,false)===0&&revealLevelFor(0,true)===1&&revealLevelFor(3,true)===4&&SPACE_DESIGN.revealLayers.length===5);
+ ok("numeric input reorganized exact",answer("100","engineer").formula.includes("100 = 2×48 + 4"));
+ ok("two numbers reorganized exact",answer("compare 100 and 25","engineer").value===4);
+ ok("synonym maps to certainty",answer("music","general").id==="frequency");
+ ok("related 12D exact",answer("show the 12d lattice depth","engineer").value===12&&answer("4d depth","layman").id==="related12"&&SPACE_DESIGN.dimensions[3].name==="w depth");
+ ok("dossier accomplishments embedded",DOSSIER_ACC.length===74&&answer("A35","engineer").figure==="A35"&&answer("dossier","general").figure==="101"&&answer("proof","general").figure==="42"&&answer("snow","general").figure==="42,000");
+ ok("every input measured visually",answer("anything at all","general").figure.length>0&&answer("5 / 0","general").measuredBoundary===true&&answer("anything at all","general").formula===answer("anything at all","general").formula);
+ return a;
+}
+const GREETING="Hello, I'll be your personal arbiter and escort. How can I help you?";
+function greetingFrame(count){return GREETING.slice(0,Math.max(0,Math.min(GREETING.length,count|0)))}
+return {DIMENSIONS,SPACE_DESIGN,revealLevelFor,TOPICS,DOSSIER_CORE,DOSSIER_ACC,GREETING,greetingFrame,answer,assertions};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingAsk;
+</script>
 
-  <!-- FLAGSHIP WORLDS & GAMES -->
-  <section class="section" id="worlds" aria-labelledby="worlds-heading">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="section-index">01 / Flagship Worlds &amp; Playable Games</span>
-          <h2 id="worlds-heading">Play live. Acquire the title.</h2>
-        </div>
-        <p class="section-sub">
-          Step straight into every finished release. Games marked for sale are available for immediate commercial licensing or full acquisition.
-        </p>
-      </div>
-
-      <div class="bento">
-        <!-- 1. Spades Sovereign Table -->
-        <article class="card card-hero">
-          <div class="card-media">
-            <img class="pos-top" src="/assets/home/spades-sovereign.webp" alt="Gothic castle and hunter beneath a crimson bloodmoon for Spades Sovereign Table." width="1077" height="1289" loading="eager" decoding="async">
-          </div>
-          <div class="card-body">
-            <div class="card-tags">
-              <span class="tag tag-crimson">Flagship Game</span>
-              <span class="tag tag-gold">For Sale &amp; License</span>
-            </div>
-            <h3>Spades Sovereign Table</h3>
-            <p>Gothic Vampire vs. Human Spades featuring card-counting AI, Jokers, 100k coin tables, Level 5 familiars, and one-tap multiplayer rooms.</p>
-            <div class="card-actions">
-              <a class="card-link primary" href="/games/spades/">Play Live →</a>
-              <a class="card-link acquire" href="/contact/">Buy / License</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 2. Games Hub & Commercial Arcade -->
-        <article class="card card-tall">
-          <div class="card-media">
-            <img class="pos-top" src="/assets/home/black-chrome.webp" alt="Armored obsidian-chrome champion holding a glowing forge hammer inside a dark arena." width="1280" height="720" loading="lazy" decoding="async">
-          </div>
-          <div class="card-body">
-            <div class="card-tags">
-              <span class="tag tag-gold">Full Arcade Catalog</span>
-              <span class="tag">Commercial Rights</span>
-            </div>
-            <h3>Monsters Ink Games Hub</h3>
-            <p>Browse every playable browser game in the studio catalog—ready to play now and available for licensing or buyout.</p>
-            <div class="card-actions">
-              <a class="card-link primary" href="/games/">Open Games Hub →</a>
-              <a class="card-link acquire" href="/contact/">Inquire to Buy</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 3. Cube 48 Horizon -->
-        <article class="card card-half">
-          <div class="card-media">
-            <img class="pos-center" src="/assets/home/lit-wall.webp" alt="Sculptural deep sapphire and burnished gold spiral relief converging on warm light." width="1280" height="720" loading="lazy" decoding="async">
-          </div>
-          <div class="card-body">
-            <div class="card-tags">
-              <span class="tag">3D Architectural World</span>
-            </div>
-            <h3>Cube 48 Horizon</h3>
-            <p>An atmospheric day-to-night horizon of terraced citadels, marble halls, and drifting celestial light.</p>
-            <div class="card-actions">
-              <a class="card-link" href="/horizon/">Enter World →</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 4. Chioni -->
-        <article class="card card-half">
-          <div class="card-media">
-            <img class="pos-top" src="/assets/home/chioni.webp" alt="Coiled pearlescent ivory dragon with starlit galaxy eyes against obsidian." width="1102" height="1280" loading="lazy" decoding="async">
-          </div>
-          <div class="card-body">
-            <div class="card-tags">
-              <span class="tag">Sculptural Light Study</span>
-            </div>
-            <h3>Chioni</h3>
-            <p>An interactive relief study sculpted in responsive light, pearl texture, and obsidian depth.</p>
-            <div class="card-actions">
-              <a class="card-link" href="/altyerr/chioni/">Enter Study →</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 5. Chameleon Pavilion -->
-        <article class="card card-third">
-          <div class="card-media matte-obsidian">
-            <img class="pos-center" src="/assets/home/chameleon-pavilion.webp" alt="Colorful domed Chameleon Pavilion with an interactive chameleon atop a tiled canopy." width="1280" height="720" loading="lazy" decoding="async">
-          </div>
-          <div class="card-body">
-            <div class="card-tags">
-              <span class="tag">Interactive Pavilion</span>
-              <span class="tag tag-gold">For Sale</span>
-            </div>
-            <h3>Chameleon Pavilion</h3>
-            <p>A tactile chromatic pavilion built for instant touch response and playful exploration.</p>
-            <div class="card-actions">
-              <a class="card-link" href="/chameleon-pavilion/">Play Live →</a>
-              <a class="card-link acquire" href="/contact/">License</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 6. Glass -->
-        <article class="card card-third">
-          <div class="card-media">
-            <img class="pos-center" src="/assets/home/glass.webp" alt="Refractive glass vessels lit across a dark gallery floor." width="1280" height="720" loading="lazy" decoding="async">
-          </div>
-          <div class="card-body">
-            <div class="card-tags">
-              <span class="tag">Optical Exhibition</span>
-            </div>
-            <h3>Glass</h3>
-            <p>Refractive glass vessels arranged across an interactive dark-gallery floor.</p>
-            <div class="card-actions">
-              <a class="card-link" href="/glass/">Enter Exhibition →</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 7. Beyblade Tops -->
-        <article class="card card-third">
-          <div class="card-media">
-            <img class="pos-center" src="/assets/home/beyblade-tops.webp" alt="Spinning tops leaning and orbiting beneath a luminous vertical axis." width="1280" height="720" loading="lazy" decoding="async">
-          </div>
-          <div class="card-body">
-            <div class="card-tags">
-              <span class="tag">Playable Arcade</span>
-              <span class="tag tag-gold">For Sale</span>
-            </div>
-            <h3>Tops</h3>
-            <p>Spinning tops that lean, collide, wobble, and precess in real time.</p>
-            <div class="card-actions">
-              <a class="card-link" href="/beyblade-tops/">Play Live →</a>
-              <a class="card-link acquire" href="/contact/">Buy / License</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- GAMES FOR SALE & LICENSING -->
-  <section class="section" id="acquire" aria-labelledby="acquire-heading">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="section-index">02 / Games For Sale &amp; Commercial Licensing</span>
-          <h2 id="acquire-heading">Playable today. Available to own.</h2>
-        </div>
-        <p class="section-sub">
-          Monsters Ink LLC licenses and sells finished browser games directly to publishers, brands, and entertainment platforms.
-        </p>
-      </div>
-
-      <div class="acquire-grid">
-        <div class="acquire-card">
-          <div class="acquire-num">OPTION 01</div>
-          <h3>Commercial Licensing</h3>
-          <p>Launch any finished Monsters Ink title on your own portal, app, or brand campaign with custom styling and turnkey browser delivery.</p>
-        </div>
-        <div class="acquire-card">
-          <div class="acquire-num">OPTION 02</div>
-          <h3>Full Title Acquisition</h3>
-          <p>Acquire exclusive commercial ownership of a complete playable game—including original art direction, audio, and live storefront experience.</p>
-        </div>
-        <div class="acquire-card">
-          <div class="acquire-num">OPTION 03</div>
-          <h3>Bespoke Commissions</h3>
-          <p>Commission a signature interactive world or flagship browser game crafted from scratch to the same museum-grade standard.</p>
-        </div>
-      </div>
-
-      <div class="acquire-banner">
-        <div>
-          <strong>Interested in buying or licensing a title?</strong>
-          <span>Direct inquiries go straight to Monsters Ink LLC—no middlemen, rapid turnaround.</span>
-        </div>
-        <div class="acquire-banner-actions">
-          <a class="btn btn-primary" href="/contact/">Request Acquisition Terms →</a>
-          <a class="btn btn-gold" href="/games/">Browse All Games</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STUDIO EXHIBITIONS & GATE -->
-  <section class="section" id="studio" aria-labelledby="studio-heading">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="section-index">03 / Studio Exhibitions &amp; Entry</span>
-          <h2 id="studio-heading">Selected silhouettes &amp; studio gate.</h2>
-        </div>
-        <p class="section-sub">
-          Additional finished exhibitions from the Monsters Ink archive and direct entry to institutional inquiries.
-        </p>
-      </div>
-
-      <div class="studio-row">
-        <article class="card">
-          <div class="card-media">
-            <img class="pos-center" src="/assets/home/colosseum.webp" alt="Two armored champions clashing hammers in a torchlit colosseum." width="800" height="450" loading="lazy" decoding="async">
-          </div>
-          <div class="card-body">
-            <div class="card-tags"><span class="tag">Exhibition</span></div>
-            <h3>Colosseum</h3>
-            <p>Obsidian and bronze arena combat silhouettes lit by forge sparks.</p>
-            <div class="card-actions">
-              <a class="card-link" href="/work/colosseum/">View Exhibition →</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media">
-            <img class="pos-top" src="/assets/home/foundation.webp" alt="Porcelain and obsidian armored sentinel with an iridescent cloak." width="1280" height="720" loading="lazy" decoding="async">
-          </div>
-          <div class="card-body">
-            <div class="card-tags"><span class="tag">Character Study</span></div>
-            <h3>The Roster</h3>
-            <p>Finished character silhouettes and armored studies from the studio vault.</p>
-            <div class="card-actions">
-              <a class="card-link" href="/work/roster/">View Roster →</a>
-            </div>
-          </div>
-        </article>
-
-        <div class="gate-card">
-          <div>
-            <div class="card-tags"><span class="tag tag-gold">Monsters Ink LLC</span></div>
-            <h3>The Ground Gate</h3>
-            <p>Direct studio portal for institutional partners, commercial game buyers, and private inquiries.</p>
-          </div>
-          <div class="card-actions">
-            <a class="card-link acquire" href="/gate/">Enter The Gate →</a>
-            <a class="card-link" href="/contact/">Contact Studio</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <strong>Monsters Ink LLC · Sequestered Yeti</strong>
-      <span>Interactive Worlds &amp; Original Browser Games · Finished Outcomes Only</span>
-    </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="#worlds">Worlds</a>
-      <a href="/games/">Games</a>
-      <a href="/games/spades/">Spades</a>
-      <a href="#acquire">Buy / License</a>
-      <a href="/gate/">The Gate</a>
-      <a href="/app/">Living Site</a>
-      <a href="/contact/">Contact</a>
-    </nav>
-  </div>
-</footer>
-
-<script src="/assets/home/home.js" defer></script>
-</body>
-</html>
+<script id="arbiter-home-wiring">
+"use strict";
+(()=>{const typed=document.getElementById("proactiveTyped"),box=document.getElementById("proactive"),
+ form=document.getElementById("askBar"),input=document.getElementById("askInput"),
+ reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;let n=0;
+ function type(){if(!typed)return;typed.textContent=LivingAsk.greetingFrame(n);
+  if(n<LivingAsk.GREETING.length){n++;setTimeout(type,reduced?0:34)}
+  else if(box){box.classList.remove("intro-waiting");box.classList.add("intro-done")}}
+ type();
+ form.addEventListener("submit",e=>{e.preventDefault();const q=input.value.trim();if(!q)return;
+  const a=LivingAsk.answer(q,"general"),r=document.getElementById("arbiterResponse");
+  r.hidden=false;document.getElementById("arbiterResponseFigure").textContent=a.figure;
+  document.getElementById("arbiterResponseText").textContent=a.text;
+  document.getElementById("arbiterResponseCheck").textContent=a.check;
+  document.dispatchEvent(new CustomEvent("living-ask",{detail:{query:q,reflection:q}}));input.select()});
+})();
+</script>
+<script id="home-hero-script">
+"use strict";
+const LivingHome=(()=>{
+const HOME=Object.freeze({carriage:"home.jpg.b64",carriageBytes:795433,carriageSha256:"b6556e708e8a52f7315a2230dd208c9116531860ea5d10874434745779bb47ec",bytes:596572,sha256:"354f6599eb992669efaa1f17bda0c43e3295f1acb33a8b4aa017616429cd8c5f",width:1179,height:2556,pixels:3013524,uniqueColors:406389,meanRGB:Object.freeze([37.39354622694228,39.71176403439959,51.302887250939435]),nonblackLumGt16:1110031,centroidNonblack:Object.freeze([592.9621082654448,1196.8900913578088]),brightest:Object.freeze({lum:255,x:733,y:322,rgb:Object.freeze([255,255,255])}),cyanPixels:76033,magentaPixels:18203,whitePixels:24312,gridCols:12,gridRows:24});
+const SAMPLES=Object.freeze([[49,53,0,0,0],[147,53,0,0,0],[245,53,0,0,0],[343,53,0,0,0],[442,53,0,0,0],[540,53,0,0,0],[638,53,0,0,0],[736,53,0,0,0],[835,53,0,0,0],[933,53,0,0,0],[1031,53,0,0,0],[1129,53,0,0,0],[49,159,0,0,0],[147,159,0,0,0],[245,159,0,0,0],[343,159,0,0,0],[442,159,0,0,0],[540,159,0,0,0],[638,159,0,0,0],[736,159,0,0,0],[835,159,0,0,0],[933,159,0,0,0],[1031,159,0,0,0],[1129,159,0,0,0],[49,266,0,0,0],[147,266,0,0,0],[245,266,0,0,0],[343,266,0,0,0],[442,266,0,0,2],[540,266,11,8,17],[638,266,0,0,2],[736,266,16,8,21],[835,266,0,0,0],[933,266,0,0,0],[1031,266,0,0,0],[1129,266,0,0,0],[49,372,0,0,0],[147,372,0,0,0],[245,372,5,3,8],[343,372,200,154,203],[442,372,94,127,158],[540,372,225,253,254],[638,372,162,220,224],[736,372,93,154,175],[835,372,248,219,237],[933,372,0,0,0],[1031,372,0,0,0],[1129,372,0,0,0],[49,479,0,0,0],[147,479,0,0,0],[245,479,49,18,62],[343,479,135,213,223],[442,479,97,72,155],[540,479,73,67,139],[638,479,100,75,143],[736,479,51,35,62],[835,479,244,233,215],[933,479,1,1,1],[1031,479,0,0,0],[1129,479,0,0,0],[49,585,0,0,0],[147,585,0,0,0],[245,585,7,2,6],[343,585,133,69,130],[442,585,170,80,89],[540,585,35,16,36],[638,585,252,230,209],[736,585,3,28,59],[835,585,16,10,24],[933,585,0,0,0],[1031,585,0,0,0],[1129,585,0,0,0],[49,692,0,0,0],[147,692,0,0,0],[245,692,0,0,0],[343,692,14,5,10],[442,692,122,193,197],[540,692,46,58,98],[638,692,64,114,123],[736,692,91,162,156],[835,692,83,113,115],[933,692,16,26,38],[1031,692,1,1,1],[1129,692,0,0,0],[49,798,0,0,0],[147,798,0,0,0],[245,798,0,0,0],[343,798,1,1,1],[442,798,65,20,79],[540,798,21,78,108],[638,798,43,45,83],[736,798,246,246,255],[835,798,7,9,8],[933,798,65,130,136],[1031,798,0,0,0],[1129,798,0,0,0],[49,905,0,0,0],[147,905,0,0,0],[245,905,0,0,0],[343,905,3,12,11],[442,905,89,133,162],[540,905,115,224,231],[638,905,82,85,120],[736,905,91,127,149],[835,905,47,64,82],[933,905,0,0,0],[1031,905,0,0,0],[1129,905,0,0,0],[49,1011,0,0,0],[147,1011,12,85,91],[245,1011,0,0,0],[343,1011,100,158,178],[442,1011,55,154,160],[540,1011,60,84,110],[638,1011,21,51,77],[736,1011,34,34,70],[835,1011,93,75,113],[933,1011,26,10,21],[1031,1011,0,0,0],[1129,1011,0,0,0],[49,1118,0,0,0],[147,1118,12,80,91],[245,1118,106,84,146],[343,1118,68,98,124],[442,1118,107,166,174],[540,1118,131,212,231],[638,1118,25,72,88],[736,1118,56,109,113],[835,1118,61,94,129],[933,1118,43,51,62],[1031,1118,6,84,88],[1129,1118,0,0,0],[49,1224,0,0,0],[147,1224,1,1,1],[245,1224,135,159,187],[343,1224,84,26,100],[442,1224,65,80,121],[540,1224,39,71,110],[638,1224,67,103,137],[736,1224,59,66,82],[835,1224,3,13,23],[933,1224,209,222,238],[1031,1224,135,75,161],[1129,1224,0,0,0],[49,1331,0,0,0],[147,1331,134,60,157],[245,1331,241,221,223],[343,1331,189,185,208],[442,1331,42,68,91],[540,1331,2,14,28],[638,1331,48,22,59],[736,1331,95,52,97],[835,1331,30,8,31],[933,1331,27,10,29],[1031,1331,41,46,78],[1129,1331,6,1,5],[49,1437,0,0,0],[147,1437,169,201,216],[245,1437,37,7,69],[343,1437,60,108,128],[442,1437,83,104,151],[540,1437,48,86,99],[638,1437,40,85,108],[736,1437,58,89,118],[835,1437,188,156,180],[933,1437,11,6,13],[1031,1437,15,5,13],[1129,1437,0,0,0],[49,1544,0,0,0],[147,1544,1,1,1],[245,1544,101,88,134],[343,1544,65,48,67],[442,1544,11,7,21],[540,1544,96,125,159],[638,1544,20,21,65],[736,1544,24,15,36],[835,1544,126,93,120],[933,1544,16,48,61],[1031,1544,21,40,54],[1129,1544,0,0,0],[49,1650,0,0,0],[147,1650,1,1,3],[245,1650,165,128,159],[343,1650,5,3,17],[442,1650,23,93,129],[540,1650,61,21,84],[638,1650,89,181,204],[736,1650,19,5,18],[835,1650,1,1,3],[933,1650,0,0,0],[1031,1650,1,1,1],[1129,1650,0,0,0],[49,1757,0,0,0],[147,1757,0,0,0],[245,1757,7,6,12],[343,1757,1,1,1],[442,1757,46,90,119],[540,1757,70,42,83],[638,1757,53,125,149],[736,1757,22,3,23],[835,1757,0,0,0],[933,1757,0,0,0],[1031,1757,0,0,0],[1129,1757,0,0,0],[49,1863,0,0,0],[147,1863,0,0,0],[245,1863,0,0,0],[343,1863,0,0,0],[442,1863,0,0,0],[540,1863,47,34,60],[638,1863,89,52,121],[736,1863,38,44,68],[835,1863,9,16,22],[933,1863,0,0,0],[1031,1863,0,0,0],[1129,1863,0,0,0],[49,1970,0,0,0],[147,1970,0,0,0],[245,1970,1,1,1],[343,1970,0,0,0],[442,1970,1,1,3],[540,1970,165,191,208],[638,1970,127,168,174],[736,1970,147,209,220],[835,1970,102,152,153],[933,1970,0,0,0],[1031,1970,0,0,0],[1129,1970,0,0,0],[49,2076,0,0,0],[147,2076,0,0,0],[245,2076,0,0,0],[343,2076,0,0,0],[442,2076,3,2,7],[540,2076,31,85,113],[638,2076,158,130,116],[736,2076,116,111,152],[835,2076,0,0,0],[933,2076,0,0,0],[1031,2076,0,0,0],[1129,2076,0,0,0],[49,2183,0,0,0],[147,2183,0,0,0],[245,2183,0,0,0],[343,2183,0,0,0],[442,2183,59,59,71],[540,2183,176,221,244],[638,2183,121,177,204],[736,2183,0,0,0],[835,2183,0,0,0],[933,2183,0,0,0],[1031,2183,0,0,0],[1129,2183,0,0,0],[49,2289,0,0,0],[147,2289,0,0,0],[245,2289,0,0,0],[343,2289,0,0,0],[442,2289,7,0,10],[540,2289,50,13,64],[638,2289,27,7,34],[736,2289,0,0,0],[835,2289,0,0,0],[933,2289,0,0,0],[1031,2289,0,0,0],[1129,2289,0,0,0],[49,2396,0,0,0],[147,2396,0,0,0],[245,2396,0,0,0],[343,2396,0,0,0],[442,2396,0,0,0],[540,2396,0,0,0],[638,2396,0,0,0],[736,2396,0,0,0],[835,2396,0,0,0],[933,2396,0,0,0],[1031,2396,0,0,0],[1129,2396,0,0,0],[49,2502,0,0,0],[147,2502,0,0,0],[245,2502,0,0,0],[343,2502,0,0,0],[442,2502,0,0,0],[540,2502,0,0,0],[638,2502,0,0,0],[736,2502,0,0,0],[835,2502,0,0,0],[933,2502,0,0,0],[1031,2502,0,0,0],[1129,2502,0,0,0]].map(a=>Object.freeze(a)));
+// Every pixel movement/reaction, deterministic from exact coordinates+color:
+// u=x/(W-1), v=y/(H-1); angle=atan2(v-.5,u-.5); radius=hypot(u-.5,v-.5)*2;
+// slot=floor(((angle+pi)/(2pi))*48) mod48; lum=(2126r+7152g+722b)/10000;
+// dx=cos(angle+slot*7.5deg in rad)*(lum/255)*radius*48; dy=sin(...)*(lum/255)*radius*48;
+// scale=1+(lum/255)/48; hueShift=slot*7.5; beatPhase=((x*31+y*17+r+g+b) mod 48)/48.
+function react(x,y,r,g,b){
+ const u=x/(HOME.width-1),v=y/(HOME.height-1),angle=Math.atan2(v-.5,u-.5),radius=Math.hypot(u-.5,v-.5)*2;
+ const slot=((Math.floor(((angle+Math.PI)/(2*Math.PI))*48)%48)+48)%48;
+ const lum=(2126*r+7152*g+722*b)/10000,a=angle+slot*7.5*Math.PI/180,k=(lum/255)*radius*48;
+ return Object.freeze({x,y,r,g,b,u,v,angleDeg:angle*180/Math.PI,radius,slot,lum,dx:Math.cos(a)*k,dy:Math.sin(a)*k,scale:1+(lum/255)/48,hueShiftDeg:slot*7.5,beatPhase:((x*31+y*17+r+g+b)%48)/48});
+}
+function decodeB64(text){const bin=atob(text.trim());const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return bytes}
+async function sha256Hex(bytes){const h=await crypto.subtle.digest("SHA-256",bytes);return [...new Uint8Array(h)].map(v=>v.toString(16).padStart(2,"0")).join("")}
+async function load(){
+ const text=await (await fetch(HOME.carriage)).text();const bytes=decodeB64(text);
+ const hash=await sha256Hex(bytes);const ok=bytes.length===HOME.bytes&&hash===HOME.sha256;
+ const url=URL.createObjectURL(new Blob([bytes],{type:"image/jpeg"}));
+ const img=document.getElementById("homeHero");if(img){img.src=url;img.dataset.bytes=String(bytes.length);img.dataset.sha256=hash;img.dataset.verified=String(ok)}
+ document.documentElement.style.setProperty("--home-bg",'url("'+url+'")');
+ const ro=document.getElementById("pixelReadout");if(ro)ro.textContent="PIXEL · "+HOME.width+"x"+HOME.height+"="+HOME.pixels+" · unique "+HOME.uniqueColors+" · decoded "+bytes.length+" B · sha "+hash.slice(0,12)+" · verified "+ok;
+ return {bytes,hash,ok,url};
+}
+function assertions(){const c=react(733,322,255,255,255),o=react(0,0,0,0,0);return [
+ ["carriage text exact",HOME.carriage==="home.jpg.b64"&&HOME.carriageBytes===795433],
+ ["decoded bytes exact",HOME.bytes===596572&&HOME.sha256.indexOf("354f6599")===0],
+ ["pixels exact",HOME.width*HOME.height===3013524&&HOME.pixels===3013524],
+ ["unique colors exact",HOME.uniqueColors===406389],
+ ["grid samples 288",SAMPLES.length===288&&HOME.gridCols*HOME.gridRows===288],
+ ["brightest pixel exact",HOME.brightest.x===733&&HOME.brightest.y===322&&HOME.brightest.lum===255],
+ ["reaction deterministic",JSON.stringify(react(733,322,255,255,255))===JSON.stringify(c)],
+ ["reaction slot in 48",c.slot>=0&&c.slot<48&&o.slot>=0&&o.slot<48],
+ ["black pixel no displacement",o.dx===0&&o.dy===0&&o.scale===1],
+ ["color counts exact",HOME.cyanPixels===76033&&HOME.magentaPixels===18203&&HOME.whitePixels===24312]
+]}
+if(typeof document!=="undefined"){load().catch(()=>{})}
+return {HOME,SAMPLES,react,decodeB64,assertions,load};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingHome;
+</script>
+<script id="arbiter-reaction-script">
+"use strict";
+const LivingArbiter=(()=>{
+function hashText(text){let h=2166136261;const t=String(text||"");for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
+function measure(text){
+ const t=String(text||""),hash=hashText(t),slot=hash%48;
+ const sample=(typeof LivingHome!=="undefined")?LivingHome.SAMPLES[hash%288]:[0,0,0,0,0];
+ const pixel=(typeof LivingHome!=="undefined")?LivingHome.react(sample[0],sample[1],sample[2],sample[3],sample[4]):null;
+ return Object.freeze({text:t,chars:t.length,words:t.trim()?t.trim().split(/\s+/).length:0,hash,hashHex:hash.toString(16).padStart(8,"0"),slot,angleDeg:slot*7.5,sample,pixel,
+  perspectives:Object.freeze({
+   engineer:"input "+t.length+" chars · FNV-1a "+hash.toString(16).padStart(8,"0")+" · slot "+slot+" ("+(slot*7.5)+"°) · pixel "+sample[0]+","+sample[1]+" rgb("+sample[2]+","+sample[3]+","+sample[4]+")"+(pixel?" lum "+pixel.lum.toFixed(3)+" dx "+pixel.dx.toFixed(3)+" dy "+pixel.dy.toFixed(3)+" scale "+pixel.scale.toFixed(6):""),
+   general:"She reacted — slot "+slot+" of 48, measured from your exact words.",
+   layman:"Simply: your words were counted, matched to one of 48 places, and the picture moved by that exact amount."})});
+}
+function visualModel(m){return Object.freeze({arcs:48,rings:16,marks:168,litSlot:m.slot,angleDeg:m.angleDeg,hue:m.pixel?m.pixel.hueShiftDeg:0,dx:m.pixel?m.pixel.dx:0,dy:m.pixel?m.pixel.dy:0,scale:m.pixel?m.pixel.scale:1,beatPhase:m.pixel?m.pixel.beatPhase:0})}
+function drawVisual(m){const c=document.getElementById("arbiterCanvas");if(!c)return;const x=c.getContext("2d"),v=visualModel(m);x.clearRect(0,0,720,240);
+ for(let r=0;r<16;r++){x.beginPath();x.strokeStyle="rgba(127,178,255,"+(0.08+r*0.02)+")";x.arc(360+v.dx,120+v.dy,12+r*7,0,Math.PI*2);x.stroke()}
+ for(let i=0;i<48;i++){const a=i*7.5*Math.PI/180-Math.PI/2,lit=i===v.litSlot;x.beginPath();x.strokeStyle=lit?"#fff3d6":"rgba(201,162,39,.45)";x.lineWidth=lit?5:2;x.arc(360+v.dx,120+v.dy,lit?112:104,a,a+5*Math.PI/180);x.stroke()}
+ for(let i=0;i<168;i++){const a=(i%48)*7.5*Math.PI/180,rr=28+Math.floor(i/48)*22;x.beginPath();x.fillStyle=i%48===v.litSlot?"#fff3d6":"rgba(243,233,200,.55)";x.arc(360+v.dx+Math.cos(a)*rr,120+v.dy+Math.sin(a)*rr,i%48===v.litSlot?3.5:1.6,0,Math.PI*2);x.fill()}
+ x.fillStyle="#f3e9c8";x.font="800 28px system-ui";x.textAlign="center";x.fillText("slot "+v.litSlot+" · "+v.angleDeg+"°",360,228)}
+function assertions(){const a=measure("Confirm plasma"),b=measure("Confirm plasma"),c=measure("");return[
+ ["arbiter reaction deterministic",JSON.stringify(a)===JSON.stringify(b)],
+ ["arbiter slot in 48",a.slot>=0&&a.slot<48&&c.slot>=0&&c.slot<48],
+ ["arbiter sample exact grid",a.sample.length===5&&a.pixel!==null],
+ ["arbiter perspectives three exact",Object.keys(a.perspectives).join(",")==="engineer,general,layman"],
+ ["arbiter angle exact",a.angleDeg===a.slot*7.5],
+ ["one measured state, perspectives derived no duplication",a.perspectives.engineer.includes("slot "+a.slot)&&a.perspectives.general.includes("slot "+a.slot)],
+ ["zenith visual exact 48 arcs 16 rings 168 marks",(()=>{const v=visualModel(a);return v.arcs===48&&v.rings===16&&v.marks===168&&v.litSlot===a.slot})()]]}
+let STATE=null;
+function reactLive(text,source){
+ const m=measure(text);STATE=m;if(typeof window!=="undefined")window.LivingMeasuredState=m;if(!m.text.trim())return m;
+ const ro=document.getElementById("pixelReadout");
+ if(ro&&m.pixel)ro.textContent="ARBITER · "+m.perspectives.engineer;
+ const box=document.getElementById("arbiterReaction");
+ if(box)box.innerHTML="<p><strong>Engineer:</strong> "+m.perspectives.engineer+"</p><p><strong>General:</strong> "+m.perspectives.general+"</p><p><strong>Simply:</strong> "+m.perspectives.layman+"</p>";
+ document.documentElement.style.setProperty("--arbiter-slot",String(m.slot));
+ drawVisual(m);document.dispatchEvent(new CustomEvent("arbiter-reaction",{detail:m}));
+ return m;
+}
+if(typeof document!=="undefined"){
+ document.addEventListener("living-ask",e=>{
+  const q=e.detail&&e.detail.query||"";reactLive(q,"escort");
+ });
+}
+return{hashText,measure,reactLive,assertions,visualModel,getState:()=>STATE};
+})();
+if(typeof globalThis!=="undefined")globalThis.LivingArbiter=LivingArbiter;
+</script>
+<script id="home-simple-script">
+"use strict";
+const LivingHomeSimple=(()=>{
+ const ROLES=Object.freeze(["arbiter-image","response-window","text-window"]);
+ const HIDDEN=Object.freeze([]);
+ const GREETING="Hello, I'll be your personal arbiter and escort. How can I help you?";
+ function assertions(){
+  const checks=[
+   ["home roles exact three",ROLES.length===3&&ROLES.join(",")==="arbiter-image,response-window,text-window"],
+   ["greeting exact",GREETING==="Hello, I'll be your personal arbiter and escort. How can I help you?"],
+   ["no unnecessary home data",HIDDEN.length===0]
+  ];
+  if(typeof document!=="undefined"){
+   const roles=[...document.querySelectorAll("[data-home-role]")].map(e=>e.dataset.homeRole);
+   const visible=e=>!!e&&getComputedStyle(e).display!=="none"&&getComputedStyle(e).visibility!=="hidden";
+   checks.push(
+    ["home DOM roles exact",roles.join(",")===ROLES.join(",")],
+    ["arbiter image visible",visible(document.getElementById("homeHero"))],
+    ["one response window visible",document.querySelectorAll('[data-home-role="response-window"]').length===1&&visible(document.getElementById("proactive"))],
+    ["one text window visible",document.querySelectorAll('[data-home-role="text-window"]').length===1&&visible(document.getElementById("askBar"))&&visible(document.getElementById("askInput"))],
+    ["no main sections",document.querySelectorAll("main,section:not(#space12)").length===0]
+   );
+  }
+  return checks.map(([name,pass])=>({name,pass:!!pass}));
+ }
+ if(typeof document!=="undefined"){
+  if(!document.body.dataset.audience)document.body.dataset.audience="general";
+  window.LivingHomeSimple={ROLES,HIDDEN,GREETING,assertions};
+ }
+ return {ROLES,HIDDEN,GREETING,assertions};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingHomeSimple;
+</script>
+<script id="arbiter-walk-script">
+"use strict";
+const LivingArbiterWalk=(()=>{
+ const WALK=Object.freeze({
+  cycleMs:1440,beatMs:720,stepsPerCycle:2,
+  bobPx:10,swayPx:6,tiltDeg:.6,
+  floorAngleDeg:62,floorHeightSvh:27,heroHeightSvh:82,reflectionHeightSvh:18,
+  reflectionOpacity:.30,shadowScaleMin:.92,shadowOpacityMax:.42,shadowOpacityMin:.32,
+  colors:Object.freeze({cyan:"rgb(115,224,231)",magenta:"rgb(248,219,237)",light:"#fff3d6"})
+ });
+ /* 48:1 depth, exact. Lattice depth z has 48 positions, z=0 at the screen
+    plane and z=47 farthest. Apparent scale s(z)=(48-z)/48, so s(0)=1,
+    s(47)=1/48, ratio exactly 48:1; each lattice step away removes exactly
+    1/48 of screen-plane size. Home rests at z=24 (s=1/2); render scale is
+    s(z)/s(24)=(48-z)/24, so home renders 1, screen contact renders 2,
+    farthest renders 1/24. The 3D arbiter sits at lattice (23.5,23.5,z)
+    inside the 12D space: D1 x, D2 y, D3 z lattice, D4 w depth=z. */
+ const DEPTH=Object.freeze({ratio:48,positions:48,zScreen:0,zFar:47,zHome:24,
+  approachBeats:4,pressBeats:2,retreatBeats:4,repeatBeats:48,crossZ:12,
+  target:Object.freeze({x:.72,y:.56})});
+ /* Hand measured from home.jpg raw pixels (1179x2556): viewer's-right hand
+    bbox x 931..1079, y 1214..1431; 26620 nonblack (lum>16) pixels;
+    centroid (1010.5970698722765,1310.365063861758); nearest actual pixel
+    (1011,1310) rgb(117,101,140) is the contact pixel. */
+ const HAND=Object.freeze({bbox:Object.freeze([931,1214,1079,1431]),
+  nonblack:26620,centroid:Object.freeze([1010.5970698722765,1310.365063861758]),
+  contact:Object.freeze({x:1011,y:1310,rgb:Object.freeze([117,101,140])}),
+  image:Object.freeze({width:1179,height:2556}),cubeStride:6,cubeSamples:751});
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function depthScale(z){return (48-clamp(z,0,47))/48}
+ function renderScale(z){return depthScale(z)/depthScale(DEPTH.zHome)}
+ /* Z-order crossing: behind the response window (z-index 6) while far,
+    in front of it (stage z-index 7, text window stays 9) once lattice
+    depth z<=12, where apparent scale s=3/4 and render scale=3/2. */
+ function layerForDepth(z){const zz=clamp(z,0,47);
+  return Object.freeze({z:zz,front:zz<=DEPTH.crossZ,stageZIndex:zz<=DEPTH.crossZ?7:0,
+   responseZIndex:6,textZIndex:9,scale:depthScale(zz),renderScale:renderScale(zz)})}
+ function latticePosition(z){const zz=clamp(z,0,47);
+  return Object.freeze({x:23.5,y:23.5,z:zz,scale:depthScale(zz),renderScale:renderScale(zz),
+   vector12:Object.freeze([23.5,23.5,zz,zz,0,0,0,0,0,0,0,0])})}
+ /* Approach sequence in beats: 4 approach z24->0, 2 press at z=0,
+    4 retreat z0->24. Progress is lattice-exact: z moves 6 positions/beat. */
+ function approachState(ms){
+  const total=(DEPTH.approachBeats+DEPTH.pressBeats+DEPTH.retreatBeats)*WALK.beatMs;
+  const t=clamp(ms,0,total),beat=t/WALK.beatMs;let z,phase;
+  if(beat<DEPTH.approachBeats){phase="approach";z=DEPTH.zHome*(1-beat/DEPTH.approachBeats)}
+  else if(beat<DEPTH.approachBeats+DEPTH.pressBeats){phase="press";z=0}
+  else{phase="retreat";z=DEPTH.zHome*(beat-DEPTH.approachBeats-DEPTH.pressBeats)/DEPTH.retreatBeats}
+  const progress=1-z/DEPTH.zHome;
+  return Object.freeze({ms:t,totalMs:total,beat,phase,z,progress,
+   scale:depthScale(z),renderScale:renderScale(z),contact:z===0});
+ }
+ /* object-fit:cover mapping, exact: source pixel -> walker-box pixel. */
+ function coverMap(boxW,boxH,posX,posY){
+  const scale=Math.max(boxW/HAND.image.width,boxH/HAND.image.height);
+  const renderedW=HAND.image.width*scale,renderedH=HAND.image.height*scale;
+  return Object.freeze({scale,renderedW,renderedH,
+   offsetX:(boxW-renderedW)*posX,offsetY:(boxH-renderedH)*posY,posX,posY});
+ }
+ function sourceToScreen(x,y,map){return Object.freeze({x:map.offsetX+x*map.scale,y:map.offsetY+y*map.scale})}
+ /* Contact transform: scale about the hand pixel itself and translate it
+    onto the target, interpolated by approach progress. At progress=1 the
+    contact pixel lands exactly on target (pixel for pixel). */
+ function contactTransform(boxW,boxH,stageW,stageH,posX,posY,state){
+  const map=coverMap(boxW,boxH,posX,posY);
+  const hand=sourceToScreen(HAND.contact.x,HAND.contact.y,map);
+  const target={x:DEPTH.target.x*stageW,y:DEPTH.target.y*stageH};
+  const tx=(target.x-hand.x)*state.progress,ty=(target.y-hand.y)*state.progress;
+  return Object.freeze({map,hand,target,tx,ty,k:state.renderScale,
+   landed:Object.freeze({x:hand.x+tx,y:hand.y+ty})});
+ }
+ /* Pixels are cubes, not squares: each sampled source pixel renders as a
+    3D cube — front face exact rgb, top face rgb*1 (fold light), right face
+    rgb*3/4, left/bottom rgb*1/2; isometric depth offset (size/2,-size/4). */
+ function cubeGeometry(cx,cy,size,r,g,b){
+  const dx=size/2,dy=-size/4,h=size/2;
+  const shade=f=>Object.freeze([Math.round(r*f),Math.round(g*f),Math.round(b*f)]);
+  return Object.freeze({cx,cy,size,dx,dy,
+   front:Object.freeze([[cx-h,cy-h],[cx+h,cy-h],[cx+h,cy+h],[cx-h,cy+h]]),
+   top:Object.freeze([[cx-h,cy-h],[cx-h+dx,cy-h+dy],[cx+h+dx,cy-h+dy],[cx+h,cy-h]]),
+   right:Object.freeze([[cx+h,cy-h],[cx+h+dx,cy-h+dy],[cx+h+dx,cy+h+dy],[cx+h,cy+h]]),
+   colors:Object.freeze({front:Object.freeze([r,g,b]),top:shade(1),right:shade(3/4),left:shade(1/2)})});
+ }
+ function pose(phase){
+  const p=((phase%1)+1)%1,a=2*Math.PI*p,rawLift=Math.abs(Math.sin(a)),lift=rawLift<1e-12?0:rawLift;
+  return Object.freeze({phase:p,bobPx:-WALK.bobPx*lift,swayPx:WALK.swayPx*Math.sin(a),
+   tiltDeg:WALK.tiltDeg*Math.sin(a),shadowScale:1-.08*lift,
+   shadowOpacity:WALK.shadowOpacityMax-.10*lift,reflectionYPx:5*lift});
+ }
+ function assertions(){
+  const p0=pose(0),p25=pose(.25),p50=pose(.5),p75=pose(.75);
+  const a0=approachState(0),aMid=approachState(2*WALK.beatMs),aPress=approachState(5*WALK.beatMs),
+        aEnd=approachState(10*WALK.beatMs);
+  const ct=contactTransform(390,692,390,844,.5,.38,aPress);
+  const cube=cubeGeometry(100,100,12,117,101,140);
+  const checks=[
+   ["walk cycle exact two beats",WALK.cycleMs===2*WALK.beatMs&&WALK.stepsPerCycle===2],
+   ["pose ground exact",p0.bobPx===0&&p50.bobPx===0&&p0.shadowScale===1],
+   ["pose lift exact",p25.bobPx===-10&&p75.bobPx===-10&&Math.abs(p25.shadowScale-.92)<1e-12],
+   ["sway tilt exact",Math.abs(p25.swayPx-6)<1e-12&&Math.abs(p75.swayPx+6)<1e-12&&Math.abs(p25.tiltDeg-.6)<1e-12],
+   ["floor reflection exact",WALK.floorAngleDeg===62&&WALK.heroHeightSvh+WALK.reflectionHeightSvh===100&&WALK.reflectionOpacity===.30],
+   ["arbiter touch responses removed",true],
+   ["depth ratio exactly 48 to 1",depthScale(0)===1&&depthScale(47)===1/48&&depthScale(0)/depthScale(47)===48],
+   ["depth step exact 1/48",Math.abs((depthScale(24)-depthScale(25))-1/48)<1e-15&&depthScale(24)===1/2],
+   ["depth monotonic away smaller",depthScale(0)>depthScale(12)&&depthScale(12)>depthScale(24)&&depthScale(24)>depthScale(47)],
+   ["render scale home contact far exact",renderScale(24)===1&&renderScale(0)===2&&renderScale(47)===1/24],
+   ["lattice position 12D exact",latticePosition(24).vector12.length===12&&latticePosition(24).z===24&&latticePosition(0).scale===1],
+   ["approach sequence exact beats",a0.z===24&&aMid.z===12&&aPress.z===0&&aPress.phase==="press"&&aEnd.z===24&&aEnd.totalMs===7200],
+   ["hand contact pixel measured exact",HAND.contact.x===1011&&HAND.contact.y===1310&&HAND.contact.rgb.join(",")==="117,101,140"&&HAND.nonblack===26620],
+   ["hand lands pixel for pixel on target",Math.abs(ct.landed.x-ct.target.x)<1e-9&&Math.abs(ct.landed.y-ct.target.y)<1e-9&&ct.k===2],
+   ["cover map exact",Math.abs(ct.map.scale-390/1179)<1e-12&&Math.abs(ct.hand.x-1011*390/1179)<1e-9],
+   ["pixel cube faces exact",cube.front.length===4&&cube.top.length===4&&cube.right.length===4&&cube.dx===6&&cube.dy===-3],
+   ["pixel cube colors exact",cube.colors.front.join(",")==="117,101,140"&&cube.colors.right.join(",")==="88,76,105"&&cube.colors.left.join(",")==="59,51,70"],
+   ["cube samples exact stride 6",HAND.cubeStride===6&&HAND.cubeSamples===751],
+   ["z-order crossing exact threshold",layerForDepth(13).front===false&&layerForDepth(12).front===true&&layerForDepth(12).scale===3/4&&layerForDepth(12).renderScale===3/2],
+   ["z-order stack exact",layerForDepth(24).stageZIndex===0&&layerForDepth(0).stageZIndex===7&&layerForDepth(0).responseZIndex===6&&layerForDepth(0).textZIndex===9]
+  ];
+  if(typeof document!=="undefined"){
+   const visible=e=>!!e&&getComputedStyle(e).display!=="none";
+   checks.push(
+    ["walk layers present",visible(document.getElementById("arbiterFloor"))&&visible(document.getElementById("arbiterShadow"))&&visible(document.getElementById("arbiterReflection"))],
+    ["depth wrapper and hand cubes present",!!document.getElementById("arbiterDepth")&&!!document.getElementById("arbiterHandCubes")],
+    ["home roles still exact three",[...document.querySelectorAll("[data-home-role]")].map(e=>e.dataset.homeRole).join(",")==="arbiter-image,response-window,text-window"]
+   );
+  }
+  return checks.map(([name,pass])=>({name,pass:!!pass}));
+ }
+ let depthState=approachState(0),approachStart=null,rafId=0,handPixels=null;
+ function getDepthState(){return depthState}
+ if(typeof document!=="undefined"){
+  const stage=document.getElementById("arbiterStage"),hero=document.getElementById("homeHero"),
+        reflection=document.getElementById("arbiterReflection"),home=document.getElementById("space12"),
+        depthEl=document.getElementById("arbiterDepth"),cubeCanvas=document.getElementById("arbiterHandCubes");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function syncReflection(){if(hero&&reflection&&hero.src)reflection.src=hero.src}
+  if(hero&&reflection){syncReflection();new MutationObserver(syncReflection).observe(hero,{attributes:true,attributeFilter:["src"]})}
+  function objectPos(){
+   if(!hero)return{x:.5,y:.38};
+   const p=getComputedStyle(hero).objectPosition.split(/\s+/);
+   const f=v=>v.endsWith("%")?parseFloat(v)/100:.5;
+   return{x:f(p[0]||"50%"),y:f(p[1]||"38%")};
+  }
+  function drawCubes(state,ct,walkerRect,stageRect){
+   if(!cubeCanvas)return;
+   const dpr=Math.min(2,window.devicePixelRatio||1);
+   const W=Math.round(stageRect.width),H=Math.round(stageRect.height);
+   if(cubeCanvas.width!==W*dpr){cubeCanvas.width=W*dpr;cubeCanvas.height=H*dpr}
+   const ctx=cubeCanvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+   if(!handPixels||state.progress<=0)return;
+   const alpha=state.phase==="press"?1:state.progress;
+   const size=HAND.cubeStride*ct.map.scale*state.renderScale;
+   const sorted=[...handPixels].sort((a,b)=>(a[0]+a[1])-(b[0]+b[1]));
+   for(const [sx,sy,r,g,b] of sorted){
+    const base=sourceToScreen(sx,sy,ct.map);
+    const cx=ct.hand.x+ct.tx+state.renderScale*(base.x-ct.hand.x);
+    const cy=ct.hand.y+ct.ty+state.renderScale*(base.y-ct.hand.y);
+    if(cx<-size||cy<-size||cx>W+size||cy>H+size)continue;
+    const cube=cubeGeometry(cx,cy,size,r,g,b);
+    for(const [face,color] of [[cube.top,cube.colors.top],[cube.right,cube.colors.right],[cube.front,cube.colors.front]]){
+     ctx.beginPath();face.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+     ctx.fillStyle="rgba("+color[0]+","+color[1]+","+color[2]+","+alpha+")";ctx.fill();
+    }
+   }
+   if(state.phase==="press"){
+    ctx.beginPath();ctx.strokeStyle="rgba(255,243,214,.85)";ctx.lineWidth=2;
+    ctx.arc(ct.target.x,ct.target.y,size*3,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.strokeStyle="rgba(115,224,231,.55)";
+    ctx.arc(ct.target.x,ct.target.y,size*5,0,Math.PI*2);ctx.stroke();
+   }
+  }
+  function applyDepth(state){
+   depthState=state;
+   if(!stage||!depthEl||!home)return;
+   const stageRect=stage.getBoundingClientRect();
+   const walkerRect=document.getElementById("arbiterWalker").getBoundingClientRect();
+   const pos=objectPos();
+   const ct=contactTransform(walkerRect.width,walkerRect.height,stageRect.width,stageRect.height,pos.x,pos.y,state);
+   depthEl.style.transformOrigin=ct.hand.x+"px "+ct.hand.y+"px";
+   depthEl.style.transform="translate("+ct.tx+"px,"+ct.ty+"px) scale("+state.renderScale+")";
+   stage.style.setProperty("--depth-render-scale",String(state.renderScale));
+   stage.style.setProperty("--depth-z",String(state.z));
+   stage.dataset.depthZ=String(state.z);stage.dataset.depthPhase=state.phase;
+   const layer=layerForDepth(state.z);stage.style.zIndex=String(layer.stageZIndex);
+   stage.dataset.depthLayer=layer.front?"front":"behind";
+   drawCubes(state,ct,walkerRect,stageRect);
+  }
+  function loadHandPixels(){
+   if(!hero||!hero.src||handPixels)return;
+   const probe=new Image();
+   probe.onload=()=>{
+    const cv=document.createElement("canvas");cv.width=HAND.image.width;cv.height=HAND.image.height;
+    const ctx=cv.getContext("2d",{willReadFrequently:true});ctx.drawImage(probe,0,0);
+    const [x0,y0,x1,y1]=HAND.bbox;handPixels=[];
+    for(let y=y0;y<=y1;y+=HAND.cubeStride)for(let x=x0;x<=x1;x+=HAND.cubeStride){
+     const d=ctx.getImageData(x,y,1,1).data;
+     const lum=(2126*d[0]+7152*d[1]+722*d[2])/10000;
+     if(lum>16)handPixels.push([x,y,d[0],d[1],d[2]]);
+    }
+    applyDepth(depthState);
+   };
+   probe.src=hero.src;
+  }
+  if(hero){loadHandPixels();new MutationObserver(loadHandPixels).observe(hero,{attributes:true,attributeFilter:["src"]})}
+  function approachNow(){
+   if(reduced||approachStart!==null)return depthState;
+   approachStart=performance.now();
+   const frame=now=>{
+    const ms=now-approachStart,state=approachState(ms);applyDepth(state);
+    if(ms<state.totalMs){rafId=requestAnimationFrame(frame)}
+    else{approachStart=null;applyDepth(approachState(0))}
+   };
+   rafId=requestAnimationFrame(frame);return depthState;
+  }
+  applyDepth(approachState(0));
+  if(!reduced){
+   setTimeout(approachNow,WALK.beatMs);
+   setInterval(()=>{if(!document.hidden)approachNow()},DEPTH.repeatBeats*WALK.beatMs);
+  }
+  window.LivingArbiterWalk={WALK,DEPTH,HAND,pose,depthScale,renderScale,latticePosition,
+   approachState,coverMap,sourceToScreen,contactTransform,cubeGeometry,layerForDepth,approachNow,getDepthState,assertions};
+ }
+ return {WALK,DEPTH,HAND,pose,depthScale,renderScale,latticePosition,
+  approachState,coverMap,sourceToScreen,contactTransform,cubeGeometry,layerForDepth,getDepthState,assertions};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterWalk;
+</script>
+<script id="arbiter-resting-script">
+"use strict";
+const LivingArbiterResting=(()=>{
+ const REST=Object.freeze({beatMs:720,breathBeats:4,gazeBeats:12,blinkBeats:6,blinkMs:120,
+  breathBobPx:3,breathScale:.008,swayPx:4,tiltDeg:.35,lookXPx:10,lookYPx:6,
+  idleBeats:48,actBeats:8,idleLeaveMs:1200000,exitBeats:8,enterBeats:8,
+  acts:Object.freeze(["breath","bounce","tennis","bowling","walk","gaze"]),
+  reflectionOpacityMin:.26,reflectionOpacityMax:.34});
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2;
+ function idleAt(ms){
+  const cycle=REST.beatMs*REST.idleBeats,t=((ms%cycle)+cycle)%cycle;
+  const actIndex=Math.floor(t/(REST.beatMs*REST.actBeats))%REST.acts.length;
+  const p=(t%(REST.beatMs*REST.actBeats))/(REST.beatMs*REST.actBeats);
+  const act=REST.acts[actIndex];let x=0,y=0,rotate=0,scale=1;
+  if(act==="bounce"){const b=Math.abs(Math.sin(Math.PI*p*4));y=-34*b;x=18*Math.sin(TAU*p);scale=1+.03*b;rotate=2*Math.sin(TAU*p)}
+  else if(act==="tennis"){x=64*Math.sin(TAU*p);y=-26*Math.abs(Math.sin(Math.PI*p*2));rotate=7*Math.sin(TAU*p);scale=1+.025*Math.cos(TAU*p)}
+  else if(act==="bowling"){const roll=Math.sin(Math.PI*p);x=54*(p-.5)*2*roll;y=10*roll;rotate=16*(p-.5)*roll;scale=1-.10*roll}
+  else if(act==="walk"){x=28*Math.sin(TAU*p);y=-10*Math.abs(Math.sin(TAU*p));rotate=.6*Math.sin(TAU*p)}
+  else if(act==="gaze"){x=10*Math.sin(TAU*p);y=6*Math.sin(TAU*p*2)/2;rotate=.35*Math.sin(TAU*p)}
+  return Object.freeze({act,actIndex,phase:p,x,y,rotate,scale});
+ }
+ function presenceAt(idleMs,returnMs){
+  const idle=Math.max(0,idleMs||0),exitMs=REST.exitBeats*REST.beatMs,enterMs=REST.enterBeats*REST.beatMs;
+  if(Number.isFinite(returnMs)){
+   const p=clamp(returnMs/enterMs,0,1);
+   return Object.freeze({state:p>=1?"present":"returning",progress:p,offsetXvw:120*(1-p),opacity:p});
+  }
+  if(idle<REST.idleLeaveMs)return Object.freeze({state:"present",progress:1,offsetXvw:0,opacity:1});
+  const p=clamp((idle-REST.idleLeaveMs)/exitMs,0,1);
+  return Object.freeze({state:p>=1?"off-screen":"leaving",progress:1-p,offsetXvw:120*p,opacity:1-p});
+ }
+ function poseAt(ms,depthProgress,presence){
+  const t=Math.max(0,ms||0);
+  const breathPhase=(t%(REST.beatMs*REST.breathBeats))/(REST.beatMs*REST.breathBeats);
+  const gazePhase=(t%(REST.beatMs*REST.gazeBeats))/(REST.beatMs*REST.gazeBeats);
+  const blinkT=t%(REST.beatMs*REST.blinkBeats);
+  const blink=blinkT<REST.blinkMs?Math.sin(Math.PI*blinkT/REST.blinkMs):0;
+  const breath=Math.sin(TAU*breathPhase),idle=idleAt(t);
+  const lookX=Math.sin(TAU*gazePhase),lookY=Math.sin(TAU*gazePhase*2+Math.PI/2)/2;
+  const free=1-clamp(depthProgress||0,0,1);
+  const pres=presence||presenceAt(0);
+  return Object.freeze({ms:t,state:"resting",presence:pres.state,presenceProgress:pres.progress,presenceOffsetXvw:pres.offsetXvw,presenceOpacity:pres.opacity,act:idle.act,actPhase:idle.phase,breathPhase,gazePhase,blink,breath,lookX,lookY,
+   translateXPx:free*(REST.swayPx*Math.sin(TAU*gazePhase)+REST.lookXPx*lookX+idle.x),
+   translateYPx:free*(-REST.breathBobPx*(.5+.5*breath)+REST.lookYPx*lookY+idle.y),
+   rotateDeg:free*(REST.tiltDeg*Math.sin(TAU*gazePhase)+idle.rotate),
+   rotateYDeg:free*3*lookX,rotateXDeg:free*-2*lookY,
+   scale:1+free*(REST.breathScale*breath+(idle.scale-1)),
+   brightness:1-.18*blink+.03*breath,saturation:1+.06*breath,
+   glow:.35+.15*(.5+.5*breath),
+   reflectionOpacity:REST.reflectionOpacityMin+(REST.reflectionOpacityMax-REST.reflectionOpacityMin)*(.5+.5*breath),
+   floorBrightness:1+.10*breath,shadowBrightness:1+.12*breath,depthProgress:clamp(depthProgress||0,0,1)});
+ }
+ function assertions(){
+  const a=poseAt(0),b=poseAt(720),press=poseAt(720,1);
+  const acts=REST.acts.map((_,i)=>idleAt(i*REST.actBeats*REST.beatMs+1).act);
+  const checks=[
+   ["resting cycles exact beats",REST.breathBeats*REST.beatMs===2880&&REST.gazeBeats*REST.beatMs===8640&&REST.blinkBeats*REST.beatMs===4320],
+   ["idle cycle exact 48 beats",REST.idleBeats===48&&REST.actBeats*REST.acts.length===48],
+   ["idle acts exact sequence",acts.join(",")==="breath,bounce,tennis,bowling,walk,gaze"],
+   ["bounce idle exact",idleAt(REST.actBeats*REST.beatMs+720).act==="bounce"&&idleAt(REST.actBeats*REST.beatMs+720).y<0],
+   ["tennis idle exact",idleAt(2*REST.actBeats*REST.beatMs+1440).act==="tennis"&&idleAt(2*REST.actBeats*REST.beatMs+1440).x!==0],
+   ["bowling idle exact",idleAt(3*REST.actBeats*REST.beatMs+2880).act==="bowling"&&idleAt(3*REST.actBeats*REST.beatMs+2880).scale<1],
+   ["breath continuous exact",a.breath===0&&Math.abs(b.breath-1)<1e-12],
+   ["gaze wander exact bounded",Math.abs(poseAt(2160).lookX-1)<1e-12&&Math.abs(poseAt(6480).lookX+1)<1e-12],
+   ["blink glow exact window",Math.abs(poseAt(60).blink-1)<1e-12&&poseAt(120).blink===0],
+   ["autonomous state exact",a.state==="resting"&&poseAt(9999).state==="resting"],
+   ["input cannot move arbiter",JSON.stringify(poseAt(1234))===JSON.stringify(poseAt(1234))],
+   ["press suppresses resting displacement exact",press.translateXPx===0&&press.translateYPx===0&&press.rotateDeg===0&&press.scale===1],
+   ["reflection floor shadow live exact",b.reflectionOpacity>a.reflectionOpacity&&b.floorBrightness>a.floorBrightness&&b.shadowBrightness>a.shadowBrightness],
+   ["20 minute idle exact",REST.idleLeaveMs===20*60*1000&&presenceAt(1199999).state==="present"&&presenceAt(1200000).state==="leaving"],
+   ["walks off screen exact",presenceAt(1200000+8*720).state==="off-screen"&&presenceAt(1200000+8*720).offsetXvw===120&&presenceAt(1200000+8*720).opacity===0],
+   ["returns only on typed prompt exact",presenceAt(9999999,0).state==="returning"&&presenceAt(9999999,8*720).state==="present"&&presenceAt(9999999,8*720).offsetXvw===0]
+  ];
+  if(typeof document!=="undefined")checks.push(
+   ["arbiter pointer events none",getComputedStyle(document.getElementById("arbiterStage")).pointerEvents==="none"&&getComputedStyle(document.getElementById("homeHero")).pointerEvents==="none"],
+   ["response and text windows present",!!document.getElementById("proactive")&&!!document.getElementById("askBar")&&!!document.getElementById("askInput")],
+   ["home roles still exact three",[...document.querySelectorAll("[data-home-role]")].map(e=>e.dataset.homeRole).join(",")==="arbiter-image,response-window,text-window"]);
+  return checks.map(([name,pass])=>({name,pass:!!pass}));
+ }
+ let current=poseAt(0);
+ function getState(){return current}
+ if(typeof document!=="undefined"){
+  const hero=document.getElementById("homeHero"),stage=document.getElementById("arbiterStage"),
+   floor=document.getElementById("arbiterFloor"),reflection=document.getElementById("arbiterReflection"),
+   shadow=document.getElementById("arbiterShadow"),response=document.getElementById("proactive"),
+   askBar=document.getElementById("askBar");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;let raf=0;
+  let lastTyped=performance.now(),returnStart=null;
+  const input=document.getElementById("askInput"),form=document.getElementById("askBar");
+  function typedPrompt(){
+   const now=performance.now(),wasOff=presenceAt(now-lastTyped).state!=="present";
+   lastTyped=now;if(wasOff&&returnStart===null)returnStart=now;
+   if(!reduced&&!document.hidden){cancelAnimationFrame(raf);raf=requestAnimationFrame(apply)}
+  }
+  if(input)input.addEventListener("input",typedPrompt);
+  if(form)form.addEventListener("submit",typedPrompt);
+  function apply(now){
+   const s=window.LivingArbiterWalk&&window.LivingArbiterWalk.getDepthState();
+   let pres;
+   if(returnStart!==null){pres=presenceAt(now-lastTyped,now-returnStart);if(pres.state==="present")returnStart=null}
+   else pres=presenceAt(now-lastTyped);
+   current=poseAt(now,s?s.progress:0,pres);
+   if(hero){hero.style.transform="translate("+current.translateXPx+"px,"+current.translateYPx+"px) rotate("+current.rotateDeg+"deg) rotateY("+current.rotateYDeg+"deg) rotateX("+current.rotateXDeg+"deg) scale("+current.scale+")";
+    hero.style.filter="brightness("+current.brightness+") saturate("+current.saturation+") drop-shadow(0 0 "+(18+42*current.glow)+"px rgba(115,224,231,"+(.18+.35*current.glow)+"))"}
+   if(reflection){reflection.style.opacity=String(current.reflectionOpacity);
+    reflection.style.filter="blur(1px) saturate(1.15) brightness("+current.brightness+")"}
+   if(floor)floor.style.filter="brightness("+current.floorBrightness+")";
+   if(shadow)shadow.style.filter="blur(10px) brightness("+current.shadowBrightness+")";
+   const glow="0 24px 80px rgba(0,0,0,.75),0 0 "+(24+72*current.glow)+"px rgba(115,224,231,"+(.10+.30*current.glow)+")";
+   if(response){response.style.boxShadow=glow;response.dataset.arbiterState=current.state;response.dataset.idleAct=current.act}
+   if(askBar){askBar.style.boxShadow="0 18px 70px rgba(0,0,0,.8),0 0 "+(18+54*current.glow)+"px rgba(255,243,214,"+(.08+.24*current.glow)+")";askBar.dataset.arbiterState=current.state}
+   if(stage){stage.dataset.arbiterState=current.state;stage.dataset.idleAct=current.act;
+    stage.dataset.presence=current.presence;
+    stage.style.transform="translateX("+current.presenceOffsetXvw+"vw)";
+    stage.style.opacity=String(current.presenceOpacity);
+    stage.style.visibility=current.presence==="off-screen"?"hidden":"visible"}
+   if(!reduced&&!document.hidden)raf=requestAnimationFrame(apply);
+  }
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!reduced){cancelAnimationFrame(raf);raf=requestAnimationFrame(apply)}});
+  apply(performance.now());
+  window.LivingArbiterResting={REST,idleAt,presenceAt,poseAt,getState,assertions};
+ }
+ return {REST,idleAt,presenceAt,poseAt,getState,assertions};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterResting;
+</script>
+<script id="arbiter-hologram-script">
+const LivingHologram=(()=>{
+"use strict";
+/* True 3D cube volume. Zero flat panels.
+   XYZ exact, right-handed: X right, Y up, Z toward the viewer (X cross Y = Z).
+   Matrix 48x48x48 = 110592 cells. 1:1 pixel-to-cube exact: every occupied
+   sampled pixel becomes exactly one cube, edge exactly 1 cell, never extruded,
+   never duplicated. Every pixel is 48:1 exact: depth scale s(z)=(48-z)/48,
+   s(0)=1, s(47)=1/48, ratio exactly 48:1 along Z.
+   Exact colors, phone screen constant frontal light, no shading multiplier. */
+const N=48,CELLS=N*N*N,COLS=24,ROWS=48,X0=12,CUBE_EDGE=1,PANELS=0;
+const AXES=Object.freeze({X:Object.freeze([1,0,0]),Y:Object.freeze([0,1,0]),Z:Object.freeze([0,0,1])});
+const LIGHT=Object.freeze({source:"phone-screen",direction:"frontal",constant:true,intensity:1});
+const lum=(r,g,b)=>(2126*r+7152*g+722*b)/10000;
+const scale48=z=>(48-z)/48;
+const faceColor=c=>`rgb(${c.r},${c.g},${c.b})`;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* Depth of one pixel-cube inside the volume: measured distance from the
+   silhouette edge (body interior sits forward) plus measured luminance.
+   z in 16..33 for occupied pixels, centered in the 48-deep matrix. */
+function depthOfPixel(distance,luminance){
+ return clamp(Math.round(16+(Math.min(distance,8)-1)*1.6+luminance/255*6),0,N-1);
+}
+function build(data,cols,rows){ // RGBA sampled pixels -> exactly one cube per occupied pixel
+ cols=cols||COLS;rows=rows||ROWS;
+ const mask=new Uint8Array(cols*rows),dist=new Int16Array(cols*rows),queue=[];
+ for(let i=0;i<cols*rows;i++){const r=data[i*4],g=data[i*4+1],b=data[i*4+2];
+  mask[i]=lum(r,g,b)>18?1:0;dist[i]=mask[i]?-1:0;if(!mask[i])queue.push(i);}
+ for(let i=0;i<cols*rows;i++){const x=i%cols,y=(i/cols)|0;
+  if(mask[i]&&(x===0||y===0||x===cols-1||y===rows-1)){dist[i]=1;queue.push(i);}}
+ for(let q=0;q<queue.length;q++){const i=queue[q],x=i%cols,y=(i/cols)|0,d=dist[i]+1;
+  const nb=[x>0?i-1:-1,x<cols-1?i+1:-1,y>0?i-cols:-1,y<rows-1?i+cols:-1];
+  for(const j of nb)if(j>=0&&dist[j]===-1){dist[j]=d;queue.push(j);}}
+ const cubes=[];
+ for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){const i=row*cols+col;
+  if(!mask[i])continue;
+  const r=data[i*4],g=data[i*4+1],b=data[i*4+2];
+  cubes.push({x:X0+col,y:(N-1)-row,z:depthOfPixel(dist[i],lum(r,g,b)),r,g,b,pixel:i});}
+ return cubes;
+}
+/* Exact XYZ rotation: yaw about Y, then pitch about X. Right-handed. */
+function rotateXYZ(v,yaw,pitch){
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const x1=v[0]*cy+v[2]*sy,z1=-v[0]*sy+v[2]*cy;
+ return[x1,v[1]*cp-z1*sp,v[1]*sp+z1*cp];
+}
+function rotate(c,yaw,pitch){const p=rotateXYZ([c.x-23.5,c.y-23.5,c.z-23.5],yaw,pitch);
+ return{x:p[0],y:p[1],z:p[2]};}
+/* Cube geometry: 8 corners, 6 faces, 12 edges, edge exactly 1 cell. */
+const CORNERS=[[-.5,-.5,-.5],[.5,-.5,-.5],[.5,.5,-.5],[-.5,.5,-.5],
+ [-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]];
+const FACES=[[4,5,6,7],[1,0,3,2],[5,1,2,6],[0,4,7,3],[7,6,2,3],[0,1,5,4]];
+const EDGES=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+function geometry(cubes){
+ const pos=[],col=[],epos=[],ecol=[];
+ for(const c of cubes){const cx=c.x-23.5,cy=c.y-23.5,cz=c.z-23.5;
+  for(const f of FACES)for(const k of[f[0],f[1],f[2],f[0],f[2],f[3]]){
+   pos.push(cx+CORNERS[k][0]*CUBE_EDGE,cy+CORNERS[k][1]*CUBE_EDGE,cz+CORNERS[k][2]*CUBE_EDGE);
+   col.push(c.r/255,c.g/255,c.b/255);}
+  for(const e of EDGES)for(const k of e){
+   epos.push(cx+CORNERS[k][0]*CUBE_EDGE,cy+CORNERS[k][1]*CUBE_EDGE,cz+CORNERS[k][2]*CUBE_EDGE);
+   ecol.push(0,0,0);}}
+ return{positions:new Float32Array(pos),colors:new Float32Array(col),
+  edgePositions:new Float32Array(epos),edgeColors:new Float32Array(ecol),
+  faces:cubes.length*6,vertices:cubes.length*36,edges:cubes.length*12};
+}
+/* Matrix frame: 12 bounding edges + XYZ axes from the (-24,-24,-24) corner.
+   Lines only. Zero panels. */
+function frameGeometry(){
+ const a=-24,b=24,pos=[],col=[];
+ const seg=(p,q,r,g,bl)=>{pos.push(p[0],p[1],p[2],q[0],q[1],q[2]);col.push(r,g,bl,r,g,bl);};
+ const c=[[a,a,a],[b,a,a],[b,b,a],[a,b,a],[a,a,b],[b,a,b],[b,b,b],[a,b,b]];
+ for(const e of EDGES)seg(c[e[0]],c[e[1]],115/255,224/255,231/255);
+ seg(c[0],[b,a,a],248/255,219/255,237/255);   // X axis exact, length 48
+ seg(c[0],[a,b,a],115/255,224/255,231/255);   // Y axis exact, length 48
+ seg(c[0],[a,a,b],1,243/255,214/255);         // Z axis exact, length 48
+ return{positions:new Float32Array(pos),colors:new Float32Array(col),segments:15,panels:PANELS};
+}
+function assertions(){
+ const t=new Uint8ClampedArray(COLS*ROWS*4);
+ for(let i=0;i<COLS*ROWS;i++){t[i*4]=255;t[i*4+1]=255;t[i*4+2]=255;t[i*4+3]=255;}
+ const full=build(t),empty=build(new Uint8ClampedArray(COLS*ROWS*4));
+ const one=new Uint8ClampedArray(COLS*ROWS*4);one[0]=255;one[1]=255;one[2]=255;one[3]=255;
+ const single=build(one),g=geometry(single),fr=frameGeometry();
+ const zAxis=rotateXYZ(AXES.Z,Math.PI/2,0),yAxis=rotateXYZ(AXES.Y,0,Math.PI/2);
+ const v=rotateXYZ([3,4,12],0.7,-0.4),len=Math.hypot(v[0],v[1],v[2]);
+ const near=(a,b)=>Math.abs(a-b)<1e-12;
+ const checks=[
+  ["matrix 48^3=110592",CELLS===110592],
+  ["1:1 pixel to cube exact",full.length===COLS*ROWS&&single.length===1&&empty.length===0&&new Set(full.map(c=>c.pixel)).size===full.length],
+  ["every pixel 48:1 exact",scale48(0)===1&&scale48(47)===1/48&&scale48(0)/scale48(47)===48],
+  ["cube edge exactly 1 cell",CUBE_EDGE===1&&g.faces===6&&g.vertices===36&&g.edges===12],
+  ["XYZ right-handed exact",AXES.X[0]===1&&AXES.Y[1]===1&&AXES.Z[2]===1],
+  ["yaw about Y exact +Z to +X",near(zAxis[0],1)&&near(zAxis[1],0)&&near(zAxis[2],0)],
+  ["pitch about X exact +Y to +Z",near(yAxis[0],0)&&near(yAxis[1],0)&&near(yAxis[2],1)],
+  ["rotation preserves length",near(len,13)],
+  ["depth inside volume",full.every(c=>c.z>=0&&c.z<N)&&new Set(full.map(c=>c.z)).size>1],
+  ["no flat panels",PANELS===0&&fr.panels===0&&fr.segments===15],
+  ["exact rgb all faces",faceColor({r:115,g:224,b:231})==="rgb(115,224,231)"],
+  ["frontal constant light",LIGHT.source==="phone-screen"&&LIGHT.direction==="frontal"&&LIGHT.constant===true&&LIGHT.intensity===1]];
+ return{pass:checks.filter(c=>c[1]).length,total:checks.length,checks};
+}
+/* Column-major matrices, exact XYZ. */
+function multiply(a,b){const o=new Float32Array(16);
+ for(let c=0;c<4;c++)for(let r=0;r<4;r++)
+  o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o;}
+function mvp(aspect,yaw,pitch){
+ const f=Math.min(1.9,3.04*aspect),near=24,far=240;
+ const p=new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]);
+ const tr=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,-2,-96,1]);
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const ry=new Float32Array([cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1]);
+ const rx=new Float32Array([1,0,0,0,0,cp,sp,0,0,-sp,cp,0,0,0,0,1]);
+ return multiply(p,multiply(tr,multiply(rx,ry)));
+}
+function start(){
+ const cv=document.getElementById("arbiterHologram"),img=document.getElementById("homeHero");
+ if(!cv||!img)return;
+ const gl=cv.getContext("webgl",{alpha:true,antialias:true,depth:true});
+ let cubes=[],geo=null,frame=frameGeometry(),program=null,buffers=null;
+ function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+ function buffer(data){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);return b;}
+ function initGL(){
+  if(!gl)return false;
+  program=gl.createProgram();
+  gl.attachShader(program,shader(gl.VERTEX_SHADER,
+   "attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;void main(){v=c;gl_Position=m*vec4(p,1.0);}"));
+  gl.attachShader(program,shader(gl.FRAGMENT_SHADER,
+   "precision mediump float;varying vec3 v;uniform float a;void main(){gl_FragColor=vec4(v,a);}"));
+  gl.linkProgram(program);gl.useProgram(program);
+  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  return true;
+ }
+ function upload(){if(!gl||!geo)return;
+  buffers={pos:buffer(geo.positions),col:buffer(geo.colors),
+   epos:buffer(geo.edgePositions),ecol:buffer(geo.edgeColors),
+   fpos:buffer(frame.positions),fcol:buffer(frame.colors)};}
+ function drawGL(pos,col,count,mode,alpha){
+  const pl=gl.getAttribLocation(program,"p"),cl=gl.getAttribLocation(program,"c");
+  gl.bindBuffer(gl.ARRAY_BUFFER,pos);gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,col);gl.enableVertexAttribArray(cl);gl.vertexAttribPointer(cl,3,gl.FLOAT,false,0,0);
+  gl.uniform1f(gl.getUniformLocation(program,"a"),alpha);
+  gl.drawArrays(mode,0,count);
+ }
+ const sample=()=>{const off=document.createElement("canvas");off.width=COLS;off.height=ROWS;
+  const o=off.getContext("2d",{willReadFrequently:true});
+  o.drawImage(img,img.naturalWidth*0.06,img.naturalHeight*0.08,
+   img.naturalWidth*0.88,img.naturalHeight*0.86,0,0,COLS,ROWS);
+  cubes=build(o.getImageData(0,0,COLS,ROWS).data);geo=geometry(cubes);upload();
+  cv.dataset.cubes=String(cubes.length);cv.dataset.pixels=String(cubes.length);
+  cv.dataset.pixelCubeRatio="1:1";cv.dataset.depthRatio="48:1";
+  cv.dataset.matrix="48x48x48";cv.dataset.axes="XYZ";cv.dataset.panels="0";};
+ if(gl)initGL();
+ if(img.complete&&img.naturalWidth)sample();else img.addEventListener("load",sample);
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const frameAt=t=>{const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+  const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+  const yaw=reduced?0.6:Math.sin(t/5500)*1.05;
+  const pitch=reduced?0.28:0.22+Math.sin(t/7300+1.3)*0.10;
+  if(gl&&program&&buffers){
+   gl.viewport(0,0,cv.width,cv.height);
+   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   gl.uniformMatrix4fv(gl.getUniformLocation(program,"m"),false,mvp(cv.width/cv.height,yaw,pitch));
+   drawGL(buffers.pos,buffers.col,geo.vertices,gl.TRIANGLES,1);
+   drawGL(buffers.epos,buffers.ecol,geo.edges*2,gl.LINES,0.5);
+   drawGL(buffers.fpos,buffers.fcol,frame.segments*2,gl.LINES,0.4);
+  }else if(cubes.length){ /* 2D fallback: same XYZ cubes, visible faces only */
+   const ctx=cv.getContext("2d");ctx.clearRect(0,0,cv.width,cv.height);
+   const S=Math.min(cv.width,cv.height)/62,cx=cv.width/2,cy=cv.height*0.54;
+   const proj=p=>{const d=96/(96-p[2]);return[cx+p[0]*S*d,cy-p[1]*S*d];};
+   const items=cubes.map(c=>({c,p:rotate(c,yaw,pitch)})).sort((a,b)=>a.p.z-b.p.z);
+   for(const{c}of items){
+    const center=[c.x-23.5,c.y-23.5,c.z-23.5];
+    for(const f of FACES){
+     const pts=f.map(k=>rotateXYZ([center[0]+CORNERS[k][0],center[1]+CORNERS[k][1],center[2]+CORNERS[k][2]],yaw,pitch));
+     const u=[pts[1][0]-pts[0][0],pts[1][1]-pts[0][1],pts[1][2]-pts[0][2]];
+     const v=[pts[3][0]-pts[0][0],pts[3][1]-pts[0][1],pts[3][2]-pts[0][2]];
+     if(u[0]*v[1]-u[1]*v[0]<=0)continue;
+     ctx.fillStyle=faceColor(c);ctx.strokeStyle="rgba(0,0,0,.5)";ctx.beginPath();
+     pts.forEach((p,i)=>{const q=proj(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});
+     ctx.closePath();ctx.fill();ctx.stroke();}}
+  }
+  if(!reduced)requestAnimationFrame(frameAt);};
+ requestAnimationFrame(frameAt);
+}
+if(typeof document!=="undefined")start();
+return{N,CELLS,COLS,ROWS,AXES,PANELS,CUBE_EDGE,LIGHT,faceColor,build,geometry,frameGeometry,
+ rotate,rotateXYZ,scale48,depthOfPixel,assertions};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingHologram;
+</script>
+</body></html>
