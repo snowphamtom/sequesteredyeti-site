@@ -13,8 +13,8 @@
     "color": "#fff3d6"
   },
   "source": {
-    "bytes": 312538,
-    "sha256": "dfb8522708814fe62db560d2eb0a6c7dc2cbe8b0c34ab741137c9ad66ab282d5"
+    "bytes": 347309,
+    "sha256": "ee7da94d11f3a14e8e5a5d6dc5204c46b4201e0aab188fd97f22f7558c9dfea2"
   },
   "pointers": [
     {
@@ -2874,5 +2874,360 @@
       "touchResponse": false,
       "sourceEmbedded": false
     }
+  },
+  "multispectrumCodecHarp": {
+    "files": 2,
+    "distinctSha256": 2,
+    "bytes": 834826,
+    "pixels": 4363479,
+    "uniqueColorsSummed": 201702,
+    "occupancy48Summed": 3450,
+    "occupancyCellsEach": 2304,
+    "images": [
+      {
+        "name": "multispectrum-vision-lenses",
+        "bytes": 370528,
+        "sha256": "bf21a299cb936919b5d04718b7b04febe9f75571b2a45c7b61f8d7c0940a88ae",
+        "format": "JPEG",
+        "width": 1179,
+        "height": 1145,
+        "pixels": 1349955,
+        "aspect": 1.0296943231441047,
+        "uniqueColors": 179644,
+        "dominant": [
+          5,
+          4,
+          9
+        ],
+        "dominantCount": 318677,
+        "meanRGB": [
+          83.24654155138505,
+          64.70707838409429,
+          67.4187339577986
+        ],
+        "lumaMean": 68.84434978588176,
+        "brightest": [
+          255,
+          255,
+          255
+        ],
+        "darkest": [
+          0,
+          0,
+          0
+        ],
+        "occupancy48": 1683
+      },
+      {
+        "name": "codec-harp-fractal",
+        "bytes": 464298,
+        "sha256": "560657d706c9ee038079f744f35c26c09adbb1bb86e249f9d1e96b84759d1b85",
+        "format": "JPEG",
+        "width": 1179,
+        "height": 2556,
+        "pixels": 3013524,
+        "aspect": 0.4612676056338028,
+        "uniqueColors": 22058,
+        "dominant": [
+          10,
+          10,
+          10
+        ],
+        "dominantCount": 616376,
+        "meanRGB": [
+          75.26143213062183,
+          73.5659075554069,
+          70.90496309304322
+        ],
+        "lumaMean": 73.73425588991493,
+        "brightest": [
+          255,
+          255,
+          255
+        ],
+        "darkest": [
+          0,
+          0,
+          0
+        ],
+        "occupancy48": 1767
+      }
+    ],
+    "lenses": [
+      "thermal-inferno",
+      "nvg-green-phosphor",
+      "ultraviolet-cyberpunk",
+      "x-ray-radiographic"
+    ],
+    "reported": {
+      "title": "OPERATIONS & VALUES BASELINE PROTOCOLS - MULTI-SPECTRUM VISION LENSES",
+      "axes": "48 Odd Column Masks",
+      "colorbar": [
+        0,
+        6
+      ],
+      "harpTitle": "48-NOTE CHROMATIC HARP - 5/3 FRACTAL BINARY ODOMETER",
+      "range": "C2..B5",
+      "white": 28,
+      "black": 20,
+      "upperBlack": 2,
+      "lowerBlack": 3,
+      "ratio": "5/3",
+      "bpm": 124,
+      "quarterDigits": "0.4839",
+      "legato": true,
+      "distancePattern": [
+        124,
+        282,
+        352,
+        253,
+        100,
+        17
+      ],
+      "distanceRepeats": 8,
+      "distanceCycleSum": 1128,
+      "thermalFormula": "popcount+distance/100",
+      "popcountDistribution": {
+        "0": 0,
+        "1": 0,
+        "2": 3,
+        "3": 8,
+        "4": 16,
+        "5": 15,
+        "6": 6
+      },
+      "popcountRangeDigits": "1..6"
+    },
+    "computed": {
+      "masks": "odd 3..97 step 2",
+      "maskCount": 48,
+      "matrixCells": 2304,
+      "matrixValueCounts": {
+        "0": 48,
+        "1": 248,
+        "2": 564,
+        "3": 704,
+        "4": 506,
+        "5": 200,
+        "6": 34
+      },
+      "matrixSum": 6716,
+      "matrixMean": 2.9149305555555554,
+      "pairHistogram": {
+        "1": 124,
+        "2": 282,
+        "3": 352,
+        "4": 253,
+        "5": 100,
+        "6": 17
+      },
+      "pairs": 1128,
+      "maxDistance": 6,
+      "maxCells": 34,
+      "sum128Pairs": 17,
+      "popcountDistribution": {
+        "2": 6,
+        "3": 15,
+        "4": 16,
+        "5": 9,
+        "6": 2
+      },
+      "popcountRange": [
+        2,
+        6
+      ],
+      "popcountSum": 178,
+      "rowOnes": [
+        48,
+        24,
+        24,
+        24,
+        24,
+        17,
+        17
+      ],
+      "white": 28,
+      "black": 20,
+      "octaves": 4,
+      "ratio": 1.6666666666666667,
+      "quarterSec": 0.4838709677419355
+    },
+    "integration": "LivingMultispectrumCodecHarp canvas behind wireframe arbiter; six acts x8 beats=48; screen-center origin; 1:48 depth; zero panels; no touch; source images measured, not embedded"
+  },
+  "oceanWireframe": {
+    "files": 1,
+    "bytes": 988218,
+    "sha256": "0178c906155e232f7c5b3ea000c80efed10c8f75fa05f1c00ad9e249ae1d0625",
+    "format": "JPEG",
+    "width": 1179,
+    "height": 2096,
+    "pixels": 2471184,
+    "aspect": 0.5625,
+    "uniqueColors": 99117,
+    "dominant": [
+      0,
+      8,
+      15
+    ],
+    "dominantCount": 66012,
+    "meanRGB": [
+      12.087510683138124,
+      47.69888401673044,
+      55.49755420883269
+    ],
+    "lumaMean": 40.69097003387849,
+    "lumaMedian": 26.634,
+    "brightest": [
+      243,
+      255,
+      255
+    ],
+    "darkest": [
+      0,
+      0,
+      0
+    ],
+    "occupancy48": 2009,
+    "occupancyCells": 2304,
+    "cyan": {
+      "rule": "B>R+30 and G>R+20",
+      "count": 1295577,
+      "share": 0.5242737894062117,
+      "centroid": [
+        636.4962707735626,
+        1082.2166980426482
+      ]
+    },
+    "brightLumaGt128": 129450,
+    "horizon": {
+      "row": 549,
+      "fraction": 0.2619274809160305,
+      "rowLumaJump": 7.2591545377438536,
+      "skyRows": 549,
+      "skyPixels": 647271,
+      "oceanRows": 1547,
+      "oceanPixels": 1823913
+    },
+    "grid": {
+      "cols": 48,
+      "rows": 48,
+      "vertices": 2304
+    },
+    "depthGeography": {
+      "held": {
+        "exifEntries": 5,
+        "orientation": 1,
+        "xResolution": 72,
+        "yResolution": 72,
+        "gpsEntries": 0,
+        "captureDatetime": null,
+        "horizonRow": 549,
+        "horizonFraction": 0.2619274809160305
+      },
+      "generatedDepth": {
+        "rows": 48,
+        "scaleFormula": "(48-z)/48",
+        "nearAnchorFt": 10,
+        "distanceFormulaFt": "480/(48-z)",
+        "samplesFt": {
+          "0": 10,
+          "12": 13.333333333333334,
+          "24": 20,
+          "36": 40,
+          "47": 480
+        },
+        "horizonLimit": "scale 0, infinite distance"
+      },
+      "conditionalStandard": {
+        "label": "STANDARD spherical-Earth model, not this place",
+        "eyeHeightFt": 6,
+        "eyeHeightM": 1.8288,
+        "earthRadiusM": 6371000,
+        "horizonDistanceM": 4827.273862596719,
+        "horizonDistanceMi": 2.999528915257843,
+        "dipDeg": 0.04341270852195532
+      },
+      "refused": [
+        "geographic location REFUSED-UNHELD: GPS IFD empty",
+        "camera position/height REFUSED-UNHELD",
+        "ocean bathymetric depth REFUSED-UNHELD",
+        "place/time REFUSED-UNHELD: no capture datetime"
+      ]
+    },
+    "integration": "LivingOceanWireframe canvas behind wireframe arbiter; 48x48 vertices; 48-beat wave phase 7.5 deg/beat; horizon at measured fraction; 1:48 depth; zero panels; no touch; source image measured, not embedded"
+  },
+  "everythingHybrid": {
+    "inventoryBefore": {
+      "canvases": 13,
+      "scriptBlocks": 35,
+      "topics": 37,
+      "certaintyKeys": 59
+    },
+    "inventoryAfter": {
+      "canvases": 14,
+      "scriptBlocks": 36,
+      "topics": 38,
+      "certaintyKeys": 60
+    },
+    "core": {
+      "masks": 48,
+      "maskRange": [
+        3,
+        97
+      ],
+      "notes": 48,
+      "noteRange": "C2..B5",
+      "white": 28,
+      "black": 20,
+      "ratio": 1.6666666666666667,
+      "pairs": 1128,
+      "pairHistogram": [
+        124,
+        282,
+        352,
+        253,
+        100,
+        17
+      ],
+      "sum128Pairs": 17,
+      "doors": 7140,
+      "sidon": 69184,
+      "elements": 118,
+      "swarm": 168,
+      "arbiters": 21,
+      "dossier": 101,
+      "proof": 42,
+      "cubeSideFt": 48,
+      "cubeCells": 110592,
+      "roomCuFt": 1000,
+      "bothHeightFt": 6,
+      "distanceFt": 10,
+      "mirrorPlaneZ": 5,
+      "occupiedCubes": 468,
+      "lenses": 4,
+      "lensBeatsEach": 12,
+      "roots": 240,
+      "deltoidCusps": 3,
+      "visualHorizontalDeg": 200,
+      "visualVerticalDeg": 135,
+      "retinalImageMm": 10.2,
+      "silkBuilders": 48,
+      "cycles": 13,
+      "beatMs": 720,
+      "masterMs": 34560
+    },
+    "ocean": {
+      "horizonRow": 549,
+      "horizonFraction": 0.2619274809160305,
+      "cyanDominant": 1295577,
+      "geographicLocation": "REFUSED-UNHELD: GPS IFD empty"
+    },
+    "field": "cell(col,row): color=lensPalette[beat/12][hamming(mask[col],mask[row])], height=oceanWave(col,row,beat), depth scale (48-row)/48, note=col, phase 7.5deg/beat",
+    "grid": {
+      "cols": 48,
+      "rows": 48,
+      "cells": 2304
+    },
+    "integration": "LivingEverythingHybrid canvas behind wireframe arbiter; all layers computed together every 720ms beat; zero panels; no touch; visible home arbiter + response + text only"
   }
 }

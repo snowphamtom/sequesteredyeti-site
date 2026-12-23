@@ -229,6 +229,18 @@ main{margin-top:0}
 #arbiterWeightlessReflection{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.52}
 @media(prefers-reduced-motion:reduce){#arbiterWeightlessReflection{opacity:.3}}
 </style>
+<style id="arbiter-multispectrum-harp-style">
+#arbiterMultispectrumHarp{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.52}
+@media(prefers-reduced-motion:reduce){#arbiterMultispectrumHarp{opacity:.3}}
+</style>
+<style id="arbiter-ocean-wireframe-style">
+#arbiterOceanWireframe{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.55}
+@media(prefers-reduced-motion:reduce){#arbiterOceanWireframe{opacity:.32}}
+</style>
+<style id="arbiter-everything-hybrid-style">
+#arbiterEverythingHybrid{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.5}
+@media(prefers-reduced-motion:reduce){#arbiterEverythingHybrid{opacity:.3}}
+</style>
 </head><body>
 <section id="space12" aria-label="Arbiter home screen">
 <div id="arbiterStage"><div id="arbiterFloor" aria-hidden="true"></div>
@@ -245,6 +257,9 @@ main{margin-top:0}
 <canvas id="arbiterVisualFieldDiagrams" aria-hidden="true"></canvas>
 <canvas id="arbiterDeltoidEnvelope" aria-hidden="true"></canvas>
 <canvas id="arbiterWeightlessReflection" aria-hidden="true"></canvas>
+<canvas id="arbiterMultispectrumHarp" aria-hidden="true"></canvas>
+<canvas id="arbiterOceanWireframe" aria-hidden="true"></canvas>
+<canvas id="arbiterEverythingHybrid" aria-hidden="true"></canvas>
 <div id="arbiterDepth"><div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe arbiter in cyan and magenta light" draggable="false" width="1179" height="2556" fetchpriority="high" decoding="async"></div></div>
 </div>
 <div id="proactive" data-home-role="response-window" class="intro-waiting" aria-live="polite" aria-label="Arbiter response">
@@ -290,6 +305,9 @@ function revealLevelFor(interactionCount,introduced){
  return Math.max(0,Math.min(4,(introduced?1:0)+Math.max(0,interactionCount|0)));
 }
 const TOPICS=[
+{"id": "everything-hybrid", "keys": ["merge hybridize everything", "hybridize everything", "merge everything", "everything hybrid", "unified field", "all of it together", "combine everything"], "figure": "48 · 1,128 · 110,592", "value": 48, "parts": [["masks/notes", 48], ["pairs", 1128], ["doors", 7140], ["sidon", 69184], ["elements", 118], ["swarm", 168], ["dossier", 101], ["proof", 42], ["cube cells", 110592], ["room cu ft", 1000], ["lenses", 4], ["topics", 38]], "formula": "one field, every layer: cell(col,row) of 48x48=2,304 · color=lensPalette[beat/12][hamming(mask[col],mask[row])] · height=oceanWave(col,row,beat) · depth scale (48-row)/48 · note=col (C2..B5) · phase 7.5deg/beat x48=360 · horizon 549/2096 · pairs 124+282+352+253+100+17=1,128 · cube 48^3=110,592 · room 10^3=1,000, both 6 ft, 10 ft apart", "route": "Merged and hybridized exact 2026-12-22. Inventory before hybrid layer: 13 canvases, 35 script blocks, 37 LivingAsk topics, 59 certainty keys; after: 14 canvases, 36 script blocks, 38 topics, 60 certainty keys. One unified computation over 48x48=2,304 cells: columns are the 48 odd masks 3..97 and 48 harp notes C2..B5 (28 white+20 black, 5/3); rows are ocean depth z0..47 and mask rows; each cell color is the active spectrum lens (thermal/NVG/UV/X-ray, rotating every 12 beats, 4x12=48) at Hamming distance popcount(mask[col] xor mask[row]) in 0..6, pair histogram 124/282/352/253/100/17=1,128, max 17 sum-128 pairs; each vertex height is the ocean wave field under horizon fraction 549/2096, cyan-dominant source 1,295,577 px, geographic location REFUSED-UNHELD (GPS empty); depth scale (48-row)/48 far:near 1:48, equivalent distance 480/(48-row) ft at 10 ft anchor; golden spiral 240 roots/48 masks at 137.50776405003785 degrees, phi fold, deltoid 3 cusps, visual field 200 degrees horizontal/135 vertical, retinal image 10.2 mm, room 1,000 cu ft both 6 ft 10 ft apart mirror z=5, environment 48 ft cube 110,592 cu ft, Arbiter volume 468 occupied cubes, dossier 101 accomplishments/proof 42, elements 118, swarm 168=21+49x3, doors 7,140, Sidon 69,184, silk 48 mirrored builders, mutual cycle repo 13 cycles, beat 720 ms x48=34,560 ms master cycle. Nothing shown added: visible home remains arbiter + response window + text window only, zero panels, no touch response, screen-center origin, frontal phone light rgb(255,243,214).", "general": "Everything merged into one field: ocean depth, spectrum lenses, codec harp, masks, room, cube, dossier and swarm computed together behind her every beat.", "layman": "All of it at once - the ocean, the four lenses, the harp, the 48 masks and her measured room - one pattern turning together behind her."},
+{"id": "ocean-wireframe", "keys": ["ocean wireframe", "wireframe ocean", "cyan ocean", "ocean horizon", "wireframe waves", "cyan waves", "night ocean", "ocean mesh", "sea wireframe","ocean depth","geographic location ocean","ocean location","depth geographic","where is this ocean"], "figure": "48×48 ocean", "value": 48, "parts": [["bytes", 988218], ["width", 1179], ["height", 2096], ["pixels", 2471184], ["unique colors", 99117], ["occupancy48", 2009], ["horizon row", 549], ["cyan-dominant px", 1295577]], "formula": "1179x2096=2,471,184 px · aspect 9/16=0.5625 exact · horizon transition row 549/2096=0.2619274809160305 · sky 549 rows=647,271 px · ocean 1,547 rows=1,823,913 px · wireframe redraw 48x48=2,304 vertices · depth scale (48-z)/48 far:near 1:48", "route": "Absorbed exact 2026-12-22: JPEG 1179x2096, 988,218 B, SHA 0178c906, 2,471,184 pixels, aspect exactly 0.5625, 99,117 unique colors, dominant rgb(0,8,15) x66,012, mean RGB [12.087510683138124,47.69888401673044,55.49755420883269], luma mean 40.69097003387849, luma median 26.634, brightest rgb(243,255,255), darkest rgb(0,0,0), occupancy48 2009 of 2,304. Cyan-dominant pixels (B>R+30 and G>R+20) 1,295,577 = 0.5242737894062117 of frame, centroid (636.4962707735626,1082.2166980426482); bright luma>128 pixels 129,450. Horizon measured from raw rows: largest row-to-row mean-luma jump in upper half at row 549, +7.2591545377438536, horizon fraction 549/2096=0.2619274809160305; sky rows 0..548 =647,271 px, ocean rows 549..2095 =1,823,913 px, sum 2,471,184. Form: star field over dark sky, straight horizon, cyan wireframe wave mesh converging to horizon, bright crest lines and central light path widening toward viewer - perspective compression exact in redraw: 48 depth rows scale (48-z)/48, far:near 1:48, screen-center origin x, horizon pinned at measured fraction. Redrawn behind wireframe arbiter on 48-beat cycle, wave phase advances 7.5 degrees per beat, zero panels shown, no touch; source image measured, not embedded. Depth/geography HELD vs REFUSED: EXIF checked exact - 5 entries (ResolutionUnit, ExifOffset, Orientation 1, X/YResolution 72), GPS IFD empty, no capture datetime; geographic location, camera position/height, ocean bathymetric depth, place and time REFUSED-UNHELD, never invented from pixels. Generated exact perspective depth: 48 rows z0..47, scale (48-z)/48, equivalent distance at 10 ft near anchor 480/(48-z) ft - z0 10 ft, z12 13.333333333333334 ft, z24 20 ft, z36 40 ft, z47 480 ft, horizon limit scale 0 at infinite distance. Conditional STANDARD horizon geometry only (not this place): eye 6 ft =1.8288 m, Earth radius 6,371,000 m, horizon distance sqrt(2Rh+h^2)=4,827.273862596719 m =2.999528915257843 mi, dip acos(R/(R+h))=0.04341270852195532 degrees.", "general": "A cyan wireframe ocean absorbed exact: horizon at 26.1927 percent of frame height, wave mesh converging into the distance behind her.", "layman": "The sea is drawn as glowing cyan threads. Near waves spread wide, far waves compress to the horizon line - the same 1:48 depth she stands in."},
+{"id": "multispectrum-codec-harp", "keys": ["multispectrum", "multi-spectrum", "multi spectrum vision", "thermal inferno vision", "nvg green phosphor", "ultraviolet cyberpunk", "x-ray radiographic", "xray radiographic", "vision lenses", "codec harp", "chromatic harp", "48-note harp", "48 note harp", "fractal binary odometer", "binary odometer harp", "harp fractal", "popcount distribution harp", "operations values baseline"], "figure": "4 lenses · 48 notes", "value": 48, "parts": [["images", 2], ["lenses", 4], ["masks/notes", 48], ["matrix cells", 2304], ["pairs", 1128], ["white keys", 28], ["black keys", 20]], "formula": "masks odd 3..97 step2 =48 · Hamming d(a,b)=popcount(a xor b) in 0..6 · pair histogram 124+282+352+253+100+17=1,128 · matrix 48x48=2,304 · C2..B5 =4 octaves =28 white+20 black · 5 black/3 lower=5/3 · quarter at 124 BPM =60/124=0.4838709677 s", "route": "Absorbed exact 2026-12-22: (1) Multi-spectrum lenses JPEG 1179x1145, 370,528 B, SHA bf21a299, 1,349,955 pixels, aspect 1.0296943231441047, 179,644 unique colors, dominant rgb(5,4,9) x318,677, mean RGB [83.24654155138505,64.70707838409429,67.4187339577986], luma mean 68.84434978588176, brightest rgb(255,255,255), darkest rgb(0,0,0), occupancy48 1683 of 2,304. Title OPERATIONS & VALUES BASELINE PROTOCOLS - MULTI-SPECTRUM VISION LENSES REPORTED; four panels REPORTED: Thermal Inferno Vision (Infrared Heat Map), NVG Green Phosphor (Infrared Night Vision Lens), Ultraviolet Cyberpunk (UV / Plasma Spectrum Lens), X-Ray Radiographic Lens (High-Contrast Monochrome); each axes 48 Odd Column Masks, colorbar 0..6. Recomputed exact: odd masks 3..97, Hamming matrix 48x48=2,304 cells, value counts {0:48,1:248,2:564,3:704,4:506,5:200,6:34}, sum 6,716, mean 2.9149305555555554; unordered pair histogram {1:124,2:282,3:352,4:253,5:100,6:17} sum 1,128; max distance 6 cells 34 =17 unordered sum-128 pairs (31,97) through (63,65); diagonal 0 exactly 48. Same matrix, four colormaps - lens changes color, never value. (2) Codec Harp Fractal screenshot JPEG 1179x2556, 464,298 B, SHA 560657d7, 3,013,524 pixels, aspect 0.4612676056338028, 22,058 unique colors, dominant rgb(10,10,10) x616,376, mean RGB [75.26143213062183,73.5659075554069,70.90496309304322], luma mean 73.73425588991493, occupancy48 1767. Screenshot claims REPORTED: 48-NOTE CHROMATIC HARP - 5/3 FRACTAL BINARY ODOMETER; 7-bit odd odometer 3..97 =48-key harp C2..B5, 28 white floor amber +20 black (2 upper+3 lower), lower 3=RYB pure, 5 black/3 lower=5/3 major sixth 1.666, notes not voices, one upper ghost removed; 124 BPM, quarter 0.4839 s, LEGATO; distance pattern 124,282,352,253,100,17 repeating 8 times, 6-cycle sum 1128 (that sequence is exactly the Hamming pair histogram recomputed above; repeat/sum REPORTED and arithmetic closes 6x8=48, 1128x8=9024); thermal=popcount+distance/100; 7x48 binary matrix row0 floor 48 ones, rows1-3 lower, row4 mid, rows5-6 upper 2, period doubles each row - recomputed row ones [48,24,24,24,24,17,17] sum 178. Popcount screenshot REPORTED distribution pop0:0 pop1:0 pop2:3 pop3:8 pop4:16 pop5:15 pop6:6 and text popcount 1..6; raw recomputation from odd masks 3..97 gives pop2:6 pop3:15 pop4:16 pop5:9 pop6:2, range 2..6, sum 178 - reported and computed kept distinct, never conflated. Totals: 2 files, 2 distinct SHA-256, 834,826 bytes, 4,363,479 pixels, unique colors summed 201,702, occupancy48 summed 3,450. Redrawn behind wireframe arbiter as six acts x8 beats=48: thermal, NVG, UV, X-ray Hamming matrices, harp 7x48 binary matrix, distance histogram; screen-center origin, 1:48 depth, zero panels shown, no touch; source images measured, not embedded.", "general": "Four spectrum lenses read the same 48-mask Hamming matrix in four colors, and the codec harp plays those 48 masks as 48 chromatic notes.", "layman": "One exact pattern of distances between 48 masks, seen through heat, night-vision, ultraviolet and X-ray colors - then heard as a 48-note harp. The lens changes the color, never the number."},
 {"id": "weightless-reflection-poster", "keys": ["weightless reflection", "sacred architecture", "math core sacred", "0x48a7", "immutable harmony", "folding vs fractal", "funnel calendar", "vault perspective dome", "v-distance", "22/22 domains", "red-blue cusp curve", "sphere variation strip", "twisted tower blueprint", "timber frames heatmap", "golden 137.5077640500379", "folding strength distance", "orthographic no distortion poster"], "figure": "24 boxes · 22/22 domains", "value": 24, "parts": [["bytes", 422163], ["width", 1179], ["height", 786], ["pixels", 926694], ["unique colors", 52968], ["occupancy48", 2079], ["boxes counted", 24], ["domains reported", 22]], "formula": "1179x786=926,694 px · aspect 3/2 exact · phi=(1+sqrt5)/2=1.618033988749895 · golden angle 360/phi^2=137.50776405003785 deg · fold inward 1/phi=phi-1=0.6180339887498949 · fractal outward x phi · lock 0x48A7=18,599", "route": "Absorbed exact 2026-12-22: JPEG 1179x786, 422,163 B, SHA afa29457, 926,694 pixels, aspect exactly 1.5, 52,968 unique colors, dominant rgb(251,247,235) x51,198, mean RGB [217.1837478175104,214.19156701133275,205.8221883383296], luma mean 214.13211990365753, brightest rgb(255,255,255), darkest rgb(0,0,0), occupancy48 2079 of 2,304. Poster-carried claims REPORTED, not upgraded: title WEIGHTLESS REFLECTION: MATH CORE & SACRED ARCHITECTURE; LOCK 0x48A7; IMMUTABLE HARMONY; PHI 1.61803399874895 (poster digits), SQRT2 1.41421356, SQRT3 1.732050808, GOLDEN 137.5077640500379 degrees, FOLDING vs FRACTAL POLAR OPPOSITE, FOLDING STRENGTH DISTANCE MIN 1 NEVER 0, ORTHOGRAPHIC / NO DISTORTION; synthesis date 2026-12-10; STATUS: CORE LOCKED, HYBRID COMPLETE, 22/22 DOMAINS; polar opposites fragile/folding and fractals/folds, fractal outward x PHI (one to many), fold inward 1/PHI, inverse cube, Fibonacci spirals at 53.13 degrees. Counted from raw image: 24 visible boxes in 4 rows of 6, while footer reports 22/22 domains and several printed panel numbers duplicate or garble; counted boxes and reported domains are kept distinct, never conflated. Panel titles REPORTED include weightless reflection core, sphere variation strip (10 evolution states), triangular tessellation, vault perspective dome, twisted tower blueprint and built, timber frames and heatmap analyses, flat to 3D depth, color key, spiral in motion, triangle centers at 53.130 degrees, walk 11 views 8/8 lemmas, red beam normalized -45 degrees, V-distance min 1 never 0 with all-proofs-passed checks, funnel calendar, white wireframe a+bi+cp-di, unit-distance graph and stacked bulbs, red-blue cusp curve, edge orientation 0-360 histogram, fully ingested manifold 240 roots 48 masks. Constants COMPUTED: phi=(1+sqrt5)/2=1.618033988749895, phi^2=phi+1, 1/phi=phi-1=0.6180339887498949, sqrt2=1.4142135623730951, sqrt3=1.7320508075688772, golden angle 360/phi^2=137.50776405003785 degrees, lynchpin atan(4/3)=53.13010235415598 degrees, 240/48=5, lock 0x48A7=18599. Redrawn behind wireframe arbiter as six acts on the 48-beat cycle: golden spiral, phi fold, triangular tessellation, vault dome, funnel calendar, manifold 240/48; screen-center origin, 1:48 depth, zero panels shown, no touch; source poster measured, not embedded.", "general": "The weightless-reflection poster absorbed exact: 24 counted boxes, 22/22 reported domains, golden-angle spiral and phi folding cycling behind her.", "layman": "Folding inward by phi and growing outward by phi are the same turn seen from opposite sides. Her spiral turns by the golden angle, exactly as the poster measures it."},
 {"id": "deltoid-envelope-gif", "keys": ["deltoid", "deltoid envelope", "steiner deltoid", "simson line", "simson lines", "hypocycloid", "three cusps", "3 cusps", "envelope curve", "tangent envelope"], "figure": "33 frames · 3 cusps", "value": 33, "parts": [["bytes", 724426], ["width", 281], ["height", 300], ["frames", 33], ["frame ms", 100], ["loop ms", 3300], ["occupancy48", 1929]], "formula": "GIF89a 281x300=84,300 px/frame · 33 frames x100 ms=3,300 ms loop · 2,781,900 frame-pixels · deltoid x=2a cos t+a cos 2t, y=2a sin t-a sin 2t · cusp radius 3a · perimeter 16a · area 2 pi a^2", "route": "Absorbed exact 2026-12-22: GIF 281x300, 724,426 B, SHA 505c2657, 33 distinct frames, each 100 ms, total 3,300 ms, infinite loop, disposal 1, full-frame tiles. First frame 84,300 pixels, 198 unique colors, dominant rgb(254,255,252) x48,579, mean RGB [236.30336892052193,228.73696322657176,231.24542111506526], luma mean 230.5266917366548, occupancy48 1929 of 2,304. Across all frames: 2,781,900 frame-pixels, 254 union unique colors, mean RGB [236.51084079226428,228.7361134476437,231.2333707178547]. Visual form: black circle and three-cusped deltoid with red/blue tangent-line family, the Simson-line envelope form. Standard deltoid mathematics COMPUTED: hypocycloid with rolling radius a inside fixed radius 3a, x=2a cos t+a cos 2t, y=2a sin t-a sin 2t, cusps at t=0, 120, 240 degrees at radius 3a, perimeter 16a, enclosed area 2 pi a^2; tangent lines envelope the curve. Redrawn behind wireframe arbiter on 48-beat cycle, 33 source frames mapped by beat, screen-center origin, zero panels, no touch; source GIF measured, not embedded.", "general": "A 33-frame deltoid envelope absorbed exact: red and blue tangent lines wrapping a three-cusped curve inside its circle, cycling behind her.", "layman": "Straight lines keep touching a three-pointed curved shape without crossing it. That wrapping boundary is the deltoid, and it turns behind her in the exact rhythm of the animation you sent."},
 {"id":"visual-field-diagrams-3","keys":["visual field diagrams","visual field diagram","visual field","champ visuel","binocular vision","monocular vision","re 160","le 160","total approx 200","visual axis 60","60 up 75 down","foveal zone","zone foveale","maximum acuity","central vision 60","upper peripheral 30","lower peripheral","vertical 130","130-135","reading field","color discrimination field","symbol recognition field"],"figure":"3 diagrams · 200°","value":200,"parts":[["bytes",82060],["pixels",599780],["unique colors summed",24254],["occupancy48 summed",2544]],"formula":"3 files · 3 distinct SHA-256 · 82,060 bytes · 599,780 pixels · vertical 60+75=135° · RE 160° + LE 160° - total approx 200° = approx 120° overlap · central 60 + upper peripheral 30 + lower peripheral 40-45 = vertical 130-135°","route":"Absorbed exact 2026-12-22: visual-axis/binocular diagram 422x800, 34,403 B, SHA d7a15842, 8,753 unique colors, occupancy48 797, labels 60 degrees above visual axis, 75 degrees below, RE 160 degrees, LE 160 degrees, total approx 200 degrees; Champ Visuel 512x390, 25,593 B, SHA 94bc49e4, 9,885 colors, occupancy48 714, labels maximum-acuity foveal zone 3-5 degrees, reading and symmetric 1/10/20/30/60 degree marks, symbol recognition, color discrimination, binocular vision, monocular vision 94-110 degrees each side; vertical-field diagram 250x250, 22,064 B, SHA 7c233140, 5,616 colors, occupancy48 1033, labels vertical 130-135 degrees, upper peripheral 30 degrees, central vision 60 degrees, down 10 degrees, down 70-75 degrees, lower peripheral 40-45 degrees, line of sight to fixation point. Diagram labels REPORTED, arithmetic COMPUTED: 60+75=135; if total is taken as exactly 200 for the overlap relation, 160+160-200=120 degrees binocular overlap and 40 degrees monocular crescent each side, while the source itself says approx; symmetric Champ Visuel marks double to full widths 2/20/40/60/120 degrees; central 60 as 30 up + 30 down plus upper peripheral 30 gives 60 up, and plus lower peripheral 40-45 gives 70-75 down, reconciling vertical 130-135 and the first diagram 60 up/75 down. Three acts x16 beats=48-beat cycle behind wireframe arbiter, screen-center origin, zero panels, no touch; source images measured, not embedded.","general":"Three visual-field diagrams absorbed exact: 200-degree horizontal field, nested foveal-to-binocular zones, and 130-135-degree vertical field, cycling behind her.","layman":"Your eyes take in about 200 degrees side to side and 130 to 135 degrees up and down. Sharpest vision is only the central 3 to 5 degrees; the rest widens through reading, symbols, color, and peripheral vision."},
@@ -487,6 +505,9 @@ function assertions(){
  ok("deltoid envelope gif exact",answer("deltoid envelope simson lines","engineer").id==="deltoid-envelope-gif"&&answer("steiner deltoid three cusps","general").value===33&&answer("hypocycloid tangent envelope","engineer").id==="deltoid-envelope-gif");
  ok("visual field diagrams 3 exact",answer("visual field diagrams champ visuel","engineer").id==="visual-field-diagrams-3"&&answer("binocular vision monocular vision","general").value===200&&answer("central vision 60 lower peripheral","engineer").id==="visual-field-diagrams-3");
  ok("weightless reflection poster exact",answer("weightless reflection sacred architecture","engineer").id==="weightless-reflection-poster"&&answer("0x48a7 immutable harmony","general").value===24&&answer("funnel calendar folding vs fractal","engineer").id==="weightless-reflection-poster");
+ ok("multispectrum codec harp exact",answer("multispectrum vision lenses thermal inferno","engineer").id==="multispectrum-codec-harp"&&answer("codec harp chromatic","general").value===48&&answer("nvg green phosphor x-ray radiographic","engineer").id==="multispectrum-codec-harp"&&answer("fractal binary odometer","general").figure==="4 lenses · 48 notes");
+ ok("ocean wireframe exact",answer("ocean wireframe cyan","engineer").id==="ocean-wireframe"&&answer("wireframe ocean horizon","general").value===48&&answer("cyan waves night ocean","engineer").figure==="48×48 ocean");
+ ok("everything hybrid exact",answer("merge hybridize everything","engineer").id==="everything-hybrid"&&answer("unified field combine everything","general").value===48&&answer("everything hybrid","engineer").figure==="48 · 1,128 · 110,592");
  ok("mutual cycle repo exact",answer("mutual cycle repo","engineer").id==="cycle-repo"&&answer("all cycles","general").value===13);
  ok("every input measured visually",answer("anything at all","general").figure.length>0&&answer("5 / 0","general").measuredBoundary===true&&answer("anything at all","general").formula===answer("anything at all","general").formula);
  return a;
@@ -2853,4 +2874,223 @@ if(typeof window!=="undefined"&&typeof document!=="undefined"){
 const api={MODEL,PHI,GOLDEN_DEG,LYNCHPIN_DEG,actForBeat,goldenPoint,foldRadius,fractalRadius,compose,apply,assertions,getState:()=>current};
 if(typeof window!=="undefined")window.LivingWeightlessReflection=api;return api;})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingWeightlessReflection;
+</script>
+
+<script id="arbiter-multispectrum-harp-script">
+const LivingMultispectrumCodecHarp=(()=>{/* Two images measured exact; image-carried claims REPORTED; matrix/harp arithmetic COMPUTED. */
+const MASKS=Object.freeze(Array.from({length:48},(_,i)=>3+2*i));
+const popcount=n=>{let c=0;while(n){n&=n-1;c++}return c};
+const hamming=(a,b)=>popcount(a^b);
+const MODEL={"files":2,"distinctSha256":2,"bytes":834826,"pixels":4363479,"uniqueColorsSummed":201702,"occupancy48Summed":3450,
+"images":[
+{"name":"multispectrum-vision-lenses","bytes":370528,"sha256":"bf21a299cb936919b5d04718b7b04febe9f75571b2a45c7b61f8d7c0940a88ae","format":"JPEG","width":1179,"height":1145,"pixels":1349955,"aspect":1.0296943231441047,"uniqueColors":179644,"dominant":[5,4,9],"dominantCount":318677,"meanRGB":[83.24654155138505,64.70707838409429,67.4187339577986],"lumaMean":68.84434978588176,"brightest":[255,255,255],"darkest":[0,0,0],"occupancy48":1683,"occupancyCells":2304},
+{"name":"codec-harp-fractal","bytes":464298,"sha256":"560657d706c9ee038079f744f35c26c09adbb1bb86e249f9d1e96b84759d1b85","format":"JPEG","width":1179,"height":2556,"pixels":3013524,"aspect":0.4612676056338028,"uniqueColors":22058,"dominant":[10,10,10],"dominantCount":616376,"meanRGB":[75.26143213062183,73.5659075554069,70.90496309304322],"lumaMean":73.73425588991493,"brightest":[255,255,255],"darkest":[0,0,0],"occupancy48":1767,"occupancyCells":2304}],
+"lenses":["thermal-inferno","nvg-green-phosphor","ultraviolet-cyberpunk","x-ray-radiographic"],
+"reported":{"title":"OPERATIONS & VALUES BASELINE PROTOCOLS - MULTI-SPECTRUM VISION LENSES","axes":"48 Odd Column Masks","colorbar":[0,6],
+"harpTitle":"48-NOTE CHROMATIC HARP - 5/3 FRACTAL BINARY ODOMETER","range":"C2..B5","white":28,"black":20,"upperBlack":2,"lowerBlack":3,"ratio":"5/3","bpm":124,"quarterDigits":"0.4839","legato":true,
+"distancePattern":[124,282,352,253,100,17],"distanceRepeats":8,"distanceCycleSum":1128,"thermalFormula":"popcount+distance/100",
+"popcountDistribution":{"0":0,"1":0,"2":3,"3":8,"4":16,"5":15,"6":6},"popcountRangeDigits":"1..6"},
+"computed":{"masks":[3,97],"maskStep":2,"maskCount":48,"matrixCells":2304,
+"matrixValueCounts":{"0":48,"1":248,"2":564,"3":704,"4":506,"5":200,"6":34},"matrixSum":6716,"matrixMean":6716/2304,
+"pairHistogram":{"1":124,"2":282,"3":352,"4":253,"5":100,"6":17},"pairs":1128,"maxDistance":6,"maxCells":34,"sum128Pairs":17,
+"popcountDistribution":{"2":6,"3":15,"4":16,"5":9,"6":2},"popcountRange":[2,6],"popcountSum":178,
+"rowOnes":[48,24,24,24,24,17,17],"white":28,"black":20,"octaves":4,"ratio":5/3,"quarterSec":60/124},
+"acts":["thermal-inferno","nvg-green-phosphor","ultraviolet-cyberpunk","x-ray-radiographic","harp-binary-matrix","distance-histogram"],
+"beatMs":720,"beats":48,"actBeats":8,"origin":"screen-center","lineOfSight":"+Z","depthFarNear":"1:48","panelsShown":0};
+const PALETTES=Object.freeze([
+Object.freeze(["#0b0620","#3b0f4f","#7c1d5e","#b8324a","#e86a2a","#f7b733","#fff3b0"]),
+Object.freeze(["#021207","#063d1a","#0b6b2e","#149a44","#35c45f","#7fe89a","#eaffef"]),
+Object.freeze(["#12002e","#3d0091","#7b00c9","#c400a5","#ff4d6d","#ff9e2c","#ffe93d"]),
+Object.freeze(["#05070a","#1c2530","#35485c","#5a748c","#8aa5ba","#c3d5e2","#ffffff"])]);
+const actForBeat=b=>Math.floor(((((b|0)%48)+48)%48)/8);
+function compose(beat,W,H){const b=(((beat|0)%48)+48)%48;return Object.freeze({beat:b,act:actForBeat(b),actName:MODEL.acts[actForBeat(b)],width:Number(W)||390,height:Number(H)||844,originPx:Object.freeze([(Number(W)||390)/2,(Number(H)||844)/2]),images:MODEL.images,lenses:MODEL.lenses,reported:MODEL.reported,computed:MODEL.computed})}
+function assertions(){const near=(x,y,t)=>Math.abs(x-y)<(t||1e-12);
+ const mc={},ph={},pc={};let sum=0;
+ MASKS.forEach(a=>{pc[popcount(a)]=(pc[popcount(a)]||0)+1;MASKS.forEach(b=>{const d=hamming(a,b);mc[d]=(mc[d]||0)+1;sum+=d})});
+ for(let i=0;i<48;i++)for(let j=i+1;j<48;j++){const d=hamming(MASKS[i],MASKS[j]);ph[d]=(ph[d]||0)+1}
+ return[
+["files totals exact",MODEL.files===2&&370528+464298===834826&&1349955+3013524===4363479&&179644+22058===201702&&1683+1767===3450],
+["dimensions pixels exact",1179*1145===1349955&&1179*2556===3013524&&MODEL.images[0].pixels===1349955&&MODEL.images[1].pixels===3013524],
+["masks exact",MASKS.length===48&&MASKS[0]===3&&MASKS[47]===97&&MASKS.every(m=>m%2===1)],
+["matrix counts exact",mc[0]===48&&mc[1]===248&&mc[2]===564&&mc[3]===704&&mc[4]===506&&mc[5]===200&&mc[6]===34&&Object.values(mc).reduce((a,b)=>a+b,0)===2304],
+["matrix sum mean exact",sum===6716&&near(MODEL.computed.matrixMean,6716/2304)],
+["pair histogram exact",ph[1]===124&&ph[2]===282&&ph[3]===352&&ph[4]===253&&ph[5]===100&&ph[6]===17&&124+282+352+253+100+17===1128],
+["max sum128 exact",mc[6]===34&&MASKS.filter(m=>m<64&&MASKS.includes(128-m)).length===17&&hamming(31,97)===6&&hamming(63,65)===6],
+["popcount computed exact",pc[2]===6&&pc[3]===15&&pc[4]===16&&pc[5]===9&&pc[6]===2&&MASKS.reduce((a,m)=>a+popcount(m),0)===178],
+["popcount reported distinct",MODEL.reported.popcountDistribution["2"]===3&&MODEL.computed.popcountDistribution["2"]===6&&MODEL.reported.popcountRangeDigits==="1..6"],
+["row ones exact",MODEL.computed.rowOnes.join(",")==="48,24,24,24,24,17,17"&&MODEL.computed.rowOnes.reduce((a,b)=>a+b,0)===178&&[0,1,2,3,4,5,6].every(r=>MASKS.filter(m=>(m>>r)&1).length===MODEL.computed.rowOnes[r])],
+["harp notes ratio exact",28+20===48&&7*4===28&&5*4===20&&near(5/3,1.6666666666666667)],
+["bpm quarter exact",near(60/124,0.4838709677419355)&&MODEL.reported.quarterDigits==="0.4839"],
+["lenses acts cycle exact",MODEL.lenses.length===4&&MODEL.acts.length===6&&6*8===48&&actForBeat(0)===0&&actForBeat(47)===5&&PALETTES.length===4&&PALETTES.every(p=>p.length===7)],
+["origin depth panels",MODEL.origin==="screen-center"&&MODEL.lineOfSight==="+Z"&&MODEL.depthFarNear==="1:48"&&MODEL.panelsShown===0],
+["deterministic",JSON.stringify(compose(47,390,844))===JSON.stringify(compose(47,390,844))]]}
+let beat=0,current=compose(0,390,844);
+function apply(nextBeat){beat=nextBeat==null?beat:nextBeat;current=compose(beat,typeof innerWidth!=="undefined"?innerWidth:390,typeof innerHeight!=="undefined"?innerHeight:844);
+ if(typeof document==="undefined")return current;
+ const stage=document.getElementById("arbiterStage"),canvas=document.getElementById("arbiterMultispectrumHarp");
+ if(stage){stage.dataset.multispectrumLenses="4";stage.dataset.harpNotes="48";stage.dataset.multispectrumAct=current.actName;stage.dataset.multispectrumBytes="834826"}
+ if(canvas&&stage){const r=stage.getBoundingClientRect(),W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));
+  if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H;
+  const ctx=canvas.getContext("2d"),cx=W/2,cy=H/2,f=Math.min(W,H),size=f*.84,x0=cx-size/2,y0=cy-size/2;
+  ctx.clearRect(0,0,W,H);
+  if(current.act<4){const pal=PALETTES[current.act],cell=size/48;
+   for(let i=0;i<48;i++)for(let j=0;j<48;j++){ctx.fillStyle=pal[hamming(MASKS[i],MASKS[j])];ctx.globalAlpha=.82;ctx.fillRect(x0+j*cell,y0+i*cell,Math.ceil(cell),Math.ceil(cell))}
+   ctx.globalAlpha=1;ctx.beginPath();ctx.arc(cx,cy,3,0,7);ctx.fillStyle="rgba(255,243,214,.95)";ctx.fill()}
+  else if(current.act===4){const cw=size/48,ch=size/12;
+   for(let row=0;row<7;row++)for(let j=0;j<48;j++){const on=(MASKS[j]>>row)&1;ctx.fillStyle=on?(row===0?"rgba(247,183,51,.9)":"rgba(255,243,214,.85)"):"rgba(20,24,36,.55)";ctx.fillRect(x0+j*cw,cy-size/4+row*ch,Math.ceil(cw)-1,ch-2)}
+   for(let j=0;j<48;j++){const black=[1,3,6,8,10].includes(j%12);ctx.fillStyle=black?"rgba(10,10,14,.9)":"rgba(247,183,51,.9)";ctx.fillRect(x0+j*cw,cy+size/4+8,Math.ceil(cw)-1,black?size/16:size/10)}}
+  else{const vals=[124,282,352,253,100,17],bw=size/6;
+   vals.forEach((v,i)=>{const h=size*.72*v/352;ctx.fillStyle=i%2?"rgba(115,224,231,.75)":"rgba(247,183,51,.85)";ctx.fillRect(x0+i*bw+4,y0+size-h,bw-8,h)});
+   ctx.beginPath();vals.forEach((v,i)=>{const x=x0+(i+.5)*bw,y=y0+size-size*.72*v/352;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle="rgba(255,243,214,.9)";ctx.lineWidth=2;ctx.stroke()}
+  canvas.dataset.act=current.actName;canvas.dataset.lenses="4";canvas.dataset.notes="48";canvas.dataset.bytes="834826"}
+ return current}
+if(typeof window!=="undefined"&&typeof document!=="undefined"){
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;apply(0);
+ document.addEventListener("arbiter-cycle",e=>{if(!document.hidden)apply((e.detail&&e.detail.beat)|0)});
+ if(!reduced)setInterval(()=>{if(!document.hidden)apply((beat+1)%48)},720)}
+const api={MODEL,MASKS,PALETTES,popcount,hamming,actForBeat,compose,apply,assertions,getState:()=>current};
+if(typeof window!=="undefined")window.LivingMultispectrumCodecHarp=api;return api;})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingMultispectrumCodecHarp;
+</script>
+
+<script id="arbiter-ocean-wireframe-script">
+const LivingOceanWireframe=(()=>{/* Image measured exact; horizon from raw row luma jump; redraw computed. */
+const MODEL={"file":{"name":"ocean-wireframe","bytes":988218,"sha256":"0178c906155e232f7c5b3ea000c80efed10c8f75fa05f1c00ad9e249ae1d0625","format":"JPEG","width":1179,"height":2096,"pixels":2471184,"aspect":0.5625,"uniqueColors":99117,"dominant":[0,8,15],"dominantCount":66012,"meanRGB":[12.087510683138124,47.69888401673044,55.49755420883269],"lumaMean":40.69097003387849,"lumaMedian":26.634,"brightest":[243,255,255],"darkest":[0,0,0],"occupancy48":2009,"occupancyCells":2304},
+"cyan":{"rule":"B>R+30 and G>R+20","count":1295577,"share":0.5242737894062117,"centroid":[636.4962707735626,1082.2166980426482]},
+"brightLumaGt128":129450,
+"horizon":{"row":549,"fraction":549/2096,"rowLumaJump":7.2591545377438536,"skyRows":549,"skyPixels":647271,"oceanRows":1547,"oceanPixels":1823913},
+"grid":{"cols":48,"rows":48,"vertices":2304},
+"depthGeography":{"held":{"exifEntries":5,"orientation":1,"xResolution":72,"yResolution":72,"gpsEntries":0,"captureDatetime":null,"horizonRow":549,"horizonFraction":549/2096},
+"generatedDepth":{"rows":48,"scaleFormula":"(48-z)/48","nearAnchorFt":10,"distanceFormulaFt":"480/(48-z)","samplesFt":{"0":10,"12":480/36,"24":20,"36":40,"47":480},"horizonLimit":"scale 0, infinite distance"},
+"conditionalStandard":{"label":"STANDARD spherical-Earth model, not this place","eyeHeightFt":6,"eyeHeightM":1.8288,"earthRadiusM":6371000,"horizonDistanceM":4827.273862596719,"horizonDistanceMi":2.999528915257843,"dipDeg":0.04341270852195532},
+"refused":["geographic location REFUSED-UNHELD: GPS IFD empty","camera position/height REFUSED-UNHELD","ocean bathymetric depth REFUSED-UNHELD","place/time REFUSED-UNHELD: no capture datetime"]},
+"beatMs":720,"beats":48,"phaseDegPerBeat":7.5,"origin":"screen-center-x, horizon measured fraction","lineOfSight":"+Z","depthFarNear":"1:48","panelsShown":0};
+const scaleAt=z=>(48-z)/48;
+const wave=(x,z,beat)=>Math.sin((x/48)*Math.PI*4+(z/48)*Math.PI*6+beat*Math.PI/24)+0.5*Math.sin((x/48)*Math.PI*9-(z/48)*Math.PI*3-beat*Math.PI/24);
+function vertex(col,row,beat,W,H){const z=row,sc=scaleAt(z),horizonY=H*MODEL.horizon.fraction;
+ const depthT=row/47,baseY=horizonY+(H-horizonY)*Math.pow(depthT,1.65);
+ const spread=W*(0.5+2.2*depthT),x=W/2+(col/47-0.5)*spread;
+ const amp=H*0.018*(0.15+depthT),y=baseY-wave(col,row,beat)*amp;
+ return Object.freeze([x,y,sc])}
+function compose(beat,W,H){const b=(((beat|0)%48)+48)%48;return Object.freeze({beat:b,width:Number(W)||390,height:Number(H)||844,horizonY:(Number(H)||844)*MODEL.horizon.fraction,file:MODEL.file,cyan:MODEL.cyan,horizon:MODEL.horizon,grid:MODEL.grid})}
+function assertions(){const near=(x,y,t)=>Math.abs(x-y)<(t||1e-12);return[
+["bytes dimensions pixels aspect exact",MODEL.file.bytes===988218&&1179*2096===2471184&&MODEL.file.pixels===2471184&&1179/2096===0.5625],
+["colors occupancy exact",MODEL.file.uniqueColors===99117&&MODEL.file.dominantCount===66012&&MODEL.file.occupancy48===2009&&MODEL.file.occupancy48<=2304],
+["cyan exact",MODEL.cyan.count===1295577&&near(MODEL.cyan.share,1295577/2471184,1e-15)],
+["horizon exact",MODEL.horizon.row===549&&near(MODEL.horizon.fraction,549/2096)&&MODEL.horizon.skyPixels+MODEL.horizon.oceanPixels===2471184&&549*1179===647271&&1547*1179===1823913],
+["grid exact",MODEL.grid.cols*MODEL.grid.rows===2304&&MODEL.grid.vertices===2304],
+["depth scale exact",scaleAt(0)===1&&near(scaleAt(47),1/48)&&near(scaleAt(24),0.5)],
+["wave bounded",(()=>{for(let b=0;b<48;b++)for(let z=0;z<48;z++)for(let x=0;x<48;x++)if(Math.abs(wave(x,z,b))>1.5+1e-12)return false;return true})()],
+["phase cycle exact",48*MODEL.phaseDegPerBeat===360&&near(wave(7,11,48),wave(7,11,0),1e-12)],
+["vertex horizon far",near(vertex(24,0,0,390,844)[1],844*549/2096,844*0.018*0.15*1.5+1e-9)],
+["depth geography held refused exact",MODEL.depthGeography.held.gpsEntries===0&&MODEL.depthGeography.held.captureDatetime===null&&MODEL.depthGeography.refused.length===4&&near(MODEL.depthGeography.generatedDepth.samplesFt["47"],480)&&near(MODEL.depthGeography.generatedDepth.samplesFt["24"],20)&&near(MODEL.depthGeography.conditionalStandard.horizonDistanceM,4827.273862596719,1e-9)],
+["origin depth panels",MODEL.lineOfSight==="+Z"&&MODEL.depthFarNear==="1:48"&&MODEL.panelsShown===0],
+["deterministic",JSON.stringify(compose(47,390,844))===JSON.stringify(compose(47,390,844))]]}
+let beat=0,current=compose(0,390,844);
+function apply(nextBeat){beat=nextBeat==null?beat:nextBeat;current=compose(beat,typeof innerWidth!=="undefined"?innerWidth:390,typeof innerHeight!=="undefined"?innerHeight:844);
+ if(typeof document==="undefined")return current;
+ const stage=document.getElementById("arbiterStage"),canvas=document.getElementById("arbiterOceanWireframe");
+ if(stage){stage.dataset.oceanHorizonRow="549";stage.dataset.oceanVertices="2304";stage.dataset.oceanBytes="988218"}
+ if(canvas&&stage){const r=stage.getBoundingClientRect(),W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));
+  if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H;
+  const ctx=canvas.getContext("2d");ctx.clearRect(0,0,W,H);ctx.lineWidth=1;
+  for(let i=0;i<96;i++){const sx=((i*137)%1000)/1000*W,sy=((i*89)%1000)/1000*current.horizonY*.92;
+   ctx.beginPath();ctx.arc(sx,sy,i%12===0?1.4:.7,0,7);ctx.fillStyle="rgba(220,255,255,.55)";ctx.fill()}
+  ctx.beginPath();ctx.moveTo(0,current.horizonY);ctx.lineTo(W,current.horizonY);ctx.strokeStyle="rgba(115,224,231,.65)";ctx.stroke();
+  const V=[];for(let row=0;row<48;row++){V.push([]);for(let col=0;col<48;col++)V[row].push(vertex(col,row,current.beat,W,H))}
+  for(let row=0;row<48;row++){ctx.beginPath();for(let col=0;col<48;col++){const v=V[row][col];col?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1])}
+   ctx.strokeStyle="rgba(0,229,255,"+(0.16+0.62*row/47)+")";ctx.stroke()}
+  for(let col=0;col<48;col+=2){ctx.beginPath();for(let row=0;row<48;row++){const v=V[row][col];row?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1])}
+   ctx.strokeStyle="rgba(115,224,231,.34)";ctx.stroke()}
+  for(let row=4;row<48;row+=8)for(let col=0;col<48;col+=4){const v=V[row][col];
+   if(wave(col,row,current.beat)>1.05){ctx.beginPath();ctx.arc(v[0],v[1],2.2,0,7);ctx.fillStyle="rgba(243,255,255,.9)";ctx.fill()}}
+  canvas.dataset.horizonRow="549";canvas.dataset.vertices="2304";canvas.dataset.bytes="988218"}
+ return current}
+if(typeof window!=="undefined"&&typeof document!=="undefined"){
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;apply(0);
+ document.addEventListener("arbiter-cycle",e=>{if(!document.hidden)apply((e.detail&&e.detail.beat)|0)});
+ if(!reduced)setInterval(()=>{if(!document.hidden)apply((beat+1)%48)},720)}
+const api={MODEL,scaleAt,wave,vertex,compose,apply,assertions,getState:()=>current};
+if(typeof window!=="undefined")window.LivingOceanWireframe=api;return api;})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingOceanWireframe;
+</script>
+
+<script id="arbiter-everything-hybrid-script">
+const LivingEverythingHybrid=(()=>{/* Merge/hybridize everything staged: one unified field computation. */
+const MASKS=Object.freeze(Array.from({length:48},(_,i)=>3+2*i));
+const popcount=n=>{let c=0;while(n){n&=n-1;c++}return c};
+const hamming=(a,b)=>popcount(a^b);
+const PHI=(1+Math.sqrt(5))/2,GOLDEN_DEG=360/(PHI*PHI);
+const PALETTES=Object.freeze([
+Object.freeze(["#0b0620","#3b0f4f","#7c1d5e","#b8324a","#e86a2a","#f7b733","#fff3b0"]),
+Object.freeze(["#021207","#063d1a","#0b6b2e","#149a44","#35c45f","#7fe89a","#eaffef"]),
+Object.freeze(["#12002e","#3d0091","#7b00c9","#c400a5","#ff4d6d","#ff9e2c","#ffe93d"]),
+Object.freeze(["#05070a","#1c2530","#35485c","#5a748c","#8aa5ba","#c3d5e2","#ffffff"])]);
+const MODEL={"inventoryBefore":{"canvases":13,"scriptBlocks":35,"topics":37,"certaintyKeys":59},
+"inventoryAfter":{"canvases":14,"scriptBlocks":36,"topics":38,"certaintyKeys":60},
+"core":{"masks":48,"maskRange":[3,97],"notes":48,"noteRange":"C2..B5","white":28,"black":20,"ratio":5/3,
+"pairs":1128,"pairHistogram":[124,282,352,253,100,17],"sum128Pairs":17,"doors":7140,"sidon":69184,
+"elements":118,"swarm":168,"arbiters":21,"dossier":101,"proof":42,"cubeSideFt":48,"cubeCells":110592,
+"roomCuFt":1000,"bothHeightFt":6,"distanceFt":10,"mirrorPlaneZ":5,"occupiedCubes":468,
+"lenses":4,"lensBeatsEach":12,"roots":240,"deltoidCusps":3,"visualHorizontalDeg":200,"visualVerticalDeg":135,
+"retinalImageMm":10.2,"silkBuilders":48,"cycles":13,"beatMs":720,"masterMs":34560},
+"ocean":{"horizonRow":549,"horizonFraction":549/2096,"cyanDominant":1295577,"geographicLocation":"REFUSED-UNHELD: GPS IFD empty"},
+"grid":{"cols":48,"rows":48,"cells":2304},"phaseDegPerBeat":7.5,
+"origin":"screen-center","lineOfSight":"+Z","depthFarNear":"1:48","panelsShown":0,"light":"rgb(255,243,214)"};
+const lensForBeat=b=>Math.floor(((((b|0)%48)+48)%48)/12);
+const scaleAt=z=>(48-z)/48;
+const wave=(x,z,beat)=>Math.sin((x/48)*Math.PI*4+(z/48)*Math.PI*6+beat*Math.PI/24)+0.5*Math.sin((x/48)*Math.PI*9-(z/48)*Math.PI*3-beat*Math.PI/24);
+function cell(col,row,beat){return Object.freeze({col,row,maskCol:MASKS[col],maskRow:MASKS[row],distance:hamming(MASKS[col],MASKS[row]),
+ lens:lensForBeat(beat),color:PALETTES[lensForBeat(beat)][hamming(MASKS[col],MASKS[row])],
+ wave:wave(col,row,beat),scale:scaleAt(row),distanceFt:480/(48-row),note:col,blackKey:[1,3,6,8,10].includes(col%12)})}
+function compose(beat,W,H){const b=(((beat|0)%48)+48)%48;return Object.freeze({beat:b,lens:lensForBeat(b),
+ width:Number(W)||390,height:Number(H)||844,horizonY:(Number(H)||844)*MODEL.ocean.horizonFraction,
+ inventoryAfter:MODEL.inventoryAfter,core:MODEL.core,ocean:MODEL.ocean,grid:MODEL.grid})}
+function assertions(){const near=(x,y,t)=>Math.abs(x-y)<(t||1e-12);const c=MODEL.core;return[
+["inventory exact",MODEL.inventoryBefore.canvases+1===MODEL.inventoryAfter.canvases&&MODEL.inventoryBefore.scriptBlocks+1===MODEL.inventoryAfter.scriptBlocks&&MODEL.inventoryBefore.topics+1===MODEL.inventoryAfter.topics&&MODEL.inventoryBefore.certaintyKeys+1===MODEL.inventoryAfter.certaintyKeys],
+["masks notes exact",MASKS.length===48&&MASKS[0]===3&&MASKS[47]===97&&c.white+c.black===48&&near(c.ratio,5/3)],
+["pairs histogram exact",c.pairHistogram.reduce((a,b)=>a+b,0)===1128&&c.pairs===1128&&c.sum128Pairs===17],
+["doors sidon exact",36*149+12*148===7140&&4*17296===69184],
+["elements swarm exact",2+8+8+18+18+32+32===118&&21+49*3===168],
+["dossier proof exact",c.dossier===101&&c.proof===42&&25+17===42],
+["cube room exact",48*48*48===110592&&10*10*10===1000&&c.bothHeightFt===6&&c.distanceFt===10&&c.mirrorPlaneZ===5],
+["grid cells exact",MODEL.grid.cols*MODEL.grid.rows===2304&&cell(0,0,0).distance===0&&cell(14,47,0).distance===6],
+["lens cycle exact",4*12===48&&lensForBeat(0)===0&&lensForBeat(12)===1&&lensForBeat(47)===3&&PALETTES.every(p=>p.length===7)],
+["depth exact",scaleAt(0)===1&&near(scaleAt(47),1/48)&&cell(0,47,0).distanceFt===480&&cell(0,24,0).distanceFt===20],
+["ocean horizon refused exact",MODEL.ocean.horizonRow===549&&near(MODEL.ocean.horizonFraction,549/2096)&&MODEL.ocean.geographicLocation.startsWith("REFUSED-UNHELD")],
+["golden roots exact",near(GOLDEN_DEG,137.50776405003785,1e-12)&&240/48===5&&48*7.5===360],
+["master cycle exact",48*720===34560&&c.cycles===13&&c.silkBuilders===48],
+["origin depth panels",MODEL.origin==="screen-center"&&MODEL.depthFarNear==="1:48"&&MODEL.panelsShown===0],
+["deterministic",JSON.stringify(compose(47,390,844))===JSON.stringify(compose(47,390,844))&&JSON.stringify(cell(7,11,3))===JSON.stringify(cell(7,11,3))]]}
+let beat=0,current=compose(0,390,844);
+function apply(nextBeat){beat=nextBeat==null?beat:nextBeat;current=compose(beat,typeof innerWidth!=="undefined"?innerWidth:390,typeof innerHeight!=="undefined"?innerHeight:844);
+ if(typeof document==="undefined")return current;
+ const stage=document.getElementById("arbiterStage"),canvas=document.getElementById("arbiterEverythingHybrid");
+ if(stage){stage.dataset.everythingHybrid="48";stage.dataset.hybridLens=String(current.lens);stage.dataset.hybridCells="2304"}
+ if(canvas&&stage){const r=stage.getBoundingClientRect(),W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));
+  if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H;
+  const ctx=canvas.getContext("2d"),cx=W/2,cy=H/2,f=Math.min(W,H);ctx.clearRect(0,0,W,H);ctx.lineWidth=1;
+  const V=[];for(let row=0;row<48;row++){V.push([]);const depthT=row/47,
+   baseY=current.horizonY+(H-current.horizonY)*Math.pow(depthT,1.65),spread=W*(0.5+2.2*depthT);
+   for(let col=0;col<48;col++){const x=cx+(col/47-0.5)*spread,
+    y=baseY-wave(col,row,current.beat)*H*0.018*(0.15+depthT);V[row].push([x,y])}}
+  for(let row=0;row<48;row++)for(let col=0;col<47;col++){const c=cell(col,row,current.beat);
+   ctx.beginPath();ctx.moveTo(V[row][col][0],V[row][col][1]);ctx.lineTo(V[row][col+1][0],V[row][col+1][1]);
+   ctx.strokeStyle=c.color;ctx.globalAlpha=0.14+0.6*row/47;ctx.stroke()}
+  ctx.globalAlpha=1;
+  for(let i=0;i<240;i++){const a=(i*GOLDEN_DEG+current.beat*7.5)*Math.PI/180,rr=f*0.42*Math.sqrt((i+1)/240);
+   ctx.beginPath();ctx.arc(cx+rr*Math.cos(a),cy+rr*Math.sin(a),i%48===0?3:1.3,0,7);
+   ctx.fillStyle=i%2?"rgba(115,224,231,.55)":"rgba(255,243,214,.65)";ctx.fill()}
+  for(let col=0;col<48;col++){const black=[1,3,6,8,10].includes(col%12),bw=W/48;
+   ctx.fillStyle=black?"rgba(10,10,14,.65)":"rgba(247,183,51,.55)";
+   ctx.fillRect(col*bw,H-(black?f*0.045:f*0.07),Math.max(1,bw-1),black?f*0.045:f*0.07)}
+  canvas.dataset.lens=String(current.lens);canvas.dataset.cells="2304";canvas.dataset.masks="48"}
+ return current}
+if(typeof window!=="undefined"&&typeof document!=="undefined"){
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;apply(0);
+ document.addEventListener("arbiter-cycle",e=>{if(!document.hidden)apply((e.detail&&e.detail.beat)|0)});
+ if(!reduced)setInterval(()=>{if(!document.hidden)apply((beat+1)%48)},720)}
+const api={MODEL,MASKS,PALETTES,PHI,GOLDEN_DEG,popcount,hamming,lensForBeat,scaleAt,wave,cell,compose,apply,assertions,getState:()=>current};
+if(typeof window!=="undefined")window.LivingEverythingHybrid=api;return api;})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingEverythingHybrid;
 </script>
