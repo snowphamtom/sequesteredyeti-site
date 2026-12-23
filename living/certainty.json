@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 176957,
-    "sha256": "549e277763ba95633bfe5823be67f5d30816036d21fd935525c14499d0d1da96",
+    "bytes": 180351,
+    "sha256": "761c4df5aa1db7a1b6b72cf37921082e7d0ef487e18a21e20da0cebcfb55ea2a",
     "rootCopy": "index.html byte-identical to living/index.html"
   },
   "pointers": [
@@ -263,7 +263,7 @@
     "light": "fold light x0.62 y0.30 #fff3d6"
   },
   "cube48": {
-    "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 · Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
+    "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 \u00b7 Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
     "cells": 110592,
     "formula": "48^3",
     "shell": 13256,
@@ -1467,8 +1467,36 @@
     "focalPx": "min(W,H)",
     "projectedHeightPx": "focal*6/10=0.6*focal",
     "projectedHeightPx390": 234,
-    "eyeHeightFt": null,
-    "eyeHeightNote": "not stated, not invented; floor contact and separation exact",
-    "assertions": "LivingArbiterRoom 15/15"
+    "assertions": "LivingArbiterRoom 19/19",
+    "observerHeightFt": 6,
+    "sameExactHeight": true,
+    "observerHeadFt": [
+      0,
+      6,
+      0
+    ],
+    "mirrorPlaneZFt": 5,
+    "mirrorTransform": "(x,y,z)->(x,y,10-z)",
+    "mirrorPerspectivesCongruent": true,
+    "sightHeightFt": 6,
+    "observerSightDirection": [
+      0,
+      0,
+      1
+    ],
+    "arbiterSightDirection": [
+      0,
+      0,
+      -1
+    ],
+    "linesOfSight": "head-to-head horizontal y=6, collinear opposite; feet-to-feet y=0",
+    "mirrorMidpointFt": [
+      0,
+      6,
+      5
+    ],
+    "headSightAngleDeg": 0,
+    "feetSightAngleDeg": -30.96375653207352,
+    "verticalAngularSizeDeg": 30.96375653207352
   }
 }

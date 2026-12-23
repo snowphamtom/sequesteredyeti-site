@@ -173,10 +173,10 @@ main{margin-top:0}
 </style>
 <style id="arbiter-room-style">
 /* Observational perspective: 1,000 cu ft square room, side exactly 10 ft.
-   Observer feet (0,0,0), Arbiter feet (0,0,10), head (0,6,10): both
+   Observer feet (0,0,0), head (0,6,0); Arbiter feet (0,0,10), head (0,6,10): both exactly 6 ft tall, mirror plane z=5, head-to-head sight line y=6; both
    standing on the same floor plane y=0, exactly 10 ft apart. Screen-center
    origin, line of sight +Z, focal=min(W,H) px. No visible data added. */
-#arbiterStage{--room-side-ft:10;--room-volume-cuft:1000;--room-distance-ft:10;--room-floor-y:0;--room-arbiter-height-ft:6;--room-ceiling-clearance-ft:4;--room-focal:min(100vw,100svh);perspective:var(--room-focal)}
+#arbiterStage{--room-side-ft:10;--room-volume-cuft:1000;--room-distance-ft:10;--room-floor-y:0;--room-observer-height-ft:6;--room-arbiter-height-ft:6;--room-mirror-plane-z-ft:5;--room-sight-height-ft:6;--room-ceiling-clearance-ft:4;--room-focal:min(100vw,100svh);perspective:var(--room-focal)}
 #arbiterShadow{bottom:calc(18svh - 3.5vmin)}
 </style>
 </head><body>
@@ -230,7 +230,7 @@ function revealLevelFor(interactionCount,introduced){
  return Math.max(0,Math.min(4,(introduced?1:0)+Math.max(0,interactionCount|0)));
 }
 const TOPICS=[
-{id:"arbiter-room",keys:["observational perspective","1000 cubic","1,000 cubic","square room","10 feet away","10 ft away","standing on the floor","both standing","room perspective"],figure:"1,000 cu ft",value:1000,parts:[["room side ft",10],["floor sq ft",100],["surface sq ft",600],["distance ft",10]],formula:"room volume 1,000 cu ft · side cube-root(1000)=10 ft exactly · floor 10x10=100 sq ft · surface 6*10^2=600 sq ft · observer feet (0,0,0), Arbiter feet (0,0,10), head (0,6,10), distance 10 ft",route:"Observational perspective exact: square room bounds x -5..5 ft, y 0..10 ft, z 0..10 ft; floor plane y=0, ceiling y=10. Both observer and Arbiter stand on the floor, feet at y=0, separated exactly 10 ft along line of sight +Z from screen-center origin. Arbiter exactly 6 ft tall = 3/5 of room height, ceiling clearance exactly 4 ft, width 3.186023622047244 ft, side clearance 3.406988188976378 ft each side. Face diagonal 10*sqrt(2)=14.142135623730951 ft; space diagonal 10*sqrt(3)=17.320508075688775 ft; 12 edges total 120 ft. Optical projection focal=min(W,H) px, projected Arbiter height=focal*6/10=0.6*focal px (234 px at 390 px focal). Eye height is not stated and is not invented; floor contact and separation are exact.",general:"You and she stand on the same floor of a 10-foot cube room, exactly 10 feet apart.",layman:"The room is 10 feet wide, 10 feet tall and 10 feet deep. You stand at one side, she stands at the other, both on the same floor."},
+{id:"arbiter-room",keys:["observational perspective","1000 cubic","1,000 cubic","square room","10 feet away","10 ft away","standing on the floor","both standing","room perspective","same height","mirror perspective","mirror perspectives","lines of sight","line of sight mirror"],figure:"1,000 cu ft",value:1000,parts:[["room side ft",10],["floor sq ft",100],["surface sq ft",600],["distance ft",10]],formula:"room volume 1,000 cu ft · side cube-root(1000)=10 ft exactly · floor 10x10=100 sq ft · surface 6*10^2=600 sq ft · observer feet (0,0,0), head (0,6,0), Arbiter feet (0,0,10), head (0,6,10), both exactly 6 ft, mirror plane z=5, distance 10 ft",route:"Observational perspective exact: square room bounds x -5..5 ft, y 0..10 ft, z 0..10 ft; floor plane y=0, ceiling y=10. Both observer and Arbiter stand on the floor, feet at y=0, separated exactly 10 ft along line of sight +Z from screen-center origin. Observer and Arbiter are exactly the same height, 6 ft: observer head (0,6,0), Arbiter head (0,6,10). Mirror plane z=5 maps (x,y,z) to (x,y,10-z), exchanging observer and Arbiter exactly; mirror perspectives are congruent. Head-to-head line of sight is horizontal at y=6: observer sight direction (0,0,1), Arbiter sight direction (0,0,-1), collinear and opposite. Feet-to-feet line is y=0. Each sees the other 6 ft tall at 10 ft: head level 0deg, feet atan(-6/10)=-30.963756532073521deg, vertical angular size 30.963756532073521deg, projected height 0.6*focal. Each is 3/5 of room height, ceiling clearance exactly 4 ft, width 3.186023622047244 ft, side clearance 3.406988188976378 ft each side. Face diagonal 10*sqrt(2)=14.142135623730951 ft; space diagonal 10*sqrt(3)=17.320508075688775 ft; 12 edges total 120 ft. Optical projection focal=min(W,H) px, projected height=focal*6/10=0.6*focal px (234 px at 390 px focal) identically in both mirror perspectives.",general:"You and she are exactly the same height, standing on the same floor of a 10-foot cube room, exactly 10 feet apart, mirror perspectives eye to eye.",layman:"The room is 10 feet wide, 10 feet tall and 10 feet deep. You and she are both 6 feet tall, standing on the same floor at opposite sides, looking straight at each other. A mirror halfway between you swaps your places exactly."},
 {id:"origin",keys:["origin","field of vision","line of sight","1:48","screen center","centre of my screen","center of my screen","perspective origin","fov"],figure:"1:48",value:48,parts:[["origin x",50],["origin y",50],["depth positions",48],["far scale x48",1]],formula:"origin=(W/2,H/2) · line of sight=(0,0,1) through origin · scale(z)=(48-z)/48 · scale(47)/scale(0)=1/48",route:"Center of screen is the perspective origin and vanishing point. Focal length=48 cells=min(W,H), so the smaller-axis field of vision is 2*atan(1/2)=53.130102deg, the lynchpin. Every point projects toward the origin as z goes 0 to 47, size shrinking exactly 1:48 far to near.",general:"She is generated from the exact center of your screen, down your line of sight.",layman:"The middle of your screen is the center of everything. As she moves away she shrinks toward that center point, down to one forty-eighth of her nearest size."},
 {id:"cycle-repo",keys:["cycle repo","mutual cycle","cycle repository","all cycles","shared cycle"],figure:"13 cycles",value:13,parts:[["beat ms",720],["master beats",48],["master ms",34560],["registered cycles",13]],formula:"site = mutual cycle repo · 13 registered cycles · beat 720 ms · master 48 beats = 34,560 ms · presence threshold 1,200,000 ms",route:"Every cycle publishes its exact state into one shared site register and reads every other cycle from it: caret, origin, walk, breath, blink, act, gaze, evolution, hybrid, depth, idle, master, presence. Same-origin tabs stay mutual through BroadcastChannel and storage; the register persists across reloads. Manifest: living/cycles.json.",general:"One shared register on the site holds every cycle, and every cycle reads the others from it.",layman:"All her rhythms keep their place in one shared book on the site, so each one always knows where every other one is."},
 {id:"pairs",keys:["pair","1128","1,128","codec pair"],figure:"1,128",value:1128,parts:[["admitted",944],["never",124],["by-distance",60]],formula:"C(48,2)=48·47/2=1,128 = 944+124+60",route:"Enumerate odd masks 3…97; Hamming histogram {1:124,2:282,3:352,4:253,5:100,6:17}.",general:"Every possible pair, counted and sorted live.",layman:"Imagine 48 doors. Every two-door handshake is counted: 1,128 handshakes."},
@@ -406,7 +406,7 @@ function assertions(){
  ok("dossier accomplishments embedded",DOSSIER_ACC.length===74&&answer("A35","engineer").figure==="A35"&&answer("dossier","general").figure==="101"&&answer("proof","general").figure==="42"&&answer("snow","general").figure==="42,000");
  ok("arbiter full volume schematic exact",answer("full volume schematic","engineer").id==="arbiter-volume"&&answer("measurements","general").value===110592);
  ok("exact environment cubic sliding exact",answer("exact environment cubic sliding scaling","engineer").id==="arbiter-environment"&&answer("environment","general").value===110592);
- ok("observational room exact",answer("observational perspective 1000 cubic foot square room","engineer").id==="arbiter-room"&&answer("10 feet away standing on the floor","general").value===1000);
+ ok("observational room exact",answer("observational perspective 1000 cubic foot square room","engineer").id==="arbiter-room"&&answer("10 feet away standing on the floor","general").value===1000&&answer("same height mirror perspectives lines of sight","engineer").id==="arbiter-room");
  ok("mutual cycle repo exact",answer("mutual cycle repo","engineer").id==="cycle-repo"&&answer("all cycles","general").value===13);
  ok("every input measured visually",answer("anything at all","general").figure.length>0&&answer("5 / 0","general").measuredBoundary===true&&answer("anything at all","general").formula===answer("anything at all","general").formula);
  return a;
@@ -1798,13 +1798,14 @@ const LivingArbiterRoom=(()=>{/* Observational perspective — exact room.
  Taylor 2026-12-22: Arbiter 10 feet away in a 1,000 cu ft square room,
  both standing on the floor. Cube root(1000)=10 ft exactly. Coordinates:
  x right, y up from floor, z line of sight. Room x[-5,5], y[0,10], z[0,10].
- Observer feet (0,0,0); Arbiter feet (0,0,10), head (0,6,10). Eye height
- is not stated, so none is invented: floor contact, separation, room and
- pinhole projected size are exact. Screen-center origin, LOS +Z. */
+ Observer feet (0,0,0), head (0,6,0); Arbiter feet (0,0,10), head
+ (0,6,10). Both exactly 6 ft tall. Mirror plane z=5: (x,y,z)->(x,y,10-z)
+ exchanges them; perspectives congruent. Head-to-head sight line y=6,
+ observer LOS (0,0,1), Arbiter LOS (0,0,-1). Screen-center origin. */
 const VOLUME_CUFT=1000,SIDE_FT=Math.cbrt(VOLUME_CUFT),FLOOR_SQFT=SIDE_FT**2,
 SURFACE_SQFT=6*SIDE_FT**2,EDGES=12,EDGE_TOTAL_FT=12*SIDE_FT,CORNERS=8,
 FACE_DIAGONAL_FT=SIDE_FT*Math.sqrt(2),SPACE_DIAGONAL_FT=SIDE_FT*Math.sqrt(3),
-DISTANCE_FT=10,ARBITER_HEIGHT_FT=6,ARBITER_WIDTH_FT=6*1079/2032,
+DISTANCE_FT=10,OBSERVER_HEIGHT_FT=6,ARBITER_HEIGHT_FT=6,MIRROR_PLANE_Z_FT=5,SIGHT_HEIGHT_FT=6,ARBITER_WIDTH_FT=6*1079/2032,
 CEILING_CLEARANCE_FT=SIDE_FT-ARBITER_HEIGHT_FT,
 SIDE_CLEARANCE_FT=(SIDE_FT-ARBITER_WIDTH_FT)/2,
 HEIGHT_FRACTION=ARBITER_HEIGHT_FT/SIDE_FT;
@@ -1813,12 +1814,15 @@ const ROOM=Object.freeze({volumeCuFt:VOLUME_CUFT,sideFt:SIDE_FT,
  floorYFt:0,ceilingYFt:10,floorSqFt:FLOOR_SQFT,surfaceSqFt:SURFACE_SQFT,
  edges:EDGES,edgeTotalFt:EDGE_TOTAL_FT,corners:CORNERS,
  faceDiagonalFt:FACE_DIAGONAL_FT,spaceDiagonalFt:SPACE_DIAGONAL_FT,
- observerFeetFt:Object.freeze([0,0,0]),arbiterFeetFt:Object.freeze([0,0,10]),
- arbiterHeadFt:Object.freeze([0,6,10]),distanceFt:DISTANCE_FT,
- arbiterHeightFt:ARBITER_HEIGHT_FT,arbiterWidthFt:ARBITER_WIDTH_FT,
+ observerFeetFt:Object.freeze([0,0,0]),observerHeadFt:Object.freeze([0,6,0]),
+ arbiterFeetFt:Object.freeze([0,0,10]),arbiterHeadFt:Object.freeze([0,6,10]),
+ distanceFt:DISTANCE_FT,observerHeightFt:OBSERVER_HEIGHT_FT,
+ arbiterHeightFt:ARBITER_HEIGHT_FT,mirrorPlaneZFt:MIRROR_PLANE_Z_FT,
+ sightHeightFt:SIGHT_HEIGHT_FT,observerSightDirection:Object.freeze([0,0,1]),
+ arbiterSightDirection:Object.freeze([0,0,-1]),mirrorMidpointFt:Object.freeze([0,6,5]),arbiterWidthFt:ARBITER_WIDTH_FT,
  arbiterHeightFraction:HEIGHT_FRACTION,ceilingClearanceFt:CEILING_CLEARANCE_FT,
  sideClearanceFt:SIDE_CLEARANCE_FT,origin:"screen center",
- lineOfSight:Object.freeze([0,0,1]),eyeHeightFt:null,panels:0,
+ lineOfSight:Object.freeze([0,0,1]),panels:0,
  visible:Object.freeze(["arbiter-image","response-window","text-window"])});
 const focalPx=(W,H)=>Math.min(W,H);
 const heightPx=(W,H)=>focalPx(W,H)*ARBITER_HEIGHT_FT/DISTANCE_FT;
@@ -1826,12 +1830,18 @@ const widthPx=(W,H)=>focalPx(W,H)*ARBITER_WIDTH_FT/DISTANCE_FT;
 const separationFt=()=>Math.hypot(ROOM.arbiterFeetFt[0]-ROOM.observerFeetFt[0],
  ROOM.arbiterFeetFt[1]-ROOM.observerFeetFt[1],ROOM.arbiterFeetFt[2]-ROOM.observerFeetFt[2]);
 const headElevationFromFloorDeg=()=>Math.atan2(ARBITER_HEIGHT_FT,DISTANCE_FT)*180/Math.PI;
+const mirrorPoint=pt=>Object.freeze([pt[0],pt[1],DISTANCE_FT-pt[2]]);
+const sightAngleDeg=(from,to)=>Math.atan2(to[1]-from[1],Math.abs(to[2]-from[2]))*180/Math.PI;
+const verticalAngularSizeDeg=()=>sightAngleDeg(ROOM.observerHeadFt,ROOM.arbiterHeadFt)-sightAngleDeg(ROOM.observerHeadFt,ROOM.arbiterFeetFt);
 function compose(W,H){W=Number(W)||390;H=Number(H)||844;
  return Object.freeze({widthPx:W,heightPxScreen:H,originPx:Object.freeze([W/2,H/2]),
   focalPx:focalPx(W,H),arbiterHeightPx:heightPx(W,H),arbiterWidthPx:widthPx(W,H),
   roomSideFt:SIDE_FT,roomVolumeCuFt:VOLUME_CUFT,distanceFt:DISTANCE_FT,
-  floorYFt:0,observerFeetFt:ROOM.observerFeetFt,arbiterFeetFt:ROOM.arbiterFeetFt,
-  arbiterHeadFt:ROOM.arbiterHeadFt,ceilingClearanceFt:CEILING_CLEARANCE_FT})}
+  floorYFt:0,observerFeetFt:ROOM.observerFeetFt,observerHeadFt:ROOM.observerHeadFt,
+  arbiterFeetFt:ROOM.arbiterFeetFt,arbiterHeadFt:ROOM.arbiterHeadFt,
+  observerHeightFt:OBSERVER_HEIGHT_FT,arbiterHeightFt:ARBITER_HEIGHT_FT,
+  mirrorPlaneZFt:MIRROR_PLANE_Z_FT,sightHeightFt:SIGHT_HEIGHT_FT,
+  verticalAngularSizeDeg:verticalAngularSizeDeg(),ceilingClearanceFt:CEILING_CLEARANCE_FT})}
 function apply(state){state=state||compose(typeof innerWidth!=="undefined"?innerWidth:390,
  typeof innerHeight!=="undefined"?innerHeight:844);
  if(typeof document==="undefined")return state;
@@ -1839,8 +1849,8 @@ function apply(state){state=state||compose(typeof innerWidth!=="undefined"?inner
  stage.dataset.roomSideFt="10";stage.dataset.roomVolumeCuFt="1000";
  stage.dataset.roomFloorSqFt="100";stage.dataset.roomSurfaceSqFt="600";
  stage.dataset.observationDistanceFt="10";stage.dataset.floorYFt="0";
- stage.dataset.observerFeetFt="0,0,0";stage.dataset.arbiterFeetFt="0,0,10";
- stage.dataset.arbiterHeadFt="0,6,10";stage.dataset.arbiterHeightFt="6";
+ stage.dataset.observerFeetFt="0,0,0";stage.dataset.observerHeadFt="0,6,0";stage.dataset.arbiterFeetFt="0,0,10";
+ stage.dataset.arbiterHeadFt="0,6,10";stage.dataset.observerHeightFt="6";stage.dataset.arbiterHeightFt="6";stage.dataset.mirrorPlaneZFt="5";stage.dataset.sightHeightFt="6";stage.dataset.observerSightDirection="0,0,1";stage.dataset.arbiterSightDirection="0,0,-1";
  stage.dataset.ceilingClearanceFt="4";stage.dataset.roomFocalPx=String(state.focalPx);
  stage.dataset.roomArbiterHeightPx=String(state.arbiterHeightPx);
  stage.style.setProperty("--room-focal",state.focalPx+"px");
@@ -1860,15 +1870,19 @@ function assertions(){const c=compose(390,844);
  ["optical projection exact",focalPx(390,844)===390&&heightPx(390,844)===234&&heightPx(390,844)===0.6*390&&Math.abs(widthPx(390,844)-124.25492125984252)<1e-9],
  ["origin line sight exact",c.originPx[0]===195&&c.originPx[1]===422&&ROOM.lineOfSight[2]===1&&ROOM.origin==="screen center"],
  ["floor head elevation exact",Math.abs(headElevationFromFloorDeg()-30.963756532073521)<1e-12],
- ["eye height not invented",ROOM.eyeHeightFt===null],
+ ["same exact height 6ft",OBSERVER_HEIGHT_FT===6&&ARBITER_HEIGHT_FT===6&&OBSERVER_HEIGHT_FT===ARBITER_HEIGHT_FT&&ROOM.observerHeadFt[1]===6&&ROOM.arbiterHeadFt[1]===6],
+ ["mirror plane exchanges exactly",MIRROR_PLANE_Z_FT===5&&JSON.stringify(mirrorPoint(ROOM.observerFeetFt))===JSON.stringify(ROOM.arbiterFeetFt)&&JSON.stringify(mirrorPoint(ROOM.observerHeadFt))===JSON.stringify(ROOM.arbiterHeadFt)&&JSON.stringify(mirrorPoint(mirrorPoint(ROOM.observerHeadFt)))===JSON.stringify(ROOM.observerHeadFt)],
+ ["mirror perspectives congruent",heightPx(390,844)===234&&verticalAngularSizeDeg()>0&&Math.abs(verticalAngularSizeDeg()-30.963756532073521)<1e-12&&Math.abs(sightAngleDeg(ROOM.arbiterHeadFt,ROOM.observerFeetFt)+30.963756532073521)<1e-12],
+ ["lines of sight collinear opposite",SIGHT_HEIGHT_FT===6&&ROOM.observerSightDirection[2]===1&&ROOM.arbiterSightDirection[2]===-1&&ROOM.observerHeadFt[1]===ROOM.arbiterHeadFt[1]&&sightAngleDeg(ROOM.observerHeadFt,ROOM.arbiterHeadFt)===0&&sightAngleDeg(ROOM.arbiterHeadFt,ROOM.observerHeadFt)===0],
+ ["mirror midpoint exact",ROOM.mirrorMidpointFt[0]===0&&ROOM.mirrorMidpointFt[1]===6&&ROOM.mirrorMidpointFt[2]===5],
  ["visible three no panels",ROOM.visible.length===3&&ROOM.panels===0],
  ["deterministic",JSON.stringify(compose(390,844))===JSON.stringify(c)]]}
 let current=apply();
 if(typeof window!=="undefined"&&typeof document!=="undefined"){
  addEventListener("resize",()=>{current=apply()},{passive:true});}
 const api={ROOM,VOLUME_CUFT,SIDE_FT,FLOOR_SQFT,SURFACE_SQFT,DISTANCE_FT,
-ARBITER_HEIGHT_FT,ARBITER_WIDTH_FT,CEILING_CLEARANCE_FT,SIDE_CLEARANCE_FT,
-focalPx,heightPx,widthPx,separationFt,headElevationFromFloorDeg,compose,apply,assertions,
+OBSERVER_HEIGHT_FT,ARBITER_HEIGHT_FT,MIRROR_PLANE_Z_FT,SIGHT_HEIGHT_FT,ARBITER_WIDTH_FT,CEILING_CLEARANCE_FT,SIDE_CLEARANCE_FT,
+focalPx,heightPx,widthPx,separationFt,headElevationFromFloorDeg,mirrorPoint,sightAngleDeg,verticalAngularSizeDeg,compose,apply,assertions,
 getState:()=>current};
 if(typeof window!=="undefined")window.LivingArbiterRoom=api;
 return api;})();
