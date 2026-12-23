@@ -13,8 +13,8 @@
   "color": "#fff3d6"
  },
  "source": {
-  "bytes": 392886,
-  "sha256": "84b4428c6aa106969591b1d9181247e71cc7a71227c4e524e5d9b06854de495c"
+  "bytes": 407951,
+  "sha256": "089aca243ce3598e1ed75117fdc2d81d461fa25cec49cae3f97a2a56562fe673"
  },
  "pointers": [
   {
@@ -3512,5 +3512,50 @@
   "immutable": true,
   "recheckHistory": false,
   "retrace": false
+ },
+ "mirrorPossibilities": {
+  "date": "2026-12-22",
+  "mirrors": 48,
+  "slotDeg": 7.5,
+  "mirrorPairs": 23,
+  "fixedSlots": [
+   0,
+   24
+  ],
+  "mirrorOrbits": 25,
+  "statesPerSlot": 2,
+  "possibilitiesOneGeneration": "281474976710656",
+  "possibilitiesTwoGenerations": "79228162514264337593543950336",
+  "potentialBitsPerGeneration": 48,
+  "potentialLaw": "possibilities(g)=2^(48g); potentialBits(g)=48g; unbounded as g->Infinity",
+  "pastCertainty": 1,
+  "nextFullyCertain": false,
+  "nextCertainty": null,
+  "certaintyBoundNext": "<1",
+  "frozenDigest": 1111868282,
+  "recheckHistory": false,
+  "simultaneous": true,
+  "evaluatedInOnePass": true,
+  "branchRanks": "reflection order only; not probability, prediction, or certainty",
+  "topicsAfter": 45,
+  "canvasesAfter": 18,
+  "scriptsAfter": 40,
+  "origin": "screen-center",
+  "lineOfSight": "+Z",
+  "depthFarNear": "1:48",
+  "panelsShown": 0,
+  "calculatedCertainNeverCheckAgain": true,
+  "thinkRememberLearn": {
+   "cycle": [
+    "think",
+    "remember",
+    "learn"
+   ],
+   "beatsPerStage": 16,
+   "think": "simultaneous mirror possibilities",
+   "remember": "frozen certainties, calculated certain, never check again, it won't change",
+   "learn": "next happened appends new frozen snapshot; old never changes",
+   "terminal": false
+  }
  }
 }
