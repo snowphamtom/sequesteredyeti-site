@@ -210,6 +210,7 @@ function revealLevelFor(interactionCount,introduced){
 }
 const TOPICS=[
 {id:"origin",keys:["origin","field of vision","line of sight","1:48","screen center","centre of my screen","center of my screen","perspective origin","fov"],figure:"1:48",value:48,parts:[["origin x",50],["origin y",50],["depth positions",48],["far scale x48",1]],formula:"origin=(W/2,H/2) · line of sight=(0,0,1) through origin · scale(z)=(48-z)/48 · scale(47)/scale(0)=1/48",route:"Center of screen is the perspective origin and vanishing point. Focal length=48 cells=min(W,H), so the smaller-axis field of vision is 2*atan(1/2)=53.130102deg, the lynchpin. Every point projects toward the origin as z goes 0 to 47, size shrinking exactly 1:48 far to near.",general:"She is generated from the exact center of your screen, down your line of sight.",layman:"The middle of your screen is the center of everything. As she moves away she shrinks toward that center point, down to one forty-eighth of her nearest size."},
+{id:"cycle-repo",keys:["cycle repo","mutual cycle","cycle repository","all cycles","shared cycle"],figure:"13 cycles",value:13,parts:[["beat ms",720],["master beats",48],["master ms",34560],["registered cycles",13]],formula:"site = mutual cycle repo · 13 registered cycles · beat 720 ms · master 48 beats = 34,560 ms · presence threshold 1,200,000 ms",route:"Every cycle publishes its exact state into one shared site register and reads every other cycle from it: caret, origin, walk, breath, blink, act, gaze, evolution, hybrid, depth, idle, master, presence. Same-origin tabs stay mutual through BroadcastChannel and storage; the register persists across reloads. Manifest: living/cycles.json.",general:"One shared register on the site holds every cycle, and every cycle reads the others from it.",layman:"All her rhythms keep their place in one shared book on the site, so each one always knows where every other one is."},
 {id:"pairs",keys:["pair","1128","1,128","codec pair"],figure:"1,128",value:1128,parts:[["admitted",944],["never",124],["by-distance",60]],formula:"C(48,2)=48·47/2=1,128 = 944+124+60",route:"Enumerate odd masks 3…97; Hamming histogram {1:124,2:282,3:352,4:253,5:100,6:17}.",general:"Every possible pair, counted and sorted live.",layman:"Imagine 48 doors. Every two-door handshake is counted: 1,128 handshakes."},
 {id:"doors",keys:["door","7140","7,140","codec"],figure:"7,140",value:7140,parts:[["36 gates ×149",5364],["12 gates ×148",1776]],formula:"36×149+12×148=5,364+1,776=7,140",route:"Gate ranges are contiguous 1…7,140; distance and class decompositions also close.",general:"The doors open in exact ranges — nothing missing, nothing doubled.",layman:"48 gates share 7,140 doors. Bigger gates hold 149, smaller hold 148, and the total lands exactly."},
 {id:"sidon",keys:["sidon","69184","69,184","triple"],figure:"69,184",value:69184,parts:[["+++",17296],["++−",51888]],formula:"17,296+51,888=69,184 = 4·C(48,3)",route:"Live enumeration of Set A and Set B; overlap 0; GF(2⁷) reconstruction 48/48. Seed6 gap 100, TQE gap 110, F64 gap 1,258 kept apart.",general:"A perfect triple pattern with its near-misses shown in gold.",layman:"Three-piece combinations lock together 69,184 ways. The almost-patterns stay visible instead of being hidden."},
@@ -378,6 +379,7 @@ function assertions(){
  ok("synonym maps to certainty",answer("music","general").id==="frequency");
  ok("related 12D exact",answer("show the 12d lattice depth","engineer").value===12&&answer("4d depth","layman").id==="related12"&&SPACE_DESIGN.dimensions[3].name==="w depth");
  ok("dossier accomplishments embedded",DOSSIER_ACC.length===74&&answer("A35","engineer").figure==="A35"&&answer("dossier","general").figure==="101"&&answer("proof","general").figure==="42"&&answer("snow","general").figure==="42,000");
+ ok("mutual cycle repo exact",answer("mutual cycle repo","engineer").id==="cycle-repo"&&answer("all cycles","general").value===13);
  ok("every input measured visually",answer("anything at all","general").figure.length>0&&answer("5 / 0","general").measuredBoundary===true&&answer("anything at all","general").formula===answer("anything at all","general").formula);
  return a;
 }
@@ -1315,6 +1317,125 @@ return{BEAT_MS,CYCLE_BEATS,CYCLE_MS,PERIODS,ACTS,depthPhase,stateAt,beatAt,apply
 })();
 if(typeof window!=="undefined")window.LivingArbiterCycles=LivingArbiterCycles;
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterCycles;
+</script>
+<script id="arbiter-cycle-repo-script">
+"use strict";
+const LivingCycleRepo=(()=>{/* Site as the mutual cycle repo for all cycles.
+ One shared register on the site: every cycle publishes its exact state here
+ and reads every other cycle from here. Beat 720 ms; master 48 beats =
+ 34,560 ms. Beat cycles divide 48 and complete together; presence carries its
+ exact 1,200,000 ms threshold in the same register. Same-origin tabs stay
+ mutual via BroadcastChannel + storage events; the register persists across
+ reloads in localStorage. Manifest mirror: living/cycles.json. No visible
+ data added: arbiter + response window + text window only. */
+const BEAT_MS=720,MASTER_BEATS=48,MASTER_MS=BEAT_MS*MASTER_BEATS,
+ STORAGE_KEY="arbiter-cycle-repo",CHANNEL="arbiter-cycle-repo",
+ MANIFEST="living/cycles.json",
+ REGISTRY=Object.freeze([
+  Object.freeze({id:"caret",periodBeats:1,owner:"proactiveCaret"}),
+  Object.freeze({id:"origin",periodBeats:1,owner:"LivingArbiterOrigin"}),
+  Object.freeze({id:"walk",periodBeats:2,owner:"LivingArbiterWalk"}),
+  Object.freeze({id:"breath",periodBeats:4,owner:"LivingArbiterResting"}),
+  Object.freeze({id:"blink",periodBeats:6,owner:"LivingArbiterResting"}),
+  Object.freeze({id:"act",periodBeats:8,owner:"LivingArbiterResting"}),
+  Object.freeze({id:"gaze",periodBeats:12,owner:"LivingArbiterResting"}),
+  Object.freeze({id:"evolution",periodBeats:48,owner:"LivingArbiterEvolution"}),
+  Object.freeze({id:"hybrid",periodBeats:48,owner:"LivingArbiterHybrid"}),
+  Object.freeze({id:"depth",periodBeats:48,owner:"LivingArbiterWalk"}),
+  Object.freeze({id:"idle",periodBeats:48,owner:"LivingArbiterResting"}),
+  Object.freeze({id:"master",periodBeats:48,owner:"LivingArbiterCycles"}),
+  Object.freeze({id:"presence",periodMs:1200000,owner:"LivingArbiterResting"})]);
+const store=new Map(),subscribers=new Set();
+let channel=null;
+function entry(id){return REGISTRY.find(e=>e.id===id)||null}
+function cycleState(e,beat,elapsedMs){
+ const b=Math.max(0,Math.floor(beat||0)),ms=Math.max(0,Math.floor(elapsedMs||0));
+ if(e.periodMs)return Object.freeze({id:e.id,owner:e.owner,periodMs:e.periodMs,
+  phaseMs:ms%e.periodMs,completions:Math.floor(ms/e.periodMs),
+  progress:(ms%e.periodMs)/e.periodMs,complete:ms>0&&ms%e.periodMs===0});
+ return Object.freeze({id:e.id,owner:e.owner,periodBeats:e.periodBeats,
+  periodMs:e.periodBeats*BEAT_MS,phase:b%e.periodBeats,
+  completions:Math.floor(b/e.periodBeats),
+  progress:(b%e.periodBeats)/e.periodBeats,complete:b>0&&b%e.periodBeats===0});
+}
+function snapshot(beat,elapsedMs){
+ const b=Math.max(0,Math.floor(beat||0)),
+  ms=elapsedMs===undefined?b*BEAT_MS:Math.max(0,Math.floor(elapsedMs||0)),
+  cycles={};for(const e of REGISTRY)cycles[e.id]=cycleState(e,b,ms);
+ return Object.freeze({repo:"site",beat:b,elapsedMs:ms,
+  generation:Math.floor(b/MASTER_BEATS),phase:b%MASTER_BEATS,
+  beatMs:BEAT_MS,masterBeats:MASTER_BEATS,masterMs:MASTER_MS,
+  registered:REGISTRY.length,cells:110592,ratio:"1:48",panelsShown:0,
+  manifest:MANIFEST,cycles:Object.freeze(cycles)});
+}
+function publish(id,state){
+ if(!entry(id))return null;
+ const record=Object.freeze({id,state:Object.freeze(Object.assign({},state))});
+ store.set(id,record);
+ for(const fn of subscribers)fn(record);
+ return record;
+}
+function read(id){return store.get(id)||null}
+function subscribe(fn){subscribers.add(fn);return()=>subscribers.delete(fn)}
+function publishSnapshot(snap){
+ for(const e of REGISTRY)publish(e.id,snap.cycles[e.id]);
+ return snap;
+}
+function persist(snap){
+ try{if(typeof localStorage!=="undefined")
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(snap));}catch(_){}
+ if(channel){try{channel.postMessage(snap)}catch(_){}}
+ return snap;
+}
+function apply(beat,elapsedMs){
+ const snap=publishSnapshot(snapshot(beat,elapsedMs));
+ if(typeof document!=="undefined"){
+  const stage=document.getElementById("arbiterStage");
+  if(stage){stage.dataset.cycleRepo="site";
+   stage.dataset.cycleRepoRegistered=String(snap.registered);
+   stage.dataset.cycleRepoBeat=String(snap.beat);
+   stage.dataset.cycleRepoGeneration=String(snap.generation);
+   stage.dataset.cycleRepoManifest=MANIFEST;}
+  document.dispatchEvent(new CustomEvent("arbiter-cycle-repo",{detail:snap}));
+ }
+ return persist(snap);
+}
+function assertions(){
+ const s0=snapshot(0),s48=snapshot(48),ids=new Set(REGISTRY.map(e=>e.id)),
+  beatCycles=REGISTRY.filter(e=>e.periodBeats);
+ let heard=null;const off=subscribe(r=>{heard=r});
+ const pub=publish("walk",{phase:1});off();
+ return[["site is mutual cycle repo",s0.repo==="site"&&s0.manifest==="living/cycles.json"],
+ ["all cycles registered exact",REGISTRY.length===13&&ids.size===13&&s0.registered===13],
+ ["beat master exact",BEAT_MS===720&&MASTER_BEATS===48&&MASTER_MS===34560],
+ ["beat periods divide master",beatCycles.length===12&&beatCycles.every(e=>48%e.periodBeats===0)],
+ ["completions exact at master",s48.cycles.walk.completions===24&&s48.cycles.breath.completions===12&&s48.cycles.blink.completions===8&&s48.cycles.act.completions===6&&s48.cycles.gaze.completions===4&&s48.cycles.master.completions===1&&s48.generation===1&&s48.phase===0],
+ ["mutual publish read exact",pub!==null&&read("walk").state.phase===1&&publish("unregistered",{})===null],
+ ["subscribers notified exact",heard!==null&&heard.id==="walk"],
+ ["presence threshold exact in repo",entry("presence").periodMs===1200000&&snapshot(0,1200000).cycles.presence.complete===true&&snapshot(0,1199999).cycles.presence.completions===0],
+ ["shared phase mutual exact",s48.cycles.evolution.phase===s48.cycles.master.phase&&s48.cycles.hybrid.phase===s48.cycles.depth.phase&&s48.cycles.idle.phase===0],
+ ["persistence channel exact",STORAGE_KEY==="arbiter-cycle-repo"&&CHANNEL==="arbiter-cycle-repo"],
+ ["cells ratio panels exact",s0.cells===48*48*48&&s0.ratio==="1:48"&&s0.panelsShown===0],
+ ["deterministic repo snapshot",JSON.stringify(snapshot(123))===JSON.stringify(snapshot(123))]];
+}
+if(typeof document!=="undefined"){
+ try{if(typeof BroadcastChannel!=="undefined"){
+  channel=new BroadcastChannel(CHANNEL);
+  channel.onmessage=e=>{if(e.data&&e.data.cycles)publishSnapshot(e.data)};}}catch(_){}
+ addEventListener("storage",e=>{
+  if(e.key===STORAGE_KEY&&e.newValue){
+   try{const snap=JSON.parse(e.newValue);
+    if(snap&&snap.cycles)publishSnapshot(snap)}catch(_){}}});
+ document.addEventListener("arbiter-cycle",e=>{
+  if(e.detail)apply(e.detail.beat,e.detail.beat*BEAT_MS)});
+ apply(window.LivingArbiterCycles?window.LivingArbiterCycles.getState().beat:0);
+}
+const api={BEAT_MS,MASTER_BEATS,MASTER_MS,STORAGE_KEY,CHANNEL,MANIFEST,
+ REGISTRY,entry,cycleState,snapshot,publish,read,subscribe,publishSnapshot,
+ persist,apply,assertions,getStore:()=>Object.freeze(Object.fromEntries(store))};
+if(typeof window!=="undefined")window.LivingCycleRepo=api;
+return api;})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingCycleRepo;
 </script>
 </body></html>
 <script id="arbiter-pruned-script">

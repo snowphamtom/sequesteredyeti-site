@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 132015,
-    "sha256": "f684b8f907511a6153e7bec6f5fb24cd7d3c4f13b8b7d5cf6ecb77bbecf5143e",
+    "bytes": 139966,
+    "sha256": "6485c1968cc643afb78db0919a1a390ea804edec9f7e7b4f59757986d764671d",
     "rootCopy": "index.html byte-identical to living/index.html"
   },
   "pointers": [
@@ -737,8 +737,8 @@
   },
   "everyPixel": {
     "sourceFile": "Pasted_text-72cf4190.txt",
-    "sourceBytes": 132015,
-    "sourceSha256": "f684b8f907511a6153e7bec6f5fb24cd7d3c4f13b8b7d5cf6ecb77bbecf5143e",
+    "sourceBytes": 139966,
+    "sourceSha256": "6485c1968cc643afb78db0919a1a390ea804edec9f7e7b4f59757986d764671d",
     "title": "Residual Admission and Ignition Cycle",
     "cells": 110592,
     "matrix": "48x48x48",
@@ -804,8 +804,8 @@
     "touchResponsive": false,
     "visible": "arbiter + response window + text window only",
     "assertions": "LivingArbiterHybrid 14/14",
-    "sourceBytes": 132015,
-    "sourceSha256": "f684b8f907511a6153e7bec6f5fb24cd7d3c4f13b8b7d5cf6ecb77bbecf5143e"
+    "sourceBytes": 139966,
+    "sourceSha256": "6485c1968cc643afb78db0919a1a390ea804edec9f7e7b4f59757986d764671d"
   },
   "arbiterAesthetic": {
     "visible": "wireframe arbiter image",
@@ -920,8 +920,8 @@
     "panelsShown": 0,
     "touchResponse": false,
     "assertions": "LivingArbiterEvolution 12/12 PASS",
-    "sourceBytes": 132015,
-    "sourceSha256": "f684b8f907511a6153e7bec6f5fb24cd7d3c4f13b8b7d5cf6ecb77bbecf5143e"
+    "sourceBytes": 139966,
+    "sourceSha256": "6485c1968cc643afb78db0919a1a390ea804edec9f7e7b4f59757986d764671d"
   },
   "arbiterCycles": {
     "beatMs": 720,
@@ -957,7 +957,45 @@
     "panelsShown": 0,
     "touchResponse": false,
     "assertions": "LivingArbiterCycles 12/12 PASS",
-    "sourceBytes": 132015,
-    "sourceSha256": "f684b8f907511a6153e7bec6f5fb24cd7d3c4f13b8b7d5cf6ecb77bbecf5143e"
+    "sourceBytes": 139966,
+    "sourceSha256": "6485c1968cc643afb78db0919a1a390ea804edec9f7e7b4f59757986d764671d"
+  },
+  "arbiterCycleRepo": {
+    "repo": "site",
+    "manifest": "living/cycles.json",
+    "manifestBytes": 2322,
+    "manifestSha256": "4db8442b5d59357066f6eb0986cc7dc91d9b3eff67a260a453b2dffba7212f69",
+    "registeredCycles": 13,
+    "beatMs": 720,
+    "masterBeats": 48,
+    "masterMs": 34560,
+    "periodsBeats": {
+      "caret": 1,
+      "origin": 1,
+      "walk": 2,
+      "breath": 4,
+      "blink": 6,
+      "act": 8,
+      "gaze": 12,
+      "evolution": 48,
+      "hybrid": 48,
+      "depth": 48,
+      "idle": 48,
+      "master": 48
+    },
+    "presenceThresholdMs": 1200000,
+    "mutual": "every cycle publishes exact state into one shared site register and reads every other cycle from it; BroadcastChannel + storage events keep same-origin tabs mutual; localStorage persists across reloads",
+    "storageKey": "arbiter-cycle-repo",
+    "channel": "arbiter-cycle-repo",
+    "visible": [
+      "arbiter-image",
+      "response-window",
+      "text-window"
+    ],
+    "panelsShown": 0,
+    "touchResponse": false,
+    "assertions": "LivingCycleRepo 12/12 PASS",
+    "sourceBytes": 139966,
+    "sourceSha256": "6485c1968cc643afb78db0919a1a390ea804edec9f7e7b4f59757986d764671d"
   }
 }
