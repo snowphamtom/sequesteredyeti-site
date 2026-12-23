@@ -68,15 +68,21 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,sel
 </style>
 </head>
 <body>
-<section id="space12" aria-label="Living 12-dimensional measured space">
-<img id="homeHero" data-carriage="home.jpg.b64" alt="Wireframe character in cyan and magenta light, the living home screen" width="1179" height="2556" fetchpriority="high" decoding="async">
+<section id="space12" aria-label="Arbiter home screen">
+<div id="arbiterStage">
+<div id="arbiterFloor" aria-hidden="true"></div>
+<img id="arbiterReflection" alt="" aria-hidden="true" width="1179" height="2556" decoding="async">
+<div id="arbiterShadow" aria-hidden="true"></div>
+<div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe character in cyan and magenta light, the living home screen" width="1179" height="2556" fetchpriority="high" decoding="async"></div>
+</div>
 <div id="homeHeroShade" aria-hidden="true"></div><div id="pixelReadout" aria-live="polite">PIXEL · measuring</div>
 <canvas id="space12Canvas" tabindex="0" role="application" aria-label="Living 12 dimensional measured space. 48 slots, 12 exact dimensions, swarm and brain. Ask below to visually confirm."></canvas>
 <div class="space12-top"><span>12D · LIVING</span><span id="space12Mode">12 axes · 3D lattice · 4D depth</span></div>
 <div class="space12-title"><div>Ask.</div><div>See it confirmed.</div></div>
-<div id="proactive" class="intro-waiting" aria-live="polite">
+<div id="proactive" data-home-role="response-window" class="intro-waiting" aria-live="polite" aria-label="Arbiter response">
 <div id="proactiveKicker">● ARBITER · ESCORT</div>
 <div id="proactivePrompt" class="greeting" aria-label="Hello, I'll be your personal arbiter and escort. How can I help you?"><span id="proactiveTyped" aria-hidden="true"></span><span id="proactiveCaret" aria-hidden="true"></span><noscript>Hello, I'll be your personal arbiter and escort. How can I help you?</noscript></div>
+<div id="arbiterResponse" hidden><div id="arbiterResponseFigure"></div><p id="arbiterResponseText"></p><p id="arbiterResponseCheck"></p></div>
 <p id="proactiveSub">Options are listed below. A selection or question produces a visual confirmation.</p>
 <p id="proactiveReflection">Input: none yet.</p>
 <div id="proactiveOptions" aria-label="Available options"></div>
@@ -106,12 +112,12 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,sel
 <button type="button" data-ask="Show swarm 168">Swarm</button>
 <button type="button" data-ask="Confirm plasma">Plasma</button>
 </div>
-</section>
-<form id="askBar" autocomplete="off">
+<form id="askBar" data-home-role="text-window" autocomplete="off" aria-label="Type to the arbiter">
 <label class="sr" for="askInput">Ask anything to see or confirm</label>
-<input id="askInput" type="text" enterkeyhint="send" placeholder="Ask anything… see it confirmed" aria-label="Ask anything to see or confirm">
+<input id="askInput" type="text" enterkeyhint="send" placeholder="Type here…" aria-label="Ask anything to see or confirm">
 <button type="submit" aria-label="Ask">↑</button>
 </form>
+</section>
 <main>
 <p class="eyebrow">sequesteredyeti.art · living software · computed on your device</p>
 <h1>Certainty is a pointer.<br>Reorganization is progress.</h1>
@@ -1136,7 +1142,7 @@ function init(){
  var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
  document.querySelectorAll("[data-aud-choice]").forEach(function(b){b.addEventListener("click",function(){apply(b.dataset.audChoice,true)})});
  if(valid(saved))apply(saved,false);
- else{document.body.dataset.audience="general";var g=document.getElementById("audience-gate");if(g)g.hidden=false}
+ else{document.body.dataset.audience="general";var g=document.getElementById("audience-gate");if(g)g.hidden=true}
 }
 if(typeof document!=="undefined"){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()}
 return {MODES:MODES,FIGURES:FIGURES,valid:valid,scene:scene,assertions:assertions,apply:apply};
@@ -1495,7 +1501,13 @@ requestAnimationFrame(draw);
 canvas.addEventListener("pointerdown",e=>{const r=canvas.getBoundingClientRect();let a=Math.atan2((e.clientY-r.top)/r.height-.52,(e.clientX-r.left)/r.width-.56)+Math.PI/2;if(a<0)a+=Math.PI*2;selected=Math.floor(a/(Math.PI*2)*48)+1;if(reduced)draw(0)});
 function mode(){return document.body.dataset.audience||localStorage.getItem("yeti-audience")||"general"}
 function plate(a){
- const plate=document.getElementById("askPlate");plate.hidden=false;plate.classList.toggle("refused",!!a.measuredBoundary);
+ const plate=document.getElementById("askPlate");plate.hidden=true;plate.classList.toggle("refused",!!a.measuredBoundary);
+ const response=document.getElementById("arbiterResponse");
+ if(response){response.hidden=false;
+  document.getElementById("arbiterResponseFigure").textContent=a.figure;
+  document.getElementById("arbiterResponseText").textContent=a.text;
+  document.getElementById("arbiterResponseCheck").textContent=a.check;
+ }
  document.getElementById("askKicker").textContent=a.measuredBoundary?"VISUAL CONFIRMATION · MEASURED / CALCULATED":"VISUAL CONFIRMATION · "+a.id.toUpperCase();
  document.getElementById("askFigure").textContent=a.figure;
  document.getElementById("askText").textContent=a.text;
@@ -1512,7 +1524,6 @@ function plate(a){
   x.fillStyle="#f3e9c8";x.font="700 19px system-ui";x.textAlign="right";x.fillText(p[0],196,y+h*.72);
   x.textAlign="left";x.fillText(String(p[1]),222+w,y+h*.72);
  });
- plate.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
 }
 function ask(q,reflection){
  plate(LivingAsk.answer(q,mode()));
@@ -1573,7 +1584,6 @@ document.getElementById("askClose").addEventListener("click",()=>document.getEle
   box.classList.remove("intro-waiting");
   box.classList.add("intro-done");
   render();
-  setTimeout(startRotation,reduced?3600:7200);
  }
  function typeGreeting(){
   if(introductionStarted)return;
@@ -1607,7 +1617,7 @@ document.getElementById("askClose").addEventListener("click",()=>document.getEle
  }
  let savedAudience=null;try{savedAudience=localStorage.getItem("yeti-audience")}catch(e){}
  const audienceGate=document.getElementById("audience-gate");
- if(audienceGate&&!["engineer","general","layman"].includes(savedAudience)){
+ if(false){ // audience machinery stays behind scroll; no gate on home
   let gateSeenVisible=!audienceGate.hidden;
   const gateObserver=new MutationObserver(()=>{
    if(!audienceGate.hidden){gateSeenVisible=true;return}
@@ -2436,6 +2446,172 @@ if(typeof document!=="undefined"){
 return{hashText,measure,reactLive,assertions,visualModel,getState:()=>STATE};
 })();
 if(typeof globalThis!=="undefined")globalThis.LivingArbiter=LivingArbiter;
+</script>
+
+<style id="home-simple-style">
+/* Home screen, exactly: arbiter image + response window + text window.
+   Every section/instrument remains below, behind scroll. */
+#space12{height:100svh;min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+#space12::before{display:none}
+#homeHero{object-position:50% 42%}
+#space12Canvas,.space12-top,.space12-title,#space12Dims,#pixelReadout,#askChips,#askPlate,
+#audience-gate,#audience-switch{display:none!important}
+#proactive{left:18px;top:18px;width:min(420px,calc(100vw - 36px));max-height:calc(100svh - 132px);overflow:auto;padding:20px 22px}
+#proactiveKicker,#proactiveSub,#proactiveReflection,#proactiveOptions,#arbiterCanvas,
+#arbiterReaction,#proactiveCuriosity,#proactiveGuide{display:none!important}
+#proactivePrompt{margin:0;min-height:0}
+#arbiterResponse{margin-top:16px;padding-top:16px;border-top:1px solid rgb(201 162 39/.38)}
+#arbiterResponse[hidden]{display:none}
+#arbiterResponseFigure{font-size:clamp(38px,7vw,64px);line-height:1;font-weight:850;letter-spacing:-.04em;color:var(--light)}
+#arbiterResponseText{font-size:18px;line-height:1.45;margin:10px 0}
+#arbiterResponseCheck{color:#9fe8a8;font-weight:800;font-size:13px;letter-spacing:.06em;margin:0}
+#askBar{position:absolute;z-index:7;bottom:calc(16px + env(safe-area-inset-bottom))}
+body{padding-bottom:0}
+main{margin-top:0}
+@media(max-width:640px){
+ #homeHero{object-position:50% 38%}
+ #proactive{left:12px;top:12px;width:calc(100vw - 24px);max-height:calc(100svh - 124px);padding:16px 18px}
+}
+</style>
+<script id="home-simple-script">
+"use strict";
+const LivingHomeSimple=(()=>{
+ const ROLES=Object.freeze(["arbiter-image","response-window","text-window"]);
+ const HIDDEN=Object.freeze(["space12Canvas","askChips","askPlate","audience-gate","audience-switch","proactiveOptions","proactiveGuide","pixelReadout"]);
+ const GREETING="Hello, I'll be your personal arbiter and escort. How can I help you?";
+ function assertions(){
+  const checks=[
+   ["home roles exact three",ROLES.length===3&&ROLES.join(",")==="arbiter-image,response-window,text-window"],
+   ["greeting exact",GREETING==="Hello, I'll be your personal arbiter and escort. How can I help you?"],
+   ["hidden clutter register exact",HIDDEN.length===8]
+  ];
+  if(typeof document!=="undefined"){
+   const roles=[...document.querySelectorAll("[data-home-role]")].map(e=>e.dataset.homeRole);
+   const home=document.getElementById("space12"),main=document.querySelector("main");
+   const visible=e=>!!e&&getComputedStyle(e).display!=="none"&&getComputedStyle(e).visibility!=="hidden";
+   checks.push(
+    ["home DOM roles exact",roles.join(",")===ROLES.join(",")],
+    ["arbiter image visible",visible(document.getElementById("homeHero"))],
+    ["one response window visible",document.querySelectorAll('[data-home-role="response-window"]').length===1&&visible(document.getElementById("proactive"))],
+    ["one text window visible",document.querySelectorAll('[data-home-role="text-window"]').length===1&&visible(document.getElementById("askBar"))&&visible(document.getElementById("askInput"))],
+    ["home clutter hidden",HIDDEN.every(id=>!visible(document.getElementById(id)))],
+    ["sections behind scroll",!!home&&!!main&&home.compareDocumentPosition(main)&Node.DOCUMENT_POSITION_FOLLOWING&&main.querySelectorAll("section").length>0]
+   );
+  }
+  return checks.map(([name,pass])=>({name,pass:!!pass}));
+ }
+ if(typeof document!=="undefined"){
+  const gate=document.getElementById("audience-gate");
+  if(gate)gate.hidden=true;
+  if(!document.body.dataset.audience)document.body.dataset.audience="general";
+  window.LivingHomeSimple={ROLES,HIDDEN,GREETING,assertions};
+ }
+ return {ROLES,HIDDEN,GREETING,assertions};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingHomeSimple;
+</script>
+
+<style id="arbiter-walk-style">
+/* Arbiter walking: flat clear floor, reflection, shadow, parallax — exact.
+   Cycle 1440 ms = 2 beats x 720 ms. Floor plane rotateX(62deg).
+   Colors measured from home image samples + fold light #fff3d6. */
+#arbiterStage{position:absolute;inset:0;z-index:0;overflow:hidden;background:#000;perspective:1200px;
+ --parallax-x:0;--parallax-y:0;
+ transform:translate(calc(var(--parallax-x)*4px),calc(var(--parallax-y)*3px)) rotateY(calc(var(--parallax-x)*2deg)) rotateX(calc(var(--parallax-y)*-1.5deg))}
+#arbiterWalker{position:absolute;inset:0 0 18svh 0;z-index:3;animation:arbiter-walk 1440ms ease-in-out infinite;will-change:transform}
+#homeHero{inset:0;width:100%;height:100%;object-position:50% 38%}
+#arbiterFloor{position:absolute;z-index:1;left:-12%;right:-12%;bottom:-4svh;height:27svh;pointer-events:none;
+ transform:rotateX(62deg);transform-origin:50% 100%;
+ background:
+  repeating-linear-gradient(90deg,rgb(115 224 231/.20) 0 1px,transparent 1px 72px),
+  repeating-linear-gradient(0deg,rgb(248 219 237/.16) 0 1px,transparent 1px 48px),
+  linear-gradient(180deg,rgb(115 224 231/.16),rgb(0 0 0/.08) 55%,rgb(248 219 237/.10));
+ border-top:1px solid rgb(115 224 231/.55);
+ box-shadow:0 -18px 60px rgb(115 224 231/.18),inset 0 24px 48px rgb(255 243 214/.08);
+ backdrop-filter:blur(2px)}
+#arbiterReflection{position:absolute;z-index:2;left:0;right:0;bottom:0;width:100%;height:18svh;object-fit:cover;object-position:50% 86%;
+ opacity:.30;filter:blur(1px) saturate(1.15);mix-blend-mode:screen;pointer-events:none;
+ transform:scaleY(-1) translate(calc(var(--parallax-x)*10px),0);
+ -webkit-mask-image:linear-gradient(180deg,transparent,rgb(0 0 0/.9) 38%,transparent 96%);
+ mask-image:linear-gradient(180deg,transparent,rgb(0 0 0/.9) 38%,transparent 96%);
+ animation:arbiter-reflection 1440ms ease-in-out infinite}
+#arbiterShadow{position:absolute;z-index:2;left:50%;bottom:15.8svh;width:min(52vmin,520px);height:7vmin;pointer-events:none;
+ border-radius:50%;filter:blur(10px);mix-blend-mode:screen;
+ background:radial-gradient(ellipse at center,rgb(115 224 231/.42),rgb(248 219 237/.20) 48%,transparent 72%);
+ transform:translateX(calc(-50% + var(--parallax-x)*8px));
+ animation:arbiter-shadow 1440ms ease-in-out infinite}
+@keyframes arbiter-walk{
+ 0%,50%,100%{transform:translate(0,0) rotate(0deg)}
+ 25%{transform:translate(6px,-10px) rotate(.6deg)}
+ 75%{transform:translate(-6px,-10px) rotate(-.6deg)}}
+@keyframes arbiter-reflection{
+ 0%,50%,100%{translate:0 0}
+ 25%,75%{translate:0 5px}}
+@keyframes arbiter-shadow{
+ 0%,50%,100%{scale:1;opacity:.42}
+ 25%,75%{scale:.92;opacity:.32}}
+@media(max-width:640px){#homeHero{object-position:50% 34%}#arbiterShadow{width:68vw}}
+@media(prefers-reduced-motion:reduce){
+ #arbiterWalker,#arbiterReflection,#arbiterShadow{animation:none}
+ #arbiterStage{transform:none}}
+</style>
+<script id="arbiter-walk-script">
+"use strict";
+const LivingArbiterWalk=(()=>{
+ const WALK=Object.freeze({
+  cycleMs:1440,beatMs:720,stepsPerCycle:2,
+  bobPx:10,swayPx:6,tiltDeg:.6,
+  floorAngleDeg:62,floorHeightSvh:27,heroHeightSvh:82,reflectionHeightSvh:18,
+  reflectionOpacity:.30,shadowScaleMin:.92,shadowOpacityMax:.42,shadowOpacityMin:.32,
+  parallax:Object.freeze({stagePx:4,stageYPx:3,stageRotateYDeg:2,stageRotateXDeg:-1.5,reflectionPx:10,shadowPx:8}),
+  colors:Object.freeze({cyan:"rgb(115,224,231)",magenta:"rgb(248,219,237)",light:"#fff3d6"})
+ });
+ function pose(phase){
+  const p=((phase%1)+1)%1,a=2*Math.PI*p,rawLift=Math.abs(Math.sin(a)),lift=rawLift<1e-12?0:rawLift;
+  return Object.freeze({phase:p,bobPx:-WALK.bobPx*lift,swayPx:WALK.swayPx*Math.sin(a),
+   tiltDeg:WALK.tiltDeg*Math.sin(a),shadowScale:1-.08*lift,
+   shadowOpacity:WALK.shadowOpacityMax-.10*lift,reflectionYPx:5*lift});
+ }
+ function parallax(x,y,w,h){
+  const clamp=v=>Math.max(-1,Math.min(1,v));
+  return Object.freeze({x:clamp((x/w-.5)*2),y:clamp((y/h-.5)*2)});
+ }
+ function assertions(){
+  const p0=pose(0),p25=pose(.25),p50=pose(.5),p75=pose(.75),c=parallax(50,50,100,100),e=parallax(100,0,100,100);
+  const checks=[
+   ["walk cycle exact two beats",WALK.cycleMs===2*WALK.beatMs&&WALK.stepsPerCycle===2],
+   ["pose ground exact",p0.bobPx===0&&p50.bobPx===0&&p0.shadowScale===1],
+   ["pose lift exact",p25.bobPx===-10&&p75.bobPx===-10&&Math.abs(p25.shadowScale-.92)<1e-12],
+   ["sway tilt exact",Math.abs(p25.swayPx-6)<1e-12&&Math.abs(p75.swayPx+6)<1e-12&&Math.abs(p25.tiltDeg-.6)<1e-12],
+   ["floor reflection exact",WALK.floorAngleDeg===62&&WALK.heroHeightSvh+WALK.reflectionHeightSvh===100&&WALK.reflectionOpacity===.30],
+   ["parallax exact",c.x===0&&c.y===0&&e.x===1&&e.y===-1&&WALK.parallax.reflectionPx===10]
+  ];
+  if(typeof document!=="undefined"){
+   const visible=e=>!!e&&getComputedStyle(e).display!=="none";
+   checks.push(
+    ["walk layers present",visible(document.getElementById("arbiterFloor"))&&visible(document.getElementById("arbiterShadow"))&&visible(document.getElementById("arbiterReflection"))],
+    ["home roles still exact three",[...document.querySelectorAll("[data-home-role]")].map(e=>e.dataset.homeRole).join(",")==="arbiter-image,response-window,text-window"]
+   );
+  }
+  return checks.map(([name,pass])=>({name,pass:!!pass}));
+ }
+ if(typeof document!=="undefined"){
+  const stage=document.getElementById("arbiterStage"),hero=document.getElementById("homeHero"),
+        reflection=document.getElementById("arbiterReflection"),home=document.getElementById("space12");
+  function syncReflection(){if(hero&&reflection&&hero.src)reflection.src=hero.src}
+  if(hero&&reflection){syncReflection();new MutationObserver(syncReflection).observe(hero,{attributes:true,attributeFilter:["src"]})}
+  if(stage&&home&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+   home.addEventListener("pointermove",e=>{
+    const r=home.getBoundingClientRect(),m=parallax(e.clientX-r.left,e.clientY-r.top,r.width,r.height);
+    stage.style.setProperty("--parallax-x",String(m.x));
+    stage.style.setProperty("--parallax-y",String(m.y));
+   },{passive:true});
+  }
+  window.LivingArbiterWalk={WALK,pose,parallax,assertions};
+ }
+ return {WALK,pose,parallax,assertions};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterWalk;
 </script>
 </body>
 </html>

@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 221544,
-    "sha256": "518cd2335502f87b75f8532bf63bf4c8fbb6887d0665d4f8f9abe9e27356b6a8"
+    "bytes": 232270,
+    "sha256": "3002d4e334e3b4bf8cc99b27e1393db2f6f0419c148f4834d13c1844b0652ee8"
   },
   "pointers": [
     {
@@ -256,7 +256,7 @@
     "light": "fold light x0.62 y0.30 #fff3d6"
   },
   "cube48": {
-    "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 \u00b7 Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
+    "improvementOf": "Claude artifact Qa3EknJCAP7NewCkagRR5d 'Cube 48 · Measured Forms' (title held, contents unheld); LmknA9t3sKkhYiuEF7TPcK title and contents unheld",
     "cells": 110592,
     "formula": "48^3",
     "shell": 13256,
@@ -480,5 +480,73 @@
       "marks": 168,
       "canvas": "720x240"
     }
+  },
+  "homeSimple": {
+    "roles": [
+      "arbiter-image",
+      "response-window",
+      "text-window"
+    ],
+    "greeting": "Hello, I'll be your personal arbiter and escort. How can I help you?",
+    "responseWindow": "#proactive (greeting + #arbiterResponse figure/text/check)",
+    "textWindow": "#askBar inside #space12, scrolls away with home",
+    "hiddenOnHome": [
+      "space12Canvas",
+      "askChips",
+      "askPlate",
+      "audience-gate",
+      "audience-switch",
+      "proactiveOptions",
+      "proactiveGuide",
+      "pixelReadout"
+    ],
+    "sectionsBehindScroll": 17,
+    "assertions": "LivingHomeSimple 3/3 model + 6 DOM checks in browser"
+  },
+  "arbiterWalk": {
+    "cycleMs": 1440,
+    "beatMs": 720,
+    "stepsPerCycle": 2,
+    "bobPx": 10,
+    "swayPx": 6,
+    "tiltDeg": 0.6,
+    "floor": {
+      "angleDeg": 62,
+      "heightSvh": 27,
+      "clear": true,
+      "gridPx": [
+        72,
+        48
+      ]
+    },
+    "heroHeightSvh": 82,
+    "reflection": {
+      "heightSvh": 18,
+      "opacity": 0.3,
+      "blend": "screen",
+      "mask": "linear fade"
+    },
+    "shadow": {
+      "scaleMin": 0.92,
+      "opacity": [
+        0.32,
+        0.42
+      ],
+      "blend": "screen"
+    },
+    "parallax": {
+      "stagePx": 4,
+      "stageYPx": 3,
+      "rotateYDeg": 2,
+      "rotateXDeg": -1.5,
+      "reflectionPx": 10,
+      "shadowPx": 8
+    },
+    "colors": {
+      "cyan": "rgb(115,224,231)",
+      "magenta": "rgb(248,219,237)",
+      "light": "#fff3d6"
+    },
+    "assertions": "LivingArbiterWalk 6/6 model + 2 DOM checks in browser"
   }
 }
