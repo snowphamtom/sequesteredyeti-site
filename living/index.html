@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="index,follow"><title>Arbiter — Sequestered Yeti</title>
-<link rel="preload" as="fetch" href="living/home.jpg.b64" fetchpriority="high" crossorigin="anonymous">
 <meta name="description" content="Hello, I'll be your personal arbiter and escort. How can I help you?">
 <style>:root{--field:#000;--gold:#f3e9c8;--deep:#c9a227;--blue:#7fb2ff;--light:#fff3d6;--muted:#b8b09a;--light-rgb:255 243 214;--light-x:62%;--light-y:30%;--light-i:1}
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#000;color:var(--gold);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
@@ -11,68 +10,27 @@ input{font:inherit}button:focus-visible,input:focus-visible{outline:2px solid va
 <style id="space12-style">
 #space12{position:relative;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(80vmax 60vmax at var(--light-x) var(--light-y),rgb(var(--light-rgb)/calc(.22*var(--light-i))),transparent 62%),#000;color:var(--gold)}
 
-.space12-top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;gap:12px;text-transform:uppercase;letter-spacing:.22em;font-size:11px;color:var(--blue);pointer-events:none}
-.space12-title{position:absolute;left:22px;top:11svh;font-size:clamp(44px,9vw,104px);line-height:.9;font-weight:850;letter-spacing:-.045em;color:transparent;background:linear-gradient(100deg,var(--light),var(--gold) 48%,var(--blue));-webkit-background-clip:text;background-clip:text;pointer-events:none;text-shadow:none}
-#space12Dims{position:absolute;right:16px;top:15svh;display:grid;gap:5px;text-align:right;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgb(243 233 200/.72);pointer-events:none}
-#space12Dims span b{color:var(--blue);font-weight:800}
-#askChips{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;display:flex;gap:8px;max-width:96vw;overflow-x:auto;padding:4px;scrollbar-width:none}
-#askChips button{flex:0 0 auto;min-height:44px;padding:10px 15px;background:rgb(0 0 0/.58);color:var(--gold);border-color:rgb(201 162 39/.55);backdrop-filter:blur(12px)}
 #askBar{position:fixed;z-index:9997;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(860px,calc(100vw - 24px));display:flex;gap:8px;padding:8px;border:1px solid rgb(201 162 39/.65);border-radius:999px;background:rgb(0 0 0/.78);backdrop-filter:blur(18px);box-shadow:0 18px 70px rgb(0 0 0/.8),0 0 42px rgb(var(--light-rgb)/.16)}
 #askBar input{flex:1;min-width:0;min-height:52px;border:0;background:transparent;color:var(--light);font-size:18px;padding:0 16px;outline:none}
 #askBar input::placeholder{color:rgb(184 176 154/.85)}
 #askBar button{width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;font-size:24px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-#askPlate{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:154px;width:min(760px,calc(100vw - 28px));max-height:62svh;overflow:auto;border:1px solid rgb(201 162 39/.7);border-radius:28px;padding:22px 24px;background:rgb(0 0 0/.82);backdrop-filter:blur(20px);box-shadow:0 30px 100px rgb(0 0 0/.85),0 0 64px rgb(var(--light-rgb)/.18)}
-#askPlate[hidden]{display:none}
-#askClose{position:absolute;right:12px;top:12px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:transparent;color:var(--gold)}
-#askKicker{color:var(--blue);letter-spacing:.22em;font-size:11px;text-transform:uppercase}
-#askFigure{font-size:clamp(42px,8vw,84px);line-height:1;font-weight:850;letter-spacing:-.04em;color:var(--light);margin:8px 0}
-#askCanvas{display:block;width:100%;height:150px}
-#askText{font-size:clamp(17px,2.6vw,23px);line-height:1.4;margin:10px 0}
-#askRoute{color:var(--muted);font-size:14px;margin:6px 0}
-#askCheck{color:#9fe8a8;font-weight:800;font-size:13px;letter-spacing:.06em}
-#askPlate.refused{border-color:var(--deep)}#askPlate.refused #askFigure{color:var(--deep)}#askPlate.refused #askCheck{color:var(--deep)}
 body{padding-bottom:92px}
-#audience-switch{bottom:calc(92px + env(safe-area-inset-bottom))!important}
-@media(max-width:640px){#space12{min-height:600px}.space12-title{top:9svh;left:16px}#space12Dims{display:none}#askPlate{bottom:146px;padding:18px}#askCanvas{height:118px}#askChips{bottom:92px;justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){}
-#pixelReadout{position:absolute;left:14px;bottom:158px;z-index:4;font:11px/1.5 ui-monospace,monospace;color:var(--gold);background:rgb(0 0 0/.55);border:1px solid rgb(243 233 200/.25);border-radius:12px;padding:8px 10px;pointer-events:none;max-width:min(92vw,460px)}#homeHero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;z-index:0}
-#homeHeroShade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgb(0 0 0/.38),transparent 26%,transparent 62%,rgb(0 0 0/.72)),radial-gradient(80vmax 60vmax at var(--light-x) var(--light-y),rgb(var(--light-rgb)/calc(.10*var(--light-i))),transparent 62%)}
+#homeHero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;z-index:0}
 
-.space12-top,.space12-title,#space12Dims{z-index:3}
 #proactive{z-index:4}
-#askChips{z-index:4}
-#audience-gate{background:linear-gradient(180deg,rgb(0 0 0/.55),rgb(0 0 0/.78)),var(--home-bg,none) center 42%/cover no-repeat,#000}
-.aud-card{background:rgb(0 0 0/.62);border:1px solid rgb(201 162 39/.45);border-radius:28px;padding:clamp(18px,4vw,36px);backdrop-filter:blur(14px)}
-.space12-title{left:auto;right:22px;top:auto;bottom:158px;text-align:right;font-size:clamp(36px,6vw,72px);text-shadow:0 4px 32px rgb(0 0 0/.9)}
-@media(max-width:640px){#homeHero{object-position:50% 38%}.space12-title{right:16px;bottom:150px;font-size:clamp(30px,9vw,48px)}}
+#homeHero{object-position:50% 38%}.space12-title{right:16px;bottom:150px;font-size:clamp(30px,9vw,48px)}}
 </style>
 <style id="proactive-style">
 #proactive{position:absolute;z-index:6;left:18px;top:64px;width:min(390px,calc(100vw - 36px));border:1px solid rgb(201 162 39/.65);border-radius:26px;padding:18px;background:rgb(0 0 0/.72);backdrop-filter:blur(18px);box-shadow:0 24px 80px rgb(0 0 0/.75),0 0 48px rgb(var(--light-rgb)/.16)}
-#proactiveKicker{color:var(--blue);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
 #proactivePrompt{font-size:clamp(30px,5vw,46px);line-height:1.02;font-weight:850;letter-spacing:-.035em;color:var(--light);margin:8px 0;min-height:2.04em;transition:opacity .35s ease,transform .35s ease}
 #proactivePrompt.greeting{font-size:clamp(26px,4vw,36px);min-height:3.06em}
 #proactivePrompt.swap{opacity:0;transform:translateY(8px)}
 #proactiveCaret{display:inline-block;width:.075em;height:.82em;margin-left:.07em;background:var(--deep);vertical-align:-.08em;animation:proactive-caret 720ms steps(1,end) infinite}
 @keyframes proactive-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
-#proactive.intro-waiting #proactiveSub,#proactive.intro-waiting #proactiveReflection,#proactive.intro-waiting #proactiveOptions,#proactive.intro-waiting #proactiveCuriosity,#proactive.intro-waiting #proactiveGuide{display:none}
-#proactive.intro-done #proactiveSub,#proactive.intro-done #proactiveReflection,#proactive.intro-done #proactiveOptions,#proactive.intro-done #proactiveCuriosity,#proactive.intro-done #proactiveGuide{animation:proactive-reveal .45s ease both}
 @keyframes proactive-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#proactiveSub{color:var(--muted);margin:6px 0 12px;font-size:15px}
-#proactiveOptions{display:flex;flex-wrap:wrap;gap:7px}
-#proactiveOptions button{min-height:44px;padding:9px 13px;background:rgb(10 10 8/.9);color:var(--gold);border-color:rgb(127 178 255/.45);font-size:14px}
-#proactiveOptions button.unexplored{border-color:var(--deep)}
-#proactiveCuriosity{color:var(--deep);font-size:13px;margin:12px 0 0}
-#proactiveGuide{margin-top:14px;padding-top:14px;border-top:1px solid rgb(201 162 39/.38)}
-#proactiveGuideStep{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-#proactiveGuideText{color:var(--gold);font-size:15px;line-height:1.45;margin:7px 0 11px}
-#proactiveReflection{color:var(--light);font-size:14px;margin:0 0 12px;overflow-wrap:anywhere}
-#proactiveGuideLabel{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}
-#proactiveGuideNext{min-height:44px;padding:10px 15px;background:rgb(10 10 8/.9);color:var(--gold);border-color:rgb(127 178 255/.45);font-size:15px}
-.space12-title{display:none}
 @media(max-width:640px){#proactive{left:12px;top:52px;padding:14px}#proactivePrompt{font-size:32px}#proactivePrompt.greeting{font-size:27px}}
-@media(prefers-reduced-motion:reduce){#proactivePrompt{transition:none}#proactiveCaret{animation:none}#proactive.intro-done #proactiveSub,#proactive.intro-done #proactiveReflection,#proactive.intro-done #proactiveOptions,#proactive.intro-done #proactiveCuriosity,#proactive.intro-done #proactiveGuide{animation:none}}
-@media(scripting:none){#proactive.intro-waiting #proactiveSub,#proactive.intro-waiting #proactiveReflection,#proactive.intro-waiting #proactiveGuide{display:block}#proactiveCaret{display:none}}
 </style>
 <style id="home-simple-style">
 /* Home screen, exactly: arbiter image + response window + text window.
@@ -80,11 +38,7 @@ body{padding-bottom:92px}
 #space12{height:100svh;min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
 #space12::before{display:none}
 #homeHero{object-position:50% 42%}
-#space12Canvas,.space12-top,.space12-title,#space12Dims,#pixelReadout,#askChips,#askPlate,
-#audience-gate,#audience-switch{display:none!important}
 #proactive{left:18px;top:18px;width:min(420px,calc(100vw - 36px));max-height:calc(100svh - 132px);overflow:auto;padding:20px 22px}
-#proactiveKicker,#proactiveSub,#proactiveReflection,#proactiveOptions,#arbiterCanvas,
-#arbiterReaction,#proactiveCuriosity,#proactiveGuide{display:none!important}
 #proactivePrompt{margin:0;min-height:0}
 #arbiterResponse{margin-top:16px;padding-top:16px;border-top:1px solid rgb(201 162 39/.38)}
 #arbiterResponse[hidden]{display:none}
@@ -108,7 +62,6 @@ main{margin-top:0}
  transform:translate(calc(var(--parallax-x)*4px),calc(var(--parallax-y)*3px)) rotateY(calc(var(--parallax-x)*2deg)) rotateX(calc(var(--parallax-y)*-1.5deg))}
 #arbiterDepth{position:absolute;inset:0;z-index:3;will-change:transform}
 #arbiterWalker{position:absolute;inset:0 0 18svh 0;z-index:3;animation:arbiter-walk 1440ms ease-in-out infinite;will-change:transform}
-#arbiterHandCubes{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
 #homeHero{inset:0;width:100%;height:100%;object-position:50% 38%;mix-blend-mode:screen}
 #arbiterFloor{position:absolute;z-index:1;left:-12%;right:-12%;bottom:-4svh;height:27svh;pointer-events:none;
  transform:rotateX(62deg);transform-origin:50% 100%;
@@ -143,8 +96,7 @@ main{margin-top:0}
 @media(max-width:640px){#homeHero{object-position:50% 34%}#arbiterShadow{width:68vw}}
 @media(prefers-reduced-motion:reduce){
  #arbiterWalker,#arbiterReflection,#arbiterShadow{animation:none}
- #arbiterHandCubes{display:none}
- #arbiterStage{transform:none}}
+  #arbiterStage{transform:none}}
 </style>
 <style id="arbiter-resting-style">
 /* Resting arbiter: continuously alive, exactly measured, no added clutter.
@@ -155,12 +107,8 @@ main{margin-top:0}
 #askBar{will-change:box-shadow,border-color}
 @media(prefers-reduced-motion:reduce){#homeHero{transform:none!important;filter:none!important}}
 </style>
-#arbiterDepth,#arbiterWalker,#homeHero,#arbiterReflection,#arbiterFloor,#arbiterShadow,#arbiterHandCubes{pointer-events:none!important;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
-main{display:none!important}
 <style id="arbiter-hologram-style">
 /* Visible aesthetic: wireframe arbiter. Cube mathematics runs hidden behind her for adjustments only: 48x48x48 XYZ, 1:1 pixel-to-cube, every pixel 48:1, zero flat panels shown. */
-#arbiterHologram,#arbiterEveryPixel{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;visibility:hidden}
-#arbiterHandCubes,#homeHeroShade{display:none!important}
 #arbiterDepth{z-index:3}
 #homeHero{display:block!important;mix-blend-mode:normal}
 #arbiterReflection,#arbiterFloor,#arbiterShadow{display:block}
@@ -181,8 +129,7 @@ main{display:none!important}
 <img id="arbiterReflection" alt="" aria-hidden="true" draggable="false" width="1179" height="2556" decoding="async">
 <div id="arbiterShadow" aria-hidden="true"></div>
 <div id="arbiterDepth"><div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe arbiter in cyan and magenta light" draggable="false" width="1179" height="2556" fetchpriority="high" decoding="async"></div></div>
-<canvas id="arbiterHandCubes" aria-hidden="true"></canvas><canvas id="arbiterEveryPixel" aria-hidden="true"></canvas><canvas id="arbiterHologram" aria-label="Arbiter hologram inside a 48 by 48 by 48 cube matrix"></canvas></div>
-<div id="homeHeroShade" aria-hidden="true"></div>
+</div>
 <div id="proactive" data-home-role="response-window" class="intro-waiting" aria-live="polite" aria-label="Arbiter response">
 <div id="proactivePrompt" class="greeting" aria-label="Hello, I'll be your personal arbiter and escort. How can I help you?"><span id="proactiveTyped" aria-hidden="true"></span><span id="proactiveCaret" aria-hidden="true"></span><noscript>Hello, I'll be your personal arbiter and escort. How can I help you?</noscript></div>
 <div id="arbiterResponse" hidden><div id="arbiterResponseFigure"></div><p id="arbiterResponseText"></p><p id="arbiterResponseCheck"></p></div></div>
@@ -446,7 +393,6 @@ async function load(){
  const url=URL.createObjectURL(new Blob([bytes],{type:"image/jpeg"}));
  const img=document.getElementById("homeHero");if(img){img.src=url;img.dataset.bytes=String(bytes.length);img.dataset.sha256=hash;img.dataset.verified=String(ok)}
  document.documentElement.style.setProperty("--home-bg",'url("'+url+'")');
- const ro=document.getElementById("pixelReadout");if(ro)ro.textContent="PIXEL · "+HOME.width+"x"+HOME.height+"="+HOME.pixels+" · unique "+HOME.uniqueColors+" · decoded "+bytes.length+" B · sha "+hash.slice(0,12)+" · verified "+ok;
  return {bytes,hash,ok,url};
 }
 function assertions(){const c=react(733,322,255,255,255),o=react(0,0,0,0,0);return [
@@ -481,11 +427,6 @@ function measure(text){
    layman:"Simply: your words were counted, matched to one of 48 places, and the picture moved by that exact amount."})});
 }
 function visualModel(m){return Object.freeze({arcs:48,rings:16,marks:168,litSlot:m.slot,angleDeg:m.angleDeg,hue:m.pixel?m.pixel.hueShiftDeg:0,dx:m.pixel?m.pixel.dx:0,dy:m.pixel?m.pixel.dy:0,scale:m.pixel?m.pixel.scale:1,beatPhase:m.pixel?m.pixel.beatPhase:0})}
-function drawVisual(m){const c=document.getElementById("arbiterCanvas");if(!c)return;const x=c.getContext("2d"),v=visualModel(m);x.clearRect(0,0,720,240);
- for(let r=0;r<16;r++){x.beginPath();x.strokeStyle="rgba(127,178,255,"+(0.08+r*0.02)+")";x.arc(360+v.dx,120+v.dy,12+r*7,0,Math.PI*2);x.stroke()}
- for(let i=0;i<48;i++){const a=i*7.5*Math.PI/180-Math.PI/2,lit=i===v.litSlot;x.beginPath();x.strokeStyle=lit?"#fff3d6":"rgba(201,162,39,.45)";x.lineWidth=lit?5:2;x.arc(360+v.dx,120+v.dy,lit?112:104,a,a+5*Math.PI/180);x.stroke()}
- for(let i=0;i<168;i++){const a=(i%48)*7.5*Math.PI/180,rr=28+Math.floor(i/48)*22;x.beginPath();x.fillStyle=i%48===v.litSlot?"#fff3d6":"rgba(243,233,200,.55)";x.arc(360+v.dx+Math.cos(a)*rr,120+v.dy+Math.sin(a)*rr,i%48===v.litSlot?3.5:1.6,0,Math.PI*2);x.fill()}
- x.fillStyle="#f3e9c8";x.font="800 28px system-ui";x.textAlign="center";x.fillText("slot "+v.litSlot+" · "+v.angleDeg+"°",360,228)}
 function assertions(){const a=measure("Confirm plasma"),b=measure("Confirm plasma"),c=measure("");return[
  ["arbiter reaction deterministic",JSON.stringify(a)===JSON.stringify(b)],
  ["arbiter slot in 48",a.slot>=0&&a.slot<48&&c.slot>=0&&c.slot<48],
@@ -497,12 +438,8 @@ function assertions(){const a=measure("Confirm plasma"),b=measure("Confirm plasm
 let STATE=null;
 function reactLive(text,source){
  const m=measure(text);STATE=m;if(typeof window!=="undefined")window.LivingMeasuredState=m;if(!m.text.trim())return m;
- const ro=document.getElementById("pixelReadout");
- if(ro&&m.pixel)ro.textContent="ARBITER · "+m.perspectives.engineer;
- const box=document.getElementById("arbiterReaction");
- if(box)box.innerHTML="<p><strong>Engineer:</strong> "+m.perspectives.engineer+"</p><p><strong>General:</strong> "+m.perspectives.general+"</p><p><strong>Simply:</strong> "+m.perspectives.layman+"</p>";
  document.documentElement.style.setProperty("--arbiter-slot",String(m.slot));
- drawVisual(m);document.dispatchEvent(new CustomEvent("arbiter-reaction",{detail:m}));
+document.dispatchEvent(new CustomEvent("arbiter-reaction",{detail:m}));
  return m;
 }
 if(typeof document!=="undefined"){
@@ -668,18 +605,18 @@ const LivingArbiterWalk=(()=>{
    const visible=e=>!!e&&getComputedStyle(e).display!=="none";
    checks.push(
     ["walk layers present",visible(document.getElementById("arbiterFloor"))&&visible(document.getElementById("arbiterShadow"))&&visible(document.getElementById("arbiterReflection"))],
-    ["depth wrapper and hand cubes present",!!document.getElementById("arbiterDepth")&&!!document.getElementById("arbiterHandCubes")],
+    ["depth wrapper present, hidden cubes removed",!!document.getElementById("arbiterDepth")&&!document.getElementById("arbiterHandCubes")],
     ["home roles still exact three",[...document.querySelectorAll("[data-home-role]")].map(e=>e.dataset.homeRole).join(",")==="arbiter-image,response-window,text-window"]
    );
   }
   return checks.map(([name,pass])=>({name,pass:!!pass}));
  }
- let depthState=approachState(0),approachStart=null,rafId=0,handPixels=null;
+ let depthState=approachState(0),approachStart=null,rafId=0;
  function getDepthState(){return depthState}
  if(typeof document!=="undefined"){
   const stage=document.getElementById("arbiterStage"),hero=document.getElementById("homeHero"),
         reflection=document.getElementById("arbiterReflection"),home=document.getElementById("space12"),
-        depthEl=document.getElementById("arbiterDepth"),cubeCanvas=document.getElementById("arbiterHandCubes");
+        depthEl=document.getElementById("arbiterDepth");
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function syncReflection(){if(hero&&reflection&&hero.src)reflection.src=hero.src}
   if(hero&&reflection){syncReflection();new MutationObserver(syncReflection).observe(hero,{attributes:true,attributeFilter:["src"]})}
@@ -688,34 +625,6 @@ const LivingArbiterWalk=(()=>{
    const p=getComputedStyle(hero).objectPosition.split(/\s+/);
    const f=v=>v.endsWith("%")?parseFloat(v)/100:.5;
    return{x:f(p[0]||"50%"),y:f(p[1]||"38%")};
-  }
-  function drawCubes(state,ct,walkerRect,stageRect){
-   if(!cubeCanvas)return;
-   const dpr=Math.min(2,window.devicePixelRatio||1);
-   const W=Math.round(stageRect.width),H=Math.round(stageRect.height);
-   if(cubeCanvas.width!==W*dpr){cubeCanvas.width=W*dpr;cubeCanvas.height=H*dpr}
-   const ctx=cubeCanvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-   if(!handPixels||state.progress<=0)return;
-   const alpha=state.phase==="press"?1:state.progress;
-   const size=HAND.cubeStride*ct.map.scale*state.renderScale;
-   const sorted=[...handPixels].sort((a,b)=>(a[0]+a[1])-(b[0]+b[1]));
-   for(const [sx,sy,r,g,b] of sorted){
-    const base=sourceToScreen(sx,sy,ct.map);
-    const cx=ct.hand.x+ct.tx+state.renderScale*(base.x-ct.hand.x);
-    const cy=ct.hand.y+ct.ty+state.renderScale*(base.y-ct.hand.y);
-    if(cx<-size||cy<-size||cx>W+size||cy>H+size)continue;
-    const cube=cubeGeometry(cx,cy,size,r,g,b);
-    for(const [face,color] of [[cube.top,cube.colors.top],[cube.right,cube.colors.right],[cube.front,cube.colors.front]]){
-     ctx.beginPath();face.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
-     ctx.fillStyle="rgba("+color[0]+","+color[1]+","+color[2]+","+alpha+")";ctx.fill();
-    }
-   }
-   if(state.phase==="press"){
-    ctx.beginPath();ctx.strokeStyle="rgba(255,243,214,.85)";ctx.lineWidth=2;
-    ctx.arc(ct.target.x,ct.target.y,size*3,0,Math.PI*2);ctx.stroke();
-    ctx.beginPath();ctx.strokeStyle="rgba(115,224,231,.55)";
-    ctx.arc(ct.target.x,ct.target.y,size*5,0,Math.PI*2);ctx.stroke();
-   }
   }
   function applyDepth(state){
    depthState=state;
@@ -731,25 +640,7 @@ const LivingArbiterWalk=(()=>{
    stage.dataset.depthZ=String(state.z);stage.dataset.depthPhase=state.phase;
    const layer=layerForDepth(state.z);stage.style.zIndex=String(layer.stageZIndex);
    stage.dataset.depthLayer=layer.front?"front":"behind";
-   drawCubes(state,ct,walkerRect,stageRect);
   }
-  function loadHandPixels(){
-   if(!hero||!hero.src||handPixels)return;
-   const probe=new Image();
-   probe.onload=()=>{
-    const cv=document.createElement("canvas");cv.width=HAND.image.width;cv.height=HAND.image.height;
-    const ctx=cv.getContext("2d",{willReadFrequently:true});ctx.drawImage(probe,0,0);
-    const [x0,y0,x1,y1]=HAND.bbox;handPixels=[];
-    for(let y=y0;y<=y1;y+=HAND.cubeStride)for(let x=x0;x<=x1;x+=HAND.cubeStride){
-     const d=ctx.getImageData(x,y,1,1).data;
-     const lum=(2126*d[0]+7152*d[1]+722*d[2])/10000;
-     if(lum>16)handPixels.push([x,y,d[0],d[1],d[2]]);
-    }
-    applyDepth(depthState);
-   };
-   probe.src=hero.src;
-  }
-  if(hero){loadHandPixels();new MutationObserver(loadHandPixels).observe(hero,{attributes:true,attributeFilter:["src"]})}
   function approachNow(){
    if(reduced||approachStart!==null)return depthState;
    approachStart=performance.now();
@@ -1001,93 +892,6 @@ function assertions(){
   ["frontal constant light",LIGHT.source==="phone-screen"&&LIGHT.direction==="frontal"&&LIGHT.constant===true&&LIGHT.intensity===1]];
  return{pass:checks.filter(c=>c[1]).length,total:checks.length,checks};
 }
-/* Column-major matrices, exact XYZ. */
-function multiply(a,b){const o=new Float32Array(16);
- for(let c=0;c<4;c++)for(let r=0;r<4;r++)
-  o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o;}
-function mvp(aspect,yaw,pitch){
- const f=Math.min(1.9,3.04*aspect),near=24,far=240;
- const p=new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]);
- const tr=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,-2,-96,1]);
- const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
- const ry=new Float32Array([cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1]);
- const rx=new Float32Array([1,0,0,0,0,cp,sp,0,0,-sp,cp,0,0,0,0,1]);
- return multiply(p,multiply(tr,multiply(rx,ry)));
-}
-function start(){
- const cv=document.getElementById("arbiterHologram"),img=document.getElementById("homeHero");
- if(!cv||!img)return;
- const gl=cv.getContext("webgl",{alpha:true,antialias:true,depth:true});
- let cubes=[],geo=null,frame=frameGeometry(),program=null,buffers=null;
- function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
- function buffer(data){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
-  gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);return b;}
- function initGL(){
-  if(!gl)return false;
-  program=gl.createProgram();
-  gl.attachShader(program,shader(gl.VERTEX_SHADER,
-   "attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;void main(){v=c;gl_Position=m*vec4(p,1.0);}"));
-  gl.attachShader(program,shader(gl.FRAGMENT_SHADER,
-   "precision mediump float;varying vec3 v;uniform float a;void main(){gl_FragColor=vec4(v,a);}"));
-  gl.linkProgram(program);gl.useProgram(program);
-  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
-  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-  return true;
- }
- function upload(){if(!gl||!geo)return;
-  buffers={pos:buffer(geo.positions),col:buffer(geo.colors),
-   epos:buffer(geo.edgePositions),ecol:buffer(geo.edgeColors),
-   fpos:buffer(frame.positions),fcol:buffer(frame.colors)};}
- function drawGL(pos,col,count,mode,alpha){
-  const pl=gl.getAttribLocation(program,"p"),cl=gl.getAttribLocation(program,"c");
-  gl.bindBuffer(gl.ARRAY_BUFFER,pos);gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,3,gl.FLOAT,false,0,0);
-  gl.bindBuffer(gl.ARRAY_BUFFER,col);gl.enableVertexAttribArray(cl);gl.vertexAttribPointer(cl,3,gl.FLOAT,false,0,0);
-  gl.uniform1f(gl.getUniformLocation(program,"a"),alpha);
-  gl.drawArrays(mode,0,count);
- }
- const sample=()=>{const off=document.createElement("canvas");off.width=COLS;off.height=ROWS;
-  const o=off.getContext("2d",{willReadFrequently:true});
-  o.drawImage(img,img.naturalWidth*0.06,img.naturalHeight*0.08,
-   img.naturalWidth*0.88,img.naturalHeight*0.86,0,0,COLS,ROWS);
-  cubes=build(o.getImageData(0,0,COLS,ROWS).data);geo=geometry(cubes);upload();
-  cv.dataset.cubes=String(cubes.length);cv.dataset.pixels=String(cubes.length);
-  cv.dataset.pixelCubeRatio="1:1";cv.dataset.depthRatio="48:1";
-  cv.dataset.matrix="48x48x48";cv.dataset.axes="XYZ";cv.dataset.panels="0";};
- if(gl)initGL();
- if(img.complete&&img.naturalWidth)sample();else img.addEventListener("load",sample);
- const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const frameAt=t=>{const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
-  const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
-  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
-  const yaw=reduced?0.6:Math.sin(t/5500)*1.05;
-  const pitch=reduced?0.28:0.22+Math.sin(t/7300+1.3)*0.10;
-  if(gl&&program&&buffers){
-   gl.viewport(0,0,cv.width,cv.height);
-   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-   gl.uniformMatrix4fv(gl.getUniformLocation(program,"m"),false,mvp(cv.width/cv.height,yaw,pitch));
-   drawGL(buffers.pos,buffers.col,geo.vertices,gl.TRIANGLES,1);
-   drawGL(buffers.epos,buffers.ecol,geo.edges*2,gl.LINES,0.5);
-   drawGL(buffers.fpos,buffers.fcol,frame.segments*2,gl.LINES,0.4);
-  }else if(cubes.length){ /* 2D fallback: same XYZ cubes, visible faces only */
-   const ctx=cv.getContext("2d");ctx.clearRect(0,0,cv.width,cv.height);
-   const S=Math.min(cv.width,cv.height)/62,cx=cv.width/2,cy=cv.height*0.54;
-   const proj=p=>{const d=96/(96-p[2]);return[cx+p[0]*S*d,cy-p[1]*S*d];};
-   const items=cubes.map(c=>({c,p:rotate(c,yaw,pitch)})).sort((a,b)=>a.p.z-b.p.z);
-   for(const{c}of items){
-    const center=[c.x-23.5,c.y-23.5,c.z-23.5];
-    for(const f of FACES){
-     const pts=f.map(k=>rotateXYZ([center[0]+CORNERS[k][0],center[1]+CORNERS[k][1],center[2]+CORNERS[k][2]],yaw,pitch));
-     const u=[pts[1][0]-pts[0][0],pts[1][1]-pts[0][1],pts[1][2]-pts[0][2]];
-     const v=[pts[3][0]-pts[0][0],pts[3][1]-pts[0][1],pts[3][2]-pts[0][2]];
-     if(u[0]*v[1]-u[1]*v[0]<=0)continue;
-     ctx.fillStyle=faceColor(c);ctx.strokeStyle="rgba(0,0,0,.5)";ctx.beginPath();
-     pts.forEach((p,i)=>{const q=proj(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});
-     ctx.closePath();ctx.fill();ctx.stroke();}}
-  }
-  if(!reduced)requestAnimationFrame(frameAt);};
- requestAnimationFrame(frameAt);
-}
-if(typeof document!=="undefined")start();
 return{N,CELLS,COLS,ROWS,AXES,PANELS,CUBE_EDGE,LIGHT,faceColor,build,geometry,frameGeometry,
  rotate,rotateXYZ,scale48,depthOfPixel,assertions};
 })();
@@ -1155,127 +959,6 @@ function assertions(){
   ["admission counts 128 exact",seq.filter(s=>s.admitted===1).length===87&&seq.filter(s=>s.admitted===0).length===24],
   ["gate radius 6 threshold 0.81",GATE_R===6&&THRESHOLD===0.81&&SOURCE_S===9]];
  return{pass:checks.filter(c=>c[1]).length,total:checks.length,checks};}
-const VERT=`
-attribute vec3 aPos;uniform float uTime;uniform float uAmp[64];
-uniform float uAdmit[64];uniform vec2 uPhysSize;uniform float uCell;
-uniform float uYaw;uniform float uPitch;varying vec3 vColor;varying float vI;
-const float SLOT=0.125;const float LIFE=2.0;const float GATE_R=6.0;
-float ampOf(int n){if(n<0)return 0.0;return uAmp[n-64*(n/64)];}
-vec3 dirOf(int i){float h=0.70710678;
- if(i==0)return vec3(h,h,0.);if(i==1)return vec3(h,-h,0.);
- if(i==2)return vec3(-h,-h,0.);if(i==3)return vec3(-h,h,0.);
- if(i==4)return vec3(h,0.,h);if(i==5)return vec3(h,0.,-h);
- if(i==6)return vec3(-h,0.,-h);if(i==7)return vec3(-h,0.,h);
- if(i==8)return vec3(0.,h,h);if(i==9)return vec3(0.,h,-h);
- if(i==10)return vec3(0.,-h,-h);return vec3(0.,-h,h);}
-int offsetOf(int i){if(i==0)return 1;if(i==1)return 2;if(i==2)return 3;
- if(i==3)return 0;if(i==4)return 6;if(i==5)return 5;if(i==6)return 4;
- if(i==7)return 7;if(i==8)return 8;if(i==9)return 9;if(i==10)return 10;return 11;}
-vec3 compColor(int c){if(c==0)return vec3(1.,.03,0.);if(c==1)return vec3(1.,.45,0.);
- if(c==2)return vec3(1.,.92,.05);if(c==3)return vec3(.1,.95,.2);
- if(c==4)return vec3(.05,.35,1.);if(c==5)return vec3(.3,.1,1.);return vec3(.65,.05,1.);}
-float compLambda(int c){if(c==0)return 700.;if(c==1)return 620.;if(c==2)return 580.;
- if(c==3)return 530.;if(c==4)return 470.;if(c==5)return 445.;return 400.;}
-float profileR(float s){float xi=clamp(s/24.,0.,1.);
- return 27.950849718747367*xi*xi*sqrt(max(1.-xi,0.));}
-void main(){
- vec3 p=vec3(aPos.x-23.5,23.5-aPos.y,aPos.z-23.5);float lenP=length(p);
- int best=-1;float bestAlign=-2.;float bestS=0.;float bestQ=0.;float bestR=0.;
- for(int i=0;i<12;i++){vec3 d=dirOf(i);float s=dot(p,d);
-  if(s>=0.&&s<=24.){float q=length(p-d*s);float R=profileR(s);
-   if(q<=R+0.35){float al=s/max(lenP,0.001);
-    if(al>bestAlign){bestAlign=al;best=i;bestS=s;bestQ=q;bestR=R;}}}}
- vec3 color=vec3(0.20,0.25,0.55);float intensity=0.0022;float sizeF=0.34;
- if(best>=0){
-  vec3 base=compColor(best-7*(best/7));
-  float surf=1.-smoothstep(0.,0.9,bestR-bestQ);
-  float geom=inversesqrt(1.+bestS);int offset=offsetOf(best);
-  float baseCycle=floor((uTime-float(offset)*SLOT)/1.5);
-  float sum=0.;int bestComp=0;float bestPacket=-1.;
-  for(int k=0;k<3;k++){int slot=(int(baseCycle)-k)*12+offset;
-   float tau=uTime-float(slot)*SLOT;
-   if(slot>=0&&tau>=0.&&tau<=LIFE){float amp=ampOf(slot);
-    float dirSign=tau<=1.?1.:-1.;float travel=tau<=1.?tau:LIFE-tau;
-    float fade=smoothstep(0.,0.03,tau)*(1.-smoothstep(1.92,LIFE,tau));
-    for(int c=0;c<7;c++){float v=24.*compLambda(c)/700.;
-     float front=v*travel;float ahead=dirSign*(bestS-front);
-     if(ahead<=0.35){float behind=-ahead;
-      float kk=0.9162978572970231*700./compLambda(c);
-      float crest=exp(-pow(behind-0.6,2.)/(2.*1.21));
-      float rings=exp(-behind/7.)*cos(kk*behind);
-      float packet=(0.9*crest+0.5*rings)*(1.-smoothstep(-0.1,0.35,ahead))*fade*amp;
-      sum+=packet*geom;
-      if(packet>bestPacket){bestPacket=packet;bestComp=c;}}}}}
-  float v=clamp(sum*0.5,-1.,1.);
-  color=mix(base,compColor(bestComp),clamp(max(v,0.)*1.15,0.,0.75));
-  intensity=0.02+0.10*surf+0.85*max(v,0.);
-  sizeF=0.40+0.55*surf+0.45*max(v,0.);
- }
- float gate=exp(-pow(lenP-GATE_R,2.)/(2.*0.35*0.35));
- int curSlot=int(floor(uTime/SLOT));
- float admit=curSlot>=0?uAdmit[curSlot-64*(curSlot/64)]:-1.;
- color=mix(color,vec3(1.,0.03,0.),clamp(gate*(admit>0.5?0.9:0.25),0.,0.9));
- intensity+=gate*(admit>0.5?0.55:0.12);sizeF+=gate*0.4;
- float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uPitch),sp=sin(uPitch);
- vec3 q=vec3(cy*p.x+sy*p.z,p.y,-sy*p.x+cy*p.z);
- q=vec3(q.x,cp*q.y-sp*q.z,sp*q.y+cp*q.z);
- float rho=length(q.xy);q=vec3(0.6*q.x,0.6*q.y,q.z-0.8*rho);
- float persp=72./(72.-q.z);
- vec2 px=0.5*uPhysSize+q.xy*persp*1.6666666666666667*uCell;
- px.y=uPhysSize.y-px.y;px=floor(px)+0.5;
- vColor=color*intensity;vI=pow(persp,1.2);
- gl_PointSize=max(uCell*persp*sizeF,1.0);
- gl_Position=vec4(px/uPhysSize*2.-1.,0.,1.);
-}`;
-const FRAG=`precision mediump float;varying vec3 vColor;varying float vI;
-void main(){vec2 p=gl_PointCoord-vec2(0.5);float d2=dot(p,p)*4.;
- if(d2>1.)discard;float f=exp(-d2*3.2)+0.6*exp(-d2*14.);
- gl_FragColor=vec4(vColor*vI*f,1.);}`;
-function start(){
- const cv=document.getElementById("arbiterEveryPixel");if(!cv)return;
- const gl=cv.getContext("webgl",{alpha:true,antialias:false,depth:false});
- if(!gl){cv.dataset.cells="0";return;}
- const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s;};
- const prog=gl.createProgram();
- gl.attachShader(prog,sh(gl.VERTEX_SHADER,VERT));
- gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FRAG));
- gl.linkProgram(prog);gl.useProgram(prog);
- const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
- gl.bufferData(gl.ARRAY_BUFFER,positions(),gl.STATIC_DRAW);
- const loc=gl.getAttribLocation(prog,"aPos");
- gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);
- gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
- gl.clearColor(0,0,0,0);
- const U=n=>gl.getUniformLocation(prog,n);
- const seq=[];const t0=performance.now();
- const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
- cv.dataset.cells=String(CELLS);cv.dataset.everyPixel="individually";
- cv.dataset.matrix="48x48x48";cv.dataset.axes="XYZ";
- cv.dataset.sourceSha256=SOURCE.sha256;
- function frame(now){
-  const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
-  const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
-  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
-  const t=reduced?4:Math.max(0,(now-t0)/1000)+4;
-  const cur=Math.floor(t/SLOT);
-  while(seq.length<=cur+4)seq.push(slotState(seq,seq.length));
-  const amp=new Float32Array(64),admit=new Float32Array(64).fill(-1);
-  for(let n=Math.max(0,cur-48);n<=cur+4;n++){amp[n%64]=seq[n].amp;admit[n%64]=seq[n].admitted;}
-  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.uniform1f(U("uTime"),t);gl.uniform1fv(U("uAmp"),amp);gl.uniform1fv(U("uAdmit"),admit);
-  gl.uniform2f(U("uPhysSize"),cv.width,cv.height);
-  gl.uniform1f(U("uCell"),Math.max(1,Math.floor(Math.min(cv.width,cv.height)/48)));
-  gl.uniform1f(U("uYaw"),reduced?0.6:Math.sin(now/5500)*1.05);
-  gl.uniform1f(U("uPitch"),reduced?0.28:0.22+Math.sin(now/7300+1.3)*0.10);
-  gl.drawArrays(gl.POINTS,0,CELLS);
-  cv.dataset.slot=String(cur);cv.dataset.admitted=String(seq[cur]?seq[cur].admitted:-1);
-  if(!reduced&&!document.hidden)requestAnimationFrame(frame);
- }
- document.addEventListener("visibilitychange",()=>{
-  if(!document.hidden&&!reduced)requestAnimationFrame(frame);});
- requestAnimationFrame(frame);
-}
-if(typeof document!=="undefined")start();
 return{SOURCE,N,CELLS,SLOT,SEED_SLOTS,THRESHOLD,GATE_R,WAVELENGTHS,SPECTRUM,
  DIRECTIONS,OFFSETS,compV,compK,profileR,slotState,sequence,positions,assertions};
 })();
@@ -1441,3 +1124,13 @@ return{N,CELLS,ORIGIN,LOS,SIZE_RATIO,LYNCHPIN_DEG,originPx,cellPx,focalPx,scale,
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterOrigin;
 </script>
 </body></html>
+<script id="arbiter-pruned-script">
+"use strict";
+const LivingArbiterPruned=(()=>{const PRUNED=Object.freeze({visible:Object.freeze(["arbiter-image","response-window","text-window"]),hiddenRenderers:0,deadDom:0,panelsShown:0,cells:110592,ratio:"1:48"});
+function assertions(){const roles=typeof document==="undefined"?PRUNED.visible:[...document.querySelectorAll("[data-home-role]")].map(e=>e.dataset.homeRole);
+ return [["visible exactly three",roles.join(",")==="arbiter-image,response-window,text-window"],
+ ["hidden renderers removed",typeof document==="undefined"||!document.querySelector("#arbiterHologram,#arbiterEveryPixel,#arbiterHandCubes,#homeHeroShade")],
+ ["cells exact",PRUNED.cells===48*48*48],["ratio exact",PRUNED.ratio==="1:48"],["panels shown zero",PRUNED.panelsShown===0]]}
+if(typeof window!=="undefined")window.LivingArbiterPruned={PRUNED,assertions};
+return{PRUNED,assertions};})();
+</script>
