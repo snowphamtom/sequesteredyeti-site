@@ -12,6 +12,7 @@ const pages = [];
   for (const e of here) if (e.isDirectory() && !(at === '/' && CLOSED.has(e.name))) walk(path.join(dir, e.name), at + e.name + '/');
 })(root, '/');
 pages.push('/room/rig/');
+const plain = t => t.replace(/&(amp|quot|lt|gt|mdash|ndash|middot|#39|rsquo|times);/g, (_, k) => ({ amp: '&', quot: '"', lt: '<', gt: '>', mdash: '—', ndash: '–', middot: '·', '#39': "'", rsquo: '’', times: '×' })[k]).trim();
 const list = only ? only.split(',') : pages.sort();
 
 (async () => {
@@ -23,14 +24,17 @@ const list = only ? only.split(',') : pages.sort();
     p.on('dialog', d => d.dismiss().catch(() => {}));
     p.on('response', a => { if (a.status() >= 400 && a.url().startsWith(base)) say(`${a.status()} ${new URL(a.url()).pathname}`); });
     try {
+      const got = await cx.request.get(base + at, { timeout: 30000 }), head = await got.text(), of = re => (head.match(re) || [])[1] || '';      // a heavy world may never settle here without a graphics card, so its name is read first
+      if (!got.ok()) { r.down = true; say('answers ' + got.status()); }
+      r.title = plain(of(/<title>([^<]*)<\/title>/i)); r.about = plain(of(/<meta name=["']description["'] content="([^"]*)"/i)); r.hidden = /<meta name=["']robots["'] content="[^"]*noindex/i.test(head);
       const a = await p.goto(base + at, { waitUntil: 'domcontentloaded', timeout: 30000 });
       if (!a.ok()) r.down = true;
       await p.waitForLoadState('load', { timeout: 20000 }).catch(() => { r.slow = true; });
       await p.waitForTimeout(1200);
-      const read = p.evaluate(() => ({ title: document.title, about: document.querySelector('meta[name=description]')?.content || '', hidden: /noindex/.test(document.querySelector('meta[name=robots]')?.content || ''), over: document.documentElement.scrollWidth - innerWidth }));
+      const read = p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth }));
       Object.assign(r, await Promise.race([read, new Promise((_, no) => setTimeout(() => no(Error('too busy to answer in 20 s')), 20000))]));
       if (shots) await p.screenshot({ path: path.join(shots, (at.replace(/\W+/g, '-').replace(/^-|-$/g, '') || 'home') + '.jpg'), type: 'jpeg', quality: 70, timeout: 30000 }).catch(() => {});
-    } catch (e) { const t = e.message.split('\n')[0]; /too busy/.test(t) ? r.slow = true : say(t), r.down ||= !/too busy/.test(t); }
+    } catch (e) { const t = e.message.split('\n')[0]; if (/too busy|Timeout/.test(t) && r.title) r.slow = true; else { say(t); r.down = true; } }
     await cx.close().catch(() => {}); out.push(r);
   };
   await Promise.all(Array.from({ length: 4 }, async () => { while (todo.length) await visit(todo.shift()); }));

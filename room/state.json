@@ -1,8 +1,35 @@
 {
- "at": null,
- "opened": 0,
+ "at": "2026-12-23T19:21Z",
+ "opened": 122,
  "heavy": [],
- "mend": [],
+ "mend": [
+  {
+   "at": "/altyerr/",
+   "down": true,
+   "wrong": [
+    "script: Unexpected token 'export'",
+    "page.goto: Timeout 30000ms exceeded."
+   ]
+  },
+  {
+   "at": "/horizon/",
+   "down": true,
+   "wrong": [
+    "page.goto: Timeout 30000ms exceeded."
+   ]
+  },
+  {
+   "at": "/racing/",
+   "down": true,
+   "wrong": [
+    "page.goto: Timeout 30000ms exceeded."
+   ]
+  },
+  {
+   "at": "/vault/",
+   "wide": 1981
+  }
+ ],
  "doors": [
   {
    "at": "/4d-brain/",
@@ -17,11 +44,6 @@
   {
    "at": "/alphabet-garden/",
    "title": "Alphabet Garden",
-   "about": ""
-  },
-  {
-   "at": "/altyerr/",
-   "title": "Sequestered Altyerr",
    "about": ""
   },
   {
@@ -245,6 +267,11 @@
    "about": ""
   },
   {
+   "at": "/halloween/",
+   "title": "Halloween Web Builder",
+   "about": ""
+  },
+  {
    "at": "/heimdall-live/",
    "title": "HEIMDALL LIVE",
    "about": ""
@@ -262,6 +289,11 @@
   {
    "at": "/kimberling/perspectives/",
    "title": "Kimberling — Twelve Perspectives",
+   "about": ""
+  },
+  {
+   "at": "/lantern-garden/",
+   "title": "Lantern Garden",
    "about": ""
   },
   {
@@ -325,11 +357,6 @@
    "about": ""
   },
   {
-   "at": "/racing/",
-   "title": "Mamma Mia",
-   "about": ""
-  },
-  {
    "at": "/record/",
    "title": "THE RECORD — MIRROR ON THE SITE",
    "about": ""
@@ -375,6 +402,11 @@
    "about": "Grab coins, find the hidden snowcaps, sneak up on the thieves and get out before the bell."
   },
   {
+   "at": "/thousand-cube/",
+   "title": "Thousand Cube",
+   "about": ""
+  },
+  {
    "at": "/time/",
    "title": "Site Time — sequesteredyeti.art",
    "about": ""
@@ -408,6 +440,11 @@
    "at": "/work/colosseum/",
    "title": "Colosseum — Sequestered Yeti",
    "about": "Two champions, one arena."
+  },
+  {
+   "at": "/work/fontenelle-gyro-window/",
+   "title": "React Artifact",
+   "about": ""
   },
   {
    "at": "/work/glass/",
