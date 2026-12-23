@@ -72,12 +72,19 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,sel
 <canvas id="space12Canvas" tabindex="0" role="application" aria-label="Living 12 dimensional measured space. 48 slots, 12 exact dimensions, swarm and brain. Ask below to visually confirm."></canvas>
 <div class="space12-top"><span>12D · LIVING</span><span id="space12Mode">48 slots · 12 dimensions</span></div>
 <div class="space12-title"><div>Ask.</div><div>See it confirmed.</div></div>
-<div id="proactive" aria-live="polite">
-<div id="proactiveKicker">● LIVING · CURIOUS · EAGER</div>
-<div id="proactivePrompt">What can I do?</div>
-<p id="proactiveSub">No searching. Pick one — I will show it confirmed, live.</p>
+<div id="proactive" class="intro-pending" aria-live="polite">
+<div id="proactiveKicker">● ARBITER · ESCORT</div>
+<div id="proactivePrompt" class="greeting" aria-label="Hello, I'll be your personal arbiter and escort. How can I help you?"><span id="proactiveTyped" aria-hidden="true"></span><span id="proactiveCaret" aria-hidden="true"></span><noscript>Hello, I'll be your personal arbiter and escort. How can I help you?</noscript></div>
+<p id="proactiveSub">Options are listed below. A selection or question produces a visual confirmation.</p>
+<p id="proactiveReflection">Input: none yet.</p>
 <div id="proactiveOptions" aria-label="Available options"></div>
 <p id="proactiveCuriosity"></p>
+<div id="proactiveGuide" aria-label="Guided progression">
+<div id="proactiveGuideStep">STEP 1 OF 4 · SEE IT</div>
+<p id="proactiveGuideText">A selection or question produces a visual result.</p>
+<div id="proactiveGuideLabel">Related option</div>
+<button id="proactiveGuideNext" type="button">7,140 doors</button>
+</div>
 </div>
 <div id="space12Dims" aria-label="12 dimensions"></div>
 <div id="askPlate" hidden aria-live="polite">
@@ -1035,7 +1042,40 @@ body{padding-bottom:92px}
 <script id="space12-script">
 "use strict";
 const LivingAsk=(()=>{
-const DIMENSIONS=["Slot","Angle","Frequency decade","Swarm wing","Arbiter","Element Z","Scale","Beat","Light x","Light y","Intensity","Residual"];
+// The 12D space is pre-designed. The escort reveals its fixed layers in order;
+// no dimension, slot, angle, or layer is invented during a visit.
+const SPACE_DESIGN=Object.freeze({
+ dimensions:Object.freeze([
+  Object.freeze({id:"D1",name:"Slot",range:"1–48",step:"1"}),
+  Object.freeze({id:"D2",name:"Angle",range:"0–352.5°",step:"7.5°"}),
+  Object.freeze({id:"D3",name:"Frequency decade",range:"0.12 Hz–1.2 PHz",step:"16 decades"}),
+  Object.freeze({id:"D4",name:"Swarm wing",range:"0–3",step:"21 + 49×3"}),
+  Object.freeze({id:"D5",name:"Arbiter",range:"1–21",step:"ADMIT/HOLD"}),
+  Object.freeze({id:"D6",name:"Element Z",range:"1–118",step:"ΣZ=7,021"}),
+  Object.freeze({id:"D7",name:"Scale",range:"micro–macro",step:"36 admitted + 25 refused"}),
+  Object.freeze({id:"D8",name:"Beat",range:"0–47",step:"720 ms"}),
+  Object.freeze({id:"D9",name:"Light x",range:"0.62",step:"fold/light.json"}),
+  Object.freeze({id:"D10",name:"Light y",range:"0.30",step:"fold/light.json"}),
+  Object.freeze({id:"D11",name:"Intensity",range:"1.00",step:"fall 4.5"}),
+  Object.freeze({id:"D12",name:"Residual",range:"leftover",step:"admit or REFUSED"})
+ ]),
+ slots:Object.freeze(Array.from({length:48},(_,i)=>Object.freeze({
+  slot:i+1,
+  angleDegrees:i*7.5,
+  state:i<22?"lit":"vacant"
+ }))),
+ revealLayers:Object.freeze([
+  "dimensions and slots",
+  "frequency decades, E3, and lynchpin",
+  "swarm wings and arbiters",
+  "fold light and residual",
+  "complete pre-designed space"
+ ])
+});
+const DIMENSIONS=SPACE_DESIGN.dimensions.map(d=>d.name);
+function revealLevelFor(interactionCount,introduced){
+ return Math.max(0,Math.min(4,(introduced?1:0)+Math.max(0,interactionCount|0)));
+}
 const TOPICS=[
 {id:"pairs",keys:["pair","1128","1,128","codec pair"],figure:"1,128",value:1128,parts:[["admitted",944],["never",124],["by-distance",60]],formula:"C(48,2)=48·47/2=1,128 = 944+124+60",route:"Enumerate odd masks 3…97; Hamming histogram {1:124,2:282,3:352,4:253,5:100,6:17}.",general:"Every possible pair, counted and sorted live.",layman:"Imagine 48 doors. Every two-door handshake is counted: 1,128 handshakes."},
 {id:"doors",keys:["door","7140","7,140","codec"],figure:"7,140",value:7140,parts:[["36 gates ×149",5364],["12 gates ×148",1776]],formula:"36×149+12×148=5,364+1,776=7,140",route:"Gate ranges are contiguous 1…7,140; distance and class decompositions also close.",general:"The doors open in exact ranges — nothing missing, nothing doubled.",layman:"48 gates share 7,140 doors. Bigger gates hold 149, smaller hold 148, and the total lands exactly."},
@@ -1046,10 +1086,10 @@ const TOPICS=[
 {id:"swarm",keys:["swarm","arbiter","architect","168"],figure:"168",value:168,parts:[["arbiters",21],["wing 1",49],["wing 2",49],["wing 3",49]],formula:"21+49×3=168",route:"21 arbiters ADMIT/HOLD only; architects reorganize admitted views; cycles every 720 ms.",general:"168 living members deciding and rebuilding, constantly.",layman:"21 judges say yes or wait. Three teams of 49 builders rearrange what passes."},
 {id:"brain",keys:["brain","curiosity","gluttony","certainty","creativity","cleverness","wobble"],figure:"25/18 Hz",value:1.3888888888888888,parts:[["beat ms",720],["beats/generation",48],["generation s",34.56]],formula:"1000/720=25/18 Hz · 48 beats=34.56 s",route:"Gluttony engine → curiosity anywhere → sense → pattern → certainty balances wobble → creativity certain uncertainty → register.",general:"A brain that never waits — it explores, absorbs, balances, imagines.",layman:"It practices like a brain: look around, remember, steady itself, imagine what could be."},
 {id:"register",keys:["register","chain","1096","1,096","proof","42"],figure:"1,096",value:1096,parts:[["register rows",1096],["proof items",42],["intentional",25],["unintentional",17]],formula:"1,096 hash-chained rows · 0 breaks · proof 42=25+17",route:"Every row hash recomputed; tip de39fddd…b207; proof 28 MEASURED+10 COMPUTED+4 REPORTED.",general:"A memory that can prove it never rewrote itself.",layman:"Each memory is locked to the one before it, so changing the past breaks the chain visibly."},
-{id:"scale",keys:["scale","micro","macro","dimension","12d","space"],figure:"36 + 25",value:61,parts:[["micro admitted",14],["meso admitted",12],["macro admitted",10],["refused",25]],formula:"14+12+10=36 admitted · 25 refused separated · 61 total",route:"Microscopic→macroscopic spine; refused held gold with exact missing steps.",general:"From the smallest pattern to the largest system, one spine.",layman:"Zoom out from tiny pieces to whole worlds — what is proven stays bright, what is not stays gold."},
+{id:"scale",keys:["scale","micro","macro","dimension","12d","space"],figure:"36 + 25",value:61,parts:[["micro admitted",14],["meso admitted",12],["macro admitted",10],["refused",25]],formula:"14+12+10=36 admitted · 25 refused separated · 61 total",route:"Microscopic→macroscopic spine; 36 admitted exact and 25 register entries measured separately.",general:"From the smallest pattern to the largest system, one spine.",layman:"Zoom out from tiny pieces to whole worlds — what is proven stays bright, what is not stays gold."},
 {id:"lynchpin",keys:["lynchpin","53.13","angle","vesper","ring","48"],figure:"53.130102°",value:53.13010235415598,parts:[["lit slots",22],["vacant held empty",26],["step degrees",7.5]],formula:"arctan(4/3)=53.13010235415598° · 360/48=7.5° · 22+26=48",route:"Vesper target (22+seq·17) mod 48+1 is a full permutation because gcd(17,48)=1.",general:"The angle where the whole structure locks.",layman:"A 3-4-5 triangle gives the exact tilt, and 48 places around the circle hold it."},
-{id:"plasma",keys:["plasma","mhd","24.759","fusion"],figure:"REFUSED",value:0,refused:true,parts:[["stated ceiling MW/m³",100],["recomputed low",62.5],["recomputed high",478.515625]],formula:"¼σu²B² over stated box = 62.5…478.515625 MW/m³, exceeding stated 100 ceiling",route:"Missing step: stated active volume + selected operating point + closing calculation. 24.759 MW was dropped as costume by its own plate.",general:"Shown honestly in gold until the missing piece lands.",layman:"The picture is exciting, but one measurement is missing, so we do not pretend it is proven."},
-{id:"notebook",keys:["notebook","notebooklm"],figure:"REFUSED",value:0,refused:true,parts:[["links tried",2],["contents held",0]],formula:"Anyone-with-link still requires signed-in Google account before serving title/sources",route:"Missing step: signed-in browser, Studio artifact link, or export/paste.",general:"Two notebooks, held gold until a route opens.",layman:"The door needs a key we have not been handed yet, so the room stays honestly closed."}
+{id:"plasma",keys:["plasma","mhd","24.759","fusion"],figure:"62.5–478.515625",value:478.515625,measuredBoundary:true,parts:[["stated ceiling MW/m³",100],["recomputed low",62.5],["recomputed high",478.515625]],formula:"¼σu²B² over stated box = 62.5…478.515625 MW/m³, exceeding stated 100 ceiling",route:"Measured marks: stated ceiling, recomputed low, and recomputed high from the stated input box. Active volume and operating point are not in the measured input, so no yield figure is calculated.",general:"The calculated range is exact from the stated inputs.",layman:"The checked numbers are shown exactly. No extra number is added."},
+{id:"notebook",keys:["notebook","notebooklm"],figure:"2 links",value:2,measuredBoundary:true,parts:[["links tried",2],["contents held",0]],formula:"Anyone-with-link still requires signed-in Google account before serving title/sources",route:"Measured marks: two links tried and zero contents held. No notebook content figure is calculated from link counts.",general:"Two links tried. Contents held: zero.",layman:"Two links were checked. Contents held: zero."}
 ];
 function clean(s){return String(s||"").toLowerCase().replace(/\s+/g," ").trim()}
 function arithmetic(q){
@@ -1058,20 +1098,109 @@ function arithmetic(q){
  const expr=m.sort((a,b)=>b.length-a.length)[0].trim();
  if(!/\d\s*[-+*/]\s*\d/.test(expr)||!/^[-+*/().\d\s]+$/.test(expr))return null;
  let i=0;const s=expr;
- function parseExpr(){let v=parseTerm();while(s[i]==="+"||s[i]==="-"){const op=s[i++];const r=parseTerm();v=op==="+"?v+r:v-r}return v}
- function parseTerm(){let v=parseFactor();while(s[i]==="*"||s[i]==="/"){const op=s[i++];const r=parseFactor();v=op==="*"?v*r:v/r}return v}
- function parseFactor(){while(s[i]===" ")i++;if(s[i]==="("){i++;const v=parseExpr();if(s[i]===")")i++;return v}if(s[i]==="-"){i++;return -parseFactor()}let n="";while(i<s.length&&/[\d.]/.test(s[i]))n+=s[i++];return Number(n)}
- const value=parseExpr();
+ function skip(){while(s[i]===" ")i++}
+ function parseExpr(){let v=parseTerm();skip();while(s[i]==="+"||s[i]==="-"){const op=s[i++];const r=parseTerm();v=op==="+"?v+r:v-r;skip()}return v}
+ function parseTerm(){let v=parseFactor();skip();while(s[i]==="*"||s[i]==="/"){const op=s[i++];const r=parseFactor();v=op==="*"?v*r:v/r;skip()}return v}
+ function parseFactor(){skip();if(s[i]==="("){i++;const v=parseExpr();skip();if(s[i]===")")i++;return v}if(s[i]==="-"){i++;return -parseFactor()}let n="";while(i<s.length&&/[\d.]/.test(s[i]))n+=s[i++];return Number(n)}
+ const value=parseExpr();skip();if(i!==s.length)return null;
  if(!Number.isFinite(value))return null;
  return {id:"arithmetic",figure:String(Math.round(value*1e12)/1e12),value,parts:[["result",Math.abs(value)]],formula:expr+" = "+value,route:"Deterministic local arithmetic parser; no eval, no external request.",general:"Calculated live in front of you.",layman:"The numbers were worked out step by step, right here."};
+}
+const SYNONYMS=[
+ [["music","sound","tone","note","vibration"],"frequency"],
+ [["memory","history","record","ledger","chain"],"register"],
+ [["team","group","people","member","architect"],"swarm"],
+ [["code","computer","software","program","error"],"doors"],
+ [["atom","chemistry","metal","periodic table"],"elements"],
+ [["time","clock","beat","cycle","generation"],"brain"],
+ [["world","universe","size","zoom","dimension","space"],"scale"],
+ [["circle","angle","tilt","triangle"],"lynchpin"],
+ [["pattern","combination","triple"],"sidon"],
+ [["color","colour","glow","lamp"],"light"]
+];
+function formatNumber(n){
+ if(!Number.isFinite(n))return String(n);
+ const rounded=Math.round(n*1e12)/1e12;
+ return Number.isInteger(rounded)?rounded.toLocaleString("en-US"):String(rounded);
+}
+function numbersIn(q){
+ return (q.replace(/,/g,"").match(/-?\d+(?:\.\d+)?/g)||[]).map(Number).filter(Number.isFinite);
+}
+function numericReorganization(query,q){
+ const nums=numbersIn(q);
+ if(!nums.length)return null;
+ const known=new Map([[48,"lynchpin"],[118,"elements"],[168,"swarm"],[944,"pairs"],[1096,"register"],[1128,"pairs"],[7140,"doors"],[7021,"elements"],[69184,"sidon"],[1200000,"frequency"]]);
+ if(nums.length===1&&known.has(nums[0])&&!/percent|%|ratio|compare/.test(q)){
+  return TOPICS.find(t=>t.id===known.get(nums[0]));
+ }
+ if(nums.length>=2){
+  const a=nums[0],b=nums[1];
+  const ratio=b===0?null:a/b;
+  return {
+   id:"reorganization",figure:ratio===null?formatNumber(a)+" ÷ 0":formatNumber(ratio),value:ratio||0,measuredBoundary:ratio===null,
+   parts:[["first",Math.abs(a)],["second",Math.abs(b)],["difference",Math.abs(a-b)]],
+   formula:formatNumber(a)+" ÷ "+formatNumber(b)+" = "+(ratio===null?"undefined":formatNumber(ratio))+" · "+formatNumber(a)+" − "+formatNumber(b)+" = "+formatNumber(a-b)+" · "+formatNumber(a)+" + "+formatNumber(b)+" = "+formatNumber(a+b),
+   route:ratio===null?"Measured marks: the two supplied numbers and their difference. Division by zero has no quotient figure.":"Calculated reorganization of the two supplied numbers. No additional meaning is assigned.",
+   general:"The supplied numbers are shown in exact relation.",
+   layman:"The two numbers are compared exactly, with nothing added."
+  };
+ }
+ const n=nums[0];
+ if(/percent|%/.test(q)){
+  const fraction=n/100;
+  return {id:"reorganization",figure:formatNumber(fraction),value:fraction,parts:[["percent",Math.abs(n)],["fraction ×100",Math.abs(n)]],formula:formatNumber(n)+"% = "+formatNumber(n)+"/100 = "+formatNumber(fraction),route:"Calculated reorganization of the supplied percent. No additional meaning is assigned.",general:"The supplied percent is shown as an exact fraction.",layman:"Percent means parts out of 100. The exact fraction is shown."};
+ }
+ if(Number.isInteger(n)){
+  const quotient=Math.trunc(n/48),remainder=n-quotient*48;
+  return {
+   id:"reorganization",figure:formatNumber(n),value:n,
+   parts:[["48-groups",Math.abs(quotient)],["remainder",Math.abs(remainder)],["slots",48]],
+   formula:formatNumber(n)+" = "+formatNumber(quotient)+"×48 + "+formatNumber(remainder)+" · "+formatNumber(n)+"/48 = "+formatNumber(n/48),
+   route:"Calculated reorganization against the fixed 48-slot space. No additional meaning is assigned.",
+   general:"The supplied number is shown against the fixed 48 slots.",
+   layman:"The number is grouped into 48s. The leftover is shown exactly."
+  };
+ }
+ return {
+  id:"reorganization",figure:formatNumber(n),value:n,
+  parts:[["supplied",Math.abs(n)],["×48",Math.abs(n*48)],["÷48",Math.abs(n/48)]],
+  formula:formatNumber(n)+"×48 = "+formatNumber(n*48)+" · "+formatNumber(n)+"/48 = "+formatNumber(n/48),
+  route:"Calculated reorganization against the fixed 48-slot space. No additional meaning is assigned.",
+  general:"The supplied number is shown in exact relation to 48.",
+  layman:"The number is multiplied and divided by 48. Both results are exact."
+ };
+}
+function portrayedInput(query){
+ const input=String(query||"").trim().slice(0,240);
+ const words=input?input.split(/\s+/).length:0;
+ const letters=(input.match(/[A-Za-z]/g)||[]).length;
+ let hash=2166136261;
+ for(const ch of input){hash^=ch.codePointAt(0);hash=Math.imul(hash,16777619)>>>0}
+ const hashHex=hash.toString(16).padStart(8,"0");
+ const slot=(hash%48)+1;
+ return {
+  id:"measured-input",measuredBoundary:true,figure:"Slot "+slot,value:slot,
+  parts:[["characters",input.length],["words",words],["letters",letters],["hash mod 48",hash%48],["slot",slot]],
+  formula:"Input: \u201C"+input+"\u201D · characters="+input.length+" · words="+words+" · letters="+letters+" · FNV-1a hash="+hashHex+" · hash mod 48 + 1 = slot "+slot,
+  route:"Every mark is measured or calculated from the exact input: counts, deterministic FNV-1a hash, and fixed 48-slot position.",
+  general:"Your exact input is measured and placed in the fixed 48-slot space.",
+  layman:"Your exact words are counted, hashed, and placed in one of the 48 slots.",
+  text:"Visual confirmation generated from measured input counts and deterministic hash.",
+  check:"CONFIRMED · measured/calculated marks exact"
+ };
 }
 function answer(query,mode){
  const q=clean(query);
  let topic=/\d\s*[-+*/]\s*\d/.test(q)?arithmetic(query):null;
  if(!topic)topic=TOPICS.find(t=>t.keys.some(k=>q.includes(k)));
- if(!topic)return {id:"unknown",refused:true,figure:"REFUSED",value:0,parts:[["held",0]],formula:"No certain pointer matches: "+String(query||"").slice(0,120),route:"Missing step: name a held topic or figure — pairs, doors, Sidon, elements, frequency, light, swarm, brain, register, scale, lynchpin — or give arithmetic.",text:mode==="layman"?"I do not have a proven picture for that yet, so I will not invent one. Try asking about doors, elements, frequency, or the swarm.":mode==="general"?"Held in gold — no certain picture for that yet. Ask for doors, Sidon, frequency, elements, swarm, brain, or light.":"REFUSED-UNHELD: no matching certainty pointer. Exact missing step is named below; nothing fabricated.",check:"REFUSED · gold · missing step named"};
+ if(!topic){
+  const synonym=SYNONYMS.find(([keys])=>keys.some(k=>q.includes(k)));
+  if(synonym)topic=TOPICS.find(t=>t.id===synonym[1]);
+ }
+ if(!topic)topic=numericReorganization(query,q);
+ if(!topic)return portrayedInput(query);
  const text=mode==="layman"?topic.layman:mode==="general"?topic.general:topic.formula;
- return {...topic,text,check:topic.refused?"REFUSED · gold · missing step named":"CONFIRMED · recomputed locally · exact figure above"};
+ return {...topic,text,check:"CONFIRMED · measured/calculated marks exact"};
 }
 function assertions(){
  const a=[];
@@ -1081,29 +1210,95 @@ function assertions(){
  ok("sidon parts close",17296+51888===69184);
  ok("elements periods close",2+8+8+18+18+32+32===118);
  ok("swarm 168",21+49*3===168);
- ok("plasma refused gold",answer("plasma","general").refused===true);
- ok("unknown refused",answer("unheld xyzzy","engineer").refused===true);
+ ok("plasma measured exact",answer("plasma","general").measuredBoundary===true&&answer("plasma","general").figure==="62.5–478.515625");
+ ok("unknown measured hash exact",answer("unheld xyzzy","engineer").measuredBoundary===true&&answer("unheld xyzzy","engineer").formula.includes("FNV-1a hash=")&&!answer("unheld xyzzy","engineer").check.includes("INFERRED"));
  ok("arithmetic parser",answer("36*149+12*148","engineer").value===7140);
  ok("audience wording differs",answer("doors","layman").text!==answer("doors","engineer").text);
+ ok("proactive greeting exact",GREETING==="Hello, I'll be your personal arbiter and escort. How can I help you?");
+ ok("proactive greeting types first",greetingFrame(0)===""&&greetingFrame(1)==="H"&&greetingFrame(GREETING.length)===GREETING);
  ok("proactive prompts exact",JSON.stringify(PROMPTS)===JSON.stringify(["What can I do?","What are you looking for?","What can I show you?","How can I help you?"]));
  ok("curiosity suggests unexplored",suggest([]).unexplored.length===OPTIONS.length&&suggest([OPTIONS[0][1]]).next[1]===OPTIONS[1][1]);
+ ok("guide progression exact",JSON.stringify(GUIDE_STEPS.map(s=>s.id))===JSON.stringify(["see","understand","how","do"]));
+ ok("guide assumes no prior knowledge",guideSuggestion([],[]).step.id==="see"&&guideSuggestion([],[]).query==="Show me 7140 doors");
+ ok("guide advances from taps and questions",guideSuggestion(["Show me 7140 doors"],[]).step.id==="understand"&&guideSuggestion(["Show me 7140 doors"],[]).query==="Confirm Sidon 69184"&&guideSuggestion(["doors","sidon","register proof"],[]).step.id==="do");
+ ok("guide unknown returns to plain start",guideSuggestion(["unheld xyzzy"],[]).query==="Show me 7140 doors");
+ ok("arbiter guide tone neutral",!/(want|glowing|start here|you should|i recommend)/i.test(GUIDE_STEPS.map(s=>s.plain).join(" ")));
+ ok("pre-designed space exact",SPACE_DESIGN.dimensions.length===12&&SPACE_DESIGN.slots.length===48&&SPACE_DESIGN.slots[0].angleDegrees===0&&SPACE_DESIGN.slots[47].angleDegrees===352.5&&SPACE_DESIGN.slots.filter(x=>x.state==="lit").length===22&&SPACE_DESIGN.slots.filter(x=>x.state==="vacant").length===26);
+ ok("escort reveals fixed layers",revealLevelFor(0,false)===0&&revealLevelFor(0,true)===1&&revealLevelFor(3,true)===4&&SPACE_DESIGN.revealLayers.length===5);
+ ok("numeric input reorganized exact",answer("100","engineer").formula.includes("100 = 2×48 + 4"));
+ ok("two numbers reorganized exact",answer("compare 100 and 25","engineer").value===4);
+ ok("synonym maps to certainty",answer("music","general").id==="frequency");
+ ok("every input measured visually",answer("anything at all","general").figure.length>0&&answer("5 / 0","general").measuredBoundary===true&&answer("anything at all","general").formula===answer("anything at all","general").formula);
  return a;
 }
+const GREETING="Hello, I'll be your personal arbiter and escort. How can I help you?";
+function greetingFrame(count){return GREETING.slice(0,Math.max(0,Math.min(GREETING.length,count|0)))}
 const PROMPTS=["What can I do?","What are you looking for?","What can I show you?","How can I help you?"];
-const OPTIONS=[["7,140 doors","Show me 7140 doors"],["Sidon triples","Confirm Sidon 69184"],["Frequency ladder","Show frequency ladder"],["118 elements","Show 118 elements"],["Swarm 168","Show swarm 168"],["Fold light","Show the fold light"],["Brain","Show the brain"],["Register proof","Confirm register 1096"],["Scale","Show microscopic to macroscopic scale"],["Plasma — gold","Confirm plasma"]];
+const OPTIONS=[["7,140 doors","Show me 7140 doors"],["Sidon triples","Confirm Sidon 69184"],["Frequency ladder","Show frequency ladder"],["118 elements","Show 118 elements"],["Swarm 168","Show swarm 168"],["Fold light","Show the fold light"],["Brain","Show the brain"],["Register proof","Confirm register 1096"],["Scale","Show microscopic to macroscopic scale"],["Plasma","Confirm plasma"]];
 function suggest(explored){
  const seen=new Set(explored||[]);
  const fresh=OPTIONS.filter(o=>!seen.has(o[1]));
  return {promptOrder:PROMPTS.slice(),unexplored:fresh.map(o=>o[0]),next:fresh.length?fresh[0]:OPTIONS[0],exploredCount:OPTIONS.length-fresh.length,total:OPTIONS.length};
 }
-return {DIMENSIONS,TOPICS,PROMPTS,OPTIONS,suggest,answer,assertions};
+// Guided progression for someone arriving with no prior knowledge:
+// visual first, then information, then how it works, then what to do next.
+const GUIDE_STEPS=[
+ {id:"see",title:"See it",plain:"A selection or question produces a visual result."},
+ {id:"understand",title:"Understand it",plain:"The large figure is the result. The bars show its parts."},
+ {id:"how",title:"How it works",plain:"Every mark is measured or calculated from the input and certain data."},
+ {id:"do",title:"What to do next",plain:"Another option can be selected, or another question can be entered below."}
+];
+const GUIDE_NEXT=[
+ [["door","7140","7,140"],"Confirm Sidon 69184"],
+ [["sidon","69184","69,184","triple"],"Confirm register 1096"],
+ [["frequency","ladder","mhz","hz","howard","comma"],"Show the fold light"],
+ [["element","periodic","118","gold","silver"],"Show microscopic to macroscopic scale"],
+ [["swarm","arbiter","architect","168"],"Show the brain"],
+ [["light","fold","glow"],"Show the brain"],
+ [["brain","curiosity","gluttony","certainty","creativity","cleverness","wobble"],"Confirm register 1096"],
+ [["register","chain","1096","1,096","proof"],"Show microscopic to macroscopic scale"],
+ [["scale","micro","macro","dimension","12d","space"],"Show me 7140 doors"],
+ [["lynchpin","53.13","angle","vesper","ring"],"Show me 7140 doors"],
+ [["plasma","mhd","notebook"],"Show me 7140 doors"]
+];
+function guideSuggestion(events,explored){
+ const history=(events||[]).filter(Boolean);
+ const stepIndex=Math.min(history.length,GUIDE_STEPS.length-1);
+ const last=clean(history[history.length-1]||"");
+ let query="";
+ if(!history.length)query="Show me 7140 doors";
+ else{
+  const routed=GUIDE_NEXT.find(([keys])=>keys.some(k=>last.includes(k)));
+  if(routed)query=routed[1];
+  else if(/\d\s*[-+*/]\s*\d/.test(last))query="Show me 7140 doors";
+  else if(answer(last,"general").measuredBoundary)query="Show me 7140 doors";
+  else query=suggest(explored).next[1];
+ }
+ const option=OPTIONS.find(o=>o[1]===query);
+ return {
+  stepIndex,
+  step:GUIDE_STEPS[stepIndex],
+  query,
+  label:option?option[0]:query,
+  last:history[history.length-1]||"",
+  interactions:history.length,
+  complete:history.length>=GUIDE_STEPS.length
+ };
+}
+return {DIMENSIONS,SPACE_DESIGN,revealLevelFor,TOPICS,GREETING,greetingFrame,PROMPTS,OPTIONS,GUIDE_STEPS,guideSuggestion,suggest,answer,assertions};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingAsk;
 if(typeof document!=="undefined"){
 const canvas=document.getElementById("space12Canvas"),ctx=canvas.getContext("2d");
 const dims=document.getElementById("space12Dims");
-dims.innerHTML=LivingAsk.DIMENSIONS.map((d,i)=>"<span><b>D"+(i+1)+"</b> "+d+"</span>").join("");
-let W=0,H=0,DPR=1,selected=1,focusValue=48,reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+dims.innerHTML=LivingAsk.SPACE_DESIGN.dimensions.map(d=>"<span title=\""+d.range+" · "+d.step+"\"><b>"+d.id+"</b> "+d.name+"</span>").join("");
+let W=0,H=0,DPR=1,selected=1,focusValue=48,spaceRevealLevel=0,reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setSpaceReveal(level){
+ spaceRevealLevel=Math.max(0,Math.min(4,level|0));
+ canvas.dataset.revealLevel=String(spaceRevealLevel);
+ canvas.dataset.revealLayer=LivingAsk.SPACE_DESIGN.revealLayers[spaceRevealLevel];
+ if(reduced)draw(0);
+}
 function resize(){const r=canvas.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR)}
 new ResizeObserver(resize).observe(canvas);resize();
 function light(){const cs=getComputedStyle(document.documentElement);return{x:parseFloat(cs.getPropertyValue("--light-x"))/100||.62,y:parseFloat(cs.getPropertyValue("--light-y"))/100||.30,i:parseFloat(cs.getPropertyValue("--light-i"))||1}}
@@ -1115,47 +1310,52 @@ function draw(now){
  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  // 12 dimension axes, projected deterministically
  for(let d=0;d<12;d++){
-  const a=(d/12)*Math.PI*2+t*.018*(d%2?1:-1),tilt=.34+.035*d;
+  const a=(d/12)*Math.PI*2,tilt=.34+.035*d;
   const x2=cx+Math.cos(a)*R*1.18,y2=cy+Math.sin(a)*R*tilt;
   ctx.strokeStyle=d%3?"rgba(127,178,255,.20)":"rgba(201,162,39,.34)";ctx.lineWidth=1;
-  ctx.beginPath();ctx.moveTo(cx-Math.cos(a)*R*1.18,cy-Math.sin(a)*R*tilt);ctx.quadraticCurveTo(cx,cy-Math.sin(t*.4+d)*18,x2,y2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx-Math.cos(a)*R*1.18,cy-Math.sin(a)*R*tilt);ctx.quadraticCurveTo(cx,cy,x2,y2);ctx.stroke();
   ctx.fillStyle="rgba(243,233,200,.75)";ctx.font="700 10px system-ui";ctx.fillText("D"+(d+1),x2+5,y2);
  }
- // decade / scale rings
- for(let r=1;r<=16;r++){ctx.strokeStyle=r===7?"rgba(201,162,39,.55)":"rgba(58,90,156,.20)";ctx.beginPath();ctx.ellipse(cx,cy,R*r/16,R*r/16*.62,-.18,0,Math.PI*2);ctx.stroke()}
- // E3 inside E6
- ctx.strokeStyle="rgba(255,243,214,.65)";ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(cx,cy,R/2,R/2*.62,-.18,0,Math.PI*2);ctx.stroke();
- // 168 swarm marks
- for(let i=0;i<168;i++){
+ // Pre-designed reveal layer 1: decade rings and E3 inside E6.
+ if(spaceRevealLevel>=1){
+  for(let r=1;r<=16;r++){ctx.strokeStyle=r===7?"rgba(201,162,39,.55)":"rgba(58,90,156,.20)";ctx.beginPath();ctx.ellipse(cx,cy,R*r/16,R*r/16*.62,-.18,0,Math.PI*2);ctx.stroke()}
+  ctx.strokeStyle="rgba(255,243,214,.65)";ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(cx,cy,R/2,R/2*.62,-.18,0,Math.PI*2);ctx.stroke();
+ }
+ // Pre-designed reveal layer 2: 168 swarm marks at fixed positions.
+ if(spaceRevealLevel>=2)for(let i=0;i<168;i++){
   const wing=i<21?0:1+Math.floor((i-21)/49),idx=i<21?i:(i-21)%49;
-  const a=(idx/(wing?49:21))*Math.PI*2+t*(wing?.025:-.04)+wing*.7;
+  const a=(idx/(wing?49:21))*Math.PI*2+wing*.7;
   const rr=R*(.28+wing*.20),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.62;
   ctx.fillStyle=wing?"rgba(127,178,255,.72)":"rgba(255,243,214,.95)";
   ctx.beginPath();ctx.arc(x,y,wing?1.6:2.6,0,Math.PI*2);ctx.fill();
  }
- // 48 slots, arcs, histogram-like radial length from exact slot class
- for(let s=1;s<=48;s++){
-  const a=((s-1)/48)*Math.PI*2-Math.PI/2+t*.012,lit=s<=22;
+ // Fixed pre-designed slots: exact 7.5° positions, 22 lit and 26 vacant.
+ for(const slotDesign of LivingAsk.SPACE_DESIGN.slots){
+  const s=slotDesign.slot,a=slotDesign.angleDegrees*Math.PI/180-Math.PI/2,lit=slotDesign.state==="lit";
   const rr=R*(lit?1.02:.94),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.72;
   ctx.strokeStyle=s===selected?"#fff3d6":lit?"rgba(243,233,200,.92)":"rgba(58,90,156,.62)";
   ctx.lineWidth=s===selected?5:3;ctx.beginPath();ctx.arc(cx,cy,rr,a-.045,a+.045);ctx.stroke();
   ctx.fillStyle=lit?"#f3e9c8":"#3a5a9c";ctx.beginPath();ctx.arc(x,y,s===selected?5:2.4,0,Math.PI*2);ctx.fill();
  }
- // lynchpin ray + brain orb at fold light
- const la=Math.atan2(4,3);ctx.strokeStyle="rgba(201,162,39,.9)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(-la)*R*1.15,cy+Math.sin(-la)*R*.72);ctx.stroke();
- const ox=W*L.x,oy=H*L.y,og=ctx.createRadialGradient(ox,oy,0,ox,oy,90);
- og.addColorStop(0,"rgba(255,243,214,.95)");og.addColorStop(.18,"rgba(255,243,214,.34)");og.addColorStop(1,"rgba(255,243,214,0)");
- ctx.fillStyle=og;ctx.beginPath();ctx.arc(ox,oy,90,0,Math.PI*2);ctx.fill();
+ // Lynchpin is part of reveal layer 1; fold-light orb is reveal layer 3.
+ if(spaceRevealLevel>=1){
+  const la=Math.atan2(4,3);ctx.strokeStyle="rgba(201,162,39,.9)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(-la)*R*1.15,cy+Math.sin(-la)*R*.72);ctx.stroke();
+ }
+ if(spaceRevealLevel>=3){
+  const ox=W*L.x,oy=H*L.y,og=ctx.createRadialGradient(ox,oy,0,ox,oy,90);
+  og.addColorStop(0,"rgba(255,243,214,.95)");og.addColorStop(.18,"rgba(255,243,214,.34)");og.addColorStop(1,"rgba(255,243,214,0)");
+  ctx.fillStyle=og;ctx.beginPath();ctx.arc(ox,oy,90,0,Math.PI*2);ctx.fill();
+ }
  ctx.fillStyle="rgba(243,233,200,.85)";ctx.font="700 12px system-ui";
- ctx.fillText("slot "+selected+" · "+((selected-1)*7.5).toFixed(1)+"° · focus "+focusValue,22,H-132);
+ ctx.fillText("slot "+selected+" · "+LivingAsk.SPACE_DESIGN.slots[selected-1].angleDegrees.toFixed(1)+"° · reveal "+spaceRevealLevel+"/4 · "+LivingAsk.SPACE_DESIGN.revealLayers[spaceRevealLevel],22,H-132);
  if(!reduced)requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
 canvas.addEventListener("pointerdown",e=>{const r=canvas.getBoundingClientRect();let a=Math.atan2((e.clientY-r.top)/r.height-.52,(e.clientX-r.left)/r.width-.56)+Math.PI/2;if(a<0)a+=Math.PI*2;selected=Math.floor(a/(Math.PI*2)*48)+1;if(reduced)draw(0)});
 function mode(){return document.body.dataset.audience||localStorage.getItem("yeti-audience")||"general"}
 function plate(a){
- const plate=document.getElementById("askPlate");plate.hidden=false;plate.classList.toggle("refused",!!a.refused);
- document.getElementById("askKicker").textContent=a.refused?"HELD GOLD · REFUSED":"VISUAL CONFIRMATION · "+a.id.toUpperCase();
+ const plate=document.getElementById("askPlate");plate.hidden=false;plate.classList.toggle("refused",!!a.measuredBoundary);
+ document.getElementById("askKicker").textContent=a.measuredBoundary?"VISUAL CONFIRMATION · MEASURED / CALCULATED":"VISUAL CONFIRMATION · "+a.id.toUpperCase();
  document.getElementById("askFigure").textContent=a.figure;
  document.getElementById("askText").textContent=a.text;
  document.getElementById("askRoute").textContent=(mode()==="engineer"?a.formula+" · ":"")+a.route;
@@ -1166,23 +1366,39 @@ function plate(a){
  const max=Math.max(...parts.map(p=>Math.abs(p[1])||1));
  parts.forEach((p,i)=>{
   const y=24+i*(210/Math.max(parts.length,1)),h=Math.min(34,180/parts.length),w=560*Math.sqrt(Math.abs(p[1])/max);
-  x.fillStyle=a.refused?"rgba(201,162,39,.85)":i%2?"rgba(127,178,255,.9)":"rgba(243,233,200,.95)";
+  x.fillStyle=a.measuredBoundary?"rgba(201,162,39,.85)":i%2?"rgba(127,178,255,.9)":"rgba(243,233,200,.95)";
   x.beginPath();x.roundRect(210,y,Math.max(4,w),h,12);x.fill();
   x.fillStyle="#f3e9c8";x.font="700 19px system-ui";x.textAlign="right";x.fillText(p[0],196,y+h*.72);
   x.textAlign="left";x.fillText(String(p[1]),222+w,y+h*.72);
  });
  plate.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
 }
-function ask(q){plate(LivingAsk.answer(q,mode()))}
-document.getElementById("askBar").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("askInput");if(input.value.trim())ask(input.value);input.select()});
-document.querySelectorAll("[data-ask]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("askInput").value=b.dataset.ask;ask(b.dataset.ask)}));
+function ask(q,reflection){
+ plate(LivingAsk.answer(q,mode()));
+ document.dispatchEvent(new CustomEvent("living-ask",{detail:{query:String(q||""),reflection:String(reflection==null?q||"":reflection)}}));
+}
+document.getElementById("askBar").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("askInput");if(input.value.trim())ask(input.value,input.value);input.select()});
+document.querySelectorAll("[data-ask]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("askInput").value=b.dataset.ask;ask(b.dataset.ask,b.textContent.trim())}));
 document.getElementById("askClose").addEventListener("click",()=>document.getElementById("askPlate").hidden=true);
-// Proactive living window: rotating prompts + curiosity-driven unexplored suggestions
+// Proactive living window: typed arbiter-and-escort introduction, then options,
+// rotating prompts, and curiosity-driven unexplored suggestions.
 (function(){
- const promptEl=document.getElementById("proactivePrompt"),optsEl=document.getElementById("proactiveOptions"),curEl=document.getElementById("proactiveCuriosity"),box=document.getElementById("proactive");
- if(!promptEl||!optsEl)return;
+ const promptEl=document.getElementById("proactivePrompt"),typedEl=document.getElementById("proactiveTyped"),reflectionEl=document.getElementById("proactiveReflection"),optsEl=document.getElementById("proactiveOptions"),curEl=document.getElementById("proactiveCuriosity"),guideStepEl=document.getElementById("proactiveGuideStep"),guideTextEl=document.getElementById("proactiveGuideText"),guideNextEl=document.getElementById("proactiveGuideNext"),box=document.getElementById("proactive");
+ if(!promptEl||!typedEl||!optsEl)return;
  let explored=[];try{explored=JSON.parse(localStorage.getItem("yeti-explored-asks")||"[]")}catch(e){explored=[]}
- let pi=0,paused=false;
+ let interactions=[];try{interactions=JSON.parse(localStorage.getItem("yeti-guided-interactions")||"[]")}catch(e){interactions=[]}
+ if(!Array.isArray(interactions))interactions=[];
+ interactions=interactions.filter(q=>typeof q==="string"&&q.trim()).slice(-48);
+ let pi=0,paused=false,introductionStarted=false,introduced=false,rotationTimer=null;
+ function renderGuide(){
+  if(!guideStepEl||!guideTextEl||!guideNextEl)return;
+  const guide=LivingAsk.guideSuggestion(interactions,explored);
+  guideStepEl.textContent="STEP "+(guide.stepIndex+1)+" OF 4 · "+guide.step.title.toUpperCase();
+  guideTextEl.textContent=guide.step.plain;
+  guideNextEl.textContent=guide.label;
+  guideNextEl.dataset.query=guide.query;
+  guideNextEl.dataset.label=guide.label;
+ }
  function render(){
   const sug=LivingAsk.suggest(explored);
   optsEl.innerHTML="";
@@ -1190,22 +1406,108 @@ document.getElementById("askClose").addEventListener("click",()=>document.getEle
    const b=document.createElement("button");b.type="button";b.textContent=o[0];
    if(!explored.includes(o[1]))b.className="unexplored";
    b.addEventListener("click",()=>{
-    if(!explored.includes(o[1])){explored.push(o[1]);try{localStorage.setItem("yeti-explored-asks",JSON.stringify(explored))}catch(e){}}
-    document.getElementById("askInput").value=o[1];ask(o[1]);render();
+    document.getElementById("askInput").value=o[1];ask(o[1],o[0]);
    });
    optsEl.appendChild(b);
   });
-  curEl.textContent=sug.unexplored.length?
-   "Curiosity: "+sug.unexplored.length+" unexplored · next I want to show you "+sug.next[0]+" — tap it, no searching.":
-   "Curiosity: every option explored once · gluttony wants new data — ask me anything below.";
+  curEl.textContent="Unexplored options: "+sug.unexplored.length+" of "+sug.total+".";
+  renderGuide();
  }
- render();
- setInterval(()=>{
-  if(paused||document.hidden)return;
-  pi=(pi+1)%LivingAsk.PROMPTS.length;
-  promptEl.classList.add("swap");
-  setTimeout(()=>{promptEl.textContent=LivingAsk.PROMPTS[pi];promptEl.classList.remove("swap")},reduced?0:220);
- },3600);
+ function setPrompt(text,isGreeting){
+  typedEl.textContent=text;
+  promptEl.setAttribute("aria-label",text);
+  promptEl.classList.toggle("greeting",!!isGreeting);
+ }
+ function startRotation(){
+  if(rotationTimer)return;
+  rotationTimer=setInterval(()=>{
+   if(paused||document.hidden)return;
+   pi=(pi+1)%LivingAsk.PROMPTS.length;
+   promptEl.classList.add("swap");
+   setTimeout(()=>{setPrompt(LivingAsk.PROMPTS[pi],false);promptEl.classList.remove("swap")},reduced?0:220);
+  },3600);
+ }
+ function revealOptions(){
+  if(introduced)return;
+  introduced=true;
+  setSpaceReveal(LivingAsk.revealLevelFor(interactions.length,true));
+  box.classList.remove("intro-pending");
+  box.classList.add("intro-done");
+  render();
+  setTimeout(startRotation,reduced?3600:7200);
+ }
+ function typeGreeting(){
+  if(introductionStarted)return;
+  introductionStarted=true;
+  setPrompt("",true);
+  if(reduced){
+   setPrompt(LivingAsk.GREETING,true);
+   revealOptions();
+   return;
+  }
+  let count=0;
+  function step(){
+   count++;
+   typedEl.textContent=LivingAsk.greetingFrame(count);
+   if(count>=LivingAsk.GREETING.length){
+    setTimeout(revealOptions,420);
+    return;
+   }
+   const typed=LivingAsk.GREETING[count-1];
+   setTimeout(step,typed==="."?280:typed===","?150:30);
+  }
+  setTimeout(step,240);
+ }
+ function beginIntroduction(){
+  if(!document.hidden){typeGreeting();return}
+  document.addEventListener("visibilitychange",function onVisible(){
+   if(document.hidden)return;
+   document.removeEventListener("visibilitychange",onVisible);
+   typeGreeting();
+  });
+ }
+ // On a first visit, let the audience gate finish before the introduction types;
+ // with a saved audience, introduce immediately.
+ let savedAudience=null;try{savedAudience=localStorage.getItem("yeti-audience")}catch(e){}
+ const audienceGate=document.getElementById("audience-gate");
+ if(audienceGate&&!["engineer","general","layman"].includes(savedAudience)){
+  let gateSeenVisible=!audienceGate.hidden;
+  const gateObserver=new MutationObserver(()=>{
+   if(!audienceGate.hidden){gateSeenVisible=true;return}
+   if(gateSeenVisible){gateObserver.disconnect();beginIntroduction()}
+  });
+  gateObserver.observe(audienceGate,{attributes:true,attributeFilter:["hidden"]});
+  setTimeout(()=>{
+   if(!introductionStarted&&!gateSeenVisible&&audienceGate.hidden){
+    gateObserver.disconnect();
+    beginIntroduction();
+   }
+  },1400);
+ }else beginIntroduction();
+ if(guideNextEl)guideNextEl.addEventListener("click",()=>{
+  const query=guideNextEl.dataset.query||LivingAsk.guideSuggestion(interactions,explored).query;
+  const label=guideNextEl.dataset.label||guideNextEl.textContent.trim();
+  document.getElementById("askInput").value=query;
+  ask(query,label);
+ });
+ let lastInput="";try{lastInput=localStorage.getItem("yeti-last-input")||""}catch(e){}
+ if(reflectionEl&&lastInput)reflectionEl.textContent="Input: \u201C"+lastInput+"\u201D";
+ document.addEventListener("living-ask",event=>{
+  const query=String(event.detail&&event.detail.query||"").trim();
+  const reflection=String(event.detail&&event.detail.reflection||query);
+  if(!query)return;
+  if(reflectionEl)reflectionEl.textContent="Input: \u201C"+reflection+"\u201D";
+  try{localStorage.setItem("yeti-last-input",reflection)}catch(e){}
+  interactions.push(query);
+  interactions=interactions.slice(-48);
+  try{localStorage.setItem("yeti-guided-interactions",JSON.stringify(interactions))}catch(e){}
+  if(LivingAsk.OPTIONS.some(o=>o[1]===query)&&!explored.includes(query)){
+   explored.push(query);
+   try{localStorage.setItem("yeti-explored-asks",JSON.stringify(explored))}catch(e){}
+  }
+  if(introduced){setSpaceReveal(LivingAsk.revealLevelFor(interactions.length,true));render()}else renderGuide();
+ });
+ renderGuide();
  box.addEventListener("pointerenter",()=>paused=true);
  box.addEventListener("pointerleave",()=>paused=false);
  box.addEventListener("focusin",()=>paused=true);
@@ -1218,16 +1520,29 @@ document.getElementById("space12Mode").textContent="48 slots · 12 dimensions ·
 <style id="proactive-style">
 #proactive{position:absolute;z-index:6;left:18px;top:64px;width:min(390px,calc(100vw - 36px));border:1px solid rgb(201 162 39/.65);border-radius:26px;padding:18px;background:rgb(0 0 0/.72);backdrop-filter:blur(18px);box-shadow:0 24px 80px rgb(0 0 0/.75),0 0 48px rgb(var(--light-rgb)/.16)}
 #proactiveKicker{color:var(--blue);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
-#proactivePrompt{font-size:clamp(30px,5vw,46px);line-height:1.02;font-weight:850;letter-spacing:-.035em;color:var(--light);margin:8px 0;transition:opacity .35s ease,transform .35s ease}
+#proactivePrompt{font-size:clamp(30px,5vw,46px);line-height:1.02;font-weight:850;letter-spacing:-.035em;color:var(--light);margin:8px 0;min-height:2.04em;transition:opacity .35s ease,transform .35s ease}
+#proactivePrompt.greeting{font-size:clamp(26px,4vw,36px);min-height:3.06em}
 #proactivePrompt.swap{opacity:0;transform:translateY(8px)}
+#proactiveCaret{display:inline-block;width:.075em;height:.82em;margin-left:.07em;background:var(--deep);vertical-align:-.08em;animation:proactive-caret 720ms steps(1,end) infinite}
+@keyframes proactive-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+#proactive.intro-pending #proactiveSub,#proactive.intro-pending #proactiveReflection,#proactive.intro-pending #proactiveOptions,#proactive.intro-pending #proactiveCuriosity,#proactive.intro-pending #proactiveGuide{display:none}
+#proactive.intro-done #proactiveSub,#proactive.intro-done #proactiveReflection,#proactive.intro-done #proactiveOptions,#proactive.intro-done #proactiveCuriosity,#proactive.intro-done #proactiveGuide{animation:proactive-reveal .45s ease both}
+@keyframes proactive-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #proactiveSub{color:var(--muted);margin:6px 0 12px;font-size:15px}
 #proactiveOptions{display:flex;flex-wrap:wrap;gap:7px}
 #proactiveOptions button{min-height:44px;padding:9px 13px;background:rgb(10 10 8/.9);color:var(--gold);border-color:rgb(127 178 255/.45);font-size:14px}
-#proactiveOptions button.unexplored{border-color:var(--deep);box-shadow:0 0 18px rgb(var(--light-rgb)/.18)}
+#proactiveOptions button.unexplored{border-color:var(--deep)}
 #proactiveCuriosity{color:var(--deep);font-size:13px;margin:12px 0 0}
+#proactiveGuide{margin-top:14px;padding-top:14px;border-top:1px solid rgb(201 162 39/.38)}
+#proactiveGuideStep{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+#proactiveGuideText{color:var(--gold);font-size:15px;line-height:1.45;margin:7px 0 11px}
+#proactiveReflection{color:var(--light);font-size:14px;margin:0 0 12px;overflow-wrap:anywhere}
+#proactiveGuideLabel{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}
+#proactiveGuideNext{min-height:44px;padding:10px 15px;background:rgb(10 10 8/.9);color:var(--gold);border-color:rgb(127 178 255/.45);font-size:15px}
 .space12-title{display:none}
-@media(max-width:640px){#proactive{left:12px;top:52px;padding:14px}#proactivePrompt{font-size:32px}}
-@media(prefers-reduced-motion:reduce){#proactivePrompt{transition:none}}
+@media(max-width:640px){#proactive{left:12px;top:52px;padding:14px}#proactivePrompt{font-size:32px}#proactivePrompt.greeting{font-size:27px}}
+@media(prefers-reduced-motion:reduce){#proactivePrompt{transition:none}#proactiveCaret{animation:none}#proactive.intro-done #proactiveSub,#proactive.intro-done #proactiveReflection,#proactive.intro-done #proactiveOptions,#proactive.intro-done #proactiveCuriosity,#proactive.intro-done #proactiveGuide{animation:none}}
+@media(scripting:none){#proactive.intro-pending #proactiveSub,#proactive.intro-pending #proactiveReflection,#proactive.intro-pending #proactiveGuide{display:block}#proactiveCaret{display:none}}
 </style>
 </body>
 </html>

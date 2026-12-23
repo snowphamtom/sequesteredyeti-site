@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 118820,
-    "sha256": "10101dc577e97858be8b14a318672b64d1dfa7c74951f48e6eac097efc2f7b27"
+    "bytes": 137547,
+    "sha256": "f2eb09cc66ad79ff2bec4c758ee74a711a30fec8d9f30e3da983740410b376c7"
   },
   "pointers": [
     {
@@ -157,5 +157,18 @@
     ],
     "persisted": "localStorage yeti-audience",
     "generalLayman": "spectacle/play/usefulness first; how/formulas/assertions hidden behind engineer"
+  },
+  "proactiveEscort": {
+    "greeting": "Hello, I'll be your personal arbiter and escort. How can I help you?",
+    "sequence": "greeting types first; options and guided progression reveal after",
+    "tone": "neutral exact; mirrors user input or selected option; minimal factual options",
+    "progression": [
+      "see",
+      "understand",
+      "how",
+      "do"
+    ],
+    "space": "pre-designed 12 dimensions and 48 exact slots; escort reveals fixed layers 0-4",
+    "answerEngine": "any input maps to held certainty, calculated reorganization, or measured input hash/counts; every mark measured or calculated"
   }
 }
