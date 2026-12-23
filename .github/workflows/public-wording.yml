@@ -1,0 +1,40 @@
+name: public-wording
+
+# The site-life refresh copies ledger text word for word. When it lands, this puts the public wording back and republishes, with no one waiting on it.
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", "organism/**", "djinn/**", "record/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: public-wording
+  cancel-in-progress: false
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Put the public wording back
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "public-wording"
+          git config user.email "public-wording@users.noreply.github.com"
+          for try in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 .github/scripts/honey_public_redact.py .
+            git add app organism djinn record
+            if git diff --cached --quiet; then echo "already clean"; exit 0; fi
+            git commit -qm "Keep the public wording on app, djinn, organism and record"
+            if git push -q origin HEAD:main; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; exit 0; fi
+          done
+          exit 1
