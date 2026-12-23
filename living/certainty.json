@@ -14,8 +14,8 @@
  },
  "source": {
   "path": "living/index.html",
-  "bytes": 282152,
-  "sha256": "41a30a51a78e5d774dcd274f952181ee0934a9e81f1f673c86ebecdb78916244",
+  "bytes": 292422,
+  "sha256": "b2646485de7ccba994b3b81943bf652e69c74db2a894fb3323ed74206e1daa05",
   "rootCopy": "index.html byte-identical to living/index.html"
  },
  "pointers": [
@@ -2667,6 +2667,99 @@
    "masterpiece",
    "tunnel",
    "manifold"
+  ]
+ },
+ "visualFieldDiagrams": {
+  "files": 3,
+  "distinctSha256": 3,
+  "bytes": 82060,
+  "pixels": 599780,
+  "uniqueColorsSummed": 24254,
+  "occupancy48Summed": 2544,
+  "images": [
+   {
+    "name": "visual-axis-binocular",
+    "bytes": 34403,
+    "sha256": "d7a1584277de6e747c7bd794b485aa76d164e16d13bc5450ff1f38d28a1991e4",
+    "width": 422,
+    "height": 800,
+    "pixels": 337600,
+    "uniqueColors": 8753,
+    "occupancy48": 797
+   },
+   {
+    "name": "champ-visuel",
+    "bytes": 25593,
+    "sha256": "94bc49e4b1c2bad00a757db5cf97caff451acb64e959c4aa78c32f3a7fa3973f",
+    "width": 512,
+    "height": 390,
+    "pixels": 199680,
+    "uniqueColors": 9885,
+    "occupancy48": 714
+   },
+   {
+    "name": "vertical-visual-field",
+    "bytes": 22064,
+    "sha256": "7c2331409d04fecac351886b55168405dcc94d46fad47884a0a1cdea454a34cd",
+    "width": 250,
+    "height": 250,
+    "pixels": 62500,
+    "uniqueColors": 5616,
+    "occupancy48": 1033
+   }
+  ],
+  "reported": {
+   "visualAxisUpDeg": 60,
+   "visualAxisDownDeg": 75,
+   "rightEyeDeg": 160,
+   "leftEyeDeg": 160,
+   "totalApproxDeg": 200,
+   "fovealZoneDeg": [
+    3,
+    5
+   ],
+   "halfAngleMarksDeg": [
+    1,
+    10,
+    20,
+    30,
+    60
+   ],
+   "monocularEachSideDeg": [
+    94,
+    110
+   ],
+   "verticalDeg": [
+    130,
+    135
+   ],
+   "upperPeripheralDeg": 30,
+   "centralDeg": 60,
+   "lowerPeripheralDeg": [
+    40,
+    45
+   ]
+  },
+  "computed": {
+   "verticalFromAxisDeg": 135,
+   "overlapIfTotal200Deg": 120,
+   "monocularCrescentEachIfTotal200Deg": 40,
+   "fullWidthsDeg": [
+    2,
+    20,
+    40,
+    60,
+    120
+   ],
+   "verticalDecompositionDeg": [
+    130,
+    135
+   ]
+  },
+  "acts": [
+   "horizontal-binocular",
+   "champ-visuel",
+   "vertical-field"
   ]
  }
 }
