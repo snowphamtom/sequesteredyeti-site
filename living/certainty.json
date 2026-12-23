@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 43028,
-    "sha256": "b88818371aae3dc761b0403a1012520c29f10d3e7a9c44357e441a1536452dfc"
+    "bytes": 55947,
+    "sha256": "fde590344f9d68f1dd24285f16419a9dd1799950ec130d08ab8369bfe33eee9c"
   },
   "pointers": [
     {
@@ -118,6 +118,16 @@
     "cycleMs": 720,
     "frequencyHz": "25/18",
     "generationBeats": 48,
-    "generationSeconds": 34.56
+    "generationSeconds": 34.56,
+    "coreConstants": [
+      "curiosity",
+      "certainty",
+      "gluttony"
+    ],
+    "coreTools": [
+      "cleverness",
+      "creativity"
+    ],
+    "capability": "anything that's been done, by recombining proven resources under the certainty gate; unheld named REFUSED-UNHELD with exact missing step, never claimed as done"
   }
 }
