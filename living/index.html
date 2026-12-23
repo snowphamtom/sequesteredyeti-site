@@ -2800,5 +2800,189 @@ const LivingArbiterWalk=(()=>{
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterWalk;
 </script>
+<style id="arbiter-resting-style">
+/* Resting arbiter: continuously alive, exactly measured, no added clutter.
+   Breath 4 beats, gaze 12 beats, blink-glow 6 beats; beat = 720 ms. */
+#homeHero{transform-origin:50% 38%;will-change:transform,filter}
+#arbiterFloor,#arbiterReflection,#arbiterShadow{will-change:filter,opacity}
+#proactive{will-change:box-shadow,border-color}
+#askBar{will-change:box-shadow,border-color}
+@media(prefers-reduced-motion:reduce){#homeHero{transform:none!important;filter:none!important}}
+</style>
+<script id="arbiter-resting-script">
+"use strict";
+const LivingArbiterResting=(()=>{
+ const REST=Object.freeze({
+  beatMs:720,breathBeats:4,gazeBeats:12,blinkBeats:6,blinkMs:120,
+  breathBobPx:3,breathScale:.008,swayPx:4,tiltDeg:.35,
+  lookXPx:10,lookYPx:6,lookRotateYDeg:3,lookRotateXDeg:-2,
+  nodPx:5,energyDecayMs:720,gazeSmoothMs:180,
+  reflectionOpacityMin:.26,reflectionOpacityMax:.34,
+  colors:Object.freeze({cyan:"rgb(115,224,231)",magenta:"rgb(248,219,237)",light:"#fff3d6"})
+ });
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const TAU=Math.PI*2;
+ function normalizePointer(x,y,w,h){
+  return Object.freeze({x:clamp((x/Math.max(1,w)-.5)*2,-1,1),
+   y:clamp((y/Math.max(1,h)-.5)*2,-1,1)});
+ }
+ function stateFor(input){
+  const mode=input&&input.mode||"resting",energy=clamp(input&&input.energy||0,0,1);
+  if(mode==="responding"||energy>.75)return"responding";
+  if(mode==="typing"||mode==="listening")return"listening";
+  if(mode==="pointer"||mode==="attending")return"attending";
+  return"resting";
+ }
+ /* One exact resting pose for every instant and every user state.
+    depthProgress suppresses resting displacement linearly, reaching
+    exactly zero at hand press so pixel-for-pixel contact is preserved. */
+ function poseAt(ms,input){
+  const t=Math.max(0,ms||0),inp=input||{};
+  const breathPhase=(t%(REST.beatMs*REST.breathBeats))/(REST.beatMs*REST.breathBeats);
+  const gazePhase=(t%(REST.beatMs*REST.gazeBeats))/(REST.beatMs*REST.gazeBeats);
+  const blinkT=t%(REST.beatMs*REST.blinkBeats);
+  const blink=blinkT<REST.blinkMs?Math.sin(Math.PI*blinkT/REST.blinkMs):0;
+  const breath=Math.sin(TAU*breathPhase);
+  const wanderX=Math.sin(TAU*gazePhase),wanderY=Math.sin(TAU*gazePhase*2+Math.PI/2)/2;
+  const hasPointer=Number.isFinite(inp.pointerX)&&Number.isFinite(inp.pointerY);
+  const lookX=hasPointer?clamp(inp.pointerX,-1,1):wanderX;
+  const lookY=hasPointer?clamp(inp.pointerY,-1,1):wanderY;
+  const energy=clamp(inp.energy||0,0,1);
+  const typing=clamp(inp.typing||0,0,1);
+  const nod=typing*Math.abs(Math.sin(TAU*((t%(REST.beatMs/2))/(REST.beatMs/2))));
+  const depthProgress=clamp(inp.depthProgress||0,0,1),free=1-depthProgress;
+  const state=stateFor(inp);
+  return Object.freeze({
+   ms:t,state,breathPhase,gazePhase,blink,breath,lookX,lookY,energy,typing,nod,depthProgress,
+   translateXPx:free*(REST.swayPx*Math.sin(TAU*gazePhase)+REST.lookXPx*lookX),
+   translateYPx:free*(-REST.breathBobPx*(.5+.5*breath)+REST.lookYPx*lookY-REST.nodPx*nod),
+   rotateDeg:free*(REST.tiltDeg*Math.sin(TAU*gazePhase)+.25*lookX),
+   rotateYDeg:free*REST.lookRotateYDeg*lookX,
+   rotateXDeg:free*REST.lookRotateXDeg*lookY,
+   scale:1+free*(REST.breathScale*breath+.012*energy),
+   brightness:1-.18*blink+.08*energy+.03*breath,
+   saturation:1+.18*energy+.06*breath,
+   glow:.35+.15*(.5+.5*breath)+.50*energy,
+   reflectionOpacity:REST.reflectionOpacityMin+
+     (REST.reflectionOpacityMax-REST.reflectionOpacityMin)*(.5+.5*breath)+.06*energy,
+   floorBrightness:1+.10*breath+.25*energy,
+   shadowBrightness:1+.12*breath+.30*energy
+  });
+ }
+ function assertions(){
+  const a=poseAt(0,{}),b=poseAt(720,{}),c=poseAt(1440,{});
+  const left=poseAt(0,{mode:"pointer",pointerX:-1,pointerY:-1});
+  const right=poseAt(0,{mode:"pointer",pointerX:1,pointerY:1});
+  const press=poseAt(720,{mode:"responding",energy:1,typing:1,depthProgress:1,pointerX:1,pointerY:1});
+  const blinkMid=poseAt(60,{}),blinkAfter=poseAt(120,{});
+  const checks=[
+   ["resting cycles exact beats",REST.breathBeats*REST.beatMs===2880&&REST.gazeBeats*REST.beatMs===8640&&REST.blinkBeats*REST.beatMs===4320],
+   ["breath continuous exact",a.breath===0&&Math.abs(b.breath-1)<1e-12&&Math.abs(c.breath)<1e-12&&b.translateYPx<a.translateYPx],
+   ["resting never still across breath",poseAt(360,{}).translateYPx!==a.translateYPx&&poseAt(1080,{}).scale!==b.scale],
+   ["gaze wander exact bounded",Math.abs(poseAt(2160,{}).lookX-1)<1e-12&&Math.abs(poseAt(6480,{}).lookX+1)<1e-12],
+   ["pointer look exact opposite",left.lookX===-1&&right.lookX===1&&left.rotateYDeg===-3&&right.rotateYDeg===3&&left.translateXPx<right.translateXPx],
+   ["pointer normalization exact",normalizePointer(0,0,100,100).x===-1&&normalizePointer(100,100,100,100).y===1&&normalizePointer(50,50,100,100).x===0],
+   ["blink glow exact window",Math.abs(blinkMid.blink-1)<1e-12&&blinkAfter.blink===0&&blinkMid.brightness<blinkAfter.brightness],
+   ["typing nod exact",poseAt(90,{mode:"typing",typing:1}).nod===1&&poseAt(90,{mode:"typing",typing:1}).state==="listening"],
+   ["responding state exact",poseAt(0,{mode:"responding",energy:1}).state==="responding"&&poseAt(0,{energy:.8}).state==="responding"],
+   ["energy glow exact monotonic",poseAt(0,{energy:1}).glow>poseAt(0,{energy:0}).glow&&poseAt(0,{energy:1}).brightness>poseAt(0,{energy:0}).brightness],
+   ["press suppresses resting displacement exact",press.translateXPx===0&&press.translateYPx===0&&press.rotateDeg===0&&press.rotateYDeg===0&&press.scale===1],
+   ["reflection floor shadow live exact",b.reflectionOpacity>a.reflectionOpacity&&b.floorBrightness>a.floorBrightness&&b.shadowBrightness>a.shadowBrightness],
+   ["pose deterministic",JSON.stringify(poseAt(1234,{mode:"pointer",pointerX:.25,pointerY:-.5,energy:.5}))===JSON.stringify(poseAt(1234,{mode:"pointer",pointerX:.25,pointerY:-.5,energy:.5}))]
+  ];
+  if(typeof document!=="undefined"){
+   checks.push(
+    ["resting layers present",!!document.getElementById("homeHero")&&!!document.getElementById("arbiterFloor")&&!!document.getElementById("arbiterReflection")&&!!document.getElementById("arbiterShadow")],
+    ["response and text windows present",!!document.getElementById("proactive")&&!!document.getElementById("askBar")&&!!document.getElementById("askInput")],
+    ["home roles still exact three",[...document.querySelectorAll("[data-home-role]")].map(e=>e.dataset.homeRole).join(",")==="arbiter-image,response-window,text-window"]
+   );
+  }
+  return checks.map(([name,pass])=>({name,pass:!!pass}));
+ }
+ let current=poseAt(0,{});
+ function getState(){return current}
+ if(typeof document!=="undefined"){
+  const home=document.getElementById("space12"),hero=document.getElementById("homeHero"),
+        stage=document.getElementById("arbiterStage"),floor=document.getElementById("arbiterFloor"),
+        reflection=document.getElementById("arbiterReflection"),shadow=document.getElementById("arbiterShadow"),
+        response=document.getElementById("proactive"),askBar=document.getElementById("askBar"),
+        input=document.getElementById("askInput");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const live={mode:"resting",pointerX:NaN,pointerY:NaN,energy:0,typing:0};
+  let targetX=NaN,targetY=NaN,last=performance.now(),lastType=-Infinity,raf=0;
+  function depthProgress(){
+   const s=window.LivingArbiterWalk&&window.LivingArbiterWalk.getDepthState();
+   return s?s.progress:0;
+  }
+  function apply(now){
+   const dt=Math.min(100,Math.max(0,now-last));last=now;
+   live.energy*=Math.exp(-dt/REST.energyDecayMs);
+   if(live.energy<.001)live.energy=0;
+   live.typing=now-lastType<REST.beatMs?1:0;
+   if(Number.isFinite(targetX)){
+    const k=1-Math.exp(-dt/REST.gazeSmoothMs);
+    live.pointerX=Number.isFinite(live.pointerX)?live.pointerX+(targetX-live.pointerX)*k:targetX;
+    live.pointerY=Number.isFinite(live.pointerY)?live.pointerY+(targetY-live.pointerY)*k:targetY;
+   }
+   if(live.mode!=="responding"&&live.energy===0&&live.typing===0&&document.activeElement!==input)
+    live.mode=Number.isFinite(targetX)?"attending":"resting";
+   current=poseAt(now,{mode:live.mode,pointerX:live.pointerX,pointerY:live.pointerY,
+    energy:live.energy,typing:live.typing,depthProgress:depthProgress()});
+   if(hero){
+    hero.style.transform="translate("+current.translateXPx+"px,"+current.translateYPx+"px) rotate("+current.rotateDeg+"deg) rotateY("+current.rotateYDeg+"deg) rotateX("+current.rotateXDeg+"deg) scale("+current.scale+")";
+    hero.style.filter="brightness("+current.brightness+") saturate("+current.saturation+") drop-shadow(0 0 "+(18+42*current.glow)+"px rgba(115,224,231,"+(.18+.35*current.glow)+"))";
+   }
+   if(reflection){reflection.style.opacity=String(current.reflectionOpacity);
+    reflection.style.filter="blur(1px) saturate("+(1.15+.25*current.energy)+") brightness("+current.brightness+")"}
+   if(floor)floor.style.filter="brightness("+current.floorBrightness+")";
+   if(shadow)shadow.style.filter="blur(10px) brightness("+current.shadowBrightness+")";
+   const glow="0 24px 80px rgba(0,0,0,.75),0 0 "+(24+72*current.glow)+"px rgba(115,224,231,"+(.10+.30*current.glow)+")";
+   if(response){response.style.boxShadow=glow;
+    response.style.borderColor=current.state==="responding"?"rgba(248,219,237,.9)":"rgba(201,162,39,.65)";
+    response.dataset.arbiterState=current.state}
+   if(askBar){askBar.style.boxShadow="0 18px 70px rgba(0,0,0,.8),0 0 "+(18+54*current.glow)+"px rgba(255,243,214,"+(.08+.24*current.glow)+")";
+    askBar.dataset.arbiterState=current.state}
+   if(stage){stage.dataset.arbiterState=current.state;
+    stage.style.setProperty("--arbiter-glow",String(current.glow));
+    stage.style.setProperty("--arbiter-look-x",String(current.lookX));
+    stage.style.setProperty("--arbiter-look-y",String(current.lookY))}
+   if(!reduced&&!document.hidden)raf=requestAnimationFrame(apply);
+  }
+  function wake(mode,energy){
+   if(mode)live.mode=mode;
+   if(Number.isFinite(energy))live.energy=Math.max(live.energy,clamp(energy,0,1));
+   if(reduced){apply(performance.now());return}
+   if(document.hidden)return;
+   cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(apply);
+  }
+  if(home){
+   home.addEventListener("pointermove",e=>{
+    const r=home.getBoundingClientRect(),m=normalizePointer(e.clientX-r.left,e.clientY-r.top,r.width,r.height);
+    targetX=m.x;targetY=m.y;wake("attending",.18);
+   },{passive:true});
+   home.addEventListener("pointerdown",e=>{
+    const r=home.getBoundingClientRect(),m=normalizePointer(e.clientX-r.left,e.clientY-r.top,r.width,r.height);
+    targetX=m.x;targetY=m.y;wake("responding",1);
+   },{passive:true});
+   home.addEventListener("pointerleave",()=>{targetX=NaN;targetY=NaN;live.pointerX=NaN;live.pointerY=NaN;wake("resting",0)},{passive:true});
+  }
+  if(input){
+   input.addEventListener("focus",()=>wake("listening",.45));
+   input.addEventListener("blur",()=>wake("resting",.15));
+   input.addEventListener("input",()=>{lastType=performance.now();wake("listening",.65)});
+   input.addEventListener("keydown",()=>{lastType=performance.now();wake("listening",.55)});
+  }
+  if(askBar)askBar.addEventListener("submit",()=>wake("responding",1));
+  document.addEventListener("living-ask",()=>wake("responding",1));
+  document.addEventListener("arbiter-reaction",()=>wake("responding",1));
+  document.addEventListener("yeti-swarm-beat",e=>wake(e.detail&&e.detail.admitted?"responding":"attending",e.detail&&e.detail.admitted?.8:.3));
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)wake(live.mode,live.energy)});
+  apply(performance.now());
+  window.LivingArbiterResting={REST,normalizePointer,stateFor,poseAt,getState,assertions,wake};
+ }
+ return {REST,normalizePointer,stateFor,poseAt,getState,assertions};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterResting;
+</script>
 </body>
 </html>

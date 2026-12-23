@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 244593,
-    "sha256": "2990236da058ebc5e84d07645aaac5cf091bd592188835705290ee7459b415dc"
+    "bytes": 256443,
+    "sha256": "0d08fe0f365c504f5f02f3438464a58529288ddb1326e61d5b1795231b229982"
   },
   "pointers": [
     {
@@ -621,5 +621,45 @@
       "thresholdRenderScale": 1.5,
       "occlusion": "stage transparent, hero mix-blend screen so black ground does not cross as rectangle"
     }
+  },
+  "arbiterResting": {
+    "beatMs": 720,
+    "breath": {
+      "beats": 4,
+      "ms": 2880,
+      "bobPx": 3,
+      "scaleAmplitude": 0.008
+    },
+    "gaze": {
+      "beats": 12,
+      "ms": 8640,
+      "wander": "sin exact bounded -1..1",
+      "pointer": "normalized -1..1 smoothed 180ms"
+    },
+    "blinkGlow": {
+      "beats": 6,
+      "ms": 4320,
+      "windowMs": 120,
+      "brightnessDip": 0.18
+    },
+    "states": [
+      "resting",
+      "attending",
+      "listening",
+      "responding"
+    ],
+    "reactions": {
+      "pointermove": "look/lean attending",
+      "pointerdown": "responding energy 1",
+      "focus": "listening .45",
+      "typing": "listening nod 5px energy .65",
+      "submit/living-ask/arbiter-reaction": "responding energy 1",
+      "yeti-swarm-beat": "admitted responding .8, held attending .3"
+    },
+    "energyDecayMs": 720,
+    "continuous": "requestAnimationFrame while visible; hidden pauses, visibility resumes; reduced-motion static",
+    "depthInteraction": "resting displacement multiplied by 1-depthProgress; exactly zero at hand press",
+    "layers": "hero transform/filter, reflection opacity/filter, floor brightness, shadow brightness, response/text glow and state datasets",
+    "assertions": "LivingArbiterResting 13/13 model + 3 DOM checks in browser"
   }
 }
