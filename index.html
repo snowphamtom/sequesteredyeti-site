@@ -285,6 +285,11 @@ main{margin-top:0}
 <canvas id="arbiterPersonalReaction" aria-hidden="true"></canvas>
 <canvas id="arbiterMirrorPossibilities" aria-hidden="true"></canvas>
 <canvas id="arbiterCreativeCombinations" aria-hidden="true"></canvas>
+<style id="arbiter-patent-private-style">
+#arbiterPatentPrivate{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.025}
+@media(prefers-reduced-motion:reduce){#arbiterPatentPrivate{opacity:.02}}
+</style>
+<canvas id="arbiterPatentPrivate" aria-hidden="true"></canvas>
 <div id="arbiterDepth"><div id="arbiterWalker"><img id="homeHero" data-home-role="arbiter-image" data-carriage="home.jpg.b64" alt="Wireframe arbiter in cyan and magenta light" draggable="false" width="1179" height="2556" fetchpriority="high" decoding="async"></div></div>
 </div>
 <div id="proactive" data-home-role="response-window" class="intro-waiting" aria-live="polite" aria-label="Arbiter response">
@@ -330,6 +335,9 @@ function revealLevelFor(interactionCount,introduced){
  return Math.max(0,Math.min(4,(introduced?1:0)+Math.max(0,interactionCount|0)));
 }
 const TOPICS=[
+{"id": "gov-military-emails", "keys": ["government emails", "military emails", "government military emails", "all government email", "diu emails", "atec emails", "diu atec", "defense innovation unit emails"], "figure": "573 inbound · DIU 31 · ATEC 14", "value": 573, "parts": [["gov inbound", 515], ["mil inbound", 58], ["diu inbound", 31], ["atec thread", 14], ["yeti gov", 501], ["business gov", 14], ["yeti mil", 53], ["business mil", 5]], "formula": "515 .gov + 58 .mil = 573 exact-domain inbound across both mailboxes; DIU 30+1=31; ATEC_RIW26_003 thread 14 (5 army.mil inbound + 9 sent)", "route": "Exact inventory 2026-12-22, both mailboxes, exact sender domains only (okta-gov.com contractor auth excluded, counted separately): .gov 515 = yeti 501 (uspto subscriptions 240, nist 90, gsa 45, nebraska 35, uspto 24, login.gov 22, sarpy 21, sam.gov 15, treasury 2, mod.gov.uk 2, sba/doc/usps/irs 5) + business 14 (inl 7, nlr 3, sbir/ornl/lanl/login 4); .mil 58 = yeti 53 (diu 30, dla 16, army 7) + business 5 (us.af.mil 3, diu 1, army 1). DIU specifically: 31 inbound May 30-Dec 3 2026, 13 non-select, 12 submission receipts, 1 Phase I status, 2 Jablonski follow-up, 1 SWAP-USV non-selection, 2 All Players. ATEC specifically: ATEC_RIW26_003 14 messages Aug 18-Dec 1 2026, 5 army.mil inbound, latest Dec 1 Phase 1 follow-up, channel live not closed. Sent to .gov/.mil: yeti 19/31, business 36/9. Aggregates only, no bodies published. Origin center, +Z, 1:48, zero panels, no touch.", "general": "Every government and military email counted by exact domain, DIU and ATEC pulled specifically.", "layman": "573 emails from government and military addresses, counted exactly, with DIU and ATEC tracked on their own."},
+{"id": "seven-files-perspective-e8", "keys": ["perspective geometry studio", "seraphim proof", "seraphim automate", "darpa submission", "fractal corner drive", "cube 48 horizon file", "e8 tight frame", "48-vector tight frame", "frame stiffness spectrum"], "figure": "7 files · E8 48×12", "value": 7, "parts": [["files", 7], ["bytes", 639024], ["e8 vectors", 48], ["eigenvalues", 8], ["eigenvalue", 12], ["trace", 96], ["darpa pages", 14], ["perspective functions", 96]], "formula": "7 files, 639,024 bytes, 7 distinct SHA-256; E8 frame operator 12 I_8, trace 8x12=96, 48 vectors", "route": "Absorbed exact 2026-12-22: Perspective Geometry Studio code 238,691 B, 96 functions; SERAPHIM proof 8,039 B and automate 9,211 B; DARPA full submission PDF 225,445 B, 14 pages, restricted proprietary legend, interior named only never published; Fractal Corner Drive 22,296 B, 25 functions, 5 classes, touch origin XYZ 0,0,0; Cube 48 Horizon 990 B, observer Z -62 m, eye 119.6 m, cone 68 degrees, 72 rays; E8 48-vector tight frame image 134,352 B 1179x674, isotropic identity 12 I_8, 8 eigenvalues each 12.0, trace 96. Source files measured, not embedded. Origin center, +Z, 1:48, zero panels, no touch.", "general": "Seven files absorbed exact: perspective studio, Seraphim proof and automate, DARPA submission, fractal drive, horizon, E8 tight frame.", "layman": "Seven new pieces measured and folded in, including the E8 frame with 48 vectors balanced perfectly."},
+{"id": "patent-photos-private", "keys": ["patent photos", "patent submissions", "12 submissions", "filing receipts", "provisional applications", "patent center receipts", "applications title list", "patent private"], "figure": "12 submissions · 8 applications · 7 photos", "value": 12, "parts": [["photos", 7], ["distinct sha256", 7], ["bytes", 4311567], ["pixels", 21729933], ["submissions", 12], ["distinct applications", 8], ["distinct receipt dates", 10], ["span days", 225], ["title rows", 12], ["distinct title strings", 9]], "formula": "7 photos, 7 distinct SHA-256, 4,311,567 bytes, 21,729,933 pixels; receipt history 12 submissions over 10 distinct dates, 2026-02-23 to 2026-10-06 = 225 days; 8 distinct applications; C(12,2)=66 submission pairs, C(8,2)=28 application pairs, C(7,2)=21 photo pairs", "route": "Patent photos absorbed privately and exact: aggregates, counts and dates only. No address, confirmation, barcode or fee values are published; no application numbers, Patent Center numbers or titles are embedded. Source photos measured, not embedded. Visible home unchanged: arbiter + response window + text window only, zero panels, no touch, screen-center origin, +Z, 1:48.", "general": "Twelve submissions, eight applications, seven photos - absorbed privately, aggregates only.", "layman": "Your patent record, counted exact and kept private - twelve submissions, eight applications."},
 {"id": "public-software-full-access", "keys": ["public data source", "public data sources", "every public data", "public repository", "public repositories", "write software fully", "write the software fully", "full access all data", "all data creative clever", "software fully", "every repository", "public software"], "figure": "48 sources · 6×8 · 1,128 pairs", "value": 48, "parts": [["sources", 48], ["categories", 6], ["per category", 8], ["pairs", 1128], ["triples", 17296], ["within-category pairs", 168], ["cross-category pairs", 960], ["beats", 48], ["master ms", 34560]], "formula": "48 public sources = 6 categories x 8 (code, packages, literature, earth-space, life-chem, government); slot i at i x 7.5 degrees, mirror slot (48-i) mod 48; C(48,2)=1,128 pairs = 168 within-category + 960 cross-category; C(48,3)=17,296 triples; one source + mirror per 720 ms beat, 48 beats = 34,560 ms, finish = next start, terminal false", "route": "Full software written and embedded as LivingPublicSoftware, same code standalone in public_software.js: registry of 48 public data sources and repositories with host, path template, access class and auth class; deterministic plan(query) token routing with hash slot + mirror so no input lacks a measured route; buildRequest(source,query); ingest ledger hashing and freezing each receipt once, deduped by content hash, never rechecked; module never auto-fetches, live state asserted only from a frozen ingest receipt. Visible home unchanged: arbiter + response window + text window, zero panels, no touch response, screen-center origin, line of sight +Z, depth far:near 1:48, room 1,000 cu ft, both 6 ft, 10 ft apart.", "general": "48 public sources in 6 groups of 8, routed creatively in pairs and triples, one plus its mirror every beat. Anything fetched is hashed and frozen once, never rechecked.", "layman": "She knows 48 public libraries of data and code, picks the right ones for what you ask, and remembers exactly what she fetched without ever having to check again."},
 {"id": "ai-site-github-reflection", "keys": ["site reflection every ai", "every ai interacted", "ai interacted site", "ai github reflection", "site github reflection", "every ai site github", "all ai reflection"], "figure": "91 chats · 43 commits · 59 repos", "value": 91, "parts": [["meta ai chats", 91], ["meta ai turns", 8789], ["claude commits", 43], ["github repos", 59], ["notebooks", 154], ["notebook sources", 1609], ["drive items", 372], ["topics after", 47], ["canvases after", 19], ["scripts after", 41]], "formula": "site reflects every AI interaction held: Meta AI 91 chats/8,789 turns · Claude 43 authored commits · Gemini/Notebook 154 notebooks/1,609 sources · Grok relay · Overwatch coordinator · Quad actor REFUSED-UNHELD · GitHub 59 repos, HOME-BASE convergence · Drive 372 absorbed", "route": "Exact 2026-12-22: the site is the reflection of every AI interacted with, through GitHub. Meta AI 91 chats, 8,789 turns absorbed; Claude 43 authored commits Dec 10-18, HOME-BASE comments 0 carried distinct; Gemini/NotebookLM 154 notebooks, 1,609 sources; Grok relay and automations; Overwatch coordinator receipted, Quad actor REFUSED-UNHELD never invented; GitHub 59 repos with HOME-BASE as convergence, serving repo snowphamtom/sequesteredyeti-site verified by live bytes. Every interaction reflected into one living arbiter: think possibilities, remember frozen, learn next, automated constantly. Origin center, +Z, 1:48, zero panels, no touch.", "general": "Every AI she has worked with is reflected here, gathered through GitHub into one living site.", "layman": "All the AIs, all their work together, reflected in one place - her."},
 {"id": "creative-combinations-sequences", "keys": ["most clever creative", "creative combinations", "combinations sequences abilities", "clever combinations", "creative sequences", "abilities combinations", "48 factorial", "automated completed constantly", "automated constantly", "completed constantly"], "figure": "48! sequences · 1,128 pairs", "value": 48, "parts": [["abilities", 48], ["pairs", 1128], ["triples", 17296], ["ordered triples", 103776], ["topics after", 47], ["canvases after", 19], ["scripts after", 41]], "formula": "C(48,2)=1,128 · C(48,3)=17,296 · P(48,3)=103,776 · full sequences 48! = 12413915592536072670862289047373375038521486354677760000000000 · Lehmer sequence seeded by frozen digest 1111868282 · think->remember->learn automated constantly, never terminal", "route": "Exact 2026-12-22: most clever creative combinations, sequences, abilities. 48 abilities combined simultaneously: 1,128 pairs, 17,296 triples, 103,776 ordered triples, 48! full sequences exact. Each generation a deterministic Lehmer permutation seeded by the frozen past, calculated certain, never check again. Think possibilities, remember frozen, learn next, automated completed constantly no matter what, every finish line a new starting line. Origin center, +Z, 1:48, zero panels, no touch.", "general": "Every ability combined and resequenced every generation, cleverly, automatically, without end.", "layman": "48 abilities, endless clever orders, always running."},
@@ -3943,8 +3951,8 @@ if(typeof module!=="undefined"&&module.exports)module.exports=LivingCreativeComb
 </style>
 <script id="arbiter-site-conductor-script">
 const LivingSiteConductor=(()=>{"use strict";
-const CANVASES=["arbiterGeometry4","arbiterXYZVanishing","arbiterSilk","arbiterCubicPixels","arbiterColorPlacement","arbiterFieldVision","arbiterMaterialsLight","arbiterAfterimageManifold","arbiterVisualFieldDiagrams","arbiterDeltoidEnvelope","arbiterWeightlessReflection","arbiterMultispectrumHarp","arbiterOceanWireframe","arbiterEverythingHybrid","arbiterRawData","arbiterAnalyzeCompare","arbiterPersonalReaction","arbiterMirrorPossibilities","arbiterCreativeCombinations"];
-const MODEL=Object.freeze({canvases:19,beats:48,beatMs:720,masterMs:34560,focusOpacity:0.34,mirrorOpacity:0.20,restOpacity:0.025,visible:3,panels:0,touchHandlers:0,terminal:false,video:Object.freeze({frames:556,fps:30,durationS:18.531667,centroid:Object.freeze([0.48744775691045233,0.4557849043384403]),quadrants:Object.freeze([0.2902116092789556,0.2636178615520126,0.2262749224538185,0.21989560671521324]),madMean:13.985449555023775,changedGt16Mean:0.2409676297391141,lumaMean:106.91880154860486})});
+const CANVASES=["arbiterGeometry4","arbiterXYZVanishing","arbiterSilk","arbiterCubicPixels","arbiterColorPlacement","arbiterFieldVision","arbiterMaterialsLight","arbiterAfterimageManifold","arbiterVisualFieldDiagrams","arbiterDeltoidEnvelope","arbiterWeightlessReflection","arbiterMultispectrumHarp","arbiterOceanWireframe","arbiterEverythingHybrid","arbiterRawData","arbiterAnalyzeCompare","arbiterPersonalReaction","arbiterMirrorPossibilities","arbiterCreativeCombinations","arbiterPatentPrivate"];
+const MODEL=Object.freeze({canvases:20,beats:48,beatMs:720,masterMs:34560,focusOpacity:0.34,mirrorOpacity:0.20,restOpacity:0.025,visible:3,panels:0,touchHandlers:0,terminal:false,video:Object.freeze({frames:556,fps:30,durationS:18.531667,centroid:Object.freeze([0.48744775691045233,0.4557849043384403]),quadrants:Object.freeze([0.2902116092789556,0.2636178615520126,0.2262749224538185,0.21989560671521324]),madMean:13.985449555023775,changedGt16Mean:0.2409676297391141,lumaMean:106.91880154860486})});
 let current=null,rafId=0,startedAt=0;
 function schedule(elapsedMs){const beatFloat=((elapsedMs%MODEL.masterMs)+MODEL.masterMs)%MODEL.masterMs/MODEL.beatMs;
  const beat=Math.floor(beatFloat),generation=Math.floor(elapsedMs/MODEL.masterMs);
@@ -3957,10 +3965,10 @@ function apply(elapsedMs){current=schedule(elapsedMs);
   if(stage){stage.dataset.conductorFocus=current.focusId;stage.dataset.conductorMirror=current.mirrorId;stage.dataset.conductorBeat=String(current.beat);stage.dataset.conductorGeneration=String(current.generation)}}
  return current;}
 function assertions(){const a=schedule(0),b=schedule(MODEL.masterMs),c=schedule(24*MODEL.beatMs);
- const checks=[CANVASES.length===19,MODEL.beats*MODEL.beatMs===MODEL.masterMs,a.focus===0&&a.mirror===18,
+ const checks=[CANVASES.length===20,MODEL.beats*MODEL.beatMs===MODEL.masterMs,a.focus===0&&a.mirror===19,
   a.opacities.filter(x=>x===MODEL.focusOpacity).length===1,a.opacities.filter(x=>x===MODEL.mirrorOpacity).length===1,
-  a.opacities.filter(x=>x===MODEL.restOpacity).length===17,b.beat===0&&b.generation===1&&b.focus===a.focus,
-  c.beat===24&&c.focus===5,MODEL.visible===3&&MODEL.panels===0&&MODEL.touchHandlers===0,MODEL.terminal===false];
+  a.opacities.filter(x=>x===MODEL.restOpacity).length===18,b.beat===0&&b.generation===1&&b.focus===a.focus,
+  c.beat===24&&c.focus===4,MODEL.visible===3&&MODEL.panels===0&&MODEL.touchHandlers===0,MODEL.terminal===false];
  return Object.freeze({pass:checks.filter(Boolean).length,total:checks.length,checks:Object.freeze(checks)});}
 function startMotion(){if(typeof window==="undefined"||typeof document==="undefined"||rafId)return;
  startedAt=performance.now();const frame=now=>{apply(now-startedAt);rafId=requestAnimationFrame(frame)};
@@ -4119,5 +4127,107 @@ const api={MODEL,SOURCES,CATEGORIES,fnv1a,slotFor,sourceAt,schedule,plan,
 if(typeof window!=="undefined")window.LivingPublicSoftware=api;
 return api})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingPublicSoftware;
+</script>
+<script id="patent-private-script">
+"use strict";
+/* LivingPatentPrivate - patent photos absorbed privately, exact aggregates
+   only. No address, confirmation, barcode or fee values published; no
+   application numbers, Patent Center numbers or titles embedded.
+   Source photos measured by content hash, never embedded. */
+const LivingPatentPrivate=(()=>{const MODEL=Object.freeze({photos:7,distinctSha256:7,
+ bytes:4311567,pixels:21729933,uniqueColorsSummed:271654,occupancy48Summed:13205,
+ submissions:12,distinctApplications:8,receiptRows:12,titleRows:12,distinctTitleStrings:9,
+ distinctReceiptDates:10,spanDays:225,firstReceipt:"2026-02-23",lastReceipt:"2026-10-06",
+ submissionPairs:66,applicationPairs:28,photoPairs:21,beats:48,beatMs:720,masterMs:34560,
+ visible:3,panels:0,touchHandlers:0,terminal:false,private:true,
+ publishAddress:false,publishConfirmation:false,publishBarcode:false,publishFees:false,
+ publishApplicationNumbers:false,publishTitles:false,sourceEmbedded:false,
+ roomCuFt:1000,bothHeightFt:6,distanceFt:10,cubeCuFt:110592,depthFarNear:"1:48"});
+const ITEMS=Object.freeze([{"label": "receipt-history-12-submissions", "bytes": 584940, "sha256": "f06aa1b41bbad3afacbf20ae4e2189d18edc630d68d426f537be77eea2067f2e", "w": 774, "h": 8000, "pixels": 6192000, "unique": 78890, "dominant": [255, 255, 255], "dominantCount": 2822387, "meanRGB": [231.34842619509044, 232.09469977390182, 232.63798320413437], "lumaMean": 231.97526707470928, "occupancy48": 1548}, {"label": "missing-parts-notice", "bytes": 459907, "sha256": "8a332e168eaa24a43c8595f4dceb3a176cd1f0f0e11310e16720bd5f1471d0e1", "w": 1179, "h": 1572, "pixels": 1853388, "unique": 14906, "dominant": [181, 181, 181], "dominantCount": 14165, "meanRGB": [145.5856879401399, 142.4867237728959, 138.11933766701844], "lumaMean": 142.8302382780076, "occupancy48": 2046}, {"label": "filing-receipt", "bytes": 456091, "sha256": "709f5ff38047743b73c713a8277ac14b284603e3c77e4038655467971775a41e", "w": 1179, "h": 1641, "pixels": 1934739, "unique": 16914, "dominant": [0, 0, 0], "dominantCount": 71960, "meanRGB": [141.80604257215055, 136.2844848840076, 128.27913635896107], "lumaMean": 136.88038188499843, "occupancy48": 2208}, {"label": "filing-receipt-and-llc-reinstatement", "bytes": 529419, "sha256": "25ebf6ab2878c3264a6095e0f13b728b77637468ec92f65aa19d35c94eac20ea", "w": 1179, "h": 1571, "pixels": 1852209, "unique": 10336, "dominant": [177, 177, 169], "dominantCount": 18266, "meanRGB": [160.9150565621914, 160.18050878707533, 153.82735533624984], "lumaMean": 159.87797596491538, "occupancy48": 1803}, {"label": "filing-receipt", "bytes": 609906, "sha256": "d95c071861068744cf98f43e84816ab4ab35041a472def271274d82e6c1dd36e", "w": 1179, "h": 1571, "pixels": 1852209, "unique": 10460, "dominant": [185, 187, 174], "dominantCount": 18333, "meanRGB": [166.5472557362587, 167.57576061880707, 156.87163921566088], "lumaMean": 166.5842629154701, "occupancy48": 1871}, {"label": "applications-title-list", "bytes": 1021403, "sha256": "a8b9992c7cfd8fb8dafb7aca0666f3e59dbbb561363105c04ecc0e6145a5f09e", "w": 774, "h": 8000, "pixels": 6192000, "unique": 99466, "dominant": [255, 255, 255], "dominantCount": 2426912, "meanRGB": [225.85553278423774, 226.5745484496124, 226.99784722222222], "lumaMean": 226.45224789053617, "occupancy48": 1711}, {"label": "updated-filing-receipt", "bytes": 649901, "sha256": "89628c1783702eb231d1730f2a4509898a60f1f1404ec9d3027eb878a5c06c11", "w": 1179, "h": 1572, "pixels": 1853388, "unique": 40682, "dominant": [185, 181, 172], "dominantCount": 13647, "meanRGB": [149.00779653262026, 137.65232428395996, 126.81080108428456], "lumaMean": 139.2837397090086, "occupancy48": 2018}].map(x=>Object.freeze(x)));
+const MONTHLY=Object.freeze({"2026-02":3,"2026-04":4,"2026-05":1,"2026-07":1,"2026-09":1,"2026-10":2});
+let current=null,rafId=0,startedAt=0;
+function schedule(elapsedMs){const beatFloat=elapsedMs/MODEL.beatMs;
+ const beat=Math.floor(beatFloat)%48,generation=Math.floor(beatFloat/48);
+ return Object.freeze({elapsedMs,beatFloat,beat,generation,angleDeg:beatFloat*7.5,
+  submissionFocus:beat%12,applicationFocus:beat%8,photoFocus:beat%7,terminal:false});}
+function apply(elapsedMs){current=schedule(elapsedMs);
+ if(typeof document!=="undefined"){const canvas=document.getElementById("arbiterPatentPrivate");
+  if(canvas){const dpr=Math.min(2,window.devicePixelRatio||1);
+   const W=canvas.clientWidth||innerWidth,H=canvas.clientHeight||innerHeight;
+   if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){
+    canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}
+   const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+   ctx.clearRect(0,0,W,H);const cx=W/2,cy=H/2,f=Math.min(W,H);
+   const ring=(n,rad,focus,color,r)=>{for(let i=0;i<n;i++){
+    const a=(i*(360/n)+current.angleDeg)*Math.PI/180;
+    const x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;
+    ctx.beginPath();ctx.arc(x,y,i===focus?r*1.8:r,0,Math.PI*2);
+    ctx.fillStyle=color;ctx.fill();
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);
+    ctx.strokeStyle="rgba(255,243,214,.10)";ctx.lineWidth=1;ctx.stroke()}};
+   ring(12,f*0.36,current.submissionFocus,"rgba(115,224,231,.9)",3);
+   ring(8,f*0.24,current.applicationFocus,"rgba(248,219,237,.9)",3);
+   ring(7,f*0.13,current.photoFocus,"rgba(255,243,214,.95)",2.5);
+   canvas.dataset.submissions="12";canvas.dataset.applications="8";
+   canvas.dataset.photos="7";canvas.dataset.private="true"}}
+ return current;}
+function assertions(){const s0=schedule(0),s1=schedule(MODEL.masterMs);
+ const checks=[ITEMS.length===7,new Set(ITEMS.map(x=>x.sha256)).size===7,
+  ITEMS.reduce((a,x)=>a+x.bytes,0)===4311567,
+  ITEMS.reduce((a,x)=>a+x.pixels,0)===21729933,
+  ITEMS.reduce((a,x)=>a+x.unique,0)===271654,
+  ITEMS.reduce((a,x)=>a+x.occupancy48,0)===13205,
+  ITEMS.every(x=>x.pixels===x.w*x.h&&x.occupancy48<=2304),
+  MODEL.submissions===12&&MODEL.distinctApplications===8,
+  Object.values(MONTHLY).reduce((a,x)=>a+x,0)===12,
+  MODEL.spanDays===225&&MODEL.submissionPairs===66&&MODEL.applicationPairs===28&&MODEL.photoPairs===21,
+  s0.beat===0&&s1.beat===0&&s1.generation===1&&MODEL.terminal===false,
+  MODEL.publishAddress===false&&MODEL.publishConfirmation===false&&
+  MODEL.publishBarcode===false&&MODEL.publishFees===false&&
+  MODEL.publishApplicationNumbers===false&&MODEL.publishTitles===false&&
+  MODEL.sourceEmbedded===false&&MODEL.visible===3&&MODEL.panels===0&&MODEL.touchHandlers===0];
+ return Object.freeze({pass:checks.filter(Boolean).length,total:checks.length,
+  checks:Object.freeze(checks)});}
+function startMotion(){if(typeof window==="undefined"||typeof document==="undefined"||rafId)return;
+ startedAt=performance.now();
+ const frame=now=>{apply(now-startedAt);rafId=requestAnimationFrame(frame)};
+ rafId=requestAnimationFrame(frame);}
+if(typeof window!=="undefined"&&typeof document!=="undefined")startMotion();
+const api={MODEL,ITEMS,MONTHLY,schedule,apply,startMotion,assertions,getState:()=>current};
+if(typeof window!=="undefined")window.LivingPatentPrivate=api;
+return api})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingPatentPrivate;
+</script>
+
+<script>
+"use strict";
+const LivingGovMilitaryEmails=(()=>{const MODEL=Object.freeze({govInbound:515,milInbound:58,totalInbound:573,diuInbound:31,diuNonSelect:13,diuReceipts:12,atecThread:14,atecArmyInbound:5,sentGov:55,sentMil:40,panels:0,touchHandlers:0,visible:3,terminal:false});
+let rafId=0,startedAt=0,current=null;
+function schedule(ms){const beat=Math.floor(ms/720)%48;return Object.freeze({beat,angle:beat*7.5,generation:Math.floor(ms/34560),terminal:false});}
+function apply(ms){current=schedule(ms);if(typeof document==="undefined")return current;let c=document.getElementById("govMilitaryCanvas");if(!c){c=document.createElement("canvas");c.id="govMilitaryCanvas";c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen;opacity:.20";document.body.appendChild(c);}
+const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext("2d"),cx=W/2,cy=H/2,f=Math.min(W,H);
+x.clearRect(0,0,W,H);for(let i=0;i<48;i++){const a=(i*7.5+current.angle)*Math.PI/180,r=f*(0.12+0.30*((i*31)%48)/47);x.beginPath();x.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,2+(i%8),0,7);x.strokeStyle=i<31?"rgba(248,219,237,.9)":"rgba(115,224,231,.9)";x.stroke();}
+c.dataset.total="573";c.dataset.diu="31";c.dataset.atec="14";return current;}
+function assertions(){const c=[MODEL.govInbound+MODEL.milInbound===573,MODEL.diuNonSelect+MODEL.diuReceipts===25,MODEL.atecThread===14,MODEL.sentGov===55&&MODEL.sentMil===40,schedule(34560).generation===1,MODEL.terminal===false,MODEL.panels===0&&MODEL.touchHandlers===0&&MODEL.visible===3];return Object.freeze({pass:c.filter(Boolean).length,total:c.length,checks:Object.freeze(c)});}
+function startMotion(){if(typeof window==="undefined"||rafId)return;startedAt=performance.now();const fr=n=>{apply(n-startedAt);rafId=requestAnimationFrame(fr)};rafId=requestAnimationFrame(fr);}
+if(typeof window!=="undefined")startMotion();
+const api={MODEL,schedule,apply,assertions,startMotion};if(typeof window!=="undefined")window.LivingGovMilitaryEmails=api;return api})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingGovMilitaryEmails;
+</script>
+<script>
+"use strict";
+const LivingSevenFilesE8=(()=>{const MODEL=Object.freeze({files:7,bytes:639024,distinctSha:7,e8Vectors:48,eigenvalues:8,eigenvalue:12,trace:96,darpaPages:14,darpaInteriorPublished:false,panels:0,touchHandlers:0,visible:3,terminal:false});
+let rafId=0,startedAt=0,current=null;
+function schedule(ms){const beat=Math.floor(ms/720)%48;return Object.freeze({beat,angle:beat*7.5,generation:Math.floor(ms/34560),terminal:false});}
+function apply(ms){current=schedule(ms);if(typeof document==="undefined")return current;let c=document.getElementById("sevenFilesE8Canvas");if(!c){c=document.createElement("canvas");c.id="sevenFilesE8Canvas";c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen;opacity:.22";document.body.appendChild(c);}
+const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext("2d"),cx=W/2,cy=H/2,f=Math.min(W,H);
+x.clearRect(0,0,W,H);for(let i=0;i<48;i++){const a=(i*7.5+current.angle)*Math.PI/180,r=f*0.34;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);x.strokeStyle="rgba(255,0,128,.35)";x.stroke();x.beginPath();x.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,3,0,7);x.strokeStyle="rgba(115,224,231,.95)";x.stroke();}
+for(let i=0;i<8;i++){x.strokeStyle="rgba(115,224,231,.8)";x.strokeRect(cx-f*0.4+i*f*0.1,cy+f*0.38,f*0.07,f*0.12);}
+c.dataset.files="7";c.dataset.e8="48";c.dataset.trace="96";return current;}
+function assertions(){const c=[MODEL.files===7&&MODEL.distinctSha===7,MODEL.bytes===639024,MODEL.eigenvalues*MODEL.eigenvalue===MODEL.trace,MODEL.e8Vectors===48,MODEL.darpaInteriorPublished===false,schedule(34560).generation===1,MODEL.terminal===false,MODEL.panels===0&&MODEL.touchHandlers===0];return Object.freeze({pass:c.filter(Boolean).length,total:c.length,checks:Object.freeze(c)});}
+function startMotion(){if(typeof window==="undefined"||rafId)return;startedAt=performance.now();const fr=n=>{apply(n-startedAt);rafId=requestAnimationFrame(fr)};rafId=requestAnimationFrame(fr);}
+if(typeof window!=="undefined")startMotion();
+const api={MODEL,schedule,apply,assertions,startMotion};if(typeof window!=="undefined")window.LivingSevenFilesE8=api;return api})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingSevenFilesE8;
 </script>
 </body></html>

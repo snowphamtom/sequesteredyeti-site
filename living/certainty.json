@@ -13,8 +13,8 @@
   "color": "#fff3d6"
  },
  "source": {
-  "bytes": 437261,
-  "sha256": "cce07ce90633dac09cbd57a6607cdc04b7c3a03ed579c8480c7332967c8ed8da"
+  "bytes": 453788,
+  "sha256": "b1a8b764c744213ff1c3fabd3895746280cc82a6d6e446a3ef542d8e44afcf96"
  },
  "pointers": [
   {
@@ -3664,5 +3664,306 @@
   "panels": 0,
   "touchHandlers": 0,
   "terminal": false
+ },
+ "patentPhotosPrivate": {
+  "photos": 7,
+  "distinctSha256": 7,
+  "bytes": 4311567,
+  "pixels": 21729933,
+  "uniqueColorsSummed": 271654,
+  "occupancy48Summed": 13205,
+  "submissions": 12,
+  "distinctApplications": 8,
+  "receiptRows": 12,
+  "titleRows": 12,
+  "distinctTitleStrings": 9,
+  "distinctReceiptDates": 10,
+  "spanDays": 225,
+  "firstReceipt": "2026-02-23",
+  "lastReceipt": "2026-10-06",
+  "items": [
+   {
+    "bytes": 584940,
+    "sha256": "f06aa1b41bbad3afacbf20ae4e2189d18edc630d68d426f537be77eea2067f2e",
+    "w": 774,
+    "h": 8000,
+    "pixels": 6192000,
+    "unique": 78890,
+    "dominant": [
+     255,
+     255,
+     255
+    ],
+    "dominantCount": 2822387,
+    "meanRGB": [
+     231.34842619509044,
+     232.09469977390182,
+     232.63798320413437
+    ],
+    "lumaMean": 231.97526707470928,
+    "brightest": [
+     255,
+     255,
+     255
+    ],
+    "darkest": [
+     0,
+     0,
+     0
+    ],
+    "occupancy48": 1548,
+    "label": "receipt-history-12-submissions"
+   },
+   {
+    "bytes": 459907,
+    "sha256": "8a332e168eaa24a43c8595f4dceb3a176cd1f0f0e11310e16720bd5f1471d0e1",
+    "w": 1179,
+    "h": 1572,
+    "pixels": 1853388,
+    "unique": 14906,
+    "dominant": [
+     181,
+     181,
+     181
+    ],
+    "dominantCount": 14165,
+    "meanRGB": [
+     145.5856879401399,
+     142.4867237728959,
+     138.11933766701844
+    ],
+    "lumaMean": 142.8302382780076,
+    "brightest": [
+     211,
+     207,
+     206
+    ],
+    "darkest": [
+     0,
+     0,
+     0
+    ],
+    "occupancy48": 2046,
+    "label": "missing-parts-notice"
+   },
+   {
+    "bytes": 456091,
+    "sha256": "709f5ff38047743b73c713a8277ac14b284603e3c77e4038655467971775a41e",
+    "w": 1179,
+    "h": 1641,
+    "pixels": 1934739,
+    "unique": 16914,
+    "dominant": [
+     0,
+     0,
+     0
+    ],
+    "dominantCount": 71960,
+    "meanRGB": [
+     141.80604257215055,
+     136.2844848840076,
+     128.27913635896107
+    ],
+    "lumaMean": 136.88038188499843,
+    "brightest": [
+     255,
+     255,
+     255
+    ],
+    "darkest": [
+     0,
+     0,
+     0
+    ],
+    "occupancy48": 2208,
+    "label": "filing-receipt"
+   },
+   {
+    "bytes": 529419,
+    "sha256": "25ebf6ab2878c3264a6095e0f13b728b77637468ec92f65aa19d35c94eac20ea",
+    "w": 1179,
+    "h": 1571,
+    "pixels": 1852209,
+    "unique": 10336,
+    "dominant": [
+     177,
+     177,
+     169
+    ],
+    "dominantCount": 18266,
+    "meanRGB": [
+     160.9150565621914,
+     160.18050878707533,
+     153.82735533624984
+    ],
+    "lumaMean": 159.87797596491538,
+    "brightest": [
+     228,
+     230,
+     227
+    ],
+    "darkest": [
+     0,
+     0,
+     0
+    ],
+    "occupancy48": 1803,
+    "label": "filing-receipt-and-llc-reinstatement"
+   },
+   {
+    "bytes": 609906,
+    "sha256": "d95c071861068744cf98f43e84816ab4ab35041a472def271274d82e6c1dd36e",
+    "w": 1179,
+    "h": 1571,
+    "pixels": 1852209,
+    "unique": 10460,
+    "dominant": [
+     185,
+     187,
+     174
+    ],
+    "dominantCount": 18333,
+    "meanRGB": [
+     166.5472557362587,
+     167.57576061880707,
+     156.87163921566088
+    ],
+    "lumaMean": 166.5842629154701,
+    "brightest": [
+     229,
+     231,
+     218
+    ],
+    "darkest": [
+     0,
+     0,
+     0
+    ],
+    "occupancy48": 1871,
+    "label": "filing-receipt"
+   },
+   {
+    "bytes": 1021403,
+    "sha256": "a8b9992c7cfd8fb8dafb7aca0666f3e59dbbb561363105c04ecc0e6145a5f09e",
+    "w": 774,
+    "h": 8000,
+    "pixels": 6192000,
+    "unique": 99466,
+    "dominant": [
+     255,
+     255,
+     255
+    ],
+    "dominantCount": 2426912,
+    "meanRGB": [
+     225.85553278423774,
+     226.5745484496124,
+     226.99784722222222
+    ],
+    "lumaMean": 226.45224789053617,
+    "brightest": [
+     255,
+     255,
+     255
+    ],
+    "darkest": [
+     0,
+     0,
+     0
+    ],
+    "occupancy48": 1711,
+    "label": "applications-title-list"
+   },
+   {
+    "bytes": 649901,
+    "sha256": "89628c1783702eb231d1730f2a4509898a60f1f1404ec9d3027eb878a5c06c11",
+    "w": 1179,
+    "h": 1572,
+    "pixels": 1853388,
+    "unique": 40682,
+    "dominant": [
+     185,
+     181,
+     172
+    ],
+    "dominantCount": 13647,
+    "meanRGB": [
+     149.00779653262026,
+     137.65232428395996,
+     126.81080108428456
+    ],
+    "lumaMean": 139.2837397090086,
+    "brightest": [
+     255,
+     255,
+     255
+    ],
+    "darkest": [
+     0,
+     0,
+     0
+    ],
+    "occupancy48": 2018,
+    "label": "updated-filing-receipt"
+   }
+  ],
+  "monthly": {
+   "2026-02": 3,
+   "2026-04": 4,
+   "2026-05": 1,
+   "2026-07": 1,
+   "2026-09": 1,
+   "2026-10": 2
+  },
+  "privacy": {
+   "publishAddress": false,
+   "publishConfirmation": false,
+   "publishBarcode": false,
+   "publishFees": false,
+   "publishApplicationNumbers": false,
+   "publishPatentCenterNumbers": false,
+   "publishTitles": false,
+   "sourceEmbedded": false
+  },
+  "canvasesAfter": 20,
+  "scriptsAfter": 44
+ },
+ "govMilitaryEmails": {
+  "govInbound": 515,
+  "milInbound": 58,
+  "totalInbound": 573,
+  "yetiGov": 501,
+  "businessGov": 14,
+  "yetiMil": 53,
+  "businessMil": 5,
+  "diuInbound": 31,
+  "diuNonSelect": 13,
+  "diuReceipts": 12,
+  "atecThread": 14,
+  "atecArmyInbound": 5,
+  "sentToGov": 55,
+  "sentToMil": 40,
+  "bodiesPublished": false,
+  "recorded": "2026-12-22"
+ },
+ "sevenFilesPerspectiveE8": {
+  "files": 7,
+  "bytes": 639024,
+  "distinctSha256": 7,
+  "e8Vectors": 48,
+  "eigenvalues": [
+   12,
+   12,
+   12,
+   12,
+   12,
+   12,
+   12,
+   12
+  ],
+  "trace": 96,
+  "darpaPages": 14,
+  "darpaInteriorPublished": false,
+  "recorded": "2026-12-22"
  }
 }
