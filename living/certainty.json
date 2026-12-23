@@ -13,8 +13,8 @@
   "color": "#fff3d6"
  },
  "source": {
-  "bytes": 640224,
-  "sha256": "f977229d656e74461b2e6fd3d549ebd05db71b262e4bab1f49c051edf259505e"
+  "bytes": 644282,
+  "sha256": "c449b3a6ea129b7192541916a3d619525a9c0f3c3b131e3c1765b7b2d5943bc1"
  },
  "pointers": [
   {
@@ -6398,6 +6398,225 @@
   "plateLabelSupersededByStackSum": true,
   "topics": 67,
   "registers": 93,
+  "terminal": false
+ },
+ "snowFlowerLifeSkinCube": {
+  "directive": "Taylor 2026-12-23 00:18 CT flower-of-life skin cube uploaded; absorb exact integrate Snow singular core",
+  "upload": {
+   "file": "7AD56A3A-49D3-4D4B-B806-C035D87548CE-photo-E4170603-7AA5-4BE3-9D8E-531A361A4565.jpg",
+   "bytes": 305662,
+   "sha256": "02aa2283bc02f11e5db6976a47d82df13f6754574b69d83355bbbae6935735f5",
+   "width": 1027,
+   "height": 1081,
+   "pixels": 1110187,
+   "uniqueColors": 78037,
+   "meanRgb": [
+    191.2568981622015,
+    184.3007943706781,
+    180.32857617680625
+   ],
+   "lumaMean": 185.49286788315837,
+   "entropyBits": 10.755710084274103,
+   "nonWhiteMinLt240": 744601,
+   "bbox": [
+    49,
+    46,
+    1002,
+    1042
+   ],
+   "bboxSize": [
+    954,
+    997
+   ],
+   "centroidNonWhite": [
+    528.1063052561036,
+    541.5834937100541
+   ],
+   "occupancy48Any": 1653,
+   "occupancy48Majority": 1592,
+   "blackLt40": 63446,
+   "visibleFaces": 3,
+   "embedded": false
+  },
+  "geometry": {
+   "lattice": "triangular",
+   "basis": [
+    [
+     1,
+     0
+    ],
+    [
+     0.5,
+     0.8660254037844386
+    ]
+   ],
+   "centerSpacingRadius": 1,
+   "circleRadius": 1,
+   "neighborsPerCenter": 6,
+   "neighborAnglesDeg": [
+    0,
+    60,
+    120,
+    180,
+    240,
+    300
+   ],
+   "neighborSlotStep48": 8,
+   "seedCircles": 7,
+   "seedCentersAxial": [
+    [
+     -1,
+     0
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     -1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "flowerCirclesPerFace": 19,
+   "flowerCentersAxial": [
+    [
+     -2,
+     0
+    ],
+    [
+     -2,
+     1
+    ],
+    [
+     -2,
+     2
+    ],
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     0
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     -1,
+     2
+    ],
+    [
+     0,
+     -2
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     -2
+    ],
+    [
+     1,
+     -1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     -2
+    ],
+    [
+     2,
+     -1
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "outerCenterRadius": 2,
+   "boundingRadius": 3,
+   "boundingDiameter": 6,
+   "vesica": {
+    "centerDistance": 1,
+    "width": 1,
+    "height": 1.7320508075688772,
+    "areaCoefficient": 1.2283696986087567,
+    "areaLaw": "(2pi/3-sqrt(3)/2)r^2"
+   },
+   "visibleFaces": 3,
+   "cubeFaces": 6,
+   "visibleCircleInstances": 57,
+   "allFaceCircleInstances": 114,
+   "isometricFaceAxesDeg": 120
+  },
+  "skinStackMm": 0.8,
+  "layers": 5,
+  "scales": 3000,
+  "genomeBp": 42000,
+  "anatomy": {
+   "bones": 312,
+   "vertebrae": 71,
+   "muscles": 108,
+   "limbs": 4,
+   "digits": 20,
+   "gills": 6,
+   "gillFilaments": 252,
+   "ridgeSegments": 140,
+   "palmNodesTotal": 72,
+   "wings": 0,
+   "lengthCm": 22.0,
+   "massG": 42.0
+  },
+  "cube": {
+   "everyPixelCube": true,
+   "faces": 6,
+   "verts": 36,
+   "voxels": 19377,
+   "visibleFaces": 3,
+   "matrixCells": 110592,
+   "occupiedInchCells": 33
+  },
+  "topics": 68,
+  "registers": 94,
   "terminal": false
  }
 }

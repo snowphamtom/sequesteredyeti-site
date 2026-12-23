@@ -226,5 +226,21 @@
   "topics": 67,
   "registers": 93,
   "terminal": false
+ },
+ "snowFlowerLifeSkinCube": {
+  "seedCircles": 7,
+  "flowerCirclesPerFace": 19,
+  "visibleCircleInstances": 57,
+  "allFaceCircleInstances": 114,
+  "neighborsPerCenter": 6,
+  "neighborSlotStep48": 8,
+  "stackMm": 0.8,
+  "visibleFaces": 3,
+  "cubeFaces": 6,
+  "uploadPixels": 1110187,
+  "embedded": false,
+  "topics": 68,
+  "registers": 94,
+  "terminal": false
  }
 }
