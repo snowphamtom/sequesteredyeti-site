@@ -682,4 +682,111 @@ return {SLOTS,LIT,VACANT,STEP,DECADES,SWARM,LYNCHPIN,vesper,slotAngle,assertions
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=VisualZenith;
 </script>
+
+<!-- AUDIENCE-GATE-START -->
+<style id="audience-style">
+#audience-gate{position:fixed;inset:0;z-index:9999;background:radial-gradient(80vmax 60vmax at 62% 30%,rgba(255,243,214,.22),transparent 60%),#000;color:#f3e9c8;display:flex;align-items:center;justify-content:center;padding:20px}
+#audience-gate[hidden]{display:none}
+.aud-card{max-width:860px;width:100%;text-align:center}
+.aud-card h2{font-size:clamp(34px,7vw,72px);line-height:.95;margin:.1em 0}
+.aud-card p{font-size:clamp(17px,2.6vw,23px);color:#b8b09a}
+.aud-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:26px}
+.aud-choice{min-height:150px;border:1px solid #c9a227;border-radius:22px;background:rgba(10,10,8,.86);color:#f3e9c8;padding:20px;text-align:left;cursor:pointer;font:inherit}
+.aud-choice strong{display:block;font-size:26px;margin-bottom:8px}.aud-choice span{color:#b8b09a;line-height:1.45}
+.aud-choice:hover,.aud-choice:focus{outline:2px solid #7fb2ff;transform:translateY(-2px)}
+#audience-switch{position:fixed;right:12px;bottom:12px;z-index:9998;display:flex;gap:6px;background:rgba(0,0,0,.82);border:1px solid #2a2618;border-radius:999px;padding:6px;backdrop-filter:blur(10px)}
+#audience-switch button{border:0;border-radius:999px;padding:10px 13px;background:transparent;color:#b8b09a;font:700 13px system-ui;cursor:pointer;min-height:44px}
+#audience-switch button[aria-pressed="true"]{background:#f3e9c8;color:#000}
+#audience-stage{border:1px solid #c9a227;border-radius:26px;padding:clamp(20px,4vw,42px);margin:22px 0;background:radial-gradient(60vmax 40vmax at 62% 30%,rgba(255,243,214,.18),transparent 62%),rgba(10,10,8,.9);overflow:hidden}
+#audience-stage h2{font-size:clamp(34px,7vw,76px);line-height:.95;margin:.1em 0}
+#audience-stage p{font-size:clamp(18px,3vw,27px);line-height:1.45;max-width:46em}
+.aud-play{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.aud-play button,.aud-play a{min-height:52px;border-radius:999px;border:1px solid #c9a227;background:#f3e9c8;color:#000;padding:13px 20px;font:800 16px system-ui;text-decoration:none;cursor:pointer}
+.aud-play button.secondary{background:transparent;color:#f3e9c8}
+#aud-scene{font-size:clamp(20px,3.4vw,32px);line-height:1.35;margin-top:22px;color:#fff3d6;min-height:2.7em}
+.aud-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}
+.aud-step{border:1px solid #2a2618;border-radius:18px;padding:16px;background:rgba(0,0,0,.45);font-size:18px;line-height:1.45}
+.aud-step b{display:block;color:#7fb2ff;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+body[data-audience="general"]{font-size:19px}body[data-audience="layman"]{font-size:20px;line-height:1.65}
+body[data-audience="general"] main,body[data-audience="layman"] main{max-width:920px}
+body[data-audience="general"] h1,body[data-audience="layman"] h1{font-size:clamp(44px,9vw,92px)}
+body[data-audience="general"] pre,body[data-audience="general"] code,body[data-audience="general"] table,
+body[data-audience="layman"] pre,body[data-audience="layman"] code,body[data-audience="layman"] table,
+body[data-audience="general"] .how,body[data-audience="layman"] .how,
+body[data-audience="general"] [data-how],body[data-audience="layman"] [data-how]{display:none!important}
+body[data-audience="engineer"] #audience-stage{display:none}
+body[data-audience="general"] section,body[data-audience="layman"] section{border-radius:24px}
+@media(max-width:560px){#audience-switch{left:8px;right:8px;justify-content:center}#audience-switch button{padding:10px 9px}}
+</style>
+<div id="audience-gate" role="dialog" aria-modal="true" aria-labelledby="aud-title" hidden>
+ <div class="aud-card"><div style="letter-spacing:.2em;color:#c9a227;font-weight:800">BEFORE YOU ENTER</div>
+ <h2 id="aud-title">How do you want to experience this?</h2>
+ <p>Same living site. Same certain figures. The presentation changes to fit what you can fathom — spectacle first, or the full machinery.</p>
+ <div class="aud-choices">
+  <button class="aud-choice" data-aud-choice="engineer"><strong>Engineer</strong><span>Full exact figures, formulas, assertions, code, and proof. Show me how.</span></button>
+  <button class="aud-choice" data-aud-choice="general"><strong>General population</strong><span>Impress me. Make it useful and entertaining. I don't care how it works.</span></button>
+  <button class="aud-choice" data-aud-choice="layman"><strong>Explain it simply</strong><span>Layman's terms, step by step, with analogies anyone can follow.</span></button>
+ </div></div>
+</div>
+<nav id="audience-switch" aria-label="Audience mode">
+ <button data-aud-choice="engineer" aria-pressed="false">Engineer</button>
+ <button data-aud-choice="general" aria-pressed="false">General</button>
+ <button data-aud-choice="layman" aria-pressed="false">Simply</button>
+</nav>
+<script id="audience-script">
+var AudienceGate=(function(){
+"use strict";
+var MODES=["engineer","general","layman"],KEY="yeti-audience";
+var FIGURES={slots:48,lit:22,vacant:26,pairs:1128,doors:7140,sidon:69184,elements:118,swarm:168,arbiters:21,anchorMHz:1.2};
+var WORLDS=["a ring of 48 doors opening in sequence","a city folded inside a larger city","a forest lit by one shared light","a dragon circling a star-garden","168 lights deciding together","a brain learning from every touch"];
+function valid(m){return MODES.indexOf(m)>=0}
+function scene(mode,step){
+ step=Math.abs(step|0);
+ if(mode==="layman")return "Step by step: imagine "+WORLDS[step%WORLDS.length]+". It changes every few seconds, learns what you touch, and keeps the same true numbers underneath.";
+ if(mode==="general")return "Now showing: "+WORLDS[step%WORLDS.length]+". Touch it, play with it, come back — it will have developed while you were gone.";
+ return "Engineer mode: exact figures, formulas, assertions, and proof are visible.";
+}
+function assertions(){return [
+ ["three modes exact",MODES.length===3&&valid("engineer")&&valid("general")&&valid("layman")],
+ ["figures undistorted",FIGURES.slots===48&&FIGURES.lit+FIGURES.vacant===48&&FIGURES.pairs===48*47/2&&FIGURES.doors===36*149+12*148&&FIGURES.swarm===21+49*3],
+ ["general spectacle first",scene("general",0).indexOf("Now showing")===0],
+ ["layman step by step",scene("layman",0).indexOf("Step by step")===0],
+ ["engineer how visible",scene("engineer",0).indexOf("formulas")>0]
+]}
+function stageHTML(mode){
+ if(mode==="layman")return '<div style="letter-spacing:.2em;color:#c9a227;font-weight:800">SIMPLY PUT</div><h2>A living light that learns.</h2><p>Think of a round room with 48 doors. Some are lit, some are waiting. The site watches what happens, remembers it, and adjusts its light — like a brain practicing.</p><div class="aud-steps"><div class="aud-step"><b>1 · Look</b>Watch the ring and the light move on their own.</div><div class="aud-step"><b>2 · Touch</b>Tap anywhere on the ring. It notices and remembers.</div><div class="aud-step"><b>3 · Watch it learn</b>It explores places it has not tried and gets better organized.</div><div class="aud-step"><b>4 · Come back</b>It keeps developing. Every visit is a later chapter.</div></div><div id="aud-scene" aria-live="polite"></div><div class="aud-play"><button id="aud-next">Show me another world</button><button class="secondary" id="aud-how">I want the engineer version</button></div>';
+ return '<div style="letter-spacing:.2em;color:#c9a227;font-weight:800">LIVE · ALWAYS DEVELOPING</div><h2>It never sits still.</h2><p>A living spectacle: a 48-door ring, one shared light, 168 swarm lights, and a brain that explores, remembers, imagines, and improves — constantly, for anyone watching.</p><div id="aud-scene" aria-live="polite"></div><div class="aud-play"><button id="aud-next">Next world</button><button class="secondary" id="aud-surprise">Surprise me</button></div>';
+}
+function apply(mode,save){
+ if(!valid(mode))mode="general";
+ document.body.dataset.audience=mode;
+ document.querySelectorAll("[data-aud-choice]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.audChoice===mode))});
+ var gate=document.getElementById("audience-gate"); if(gate)gate.hidden=true;
+ var old=document.getElementById("audience-stage"); if(old)old.remove();
+ if(mode!=="engineer"){
+  var s=document.createElement("section");s.id="audience-stage";s.innerHTML=stageHTML(mode);
+  var main=document.querySelector("main"); if(main)main.insertBefore(s,main.children[1]||null);
+  var step=0,sceneEl=document.getElementById("aud-scene");
+  function show(){if(sceneEl)sceneEl.textContent=scene(mode,step)}
+  show();
+  var next=document.getElementById("aud-next"); if(next)next.onclick=function(){step++;show()};
+  var surprise=document.getElementById("aud-surprise"); if(surprise)surprise.onclick=function(){step+=7;show();window.scrollTo({top:0,behavior:"smooth"})};
+  var how=document.getElementById("aud-how"); if(how)how.onclick=function(){apply("engineer",true)};
+  clearInterval(window.__audTimer);window.__audTimer=setInterval(function(){step++;show()},7200);
+ }else clearInterval(window.__audTimer);
+ if(save){try{localStorage.setItem(KEY,mode)}catch(e){}}
+ return mode;
+}
+function init(){
+ var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+ document.querySelectorAll("[data-aud-choice]").forEach(function(b){b.addEventListener("click",function(){apply(b.dataset.audChoice,true)})});
+ if(valid(saved))apply(saved,false);
+ else{document.body.dataset.audience="general";var g=document.getElementById("audience-gate");if(g)g.hidden=false}
+}
+if(typeof document!=="undefined"){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()}
+return {MODES:MODES,FIGURES:FIGURES,valid:valid,scene:scene,assertions:assertions,apply:apply};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=AudienceGate;
+</script>
+<!-- AUDIENCE-GATE-END -->
 </body></html>

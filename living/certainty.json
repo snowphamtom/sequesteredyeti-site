@@ -14,8 +14,8 @@
   },
   "source": {
     "path": "living/index.html",
-    "bytes": 82619,
-    "sha256": "e87409e9dbfc4c7f144ebf5e85419e4e8e04b8073c85a3dedf59c38cabca6b9d"
+    "bytes": 92579,
+    "sha256": "229b65d2c8b2dce899134687c65b58f878c85d958d94233e726e73039bf8ee4f"
   },
   "pointers": [
     {
@@ -148,5 +148,14 @@
     },
     "lightSource": "living/fold/light.json",
     "performance": "DPR capped 1.5, rAF paused offscreen/hidden, reduced-motion still plate, fps measured on page"
+  },
+  "audienceGate": {
+    "modes": [
+      "engineer",
+      "general",
+      "layman"
+    ],
+    "persisted": "localStorage yeti-audience",
+    "generalLayman": "spectacle/play/usefulness first; how/formulas/assertions hidden behind engineer"
   }
 }
