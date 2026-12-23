@@ -13,8 +13,8 @@
   "color": "#fff3d6"
  },
  "source": {
-  "bytes": 453788,
-  "sha256": "b1a8b764c744213ff1c3fabd3895746280cc82a6d6e446a3ef542d8e44afcf96"
+  "bytes": 467300,
+  "sha256": "4d734a4f789d73a142190655be320fdeb82887e0e6ddd66ffc48eaeaeb78049f"
  },
  "pointers": [
   {
@@ -3965,5 +3965,40 @@
   "darpaPages": 14,
   "darpaInteriorPublished": false,
   "recorded": "2026-12-22"
+ },
+ "polarHybridRectify": {
+  "slots": 48,
+  "slotDeg": 7.5,
+  "transforms": 4,
+  "simultaneousViews": 192,
+  "distinctSlots": 48,
+  "antipodePairs": 24,
+  "mirrorPairs": 23,
+  "mirrorFixed": 2,
+  "xyzCells": 110592,
+  "xyzAntipodePairs": 55296,
+  "xyzFixedCells": 0,
+  "swarm": 168,
+  "arbiters": 21,
+  "seatsPerAntipodePair": 7,
+  "inventoryEntries": 26,
+  "refused": 551,
+  "refuted": 94,
+  "boundaryRecords": 645,
+  "frozenSeal": 3610817023,
+  "addedWeight": 0,
+  "rechecked": false,
+  "fabricates": false,
+  "rectifyRules": 29,
+  "rectifyExact": 29,
+  "rectifyCorrected": 0,
+  "topicsAfter": 52,
+  "scriptsAfter": 47,
+  "registersAfter": 76,
+  "conductedCanvases": 21,
+  "totalCanvases": 23,
+  "certaintyLeaves": 2095,
+  "formula": "antipode i+24 mod48 dot -1 midpoint origin leftover 2p; 48x4=192 views; XYZ 47-x,47-y,47-z 55296 pairs; swarm pair 7 seats 24x7=168; rectify 29 closures recomputed, recomputation wins",
+  "route": "polar opposite of impossibility = frame rotated 180, complement re-asked, measured leftover only, refused never fabricated; frozen seal referenced weightless"
  }
 }
