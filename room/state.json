@@ -1,35 +1,12 @@
 {
- "at": "2026-12-23T19:21Z",
+ "at": "2026-12-23T19:31Z",
  "opened": 122,
- "heavy": [],
- "mend": [
-  {
-   "at": "/altyerr/",
-   "down": true,
-   "wrong": [
-    "script: Unexpected token 'export'",
-    "page.goto: Timeout 30000ms exceeded."
-   ]
-  },
-  {
-   "at": "/horizon/",
-   "down": true,
-   "wrong": [
-    "page.goto: Timeout 30000ms exceeded."
-   ]
-  },
-  {
-   "at": "/racing/",
-   "down": true,
-   "wrong": [
-    "page.goto: Timeout 30000ms exceeded."
-   ]
-  },
-  {
-   "at": "/vault/",
-   "wide": 1981
-  }
+ "heavy": [
+  "/altyerr/",
+  "/altyerr/chioni/",
+  "/horizon/"
  ],
+ "mend": [],
  "doors": [
   {
    "at": "/4d-brain/",
@@ -44,6 +21,11 @@
   {
    "at": "/alphabet-garden/",
    "title": "Alphabet Garden",
+   "about": ""
+  },
+  {
+   "at": "/altyerr/",
+   "title": "Sequestered Altyerr",
    "about": ""
   },
   {
@@ -159,7 +141,7 @@
   {
    "at": "/data/kimberling/",
    "title": "Kimberling Shuffle — Injectivity & the Located Values",
-   "about": "Taylor Heller / Monsters Ink LLC. Kimberling's Problem 2 asks whether every positive integer appears in sequence A007063."
+   "about": "Taylor Heller / Monsters Ink LLC. Kimberling&#x27;s Problem 2 asks whether every positive integer appears in sequence A007063."
   },
   {
    "at": "/data/spectral/",
@@ -209,7 +191,7 @@
   {
    "at": "/forge/",
    "title": "THE FORGE — held work",
-   "about": "Held work, kept on Taylor's own ground. Placed here 2026-10-23 at his order: “Use my site instead. Copy everything to there that you need.” The site is…"
+   "about": "Held work, kept on Taylor&#x27;s own ground. Placed here 2026-10-23 at his order: “Use my site instead. Copy everything to there that you need.” The site is…"
   },
   {
    "at": "/games/",
@@ -354,6 +336,11 @@
   {
    "at": "/pure-arc/",
    "title": "Pure Arc Window",
+   "about": ""
+  },
+  {
+   "at": "/racing/",
+   "title": "Mamma Mia",
    "about": ""
   },
   {
