@@ -13,8 +13,8 @@
   "color": "#fff3d6"
  },
  "source": {
-  "bytes": 619231,
-  "sha256": "ad2f05eb2cf58e72e73eab3400bdeedd61769029eab734916bf4b72102528c96"
+  "bytes": 636664,
+  "sha256": "a2271b535e6156b58ceeb87f232b4543d8c6744452a4045484902014d20aad8e"
  },
  "pointers": [
   {
@@ -6219,6 +6219,85 @@
   "preview": "snow_volume_movements_preview.png",
   "topics": 65,
   "registers": 91,
+  "terminal": false
+ },
+ "snowSingularCoreCube": {
+  "directive": "Taylor 2026-12-22 23:49 CT rectify discrepancies lock singular core anatomy entirely fully; every pixel a cube; cube grid uploaded absorb",
+  "anatomy": {
+   "bones": 312,
+   "vertebrae": 71,
+   "cervical": 9,
+   "trunk": 18,
+   "sacral": 2,
+   "caudal": 42,
+   "muscles": 108,
+   "limbs": 4,
+   "digits": 20,
+   "clawCores": 20,
+   "gills": 6,
+   "filamentsPerGill": 42,
+   "gillFilaments": 252,
+   "scales": 3000,
+   "ridgeSegments": 140,
+   "palmNodesPerPalm": 18,
+   "palmNodesTotal": 72,
+   "wings": 0,
+   "lengthCm": 22.0,
+   "massG": 42.0,
+   "eyeMm": 4.2,
+   "skinStackMm": 0.8
+  },
+  "removed": {
+   "crimsonSegments": 48,
+   "feet8": 0,
+   "talons24": 0,
+   "antlers": 0,
+   "mane": 0,
+   "fangs": 0,
+   "beard": 0,
+   "earFins": 0,
+   "sideFins": 0,
+   "dorsalSpines": 0,
+   "sphereGeometry": 0
+  },
+  "cube": {
+   "everyPixelCube": true,
+   "faces": 6,
+   "verts": 36,
+   "edgeCells": 1,
+   "voxels": 19377,
+   "checksum": 798280761,
+   "gridSide": 7,
+   "anglePairs": 49,
+   "yawPitchDeg": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90
+   ],
+   "ellipseLaw": "minor/major=|normal.z|",
+   "occupiedInchCells": 33,
+   "matrixCells": 110592
+  },
+  "discrepanciesRectified": [
+   "crimson parameters recolored white -> removed, Snow anatomy only",
+   "smooth sphere volume -> instanced cube per pixel, edge 2.05 overlap -> 1.0 exact",
+   "48 segments -> 71 vertebrae; 24 bones label -> 312 bones, 24 skin bones renamed",
+   "8 feet/24 talons -> 4 limbs/20 digits/20 claw cores",
+   "antlers/mane/fangs/beard/ear fins/side fins/dorsal spines -> 6 gills x42 filaments, 140 flat ridge",
+   "palm nodes 18 ambiguous -> 18 per palm, 72 total, per-node force 0.42/72 N",
+   "stratigraphy 0.70 label -> stack sum 0.12+0.08+0.05+0.45+0.10=0.80 mm locked",
+   "inherited 18,489 voxels -> 19,377 recomputed; transforms 200,900,736; occupied 194 -> 33 at true scale",
+   "field circle points -> square cube faces; 2D arcs -> cube faces",
+   "certainty source stale -> bytes/hash of staged index exact",
+   "held-air 17.0 vs 12.6 W retained WIP/POS, never flight, zero wings"
+  ],
+  "preview": "snow_singular_core_cube_preview.png",
+  "topics": 66,
+  "registers": 92,
   "terminal": false
  }
 }

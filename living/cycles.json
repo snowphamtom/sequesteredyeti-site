@@ -196,5 +196,21 @@
   "topics": 65,
   "registers": 91,
   "terminal": false
+ },
+ "snowSingularCoreCube": {
+  "everyPixelCube": true,
+  "cubeVoxels": 19377,
+  "cubeFaces": 6,
+  "cubeVerts": 36,
+  "bones": 312,
+  "vertebrae": 71,
+  "limbs": 4,
+  "digits": 20,
+  "gillFilaments": 252,
+  "palmNodesTotal": 72,
+  "anglePairs": 49,
+  "topics": 66,
+  "registers": 92,
+  "terminal": false
  }
 }
