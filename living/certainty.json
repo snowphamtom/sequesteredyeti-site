@@ -14,8 +14,8 @@
  },
  "source": {
   "path": "living/index.html",
-  "bytes": 134134,
-  "sha256": "b2126ab87257dde708cc1c0602005f1516f964f7714400e02b84415addae1c64",
+  "bytes": 140726,
+  "sha256": "eeee10ee5085a35d57e8012fe6811f5761b40015a0d3558fe53cf315bba38fc6",
   "rootCopy": "index.html byte-identical to living/index.html"
  },
  "pointers": [
@@ -841,5 +841,32 @@
  "geometry10Source": {
   "bytes": 134134,
   "sha256": "b2126ab87257dde708cc1c0602005f1516f964f7714400e02b84415addae1c64"
+ },
+ "arbiterOrigin": {
+  "origin": "center of screen",
+  "originNorm": [
+   0.5,
+   0.5
+  ],
+  "originPx": "(W/2,H/2)",
+  "lineOfSight": [
+   0,
+   0,
+   1
+  ],
+  "axes": "XYZ right-handed X right Y up Z toward viewer",
+  "sizeRatio": "1:48 far:near",
+  "scale": "scale(z)=(48-z)/48, z=0..47, scale(0)=1, scale(47)=1/48",
+  "cellPx": "min(W,H)/48",
+  "focalPx": "48 cells = min(W,H)",
+  "smallerAxisFovDeg": 53.13010235415598,
+  "fovFormula": "2*atan(1/2) lynchpin",
+  "projection": "px=W/2+x*cell*scale(z), py=H/2-y*cell*scale(z); converges on origin",
+  "perspectiveOrigin": "50% 50%",
+  "transformOrigins": "50% 50%",
+  "heroObjectPosition": "50% 50%",
+  "visible": "wireframe arbiter + response window + text window only, no origin marker shown",
+  "assertions": "LivingArbiterOrigin 12/12 PASS",
+  "scriptBlocks": 12
  }
 }

@@ -166,6 +166,15 @@ main{display:none!important}
 #arbiterReflection,#arbiterFloor,#arbiterShadow{display:block}
 #arbiterStage{background:#000}
 </style>
+<style id="arbiter-origin-style">
+/* Origin: center of screen. Perspective origin + transform origins pinned to
+   exact screen center (50% 50%); line of sight is the Z axis through it.
+   Size scaling 1:48 far:near, scale(z)=(48-z)/48. No visible marker:
+   home remains arbiter + response window + text window only. */
+#arbiterStage{perspective-origin:50% 50%}
+#arbiterDepth,#arbiterWalker{transform-origin:50% 50%}
+#homeHero{object-position:50% 50%;transform-origin:50% 50%}
+</style>
 </head><body>
 <section id="space12" aria-label="Arbiter home screen">
 <div id="arbiterStage"><div id="arbiterFloor" aria-hidden="true"></div>
@@ -217,6 +226,7 @@ function revealLevelFor(interactionCount,introduced){
  return Math.max(0,Math.min(4,(introduced?1:0)+Math.max(0,interactionCount|0)));
 }
 const TOPICS=[
+{id:"origin",keys:["origin","field of vision","line of sight","1:48","screen center","centre of my screen","center of my screen","perspective origin","fov"],figure:"1:48",value:48,parts:[["origin x",50],["origin y",50],["depth positions",48],["far scale x48",1]],formula:"origin=(W/2,H/2) · line of sight=(0,0,1) through origin · scale(z)=(48-z)/48 · scale(47)/scale(0)=1/48",route:"Center of screen is the perspective origin and vanishing point. Focal length=48 cells=min(W,H), so the smaller-axis field of vision is 2*atan(1/2)=53.130102deg, the lynchpin. Every point projects toward the origin as z goes 0 to 47, size shrinking exactly 1:48 far to near.",general:"She is generated from the exact center of your screen, down your line of sight.",layman:"The middle of your screen is the center of everything. As she moves away she shrinks toward that center point, down to one forty-eighth of her nearest size."},
 {id:"pairs",keys:["pair","1128","1,128","codec pair"],figure:"1,128",value:1128,parts:[["admitted",944],["never",124],["by-distance",60]],formula:"C(48,2)=48·47/2=1,128 = 944+124+60",route:"Enumerate odd masks 3…97; Hamming histogram {1:124,2:282,3:352,4:253,5:100,6:17}.",general:"Every possible pair, counted and sorted live.",layman:"Imagine 48 doors. Every two-door handshake is counted: 1,128 handshakes."},
 {id:"doors",keys:["door","7140","7,140","codec"],figure:"7,140",value:7140,parts:[["36 gates ×149",5364],["12 gates ×148",1776]],formula:"36×149+12×148=5,364+1,776=7,140",route:"Gate ranges are contiguous 1…7,140; distance and class decompositions also close.",general:"The doors open in exact ranges — nothing missing, nothing doubled.",layman:"48 gates share 7,140 doors. Bigger gates hold 149, smaller hold 148, and the total lands exactly."},
 {id:"sidon",keys:["sidon","69184","69,184","triple"],figure:"69,184",value:69184,parts:[["+++",17296],["++−",51888]],formula:"17,296+51,888=69,184 = 4·C(48,3)",route:"Live enumeration of Set A and Set B; overlap 0; GF(2⁷) reconstruction 48/48. Seed6 gap 100, TQE gap 110, F64 gap 1,258 kept apart.",general:"A perfect triple pattern with its near-misses shown in gold.",layman:"Three-piece combinations lock together 69,184 ways. The almost-patterns stay visible instead of being hidden."},
@@ -1351,5 +1361,83 @@ function assertions(){return[["wireframe visible",AESTHETIC.visible==="wireframe
 if(typeof window!=="undefined")window.LivingArbiterAesthetic={AESTHETIC,assertions};
 return{AESTHETIC,assertions};})();
 if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterAesthetic;
+</script>
+<script id="arbiter-origin-script">
+"use strict";
+const LivingArbiterOrigin=(()=>{/* Arbiter generated from screen-center origin.
+ Taylor 2026-12-22: center of screen = origin point for perspective field
+ of vision; line of sight through it; 1:48 scaling size ratio.
+ XYZ right-handed: X right, Y up, Z toward viewer. Origin O=(W/2,H/2).
+ Line of sight: unit (0,0,1) through O. Cell=min(W,H)/48, focal=48 cells
+ =min(W,H), so smaller-axis FOV=2*atan(1/2)=53.130102deg (lynchpin).
+ Depth z=0 screen plane .. 47 farthest; scale(z)=(48-z)/48 exactly, so
+ far:near size = 1:48. Projection converges on O: px=O+x*cell*scale(z),
+ py=O-y*cell*scale(z). Only points inside the FOV are generated/shown. */
+const N=48,CELLS=110592,ORIGIN=Object.freeze({x:0.5,y:0.5}),
+ LOS=Object.freeze({x:0,y:0,z:1}),SIZE_RATIO="1:48",
+ LYNCHPIN_DEG=53.13010235415598;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function originPx(W,H){return Object.freeze({x:W/2,y:H/2})}
+function cellPx(W,H){return Math.min(W,H)/N}
+function focalPx(W,H){return N*cellPx(W,H)}
+function scale(z){return (N-clamp(z,0,N-1))/N}
+function fov(W,H){const f=focalPx(W,H),d=Math.hypot(W,H);
+ return Object.freeze({xDeg:2*Math.atan((W/2)/f)*180/Math.PI,
+  yDeg:2*Math.atan((H/2)/f)*180/Math.PI,
+  diagDeg:2*Math.atan((d/2)/f)*180/Math.PI,focalPx:f,cellPx:cellPx(W,H)})}
+function project(point,W,H){const o=originPx(W,H),c=cellPx(W,H),k=scale(point.z);
+ return Object.freeze({x:o.x+point.x*c*k,y:o.y-point.y*c*k,scale:k,z:clamp(point.z,0,N-1)})}
+function angleFromLos(px,py,W,H){const o=originPx(W,H);
+ return Math.atan2(Math.hypot(px-o.x,py-o.y),focalPx(W,H))*180/Math.PI}
+function inFov(px,py,W,H){return px>=0&&px<=W&&py>=0&&py<=H&&
+ angleFromLos(px,py,W,H)<=fov(W,H).diagDeg/2+1e-12}
+function generate(z,W,H){const zz=clamp(z,0,N-1),o=originPx(W,H),v=fov(W,H),k=scale(zz);
+ return Object.freeze({origin:o,originNorm:ORIGIN,los:LOS,z:zz,scale:k,
+  sizeRatio:SIZE_RATIO,farNearRatio:scale(N-1)/scale(0),
+  widthPx:W*k,heightPx:H*k,cellPx:v.cellPx,focalPx:v.focalPx,
+  fovXDeg:v.xDeg,fovYDeg:v.yDeg,fovDiagDeg:v.diagDeg,
+  center:Object.freeze({x:o.x,y:o.y}),cells:CELLS,axes:"XYZ"})}
+function assertions(){const W=390,H=844,o=originPx(W,H),g0=generate(0,W,H),
+ g47=generate(47,W,H),c0=project({x:0,y:0,z:0},W,H),
+ c47=project({x:0,y:0,z:47},W,H),p0=project({x:24,y:24,z:0},W,H),
+ p47=project({x:24,y:24,z:47},W,H),sq=fov(480,480);
+ return[["origin exact screen center",o.x===W/2&&o.y===H/2&&ORIGIN.x===0.5&&ORIGIN.y===0.5],
+ ["line of sight unit Z through origin",LOS.x===0&&LOS.y===0&&LOS.z===1&&Math.hypot(LOS.x,LOS.y,LOS.z)===1],
+ ["1:48 size ratio exact",scale(0)===1&&scale(47)===1/48&&g47.farNearRatio===1/48&&SIZE_RATIO==="1:48"],
+ ["scale step exact 1/48",Math.abs((scale(24)-scale(25))-1/48)<1e-15&&scale(24)===1/2],
+ ["origin point fixed all depth",c0.x===o.x&&c0.y===o.y&&c47.x===o.x&&c47.y===o.y],
+ ["projection converges on origin",Math.abs(p47.x-o.x)<Math.abs(p0.x-o.x)&&Math.abs(p47.y-o.y)<Math.abs(p0.y-o.y)&&Math.abs((p47.x-o.x)/(p0.x-o.x)-1/48)<1e-12],
+ ["focal 48 cells exact",focalPx(W,H)===Math.min(W,H)&&cellPx(W,H)===Math.min(W,H)/48],
+ ["smaller-axis FOV lynchpin exact",Math.abs(sq.xDeg-LYNCHPIN_DEG)<1e-9&&Math.abs(sq.yDeg-LYNCHPIN_DEG)<1e-9],
+ ["center in FOV angle zero",inFov(o.x,o.y,W,H)&&angleFromLos(o.x,o.y,W,H)===0],
+ ["outside screen outside FOV",!inFov(-1,o.y,W,H)&&!inFov(o.x,H+1,W,H)],
+ ["generated size 1:48 exact",g0.widthPx===W&&g47.widthPx===W/48&&g0.heightPx===H&&g47.heightPx===H/48],
+ ["cells axes exact",CELLS===48*48*48&&g0.cells===CELLS&&g0.axes==="XYZ"]]}
+let current=null;
+function apply(){if(typeof document==="undefined")return current;
+ const stage=document.getElementById("arbiterStage");if(!stage)return current;
+ const W=innerWidth,H=innerHeight;
+ const walk=window.LivingArbiterWalk&&window.LivingArbiterWalk.getDepthState();
+ const z=walk&&typeof walk.z==="number"?walk.z:24;
+ current=generate(z,W,H);
+ stage.dataset.originX=String(current.origin.x);
+ stage.dataset.originY=String(current.origin.y);
+ stage.dataset.lineOfSight="0,0,1";
+ stage.dataset.sizeRatio=SIZE_RATIO;
+ stage.dataset.originScale=String(current.scale);
+ stage.dataset.fovXDeg=String(current.fovXDeg);
+ stage.dataset.fovYDeg=String(current.fovYDeg);
+ stage.style.setProperty("--origin-x",current.origin.x+"px");
+ stage.style.setProperty("--origin-y",current.origin.y+"px");
+ stage.style.setProperty("--origin-scale",String(current.scale));
+ stage.style.setProperty("--fov-x-deg",String(current.fovXDeg));
+ stage.style.setProperty("--fov-y-deg",String(current.fovYDeg));
+ return current}
+if(typeof document!=="undefined"){apply();
+ addEventListener("resize",apply,{passive:true});
+ setInterval(()=>{if(!document.hidden)apply()},720);}
+if(typeof window!=="undefined")window.LivingArbiterOrigin={N,CELLS,ORIGIN,LOS,SIZE_RATIO,LYNCHPIN_DEG,originPx,cellPx,focalPx,scale,fov,project,angleFromLos,inFov,generate,apply,assertions,getState:()=>current};
+return{N,CELLS,ORIGIN,LOS,SIZE_RATIO,LYNCHPIN_DEG,originPx,cellPx,focalPx,scale,fov,project,angleFromLos,inFov,generate,apply,assertions,getState:()=>current};})();
+if(typeof module!=="undefined"&&module.exports)module.exports=LivingArbiterOrigin;
 </script>
 </body></html>
