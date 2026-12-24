@@ -1,9 +1,8 @@
 {
- "at": "2026-12-24T18:10Z",
+ "at": "2026-12-24T18:40Z",
  "opened": 125,
  "heavy": [
   "/altyerr/",
-  "/altyerr/chioni/",
   "/horizon/"
  ],
  "mend": [],
@@ -45,8 +44,8 @@
   },
   {
    "at": "/beyblade-tops/",
-   "title": "Tops",
-   "about": ""
+   "title": "Tops · free 3D spinning tops game, play in your browser",
+   "about": "Spinning tops that lean, wobble and precess, in 3D. Free to play in your browser."
   },
   {
    "at": "/boards/",
@@ -90,7 +89,7 @@
   },
   {
    "at": "/chameleon-pavilion/",
-   "title": "Chameleon Pavilion 48×48",
+   "title": "Chameleon Pavilion · free toddler music game, play in your browser",
    "about": "A toddler music toy. Touch the pavilion and a chameleon catches every note and turns its colour. No reading, no losing, no ads."
   },
   {
@@ -215,7 +214,7 @@
   },
   {
    "at": "/games/pool/",
-   "title": "Pool",
+   "title": "Pool · free ripple and light toy, play in your browser",
    "about": "A living pool of light: 48 points of interference ripple, freeze, melt and boil. Click to send a ripple, drag a point of light, and turn the six dials."
   },
   {
@@ -225,18 +224,18 @@
   },
   {
    "at": "/games/sound-garden/",
-   "title": "Sound Garden 48×48",
-   "about": ""
+   "title": "Sound Garden · free music toy for toddlers, play in your browser",
+   "about": "A free music toy for young children. Touch anywhere and a drop of colored ink falls into clear water, right on its note. No buttons, and any combination sounds good."
   },
   {
    "at": "/games/spades/",
-   "title": "Spades Sovereign Table",
+   "title": "Spades Sovereign Table · free partnership Spades, play in your browser",
    "about": "Spades Sovereign Table — partnership Spades for experienced players, first to 300. Buy-in tables, in-game coins, custom tables and card decks."
   },
   {
    "at": "/games/web-of-48/",
-   "title": "Web of 48",
-   "about": ""
+   "title": "Web of 48 · free web spinning toy, play in your browser",
+   "about": "Drag a finger across a dark stage and 48 mirrored strands of silk shoot in to meet it, then sag, twang and link into a web. Free to play in your browser."
   },
   {
    "at": "/gate/",
@@ -245,8 +244,8 @@
   },
   {
    "at": "/glass/",
-   "title": "Glass",
-   "about": ""
+   "title": "Glass · free glass breaking game, play in your browser",
+   "about": "Unlimited rocks. Break everything. A free 3D glass smashing game that runs in your browser."
   },
   {
    "at": "/glutton-ai/",
@@ -340,8 +339,8 @@
   },
   {
    "at": "/pure-arc/",
-   "title": "Pure Arc Window",
-   "about": ""
+   "title": "Pure Arc Window · free 3D shape to turn, in your browser",
+   "about": "A 3D shape built only from circular arcs. Turn it and look closer, free in your browser."
   },
   {
    "at": "/racing/",
@@ -390,7 +389,7 @@
   },
   {
    "at": "/thimble-hollow/",
-   "title": "Thimble Hollow",
+   "title": "Thimble Hollow · free treasure hunt game for kids, play in your browser",
    "about": "Grab coins, find the hidden snowcaps, sneak up on the thieves and get out before the bell."
   },
   {
