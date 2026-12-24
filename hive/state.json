@@ -1,8 +1,8 @@
 {
- "at": "2026-12-24T17:34Z",
+ "at": "2026-12-24T23:52Z",
  "pages_looked_at": 124,
  "pages_each_judge_would_change": {
-  "Hand": 10,
+  "Hand": 9,
   "Door": 20,
   "Ink": 10,
   "Frame": 1
@@ -70,7 +70,7 @@
    }
   },
   "/app/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-24T23:52Z"
   },
   "/beyblade-tops/": {
    "looked": "2026-12-24T13:19Z"
@@ -101,7 +101,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/boards/position-examination/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-24T23:52Z"
   },
   "/brain-map/": {
    "looked": "2026-12-24T13:19Z",
@@ -157,7 +157,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/corpus/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-24T23:52Z"
   },
   "/crimson-dragon/": {
    "looked": "2026-12-24T13:19Z"
@@ -181,7 +181,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/data/hdl-decoders/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-24T23:52Z"
   },
   "/data/kimberling/": {
    "looked": "2026-12-24T13:19Z"
@@ -239,23 +239,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/earth-cpu/": {
-   "looked": "2026-12-24T13:19Z",
-   "wrong": {
-    "Hand": {
-     "49×21px: PLAY": [
-      "phone"
-     ],
-     "88×21px: FLOW 2000": [
-      "phone"
-     ],
-     "65×21px: +250MS": [
-      "phone"
-     ],
-     "154×16px: INPUT": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-24T23:52Z"
   },
   "/earth-lattice/": {
    "looked": "2026-12-24T13:19Z",
@@ -300,7 +284,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/games/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-24T23:52Z"
   },
   "/games/arcworks/": {
    "looked": "2026-12-24T13:19Z"
@@ -355,7 +339,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/games/yours/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-24T23:52Z"
   },
   "/gate/": {
    "looked": "2026-12-24T13:19Z"
@@ -405,7 +389,7 @@
    }
   },
   "/index/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-24T23:52Z"
   },
   "/jungle-groove/": {
    "looked": "2026-12-24T13:19Z",
@@ -462,7 +446,7 @@
    }
   },
   "/living/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-24T23:52Z"
   },
   "/living/fold/": {
    "looked": "2026-12-24T13:19Z"
@@ -514,7 +498,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/particles/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-24T23:52Z"
   },
   "/pass/": {
    "looked": "2026-12-24T13:19Z"
@@ -538,7 +522,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/rff1/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-24T23:52Z"
   },
   "/sbir/": {
    "looked": "2026-12-24T13:19Z",
@@ -663,7 +647,7 @@
    }
   },
   "/sound-garden/": {
-   "looked": "2026-12-24T13:19Z",
+   "looked": "2026-12-24T23:52Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -704,7 +688,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/toy-universe-inception/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-24T23:52Z"
   },
   "/twenty-one/": {
    "looked": "2026-12-24T13:19Z",
@@ -750,7 +734,7 @@
    }
   },
   "/work/bloom/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-24T23:52Z"
   },
   "/work/coil/": {
    "looked": "2026-12-24T13:19Z"
@@ -774,7 +758,7 @@
    "looked": "2026-12-24T17:34Z"
   },
   "/work/specimen/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-24T23:52Z"
   },
   "/work/the-king/": {
    "looked": "2026-12-24T13:19Z"
