@@ -1,8 +1,10 @@
 {
- "at": "2026-12-24T17:58Z",
+ "at": "2026-12-24T18:10Z",
  "opened": 125,
  "heavy": [
-  "/altyerr/"
+  "/altyerr/",
+  "/altyerr/chioni/",
+  "/horizon/"
  ],
  "mend": [],
  "doors": [
