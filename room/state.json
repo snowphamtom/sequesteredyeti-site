@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T02:15Z",
- "opened": 123,
+ "at": "2026-12-24T02:39Z",
+ "opened": 124,
  "heavy": [
   "/altyerr/",
   "/altyerr/chioni/",
@@ -117,6 +117,11 @@
    "at": "/crimson-dragon/",
    "title": "Crimson Dragon",
    "about": ""
+  },
+  {
+   "at": "/cube48/measured-forms/teardrop/",
+   "title": "Cube 48 · Measured Forms — Form 6 · Teardrop",
+   "about": "Teardrop, Form 6 of 8: r = 0.55·sin(πv)·(1 − 0.35h), exact volume 0.9655462505, measured in the 110,592-cell Cube 48."
   },
   {
    "at": "/data/",
