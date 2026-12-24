@@ -36,7 +36,10 @@ jobs:
         cell: ${{ fromJSON(needs.turn.outputs.cells) }}
     steps:
       - uses: actions/checkout@v7
-      - run: npm i --prefix /tmp/pw playwright@1 && /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+      - name: Eyes for the cell (a stalled download is dropped and tried again)
+        run: |
+          npm i --prefix /tmp/pw playwright@1
+          for n in 1 2 3; do timeout -k 10 150 /tmp/pw/node_modules/.bin/playwright install --with-deps chromium && exit 0; sudo killall -q apt-get dpkg || true; sleep 5; done; exit 1
       - run: NODE_PATH=/tmp/pw/node_modules node hive/look.cjs --cell ${{ matrix.cell }}/8 --out /tmp/hive
       - uses: actions/upload-artifact@v4
         with:
