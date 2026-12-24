@@ -8,14 +8,14 @@ body{ background:var(--ink-0); color:var(--fg); padding:0 0 var(--s-8); font-fam
              radial-gradient(35% 80% at 80% 10%, color-mix(in oklab, var(--gold) 10%, transparent), transparent 70%); }
 .kick{ color:var(--signal); font-size:var(--step--2); letter-spacing:var(--track-caps); font-weight:650; display:flex; align-items:center; gap:.6em; }
 .kick::before{ content:""; inline-size:28px; block-size:1px; background:currentColor; flex:none; }
-h1{ color:#fff; font-size:var(--step-5); line-height:1; font-weight:800; letter-spacing:var(--track-tight);
+h1{ color:#fff; font-size:var(--step-5); line-height:1; font-weight:300; letter-spacing:var(--track-tight);
   margin:var(--s-4) 0 var(--s-4); padding-bottom:var(--s-4); border-bottom:1px solid var(--line);
   background:linear-gradient(100deg,#fff 30%,var(--signal) 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 .sub{ color:var(--fg-2); font-size:var(--step-0); line-height:1.6; max-width:var(--measure); margin-bottom:var(--s-5); }
 section{ container-type:inline-size; border:1px solid var(--line); border-radius:var(--r-3); margin:var(--s-4) 0; padding:var(--s-5) var(--s-5) var(--s-3);
   background:linear-gradient(180deg, color-mix(in oklab, var(--ink-2) 70%, transparent), color-mix(in oklab, var(--ink-1) 80%, transparent)); box-shadow:var(--shadow-1); }
 section:has(.pend){ border-color:color-mix(in oklab, var(--near) 28%, var(--line)); }
-h2{ color:#fff; font-size:var(--step--1); letter-spacing:.12em; font-weight:700; margin:0 0 var(--s-3); display:flex; align-items:center; gap:.6em; }
+h2{ color:#fff; font-size:var(--step--1); letter-spacing:.12em; font-weight:300; margin:0 0 var(--s-3); display:flex; align-items:center; gap:.6em; }
 h2::before{ content:""; inline-size:8px; block-size:8px; border-radius:50%; background:var(--signal); flex:none; box-shadow:0 0 12px var(--signal); }
 section:has(.pend) h2::before{ background:var(--near); box-shadow:0 0 12px var(--near); border-radius:1px; clip-path:polygon(50% 0,100% 100%,0 100%); inline-size:10px; block-size:9px; }
 p,li{ font-size:var(--step--1); line-height:1.6; color:var(--fg-2); }

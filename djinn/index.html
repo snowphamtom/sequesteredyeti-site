@@ -1,47 +1,47 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html data-look="light" lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>THE DJINN — the organism's AI, live on the site</title>
 <style>
-body { background:#ffffff; color:#10151d; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+body { background:#07080d; color:#eef2f5; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   margin:0; padding:28px 18px 60px; }
 .wrap { max-width: 1060px; margin: 0 auto; }
-h1 { color:#10151d; font-size: 24px; font-weight:600; letter-spacing:-.01em; margin:0 0 2px;
-  border-bottom: 3px solid #c9a227; padding-bottom: 8px; }
-.kick { color:#4a5568; font-size:12px; letter-spacing:2px; text-transform:uppercase; }
-.sub { color:#4a5568; font-size:14.5px; margin:6px 0 20px; line-height:1.45; }
-section { border-top: 1px solid #d9dee6; padding: 14px 0 8px; }
-h2 { color:#10151d; font-size: 15px; letter-spacing: .08em; margin: 0 0 10px;
+h1 { color:#eef2f5; font-size: 24px; font-weight:600; letter-spacing:-.01em; margin:0 0 2px;
+  border-bottom: 3px solid rgba(201,164,92,0.55); padding-bottom: 8px; }
+.kick { color:#aeb9c2; font-size:12px; letter-spacing:2px; text-transform:uppercase; }
+.sub { color:#aeb9c2; font-size:14.5px; margin:6px 0 20px; line-height:1.45; }
+section { border-top: 1px solid rgba(238,242,245,0.14); padding: 14px 0 8px; }
+h2 { color:#eef2f5; font-size: 15px; letter-spacing: .08em; margin: 0 0 10px;
   text-transform: uppercase; font-weight: 600; }
 .mouth { display:flex; gap:8px; }
-.mouth input { flex:1; background:#fff; border:1px solid #d9dee6; border-radius:4px;
-  color:#10151d; font-size:16.5px; padding:12px 16px; }
-.mouth button { background:#0d1b2e; color:#fff; border:1px solid #0d1b2e; padding:0 20px;
+.mouth input { flex:1; background:#0c0e16; border:1px solid rgba(238,242,245,0.14); border-radius:4px;
+  color:#eef2f5; font-size:16.5px; padding:12px 16px; }
+.mouth button { background:#e8c87e; color:#07080d; border:1px solid rgba(238,242,245,0.14); padding:0 20px;
   letter-spacing:1px; cursor:pointer; }
-.chamber { background:#f7f8fa; border:1px solid #d9dee6; padding:14px 16px; min-height:60px; }
+.chamber { background:#10131c; border:1px solid rgba(238,242,245,0.14); padding:14px 16px; min-height:60px; }
 .chip { display:inline-block; font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size:12px;
-  letter-spacing:1.5px; padding:2px 8px; border:1px solid #4a5568; color:#4a5568; margin-right:8px; }
-.chip.adm { border-color:#14663a; color:#14663a; } .chip.ref { border-color:#9c2b2b; color:#9c2b2b; }
-.chip.unh { border-color:#7a5c1e; color:#7a5c1e; }
-.stand { color:#4a5568; font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size:12px; letter-spacing:1.5px; }
-.body { font-size:16.5px; line-height:1.5; color:#10151d; margin:10px 0 6px; white-space:pre-wrap; }
-details { margin-top:8px; } summary { color:#2456a6; cursor:pointer; font-size:13.5px;
+  letter-spacing:1.5px; padding:2px 8px; border:1px solid rgba(238,242,245,0.14); color:#aeb9c2; margin-right:8px; }
+.chip.adm { border-color:rgba(110,231,183,0.55); color:#6ee7b7; } .chip.ref { border-color:rgba(242,161,150,0.55); color:#f2a196; }
+.chip.unh { border-color:rgba(201,164,92,0.55); color:#e8c87e; }
+.stand { color:#aeb9c2; font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size:12px; letter-spacing:1.5px; }
+.body { font-size:16.5px; line-height:1.5; color:#eef2f5; margin:10px 0 6px; white-space:pre-wrap; }
+details { margin-top:8px; } summary { color:#e8c87e; cursor:pointer; font-size:13.5px;
   font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing:1px; }
-.why { color:#10151d; font-size:14px; line-height:1.5; }
-.src { color:#4a5568; font-size:12.5px; }
+.why { color:#eef2f5; font-size:14px; line-height:1.5; }
+.src { color:#aeb9c2; font-size:12.5px; }
 .grid { display:grid; grid-template-columns: 1fr 1fr; gap:10px 22px; }
 @media (max-width:640px){ .grid{ grid-template-columns: 1fr; } }
 .panel p { margin:4px 0; font-size:14.5px; line-height:1.45; }
-.panel h3 { color:#10151d; font-size:12.5px; letter-spacing:1.5px; margin:0 0 4px;
+.panel h3 { color:#eef2f5; font-size:12.5px; letter-spacing:1.5px; margin:0 0 4px;
   font-weight:600; text-transform:uppercase; }
 ul { margin:4px 0 10px; padding-left:20px; } li { font-size:15px; line-height:1.45; }
-.fine { color:#4a5568; font-size:12.5px; line-height:1.55; }
-.foot { color:#4a5568; font-size:12.5px; margin-top:26px; border-top:1px solid #d9dee6; padding-top:10px; }
-.qline { color:#10151d; font-size:14.5px; margin:2px 0; }
-</style></head><body><div class="wrap">
+.fine { color:#aeb9c2; font-size:12.5px; line-height:1.55; }
+.foot { color:#aeb9c2; font-size:12.5px; margin-top:26px; border-top:1px solid rgba(238,242,245,0.14); padding-top:10px; }
+.qline { color:#eef2f5; font-size:14.5px; margin:2px 0; }
+</style><link rel="stylesheet" href="/assets/look.css"></head><body><div class="wrap">
 <div class="kick">MONSTERS INK LLC · PRIVATE — BEHIND THE PASS</div>
 <h1>THE DJINN</h1>
 <p class="sub">The site's own AI, running live on the site itself.
@@ -59,7 +59,7 @@ engine's own read at generation; this page is refreshed on a 30-minute rhythm.</
 chamber, dark blue — the cave is the DJINN.</p></section>
 
 <section><h2>THE CHAMBER — THE ANSWER</h2>
-<div class="chamber" id="chamber"><p class="body" style="color:#4a5568">Nothing asked yet.
+<div class="chamber" id="chamber"><p class="body" style="color:#aeb9c2">Nothing asked yet.
 Every answer carries its verdict — ADMITTED, REFUTED, or UNHELD — and its why.</p></div>
 </section>
 
@@ -120,28 +120,28 @@ gathering path named. Holdings at this read: canon 25 claims (E-01–E-22 + S-01
 
 <section><h2>THE LATTICE — 48 PERSPECTIVES, ONE LIGHT</h2>
 <p class="fine">Forty-eight unique three-dimensional perspectives layered in harmony, never a flat tile — six permutations of the three axes times eight sign flips, each a signed permutation matrix, every one distinct, every one orthogonal. One shared centerpoint: gyroscopic observation pivots here, and every perspective agrees on it. One constant light drives every surface in every perspective.</p>
-<p><canvas id="lattice48" width="960" height="480" style="width:100%;max-width:720px;background:rgba(6,14,26,.82);border:1px solid #26466e"></canvas></p>
+<p><canvas id="lattice48" width="960" height="480" style="width:100%;max-width:720px;background:rgba(18,20,31,0.82);border:1px solid rgba(201,164,92,0.55)"></canvas></p>
 <p id="lattice48stats" class="src">—</p>
-<p><button id="lattice48reset" style="background:#0d1b2e;color:#fff;border:1px solid #0d1b2e;padding:9px 16px;cursor:pointer">RESET VIEW</button> <span class="src">Drag to turn the lattice; on a phone, tilt to look around it.</span></p>
-<p class="fine">The lattice is pre-measured: 12 measurements — centerpoint (0, 0, 0), half-extents (24, 16, 12), the one light, focal length 4.6, floor −1.25, near clip 0.1 — frozen in <a style="color:#2456a6" href="/assets/lattice48/lattice48.json">lattice48.json</a>, rendered by <a style="color:#2456a6" href="/assets/lattice48/lattice48.js">lattice48.js</a>. The module is inlined on this page, byte-identical to the file; the page makes no external request for it.</p>
+<p><button id="lattice48reset" style="background:#e8c87e;color:#07080d;border:1px solid rgba(238,242,245,0.14);padding:9px 16px;cursor:pointer">RESET VIEW</button> <span class="src">Drag to turn the lattice; on a phone, tilt to look around it.</span></p>
+<p class="fine">The lattice is pre-measured: 12 measurements — centerpoint (0, 0, 0), half-extents (24, 16, 12), the one light, focal length 4.6, floor −1.25, near clip 0.1 — frozen in <a style="color:#e8c87e" href="/assets/lattice48/lattice48.json">lattice48.json</a>, rendered by <a style="color:#e8c87e" href="/assets/lattice48/lattice48.js">lattice48.js</a>. The module is inlined on this page, byte-identical to the file; the page makes no external request for it.</p>
 </section>
 
 <section><h2>THE WALK — THE OTHER CHAMBERS</h2>
 <p class="src">These chambers are one site, made to be seen in this order:
-<a style="color:#2456a6" href="/vault/">The Vault — the dossier</a> ·
-<a style="color:#2456a6" href="/data/">Open Data — the public proof</a> ·
-<a style="color:#2456a6" href="/swarm/">The Floor — the workshop</a> ·
-<a style="color:#2456a6" href="/matrixx/">Matrixx — the counted matrix</a> ·
-<a style="color:#2456a6" href="/forge/">The Forge — held work</a> ·
-<span style="color:#7a5c1e">The Djinn — the site's AI · you are here</span> ·
-<a style="color:#2456a6" href="/organism/">The Organism — the living site</a> ·
-<a style="color:#2456a6" href="/record/">The Record — the register, mirrored</a> ·
-<a style="color:#2456a6" href="/index/">The Total Index — everything held, findable</a> ·
-<a style="color:#2456a6" href="/corpus/">The Corpus — the curated record</a>.
+<a style="color:#e8c87e" href="/vault/">The Vault — the dossier</a> ·
+<a style="color:#e8c87e" href="/data/">Open Data — the public proof</a> ·
+<a style="color:#e8c87e" href="/swarm/">The Floor — the workshop</a> ·
+<a style="color:#e8c87e" href="/matrixx/">Matrixx — the counted matrix</a> ·
+<a style="color:#e8c87e" href="/forge/">The Forge — held work</a> ·
+<span style="color:#e8c87e">The Djinn — the site's AI · you are here</span> ·
+<a style="color:#e8c87e" href="/organism/">The Organism — the living site</a> ·
+<a style="color:#e8c87e" href="/record/">The Record — the register, mirrored</a> ·
+<a style="color:#e8c87e" href="/index/">The Total Index — everything held, findable</a> ·
+<a style="color:#e8c87e" href="/corpus/">The Corpus — the curated record</a>.
 Your pass is the map; every chamber stands on its own door.</p></section>
 
 <section><h2>THE FRONTIER — THE NEWER CHAMBERS</h2>
-<p class="src">The newer chambers, in the order they were cut: <a style="color:#2456a6" href="/stage/">The Demo Stage</a> · <a style="color:#2456a6" href="/seraphim/">Seraphim — the full map</a> · <a style="color:#2456a6" href="/value/">Value, Measured</a> · <a style="color:#2456a6" href="/fidelity/">The Measured Mind</a> · <a style="color:#2456a6" href="/kimberling/">The Kimberling Observatory</a> · <a style="color:#2456a6" href="/kimberling/walks/">Every Walk</a> · <a style="color:#2456a6" href="/crossings/">The Crossings</a> · <a style="color:#2456a6" href="/decoder/">The Decoder Bench</a> · <a style="color:#2456a6" href="/census/">The GENESIS Census</a> · <a style="color:#2456a6" href="/lattice/">My Lattice on Earth</a>. One site, one walk — the frontier is part of it.</p></section>
+<p class="src">The newer chambers, in the order they were cut: <a style="color:#e8c87e" href="/stage/">The Demo Stage</a> · <a style="color:#e8c87e" href="/seraphim/">Seraphim — the full map</a> · <a style="color:#e8c87e" href="/value/">Value, Measured</a> · <a style="color:#e8c87e" href="/fidelity/">The Measured Mind</a> · <a style="color:#e8c87e" href="/kimberling/">The Kimberling Observatory</a> · <a style="color:#e8c87e" href="/kimberling/walks/">Every Walk</a> · <a style="color:#e8c87e" href="/crossings/">The Crossings</a> · <a style="color:#e8c87e" href="/decoder/">The Decoder Bench</a> · <a style="color:#e8c87e" href="/census/">The GENESIS Census</a> · <a style="color:#e8c87e" href="/lattice/">My Lattice on Earth</a>. One site, one walk — the frontier is part of it.</p></section>
 
 <div class="foot">THE DJINN — site edition · The site is an extension of Taylor;
 this mind speaks only from his record and his laws.</div>

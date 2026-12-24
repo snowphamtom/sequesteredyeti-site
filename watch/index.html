@@ -1,36 +1,36 @@
 <!doctype html>
-<html lang="en">
+<html data-look="dark" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Live Watch · Sequestered Yeti</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#020b0a">
+<meta name="theme-color" content="#07080d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-@font-face{font-family:"Inter";src:url("/assets/fonts/InterVariable-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
 :root{
   color-scheme:dark;
-  --ink-0:#020b0a; --ink-1:#04110f; --ink-2:#062a28; --ink-3:#0a3633;
-  --line:#1d4a46; --line-2:#2b5f5a;
-  --fg:#eef2f7; --fg-2:#c9d6e8; --fg-3:#9ec5c2;
-  --signal:#6fd6d3; --gold:#d4af37; --live:#4ade80; --warn:#fbbf24; --bad:#f87171;
-  --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ink-0:#07080d; --ink-1:#07080d; --ink-2:#12141f; --ink-3:#12141f;
+  --line:rgba(238,242,245,0.14); --line-2:rgba(238,242,245,0.14);
+  --fg:#eef2f5; --fg-2:#eef2f5; --fg-3:#aeb9c2;
+  --signal:#e8c87e; --gold:#c9a45c; --live:#6ee7b7; --warn:#e8c87e; --bad:#f2a196;
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --ease:cubic-bezier(.16,1,.3,1);
   --bar:52px; --strip:34px;
 }
 @supports (color:oklch(0% 0 0)){
-  :root{--ink-0:oklch(14% .018 185);--ink-1:oklch(17% .022 183);--ink-2:oklch(26% .045 183);--ink-3:oklch(30% .05 184);
-  --line:oklch(38% .05 184);--line-2:oklch(46% .06 184);--fg:oklch(96% .008 250);--fg-2:oklch(87% .025 255);--fg-3:oklch(80% .04 190);
-  --signal:oklch(82% .1 190);--gold:oklch(76% .13 92);--live:oklch(81% .18 150);--warn:oklch(84% .16 80);--bad:oklch(72% .16 22)}
+  :root{--ink-0:#07080d;--ink-1:#0c0e16;--ink-2:#12141f;--ink-3:#12141f;
+  --line:rgba(238,242,245,0.14);--line-2:rgba(238,242,245,0.14);--fg:#eef2f5;--fg-2:#eef2f5;--fg-3:#aeb9c2;
+  --signal:#e8c87e;--gold:#c9a45c;--live:#6ee7b7;--warn:#e8c87e;--bad:#f2a196}
 }
 @media (color-gamut:p3){
-  :root{--signal:oklch(84% .13 190);--live:oklch(83% .22 150);--gold:oklch(78% .15 92)}
+  :root{--signal:#e8c87e;--live:#6ee7b7;--gold:#e8c87e}
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--ink-0);color:var(--fg);font-size:13px;line-height:1.4;font-family:var(--font);overflow:hidden;-webkit-text-size-adjust:100%}
@@ -72,12 +72,12 @@ button{font-size:inherit;font-weight:inherit;line-height:inherit;font-family:inh
 /* ---------- stage ---------- */
 .stage{position:relative;display:grid;gap:6px;padding:6px;min-height:0;background:var(--ink-0)}
 .stage[data-view="split"]{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
-.pane{position:relative;display:none;min-width:0;min-height:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;transition:box-shadow .5s var(--ease),border-color .5s var(--ease)}
+.pane{position:relative;display:none;min-width:0;min-height:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#07080d;transition:box-shadow .5s var(--ease),border-color .5s var(--ease)}
 .pane.on{display:block}
-.pane iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
-.tag{position:absolute;left:10px;top:10px;z-index:2;pointer-events:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);padding:4px 9px;border-radius:999px;background:rgb(2 11 10 / .62);border:1px solid rgb(255 255 255 / .12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pane iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#07080d}
+.tag{position:absolute;left:10px;top:10px;z-index:2;pointer-events:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);padding:4px 9px;border-radius:999px;background:rgba(7,8,13,0.62);border:1px solid rgba(238,242,245,0.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .stage.flash .pane.on{border-color:var(--live);box-shadow:0 0 0 1px var(--live),0 0 36px -6px var(--live)}
-.toast{position:absolute;left:50%;top:16px;transform:translate(-50%,-12px);z-index:6;opacity:0;pointer-events:none;padding:8px 14px;border-radius:999px;background:rgb(4 17 15 / .86);border:1px solid var(--live);color:var(--fg);font-weight:500;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.toast{position:absolute;left:50%;top:16px;transform:translate(-50%,-12px);z-index:6;opacity:0;pointer-events:none;padding:8px 14px;border-radius:999px;background:rgba(7,8,13,0.86);border:1px solid var(--live);color:var(--fg);font-weight:500;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- evolution strip ---------- */
@@ -118,7 +118,7 @@ button{font-size:inherit;font-weight:inherit;line-height:inherit;font-family:inh
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
 @media (forced-colors:active){ .pane,.bar,.status,.btn,.views{border:1px solid CanvasText} }
 </style>
-</head>
+<link rel="stylesheet" href="/assets/look.css"></head>
 <body>
 <div class="app">
   <header class="bar">

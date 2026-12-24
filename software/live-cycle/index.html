@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#f7f4ee"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html data-look="light" lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#07080d"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Live cycle</title>
 <style>
-:root{color-scheme:light;--bg:#f7f4ee;--ink:#1d1a24;--dim:#5f586e;--ice:#00739a;--amb:#9a5b00;--vio:#5b45a8;--line:#ddd6ca}
+:root{color-scheme:light;--bg:#07080d;--ink:#eef2f5;--dim:#aeb9c2;--ice:#e8c87e;--amb:#f5b04c;--vio:#aeb9c2;--line:rgba(238,242,245,0.14)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:max(14px,env(safe-area-inset-top)) 14px 28px}
 h1{font-size:19px;margin:0 0 2px}p.sub{margin:0 0 12px;color:var(--dim);font-size:13px}
 .ring{display:block;width:min(100%,380px);aspect-ratio:1;margin:0 auto}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.k{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:10px}
+.k{background:#0c0e16;border:1px solid var(--line);border-radius:12px;padding:10px}
 .k b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.k span{color:var(--dim);font-size:12px}
 h2{font-size:14px;color:var(--vio);margin:18px 0 6px;text-transform:uppercase;letter-spacing:.06em}
 ol,ul{margin:0;padding:0;list-style:none}li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
-li i{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:#ece6da}
+li i{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:#1c202d}
 li em{margin-left:auto;font-style:normal;font-size:12px;color:var(--dim);text-align:right}
 .ice{color:var(--ice)}.amb{color:var(--amb)}.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all;color:var(--dim)}
-</style></head><body>
+</style><link rel="stylesheet" href="/assets/look.css"></head><body>
 <h1>Live cycle</h1>
 <p class="sub">A 48-step cycle at 50/21 Hz, timed by the real clock</p>
 <canvas class="ring" id="c" aria-label="48-step cycle ring showing the current step"></canvas>

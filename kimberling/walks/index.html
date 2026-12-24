@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-look="dark" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <title>EVERY WALK · THE KIMBERLING CAMPAIGN</title>
 <meta name="description" content="EVERY WALK Speak, and be known. This page is a confidence. Accept it, and the door will listen for your voice.">
@@ -14,13 +14,13 @@
 <meta property="og:url" content="https://sequesteredyeti.art/kimberling/walks/">
 <style>
 :root{
-  --gold:#d9a83e; --gold-dim:rgba(217,168,62,.55); --gold-faint:rgba(217,168,62,.16);
-  --blue:#8fb6dd; --violet:#b9a7e6; --ink:#e9e5da; --dim:#97917f;
-  --panel:#0a0c12; --line:#232838; --chipbg:rgba(5,6,10,.86);
+  --gold:#c9a45c; --gold-dim:rgba(201,164,92,0.62); --gold-faint:rgba(201,164,92,0.62);
+  --blue:#aeb9c2; --violet:#aeb9c2; --ink:#eef2f5; --dim:#aeb9c2;
+  --panel:#07080d; --line:rgba(238,242,245,0.14); --chipbg:rgba(7,8,13,0.86);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:#05060a;color:var(--ink);
+body{background:#07080d;color:var(--ink);
   font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   -webkit-font-smoothing:antialiased}
 a{color:var(--blue)}
@@ -34,7 +34,7 @@ h1.title{text-align:center;color:var(--gold);font-size:26px;letter-spacing:.34em
 .sub{text-align:center;color:var(--dim);font-size:12.5px;letter-spacing:.22em;margin:0 0 8px}
 .gate{max-width:420px;margin:22px auto 0;text-align:center;padding:0 16px}
 .accept-note{font-size:12.5px;color:var(--dim);letter-spacing:.04em;margin:0 auto 12px;max-width:38ch;line-height:1.7}
-#accept{background:#0a0c12;color:var(--gold);border:1px solid var(--gold-dim);
+#accept{background:#07080d;color:var(--gold);border:1px solid var(--gold-dim);
   font:inherit;font-size:13px;letter-spacing:.12em;padding:11px 22px;cursor:pointer}
 #accept:hover{border-color:var(--gold)}
 #accepted{font-size:12px;color:var(--gold);letter-spacing:.1em;min-height:18px;margin-top:10px}
@@ -43,7 +43,7 @@ h1.title{text-align:center;color:var(--gold);font-size:26px;letter-spacing:.34em
 .voicebox{border:1px solid var(--gold-dim);background:#07080d;padding:2px}
 #voice{width:100%;background:transparent;border:0;outline:0;color:var(--ink);
   font:inherit;font-size:16px;text-align:center;padding:11px 8px;letter-spacing:.06em}
-#enter{margin-top:14px;background:#0a0c12;color:var(--gold);border:1px solid var(--gold-dim);
+#enter{margin-top:14px;background:#07080d;color:var(--gold);border:1px solid var(--gold-dim);
   font:inherit;font-size:13px;letter-spacing:.14em;padding:10px 30px;cursor:pointer}
 #enter:hover{border-color:var(--gold)}
 #enter:disabled,#voice:disabled{opacity:.45;cursor:default}
@@ -56,19 +56,19 @@ body.open #walks{display:block}
 .chips{text-align:center;padding:26px 0 4px}
 .chip{display:inline-block;margin:0 4px 8px;padding:7px 15px;font-size:12.5px;
   letter-spacing:.18em;background:var(--chipbg);border:1px solid var(--gold-dim);color:var(--gold)}
-.chip.mode{border-color:#3a3f4d;color:var(--ink)}
-.chip.stamp{border-color:rgba(120,160,220,.55);color:var(--blue);letter-spacing:.1em}
-.chip.def{border-color:rgba(185,167,230,.55);color:var(--violet)}
-.chip.prog{border-color:#3a3f4d;color:var(--blue);letter-spacing:.1em}
+.chip.mode{border-color:rgba(238,242,245,0.14);color:var(--ink)}
+.chip.stamp{border-color:rgba(201,164,92,0.55);color:var(--blue);letter-spacing:.1em}
+.chip.def{border-color:rgba(167,139,250,0.55);color:var(--violet)}
+.chip.prog{border-color:rgba(238,242,245,0.14);color:var(--blue);letter-spacing:.1em}
 .feedline{text-align:center;font-size:11px;color:var(--dim);letter-spacing:.08em;min-height:15px;margin:2px 0 0}
 .field{position:relative;height:430px;margin:16px 0 0;border:1px solid var(--line);
   background:
-   radial-gradient(120% 60% at 50% 0%,rgba(120,90,220,.13),transparent 60%),
-   radial-gradient(90% 55% at 50% 108%,rgba(217,168,62,.16),transparent 62%),
-   #06070c;overflow:hidden}
+   radial-gradient(120% 60% at 50% 0%,rgba(167,139,250,0.13),transparent 60%),
+   radial-gradient(90% 55% at 50% 108%,rgba(201,164,92,0.16),transparent 62%),
+   #07080d;overflow:hidden}
 .field canvas{position:absolute;inset:0;width:100%;height:100%}
 .node{position:absolute;transform:translate(-50%,-50%);background:var(--chipbg);
-  border:1px solid #3a3f4d;color:var(--ink);font-size:11px;letter-spacing:.14em;
+  border:1px solid rgba(238,242,245,0.14);color:var(--ink);font-size:11px;letter-spacing:.14em;
   padding:5px 10px;white-space:nowrap;z-index:2}
 .node.gold{color:var(--gold);border-color:var(--gold-dim)}
 .node.blue{color:var(--blue)}
@@ -77,14 +77,14 @@ body.open #walks{display:block}
   letter-spacing:.06em;text-align:center;line-height:1.8}
 .freqline{max-width:880px;margin:10px auto 0;text-align:center;font-size:11px;
   letter-spacing:.08em;line-height:1.9;color:var(--violet);
-  border:1px solid rgba(185,167,230,.4);background:var(--chipbg);padding:8px 12px}
+  border:1px solid rgba(167,139,250,0.4);background:var(--chipbg);padding:8px 12px}
 .pathstrip{margin:18px auto 0;max-width:880px;text-align:center}
 .pathstrip .chip{letter-spacing:.12em}
 .pathstrip .sub2{display:block;margin-top:2px;font-size:11px;color:var(--violet);letter-spacing:.14em}
 h2.group{color:var(--gold);font-size:13px;letter-spacing:.26em;font-weight:600;
   margin:30px 0 4px;padding-bottom:7px;border-bottom:1px solid var(--line)}
 h2.group .cnt{color:var(--dim);letter-spacing:.1em}
-.walk{padding:11px 2px 9px;border-bottom:1px solid #12151f}
+.walk{padding:11px 2px 9px;border-bottom:1px solid rgba(238,242,245,0.14)}
 .wtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .wchip{color:var(--gold);font-size:13px;letter-spacing:.05em;white-space:nowrap}
 .wchip .cc{color:var(--dim)}
@@ -94,7 +94,7 @@ canvas.thread{flex:1 1 140px;height:26px;min-width:120px}
 .wstate .st-hit{color:var(--violet)}
 .wstate .st-walking{color:var(--blue)}
 .wstate .st-queued{color:var(--dim)}
-.wstate .st-nowalk{color:#c96a5a}
+.wstate .st-nowalk{color:#f2a196}
 .wsrc{font-size:10.5px;color:var(--dim);letter-spacing:.03em;margin-top:2px;line-height:1.7}
 .wsrc .live{color:var(--blue)}
 .logpanel{margin:30px auto 0;max-width:880px;border:1px solid var(--gold-dim);
@@ -118,7 +118,7 @@ footer{margin:34px 0 0;text-align:center;font-size:10.5px;letter-spacing:.2em;
   h1.title{font-size:21px}
 }
 </style>
-</head>
+<link rel="stylesheet" href="/assets/look.css"></head>
 <body>
 
 <div class="legal">PRIVATE — CONFIDENTIAL · ACCESS BY INVITATION ONLY<br>
@@ -206,7 +206,7 @@ EVERYTHING BEYOND THIS DOOR IS THE CONFIDENTIAL PROPERTY OF MONSTERS INK LLC AND
   <footer>SEQUESTERED&nbsp;YETI&nbsp;·&nbsp;BELLEVUE,&nbsp;NEBRASKA<br>
   LINKED FROM NOWHERE · FOUND ONLY BY THOSE WHO WERE TOLD</footer>
  </div>
-<div style="margin-top:22px;border-top:1px solid #2a3242;padding-top:16px;font-size:13px;line-height:2;color:#8fb6dd"><span style="display:block;letter-spacing:.22em;font-size:11px;font-weight:600;text-transform:uppercase;margin-bottom:6px;color:var(--gold)">The Frontier</span> The newer chambers, in the order they were cut: <a style="color:#2456a6;text-decoration:none" href="/stage/">The Demo Stage</a> · <a style="color:#2456a6;text-decoration:none" href="/seraphim/">Seraphim — the full map</a> · <a style="color:#2456a6;text-decoration:none" href="/value/">Value, Measured</a> · <a style="color:#2456a6;text-decoration:none" href="/fidelity/">The Measured Mind</a> · <a style="color:#2456a6;text-decoration:none" href="/kimberling/">The Kimberling Observatory</a> · <span style="color:var(--gold)">Every Walk · you are here</span> · <a style="color:#2456a6;text-decoration:none" href="/crossings/">The Crossings</a> · <a style="color:#2456a6;text-decoration:none" href="/decoder/">The Decoder Bench</a> · <a style="color:#2456a6;text-decoration:none" href="/census/">The GENESIS Census</a> · <a style="color:#2456a6;text-decoration:none" href="/lattice/">My Lattice on Earth</a>. One site, one walk — the frontier is part of it.</div>
+<div style="margin-top:22px;border-top:1px solid rgba(238,242,245,0.14);padding-top:16px;font-size:13px;line-height:2;color:#aeb9c2"><span style="display:block;letter-spacing:.22em;font-size:11px;font-weight:600;text-transform:uppercase;margin-bottom:6px;color:var(--gold)">The Frontier</span> The newer chambers, in the order they were cut: <a style="color:#e8c87e;text-decoration:none" href="/stage/">The Demo Stage</a> · <a style="color:#e8c87e;text-decoration:none" href="/seraphim/">Seraphim — the full map</a> · <a style="color:#e8c87e;text-decoration:none" href="/value/">Value, Measured</a> · <a style="color:#e8c87e;text-decoration:none" href="/fidelity/">The Measured Mind</a> · <a style="color:#e8c87e;text-decoration:none" href="/kimberling/">The Kimberling Observatory</a> · <span style="color:var(--gold)">Every Walk · you are here</span> · <a style="color:#e8c87e;text-decoration:none" href="/crossings/">The Crossings</a> · <a style="color:#e8c87e;text-decoration:none" href="/decoder/">The Decoder Bench</a> · <a style="color:#e8c87e;text-decoration:none" href="/census/">The GENESIS Census</a> · <a style="color:#e8c87e;text-decoration:none" href="/lattice/">My Lattice on Earth</a>. One site, one walk — the frontier is part of it.</div>
 </main>
 
 <script>

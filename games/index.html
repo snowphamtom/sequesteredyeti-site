@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-look="dark" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -24,30 +24,30 @@
 <link rel="stylesheet" href="/assets/ds/components.css">
 <link rel="stylesheet" href="/assets/ds/bar.css">
 <style>
-body{margin:0;background:var(--ink-0,#0b0f18);color:var(--paper,#f4efe8)}
+body{margin:0;background:var(--ink-0,#07080d);color:var(--paper,#eef2f5)}
 main{max-width:1040px;margin:0 auto;padding:calc(var(--ds-bar-h,64px) + 40px) 20px 64px}
 h1{margin:0 0 6px;font-size:var(--step-4,2.4rem);line-height:1.1}
 .lede{margin:0 0 32px;opacity:.75}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;list-style:none;margin:0;padding:0}
-.grid a{display:block;color:inherit;text-decoration:none;border:1px solid var(--line,#ffffff1f);border-radius:14px;overflow:hidden;background:#ffffff08;transition:border-color .2s}
-.grid a:hover,.grid a:focus-visible{border-color:#f0b35a}
+.grid a{display:block;color:inherit;text-decoration:none;border:1px solid var(--line,rgba(238,242,245,0.122));border-radius:14px;overflow:hidden;background:rgba(238,242,245,0.031);transition:border-color .2s}
+.grid a:hover,.grid a:focus-visible{border-color:rgba(201,164,92,0.55)}
 .grid img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .grid div{padding:12px 14px 14px}
 .grid b{display:block;font-size:1.05rem}
 .grid span{opacity:.72;font-size:.92rem}
-.grid img.sq{object-fit:contain;background:#05070c}
+.grid img.sq{object-fit:contain;background:#07080d}
 @media (max-width:560px){ .ds-bar{ gap:8px; padding-inline:12px; } .ds-mark{ font-size:.625rem; letter-spacing:.04em; } .ds-bar nav{ gap:9px; font-size:.625rem; letter-spacing:.03em; } }
 @media (max-width:359px){ .ds-bar{ padding-inline:8px; gap:6px; } .ds-bar nav{ gap:6px; } }
 .grid li{display:flex;flex-direction:column;gap:10px}
-.buy{align-self:flex-start;display:inline-block!important;padding:9px 18px;border:1px solid #c9a45c!important;border-radius:999px!important;background:none!important;color:#e8c87e!important;text-decoration:none;font-weight:600;white-space:nowrap}
+.buy{align-self:flex-start;display:inline-block!important;padding:9px 18px;border:1px solid rgba(201,164,92,0.55)!important;border-radius:999px!important;background:none!important;color:#e8c87e!important;text-decoration:none;font-weight:600;white-space:nowrap}
 .buy:hover,.buy:focus-visible{background:#e8c87e!important;color:#07080d!important}
 .pick{margin:0 0 24px;opacity:.85}.pick a{color:#e8c87e}
-.set{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin:0 0 32px;padding:18px 20px;border:1px solid #c9a45c57;border-radius:14px}
+.set{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin:0 0 32px;padding:18px 20px;border:1px solid rgba(201,164,92,0.341);border-radius:14px}
 .set div{flex:1 1 280px}.set b{display:block;font-size:1.15rem}.set span{opacity:.75}.set .buy{align-self:center}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 <!--buy--><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Product", "name": "Thimble Hollow", "description": "Grab the treasure, find the hidden snowcaps, get out before the bell. A download that runs offline in a browser on Windows, Mac or Linux.", "url": "https://sequesteredyeti.art/thimble-hollow/", "offers": {"@type": "Offer", "price": "5.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://square.link/u/2A78boKu"}}, {"@context": "https://schema.org", "@type": "Product", "name": "Chameleon Pavilion", "description": "Touch anything; the chameleon catches every note and turns its color. A download that runs offline in a browser on Windows, Mac or Linux.", "url": "https://sequesteredyeti.art/chameleon-pavilion/", "offers": {"@type": "Offer", "price": "5.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://square.link/u/wBv3s0Jv"}}, {"@context": "https://schema.org", "@type": "Product", "name": "Sound Garden 48×48", "description": "Drag the animals into the water to make soft music. A download that runs offline in a browser on Windows, Mac or Linux.", "url": "https://sequesteredyeti.art/games/sound-garden/", "offers": {"@type": "Offer", "price": "5.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://square.link/u/BJgNjy3x"}}, {"@context": "https://schema.org", "@type": "Product", "name": "Pool", "description": "Ripple the water, drag the light, flick the gyroscope. A download that runs offline in a browser on Windows, Mac or Linux.", "url": "https://sequesteredyeti.art/games/pool/", "offers": {"@type": "Offer", "price": "5.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://square.link/u/6Ye9Q2fr"}}, {"@context": "https://schema.org", "@type": "Product", "name": "Web of 48", "description": "Spin a web strand by strand; each one plucks a harp note. A download that runs offline in a browser on Windows, Mac or Linux.", "url": "https://sequesteredyeti.art/games/web-of-48/", "offers": {"@type": "Offer", "price": "5.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://square.link/u/BZZvNsW5"}}, {"@context": "https://schema.org", "@type": "Product", "name": "Glass", "description": "Unlimited rocks. Break everything. A download that runs offline in a browser on Windows, Mac or Linux.", "url": "https://sequesteredyeti.art/glass/", "offers": {"@type": "Offer", "price": "5.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://square.link/u/igOevQgL"}}, {"@context": "https://schema.org", "@type": "Product", "name": "Tops", "description": "Spinning tops that lean, wobble and precess. A download that runs offline in a browser on Windows, Mac or Linux.", "url": "https://sequesteredyeti.art/beyblade-tops/", "offers": {"@type": "Offer", "price": "5.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://square.link/u/E4a5WP4M"}}, {"@context": "https://schema.org", "@type": "Product", "name": "Spades Sovereign Table", "description": "Bid, play and take tricks at a four-seat spades table. A download that runs offline in a browser on Windows, Mac or Linux.", "url": "https://sequesteredyeti.art/games/spades/", "offers": {"@type": "Offer", "price": "5.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://square.link/u/l7Cv9jcU"}}, {"@context": "https://schema.org", "@type": "Product", "name": "Pure Arc Window", "description": "A shape built only from circular arcs. Turn it and look closer. A download that runs offline in a browser on Windows, Mac or Linux.", "url": "https://sequesteredyeti.art/pure-arc/", "offers": {"@type": "Offer", "price": "5.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://square.link/u/wnm7EkKO"}}]</script><!--/buy-->
-</head>
+<link rel="stylesheet" href="/assets/look.css"></head>
 <body>
 <div class="ds-bar"><a class="ds-mark" href="/" data-vt="site-title">Sequestered Yeti</a>
 <nav aria-label="Primary" data-vt="site-nav"><a href="/#systems">Systems</a><a href="/#play">Play</a><a href="/games/" aria-current="page">Games</a></nav></div>

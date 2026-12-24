@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-look="colour" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none';">
 <title>Forge Studio — Living Residual Paradigm · sequesteredyeti.art</title>
 <style>
-body { margin:0; background:#020b0a; color:#e8e4d8; font-family: ui-sans-serif, system-ui, sans-serif; overflow:hidden; }
+body { margin:0; background:#07080d; color:#eef2f5; font-family: ui-sans-serif, system-ui, sans-serif; overflow:hidden; }
 canvas { display:block; width:100vw; height:100vh; }
-#hud { position:fixed; top:12px; left:12px; font-size:11px; letter-spacing:.04em; background:rgba(2,11,10,.72); padding:8px 10px; border:1px solid #c9a227; pointer-events:none; }
-#hud b { color:#c9a227; }
+#hud { position:fixed; top:12px; left:12px; font-size:11px; letter-spacing:.04em; background:rgba(7,8,13,0.72); padding:8px 10px; border:1px solid rgba(201,164,92,0.55); pointer-events:none; }
+#hud b { color:#c9a45c; }
 #controls { position:fixed; bottom:12px; left:12px; font-size:12px; }
-button { background:#0d1b2e; color:#e8e4d8; border:1px solid #c9a227; padding:6px 12px; margin-right:6px; cursor:pointer; }
-#status { position:fixed; bottom:12px; right:12px; font-size:10px; color:#7a5c1e; }
+button { background:#0c0e16; color:#eef2f5; border:1px solid rgba(201,164,92,0.55); padding:6px 12px; margin-right:6px; cursor:pointer; }
+#status { position:fixed; bottom:12px; right:12px; font-size:10px; color:#e8c87e; }
 </style>
-</head>
+<link rel="stylesheet" href="/assets/look.css"></head>
 <body>
 <canvas id="c"></canvas>
 <div id="hud">

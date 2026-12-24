@@ -7,7 +7,7 @@ on:
     - cron: "52 1-22/3 * * *"
   push:
     branches: [main]
-    paths: ["hive/look.cjs", "hive/queen.py", ".github/workflows/hive.yml"]
+    paths: ["hive/look.cjs", "hive/queen.py", "hive/dress.py", ".github/workflows/hive.yml"]
   workflow_dispatch:
 
 permissions:

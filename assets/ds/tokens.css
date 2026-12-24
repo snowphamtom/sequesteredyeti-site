@@ -1,41 +1,42 @@
 /* Monsters Ink design system: tokens.css
-   Dark-first. Colors are written as sRGB hex first (fallback for any browser),
-   then upgraded to OKLCH, then pushed to wide gamut (P3) where the screen can show it.
+   The front page (/assets/front-door/theme.css) sets the palette; these are the same colours under this system's names.
    Meaning colors: green = held, red = broke, amber = near the limit.
    Never rely on color alone: pair every status color with a shape (see components.css .st). */
 :root{
   color-scheme: dark;
 
-  /* ---- surfaces (sRGB fallback) ---- */
-  --ink-0:#020b0a;   /* page */
-  --ink-1:#04110f;   /* section */
-  --ink-2:#062a28;   /* raised */
-  --ink-3:#0a3633;   /* card */
-  --ink-4:#123f3b;   /* card hover */
-  --line:#1d4a46;    /* hairline */
-  --line-2:#2b5f5a;
-  --fg:#eef2f7;      /* text */
-  --fg-2:#c9d6e8;    /* secondary text */
-  --fg-3:#9ec5c2;    /* muted text (4.5:1+ on ink-3) */
-  --navy:#0f2240;
+  /* ---- surfaces: the front page's obsidian, slab by slab ---- */
+  --ink-0:#07080d;   /* page */
+  --ink-1:#0c0e16;   /* section */
+  --ink-2:#11131e;   /* raised */
+  --ink-3:#161925;   /* card */
+  --ink-4:#1c202d;   /* card hover */
+  --line:rgb(201 164 92 / .3);    /* hairline: incised gold */
+  --line-2:rgb(201 164 92 / .5);
+  --fg:#eef2f5;      /* text: pearl */
+  --fg-2:#cfd7dd;    /* secondary text */
+  --fg-3:#aeb9c2;    /* muted text (4.5:1+ on ink-4) */
+  --navy:#12141f;
 
   /* ---- signal + meaning (sRGB fallback) ---- */
-  --signal:#6fd6d3;  /* teal: the brand signal */
-  --signal-ink:#062a28;
-  --gold:#d4af37;
-  --held:#4ade80;    /* green: the claim held */
-  --broke:#f87171;   /* red: the claim broke */
-  --near:#fbbf24;    /* amber: near the limit */
+  --signal:#e8c87e;  /* gold: every action, and nothing else */
+  --signal-ink:#07080d;
+  --gold:#c9a45c;
+  --violet:#a78bfa;  /* the ultraviolet seam: small accents only */
+  --held:#6ee7b7;    /* green: the claim held */
+  --broke:#f2a196;   /* red: the claim broke */
+  --near:#f5b04c;    /* amber: near the limit */
   --held-ink:#05351a; --broke-ink:#3f0b0b; --near-ink:#3a2a02;
 
-  /* light-panel ink (for .light sections) */
-  --paper:#f4f6f8; --paper-2:#ffffff; --paper-line:#d7dde8;
-  --paper-fg:#0f2240; --paper-fg-2:#2c3a55; --paper-fg-3:#4a5873;
-  --held-on-paper:#0a6b28; --broke-on-paper:#9a2b2b; --signal-on-paper:#0b6e6b;
+  /* the .light sections: a raised slab, no longer a white sheet */
+  --paper:#0c0e16; --paper-2:#12141f; --paper-line:rgb(201 164 92 / .3);
+  --paper-fg:#eef2f5; --paper-fg-2:#cfd7dd; --paper-fg-3:#aeb9c2;
+  --held-on-paper:#6ee7b7; --broke-on-paper:#f2a196; --signal-on-paper:#e8c87e;
 
   /* ---- type ---- */
-  --font-sans:"Inter","InterVariable","Inter Fallback",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --font-mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-display:Fraunces,Georgia,serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 
   /* ---- spacing rhythm: 4px base, ~1.5 ratio, fluid at the top end ---- */
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
@@ -45,11 +46,11 @@
   --page:1180px;
 
   /* ---- shape ---- */
-  --r-1:6px; --r-2:10px; --r-3:14px; --r-4:22px; --r-pill:999px;
+  --r-1:4px; --r-2:5px; --r-3:6px; --r-4:8px; --r-pill:6px;
 
   /* ---- depth ---- */
-  --shadow-1:0 1px 0 0 rgb(255 255 255 / .04) inset, 0 1px 2px rgb(0 0 0 / .4);
-  --shadow-2:0 1px 0 0 rgb(255 255 255 / .06) inset, 0 12px 32px -12px rgb(0 0 0 / .6);
+  --shadow-1:inset 0 1px 0 rgb(255 233 168 / .2), inset -1px -1px 0 rgb(0 0 0 / .6), 0 10px 22px rgb(0 0 0 / .4);
+  --shadow-2:inset 0 1px 0 rgb(255 233 168 / .26), 0 14px 30px rgb(0 0 0 / .55), 0 26px 44px rgb(0 0 0 / .4);
   --glow:0 0 0 1px var(--signal), 0 0 24px -4px var(--signal);
 
   /* ---- motion: physical curves ---- */
@@ -60,43 +61,10 @@
   --focus-ring:0 0 0 2px var(--ink-0), 0 0 0 4px var(--signal);
 }
 
-/* OKLCH upgrade: same hues, perceptually even steps */
-@supports (color: oklch(0% 0 0)){
-  :root{
-    --ink-0:oklch(14% .018 185);
-    --ink-1:oklch(17% .022 183);
-    --ink-2:oklch(26% .045 183);
-    --ink-3:oklch(30% .05 184);
-    --ink-4:oklch(35% .055 184);
-    --line:oklch(38% .05 184);
-    --line-2:oklch(46% .06 184);
-    --fg:oklch(96% .008 250);
-    --fg-2:oklch(87% .025 255);
-    --fg-3:oklch(80% .04 190);
-    --signal:oklch(82% .1 190);
-    --gold:oklch(76% .13 92);
-    --held:oklch(81% .18 150);
-    --broke:oklch(72% .16 22);
-    --near:oklch(84% .16 80);
-  }
-}
-/* Wide gamut: richer signal and meaning colors on P3 screens */
-@media (color-gamut: p3){
-  @supports (color: oklch(0% 0 0)){
-    :root{
-      --signal:oklch(83% .13 190);
-      --held:oklch(82% .23 148);
-      --broke:oklch(70% .21 24);
-      --near:oklch(85% .18 78);
-      --gold:oklch(78% .15 90);
-    }
-  }
-}
 /* More contrast when asked: drop translucency, brighten text and lines */
 @media (prefers-contrast: more){
   :root{
-    --fg-2:#ffffff; --fg-3:#e6f2f1; --line:#6fd6d3; --line-2:#9ee8e6;
-    --paper-fg-2:#0f2240; --paper-fg-3:#1c2c48; --paper-line:#5a6b8c;
+    --fg-2:#ffffff; --fg-3:#f3f5f7; --line:#e8c87e; --line-2:#ffe9b0;
   }
 }
 @media (forced-colors: active){
