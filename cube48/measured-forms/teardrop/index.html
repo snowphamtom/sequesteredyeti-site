@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cube 48 · Measured Forms — Form 6 · Teardrop</title>
+<meta name="description" content="Teardrop, Form 6 of 8: r = 0.55·sin(πv)·(1 − 0.35h), exact volume 0.9655462505, measured in the 110,592-cell Cube 48.">
+<style>
+:root{--bg:#07060d;--ink:#f3ead2;--gold:#e8c476;--mut:#a99f8a;--line:#3a3350}
+*{box-sizing:border-box}html,body{margin:0;background:radial-gradient(120% 90% at 78% 8%,#1b1433 0,var(--bg) 55%);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+main{max-width:980px;margin:0 auto;padding:28px 20px 56px}
+.eyebrow{font-family:ui-monospace,Menlo,monospace;letter-spacing:.28em;font-size:12px;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(44px,9vw,84px);line-height:.95;margin:.12em 0 .1em;font-weight:400}
+.formula{font-size:clamp(16px,3.4vw,24px);color:#fff;line-height:1.5}
+.stage{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0a0814;margin:22px 0;touch-action:none}
+canvas{display:block;width:100%;height:min(68vh,640px);cursor:grab}
+.hint{position:absolute;left:14px;bottom:10px;font-family:ui-monospace,monospace;font-size:12px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:top}
+th{color:var(--gold);font-weight:400;letter-spacing:.08em}
+.num{text-align:right;white-space:nowrap}
+.note{color:var(--mut);line-height:1.55}
+a{color:var(--gold)}
+.seam{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:26px 0}
+</style></head><body><main>
+<div class="eyebrow">Cube 48 · Measured Forms · Form 6 of 8</div>
+<h1>Teardrop</h1>
+<p class="formula">r = 0.55·sin(πv)·(1 − 0.35h), turning as it rises:<br>
+V = 2π·0.3025·(½ + 0.1225(⅙ − 1/π²))</p>
+<div class="stage"><canvas id="c" aria-label="Interactive Teardrop measured in 110,592 cells. Drag to turn, pinch or scroll to zoom."></canvas>
+<div class="hint">drag to turn · pinch or scroll to zoom</div></div>
+<table>
+<tr><th>Measure</th><th class="num">Value</th><th>Rule</th></tr>
+<tr><td>Exact</td><td class="num">0.96555</td><td>V = 0.9655462505…</td></tr>
+<tr><td>Measured, 110,592 cells</td><td class="num">0.96555</td><td>48-layer midpoint disks: 0.9655462758</td></tr>
+<tr><td>Difference</td><td class="num">&lt; 0.0001 %</td><td>0.0000026 % under the layer rule</td></tr>
+<tr><td>Cells inside</td><td class="num">13,328</td><td>binary cell-centre count, of 48³ = 110,592</td></tr>
+<tr><td>Shell / interior cells</td><td class="num">2,200 / 11,128</td><td>6-neighbour shell</td></tr>
+<tr><td>Cell-centre volume</td><td class="num">0.96412</td><td>13,328 × 8/110,592 — 0.148 % under exact</td></tr>
+</table>
+<div class="seam"></div>
+<p class="note">Parametrization, stated plainly: height h ∈ [−1, 1], v = (h+1)/2,
+solid of revolution about the h axis inside the cube [−1,1]³. Under that reading the
+stated exact volume is exact, and the stated measured value and difference hold for
+48-layer midpoint disk integration. They do not hold for binary cell-centre counting,
+which is shown separately above — both rules, neither hidden.</p>
+<p class="note">Filled with 48 frames from each of 12 recorded clips in the source form —
+576 frame slots, carried here as 12 sectors × 48 layers of spectrum colour
+(380–750 nm). The recorded frames themselves are not held in this page and are not
+claimed. Render twist is π·h, visual only; the source gives no twist rate.
+Forms 1–5, 7 and 8 are not held here; this page is Form 6 only.</p>
+<p class="note"><a href="/">sequesteredyeti.art</a> · <a href="/horizon/">Cube 48 · Horizon</a></p>
+</main>
+<script>
+"use strict";
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const N=48,cells=[];
+const radius=h=>0.55*Math.sin(Math.PI*(h+1)/2)*(1-0.35*h);
+for(let iy=0;iy<N;iy++){const h=-1+2*(iy+.5)/N,r=radius(h);
+ for(let ix=0;ix<N;ix++){const x=-1+2*(ix+.5)/N;
+  for(let iz=0;iz<N;iz++){const z=-1+2*(iz+.5)/N;
+   if(x*x+z*z<=r*r)cells.push({x,y:h,z,layer:iy,
+     sector:((Math.floor((Math.atan2(z,x)+Math.PI)/(Math.PI/6))%12)+12)%12});}}}
+console.assert(cells.length===13328,'inside cells',cells.length);
+let yaw=.7,pitch=.32,zoom=1,drag=null,pinch=0;
+function spectrum(t){
+ const stops=[[148,0,211],[75,0,220],[0,90,255],[0,200,180],[60,220,60],[240,220,0],[255,130,0],[240,30,20]];
+ const s=Math.min(.999,Math.max(0,t))*7,i=Math.floor(s),f=s-i,a=stops[i],b=stops[i+1];
+ return a.map((v,k)=>Math.round(v+(b[k]-v)*f));}
+function draw(){
+ const dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;
+ if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const cx=W/2,cy=H/2,S=Math.min(W,H)*.42*zoom;
+ const cyaw=Math.cos(yaw),syaw=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const pts=cells.map(p=>{
+   const tw=Math.PI*p.y,ct=Math.cos(tw),st=Math.sin(tw);
+   const x=p.x*ct-p.z*st,z=p.x*st+p.z*ct,y=p.y;
+   const X=x*cyaw+z*syaw,Z=-x*syaw+z*cyaw;
+   const Y=y*cp-Z*sp,D=y*sp+Z*cp;
+   return{sx:cx+X*S,sy:cy-Y*S,d:D,layer:p.layer,sector:p.sector};});
+ pts.sort((a,b)=>a.d-b.d);
+ for(const p of pts){
+   const c=spectrum(p.layer/47),light=.45+.55*((p.d+1.4)/2.8);
+   ctx.fillStyle=p.sector===0?`rgba(232,196,118,${.35+.6*light})`
+                     :`rgba(${c[0]},${c[1]},${c[2]},${.18+.62*light})`;
+   const s=Math.max(1.1,S/48*1.5);
+   ctx.beginPath();ctx.arc(p.sx,p.sy,s/2,0,6.283185307);ctx.fill();}
+ ctx.strokeStyle='rgba(232,196,118,.85)';ctx.lineWidth=1.4;
+ for(const side of[-1,1]){ctx.beginPath();
+  for(let i=0;i<=96;i++){const h=-1+2*i/96,r=radius(h)*side;
+    const X=r*cyaw,Y=h*cp-(-r*syaw)*sp;
+    const sx=cx+X*S,sy=cy-Y*S;i?ctx.lineTo(sx,sy):ctx.moveTo(sx,sy);}
+  ctx.stroke();}
+}
+let raf=0;const queue=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw();});};
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;
+ yaw+=(e.clientX-drag.x)*.008;pitch=Math.max(-1.4,Math.min(1.4,pitch+(e.clientY-drag.y)*.008));
+ drag={x:e.clientX,y:e.clientY};queue();});
+cv.addEventListener('pointerup',()=>drag=null);
+cv.addEventListener('wheel',e=>{e.preventDefault();
+ zoom=Math.max(.45,Math.min(3.2,zoom*Math.exp(-e.deltaY*.0012)));queue();},{passive:false});
+cv.addEventListener('touchmove',e=>{if(e.touches.length===2){e.preventDefault();
+ const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,
+                    e.touches[0].clientY-e.touches[1].clientY);
+ if(pinch)zoom=Math.max(.45,Math.min(3.2,zoom*d/pinch));pinch=d;queue();}},{passive:false});
+cv.addEventListener('touchend',()=>pinch=0);
+addEventListener('resize',queue);draw();
+</script></body></html>
