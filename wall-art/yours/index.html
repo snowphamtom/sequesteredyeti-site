@@ -23,14 +23,21 @@ p{color:var(--pearl-dim);margin:0 0 14px}
 </main>
 <script>
 (async () => {
-  const names = {"falls": "Porcelain falls", "jade": "Jade tree in layered paper"}, files = {"falls": "porcelain-falls-18x32in-300dpi.jpg", "jade": "jade-tree-in-layered-paper-18x32in-300dpi.jpg"}, q = new URLSearchParams(location.search), g = q.get('g'), k = q.get('k'), $ = i => document.getElementById(i);
-  if (!Object.hasOwn(names, g || '') || !k) { $('say').textContent = 'This page opens from your Square checkout. If you paid and landed here without a download, reply to your Square receipt.'; return; }
+  const names = {"falls": "Porcelain falls", "jade": "Jade tree in layered paper"}, files = {"falls": "porcelain-falls-18x32in-300dpi.jpg", "jade": "jade-tree-in-layered-paper-18x32in-300dpi.jpg"}, hook = 'https://hook.us2.make.com/gjckw2jf2c5wgcetaybfexfv165bpibj', q = new URLSearchParams(location.search), g = q.get('g'), o = q.get('orderId') || q.get('transactionId'), $ = i => document.getElementById(i); let k = q.get('k');
+  if (!Object.hasOwn(names, g || '') || !(k || o)) { $('say').textContent = 'This page opens from your Square checkout. If you paid and landed here without a download, reply to your Square receipt.'; return; }
   $('t').textContent = names[g];
+  // Square sends the buyer back with the order's id. The key comes only after Square itself says that order is paid.
+  for (let n = 0; !k && n < 5; n++) {
+    $('say').textContent = 'Checking your payment…'; if (n) await new Promise(r => setTimeout(r, 3000));
+    try { k = (await (await fetch(hook + '?' + new URLSearchParams({ g, o }))).json()).k || ''; } catch { }
+  }
+  if (!k) { $('say').textContent = 'Your payment is not showing yet. Wait a minute and reload this page. If it still will not open, reply to your Square receipt and it will be put right.'; return; }
+  history.replaceState(null, '', '?' + new URLSearchParams({ g, k }));
   try {
     const raw = Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
     const r = await fetch(g + '.bin'); if (!r.ok) throw Error('missing');
-    const b = new Uint8Array(await r.arrayBuffer()), jpg = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12), additionalData: new TextEncoder().encode(g) }, key, b.slice(12));
-    const a = $('get'); a.href = URL.createObjectURL(new Blob([jpg], { type: 'image/jpeg' })); a.download = files[g]; a.hidden = false; $('how').hidden = false;
+    const b = new Uint8Array(await r.arrayBuffer()), file = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12), additionalData: new TextEncoder().encode(g) }, key, b.slice(12));
+    const a = $('get'); a.href = URL.createObjectURL(new Blob([file], { type: files[g].endsWith('.jpg') ? 'image/jpeg' : 'application/zip' })); a.download = files[g]; a.hidden = false; $('how').hidden = false;
     $('say').textContent = 'Thank you. It is yours to keep.';
   } catch { $('say').textContent = 'This download would not open. Reply to your Square receipt and it will be put right.'; }
 })();
