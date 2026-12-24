@@ -1,20 +1,12 @@
 {
- "at": "2026-12-24T00:45Z",
+ "at": "2026-12-24T00:58Z",
  "opened": 123,
  "heavy": [
   "/altyerr/",
-  "/altyerr/chioni/",
   "/horizon/",
   "/watch/"
  ],
- "mend": [
-  {
-   "at": "/racing/",
-   "wrong": [
-    "503 /racing/road_part.js"
-   ]
-  }
- ],
+ "mend": [],
  "doors": [
   {
    "at": "/4d-brain/",
