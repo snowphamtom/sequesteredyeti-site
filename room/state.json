@@ -1,8 +1,9 @@
 {
- "at": "2026-12-24T01:55Z",
+ "at": "2026-12-24T02:15Z",
  "opened": 123,
  "heavy": [
   "/altyerr/",
+  "/altyerr/chioni/",
   "/horizon/"
  ],
  "mend": [],
@@ -415,7 +416,7 @@
   {
    "at": "/wall-art/",
    "title": "Marble Wall Art",
-   "about": "Finished still pictures: pencil, paper and stone, drawn stroke by stroke by our own code. Pick one and save it."
+   "about": "Finished still pictures: pencil, paper and stone, drawn stroke by stroke by our own code. Pick one and save it, or drop in a picture of yours and watch it get drawn."
   },
   {
    "at": "/work/bloom/",
