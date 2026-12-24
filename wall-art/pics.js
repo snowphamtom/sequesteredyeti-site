@@ -1,4 +1,7 @@
 const PICS=[
+ {id:"ages",name:"One city, three ages",alt:"An overgrown ruined city in a cracked wall; through its gate stands the same city when it was white, and through that gate the city when it was new and gold"},
+ {id:"thread",name:"Walker in thread",alt:"A robed figure walking, drawn only in fine white threads that stream away into the air"},
+ {id:"log",name:"Hollow log",alt:"Pencil drawing of a fallen hollow trunk among ferns, with tall trees fading into mist behind it"},
  {id:"plaster",name:"Tree in plaster",alt:"A twisting tree pressed out of white plaster, with cut leaves, scrolls and roses at its foot and two moths"},
  {id:"bark",name:"Old bark",alt:"Pencil drawing of an old trunk, deep plates of bark parting round a healed knot"},
  {id:"city",name:"City in the cracked wall",alt:"A plaster wall split open, with a white city of stacked domes standing inside the break"},
