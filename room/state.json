@@ -1,18 +1,11 @@
 {
- "at": "2026-12-24T10:34Z",
+ "at": "2026-12-24T10:43Z",
  "opened": 125,
  "heavy": [
   "/altyerr/",
   "/horizon/"
  ],
- "mend": [
-  {
-   "at": "/altyerr/chioni/",
-   "wrong": [
-    "503 /altyerr/chioni/sculpt_data.json"
-   ]
-  }
- ],
+ "mend": [],
  "doors": [
   {
    "at": "/4d-brain/",
