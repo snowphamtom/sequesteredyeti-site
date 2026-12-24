@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Marble Wall Art</title>
+<meta name="description" content="Type an idea and it is carved in marble, on your own device: a flat drawing with warped perspective, half out of the screen and half in."><meta name="theme-color" content="#f6f3ed"><meta property="og:type" content="website"><meta property="og:title" content="Marble Wall Art"><meta property="og:description" content="Type an idea and it is carved in marble, on your own device: a flat drawing with warped perspective, half out of the screen and half in."><meta property="og:image" content="https://sequesteredyeti.art/wall-art/card.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://sequesteredyeti.art/wall-art/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>#home{position:fixed;z-index:2;left:12px;top:calc(14px + env(safe-area-inset-top));padding:8px 12px;min-height:40px;display:flex;align-items:center;border-radius:4px;background:#f6f3edeb;color:#2b2320;text-decoration:none;font-size:1rem}@media(max-width:599px){#home span{display:none}#title{max-width:calc(100vw - 128px)}}</style>
+<style>
+:root{color-scheme:light;--ink:#2b2320;--paper:#f6f3ed;--line:#cfc7ba;--deep:#17543f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#8d8478;color:var(--ink);font-family:Optima,"Gill Sans Nova","Gill Sans",Candara,"Segoe UI",sans-serif;font-size:1rem}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+#title{position:fixed;left:0;right:0;top:calc(14px + env(safe-area-inset-top));margin:0 auto;width:fit-content;max-width:calc(100vw - 32px);padding:6px 14px;border-radius:4px;background:#f6f3edeb;font-size:1.125rem;font-weight:500;text-align:center;overflow-wrap:anywhere;pointer-events:none}
+#wait{position:fixed;left:50%;top:36%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:4px;background:#f6f3edeb}#wait[hidden]{display:none}
+#dock{position:fixed;left:0;right:0;bottom:0;background:var(--paper);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px;}
+#dock{grid-template-columns:minmax(0,720px);justify-content:center}#dock>*{width:100%}
+form{display:flex;gap:8px}
+#idea{flex:1;min-width:0;height:48px;padding:0 14px;font:inherit;font-size:1.0625rem;color:var(--ink);background:#fff;border:1.5px solid #8b8073;border-radius:6px}#idea::placeholder{color:#6d6359;opacity:1}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,#idea:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+#go{height:48px;padding:0 20px;border-radius:6px;background:var(--deep);color:#fff;font-size:1.0625rem;white-space:nowrap}
+#ideas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}#ideas::-webkit-scrollbar{display:none}#ideas button{flex:none;min-height:40px;padding:0 10px;text-decoration:underline;text-decoration-color:#a99d8d;text-underline-offset:4px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+#modes{display:flex;border:1.5px solid #8b8073;border-radius:6px;overflow:hidden}#modes button{min-height:42px;padding:0 13px;white-space:nowrap}#modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tools{display:flex;gap:2px}.tools button{white-space:nowrap;min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a99d8d}
+#hand::before,#furn::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.45em;border:1.5px solid currentColor;border-radius:3px;vertical-align:-.05em}#hand[aria-pressed=true]::before,#furn[aria-pressed=true]::before{background:var(--deep);box-shadow:inset 0 0 0 2px var(--paper)}
+.scale{display:flex;align-items:center;gap:10px}#scale{flex:1;min-width:0;height:36px;margin:0;accent-color:var(--deep)}#ratio{min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.chips{display:flex}.chips button{width:34px;height:42px;display:grid;place-items:center}.chips i{width:26px;height:26px;border-radius:50%;border:1px solid #0004}.chips button[aria-pressed=true] i{outline:2.5px solid var(--ink);outline-offset:2px}#walls i{border-radius:4px}
+body[data-mode=glass] #dock{background:none;pointer-events:none}body[data-mode=glass] #dock>*{display:none}body[data-mode=glass] #dock>form{display:flex;pointer-events:auto}body[data-mode=glass] #say:not(:empty){display:block;width:fit-content;margin:auto;padding:4px 12px;border-radius:4px;background:var(--paper)}body[data-mode=glass] #dock>.last{display:flex;pointer-events:auto;width:fit-content;margin:auto}body[data-mode=glass] #dock>.scale{display:flex;pointer-events:auto;width:min(100%,460px);margin:auto;padding:0 14px;border-radius:6px;background:var(--paper)}body[data-mode=glass] .last .tools{display:none}body[data-mode=glass] #modes{background:var(--paper)}body[data-mode=glass] #title{opacity:0}
+#say{min-height:1.3em;margin:0;font-size:.9375rem;color:#4d443c}#say.bad{color:#8a1f1a}#say:empty{display:none}
+#stoneName{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@media(max-width:420px){#dock{gap:6px;padding-top:10px}.chips button{width:32px}#modes{font-size:.9375rem}#modes button{padding:0 7px}.tools button{padding:0 7px}}
+@media(max-width:560px){.pal{flex-wrap:nowrap;justify-content:flex-start;gap:10px;overflow-x:auto;scrollbar-width:none}.pal::-webkit-scrollbar{display:none}.pal .chips{flex:none}#walls{padding-left:10px;border-left:1.5px solid var(--line)}}
+@media(min-width:960px) and (min-aspect-ratio:6/5){body:not([data-mode=glass]) #dock{left:auto;top:0;width:380px;align-content:center;gap:18px;padding:24px}body:not([data-mode=glass]) #dock #ideas{flex-wrap:wrap;overflow:visible;margin-left:-10px}body:not([data-mode=glass]) #dock .row{gap:14px}body:not([data-mode=glass]) #modes{width:100%}body:not([data-mode=glass]) #modes button{flex:auto;padding:0 4px;font-size:.9375rem}body:not([data-mode=glass]) #title{right:380px}body:not([data-mode=glass]) .tools{margin-left:-8px;width:100%;justify-content:space-between}}
+@media(max-width:380px){#modes button{padding:0 5px}}
+@media(max-height:480px){#ideas,#say{display:none}}
+#no{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:var(--paper);font-size:1.125rem}
+</style></head><body>
+<a id="home" href="/" aria-label="Sequestered Yeti, home">←<span>&nbsp;Sequestered Yeti</span></a><canvas id="c" aria-label="The marble panel on the wall. Tap to step closer or back; move over it to move the lamp."></canvas>
+<h1 id="title">Marble Wall Art</h1><div id="wait" role="status">Cutting the stone</div>
+<div id="dock"><form id="form"><input id="idea" maxlength="400" autocomplete="off" enterkeyhint="go" placeholder="What should the wall show?" aria-label="What should the wall show?"><button id="go">Carve it</button></form>
+<p id="say" role="status"></p><div id="ideas" role="group" aria-label="Ready pictures"></div>
+<div class="scale"><span>1:48</span><input id="scale" type="range" min="-1" max="1" step="0.001" value="0" aria-label="Scale"><span id="near">48:1</span><output id="ratio" for="scale">1:1</output></div>
+<div class="row pal"><div id="stones" class="chips" role="group" aria-label="Marble"></div><div id="walls" class="chips" role="group" aria-label="Wall colour"></div><span id="stoneName" aria-live="polite"></span></div>
+<div class="row last"><div id="modes" role="group" aria-label="View"></div><div class="tools"><button id="hand" type="button" aria-pressed="true">Hand</button><button id="furn" type="button" aria-pressed="false">Furniture</button><button id="photo" type="button">Photo</button><button id="save" type="button" hidden>Save</button></div></div></div>
+<input id="file" type="file" accept="image/*" hidden>
+<div id="no" hidden>This needs WebGL 2 with float textures. Try a newer browser or phone.</div>
+<script src="carve.js?v=3a28b6c1"></script><script src="paint.js?v=3a28b6c1"></script><script src="worlds.js?v=3a28b6c1"></script><script src="plans.js?v=3a28b6c1"></script><script src="pieces.js?v=3a28b6c1"></script><script src="app.js?v=3a28b6c1"></script>
+</body></html>

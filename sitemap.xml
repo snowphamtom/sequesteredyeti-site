@@ -31,5 +31,6 @@
   <url><loc>https://sequesteredyeti.art/work/roster/</loc><priority>0.6</priority></url>
   <url><loc>https://sequesteredyeti.art/app/</loc><priority>0.5</priority></url>
   <url><loc>https://sequesteredyeti.art/relay/</loc><priority>0.3</priority></url>
+  <url><loc>https://sequesteredyeti.art/wall-art/</loc><priority>0.8</priority></url>
   <url><loc>https://sequesteredyeti.art/film/</loc><priority>0.7</priority></url>
 </urlset>
