@@ -1,0 +1,67 @@
+name: visual hive
+
+# In charge of how the site looks. Eight cells mirror the live site and touch nothing on it. Every eighth of a day the next cell takes
+# its turn, so each page is looked at once a day; a change to the hive, or a run by hand, sends all eight at once.
+on:
+  schedule:
+    - cron: "52 1-22/3 * * *"
+  push:
+    branches: [main]
+    paths: ["hive/look.cjs", "hive/queen.py", ".github/workflows/hive.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: visual-hive
+
+jobs:
+  turn:
+    runs-on: ubuntu-latest
+    outputs:
+      cells: ${{ steps.t.outputs.cells }}
+    steps:
+      - id: t
+        run: |
+          if [ "${{ github.event_name }}" = schedule ]; then echo "cells=[$(( 10#$(date -u +%H) / 3 ))]"; else echo "cells=[0,1,2,3,4,5,6,7]"; fi | tee -a "$GITHUB_OUTPUT"
+  cell:
+    needs: turn
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        cell: ${{ fromJSON(needs.turn.outputs.cells) }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm i --prefix /tmp/pw playwright@1 && /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+      - run: NODE_PATH=/tmp/pw/node_modules node hive/look.cjs --cell ${{ matrix.cell }}/8 --out /tmp/hive
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cell-${{ matrix.cell }}
+          path: /tmp/hive
+          retention-days: 3
+  queen:
+    needs: cell
+    if: always() && needs.cell.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/hive
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Mamma Mia"; git config user.email "conductor@users.noreply.github.com"
+          for try in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard FETCH_HEAD
+            python3 hive/queen.py /tmp/hive > /tmp/said && git add -A
+            git commit -qm "Hive: $(head -1 /tmp/said)"
+            if git push -q origin HEAD:main; then cat /tmp/said | tee -a "$GITHUB_STEP_SUMMARY"; gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; exit 0; fi
+            sleep 5
+          done
+          exit 1
