@@ -12,7 +12,7 @@ a{color:#57c8ff}
 .note{color:#ffffff88}
 code{color:#ffd94a}
 </style>
-</head>
+<meta property="og:title" content="Site Time — sequesteredyeti.art"><meta property="og:image" content="https://sequesteredyeti.art/hive/cards/time.jpg"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
 <h1>SITE TIME — CONSTANT CLOCK</h1>
 <p>One clock for the whole site: <b>America/Chicago, ISO-8601, anchored to the push commit time.</b> Every page stamped in a push carries that push's commit time, not its own build time, so timestamps never drift from page to page and any reader can verify them against the public commit.</p>
@@ -57,5 +57,5 @@ code{color:#ffd94a}
 <p class="note">Ledger rule: this page lags its own latest stamp by one push, by construction — the push that delivers this page cannot contain its own commit time; the next ledger update records it.</p>
 <p class="note">Per-page stamps ride on each page's next push: a page already live keeps its verified bytes until it is next pushed, at which point it carries that push's commit time in its footer. This page is the site-wide stamp in the meantime, and it is updated with every push.</p>
 <p class="note">This site is store and build space, not the main entry. The main entry is the Pass gate; the site's public face carries no interior standing.</p>
-</body>
+<a id="hive-home" href="/" aria-label="Sequestered Yeti, home" style="position:fixed;z-index:2147483000;bottom:max(10px,env(safe-area-inset-bottom));left:max(10px,env(safe-area-inset-left));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#07080db3;color:#e8c87e;border:1px solid #c9a45c80;font:20px/1 system-ui,sans-serif;text-decoration:none">←</a></body>
 </html>

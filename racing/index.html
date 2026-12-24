@@ -3937,5 +3937,5 @@ cover.classList.add('world'); go.disabled = false; go.textContent = 'Drive';
 const start = () => { if (cover.classList.contains('gone')) return; cover.classList.add('gone'); go.blur(); engine(window.__drive); };
 go.addEventListener('click', start); addEventListener('keydown', e => { if (/^(Arrow|Enter| )/.test(e.key)) start(); });
 </script>
-</body>
+<a id="hive-home" href="/" aria-label="Sequestered Yeti, home" style="position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#07080db3;color:#e8c87e;border:1px solid #c9a45c80;font:20px/1 system-ui,sans-serif;text-decoration:none">←</a></body>
 </html>
