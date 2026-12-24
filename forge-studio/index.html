@@ -7,157 +7,111 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none';">
 <title>Forge Studio — Living Residual Paradigm · sequesteredyeti.art</title>
 <style>
-body { margin:0; background:#07080d; color:#eef2f5; font-family: ui-sans-serif, system-ui, sans-serif; overflow:hidden; }
-canvas { display:block; width:100vw; height:100vh; }
-#hud { position:fixed; top:12px; left:12px; font-size:11px; letter-spacing:.04em; background:rgba(7,8,13,0.72); padding:8px 10px; border:1px solid rgba(201,164,92,0.55); pointer-events:none; }
-#hud b { color:#c9a45c; }
-#controls { position:fixed; bottom:12px; left:12px; font-size:12px; }
-button { background:#0c0e16; color:#eef2f5; border:1px solid rgba(201,164,92,0.55); padding:6px 12px; margin-right:6px; cursor:pointer; }
-#status { position:fixed; bottom:12px; right:12px; font-size:10px; color:#e8c87e; }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#07080d;color:#eef2f5;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;cursor:pointer;touch-action:manipulation}
+#hud{position:fixed;top:max(18px,env(safe-area-inset-top));left:22px;pointer-events:none;color:#aeb9c2;font-variant-numeric:tabular-nums}
+#hud h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.05;margin:0 0 8px;color:#eef2f5}
+#hud span{color:#e8c87e}
+#who{position:fixed;right:22px;top:max(22px,env(safe-area-inset-top));margin:0;padding:0;list-style:none;text-align:right;color:#8b96a0;pointer-events:none;line-height:1.75}
+#who li{transition:color .6s}#who .in{color:#e8c87e}
+#controls{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:22px;display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:44px;padding:0 16px;font:inherit;background:rgba(7,8,13,.7);color:#eef2f5;border:1px solid rgba(201,164,92,.5);border-radius:4px;cursor:pointer}
+button:hover{background:rgba(201,164,92,.14);color:#e8c87e}
+#status{position:fixed;bottom:max(28px,env(safe-area-inset-bottom));right:22px;color:#aeb9c2}
+@media (max-width:640px){#who{display:none}#status{bottom:104px;left:22px;right:22px}}
 </style>
 <link rel="stylesheet" href="/assets/look.css"></head>
 <body>
-<canvas id="c"></canvas>
-<div id="hud">
-<b>FORGE STUDIO</b> · living residual paradigm<br>
-density <span id="d">0.42</span> · CYC 0.420 s · SZ 192<br>
-seats visible: <span id="s">3</span> · residuals open: <span id="r">4</span><br>
-claimed ≤ interior · HERO LOCK ACK held
-</div>
+<canvas id="c" role="img" aria-label="A pearl egg standing on a dark floor, lit from above. Gold ribs close round it as the density rises, and a door opens in its side."></canvas>
+<div id="hud"><h1>Forge Studio</h1>
+Density <span id="d">0.42</span>, cycle 0.420 s, size 192<br>
+Seats visible <span id="s">2</span> of 12, residuals open <span id="r">4</span><br>
+Claimed ≤ interior</div>
+<ul id="who" aria-hidden="true"></ul>
 <div id="controls">
-<button id="raise">raise density</button>
-<button id="cryst">crystallize</button>
-<button id="reset">reset</button>
+<button id="raise">Raise density</button>
+<button id="cryst">Crystallize</button>
+<button id="reset">Reset</button>
 </div>
-<div id="status">living · residual math · locked baseline</div>
+<div id="status" role="status">Tap the egg to raise the density</div>
 <script>
-const c = document.getElementById('c');
-const gl = c.getContext('webgl2', {antialias:true, preserveDrawingBuffer:true});
-if (!gl) { document.body.innerHTML = '<p style="padding:2em">WebGL2 required</p>'; throw 0; }
+const $ = id => document.getElementById(id), c = $('c');
+const gl = c.getContext('webgl2', {antialias:false, alpha:false});
+if (!gl) { document.body.innerHTML = '<p style="padding:2em">This figure needs WebGL 2. Turn on graphics acceleration in the browser to see it.</p>'; throw 0; }
 
 const seats = [
-  {name:'Cartographer', thr:0.35},
-  {name:'Explorer', thr:0.40},
-  {name:'Mathematician', thr:0.45},
-  {name:'Builder', thr:0.50},
-  {name:'Destroyer', thr:0.55},
-  {name:'Judge', thr:0.60},
-  {name:'Mutator', thr:0.65},
-  {name:'Synthesizer', thr:0.70},
-  {name:'Physicist', thr:0.72},
-  {name:'Experimentalist', thr:0.75},
-  {name:'Historian', thr:0.78},
-  {name:'Cryptographer', thr:0.80}
+  {name:'Cartographer', thr:0.35}, {name:'Explorer', thr:0.40}, {name:'Mathematician', thr:0.45}, {name:'Builder', thr:0.50},
+  {name:'Destroyer', thr:0.55}, {name:'Judge', thr:0.60}, {name:'Mutator', thr:0.65}, {name:'Synthesizer', thr:0.70},
+  {name:'Physicist', thr:0.72}, {name:'Experimentalist', thr:0.75}, {name:'Historian', thr:0.78}, {name:'Cryptographer', thr:0.80}
 ];
+$('who').innerHTML = seats.map(s => '<li>' + s.name + '</li>').join('');
+const CYC = 0.420, ASPECT = 393.0 / 852.0; // measured phone frustum
+let density = 0.42, shown = 0.42, t = 0, scale = 1, mx = 0, my = 0, px = 0, py = 0;
+const grown = seats.map(s => density >= s.thr ? 1 : 0);
 
-let density = 0.42;
-let t = 0;
-const CYC = 0.420;
-const ASPECT = 393.0 / 852.0; // measured phone frustum
-
-function resize() {
-  c.width = innerWidth * devicePixelRatio;
-  c.height = innerHeight * devicePixelRatio;
-  gl.viewport(0, 0, c.width, c.height);
-}
-addEventListener('resize', resize); resize();
-
-const vs = `#version 300 es
-in vec2 p; out vec2 uv;
-void main(){ uv=p*0.5+0.5; gl_Position=vec4(p,0,1); }`;
 const fs = `#version 300 es
-precision highp float;
-in vec2 uv; out vec4 o;
-uniform float t, density, cyc, aspect;
-uniform vec2 res;
-
-// residual leftover measurement (claimed <= interior)
-float residual(float d){ return smoothstep(0.42, 0.90, d); }
-
-void main(){
-  vec2 p = (uv-0.5)*2.0*vec2(aspect, 1.0);
-  float ang = atan(p.y, p.x);
-  float r = length(p);
-  float breath = 0.5 + 0.5 * sin(t / cyc * 6.28318530718);
-  float egg = smoothstep(0.38 + 0.04*breath, 0.32, r);
-  vec3 col = mix(vec3(0.02,0.05,0.04), vec3(0.85,0.78,0.92), egg);
-
-  // density-gated GRIMM rings
-  for(int i=0; i<12; i++){
-    float a = float(i) * 0.5235987756;
-    float thr = 0.35 + float(i)*0.04;
-    if(density < thr) continue;
-    float d = abs(mod(ang - a + 3.14159265, 6.2831853) - 3.14159265);
-    float ring = smoothstep(0.12, 0.08, d) * smoothstep(0.62, 0.55, r) * smoothstep(0.48, 0.55, r);
-    col += ring * vec3(0.79, 0.63, 0.15) * (0.35 + 0.35*breath) * residual(density);
-  }
-
-  // nacre skin (thin angular modulation)
-  float nacre = 0.015 * sin(ang * 12.0 + t * 0.4) * residual(density);
-  col += nacre * vec3(0.9, 0.85, 0.75);
-
-  // air-disc residual layer
-  float air = smoothstep(0.55, 0.62, r) * (0.4 + 0.3*sin(t / cyc)) * residual(density);
-  col += air * vec3(0.6, 0.75, 0.85);
-
-  // door hinge (density threshold)
-  float door = smoothstep(0.5, 0.52, density) * smoothstep(0.15, 0.05, abs(ang));
-  col = mix(col, vec3(0.9, 0.85, 0.7), door * 0.55);
-
-  // living residual field
-  col *= 0.85 + 0.15 * residual(density);
-  o = vec4(col, 1.0);
-}`;
-function compile(type, src){
-  const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-  if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
-  return s;
-}
+precision highp float; out vec4 o; uniform vec2 res, look; uniform float t, dens, seat[12]; uniform int ss;
+const float P = 3.14159265;
+float rib(float a){ return seat[int(mod(floor(a/(2.*P)*12. + .5), 12.))]; }
+float E(vec3 p){ float k = .735*(1.075 - .15*(clamp(p.y, -1.2, 1.2) + 1.)); return length(vec3(p.x/k, p.y, p.z/k)) - 1.; }
+float egg(vec3 p){ return E(p)*.55; }
+vec2 map(vec3 p){
+  float a = atan(p.x, p.z), s = 2.*P/12., d0 = egg(p);
+  float door = smoothstep(.5, .74, dens); vec2 q = vec2(p.x, max(p.y + .02, 0.) + min(p.y + .40*door, 0.)); float hole = max(length(q) - .235*door, -p.z), skin = E(p)*.72;
+  float shell = max(d0, -(d0 + .045)); if (door > .001) shell = max(shell, -hole); vec2 m = vec2(shell, 1.);
+  if (door > .001) { float in0 = length(p - vec3(0,-.1,0)) - .20*door; if (in0 < m.x) m = vec2(in0, 3.); }
+  float k = floor(a/s + .5), b = a - k*s, g = rib(a), w = length(p.xz)*sin(b), h = clamp(p.y, -.93, -.93 + 1.86*g);
+  float hit = length(vec3(w, skin - .010, p.y - h)) - .0165*smoothstep(0., .1, g); if (g < .01) hit = 1.; hit = max(hit*.62, -hole);
+  if (door > .01) { float ring = length(vec2(hole, skin - .004)) - .019; if (p.z > 0. && ring*.6 < hit) hit = ring*.6; }
+  if (hit < m.x) m = vec2(hit, 2.);
+  float fl = p.y + 1.0; if (fl < m.x) m = vec2(fl, 4.); return m; }
+vec3 nor(vec3 p){ vec2 e = vec2(.0012, -.0012); return normalize(e.xyy*map(p + e.xyy).x + e.yyx*map(p + e.yyx).x + e.yxy*map(p + e.yxy).x + e.xxx*map(p + e.xxx).x); }
+float shade(vec3 p, vec3 l){ float r = 1., s = .03; for (int i = 0; i < 26; i++){ float h = map(p + l*s).x; r = min(r, 9.*h/s); s += clamp(h, .025, .16); if (r < .01 || s > 3.) break; } return clamp(r, 0., 1.); }
+vec3 sky(vec3 d, vec3 L){ float u = max(d.y, 0.); vec3 k = mix(vec3(.012,.013,.022), vec3(.05,.052,.078), u); k += vec3(1.,.90,.70)*smoothstep(.86, .985, dot(d, L))*2.6; k += vec3(.49,.36,1.)*pow(max(dot(d, normalize(vec3(.9,.05,-.35))), 0.), 7.)*.55; return k; }
+vec3 ray(vec2 at){
+  vec2 u = (at*2. - res)/min(res.y, res.x*1.42); u.y += .01; vec3 L = normalize(vec3(-.45, .82, .42));
+  float yaw = look.x*.55 + .30, el = .16 + look.y*.12; vec3 ro = vec3(sin(yaw)*cos(el), sin(el), cos(yaw)*cos(el))*4.6, f = normalize(vec3(0., -.03, 0.) - ro), r = normalize(cross(f, vec3(0,1,0))), up = cross(r, f), rd = normalize(f*3.12 + r*u.x + up*u.y);
+  float s = 2.6, id = 0.; vec2 m; for (int i = 0; i < 96; i++){ m = map(ro + rd*s); if (m.x < .0009*s*.4) { id = m.y; break; } s += m.x*.92; if (s > 12.) break; }
+  vec3 col = vec3(.0275,.0314,.051); float heart = smoothstep(.5, .74, dens);
+  if (id > 0.){ vec3 p = ro + rd*s, n = id == 4. ? vec3(0,1,0) : nor(p), v = -rd, h = normalize(L + v), rf = reflect(rd, n); float nl = max(dot(n, L), 0.), sh = nl > 0. ? shade(p + n*.004, L) : 0., fr = pow(1. - max(dot(n, v), 0.), 5.), ao = clamp(map(p + n*.10).x/.075, 0., 1.)*.6 + .4;
+    if (id == 1.){ float th = 1.9*max(dot(n, v), 0.) + .22*sin(p.y*5.2 + 1.3*sin(p.x*3.1) + p.z*2.4) + .06*sin(p.y*23. + p.x*9.); vec3 film = .5 + .5*cos(2.*P*(th*vec3(1., 1.16, 1.36) + vec3(.02,.34,.60)));
+      vec3 base = mix(vec3(.84,.81,.79), film*vec3(1.,.94,1.), .10 + .22*fr); float wrap = clamp(dot(n, L)*.6 + .4, 0., 1.); bool inner = egg(p) < -.018; if (inner) base = vec3(.62,.44,.22);
+      col = base*(nl*sh*1.05*vec3(1.,.95,.86) + wrap*wrap*.16*vec3(1.,.86,.80) + ao*vec3(.050,.052,.080)); col += sky(rf, L)*(.10 + .55*fr)*ao*mix(vec3(1), film, .30); col += pow(max(dot(n, h), 0.), 190.)*sh*vec3(1.,.96,.88)*1.1;
+      col += vec3(.49,.36,1.)*pow(1. - max(dot(n, v), 0.), 3.)*.20*smoothstep(-.2, 1., n.x); if (inner) col += vec3(1.,.70,.32)*heart*.5; }
+    else if (id == 2.){ vec3 F = mix(vec3(.90,.66,.28), vec3(1.,.95,.80), fr); col = F*(sky(rf, L)*1.25 + nl*sh*.62*vec3(1.,.93,.8) + .045*ao) + pow(max(dot(n, h), 0.), 70.)*sh*vec3(1.,.90,.62)*1.3; }
+    else if (id == 3.) col = mix(vec3(.96,.60,.22), vec3(1.,.93,.74), pow(max(dot(n, v), 0.), .7))*1.35;
+    else { float q = length(p.xz), sd = shade(p + vec3(0,.003,0), L); vec3 k = vec3(.040,.043,.064)*(.25 + 1.5*sd*exp(-q*q*.22)); float occ = 1. - .75*exp(-max(q - .22, 0.)*4.2); k *= occ; vec3 q2 = p, rr = rf; float w = .02; vec3 glint = vec3(0); for (int i = 0; i < 34; i++){ vec2 g = map(q2 + rr*w); if (g.x < .004 && g.y < 3.5){ glint = g.y == 2. ? vec3(.62,.45,.18) : g.y == 3. ? vec3(1.,.7,.35) : vec3(.40,.385,.40)*(.35 + .65*clamp(nor(q2 + rr*w).x*-.5 + .6, 0., 1.)); break; } w += max(g.x, .012); if (w > 3.) break; }
+      k += glint*(.10 + .5*fr)*exp(-w*.9); float a = atan(p.x, p.z), ring = abs(q - 1.16), aa = .005; float st = seat[int(mod(floor(a/(2.*P)*12. + .5), 12.))], gap = smoothstep(.02, .03, abs(abs(mod(a/(2.*P)*12. + .5, 1.) - .5) - .5)); k += vec3(.79,.64,.36)*(1. - smoothstep(.004, .004 + aa, ring))*gap*(.10 + .75*st)*(.35 + sd); 
+      k += vec3(1.,.66,.28)*heart*.55*exp(-pow(length(p.xz - vec2(0,.95))*1.9, 2.)); col = mix(k, vec3(.0275,.0314,.051), smoothstep(1.4, 4.2, q)); } }
+  col += vec3(.79,.64,.36)*.05*exp(-dot(u - vec2(-.35,.9), u - vec2(-.35,.9))*.8);
+  col = col/(1. + col*.28)*1.16; return pow(col, vec3(.83)); }
+void main(){ vec3 col = vec3(0); if (ss == 1) col = ray(gl_FragCoord.xy); else { for (int i = 0; i < 4; i++) col += ray(gl_FragCoord.xy + (vec2(i == 0 ? .125 : i == 1 ? -.375 : i == 2 ? .375 : -.125, i == 0 ? -.375 : i == 1 ? -.125 : i == 2 ? .125 : .375))); col *= .25; } col += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233)))*43758.5453) - .5)/170.; o = vec4(col, 1.); }`;
+const mk = (k, src) => { const s = gl.createShader(k); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };
 const prog = gl.createProgram();
-gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
-gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
-gl.linkProgram(prog); gl.useProgram(prog);
-
-const buf = gl.createBuffer();
-gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
-const loc = gl.getAttribLocation(prog, 'p');
-gl.enableVertexAttribArray(loc);
-gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-
-const uT = gl.getUniformLocation(prog, 't');
-const uD = gl.getUniformLocation(prog, 'density');
-const uC = gl.getUniformLocation(prog, 'cyc');
-const uA = gl.getUniformLocation(prog, 'aspect');
-const uR = gl.getUniformLocation(prog, 'res');
-
-function draw(){
-  t += 0.016;
-  gl.uniform1f(uT, t);
-  gl.uniform1f(uD, density);
-  gl.uniform1f(uC, CYC);
-  gl.uniform1f(uA, ASPECT);
-  gl.uniform2f(uR, c.width, c.height);
-  gl.drawArrays(gl.TRIANGLES, 0, 6);
-  document.getElementById('d').textContent = density.toFixed(2);
-  const vis = seats.filter(s => density >= s.thr).length;
-  document.getElementById('s').textContent = vis;
-  document.getElementById('r').textContent = Math.max(0, 4 - Math.floor((density - 0.42) / 0.1));
-  requestAnimationFrame(draw);
-}
-draw();
-
-document.getElementById('raise').onclick = () => { density = Math.min(0.95, density + 0.07); };
-document.getElementById('reset').onclick = () => { density = 0.42; };
-document.getElementById('cryst').onclick = () => {
-  const receipt = { density, cyc: CYC, sz: 192, aspect: ASPECT, seats: seats.filter(s => density >= s.thr).map(s => s.name), ts: Date.now() };
-  document.getElementById('status').textContent = 'crystallized · living residual · open residuals remain open';
-  console.log('Frost receipt', receipt);
-};
-c.addEventListener('click', e => {
-  const x = (e.clientX / innerWidth) * 2 - 1;
-  if (Math.abs(x) < 0.15) density = Math.min(0.95, density + 0.07);
-});
+gl.attachShader(prog, mk(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ gl_Position = vec4(vec2(gl_VertexID==1?3:-1, gl_VertexID==2?3:-1), 0, 1); }')); gl.attachShader(prog, mk(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); gl.useProgram(prog);
+const U = n => gl.getUniformLocation(prog, n), uR = U('res'), uT = U('t'), uD = U('dens'), uS = U('seat'), uL = U('look'), uA = U('ss');
+let asked = 0, slow = 0, last = 0;
+function resize() { const k = Math.min(devicePixelRatio || 1, 2) * scale; c.width = Math.round(innerWidth * k); c.height = Math.round(innerHeight * k); wake(); }
+function words() {
+  $('d').textContent = density.toFixed(2); const vis = seats.filter(s => density >= s.thr).length; $('s').textContent = vis;
+  $('r').textContent = Math.max(0, 4 - Math.floor((density - 0.42) / 0.1 + 1e-6)); [...$('who').children].forEach((li, i) => li.classList.toggle('in', density >= seats[i].thr)); }
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+/* Drawn only while something moves: a rib growing, the door opening, the view following the hand. */
+function draw(now) {
+  asked = 0; const dt = Math.min(.05, (now - last) / 1000 || .016), e = still.matches ? 1 : 1 - Math.exp(-dt * 5); last = now; let far = 0; const go = (a, b) => { const n = a + (b - a) * e; far = Math.max(far, Math.abs(b - n)); return Math.abs(b - n) < .0015 ? b : n; };
+  shown = go(shown, density); px = go(px, mx); py = go(py, my); seats.forEach((s, i) => grown[i] = go(grown[i], density >= s.thr ? 1 : 0));
+  gl.viewport(0, 0, c.width, c.height); gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, t); gl.uniform1f(uD, shown); gl.uniform1fv(uS, grown); gl.uniform2f(uL, px, py); gl.uniform1i(uA, far > .0015 ? 1 : 4); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (far > .0015) { if (dt > .034 && ++slow > 5 && scale > .5) { scale *= .8; slow = 0; resize(); } wake(); } }
+function wake() { if (!asked) { asked = requestAnimationFrame(draw); } }
+const set = d => { density = Math.round(d * 100) / 100; words(); last = performance.now(); wake(); };
+addEventListener('resize', resize); addEventListener('pointermove', e => { mx = (e.clientX / innerWidth) * 2 - 1; my = 1 - (e.clientY / innerHeight) * 2; wake(); });
+$('raise').onclick = () => set(Math.min(0.95, density + 0.07)); $('reset').onclick = () => { set(0.42); $('status').textContent = 'Tap the egg to raise the density'; };
+$('cryst').onclick = () => { const receipt = {density, cyc: CYC, sz: 192, aspect: ASPECT, seats: seats.filter(s => density >= s.thr).map(s => s.name), ts: Date.now()}; $('status').textContent = 'Crystallized with ' + receipt.seats.length + ' seats. Open residuals stay open.'; console.log('Frost receipt', receipt); };
+c.addEventListener('click', e => { if (Math.abs((e.clientX / innerWidth) * 2 - 1) < Math.min(.5, .55 * innerHeight / innerWidth)) $('raise').click(); });
+words(); resize();
 </script>
+<a id="hive-home" href="/" aria-label="Sequestered Yeti, home" style="position:fixed;z-index:9;bottom:max(76px,env(safe-area-inset-bottom));left:22px;color:#e8c87e;text-decoration:none">← Home</a>
 </body>
 </html>
