@@ -1,9 +1,8 @@
 {
- "at": "2026-12-24T19:16Z",
- "opened": 125,
+ "at": "2026-12-24T23:38Z",
+ "opened": 126,
  "heavy": [
   "/altyerr/",
-  "/altyerr/chioni/",
   "/horizon/"
  ],
  "mend": [],
@@ -422,6 +421,11 @@
    "at": "/wall-art/",
    "title": "Marble Wall Art",
    "about": "Finished still pictures: a yeti in the ice, a marble dragon, pencil, paper and stone. Each one says how it was made. Pick one and save it, or drop in a picture of yours and watch it get drawn."
+  },
+  {
+   "at": "/wall-art/flower/",
+   "title": "Flower of life, endless",
+   "about": "A flower of life made of moving points of light, the same at every size. Turn it, touch it, and travel through it without end."
   },
   {
    "at": "/work/bloom/",
