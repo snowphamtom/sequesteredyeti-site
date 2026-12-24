@@ -1,4 +1,9 @@
 const PICS=[
+ {id:"yeti",name:"The yeti under the broken moon",alt:"A white yeti with curved horns and amber eyes raises one hand on a frozen lake at night, its fur lit from behind by a broken marble moon with a golden seed inside"},
+ {id:"wiring",name:"Wiring the yeti",video:"pics/wiring.mp4",alt:"Film, 28 seconds: gold threads fly out of the broken moon and lay down the bones, organs, vessels, nerves, muscles, skin and white fur of the yeti"},
+ {id:"dissection",name:"The yeti, layer by layer",alt:"The same yeti drawn back in layers from fur to skin, muscles, blood vessels, nerves, organs and bone, under the broken moon"},
+ {id:"marrow",name:"From hair to marrow",alt:"Layers of the body under the fur with every cell drawn: hairs in their roots, skin, fat, muscle, tendon, cartilage, rings of bone cells and red marrow"},
+ {id:"moon",name:"What it was, what it is",alt:"A broken marble moon with a young tree at its heart; its reflection in the water is still whole, and its shadow on the wall is the great tree it will become"},
  {id:"worlds",name:"A world in the hollow",alt:"Pencil drawing of a hollow log; inside it glows a green paper world with a tree, and inside its moon stands a golden city"},
  {id:"ages",name:"One city, three ages",alt:"An overgrown ruined city in a cracked wall; through its gate stands the same city when it was white, and through that gate the city when it was new and gold"},
  {id:"thread",name:"Walker in thread",alt:"A robed figure walking, drawn only in fine white threads that stream away into the air"},
