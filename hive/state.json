@@ -1,34 +1,28 @@
 {
- "at": "2026-12-24T09:21Z",
- "pages_looked_at": 123,
+ "at": "2026-12-24T13:19Z",
+ "pages_looked_at": 124,
  "pages_each_judge_would_change": {
   "Hand": 10,
-  "Door": 44,
-  "Frame": 16,
-  "Ink": 13
+  "Door": 24,
+  "Ink": 10,
+  "Frame": 1
  },
  "pages": {
   "/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/4d-brain/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Hand": {
      "198×4px: INPUT": [
       "phone"
      ]
-    },
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
     }
    }
   },
   "/DRAWING_ROOM/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -39,7 +33,7 @@
    }
   },
   "/alphabet-garden/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -50,7 +44,7 @@
    }
   },
   "/altyerr/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "heavy": "page.goto: Timeout 30000ms exceeded.",
    "wrong": {
     "Door": {
@@ -61,17 +55,19 @@
    }
   },
   "/altyerr/chioni/": {
-   "looked": "2026-12-24T09:21Z",
-   "heavy": "too heavy to judge here"
-  },
-  "/altyerr/tools/gather-cycle-organize/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
+   "heavy": "too heavy to judge here",
    "wrong": {
-    "Frame": {
-     "299px too wide": [
+    "Door": {
+     "no way out": [
       "phone"
      ]
-    },
+    }
+   }
+  },
+  "/altyerr/tools/gather-cycle-organize/": {
+   "looked": "2026-12-24T13:19Z",
+   "wrong": {
     "Ink": {
      "contrast 4.0 needs 4.5: Python 3.8+, standard library only.": [
       "phone",
@@ -81,83 +77,41 @@
    }
   },
   "/app/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/beyblade-tops/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/boards/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Frame": {
-     "99px too wide": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/boards/data-biography/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Frame": {
-     "102px too wide": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/boards/diu-status/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Frame": {
-     "71px too wide": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/boards/full-fix/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Frame": {
-     "673px too wide": [
-      "phone"
+     "24px too wide": [
+      "computer"
      ]
     }
    }
   },
   "/boards/monetization-derivation/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Frame": {
-     "71px too wide": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/boards/monetization-odds/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Frame": {
-     "71px too wide": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/boards/position-examination/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Frame": {
-     "178px too wide": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/brain-map/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Hand": {
      "85×20px: ZOOM SEL": [
@@ -172,26 +126,14 @@
      "57×21px: +15MS": [
       "phone"
      ]
-    },
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
     }
    }
   },
   "/cave/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Ink": {
      "9px words: sequesteredyeti.art • OWN CAVE V1 • AUTO": [
-      "phone",
-      "computer"
-     ]
-    },
-    "Door": {
-     "no way out": [
       "phone",
       "computer"
      ]
@@ -199,10 +141,10 @@
    }
   },
   "/census/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/chameleon-pavilion/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -213,101 +155,60 @@
    }
   },
   "/chioni/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/christmas/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/contact/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/corpus/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Frame": {
-     "265px too wide": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/crimson-dragon/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/crossings/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/cube48/measured-forms/teardrop/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/data/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/data/anchor/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/data/codec-sets/": {
-   "looked": "2026-12-24T09:21Z",
-   "heavy": "page.screenshot: Timeout 30000ms exceeded."
+   "looked": "2026-12-24T13:19Z"
   },
   "/data/genesis-census/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/data/hdl-decoders/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/data/kimberling/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/data/spectral/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/data/v4-sidon/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/data/verify/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/decoder/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/derivatives/": {
-   "looked": "2026-12-24T09:21Z",
-   "heavy": "page.screenshot: Timeout 30000ms exceeded.",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Ink": {
-     "contrast 4.0 needs 4.5: iPhone gate “This is Yeti the conductor”": [
-      "phone",
-      "computer"
-     ],
-     "contrast 4.2 needs 4.5: GENERATE MOST IMPRESSIVE": [
-      "phone",
-      "computer"
-     ],
      "9px words: OWN KEYS": [
       "phone",
       "computer"
@@ -315,13 +216,21 @@
      "9px words: OWN LEDGER": [
       "phone",
       "computer"
+     ],
+     "9px words: OWN CO-OP": [
+      "phone",
+      "computer"
+     ],
+     "9px words: residualPlate.sol": [
+      "phone",
+      "computer"
      ]
     },
     "Hand": {
-     "142×4px: INPUT": [
+     "134×4px: INPUT": [
       "phone"
      ],
-     "274×16px: INPUT": [
+     "273×16px: INPUT": [
       "phone"
      ]
     },
@@ -334,10 +243,10 @@
    }
   },
   "/djinn/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/earth-cpu/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Hand": {
      "49×21px: PLAY": [
@@ -352,17 +261,11 @@
      "154×16px: INPUT": [
       "phone"
      ]
-    },
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
     }
    }
   },
   "/earth-lattice/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Hand": {
      "53×21px: FULL": [
@@ -374,17 +277,11 @@
      "61×21px: RESET": [
       "phone"
      ]
-    },
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
     }
    }
   },
   "/enter/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -395,54 +292,39 @@
    }
   },
   "/examine/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/fidelity/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/film/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/forge-studio/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
+   "heavy": "too heavy to judge here",
    "wrong": {
     "Door": {
      "no way out": [
-      "phone",
       "computer"
      ]
     }
    }
   },
   "/forge/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Frame": {
-     "59px too wide": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/games/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/games/arcworks/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/games/cube48/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/games/pool/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Hand": {
      "50×3px: Note": [
@@ -461,18 +343,10 @@
    }
   },
   "/games/seraphim-reckoning/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/games/sound-garden/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -483,7 +357,7 @@
    }
   },
   "/games/spades/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Hand": {
      "332×16px: Custom target score": [
@@ -493,19 +367,19 @@
    }
   },
   "/games/web-of-48/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/games/yours/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/gate/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/glass/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/glutton-ai/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -516,18 +390,10 @@
    }
   },
   "/halloween/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/heimdall-live/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -538,18 +404,18 @@
    }
   },
   "/horizon/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
+   "heavy": "page.goto: Timeout 30000ms exceeded.",
    "wrong": {
     "Door": {
      "no way out": [
-      "phone",
-      "computer"
+      "phone"
      ]
     }
    }
   },
   "/horizon/chioni/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "heavy": "page.screenshot: Timeout 30000ms exceeded.",
    "wrong": {
     "Door": {
@@ -561,17 +427,10 @@
    }
   },
   "/index/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Frame": {
-     "440px too wide": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/jungle-groove/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Ink": {
      "9px words: live website": [
@@ -600,61 +459,44 @@
    }
   },
   "/kimberling/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/kimberling/perspectives/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/kimberling/walks/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/lantern-garden/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/lattice/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/lean/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Ink": {
      "contrast 3.2 needs 4.5: HERO LOCK ACK held. Open residuals remai": [
-      "phone",
-      "computer"
+      "phone"
      ]
     }
    }
   },
   "/living/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/living/fold/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/living/swarm/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/matrixx/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/measured-house/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Hand": {
      "23×26px: 1": [
@@ -669,35 +511,21 @@
      "23×26px: 4": [
       "phone"
      ]
-    },
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
     }
    }
   },
   "/microsoft/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/monetize/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Ink": {
-     "contrast 3.4 needs 4.5: $2,000,000 ceiling • 24mo": [
+     "9.75px words: H": [
       "phone",
       "computer"
      ],
-     "contrast 4.0 needs 4.5: Pre-release": [
-      "phone",
-      "computer"
-     ],
-     "contrast 4.0 needs 4.5: Open": [
-      "phone",
-      "computer"
-     ],
-     "contrast 4.0 needs 4.5: Close": [
+     "9.75px words: solv": [
       "phone",
       "computer"
      ]
@@ -711,105 +539,44 @@
    }
   },
   "/organism/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Frame": {
-     "142px too wide": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/particles/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/pass/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Ink": {
-     "contrast 2.8 needs 4.5: Monsters Ink LLC · Taylor Heller, Founde": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/perspectives/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Frame": {
-     "61px too wide": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/prime/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/pure-arc/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/racing/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/record/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Frame": {
-     "640px too wide": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/relay/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/rff1/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/sbir/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Ink": {
-     "contrast 3.4 needs 4.5: $2,000,000 ceiling • 24mo": [
+     "9.75px words: H": [
       "phone",
       "computer"
      ],
-     "contrast 4.0 needs 4.5: Pre-release": [
-      "phone",
-      "computer"
-     ],
-     "contrast 4.0 needs 4.5: Open": [
-      "phone",
-      "computer"
-     ],
-     "contrast 4.0 needs 4.5: Close": [
+     "9.75px words: solv": [
       "phone",
       "computer"
      ]
@@ -823,7 +590,7 @@
    }
   },
   "/sbir/10-10-filing-ready/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Ink": {
      "contrast 3.9 needs 4.5: 17/17": [
@@ -859,18 +626,10 @@
    }
   },
   "/seed-of-life/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/seraphim-desk/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Ink": {
      "6.72px words: SERAPHIM DESK · UNIFIED": [
@@ -911,23 +670,17 @@
      "81×21px: expand all": [
       "phone"
      ]
-    },
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
     }
    }
   },
   "/seraphim/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/software/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/software/live-cycle/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -938,7 +691,7 @@
    }
   },
   "/sound-garden/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -949,13 +702,13 @@
    }
   },
   "/srat20/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/stage/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/swarm-ai/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -966,50 +719,24 @@
    }
   },
   "/swarm/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/thimble-hollow/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/thousand-cube/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z",
+   "heavy": "too heavy to judge here"
   },
   "/time/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/toy-universe-inception/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/twenty-one/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
-    "Frame": {
-     "92px too wide": [
-      "phone"
-     ]
-    },
-    "Ink": {
-     "contrast 4.4 needs 4.5: Design: ~/workspace/twenty-one/DESIGN.md": [
-      "phone",
-      "computer"
-     ]
-    },
     "Door": {
      "no way out": [
       "phone",
@@ -1019,41 +746,27 @@
    }
   },
   "/value/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/vault/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z"
+  },
+  "/wall-art/": {
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
-    "Frame": {
-     "149px too wide": [
-      "phone"
-     ]
-    },
-    "Ink": {
-     "contrast 3.6 needs 4.5: / 1,128": [
-      "phone",
-      "computer"
-     ],
-     "contrast 3.6 needs 4.5: · record 944 / 124 / 60": [
-      "phone",
-      "computer"
-     ],
-     "contrast 3.6 needs 4.5: / 7,140": [
-      "phone",
-      "computer"
-     ],
-     "contrast 3.6 needs 4.5: · record 244 / 340 / 245 / 98 / 17": [
+    "Door": {
+     "#falls goes nowhere": [
       "phone",
       "computer"
      ]
     }
    }
   },
-  "/wall-art/": {
-   "looked": "2026-12-24T09:21Z"
+  "/wall-art/yours/": {
+   "looked": "2026-12-24T13:19Z"
   },
   "/watch/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "heavy": "page.screenshot: Timeout 30000ms exceeded.",
    "wrong": {
     "Door": {
@@ -1065,54 +778,46 @@
    }
   },
   "/work/bloom/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/work/coil/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/work/colosseum/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/work/fontenelle-gyro-window/": {
-   "looked": "2026-12-24T09:21Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-24T13:19Z"
   },
   "/work/glass/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/work/lit-wall/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/work/roster/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/work/sound-garden/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/work/specimen/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/work/the-king/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/work/the-network/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/work/the-walker/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/working-copy/": {
-   "looked": "2026-12-24T09:21Z"
+   "looked": "2026-12-24T13:19Z"
   },
   "/yeti/": {
-   "looked": "2026-12-24T09:21Z",
+   "looked": "2026-12-24T13:19Z",
    "wrong": {
     "Ink": {
      "9.5px words: PACKS v1.0 · REFINEMENT CYCLE 4": [
