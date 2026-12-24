@@ -1,15 +1,16 @@
 {
- "at": "2026-12-24T10:43Z",
+ "at": "2026-12-24T13:32Z",
  "opened": 125,
  "heavy": [
   "/altyerr/",
+  "/altyerr/chioni/",
   "/horizon/"
  ],
  "mend": [],
  "doors": [
   {
    "at": "/4d-brain/",
-   "title": "JETT'S 4D BRAIN",
+   "title": "Jett's 4D Brain",
    "about": ""
   },
   {
@@ -79,7 +80,7 @@
   },
   {
    "at": "/brain-map/",
-   "title": "THE BRAIN MAP",
+   "title": "The Brain Map",
    "about": ""
   },
   {
@@ -174,7 +175,7 @@
   },
   {
    "at": "/earth-cpu/",
-   "title": "THE EARTH CPU",
+   "title": "The Earth CPU",
    "about": ""
   },
   {
@@ -304,7 +305,7 @@
   },
   {
    "at": "/measured-house/",
-   "title": "THE MEASURED HOUSE — a graphing series",
+   "title": "The Measured House",
    "about": "Six graph plates and a judge slate, drawn from measured records only, on the staggered-ignition rotational weave. Nothing random."
   },
   {
@@ -369,7 +370,7 @@
   },
   {
    "at": "/seed-of-life/",
-   "title": "THE SEED OF LIFE",
+   "title": "The Seed of Life",
    "about": ""
   },
   {
