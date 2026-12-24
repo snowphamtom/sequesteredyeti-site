@@ -1,4 +1,6 @@
 const PICS=[
+ {id:"plaster",name:"Tree in plaster",alt:"A twisting tree pressed out of white plaster, with cut leaves, scrolls and roses at its foot and two moths"},
+ {id:"bark",name:"Old bark",alt:"Pencil drawing of an old trunk, deep plates of bark parting round a healed knot"},
  {id:"city",name:"City in the cracked wall",alt:"A plaster wall split open, with a white city of stacked domes standing inside the break"},
  {id:"falls",name:"Porcelain falls",alt:"Blue and white porcelain gorge with a pine, a three-tier tower, a stone bridge over a waterfall and a boatman below"},
  {id:"jade",name:"Jade tree in layered paper",alt:"A leafy green tree on a misty hill under a white paper moon, seen through fifteen sheets of torn pale green paper"},
