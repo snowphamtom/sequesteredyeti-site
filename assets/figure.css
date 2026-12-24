@@ -1,0 +1,37 @@
+/* The frame around a drawn figure: drawing first, readings beside it on a wide screen and under it on a phone.
+   The drawing takes the largest square the window allows, so nothing is cut off or overlaps. */
+html,body{margin:0;background:none!important;color:#eef2f5;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+html{min-height:100%;background:radial-gradient(74rem 34rem at 38% -10rem,rgba(201,164,92,.15),transparent 72%) no-repeat #07080d!important}
+.fig{box-sizing:border-box;display:grid;gap:14px 40px;max-width:1240px;margin:0 auto;padding:16px 16px 76px;--art:min(100vw - 32px,640px);grid-template-columns:minmax(0,1fr);justify-items:center}
+.fig *{box-sizing:border-box}
+.fig-head{width:100%;padding-right:56px}
+.fig-head h1{font:300 clamp(1.7rem,4vw,2.6rem)/1.08 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:0 0 6px;color:#eef2f5}
+.fig-head p{margin:0;color:#aeb9c2;max-width:46ch}
+.fig-art{position:relative;width:var(--art);height:var(--art);overflow:hidden;touch-action:manipulation}
+.fig-art canvas{position:absolute;left:0;top:0;display:block}
+.fig-art .ov{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;line-height:1.2;font:500 12px/1.25 "IBM Plex Mono",ui-monospace,monospace;color:#eef2f5;background:none;border:0;padding:0;text-shadow:0 0 6px #07080d,0 0 3px #07080d,0 1px 2px #07080d}
+.fig-art .tag{cursor:pointer;padding:9px 6px}.fig-art .tag:hover,.fig-art .tag.on{color:#e8c87e}
+.fig-art small{display:block;font-size:11px;color:#aeb9c2}
+.fig-bar{width:100%;max-width:var(--art);display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-variant-numeric:tabular-nums;color:#aeb9c2}
+.fig button.b{font:500 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:42px;padding:0 15px;border-radius:5px;border:1px solid rgba(201,164,92,.55);background:linear-gradient(180deg,#171925,#0c0e16);box-shadow:inset 0 1px 0 rgba(255,233,168,.16);color:#eef2f5;cursor:pointer}
+.fig button.b:hover{border-color:#e8c87e;color:#e8c87e}.fig button.b:active{background:#0a0b12}.fig button.b.main{background:linear-gradient(180deg,#e8c87e,#c9a45c);color:#07080d;border-color:#e8c87e}
+.fig :focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
+.fig input[type=range]{-webkit-appearance:none;appearance:none;flex:1 1 130px;min-width:120px;height:42px;background:none;margin:0;cursor:pointer}
+.fig input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(180deg,#000 50%,rgba(201,164,92,.7) 50%)}
+.fig input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(180deg,#000 50%,rgba(201,164,92,.7) 50%)}
+.fig input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8.5px;border-radius:50%;border:0;background:radial-gradient(circle at 34% 28%,#fff6dc,#e8c87e 38%,#7d6231);box-shadow:0 3px 6px rgba(0,0,0,.6)}
+.fig input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:0;background:radial-gradient(circle at 34% 28%,#fff6dc,#e8c87e 38%,#7d6231)}
+.fig-side{width:100%;display:grid;gap:18px;align-content:start}
+.pan{border-top:1px solid rgba(201,164,92,.35);box-shadow:inset 0 1px 0 -0px #000;padding-top:10px;min-width:0}
+.pan h2{font:500 12px/1.3 "IBM Plex Mono",ui-monospace,monospace;color:#e8c87e;margin:0 0 6px}
+.pan .say{color:#aeb9c2;margin:0;overflow-wrap:anywhere}
+.pan dl{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;margin:0}
+.pan dt{color:#aeb9c2}.pan dd{margin:0;text-align:right;color:#eef2f5;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.keys{display:flex;flex-wrap:wrap;gap:4px 6px;margin:0 -8px}
+.keys button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px 0 8px;border:1px solid transparent;border-radius:5px;background:none;color:#eef2f5;font:inherit;cursor:pointer}
+.keys button:hover,.keys button.on{border-color:rgba(201,164,92,.5);background:#12141f}
+.keys i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,var(--c) 45%,#07080d 130%)}
+.keys b{font-weight:400;color:#aeb9c2;font-variant-numeric:tabular-nums}
+@media(min-width:900px){
+.fig{--art:min(100vh - 116px,100vw - 460px,860px);grid-template-columns:var(--art) minmax(300px,380px);grid-template-rows:auto 1fr auto;justify-content:center;align-items:start;padding:24px 32px 20px;height:max(100vh,560px);grid-template-rows:auto minmax(0,1fr) auto}
+.fig-art{grid-area:1/1/3/2}.fig-bar{grid-area:3/1}.fig-head{grid-area:1/2;padding:22px 0 0}.fig-side{grid-area:2/2/4/3;max-height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(201,164,92,.5) transparent;padding-right:10px}}
