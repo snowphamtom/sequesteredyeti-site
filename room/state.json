@@ -1,11 +1,10 @@
 {
- "at": "2026-12-24T03:23Z",
+ "at": "2026-12-24T03:55Z",
  "opened": 124,
  "heavy": [
   "/altyerr/",
   "/altyerr/chioni/",
-  "/horizon/",
-  "/thousand-cube/"
+  "/horizon/"
  ],
  "mend": [],
  "doors": [
