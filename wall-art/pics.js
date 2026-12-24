@@ -1,4 +1,5 @@
 const PICS=[
+ {id:"flower",name:"Flower of life, endless",video:"pics/flower.mp4",r:.8,live:"https://sequesteredyeti.art/wall-art/flower/",alt:"Film, 17 seconds: a flower of life made of moving points of light, with the same flower inside it at every size, turning from blue to green to gold and back"},
  {id:"walk",name:"Out of the ice",gen:1,alt:"A huge horned yeti in long matted cream fur walks out of a blue ice cave toward the camera, one foot planted in the snow beside a dark pool that mirrors him"},
  {id:"portrait",name:"The yeti up close",gen:1,alt:"Head and shoulders of the yeti: creased dark face, amber eyes, two short tusks, weathered ram horns and a pale beard hung with ice"},
  {id:"dragon",name:"Dragon out of marble",gen:1,alt:"A cream marble dragon with antlers and whiskers coils out of a black marble frame on a wall, its head and claw past the edge, throwing real shadows"},
