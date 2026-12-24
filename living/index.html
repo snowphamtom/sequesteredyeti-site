@@ -1,35 +1,35 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html data-look="colour" lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="index,follow"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><title>Snow</title>
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#07080d"><meta name="color-scheme" content="dark"><title>Snow</title>
 <meta name="description" content="Hello, I'll be your personal Snow and escort. How can I help you?">
 <style id="snow-style">/* Dead code removed 2026-12-23: final cascade only. Snow + reflection, response, text. */
-:root{--gold:rgb(255 243 214);--deep:rgb(117 101 140);--light:rgb(255 243 214);--light-rgb:255 243 214;--light-x:62%;--light-y:30%;--light-i:1}
+:root{--gold:#eef2f5;--deep:#a78bfa;--light:#eef2f5;--light-rgb:255 243 214;--light-x:62%;--light-y:30%;--light-i:1}
 *{box-sizing:border-box}html,body{height:100%}
-body{margin:0;background:rgb(0 0 0);color:var(--gold);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
-button{min-height:48px;border-radius:999px;border:1px solid var(--deep);background:var(--deep);color:rgb(0 0 0);font-weight:750;cursor:pointer}
+body{margin:0;background:#07080d;color:var(--gold);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
+button{min-height:48px;border-radius:999px;border:1px solid var(--deep);background:var(--deep);color:#07080d;font-weight:750;cursor:pointer}
 input{font:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--light);outline-offset:3px}
-#space12{position:relative;height:100svh;overflow:hidden;background:radial-gradient(80vmax 60vmax at var(--light-x) var(--light-y),rgb(var(--light-rgb)/calc(.22*var(--light-i))),transparent 62%),rgb(0 0 0);color:var(--gold)}
-#dragonStage{pointer-events:none;user-select:none;-webkit-user-select:none;position:absolute;inset:0;z-index:0;overflow:hidden;background:rgb(0 0 0);perspective:1200px;perspective-origin:50% 50%;--gyro-yaw:0deg;--gyro-pitch:0deg;--holo-scale:1}
+#space12{position:relative;height:100svh;overflow:hidden;background:radial-gradient(80vmax 60vmax at var(--light-x) var(--light-y),rgb(var(--light-rgb)/calc(.22*var(--light-i))),transparent 62%),#07080d;color:var(--gold)}
+#dragonStage{pointer-events:none;user-select:none;-webkit-user-select:none;position:absolute;inset:0;z-index:0;overflow:hidden;background:#07080d;perspective:1200px;perspective-origin:50% 50%;--gyro-yaw:0deg;--gyro-pitch:0deg;--holo-scale:1}
 #oneCore{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;opacity:1;mix-blend-mode:normal}
-#proactive{position:absolute;z-index:6;left:12px;top:12px;width:min(330px,calc(100vw - 24px));max-height:44svh;overflow:auto;padding:14px 16px;border:1px solid rgb(115 224 231/.34);border-radius:20px;background:rgb(0 0 0/.58);backdrop-filter:blur(18px);box-shadow:0 18px 54px rgb(0 0 0/.66);will-change:box-shadow,border-color}
+#proactive{position:absolute;z-index:6;left:12px;top:12px;width:min(330px,calc(100vw - 24px));max-height:44svh;overflow:auto;padding:14px 16px;border:1px solid rgba(201,164,92,0.34);border-radius:20px;background:rgba(7,8,13,0.58);backdrop-filter:blur(18px);box-shadow:0 18px 54px rgba(0,0,0,0.66);will-change:box-shadow,border-color}
 #proactivePrompt{font-size:clamp(20px,5.4vw,26px);line-height:1.16;font-weight:780;letter-spacing:-.035em;color:var(--light);margin:0;min-height:0;transition:opacity .35s ease,transform .35s ease}
 #proactivePrompt.greeting{font-size:clamp(20px,5.4vw,26px);min-height:0}
 #proactiveCaret{display:inline-block;width:.075em;height:.82em;margin-left:.07em;background:var(--deep);vertical-align:-.08em;animation:proactive-caret 720ms steps(1,end) infinite}
 @keyframes proactive-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
-#dragonResponse{margin-top:10px;padding-top:10px;border-top:1px solid rgb(255 243 214/.38)}
+#dragonResponse{margin-top:10px;padding-top:10px;border-top:1px solid rgba(201,164,92,0.38)}
 #dragonResponse[hidden]{display:none}
 #dragonResponseFigure{font-size:clamp(26px,6vw,38px);line-height:1;font-weight:850;letter-spacing:-.04em;color:var(--light)}
 #dragonResponseText{font-size:15.5px;line-height:1.42;margin:7px 0}
-#dragonResponseCheck{color:rgb(115 224 231);font-weight:800;font-size:12px;letter-spacing:.06em;margin:0}
-#askBar{position:absolute;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(720px,calc(100vw - 24px));display:flex;gap:8px;padding:6px;border:1px solid rgb(248 219 237/.34);border-radius:999px;background:rgb(0 0 0/.66);backdrop-filter:blur(18px);box-shadow:0 18px 70px rgb(0 0 0/.8),0 0 42px rgb(var(--light-rgb)/.16);will-change:box-shadow,border-color}
+#dragonResponseCheck{color:#e8c87e;font-weight:800;font-size:12px;letter-spacing:.06em;margin:0}
+#askBar{position:absolute;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(720px,calc(100vw - 24px));display:flex;gap:8px;padding:6px;border:1px solid rgba(167,139,250,0.34);border-radius:999px;background:rgba(7,8,13,0.66);backdrop-filter:blur(18px);box-shadow:0 18px 70px rgba(0,0,0,0.8),0 0 42px rgb(var(--light-rgb)/.16);will-change:box-shadow,border-color}
 #askBar input{flex:1;min-width:0;min-height:48px;border:0;background:transparent;color:var(--light);font-size:17px;padding:0 16px;outline:none}
-#askBar input::placeholder{color:rgb(107.84818181965426 101.01272579570303 78.71773856693999/.85)}
+#askBar input::placeholder{color:rgba(232,200,126,0.85)}
 #askBar button{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;font-size:24px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:640px){#proactive{width:min(300px,calc(100vw - 24px));padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){#dragonStage{transform:none}}</style>
-<meta property="og:title" content="Snow"><meta property="og:image" content="https://sequesteredyeti.art/hive/cards/living.jpg"><meta name="twitter:card" content="summary_large_image"></head><body>
+<meta property="og:title" content="Snow"><meta property="og:image" content="https://sequesteredyeti.art/hive/cards/living.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/look.css"></head><body>
 <section id="space12" aria-label="Snow home screen">
 <div id="dragonStage"><canvas id="oneCore" data-home-role="snow-volume" role="img" aria-label="White Snow, designed by Taylor, as true three-dimensional cube volume with her reflection"></canvas></div>
 <div id="proactive" data-home-role="response-window" class="intro-waiting" aria-live="polite" aria-label="Snow response">

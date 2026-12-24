@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html data-look="light" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,23 +9,23 @@
 <title>The Microsoft 365 Outage, Mapped to the Gate — Monsters Ink LLC</title>
 <style>
   :root{
-    --paper:#ffffff;
-    --ink:#101828;
-    --ink-2:#243044;
-    --muted:#475467;
-    --faint:#667085;
-    --line:#d0d5dd;
-    --line-soft:#eaecf0;
-    --panel:#f8f9fb;
-    --panel-2:#f2f4f7;
-    --teal:#0b5e59;
-    --teal-bright:#0b7a72;
-    --teal-tint:#e6f4f2;
-    --red:#9a2b2b;
-    --red-tint:#fdf0f0;
-    --gold:#8a6d00;
-    --gold-tint:#fdf6d8;
-    --green:#0a6b2e;
+    --paper:#07080d;
+    --ink:#eef2f5;
+    --ink-2:#eef2f5;
+    --muted:#aeb9c2;
+    --faint:#aeb9c2;
+    --line:rgba(238,242,245,0.14);
+    --line-soft:rgba(238,242,245,0.14);
+    --panel:#10131c;
+    --panel-2:#10131c;
+    --teal:#e8c87e;
+    --teal-bright:#e8c87e;
+    --teal-tint:#10131c;
+    --red:#f2a196;
+    --red-tint:#10131c;
+    --gold:rgba(201,164,92,0.55);
+    --gold-tint:rgba(232,200,126,0.12);
+    --green:#6ee7b7;
     --green-tint:#eaf7ee;
     --radius:14px;
   }
@@ -91,15 +91,15 @@
   /* Mapping rows */
   .map-row{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:20px}
   .map-head{display:flex;gap:16px;align-items:flex-start;padding:22px 26px 0}
-  .map-num{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-family:Georgia,serif;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .map-num{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#c9a45c;color:#07080d;font-family:Georgia,serif;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center}
   .map-head h3{font-size:20px;line-height:1.3;margin:2px 0 4px;font-weight:800}
   .map-head .sub{font-size:14px;color:var(--faint);margin:0}
   .map-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:18px}
   @media(max-width:720px){.map-cols{grid-template-columns:1fr}}
   .map-col{padding:20px 26px 24px}
-  .map-col.happened{background:var(--red-tint);border-top:1px solid #f3d7d7}
-  .map-col.gate{background:var(--teal-tint);border-top:1px solid #cfe8e4}
-  @media(min-width:721px){.map-col.gate{border-left:1px solid #cfe8e4}}
+  .map-col.happened{background:var(--red-tint);border-top:1px solid rgba(242,161,150,0.55)}
+  .map-col.gate{background:var(--teal-tint);border-top:1px solid rgba(238,242,245,0.14)}
+  @media(min-width:721px){.map-col.gate{border-left:1px solid rgba(238,242,245,0.14)}}
   .map-col .tag{font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin:0 0 8px}
   .map-col.happened .tag{color:var(--red)}
   .map-col.gate .tag{color:var(--teal)}
@@ -111,12 +111,12 @@
   /* Gate law */
   .law{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px}
   .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:6px 0 20px}
-  .step{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .step{flex:1 1 150px;background:#0c0e16;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
   .step .n{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
   .step .t{font-size:15.5px;font-weight:800;line-height:1.3}
   .step .d{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.5}
-  .step.refuse{border-color:#b8452f;background:#fff7f4}
-  .step.refuse .n{color:#9a3412}
+  .step.refuse{border-color:rgba(242,161,150,0.55);background:#10131c}
+  .step.refuse .n{color:#f2a196}
   .arrow{align-self:center;font-size:20px;color:var(--faint);font-weight:700}
   @media(max-width:720px){.arrow{display:none}.step{flex:1 1 100%}}
   .law p{font-size:16px;color:var(--ink-2);max-width:780px;margin:0 0 12px}
@@ -130,27 +130,27 @@
   .sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   @media(max-width:720px){.sim-grid{grid-template-columns:1fr}}
   .sim-panel{border:1px solid var(--line-soft);border-radius:10px;padding:18px 20px;background:var(--panel)}
-  .sim-panel.gated{background:var(--teal-tint);border-color:#cfe8e4}
+  .sim-panel.gated{background:var(--teal-tint);border-color:rgba(238,242,245,0.14)}
   .sim-panel h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px;color:var(--ink-2)}
-  .bar-track{height:30px;background:#fff;border:1px solid var(--line);border-radius:7px;position:relative;overflow:hidden;margin-bottom:8px}
+  .bar-track{height:30px;background:#0c0e16;border:1px solid var(--line);border-radius:7px;position:relative;overflow:hidden;margin-bottom:8px}
   .bar-fill{position:absolute;inset:0 auto 0 0;background:var(--teal-bright);transition:width .25s ease}
-  #barNoGate{background:#98a2b3}
-  #barNoGate.over{background:#c0392b}
+  #barNoGate{background:#1c202d}
+  #barNoGate.over{background:#f2a196}
   .bar-marker{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink)}
   .bar-marker span{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--ink);white-space:nowrap}
   .bar-wrap{padding-top:20px}
   .sim-stats{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
   .sim-stats b{color:var(--ink)}
-  .verdict{margin-top:12px;font-size:14.5px;font-weight:700;line-height:1.5;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid var(--line-soft)}
-  .verdict.bad{color:var(--red);border-color:#f3d7d7;background:#fff}
+  .verdict{margin-top:12px;font-size:14.5px;font-weight:700;line-height:1.5;padding:10px 12px;border-radius:8px;background:#0c0e16;border:1px solid var(--line-soft)}
+  .verdict.bad{color:var(--red);border-color:rgba(242,161,150,0.55);background:#0c0e16}
   .verdict.good{color:var(--green)}
   .sim-controls{margin-top:22px}
   .sim-controls label{font-size:14px;font-weight:700;display:block;margin-bottom:8px}
   .sim-controls input[type=range]{width:100%;min-height:36px;accent-color:var(--teal)}
   .preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .preset{min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer;font-family:inherit}
+  .preset{min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#0c0e16;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer;font-family:inherit}
   .preset:hover{border-color:var(--teal);color:var(--teal)}
-  .preset[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .preset[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#07080d}
   .sim-note{font-size:13px;color:var(--faint);margin:16px 0 0}
 
   /* Honest limit */
@@ -190,7 +190,7 @@
     .bar-fill{transition:none}
   }
 </style>
-<meta property="og:title" content="The Microsoft 365 Outage, Mapped to the Gate — Monsters Ink LLC"><meta property="og:image" content="https://sequesteredyeti.art/hive/cards/microsoft.jpg"><meta name="twitter:card" content="summary_large_image"></head>
+<meta property="og:title" content="The Microsoft 365 Outage, Mapped to the Gate — Monsters Ink LLC"><meta property="og:image" content="https://sequesteredyeti.art/hive/cards/microsoft.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/look.css"></head>
 <body>
 
 <div class="topbar"><div class="wrap">
@@ -359,7 +359,7 @@
 
   <section aria-labelledby="limit-h">
     <div class="limit">
-      <p class="eyebrow" style="color:var(--gold)">Stated honestly</p>
+      <p class="eyebrow" style="color:#e8c87e">Stated honestly</p>
       <h2 id="limit-h">What the Gate does not do</h2>
       <p class="big">The Gate does not fix the latent bug.</p>
       <p>The lock-contention defect in Microsoft's internal process would still be there, in the code, exactly as it has been since July. No admission control repairs another system's software, and this page does not claim otherwise.</p>

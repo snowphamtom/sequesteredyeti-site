@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-look="light" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>The Decoder Bench — Sequestered Yeti</title>
 <meta name="description" content="The refusal discipline that runs through this house&#x27;s work, built as hardware: two decoders that repair exactly what they can prove and refuse everything else. Their safety property is not argued — it is enumerated, all 143,005 fault patterns of it, in your browser.">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sequesteredyeti.art/decoder/">
 <style>
-:root{--ink:#171a1f;--dim:#5b6470;--accent:#0f4c81;--accent-ink:#0f4c81;--bg:#f5f6f8;--surface:#ffffff;--line:#dde1e6;--ok:#177245;--bad:#b3261e}
+:root{--ink:#eef2f5;--dim:#aeb9c2;--accent:#e8c87e;--accent-ink:#e8c87e;--bg:#07080d;--surface:#0c0e16;--line:rgba(238,242,245,0.14);--ok:#6ee7b7;--bad:#f2a196}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;line-height:1.6;font-size:15.5px}
@@ -22,8 +22,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica N
 #door .mark{font-size:11px;font-weight:600;letter-spacing:.28em;color:var(--accent);text-transform:uppercase;margin-bottom:18px}
 #door h1{font-size:22px;font-weight:600;letter-spacing:.01em;color:var(--ink);margin-bottom:10px;line-height:1.3}
 #door p{color:var(--dim);font-size:15px;margin-bottom:28px}
-#door button{background:var(--accent);border:1px solid var(--accent);color:#fff;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.14em;padding:12px 30px;cursor:pointer;border-radius:2px}
-#door button:hover{background:#0d4069}
+#door button{background:var(--accent);border:1px solid var(--accent);color:#07080d;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.14em;padding:12px 30px;cursor:pointer;border-radius:2px}
+#door button:hover{background:#e8c87e}
 #content{display:none;max-width:880px;margin:0 auto;padding:40px 20px 64px}
 body.open #content{display:block}
 body.open #door{display:none}
@@ -36,13 +36,13 @@ p{margin-bottom:12px}
 .big{font-size:25px;font-weight:600;color:var(--ink)}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
 th{color:var(--dim);font-weight:600;text-align:left;letter-spacing:.07em;font-size:11.5px;text-transform:uppercase;padding:7px 8px;border-bottom:1px solid var(--line)}
-td{padding:7px 8px;border-bottom:1px solid #eceef1;font-variant-numeric:tabular-nums}
+td{padding:7px 8px;border-bottom:1px solid rgba(238,242,245,0.14);font-variant-numeric:tabular-nums}
 .num{font-variant-numeric:tabular-nums}
 button.act{background:var(--surface);border:1px solid var(--accent);color:var(--accent-ink);font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.08em;padding:9px 20px;cursor:pointer;margin:6px 6px 6px 0;border-radius:2px}
-button.act:hover{background:rgba(15,76,129,.06)}
+button.act:hover{background:rgba(18,20,31,0.06)}
 button.act:disabled{opacity:.4;cursor:default}
 select,input{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-family:inherit;font-size:15px;padding:8px;margin:6px 6px 6px 0;border-radius:2px}
-.out{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:var(--ink);background:#f0f1f3;border:1px solid var(--line);border-radius:2px;padding:14px;min-height:54px;margin-top:10px}
+.out{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:var(--ink);background:#10131c;border:1px solid var(--line);border-radius:2px;padding:14px;min-height:54px;margin-top:10px}
 .pass{color:var(--ok);font-weight:600} .fail{color:var(--bad);font-weight:600}
 .note{color:var(--dim);font-size:13.5px}
 .walk{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -59,7 +59,7 @@ select,input{background:var(--surface);color:var(--ink);border:1px solid var(--l
 canvas{max-width:100%}
 @media(max-width:560px){h1.title{font-size:23px}.big{font-size:20px}td,th{padding:5px 5px;font-size:13px}#door .card{padding:30px 24px}}
 </style>
-</head>
+<link rel="stylesheet" href="/assets/look.css"></head>
 <body>
 <div id="door">
   <div class="card">

@@ -2,11 +2,11 @@
 
     python3 hive/queen.py DIR        DIR holds cell-*.json and cards/
 
-hive/state.json keeps the last look at every page. Three repairs, each with its own mark, so none is made twice:
+hive/state.json keeps the last look at every page. Four repairs, each with its own mark, so none is made twice:
 a page with no picture for when its link is shared gets one, made from the page itself; a page wider than a phone is folded to fit;
-a page with no way out gets a small arrow home in a corner that both screens showed empty. Everything else a judge finds is written down and left for a person or a Claude session: a machine does not restyle Taylor's work by guess.
+a page its maker writes again is dressed again in the one look (hive/dress.py); a page with no way out gets a small arrow home in a corner that both screens showed empty. Everything else a judge finds is written down and left for a person or a Claude session: a machine does not restyle Taylor's work by guess.
 """
-import datetime, html, json, re, sys
+import datetime, html, json, re, subprocess, sys
 from pathlib import Path
 root, seen = Path(__file__).parent.parent, Path(sys.argv[1]); book = root / "hive/state.json"; site = "https://sequesteredyeti.art"
 state = json.loads(book.read_text()) if book.exists() else {"pages": {}}; now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
@@ -42,6 +42,7 @@ judges = {}
 for v in state["pages"].values():
     for j in v.get("wrong", {}): judges[j] = judges.get(j, 0) + 1
 state = {"at": now, "pages_looked_at": len(state["pages"]), "pages_each_judge_would_change": judges, "pages": state["pages"]}
+subprocess.run([sys.executable, str(root / "hive/dress.py")], check=True, stdout=sys.stderr)      # a page its maker wrote again gets the site's one look back
 book.write_text(json.dumps(state, indent=1, ensure_ascii=False) + "\n")
 print(f"{len(state['pages'])} pages known, {', '.join(f'{n} {k}' for k, n in made.items())}; still to change: {judges}")
 for k, v in state["pages"].items():

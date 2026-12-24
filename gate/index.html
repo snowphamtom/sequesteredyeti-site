@@ -11,7 +11,6 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/assets/img/hero-rc135-960.avif" imagesrcset="/assets/img/hero-rc135-640.avif 640w, /assets/img/hero-rc135-960.avif 960w, /assets/img/hero-rc135-1600.avif 1600w, /assets/img/hero-rc135-2560.avif 2560w" imagesizes="100vw" type="image/avif" fetchpriority="high">
 <link rel="stylesheet" href="/assets/ds/tokens.css">
 <link rel="stylesheet" href="/assets/ds/type.css">
@@ -32,14 +31,14 @@
   .hero canvas.is-live{opacity:.75}
   .hero .shade{position:absolute;inset:0;z-index:2;background:
      radial-gradient(120% 80% at 15% 100%,color-mix(in oklab,var(--ink-0) 92%,transparent) 0%,transparent 60%),
-     linear-gradient(to bottom,rgb(2 11 10 / .15) 0%,rgb(2 11 10 / .45) 45%,var(--ink-0) 100%)}
+     linear-gradient(to bottom,rgb(7 8 13 / .15) 0%,rgb(7 8 13 / .45) 45%,var(--ink-0) 100%)}
   .hero .in{position:relative;z-index:3;max-width:var(--page);width:100%;margin:0 auto;padding:0 var(--gutter) var(--s-8)}
   .kicker{display:inline-flex;align-items:center;gap:.6em;font-size:var(--step--2);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--signal);font-weight:650;margin:0 0 var(--s-4)}
   .kicker::before{content:"";inline-size:28px;block-size:1px;background:currentColor}
   .hero h1{font-size:var(--step-6);line-height:.94;font-weight:800;letter-spacing:var(--track-tight);margin:0 0 var(--s-3);color:#fff}
   .hero h1 .cy{color:var(--signal)}
-  .hero .bignum{font-size:var(--step-7);font-weight:800;line-height:.9;letter-spacing:-.05em;margin:var(--s-2) 0 var(--s-4);font-variant-numeric:tabular-nums;
-     color:var(--signal);background:linear-gradient(100deg,var(--signal) 10%,var(--held) 55%,var(--signal) 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero .bignum{font-family:var(--font-display);font-size:var(--step-7);font-weight:300;line-height:.9;letter-spacing:-.02em;margin:var(--s-2) 0 var(--s-4);font-variant-numeric:tabular-nums;
+     color:var(--signal);background:linear-gradient(180deg,#fff0c4 10%,var(--signal) 45%,var(--gold) 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   .hero .bignum .cur{font-size:.42em;vertical-align:.95em;letter-spacing:0;margin-right:.04em}
   .hero .sub{font-size:var(--step-1);color:var(--fg-2);line-height:1.5;max-width:46ch;margin:0 0 var(--s-6);font-weight:420}
   .hero .sub b{color:#fff;font-weight:650}
@@ -90,7 +89,7 @@
   .formula{background:var(--navy);border-radius:var(--r-3);padding:var(--s-5) var(--s-6);font-size:var(--step-2);font-weight:700;letter-spacing:-.01em;color:#fff;text-align:center;margin-bottom:var(--s-5);overflow-x:auto;font-variant-numeric:tabular-nums}
   .formula .cy{color:var(--signal)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--s-3)}
-  .light .ds-card{background:var(--paper-2);border-color:var(--paper-line);box-shadow:0 1px 2px rgb(15 34 64 / .06),0 8px 24px -16px rgb(15 34 64 / .25)}
+  .light .ds-card{background:var(--paper-2);border-color:var(--paper-line);box-shadow:var(--shadow-1)}
   .light .ds-card:hover{border-color:var(--signal-on-paper)}
   .gcell{padding:var(--s-4) var(--s-5);min-height:150px}
   .gcell .t{font-size:var(--step-0);font-weight:720;color:var(--paper-fg);margin-bottom:var(--s-2);display:flex;flex-wrap:wrap;align-items:center;gap:.4em .6em;letter-spacing:-.01em}
