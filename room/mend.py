@@ -7,7 +7,7 @@ Each repair looks only for its own mark, so running it twice changes nothing. It
 from pathlib import Path
 
 MENDS = {   # page: (mark, what is added just before </head>)
-    "vault/index.html": ("room-mend-narrow", "<style>/* room-mend-narrow: long values may wrap on a phone */@media (max-width:760px){.line{flex-wrap:wrap}.line .v,.line .target{white-space:normal;overflow-wrap:anywhere;min-width:0}}</style>\n"),
+    "vault/index.html": ("room-mend-lines", "<style>/* room-mend-lines: long values wrap on every screen */@media all{.line{flex-wrap:wrap}.line .v,.line .target{white-space:normal;overflow-wrap:anywhere;min-width:0}}</style>\n"),
 }
 for page, (mark, add) in MENDS.items():
     p = Path(page); s = p.read_text(encoding="utf-8")
