@@ -1,11 +1,14 @@
 {
- "at": "2026-12-25T04:26Z",
- "opened": 128,
+ "at": "2026-12-25T04:35Z",
+ "opened": 149,
  "heavy": [
   "/altyerr/",
   "/altyerr/chioni/",
+  "/everything/underplaster/",
+  "/games/pool/",
   "/horizon/",
-  "/thousand-cube/"
+  "/horizon/chioni/",
+  "/watch/"
  ],
  "mend": [],
  "doors": [
@@ -183,6 +186,111 @@
    "at": "/earth-lattice/",
    "title": "THE EARTH LATTICE",
    "about": ""
+  },
+  {
+   "at": "/everything/",
+   "title": "Everything we have made · Sequestered Yeti",
+   "about": "Games, living pictures, making tools and studies from Sequestered Yeti. Open any of them in your browser, share the link, or keep a copy."
+  },
+  {
+   "at": "/everything/antikythera-blueprint/",
+   "title": "Antikythera Blueprint",
+   "about": "Eleven drawing sheets of the same machine, gear by gear."
+  },
+  {
+   "at": "/everything/antikythera/",
+   "title": "Antikythera Mechanism Restored",
+   "about": "The ancient Greek sky computer, turning. Open it, crank it, take it apart."
+  },
+  {
+   "at": "/everything/art-studio/",
+   "title": "Generative Art Studio · Interactive Masterpiece",
+   "about": "Draw with flows, swarms, attractors and crystals."
+  },
+  {
+   "at": "/everything/bloom/",
+   "title": "Cube 48 · Bloom",
+   "about": "One seed, from resting in the ground to full bloom and back again."
+  },
+  {
+   "at": "/everything/chioni-stealth/",
+   "title": "Chameleon Pavilion",
+   "about": "You are a 22 cm hatchling. Match the stone, stay out of the kite&#x27;s sight, gather seven rings before dark."
+  },
+  {
+   "at": "/everything/coal/",
+   "title": "The Hatchling Holds Still",
+   "about": "Coal, just out of the egg. Drag to lean around him, scroll to come closer."
+  },
+  {
+   "at": "/everything/drawn-through/",
+   "title": "Drawn Through",
+   "about": "A cloud of stars and dust drawn endlessly through one bright point."
+  },
+  {
+   "at": "/everything/eight-key-piano/",
+   "title": "Eight Key Piano",
+   "about": "A black lacquer piano with eight real keys and four songs."
+  },
+  {
+   "at": "/everything/fluidium/",
+   "title": "Fluidium Fujystal",
+   "about": "Stroke it slowly and it flows. Strike it and it turns to crystal."
+  },
+  {
+   "at": "/everything/from-the-centre/",
+   "title": "Cube 48 · From the Centre",
+   "about": "Stand inside the cube and send a ripple through it."
+  },
+  {
+   "at": "/everything/galleria/",
+   "title": "Galleria",
+   "about": "Plan a quilt from the fabric you have: photos in, cutting list and yardage out."
+  },
+  {
+   "at": "/everything/halloween-builder/",
+   "title": "Halloween Web Builder",
+   "about": "Drag a finger and 48 mirrored builders spin silk to meet it."
+  },
+  {
+   "at": "/everything/hold-the-angle/",
+   "title": "Hold the Angle",
+   "about": "Alone in a house at night, keep the ember lit until morning. Mouse and keyboard, touch or controller."
+  },
+  {
+   "at": "/everything/perspective-studio/",
+   "title": "Perspective Geometry Studio",
+   "about": "Tools for measuring where the eye stands and where lines meet."
+  },
+  {
+   "at": "/everything/plaster-mountain/",
+   "title": "White plaster mountain",
+   "about": "Type a number and get a mountain carved in plaster that nobody else has."
+  },
+  {
+   "at": "/everything/rainbow-piano/",
+   "title": "Rainbow Piano",
+   "about": "Eight smiling keys and four nursery songs, for small hands."
+  },
+  {
+   "at": "/everything/shatterstone/",
+   "title": "Shatterstone",
+   "about": "Drag stones onto the board. Fill a line and it shatters."
+  },
+  {
+   "at": "/everything/tea-for-fourteen/",
+   "title": "Tea for Fourteen",
+   "about": "A musical tea party with fourteen cups that play as they are poured."
+  },
+  {
+   "at": "/everything/underplaster/",
+   "title": "Underplaster",
+   "about": "Tap a plaster wall to break it open and see what is behind it."
+  },
+  {
+   "at": "/everything/yeti-anatomy/",
+   "title": "The anatomy of a yeti",
+   "about": "An invented animal built by real rules: every layer from fur to bone, down to the cell."
   },
   {
    "at": "/examine/",
@@ -432,7 +540,7 @@
   {
    "at": "/wall-art/flower/",
    "title": "Flower of life, endless",
-   "about": "A flower of life made of moving points of light, the same at every size. Turn it, touch it, and travel through it without end."
+   "about": "A flower of life made of moving points of light, laid over the real planets, stars and galaxies at their true places, sizes and distances. Turn it, touch it, and travel through it."
   },
   {
    "at": "/work/bloom/",
