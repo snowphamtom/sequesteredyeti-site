@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Underplaster</title><!--share--><meta name="description" content="Tap a plaster wall to break it open and see what is behind it."><link rel="canonical" href="https://sequesteredyeti.art/everything/underplaster/"><meta property="og:type" content="website"><meta property="og:title" content="Underplaster"><meta property="og:description" content="Tap a plaster wall to break it open and see what is behind it."><meta property="og:url" content="https://sequesteredyeti.art/everything/underplaster/"><meta property="og:image" content="https://sequesteredyeti.art/everything/underplaster/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><!--/share-->
+<style>
+:root{color-scheme:dark;--ink:#2a2621;--lime:#f3eee4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#8f8a80;overflow:hidden;overscroll-behavior:none;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:var(--lime);user-select:none;-webkit-user-select:none}
+#wall{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+header{position:fixed;top:0;left:0;right:0;padding:calc(12px + env(safe-area-inset-top)) 16px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+h1{margin:4px 0 0;font-size:1.375rem;font-weight:600;letter-spacing:-.01em;text-shadow:0 1px 1px #0009,0 0 14px #000a}
+#name{display:block;font-size:1rem;font-weight:400;font-style:italic;letter-spacing:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #000}
+#mute{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:#1d1a17b8;display:grid;place-items:center}
+#mute svg{width:22px;height:22px}#mute[aria-pressed=true] .w{display:none}#mute:not([aria-pressed=true]) .x{display:none}
+#hint{position:fixed;left:50%;bottom:calc(136px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 16px;border-radius:4px;background:#1d1a17d0;font-size:1.0625rem;white-space:nowrap;opacity:0;transition:opacity .5s;pointer-events:none}#hint.on{opacity:1}
+footer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));display:grid;gap:4px;justify-items:center;padding:6px 8px;border-radius:14px;background:#1d1a17b8}
+#row{display:flex}.dot{width:min(39px,calc((100vw - 26px)/12));height:44px;display:grid;place-items:center}
+.dot i{width:min(28px,6.2vw);height:min(28px,6.2vw);border-radius:50%;box-shadow:inset 0 -3px 5px #0007,0 1px 3px #000a;opacity:.72;transition:transform .25s,opacity .25s}.dot.got i{opacity:1}.dot[aria-pressed=true] i{opacity:1;transform:scale(1.16);outline:2px solid var(--lime);outline-offset:3px}
+#looks{display:flex;gap:2px}#looks button{min-height:40px;padding:0 18px;border-radius:9px;font-size:1rem;color:#ded7ca}#looks button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+header,footer{transition:opacity .7s}.still header,.still footer{opacity:0;pointer-events:none}.still #mute{pointer-events:none}
+#no{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:1.125rem;background:#3a352e}#no[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="wall" aria-label="A plaster wall with a painted world behind it. Tap to break the plaster; drag to move the light."></canvas>
+<header><h1>Underplaster<span id="name" aria-live="polite"></span></h1><button id="mute" aria-label="Turn sound off" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.5z" fill="currentColor"/><path class="w" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></header>
+<div id="hint" role="status"></div>
+<footer><div id="row" role="group" aria-label="Paintings"></div><div id="looks" role="group" aria-label="Look"></div></footer>
+<div id="no" hidden>This painting needs WebGL 2 with float textures. Try a newer browser or phone.</div>
+<script src="carve.js"></script><script src="paint.js"></script><script src="worlds.js"></script><script src="app.js"></script>
+</body></html>

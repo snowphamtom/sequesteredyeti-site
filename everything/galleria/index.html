@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="fonts/fonts.css"><title>Galleria</title><!--share--><meta name="description" content="Plan a quilt from the fabric you have: photos in, cutting list and yardage out."><link rel="canonical" href="https://sequesteredyeti.art/everything/galleria/"><meta property="og:type" content="website"><meta property="og:title" content="Galleria"><meta property="og:description" content="Plan a quilt from the fabric you have: photos in, cutting list and yardage out."><meta property="og:url" content="https://sequesteredyeti.art/everything/galleria/"><meta property="og:image" content="https://sequesteredyeti.art/everything/galleria/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><!--/share-->
+<meta name="claude:search" content="Galleria: a quilt design studio built around the fabric you already own. Photograph each fabric in your stash, record how much you have, and see a gallery of whole-quilt ideas generated from your own fabric that fit the amounts you have. Lay out a whole quilt on a green cutting mat: choose its size, blocks, sashing, borders and binding, design your own blocks full screen by sliding sixteen preset shapes (everyday and adventurous, including tumbling blocks, attic windows and Le Moyne stars) into place with live mirror reflections from the block centre, shaded by one constant light with exact layered shadows, draw seams at any angle, and paint every patch with printed or photo fabrics. It calculates every cut with a quarter-inch seam allowance, strip-cutting plans, yardage for each fabric, backing, batting and binding.">
+
+
+<style>
+/* VOICE: calm, exact, a sewing-room tool for an expert; nothing in the way of the quilt.
+   IDEA: a self-healing green cutting mat with its inch grid, the quilt laid on it like a design wall.
+   PICTURE: the whole quilt top (or one block and its cut template) on the mat, rulers along its edges, always fully visible.
+   COLOUR and TYPE: mat green field, ruler yellow for marks and selection, plain light or dark panels; Atkinson Hyperlegible for easy reading.
+   LAYOUT: header, one row of view switches, the mat, then a tabbed dock below (a side panel on wide screens). */
+:root{color-scheme:light;--mat:#efe3cf;--wood:#7a4e33;--mat2:#a0522d;--acc:#c0623a;--bg:#f8f1e5;--card:#fffaf2;--line:#e4d4bb;--ink:#3b2a1e;--mute:#7a6452;--btn:#f2e6d2;--wbg:#fff3d6;--wbd:#e8cf91}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+button,.tabs,.bar{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+header{grid-row:1;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:linear-gradient(#83573a,#6e452c);color:#fff7ea;box-shadow:0 2px 6px rgba(60,35,20,.25)}
+.bar{grid-row:2}.stage{grid-row:3}.dock{grid-row:4}
+.app.focus{background:var(--bg);padding-top:env(safe-area-inset-top)}.app.focus header,.app.focus .bar,.app.focus .tabs{display:none}.app.focus .panel{height:auto;max-height:36vh}.app.focus .hint{min-height:0;padding:6px 14px}
+.float{position:absolute;top:8px;right:8px;display:flex;gap:6px;z-index:2}
+.float button{height:40px;padding:0 12px;font-size:14px;background:rgba(16,30,24,.74);color:#fff;border-color:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.shp{flex:none;width:78px;height:auto;padding:5px 3px 7px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;line-height:1.1;white-space:normal;scroll-snap-align:start}
+.shp canvas{width:56px;height:56px}
+h1{font:600 24px/1.1 Lora,Georgia,serif;margin:0;flex:1;letter-spacing:.3px}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar small{color:var(--mute);font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--btn)}
+.seg button{border:0;border-radius:0;background:transparent;height:40px;padding:0 11px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button{height:46px;padding:0 15px;border-radius:14px;box-shadow:0 1px 0 rgba(90,60,30,.12);border:1px solid var(--line);background:var(--btn);color:var(--ink);font:700 15px/1 "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+header button{background:rgba(255,247,234,.14);border-color:rgba(255,247,234,.35);color:#fff7ea}
+header .talk{background:#f3d9a4;color:#5a3418;border-color:#f3d9a4;font-size:16px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stage{position:relative;background:var(--mat);overflow:hidden}
+canvas#c,canvas#g3{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+canvas#g3{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;background:#e6dccb}
+.dock{background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;padding-bottom:env(safe-area-inset-bottom)}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-radius:0;background:transparent;height:56px;padding:0 2px;border-bottom:3px solid transparent;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px}
+.tabs i{font-style:normal;font-size:19px;line-height:1}
+header .talk{display:inline-flex;align-items:center;gap:6px;padding:0 12px 0 6px;position:relative}header .talk.on::after{content:'';position:absolute;top:5px;right:6px;width:9px;height:9px;border-radius:50%;background:#5f9a3a;box-shadow:0 0 0 2px #f3d9a4}header .talk canvas{width:auto;height:36px}
+.hint:has(.tip){padding:5px 10px}.tip{display:flex;gap:8px;align-items:center;background:#fff3dc;border:1px solid #ecd3a6;border-radius:14px;padding:4px 8px;color:var(--ink)}.tip canvas{flex:none;width:auto;height:44px}.tip span{display:block;font-size:15px;line-height:1.25}.tip .row{flex-wrap:nowrap;gap:6px}.tip button{height:36px;padding:0 10px;font-size:14px}
+.lolaBig{flex:none;width:96px;height:96px;;cursor:pointer}
+.shop{display:grid;gap:6px}.srow{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.srow i{flex:none;width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background-size:cover}.srow>div{flex:1;line-height:1.3}.srow .buy{font-weight:700;text-align:right}.srow.no .buy{color:#a9512c}.srow.ok .buy{color:#5f7f3a;font-size:20px}.srow button{height:40px;padding:0 10px;font-size:14px}
+.tpl{display:flex;flex-wrap:wrap;gap:8px}.tpl figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:12.5px;width:104px}.tpl svg{width:90px;height:90px}
+.tabs button[aria-selected=true]{border-bottom-color:var(--acc);color:var(--ink);background:rgba(192,98,58,.07)}
+.hint{padding:8px 14px;font-size:15.5px;color:var(--mute);min-height:38px}
+.hint b{color:var(--ink)}
+.panel{height:min(31vh,330px);overflow:auto;padding:4px 14px 24px;min-height:0}
+@media(min-width:900px){.app{grid-template-columns:minmax(0,1fr) 410px;grid-template-rows:auto auto minmax(0,1fr)}
+  header,.bar{grid-column:1/-1}.stage{grid-row:3;grid-column:1}.dock{grid-row:3;grid-column:2;border-top:0;border-left:1px solid var(--line)}.panel{height:auto}}
+h2{font:600 18px/1.25 Lora,Georgia,serif;margin:18px 0 8px;color:#6b3f25}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.big{font-size:24px;font-weight:700;line-height:1.15;margin:8px 0 2px}
+.mute{color:var(--mute);font-size:15px}
+.warn{background:var(--wbg);border:1px solid var(--wbd);border-radius:10px;padding:8px 10px;font-size:14px;margin-top:8px}
+.step{display:inline-flex;align-items:center;gap:6px}.step b{min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+.step button{width:44px;padding:0;font-size:20px}
+input[type=text],textarea{font:16px "Atkinson Hyperlegible",system-ui,sans-serif;height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:110px}
+textarea{height:70px;width:100%;padding:8px 10px;resize:vertical}
+input[type=color]{width:56px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:3px}
+input[type=range]{width:180px;accent-color:var(--mat2)}
+label.lab{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.lib button{height:auto;padding:6px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;white-space:normal;line-height:1.15}
+.lib canvas{width:64px;height:64px;border-radius:4px}
+.sws{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
+.sw{flex:none;width:60px;height:60px;padding:0;border-radius:12px;border:2px solid var(--line);background-size:cover;background-position:center}
+.sw[aria-pressed=true]{border:3px solid var(--acc);box-shadow:0 0 0 2px var(--ink)}
+.sw.add{font-size:26px;background:var(--btn)}
+.chip{height:40px;padding:0 12px}
+.fab{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:12px 0;overflow:hidden}
+.fab .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.fab .hd i{width:34px;height:34px;border-radius:8px;flex:none;background-size:cover;border:1px solid var(--line)}
+.fab .hd b{flex:1}
+.buy{font-size:18px;font-weight:700;white-space:nowrap}
+.cut{padding:8px 12px;border-bottom:1px solid var(--line)}.cut:last-child{border-bottom:0}
+.cut strong{font-variant-numeric:tabular-nums}.cut .q{float:right;font-weight:700;font-variant-numeric:tabular-nums}
+.cut p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.blist{display:grid;gap:8px}
+@media(max-width:430px){h1 small{display:none}}
+.tray{touch-action:pan-x}.tray .tile{flex:none;width:92px;height:auto;padding:6px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;white-space:normal;line-height:1.15;touch-action:pan-x;-webkit-user-select:none;user-select:none}
+.tray .tile canvas{width:72px;height:72px;border-radius:3px;box-shadow:2px 3px 5px rgba(70,40,20,.28);pointer-events:none}
+.dragghost{position:fixed;z-index:50;width:84px;height:84px;margin:-42px 0 0 -42px;pointer-events:none;box-shadow:6px 10px 18px rgba(60,35,20,.4);transform:rotate(-4deg);border-radius:3px}
+.chat{display:flex;flex-direction:column;gap:8px;margin:8px 0}.chat p{margin:0;padding:10px 13px;border-radius:16px;max-width:92%;font-size:16.5px;line-height:1.4}
+.chat .me{align-self:flex-end;background:#f1dcc0;border-bottom-right-radius:5px}.chat .her{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.mic{flex:none;width:86px;height:86px;min-width:86px;border-radius:50%;font-size:34px;padding:0;background:#c0623a;color:#fff;border-color:#a9512c;box-shadow:0 4px 12px rgba(150,70,30,.35)}.mic[aria-pressed=true]{background:#8c3b1c;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(192,98,58,.18)}}
+.show{display:grid;gap:12px;margin-top:10px}.show .idea{flex-direction:row;align-items:center;gap:12px}.show .idea canvas{width:120px;flex:none}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.idea{height:auto;padding:8px;display:flex;flex-direction:column;align-items:stretch;gap:6px;white-space:normal;text-align:left;font-size:13px;line-height:1.25}
+.idea canvas{width:100%;height:auto;border-radius:4px;background:var(--mat)}.idea b{font-size:14px}.idea .ok{color:#3f8f4f}.idea .no{color:#b4552d}
+@media(max-width:899px){.app.tall .panel{height:min(44vh,480px)}}
+.brow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.brow i{width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background-size:cover;flex:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><h1>Galleria <small style="font:400 13px Atkinson Hyperlegible,system-ui,sans-serif;opacity:.85">quilts from the fabric you have</small></h1><button class="talk" id="talk" aria-label="Talk to Lola"><canvas id="lolaHd" data-lola="3" width="32" height="32"></canvas>Lola</button><button id="undo">Undo</button><button id="redo">Redo</button></header>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="View"><button data-a="view" data-v="quilt">Quilt</button><button data-a="view" data-v="block">Block</button><button data-a="view" data-v="3d">3D</button></div>
+    <div class="seg" role="group" aria-label="Edits change"><button data-a="scope" data-v="all" title="Edits change every block like this one">All alike</button><button data-a="scope" data-v="one" title="Edits change only the block you tap">Just one</button></div>
+  </div>
+  <div class="stage" id="stage"><canvas id="c" role="img" aria-label="Quilt design on a cutting mat"></canvas><canvas id="g3" role="img" aria-label="The quilt in 3D" style="display:none"></canvas><div id="float" hidden></div></div>
+  <div class="dock">
+    <div class="tabs" role="tablist"><button role="tab" data-t="layout"><i>📐</i>Wall</button><button role="tab" data-t="blocks"><i>🧩</i>Blocks</button><button role="tab" data-t="fabric"><i>🧵</i>Fabric</button><button role="tab" data-t="ideas"><i>📖</i>Patterns</button><button role="tab" data-t="cutting"><i>✂️</i>Cutting</button></div>
+    <div class="hint" id="hint" aria-live="polite"></div>
+    <div class="panel" id="panel"></div>
+  </div>
+</div>
+<input type="file" id="photo" accept="image/*" hidden><input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<script>
+{
+const $=s=>document.querySelector(s),g3=$('#g3'),cv=$('#c'),ctx=cv.getContext('2d'),stage=$('#stage'),panel=$('#panel'),hint=$('#hint');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---------- measurement: everything in inches, shown to the nearest eighth ---------- */
+const FR=['','⅛','¼','⅜','½','⅝','¾','⅞'];
+const fr=x=>{const n=Math.round(x*8),w=Math.floor(n/8),r=n-w*8;return(w||!r?String(w):'')+FR[r]};
+const inch=x=>fr(x)+'″';
+const up8=x=>Math.ceil(x*8-1e-6)/8;
+const on8=x=>Math.abs(x*8-Math.round(x*8))<1e-6;
+function parseLen(t){t=String(t).trim().replace(/[″"]/g,'');for(let i=1;i<8;i++)t=t.replace(FR[i],' '+i+'/8');let v=0;
+  for(const p of t.split(/\s+/)){if(!p)continue;if(p.includes('/')){const[a,b]=p.split('/').map(Number);if(!b)return NaN;v+=a/b}else v+=Number(p)}return v}
+
+/* ---------- block library: pieces on a grid; f lists fabric slots (0 background, 1 main, 2 accent, 3 contrast) ---------- */
+const sq=(x,y,f,w=1,h=1)=>({x,y,w,h,t:'sq',r:0,f:[f]});
+const hs=(x,y,r,a,b,n=1)=>({x,y,w:n,h:n,t:'hst',r,f:[a,b]});
+const qs=(x,y,r,f,n=1)=>({x,y,w:n,h:n,t:'qst',r,f:f.slice()});
+const gs=(x,y,r,a,b,n=1)=>({x,y,w:r%2?n:2*n,h:r%2?2*n:n,t:'fg',r,f:[a,b]});
+const ss=(x,y,a,b,n=1)=>({x,y,w:n,h:n,t:'sis',r:0,f:[a,b]});
+const OS=[0,2,1,2];
+const LIB=[
+ {name:'Nine Patch',g:3,p:[0,1,2,3,4,5,6,7,8].map(i=>sq(i%3,i/3|0,i%2?0:1))},
+ {name:'Four Patch',g:2,p:[sq(0,0,1),sq(1,0,0),sq(0,1,0),sq(1,1,1)]},
+ {name:'Pinwheel',g:2,p:[hs(0,0,1,1,0),hs(1,0,2,1,0),hs(1,1,3,1,0),hs(0,1,0,1,0)]},
+ {name:'Hourglass',g:2,p:[qs(0,0,0,[1,0,1,0]),qs(1,0,1,[1,0,1,0]),qs(0,1,1,[1,0,1,0]),qs(1,1,0,[1,0,1,0])]},
+ {name:'Ohio Star',g:3,p:[sq(0,0,0),sq(2,0,0),sq(0,2,0),sq(2,2,0),sq(1,1,1),qs(1,0,0,OS),qs(2,1,1,OS),qs(1,2,2,OS),qs(0,1,3,OS)]},
+ {name:'Friendship Star',g:3,p:[sq(0,0,0),sq(2,0,0),sq(0,2,0),sq(2,2,0),sq(1,1,2),hs(1,0,3,1,0),hs(2,1,0,1,0),hs(1,2,1,1,0),hs(0,1,2,1,0)]},
+ {name:'Sawtooth Star',g:4,p:[sq(0,0,0),sq(3,0,0),sq(0,3,0),sq(3,3,0),sq(1,1,1,2,2),gs(1,0,2,0,2),gs(3,1,3,0,2),gs(1,3,0,0,2),gs(0,1,1,0,2)]},
+ {name:'Churn Dash',g:6,p:[hs(0,0,0,0,1,2),hs(4,0,1,0,1,2),hs(4,4,2,0,1,2),hs(0,4,3,0,1,2),sq(2,0,0,2,1),sq(2,1,1,2,1),sq(2,5,0,2,1),sq(2,4,1,2,1),sq(0,2,0,1,2),sq(1,2,1,1,2),sq(5,2,0,1,2),sq(4,2,1,1,2),sq(2,2,0,2,2)]},
+ {name:'Shoo Fly',g:3,p:[hs(0,0,0,0,1),hs(2,0,1,0,1),hs(2,2,2,0,1),hs(0,2,3,0,1),sq(1,0,0),sq(2,1,0),sq(1,2,0),sq(0,1,0),sq(1,1,1)]},
+ {name:'Log Cabin',g:5,p:[sq(2,2,2),sq(2,1,0),sq(3,1,0,1,2),sq(2,3,1,2,1),sq(1,1,1,1,3),sq(1,0,0,3,1),sq(4,0,0,1,4),sq(1,4,3,4,1),sq(0,0,3,1,5)]},
+ {name:'Flying Geese',g:2,p:[gs(0,0,0,1,0),gs(0,1,0,1,0)]},
+ {name:'Square in a Square',g:1,p:[ss(0,0,1,0)]},
+ {name:'Rail Fence',g:3,p:[sq(0,0,1,1,3),sq(1,0,2,1,3),sq(2,0,3,1,3)]},
+ {name:'Plain Square',g:1,p:[sq(0,0,0)]}];
+const PLAIN=LIB.length-1;
+const TOOLS=[['shape','Shapes'],['seam','Draw a seam'],['paint','Paint']];
+/* ---------- sixteen preset shapes, each a set of flat facets in a box from -1 to 1 (y down).
+   n is the facet's tilt: one constant light (from the upper left, in front) decides how bright each facet is,
+   and the brightness picks light, medium or dark fabric from your own fabrics. bg facets take the background fabric. ---------- */
+const LT=[-.5,-.6,.62],LS=[.64,.77],t8=Math.tan(Math.PI/8);
+const ngon=(n,r,a0)=>Array.from({length:n},(_,k)=>{const a=a0+k*2*Math.PI/n;return[Math.cos(a)*r,Math.sin(a)*r]});
+const PRE=(()=>{const sk=.5/Math.cos(Math.PI/8),star=[],jw=[],oi=ngon(8,.5/Math.cos(Math.PI/8),Math.PI/8),oo=ngon(8,1/Math.cos(Math.PI/8),Math.PI/8);
+  for(let k=0;k<8;k++){const a=-Math.PI/2+k*Math.PI/4,c=Math.cos,s=Math.sin;star.push({p:[[0,0],[sk*c(a-Math.PI/8),sk*s(a-Math.PI/8)],[c(a),s(a)],[sk*c(a+Math.PI/8),sk*s(a+Math.PI/8)]],n:[c(a)*.5,s(a)*.5,.87]})}
+  jw.push({p:oi});for(let k=0;k<8;k++){const a=Math.PI/8+(k+.5)*Math.PI/4;jw.push({p:[oi[k],oo[k],oo[(k+1)%8],oi[(k+1)%8]],n:[Math.cos(a)*.55,Math.sin(a)*.55,.83]})}
+  return[
+  {name:'Square',f:[{p:[[-1,-1],[1,-1],[1,1],[-1,1]]}]},
+  {name:'Rectangle',f:[{p:[[-1,-.5],[1,-.5],[1,.5],[-1,.5]]}]},
+  {name:'Half-square triangle',f:[{p:[[-1,-1],[1,1],[-1,1]]},{p:[[-1,-1],[1,-1],[1,1]],bg:1}]},
+  {name:'Quarter-square triangle',f:[{p:[[-1,-1],[1,-1],[0,0]]},{p:[[1,-1],[1,1],[0,0]],bg:1},{p:[[1,1],[-1,1],[0,0]]},{p:[[-1,1],[-1,-1],[0,0]],bg:1}]},
+  {name:'Flying geese',f:[{p:[[-1,.5],[0,-.5],[1,.5]]},{p:[[-1,-.5],[0,-.5],[-1,.5]],bg:1},{p:[[0,-.5],[1,-.5],[1,.5]],bg:1}]},
+  {name:'Square in a square',f:[{p:[[0,-1],[1,0],[0,1],[-1,0]]},{p:[[-1,-1],[0,-1],[-1,0]],bg:1},{p:[[0,-1],[1,-1],[1,0]],bg:1},{p:[[1,0],[1,1],[0,1]],bg:1},{p:[[0,1],[-1,1],[-1,0]],bg:1}]},
+  {name:'45° diamond',f:[{p:[[0,-1],[t8,0],[0,1],[-t8,0]]}]},
+  {name:'Hexagon',f:[{p:ngon(6,1,-Math.PI/2)}]},
+  {name:'Tumbling block',f:[{p:[[0,0],[-.866,-.5],[0,-1],[.866,-.5]],n:[0,-.7,.7]},{p:[[0,0],[0,1],[-.866,.5],[-.866,-.5]],n:[-.62,.36,.7]},{p:[[0,0],[.866,-.5],[.866,.5],[0,1]],n:[.62,.36,.7]}]},
+  {name:'Attic window',f:[{p:[[-.6,-1],[1,-1],[1,.6],[-.6,.6]]},{p:[[-1,-1],[-.6,-1],[-.6,.6],[-1,1]],n:[.7,0,.7]},{p:[[-1,1],[-.6,.6],[1,.6],[1,1]],n:[0,-.7,.7]}]},
+  {name:'Pyramid',f:[{p:[[-1,-1],[1,-1],[0,0]],n:[0,-.6,.8]},{p:[[1,-1],[1,1],[0,0]],n:[.6,0,.8]},{p:[[1,1],[-1,1],[0,0]],n:[0,.6,.8]},{p:[[-1,1],[-1,-1],[0,0]],n:[-.6,0,.8]}]},
+  {name:'Le Moyne star',f:star},
+  {name:'Jewel',f:jw},
+  {name:'Octagon',f:[{p:ngon(8,1/Math.cos(Math.PI/8),Math.PI/8)}]},
+  {name:'Kite',f:[{p:[[0,-1],[.62,-.25],[0,1],[-.62,-.25]]}]},
+  {name:'60° triangle',f:[{p:[[0,-.866],[1,.866],[-1,.866]]}]}]})();
+const PRINTS=[['solid','Solid'],['tonal','Tonal'],['dots','Dots'],['stripe','Stripe'],['gingham','Gingham'],['plaid','Plaid'],['floral','Floral'],['photo','Photo']];
+
+/* ---------- state ---------- */
+const FAB0=[{id:'a',name:'Snow',p:'tonal',c1:'#f5f2ea',c2:'#ddd6c6',s:2},{id:'b',name:'Indigo dot',p:'dots',c1:'#25396a',c2:'#dce4f4',s:1},{id:'c',name:'Cranberry gingham',p:'gingham',c1:'#a3243b',c2:'#f6e3e6',s:1},
+  {id:'d',name:'Goldenrod floral',p:'floral',c1:'#e5ad35',c2:'#9c3f1c',s:3},{id:'e',name:'Sage',p:'solid',c1:'#8eab8a',c2:'#ffffff',s:2}];
+function inst(s,li){const id='L'+li;if(!s.designs[id]){const T=LIB[li],ids=s.fabrics.map(f=>f.id);s.designs[id]={name:T.name,g:T.g,p:T.p.map(q=>({...q,f:q.f.map(k=>ids[Math.min(k,ids.length-1)])}))}}return id}
+function fresh(sample){if(!sample){const s={v:1,cols:4,rows:5,B:12,sash:{w:0,f:'a',cs:'a'},borders:[],bind:{w:2.5,f:'a'},back:'a',wof:40,waste:10,q3:{scene:'bed',quilt:'ditch',loft:.3},
+    fabrics:[{id:'a',name:'Blank background',p:'solid',c1:'#f3efe6',c2:'#ffffff',s:2,blank:1}],designs:{},grid:[],n:0};for(let i=0;i<20;i++)s.grid.push({d:inst(s,PLAIN),r:0});return s}
+  const s={v:1,cols:4,rows:5,B:12,sash:{w:2,f:'e',cs:'d'},borders:[{w:1.5,f:'c'},{w:5,f:'b'}],bind:{w:2.5,f:'c'},back:'b',wof:40,waste:10,q3:{scene:'bed',quilt:'ditch',loft:.3},fabrics:FAB0.map(f=>({...f})),designs:{},grid:[],n:0};
+  for(let i=0;i<20;i++){const r=i/4|0,c=i%4;s.grid.push({d:inst(s,(r+c)%2?7:4),r:0})}return s}
+const KEY='galleria.v1';
+let S=null;try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&t.v===1&&t.grid&&t.grid.length===t.cols*t.rows&&t.fabrics.length)S=t}catch(e){}
+if(!S)S=fresh();
+const imgs={};
+for(const f of S.fabrics)if(f.p==='photo')loadImg(f.id,(()=>{try{return localStorage.getItem(KEY+'.img.'+f.id)}catch(e){return null}})());
+const ui={tab:S.fabrics.length<2?'fabric':'layout',ideas:[],seed:1,ideaSig:'',fitOnly:true,newPhoto:false,view:'quilt',scope:'all',sel:0,brush:S.fabrics[1]?S.fabrics[1].id:S.fabrics[0].id,mode:'place',lib:4,tool:'shape',n:1,m:1,tmpl:null,pre:null,msg:'',sym:'four',snapIn:1,drag:null,shape:8,ssz:6,rot:0,lift:true,how:'piece',focus:false,ghost:null,anim:false};
+if(!S.q3)S.q3={scene:'bed',quilt:'ditch',loft:.3};
+const undo=[],redo=[];
+function snap(){undo.push(JSON.stringify(S));if(undo.length>80)undo.shift();redo.length=0}
+function save(){for(const id in S.designs)if(id[0]==='C'&&!S.grid.some(c=>c.d===id))delete S.designs[id];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function commit(){save();if(typeof observe==="function")observe();queueLanding();render();renderPanel();if(ui.view==='3d')want3D()}
+const fab=id=>S.fabrics.find(f=>f.id===id)||S.fabrics[0];
+
+/* ---------- geometry: each piece becomes polygons (in grid units) that carry a fabric ---------- */
+function rot(p,r,cx,cy){let x=p[0]-cx,y=p[1]-cy;for(let i=0;i<r;i++){const t=x;x=-y;y=t}return[x+cx,y+cy]}
+function regions(q){if(q.t==='poly')return[{i:0,poly:q.pts}];const odd=q.r%2,lw=odd?q.h:q.w,lh=odd?q.w:q.h,cx=q.x+q.w/2,cy=q.y+q.h/2,ox=cx-lw/2,oy=cy-lh/2;let L;
+  if(q.t==='sq')L=[[[[0,0],[lw,0],[lw,lh],[0,lh]],0]];
+  else if(q.t==='hst')L=[[[[0,0],[lw,0],[0,lh]],0],[[[lw,0],[lw,lh],[0,lh]],1]];
+  else if(q.t==='qst'){const c=[lw/2,lh/2];L=[[[[0,0],[lw,0],c],0],[[[lw,0],[lw,lh],c],1],[[[lw,lh],[0,lh],c],2],[[[0,lh],[0,0],c],3]]}
+  else if(q.t==='fg'){const m=[lw/2,0];L=[[[[0,lh],[lw,lh],m],0],[[[0,0],m,[0,lh]],1],[[m,[lw,0],[lw,lh]],1]]}
+  else{const T=[lw/2,0],R=[lw,lh/2],B=[lw/2,lh],Lf=[0,lh/2];L=[[[T,R,B,Lf],0],[[[0,0],T,Lf],1],[[T,[lw,0],R],1],[[R,[lw,lh],B],1],[[B,[0,lh],Lf],1]]}
+  return L.map(([poly,i])=>({i,poly:poly.map(p=>rot([p[0]+ox,p[1]+oy],q.r,cx,cy))}))}
+function inPoly(pt,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[d,e]=P[j];if((b>pt[1])!==(e>pt[1])&&pt[0]<(d-a)*(pt[1]-b)/(e-b)+a)c=!c}return c}
+function hitDesign(D,u,v){let best=null,bz=-1;for(let k=0;k<D.p.length;k++){const q=D.p[k],z=q.z||0;if(z<bz||u<q.x||v<q.y||u>q.x+q.w||v>q.y+q.h)continue;const R=regions(q);for(let j=0;j<R.length;j++)if(inPoly([u,v],R[j].poly)){best={k,j,i:R[j].i};bz=z}}return best}
+function offsetPoly(P,d){const n=P.length;let A=0;for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];A+=a[0]*b[1]-b[0]*a[1]}const sg=A>0?1:-1,L=[];
+  for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);L.push([a[0]+dy/l*sg*d,a[1]-dx/l*sg*d,dx,dy])}
+  return P.map((_,i)=>{const p=L[(i+n-1)%n],q=L[i],den=p[2]*q[3]-p[3]*q[2];if(Math.abs(den)<1e-12)return[q[0],q[1]];const t=((q[0]-p[0])*q[3]-(q[1]-p[1])*q[2])/den;return[p[0]+p[2]*t,p[1]+p[3]*t]})}
+
+/* ---------- free shaping: any straight seam at any angle splits the patches it crosses; every patch stays a convex polygon ---------- */
+const area=P=>{let A=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];A+=a[0]*b[1]-b[0]*a[1]}return A/2};
+function clean(P){const o=[];for(const p of P){const r=[Math.round(p[0]*1e6)/1e6,Math.round(p[1]*1e6)/1e6],l=o[o.length-1];if(!l||Math.abs(l[0]-r[0])>1e-6||Math.abs(l[1]-r[1])>1e-6)o.push(r)}
+  if(o.length>1){const f=o[0],l=o[o.length-1];if(Math.abs(f[0]-l[0])<1e-6&&Math.abs(f[1]-l[1])<1e-6)o.pop()}
+  let ch=true;while(ch&&o.length>3){ch=false;for(let i=0;i<o.length;i++){const a=o[(i+o.length-1)%o.length],b=o[i],c=o[(i+1)%o.length];if(Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))<1e-9){o.splice(i,1);ch=true;break}}}
+  return o.length>=3&&Math.abs(area(o))>1e-6?o:[]}
+function clipHalf(P,a,b,c){const out=[];for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],dp=a*p[0]+b*p[1]+c,dq=a*q[0]+b*q[1]+c;if(dp>=-1e-9)out.push(p);
+    if((dp>1e-9&&dq<-1e-9)||(dp<-1e-9&&dq>1e-9)){const t=dp/(dp-dq);out.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}}return clean(out)}
+function polyPiece(P,f,z,u){if(area(P)<0)P=P.slice().reverse();const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys),o={t:'poly',pts:P,f:[f],r:0,x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y};if(z)o.z=z;if(u)o.u=u;return o}
+/* sewing a convex shape into a block: every patch it covers is cut along the shape's edges, what lies outside stays, the shape takes its place */
+function halfLines(F){const n=F.length,cx=F.reduce((a,p)=>a+p[0],0)/n,cy=F.reduce((a,p)=>a+p[1],0)/n;
+  return F.map((p,i)=>{const q=F[(i+1)%n];let a=-(q[1]-p[1]),b=q[0]-p[0],c=-(a*p[0]+b*p[1]);if(a*cx+b*cy+c<0){a=-a;b=-b;c=-c}return[a,b,c]})}
+function insideOf(P,L){for(const[a,b,c]of L){P=clipHalf(P,a,b,c);if(!P.length)break}return P}
+function insertPoly(D,F,fid,z,uid,cutOnly){const L=halfLines(F),xs=F.map(p=>p[0]),ys=F.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),out=[];
+  for(const q of D.p){if(q.x>x1-1e-9||q.x+q.w<x0+1e-9||q.y>y1-1e-9||q.y+q.h<y0+1e-9){out.push(q);continue}const parts=[];let hit=false;
+    for(const r of regions(q)){const ins=insideOf(r.poly,L);if(!ins.length){parts.push([r.poly,q.f[r.i]]);continue}hit=true;for(const o of subtract(r.poly,F))parts.push([o,q.f[r.i]]);if(cutOnly)parts.push([ins,q.f[r.i]])}
+    if(hit){for(const[p,f]of parts)out.push(polyPiece(p,f,q.z,q.u))}else out.push(q)}
+  if(!cutOnly)out.push(polyPiece(F,fid,z,uid));D.p=out}
+/* what is left of a patch around the shape is cut on the straight grain: slabs between the shape's corners, so every new seam runs straight up and down (or across, if that makes fewer pieces) */
+function subtract(P,F){const ux=new Set(F.map(p=>p[0].toFixed(5))).size,uy=new Set(F.map(p=>p[1].toFixed(5))).size;if(uy<ux){const sw=A=>A.map(p=>[p[1],p[0]]);return subV(sw(P),sw(F)).map(sw)}return subV(P,F)}
+function subV(P,F){const xs=[...new Set(F.map(p=>Math.round(p[0]*1e6)/1e6))].sort((a,b)=>a-b),out=[],add=Q=>{if(Q.length)out.push(Q)};
+  add(clipHalf(P,-1,0,xs[0]));add(clipHalf(P,1,0,-xs[xs.length-1]));
+  for(let i=0;i+1<xs.length;i++){const a=xs[i],b=xs[i+1],sl=clipHalf(clipHalf(P,1,0,-a),-1,0,b);if(!sl.length)continue;const xm=(a+b)/2,ys=[];
+    for(let k=0;k<F.length;k++){const p=F[k],q=F[(k+1)%F.length];if(Math.abs(q[0]-p[0])<1e-9||(p[0]-xm)*(q[0]-xm)>=0)continue;const m=(q[1]-p[1])/(q[0]-p[0]);ys.push({y:p[1]+(xm-p[0])*m,m,c:p[1]-m*p[0]})}
+    if(ys.length<2){add(sl);continue}ys.sort((u,v)=>u.y-v.y);const t=ys[0],bo=ys[ys.length-1];add(clipHalf(sl,t.m,-1,t.c));add(clipHalf(sl,-bo.m,1,-bo.c))}
+  return out}
+function overlaps(q,F){const L=halfLines(F);return regions(q).some(r=>insideOf(r.poly,L).length)}
+/* tidy up: two leftover patches of the same fabric that share a whole edge and make a convex patch together become one (fewer seams to sew) */
+function joinPoly(P,Q){if(area(P)<0)P=P.slice().reverse();if(area(Q)<0)Q=Q.slice().reverse();const n=P.length,m=Q.length,eq=(a,b)=>Math.abs(a[0]-b[0])<1e-6&&Math.abs(a[1]-b[1])<1e-6;
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++)if(eq(P[i],Q[(j+1)%m])&&eq(P[(i+1)%n],Q[j])){const U=[];for(let k=0;k<n;k++)U.push(P[(i+1+k)%n]);for(let k=2;k<m;k++)U.push(Q[(j+k)%m]);
+    const C=clean(U);if(C.length<3)return null;for(let k=0;k<C.length;k++){const a=C[k],b=C[(k+1)%C.length],c=C[(k+2)%C.length];if((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])<-1e-9)return null}return C}
+  return null}
+function mergeD(D){let ch=true,guard=0;while(ch&&guard++<60){ch=false;
+  for(let i=0;i<D.p.length;i++){if(D.p[i].t!=='poly')continue;for(let j=i+1;j<D.p.length;j++){const A=D.p[i],B=D.p[j];
+    if(B.t!=='poly'||B.f[0]!==A.f[0]||(B.z||0)!==(A.z||0)||B.u!==A.u||B.x>A.x+A.w+1e-6||A.x>B.x+B.w+1e-6||B.y>A.y+A.h+1e-6||A.y>B.y+B.h+1e-6)continue;
+    const U=joinPoly(A.pts,B.pts);if(U){D.p[i]=polyPiece(U,A.f[0],A.z,A.u);D.p.splice(j,1);ch=true;j=i}}}}}
+const lum=h=>{const n=parseInt(String(h).slice(1),16)||0;return .2126*(n>>16&255)+.7152*(n>>8&255)+.0722*(n&255)};
+function rampFor(n){if(n<=1)return[ui.brush];const bg=S.fabrics[0].id;let L=S.fabrics.filter(f=>f.id!==bg&&!f.blank).sort((a,b)=>lum(b.c1)-lum(a.c1)).map(f=>f.id);if(!L.length)L=[bg];
+  if(n>=L.length)return Array.from({length:n},(_,k)=>L[Math.round(k*(L.length-1)/(n-1))]);const i=Math.max(0,L.indexOf(ui.brush)),s=Math.max(0,Math.min(L.length-n,i-((n-1)>>1)));return L.slice(s,s+n)}
+/* the chosen shape at centre c, turned and sized, reflected through the block centre h by every mirror of the symmetry; one light shades them all */
+function facetsOf(i,c,s,syms,h){const P=PRE[i],th=ui.rot*Math.PI/180,co=Math.cos(th),si=Math.sin(th);
+  const base=P.f.map(f=>{const n=f.n||[0,0,1];return{pts:f.p.map(p=>[c[0]+(p[0]*co-p[1]*si)*s,c[1]+(p[0]*si+p[1]*co)*s]),n:[n[0]*co-n[1]*si,n[0]*si+n[1]*co,n[2]],bg:f.bg}});
+  const out=[],seen=new Set();
+  for(const m of syms){const C=m([h,h],h),fs=base.map(F=>{const q=m([h+F.n[0],h+F.n[1]],h);return{pts:F.pts.map(p=>m(p,h)),n:[q[0]-C[0],q[1]-C[1],F.n[2]],bg:F.bg}});
+    const k=fs.flatMap(F=>F.pts.map(p=>p[0].toFixed(3)+','+p[1].toFixed(3))).sort().join('|');if(!seen.has(k)){seen.add(k);out.push(fs)}}
+  const bs=[];for(const fs of out)for(const F of fs)if(!F.bg){F.b=Math.round((F.n[0]*LT[0]+F.n[1]*LT[1]+F.n[2]*LT[2])/Math.hypot(F.n[0],F.n[1],F.n[2])*10)/10;bs.push(F.b)}
+  const lv=[...new Set(bs)].sort((a,b)=>b-a),R=rampFor(lv.length),bg=S.fabrics[0].id;for(const fs of out)for(const F of fs)F.fid=F.bg?bg:R[lv.indexOf(F.b)];return out}
+const shapeSet=(D,c)=>facetsOf(ui.shape,c,ui.ssz/2/(S.B/D.g),SYM[ui.sym],D.g/2);
+function dropShape(D,c){const set=shapeSet(D,c),g=D.g,box=P=>P.length?clipHalf(clipHalf(clipHalf(clipHalf(P,1,0,0),-1,0,g),0,1,0),0,-1,g):[];
+  for(const fs of set)for(const F of fs)F.pts=box(clean(F.pts));let top=-1,n=0;
+  if(ui.lift)for(const fs of set)for(const F of fs)if(F.pts.length)for(const q of D.p)if((q.z||0)>top&&overlaps(q,F.pts))top=q.z||0;
+  const app=ui.how==='appl',z=app?Math.min(6,Math.max(0,top)+1):ui.lift?Math.min(6,Math.max(0,top)+1):0,bg=S.fabrics[0].id;
+  for(const fs of set){const uid='u'+(++S.n),ok=fs.filter(F=>F.pts.length>=3&&Math.abs(area(F.pts))>1e-6);if(!ok.length)continue;n++;
+    if(app){for(const F of ok)D.p.push(polyPiece(F.pts,F.fid,z,uid));continue}                       // appliqué: laid on top, the background stays whole
+    const all=ok.flatMap(F=>F.pts),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    insertPoly(D,[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],bg,z,uid,true);                                         // pieced: the shape becomes its own unit square first,
+    if(ok.length>1){const H=box(hull(all));if(H.length>=3)insertPoly(D,H,bg,z,uid,true)}                   // then its outline is cut, then each piece sewn inside it
+    for(const F of ok)insertPoly(D,F.pts,F.fid,z,uid)}
+  mergeD(D);return n}
+function hull(P){P=P.map(p=>[Math.round(p[0]*1e6)/1e6,Math.round(p[1]*1e6)/1e6]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);if(P.length<3)return P;const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
+  for(const p of P){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=1e-12)lo.pop();lo.push(p)}for(let i=P.length-1;i>=0;i--){const p=P[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=1e-12)up.pop();up.push(p)}
+  return clean(lo.slice(0,-1).concat(up.slice(0,-1)))}
+function splitBy(P,A,B){const a=-(B[1]-A[1]),b=B[0]-A[0],c=-(a*A[0]+b*A[1]),nr=Math.hypot(a,b);if(nr<1e-9)return null;const p1=clipHalf(P,a,b,c),p2=clipHalf(P,-a,-b,-c);if(!p1.length||!p2.length)return null;
+  let lo=1e9,hi=-1e9;for(const X of p1)if(Math.abs(a*X[0]+b*X[1]+c)/nr<1e-5){const t=((X[0]-A[0])*b-(X[1]-A[1])*a)/(nr*nr);lo=Math.min(lo,t);hi=Math.max(hi,t)}
+  return lo<-1e-4||hi>1+1e-4?null:[p1,p2]}
+function seamApply(D,A,B){let hit=false;const out=[];for(const q of D.p){const R=regions(q),parts=[];let h=false;
+    for(const r of R){const s=splitBy(r.poly,A,B);if(s){h=true;parts.push([s[0],q.f[r.i]],[s[1],q.f[r.i]])}else parts.push([r.poly,q.f[r.i]])}
+    if(h){hit=true;for(const[p,f]of parts)out.push(polyPiece(p,f,q.z,q.u))}else out.push(q)}D.p=out;return hit}
+const SYM={off:[p=>p],mirror:[p=>p,(p,c)=>[2*c-p[0],p[1]]],four:[0,1,2,3].map(k=>(p,c)=>rot(p,k,c,c)),eight:[0,1,2,3].flatMap(k=>[(p,c)=>rot(p,k,c,c),(p,c)=>rot([2*c-p[0],p[1]],k,c,c)])};
+function symSegs(A,B,g){const c=g/2,seen=new Set(),out=[];for(const f of SYM[ui.sym]){const a=f(A,c),b=f(B,c),k=[a,b].map(p=>p.map(v=>v.toFixed(5)).join(',')).sort().join('|');if(!seen.has(k)){seen.add(k);out.push([a,b])}}return out}
+/* a drawn patch is recognised as a rotary shape when it is one (rectangle, on-point square, half- or quarter-square triangle); anything else is cut from a template */
+function polySpec(P){P=clean(P.slice());const n=P.length,E=P.map((p,i)=>{const q=P[(i+1)%n];return[q[0]-p[0],q[1]-p[1]]}),len=E.map(e=>Math.hypot(e[0],e[1])),axis=e=>Math.abs(e[0])<1e-6||Math.abs(e[1])<1e-6;
+  const right=i=>{const a=E[(i+n-1)%n],b=E[i];return Math.abs(a[0]*b[0]+a[1]*b[1])<1e-6*len[i]*len[(i+n-1)%n]+1e-9};
+  if(n===4&&[0,1,2,3].every(right)){if(E.every(axis))return{k:'r',a:len[0]+.5,b:len[1]+.5,ex:on8(len[0])&&on8(len[1])};if(Math.abs(len[0]-len[1])<1e-6)return{k:'r',a:len[0]+.5,b:len[0]+.5,ex:on8(len[0])}}
+  if(n===3)for(let i=0;i<3;i++)if(right(i)){const l1=len[(i+2)%3],l2=len[i],hyp=len[(i+1)%3];if(Math.abs(l1-l2)<1e-6){if(axis(E[i])&&axis(E[(i+2)%3]))return{k:2,a:l1+.875,ex:on8(l1)};if(axis(E[(i+1)%3]))return{k:4,a:hyp+1.25,ex:on8(hyp)}}}
+  const C=offsetPoly(P,.25),xs=C.map(p=>p[0]),ys=C.map(p=>p[1]),bw=Math.max(...xs)-Math.min(...xs),bh=Math.max(...ys)-Math.min(...ys);
+  return{k:'t',a:Math.min(bw,bh),b:Math.max(bw,bh),sig:len.map(l=>Math.round(l*16)).sort((x,y)=>x-y).join('-')+'/'+Math.round(Math.abs(area(P))*16),ex:false}}
+
+/* rotary-cutting rule for every patch: finished size + seam allowance (+½ squares, +⅞ half-square, +1¼ quarter-square) */
+function spec(q,i,u){if(q.t==='poly')return polySpec(q.pts.map(p=>[p[0]*u,p[1]*u]));const n=Math.min(q.w,q.h)*u,L=Math.max(q.w,q.h)*u;
+  if(q.t==='sq')return{k:'r',a:q.w*u+.5,b:q.h*u+.5,ex:on8(q.w*u)&&on8(q.h*u)};
+  if(q.t==='hst')return{k:2,a:n+.875,ex:on8(n)};
+  if(q.t==='qst')return{k:4,a:n+1.25,ex:on8(n)};
+  if(q.t==='fg')return i===0?{k:4,a:L+1.25,ex:on8(L)}:{k:2,a:n+.875,ex:on8(n)};
+  return i===0?{k:'r',a:n/Math.SQRT2+.5,b:n/Math.SQRT2+.5,ex:false}:{k:2,a:n/2+.875,ex:on8(n/2)}}
+function specText(sp){const a=inch(up8(sp.a));
+  if(sp.k==='t')return`Cut with a template of the shape shown (it fits in a ${a} × ${inch(up8(sp.b))} rectangle)`;
+  return sp.k==='r'?(Math.abs(sp.a-sp.b)<1e-9?`Cut a ${a} square`:`Cut a ${a} × ${inch(up8(sp.b))} rectangle`):sp.k===2?`Cut a ${a} square, then once on the diagonal (makes 2)`:`Cut a ${a} square, then twice on both diagonals (makes 4)`}
+
+function geo(){const bs=S.borders.reduce((a,b)=>a+b.w,0),iw=S.cols*S.B+(S.cols-1)*S.sash.w,ih=S.rows*S.B+(S.rows-1)*S.sash.w;return{bs,iw,ih,W:iw+2*bs,H:ih+2*bs,bf:Math.max(.25,S.bind.w/4-.25)}}
+
+/* ---------- fabric prints: a 64px tile stands for s inches of fabric ---------- */
+const tiles={};
+function loadImg(id,data){if(!data)return;const im=new Image();im.onload=()=>{delete tiles[id];render();renderPanel()};im.src=data;imgs[id]=im}
+function tile(f){const key=[f.p,f.c1,f.c2,f.img||''].join('|');if(tiles[f.id]&&tiles[f.id].key===key)return tiles[f.id].c;let c;
+  if(f.p==='photo'&&imgs[f.id]&&imgs[f.id].complete&&imgs[f.id].naturalWidth)c=imgs[f.id];
+  else{c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle=f.c1;g.fillRect(0,0,64,64);g.fillStyle=f.c2;g.strokeStyle=f.c2;
+    if(f.p==='dots')for(const[x,y]of[[16,16],[48,48]]){g.beginPath();g.arc(x,y,5,0,7);g.fill()}
+    else if(f.p==='stripe'){g.fillRect(0,0,14,64);g.fillRect(32,0,14,64)}
+    else if(f.p==='gingham'){g.fillStyle=f.c2;g.fillRect(0,0,64,64);g.globalAlpha=.55;g.fillStyle=f.c1;g.fillRect(0,0,32,64);g.fillRect(0,0,64,32);g.globalAlpha=1}
+    else if(f.p==='plaid'){g.globalAlpha=.45;g.fillRect(8,0,12,64);g.fillRect(0,8,64,12);g.globalAlpha=.85;g.fillRect(42,0,3,64);g.fillRect(0,42,64,3);g.globalAlpha=1}
+    else if(f.p==='floral'){for(const[x,y,r]of[[18,20,8],[50,47,7]]){g.fillStyle=f.c2;for(let k=0;k<5;k++){const a=k*1.2566;g.beginPath();g.ellipse(x+Math.cos(a)*r*.75,y+Math.sin(a)*r*.75,r*.55,r*.36,a,0,7);g.fill()}g.fillStyle=f.c1;g.beginPath();g.arc(x,y,r*.28,0,7);g.fill()}
+      g.lineWidth=1.6;g.beginPath();g.moveTo(28,32);g.quadraticCurveTo(36,24,44,33);g.stroke();g.beginPath();g.moveTo(4,52);g.quadraticCurveTo(10,44,16,52);g.stroke()}
+    else if(f.p==='tonal'){let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;g.globalAlpha=.75;for(let k=0;k<46;k++)g.fillRect(rnd()*64,rnd()*64,1+rnd()*3,1+rnd()*2);g.globalAlpha=1}}
+  tiles[f.id]={key,c};return c}
+function fills(g,ppi){const m={};return id=>{if(m[id])return m[id];const f=fab(id);if(f.p==='solid')return m[id]=f.c1;const t=tile(f),P=g.createPattern(t,'repeat'),k=ppi*f.s/(t.naturalWidth||t.width||64);
+  try{P.setTransform(new DOMMatrix([k,0,0,k,0,0]))}catch(e){}return m[id]=P}}
+const swatchURL=f=>{try{const t=tile(f);if(t instanceof HTMLImageElement)return t.src;return t.toDataURL()}catch(e){return''}};
+
+/* one constant light from the upper left: raised layers cast their shadow down and to the right (the canvas measures shadows in device pixels, d),
+   and every raised edge catches the light or falls into shade by how it faces the light (bevel width b) */
+function bevel(g,pts,b){const n=pts.length,cx=pts.reduce((a,p)=>a+p[0],0)/n,cy=pts.reduce((a,p)=>a+p[1],0)/n;g.save();g.beginPath();pts.forEach(([X,Y],j)=>j?g.lineTo(X,Y):g.moveTo(X,Y));g.closePath();g.clip();g.lineWidth=b*2;g.lineCap='round';
+  for(let i=0;i<n;i++){const a=pts[i],c=pts[(i+1)%n];let nx=c[1]-a[1],ny=-(c[0]-a[0]);const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;if(nx*((a[0]+c[0])/2-cx)+ny*((a[1]+c[1])/2-cy)<0){nx=-nx;ny=-ny}
+    const sh=-(nx*LS[0]+ny*LS[1]);g.strokeStyle=sh>0?`rgba(255,255,255,${(.5*sh).toFixed(3)})`:`rgba(0,0,0,${(-.38*sh).toFixed(3)})`;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(c[0],c[1]);g.stroke()}g.restore()}
+function drawDesign(g,D,x0,y0,bs,rb,F,lw,lit){const u=bs/D.g;g.lineJoin='round';const items=[];
+  for(const q of D.p)for(const R of regions(q))items.push({z:q.z||0,f:q.f[R.i],pts:R.poly.map(p=>{const pp=rot(p,rb,D.g/2,D.g/2);return[x0+pp[0]*u,y0+pp[1]*u]})});
+  const path=it=>{g.beginPath();it.pts.forEach(([X,Y],j)=>j?g.lineTo(X,Y):g.moveTo(X,Y));g.closePath()};
+  if(lit){g.save();g.beginPath();g.rect(x0,y0,bs,bs);g.clip()}
+  for(const z of[...new Set(items.map(i=>i.z))].sort((a,b)=>a-b)){const L=items.filter(i=>i.z===z);
+    if(lit&&z>0){g.save();g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=lit.d;g.shadowOffsetX=lit.d*LS[0];g.shadowOffsetY=lit.d*LS[1];for(const it of L){path(it);g.fillStyle=F(it.f);g.fill()}g.restore()}
+    for(const it of L){path(it);g.fillStyle=F(it.f);g.fill()}
+    if(lit&&z>0&&lit.b>.3)for(const it of L)bevel(g,it.pts,lit.b);
+    if(lw)for(const it of L){path(it);g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=lw;g.stroke()}}
+  if(lit)g.restore()}
+
+/* ---------- drawing ---------- */
+let W=0,H=0,DPR=1,V={};
+/* the design wall: warm cream flannel with a soft nap, like the one on a sewing-room wall */
+let WP=null;function wallPat(){if(WP)return WP;const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.fillStyle='#efe3cf';g.fillRect(0,0,96,96);let sd=5;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let i=0;i<900;i++){g.fillStyle=r()<.5?'rgba(255,250,240,.35)':'rgba(150,110,70,.06)';g.fillRect(r()*96,r()*96,1+r()*2,1)}WP=ctx.createPattern(c,'repeat');return WP}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;W=w;H=h;DPR=Math.min(devicePixelRatio||1,3);cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);size3();render()}
+function mat(ox,oy,ppi){ctx.fillStyle=wallPat();ctx.fillRect(0,0,W,H);const st=ppi>=7?1:ppi>=2.5?3:6;
+  for(const ax of[0,1]){const o=ax?oy:ox,lim=ax?H:W;let i=Math.floor(-o/(st*ppi));for(let p=o+i*st*ppi;p<lim;p+=st*ppi,i++){const maj=((i*st)%12+12)%12===0;ctx.fillStyle=maj?'rgba(120,85,50,.20)':'rgba(120,85,50,.08)';ax?ctx.fillRect(0,Math.round(p),W,1):ctx.fillRect(Math.round(p),0,1,H)}}
+  const lg=ctx.createRadialGradient(W*.5-LS[0]*W*.7,H*.5-LS[1]*H*.7,0,W*.5-LS[0]*W*.7,H*.5-LS[1]*H*.7,Math.hypot(W,H)*1.25);lg.addColorStop(0,'rgba(255,248,232,.22)');lg.addColorStop(.55,'rgba(255,248,232,0)');lg.addColorStop(1,'rgba(70,40,18,.16)');ctx.fillStyle=lg;ctx.fillRect(0,0,W,H)}
+function ruler(ox,oy,ppi,Wi,Hi){ctx.fillStyle='#b4532a';ctx.font='13px "Atkinson Hyperlegible",system-ui,sans-serif';const lab=ppi*6>=34?6:ppi*12>=30?12:ppi*24>=30?24:48,tk=ppi>=4?1:3;
+  for(let x=0;x<=Wi+1e-6;x+=tk){const L=x%lab===0?9:x%3===0?6:3;ctx.fillRect(Math.round(ox+x*ppi),oy-L-3,1,L)}
+  for(let y=0;y<=Hi+1e-6;y+=tk){const L=y%lab===0?9:y%3===0?6:3;ctx.fillRect(ox-L-3,Math.round(oy+y*ppi),L,1)}
+  ctx.textAlign='center';ctx.textBaseline='bottom';for(let x=lab;x<Wi-lab*.4;x+=lab)ctx.fillText(x,ox+x*ppi,oy-13);
+  ctx.textAlign='right';ctx.textBaseline='middle';for(let y=lab;y<Hi-lab*.4;y+=lab)ctx.fillText(y,ox-15,oy+y*ppi)}
+/* blocks that change land one after another, rippling out from where she is working */
+const LAND=new Map(),calm=matchMedia('(prefers-reduced-motion: reduce)');let gsig=null;
+function landP(i){const s=LAND.get(i);if(s==null)return 1;const p=(performance.now()-s)/420;if(p>=1){LAND.delete(i);return 1}if(!frame.q){frame.q=requestAnimationFrame(frame);frame.t=setTimeout(frame,34)}return Math.max(0,p)}
+function frame(){if(frame.q)cancelAnimationFrame(frame.q);clearTimeout(frame.t);frame.q=0;if(!W||ui.anim||ui.view!=='quilt')return LAND.clear();ctx.setTransform(DPR,0,0,DPR,0,0);renderQuilt()}
+function queueLanding(){const sig=S.grid.map(c=>c.d+':'+c.r);if(gsig&&!calm.matches){const ch=[];sig.forEach((s,i)=>{if(s!==gsig[i]&&!emptyD(S.designs[S.grid[i].d]))ch.push(i)});
+    if(ch.length){const r0=ui.sel/S.cols|0,c0=ui.sel%S.cols,d=i=>Math.hypot((i/S.cols|0)-r0,i%S.cols-c0);ch.sort((a,b)=>d(a)-d(b));const step=Math.min(70,1400/ch.length),t0=performance.now();ch.forEach((i,k)=>LAND.set(i,t0+k*step))}}gsig=sig}
+function render(){if(!W||ui.anim)return;const d3=ui.view==='3d';cv.style.visibility=d3?'hidden':'visible';g3.style.display=d3?'block':'none';
+  if(d3){req3();return setHint()}ctx.setTransform(DPR,0,0,DPR,0,0);ui.view==='block'?renderBlock():renderQuilt();setHint()}
+/* an empty square of the quilt: an open space in the puzzle, waiting for a block */
+function emptyId(){let f=S.fabrics.find(x=>x.blank);if(!f){f={id:'blank',name:'Blank background',p:'solid',c1:'#f3efe6',c2:'#ffffff',s:2,blank:1};S.fabrics.push(f)}if(!S.designs.E)S.designs.E={name:'Empty',g:1,p:[sq(0,0,f.id)]};return'E'}
+const emptyD=D=>D.p.length<=1&&D.p.every(q=>q.f.every(id=>fab(id).blank));
+function slot(g,x,y,s,hot){g.fillStyle=hot?'rgba(192,98,58,.16)':'#f7efe2';g.fillRect(x,y,s,s);const m=Math.max(2,s*.06),rr=Math.min(10,s*.08);g.save();g.setLineDash([Math.max(3,s*.06),Math.max(3,s*.05)]);g.lineWidth=hot?2.5:1.4;g.strokeStyle=hot?'#c0623a':'rgba(140,100,65,.55)';
+  g.beginPath();g.moveTo(x+m+rr,y+m);g.arcTo(x+s-m,y+m,x+s-m,y+s-m,rr);g.arcTo(x+s-m,y+s-m,x+m,y+s-m,rr);g.arcTo(x+m,y+s-m,x+m,y+m,rr);g.arcTo(x+m,y+m,x+s-m,y+m,rr);g.closePath();g.stroke();g.restore();
+  if(s>26){g.strokeStyle=hot?'#c0623a':'rgba(140,100,65,.4)';g.lineWidth=1.6;const c=s/2,k=Math.min(9,s*.1);g.beginPath();g.moveTo(x+c-k,y+c);g.lineTo(x+c+k,y+c);g.moveTo(x+c,y+c-k);g.lineTo(x+c,y+c+k);g.stroke()}}
+/* the quilt top itself, at any scale, onto any canvas (the screen, or the 3D texture) */
+function drawQuiltTo(g,ppi,F,sw,lit){const G=geo();let off=0;
+  for(let k=S.borders.length-1;k>=0;k--){const b=S.borders[k];g.fillStyle=F(b.f);g.fillRect(off*ppi,off*ppi,(G.W-2*off)*ppi,(G.H-2*off)*ppi);off+=b.w;
+    if(sw){g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=sw;g.strokeRect(off*ppi,off*ppi,(G.W-2*off)*ppi,(G.H-2*off)*ppi)}}
+  const s=S.sash.w,B=S.B,st=B+s;g.fillStyle=F(S.sash.f);g.fillRect(G.bs*ppi,G.bs*ppi,G.iw*ppi,G.ih*ppi);
+  if(s>0){g.fillStyle=F(S.sash.cs);for(let r=0;r<S.rows-1;r++)for(let c=0;c<S.cols-1;c++)g.fillRect((G.bs+c*st+B)*ppi,(G.bs+r*st+B)*ppi,s*ppi,s*ppi)}
+  S.grid.forEach((cell,i)=>{const r=i/S.cols|0,c=i%S.cols,D=S.designs[cell.d],x=(G.bs+c*st)*ppi,y=(G.bs+r*st)*ppi;
+    if(lit&&emptyD(D)){slot(g,x,y,B*ppi,ui.dropCell===i);return}const p=lit&&g===ctx?landP(i):1;
+    if(p<1){const e=1-Math.pow(1-p,3),q=1-e,bs=B*ppi,lift=bs*.22*q,cx=x+bs/2,cy=y+bs/2;slot(g,x,y,bs,false);g.save();g.globalAlpha=Math.min(1,p*2.2);
+      g.shadowColor=`rgba(45,25,10,${.42*Math.min(1,p*2)})`;g.shadowBlur=(3+lift*.9)*DPR;g.shadowOffsetX=(2+lift*1.1)*LS[0]*DPR;g.shadowOffsetY=(2+lift*1.1)*LS[1]*DPR;
+      g.translate(cx-lift*LS[0],cy-lift*LS[1]);g.scale(1+.1*q,1+.1*q);g.translate(-cx,-cy);g.fillStyle=F(S.sash.f);g.fillRect(x,y,bs,bs);g.shadowColor='transparent';drawDesign(g,D,x,y,bs,cell.r,F,sw,lit);g.restore();return}
+    drawDesign(g,D,x,y,B*ppi,cell.r,F,sw,lit);if(lit&&ui.dropCell===i){g.strokeStyle='#c0623a';g.lineWidth=3;g.strokeRect(x+1.5,y+1.5,B*ppi-3,B*ppi-3)}});
+  if(lit&&fab(S.bind.f).blank)return;g.strokeStyle=F(S.bind.f);g.lineWidth=G.bf*ppi;g.strokeRect(G.bf*ppi/2,G.bf*ppi/2,(G.W-G.bf)*ppi,(G.H-G.bf)*ppi)}
+function renderQuilt(){const G=geo(),m=38,mt=66,ppi=Math.min((W-m-14)/G.W,(H-mt-34)/G.H),ox=m+(W-m-14-G.W*ppi)/2,oy=mt+(H-mt-34-G.H*ppi)/2;V={ppi,ox,oy};
+  mat(ox,oy,ppi);ruler(ox,oy,ppi,G.W,G.H);const s=S.sash.w,B=S.B,st=B+s;
+  ctx.save();ctx.translate(ox,oy);ctx.shadowColor='rgba(0,0,0,.4)';ctx.shadowBlur=16*DPR;ctx.shadowOffsetX=7*DPR*LS[0];ctx.shadowOffsetY=7*DPR*LS[1];ctx.fillStyle='#000';ctx.fillRect(0,0,G.W*ppi,G.H*ppi);ctx.shadowColor='transparent';ctx.shadowOffsetX=ctx.shadowOffsetY=0;
+  drawQuiltTo(ctx,ppi,fills(ctx,ppi),Math.max(.5,Math.min(1,ppi/6)),{d:Math.max(1,.15*ppi)*DPR,b:ppi*.05});
+  if(ui.tab==='blocks'||ui.selShow){const r=ui.sel/S.cols|0,c=ui.sel%S.cols;ctx.strokeStyle='#b4532a';ctx.lineWidth=2.5;ctx.setLineDash([7,5]);ctx.strokeRect((G.bs+c*st)*ppi-2,(G.bs+r*st)*ppi-2,B*ppi+4,B*ppi+4);ctx.setLineDash([])}
+  ctx.restore();ctx.fillStyle='#4a3222';ctx.font='700 15px "Atkinson Hyperlegible",system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  ctx.fillText(`${inch(G.W)} × ${inch(G.H)} finished`,ox+G.W*ppi/2,Math.min(H-10,oy+G.H*ppi+24))}
+function renderBlock(){const cell=S.grid[ui.sel],D=S.designs[cell.d],u=S.B/D.g,side=W>H*.85,pad=22,big=!ui.tmpl||ui.focus;let bs,bx,by,tx,ty,tw,th;
+  if(big){bs=Math.min(W-2*pad-14,H-92);bx=(W-bs)/2+7;by=54+Math.max(0,(H-92-bs)/2)}
+  else if(side){bs=Math.min(W*.56-pad*2,H-pad*2-30);bx=pad+14;by=(H-bs)/2+8;tx=bx+bs+8;ty=pad;tw=W-tx-6;th=H-2*pad}
+  else{bs=Math.min(W-pad*2-14,H*.56-pad);bx=(W-bs)/2+7;by=pad+26;tx=pad;ty=by+bs+pad;tw=W-2*pad;th=H-ty-10}
+  const ppi=bs/S.B;V={bx,by,bs,D};mat(bx,by,ppi);
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(bx+6*LS[0],by+6*LS[1],bs,bs);const F=fills(ctx,ppi);drawDesign(ctx,D,bx,by,bs,0,F,1.2,{d:Math.max(2,Math.min(16,.17*ppi))*DPR,b:Math.max(1,Math.min(4,ppi*.07))});
+  const U=bs/D.g,seamTool=ui.tab==='blocks'&&(ui.tool==='seam'||ui.tool==='shape');
+  if(seamTool){const st=ui.snapIn*ppi;if(st>=7){ctx.fillStyle='rgba(110,75,45,.45)';for(let y=0;y<=bs+.5;y+=st)for(let x=0;x<=bs+.5;x+=st)ctx.fillRect(bx+x-1,by+y-1,2,2)}
+    if(ui.sym!=='off'){ctx.strokeStyle='rgba(180,83,42,.45)';ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(bx+bs/2,by);ctx.lineTo(bx+bs/2,by+bs);if(ui.sym!=='mirror'){ctx.moveTo(bx,by+bs/2);ctx.lineTo(bx+bs,by+bs/2)}ctx.stroke();ctx.setLineDash([])}}
+  if(ui.drag){symSegs(ui.drag.A,ui.drag.B,D.g).forEach(([a,b],k)=>{ctx.strokeStyle=k?'rgba(180,83,42,.7)':'#b4532a';ctx.lineWidth=k?2:3;ctx.setLineDash(k?[6,5]:[]);ctx.beginPath();ctx.moveTo(bx+a[0]*U,by+a[1]*U);ctx.lineTo(bx+b[0]*U,by+b[1]*U);ctx.stroke()});ctx.setLineDash([]);
+    for(const p of[ui.drag.A,ui.drag.B]){ctx.fillStyle='#b4532a';ctx.beginPath();ctx.arc(bx+p[0]*U,by+p[1]*U,5,0,7);ctx.fill()}
+    const L=Math.hypot(ui.drag.B[0]-ui.drag.A[0],ui.drag.B[1]-ui.drag.A[1])*u;ctx.font='700 14px "Atkinson Hyperlegible",system-ui,sans-serif';ctx.textAlign='left';ctx.textBaseline='bottom';ctx.lineWidth=4;ctx.strokeStyle='#f3e9d8';
+    const ang=Math.round(Math.atan2(-(ui.drag.B[1]-ui.drag.A[1]),ui.drag.B[0]-ui.drag.A[0])*180/Math.PI),tt=`${(on8(L)?'':'≈')+inch(Math.round(L*8)/8)} at ${((ang%180)+180)%180}°`,Xp=bx+ui.drag.B[0]*U+8,Yp=by+ui.drag.B[1]*U-8;ctx.strokeText(tt,Xp,Yp);ctx.fillStyle='#4a3222';ctx.fillText(tt,Xp,Yp)}
+  let cap=`${inch(S.B)} finished · ${D.g}×${D.g} grid of ${inch(u)}${on8(u)?'':' (≈)'}`;
+  if(ui.ghost){const set=shapeSet(D,ui.ghost.c),P=p=>[bx+p[0]*U,by+p[1]*U];ctx.save();ctx.beginPath();ctx.rect(bx,by,bs,bs);ctx.clip();         // the shape and its reflections, live under the finger
+    set.forEach((fs,k)=>{ctx.globalAlpha=.9;for(const Fc of fs){ctx.beginPath();Fc.pts.forEach((p,j)=>{const[X,Y]=P(p);j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.closePath();ctx.fillStyle=F(Fc.fid);ctx.fill()}
+      ctx.globalAlpha=1;ctx.strokeStyle='#b4532a';ctx.lineWidth=k?1.5:2.5;ctx.setLineDash(k?[5,4]:[]);for(const Fc of fs){ctx.beginPath();Fc.pts.forEach((p,j)=>{const[X,Y]=P(p);j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.closePath();ctx.stroke()}});
+    ctx.setLineDash([]);ctx.restore();const[X,Y]=P(ui.ghost.c);ctx.strokeStyle='#5a3e2b';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(X-9,Y);ctx.lineTo(X+9,Y);ctx.moveTo(X,Y-9);ctx.lineTo(X,Y+9);ctx.stroke();
+    if(ui.snapHit){ctx.strokeStyle='#c0623a';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(X,Y,15,0,7);ctx.stroke();ctx.fillStyle='rgba(192,98,58,.18)';ctx.fill()}
+    cap=`${PRE[ui.shape].name} ${inch(ui.ssz)} · centre ${inch(Math.round(ui.ghost.c[0]*u*8)/8)}, ${inch(Math.round(ui.ghost.c[1]*u*8)/8)}${set.length>1?` · ${set.length} reflections`:''}`}
+  ctx.fillStyle='#b4532a';for(let k=0;k<=D.g;k++){ctx.fillRect(Math.round(bx+k*bs/D.g),by-9,1,7);ctx.fillRect(bx-9,Math.round(by+k*bs/D.g),7,1)}
+  ctx.font='700 14px "Atkinson Hyperlegible",system-ui,sans-serif';ctx.textAlign='center';if(big){ctx.textBaseline='top';ctx.fillText(cap,bx+bs/2,by+bs+9);return}ctx.textBaseline='bottom';ctx.fillText(cap,bx+bs/2,by-12);
+  let t=ui.tmpl;const q=t&&D.p[t.k],R=q&&regions(q)[t.j];
+  if(!R){ctx.fillStyle='rgba(74,50,34,.85)';ctx.font='15px "Atkinson Hyperlegible",system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';wrap(['Tap any patch to see its exact cut shape'],tx+tw/2,ty+th/2,tw-10);return}
+  ctx.beginPath();R.poly.forEach((p,j)=>{j?ctx.lineTo(bx+p[0]*bs/D.g,by+p[1]*bs/D.g):ctx.moveTo(bx+p[0]*bs/D.g,by+p[1]*bs/D.g)});ctx.closePath();ctx.strokeStyle='#b4532a';ctx.lineWidth=3;ctx.stroke();
+  const fin=R.poly.map(p=>[p[0]*u,p[1]*u]),cut=offsetPoly(fin,.25),xs=cut.map(p=>p[0]),ys=cut.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),cw=Math.max(...xs)-x0,ch=Math.max(...ys)-y0;
+  const capH=10,k=Math.min((tw-56)/cw,(th-capH-100)/ch,ppi*3);if(!(k>0))return;const sx=tx+(tw-cw*k)/2,sy=ty+50+(th-capH-50-ch*k)/2,P=p=>[sx+(p[0]-x0)*k,sy+(p[1]-y0)*k];
+  const path=poly=>{ctx.beginPath();poly.forEach((p,j)=>{const[X,Y]=P(p);j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.closePath()};
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.save();ctx.translate(3,5);path(cut);ctx.fill();ctx.restore();
+  const Ft=fills(ctx,k);ctx.save();ctx.translate(sx-x0*k,sy-y0*k);ctx.beginPath();cut.forEach((p,j)=>j?ctx.lineTo(p[0]*k,p[1]*k):ctx.moveTo(p[0]*k,p[1]*k));ctx.closePath();ctx.fillStyle=Ft(q.f[R.i]);ctx.fill();ctx.restore();
+  path(cut);ctx.strokeStyle='#5a3e2b';ctx.lineWidth=2;ctx.stroke();path(fin);ctx.setLineDash([6,5]);ctx.strokeStyle='#5a3e2b';ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);
+  const cxm=cut.reduce((a,p)=>a+p[0],0)/cut.length,cym=cut.reduce((a,p)=>a+p[1],0)/cut.length;ctx.font='700 14px "Atkinson Hyperlegible",system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  for(let i=0;i<cut.length;i++){const a=cut[i],b=cut[(i+1)%cut.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;let nx=mx-cxm,ny=my-cym;const nl=Math.hypot(nx,ny)||1;
+    const[X,Y]=P([mx,my]);const txt=(on8(l)?'':'≈')+inch(Math.round(l*8)/8);ctx.lineWidth=4;ctx.strokeStyle='#f3e9d8';ctx.strokeText(txt,X+nx/nl*16,Y+ny/nl*16);ctx.fillStyle='#4a3222';ctx.fillText(txt,X+nx/nl*16,Y+ny/nl*16)}
+  ctx.font='700 13px "Atkinson Hyperlegible",system-ui,sans-serif';                    // corner angles, where they are not square
+  for(let i=0;i<cut.length;i++){const a=cut[(i+cut.length-1)%cut.length],b=cut[i],c=cut[(i+1)%cut.length],v1=[a[0]-b[0],a[1]-b[1]],v2=[c[0]-b[0],c[1]-b[1]];
+    const deg=Math.acos(Math.max(-1,Math.min(1,(v1[0]*v2[0]+v1[1]*v2[1])/(Math.hypot(...v1)*Math.hypot(...v2)))))*180/Math.PI;if(Math.abs(deg-90)<.5)continue;
+    const[X,Y]=P(b),[CX,CY]=P([cxm,cym]),dl=Math.hypot(CX-X,CY-Y)||1,off=Math.min(26,dl*.45);const tt=(Math.abs(deg-Math.round(deg))<.05?Math.round(deg):deg.toFixed(1))+'°';
+    ctx.lineWidth=3;ctx.strokeStyle='#f3e9d8';ctx.strokeText(tt,X+(CX-X)/dl*off,Y+(CY-Y)/dl*off);ctx.fillStyle='#b4532a';ctx.fillText(tt,X+(CX-X)/dl*off,Y+(CY-Y)/dl*off)}
+  ctx.fillStyle='#b4532a';ctx.font='700 14px "Atkinson Hyperlegible",system-ui,sans-serif';ctx.textBaseline='middle';wrap(['Solid: cut line','Dashed: ¼″ seam'],tx+tw/2,ty+20,tw);
+}
+function tmplText(){if(ui.view!=='block'||!ui.tmpl)return'';const D=S.designs[S.grid[ui.sel].d],q=D.p[ui.tmpl.k],R=q&&regions(q)[ui.tmpl.j];if(!R)return'';const sp=spec(q,R.i,S.B/D.g);
+  return`<b>${esc(fab(q.f[R.i]).name)}:</b> ${specText(sp)}${sp.ex||sp.k==='t'?'':' — rounded up to the next ⅛″; trim after sewing'}`}
+function wrap(lines,x,y,w){const out=[];for(const l of lines){let cur='';for(const wd of l.split(' ')){const t=cur?cur+' '+wd:wd;if(ctx.measureText(t).width>w&&cur){out.push(cur);cur=wd}else cur=t}out.push(cur)}
+  out.forEach((l,i)=>ctx.fillText(l,x,y+(i-(out.length-1)/2)*19))}
+
+/* ---------- taps on the mat ---------- */
+function hitQuilt(X,Y){const G=geo();if(X<0||Y<0||X>G.W||Y>G.H)return null;const d=Math.min(X,Y,G.W-X,G.H-Y);if(d<G.bf)return{t:'bind'};
+  let acc=0;for(let k=S.borders.length-1;k>=0;k--){acc+=S.borders[k].w;if(d<acc)return{t:'border',k}}
+  const x=X-G.bs,y=Y-G.bs,st=S.B+S.sash.w,c=Math.min(S.cols-1,Math.floor(x/st)),r=Math.min(S.rows-1,Math.floor(y/st)),ix=x-c*st,iy=y-r*st,sx=ix>S.B,sy=iy>S.B;
+  if(sx&&sy)return{t:'cs'};if(sx||sy)return{t:'sash'};
+  const i=r*S.cols+c,cell=S.grid[i],D=S.designs[cell.d],u=S.B/D.g;return{t:'block',i,p:rot([ix/u,iy/u],(4-cell.r)%4,D.g/2,D.g/2)}}
+function target(i){const c=S.grid[i];if(ui.scope==='one'&&S.grid.filter(g=>g.d===c.d).length>1){const id='C'+(++S.n);S.designs[id]=JSON.parse(JSON.stringify(S.designs[c.d]));S.designs[id].name=S.designs[c.d].name.replace(/ \(own.*$/,'')+' (own)';c.d=id}return S.designs[c.d]}
+function hitPiece(q,u,v){for(const R of regions(q))if(inPoly([u,v],R.poly))return R.i;return null}
+function place(D,cx,cy){const t=ui.tool,n=ui.n,g=D.g;let w=t==='fg'?2*n:n,h=t==='sq'?ui.m:n;
+  const cur=D.p.find(q=>cx>=q.x&&cx<q.x+q.w&&cy>=q.y&&cy<q.y+q.h);
+  if(cur&&cur.t===t&&!(t==='sq'&&w===h)&&(t==='sq'?(cur.w===h&&cur.h===w)||(cur.w===w&&cur.h===h):Math.min(cur.w,cur.h)===n)){
+    if(t==='sq'){if(cur.x+cur.h<=g&&cur.y+cur.w<=g){const k=cur.w;cur.w=cur.h;cur.h=k}return'Turned'}
+    if(t==='fg'){const r=(cur.r+1)%4,nw=r%2?n:2*n,nh=r%2?2*n:n;if(cur.x+nw<=g&&cur.y+nh<=g){cur.r=r;cur.w=nw;cur.h=nh}else cur.r=(cur.r+2)%4;return'Turned'}
+    cur.r=(cur.r+1)%4;return'Turned'}
+  if(w>g||h>g)return'Too big for this grid: make the grid bigger or the shape smaller';
+  const x=Math.min(cx,g-w),y=Math.min(cy,g-h),bg=S.fabrics[0].id,keep=[],x1=x+w,y1=y+h;
+  const inside=P=>clipHalf(clipHalf(clipHalf(clipHalf(P,1,0,-x),-1,0,x1),0,1,-y),0,-1,y1);
+  for(const q of D.p){if(!(q.x<x1-1e-9&&q.x+q.w>x+1e-9&&q.y<y1-1e-9&&q.y+q.h>y+1e-9)){keep.push(q);continue}const R=regions(q);
+    if(!R.some(r=>inside(r.poly).length)){keep.push(q);continue}
+    for(const r of R){if(!inside(r.poly).length){keep.push(polyPiece(r.poly,q.f[r.i],q.z));continue}          // what lies outside the new shape stays, cut along its edges
+      const mid=clipHalf(clipHalf(r.poly,1,0,-x),-1,0,x1);
+      for(const part of[clipHalf(r.poly,-1,0,x),clipHalf(r.poly,1,0,-x1),clipHalf(mid,0,-1,y),clipHalf(mid,0,1,-y1)])if(part.length)keep.push(polyPiece(part,q.f[r.i],q.z))}}
+  const b=ui.brush;keep.push({x,y,w,h,t,r:0,f:t==='sq'?[b]:t==='qst'?[b,bg,b,bg]:[b,bg]});D.p=keep;return'Placed — tap it again to turn it'}
+function quiltTap(h){ui.msg='';if(!h)return;
+  if(ui.tab==='fabric'){snap();const b=ui.brush;
+    if(h.t==='bind')S.bind.f=b;else if(h.t==='border')S.borders[h.k].f=b;else if(h.t==='sash')S.sash.f=b;else if(h.t==='cs')S.sash.cs=b;
+    else{const D=target(h.i),hit=hitDesign(D,h.p[0],h.p[1]);if(hit)D.p[hit.k].f[hit.i]=b;ui.sel=h.i}
+    ui.msg={bind:'Binding',border:'Border',sash:'Sashing',cs:'Cornerstones',block:'Patch'}[h.t]+' painted';return commit()}
+  if(h.t!=='block'){ui.msg={bind:'That is the binding',border:'That is border '+(S.borders.length-(h.k??0)),sash:'That is sashing',cs:'That is a cornerstone'}[h.t]+' — use the Fabric tab to paint it';return render()}
+  ui.sel=h.i;ui.tmpl=null;
+  if(ui.tab==='blocks'){snap();const c=S.grid[h.i];if(ui.mode==='place'){c.d=ui.own&&S.designs[ui.own]?ui.own:inst(S,ui.lib);c.r=0}else if(ui.mode==='turn')c.r=(c.r+1)%4;else{undo.pop();return zoomView('block')}return commit()}
+  ui.selShow=true;render()}
+/* drawing a seam: press, drag, let go; the ends snap to patch corners or the ruler grid */
+function snapPt(u,v,D){const pxU=V.bs/D.g;let best=null,bd=16/pxU;
+  for(const q of D.p)for(const R of regions(q))R.poly.forEach((p,i)=>{const n=R.poly[(i+1)%R.poly.length];for(const c of[p,[(p[0]+n[0])/2,(p[1]+n[1])/2]]){const d=Math.hypot(c[0]-u,c[1]-v);if(d<bd){bd=d;best=c}}});
+  if(best)return best.slice();const st=ui.snapIn/(S.B/D.g),c=x=>Math.min(D.g,Math.max(0,Math.round(x/st)*st));return[c(u),c(v)]}
+const toU=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-V.bx)/V.bs*V.D.g,(e.clientY-r.top-V.by)/V.bs*V.D.g]};
+/* the shape's centre snaps to the ruler grid, and is drawn to the block centre and its quarter points */
+function snapC(u,v,D){const g=D.g,pxU=V.bs/g,st=ui.snapIn/(S.B/g);let c=[Math.round(u/st)*st,Math.round(v/st)*st],best=null,bd=28/pxU;ui.snapHit=null;   // magnets: block centre and quarter points pull hardest,
+  for(const m of[[g/2,g/2],[g/4,g/4],[3*g/4,g/4],[g/4,3*g/4],[3*g/4,3*g/4],[g/2,g/4],[g/2,3*g/4],[g/4,g/2],[3*g/4,g/2]]){const d=Math.hypot(m[0]-u,m[1]-v);if(d<bd){bd=d;best=m}}
+  if(!best){bd=20/pxU;for(const q of D.p)for(const R of regions(q)){const P=R.poly;let cx=0,cy=0;P.forEach((p,i)=>{cx+=p[0];cy+=p[1];const n=P[(i+1)%P.length];   // then the corners, edge middles and centres of pieces already sewn
+      for(const m of[p,[(p[0]+n[0])/2,(p[1]+n[1])/2]]){const d=Math.hypot(m[0]-u,m[1]-v);if(d<bd){bd=d;best=m}}});const m=[cx/P.length,cy/P.length],d=Math.hypot(m[0]-u,m[1]-v);if(d<bd){bd=d;best=m}}}
+  if(best){c=best.slice();ui.snapHit=c}
+  return[Math.min(g,Math.max(0,c[0])),Math.min(g,Math.max(0,c[1]))]}
+const ptrs=new Map();let pin=null;
+const quiet=()=>{ui.skip=true;clearTimeout(quiet.t);quiet.t=setTimeout(()=>ui.skip=false,350)};
+cv.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){ui.drag=null;ui.ghost=null;const v=[...ptrs.values()];pin={d0:Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1])||1,mx:(v[0][0]+v[1][0])/2,my:(v[0][1]+v[1][1])/2,done:false};quiet();render();return}
+  if(ptrs.size>2||ui.anim||ui.view!=='block'||ui.tab!=='blocks')return;const[u,v]=toU(e),g=V.D.g;if(u<-.3||v<-.3||u>g+.3||v>g+.3)return;
+  if(ui.tool==='seam'){try{cv.setPointerCapture(e.pointerId)}catch(_){}const A=snapPt(u,v,V.D);ui.drag={A,B:A.slice(),raw:[u,v]};render()}
+  else if(ui.tool==='shape'){try{cv.setPointerCapture(e.pointerId)}catch(_){}ui.ghost={c:snapC(u,v,V.D)};ui.msg='';render()}});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pin){if(pin.done||ptrs.size<2)return;const v=[...ptrs.values()],r=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1])/pin.d0;
+    if(ui.view==='block'&&r<.7){pin.done=true;zoomView('quilt')}
+    else if(ui.view==='quilt'&&r>1.4){pin.done=true;const rc=cv.getBoundingClientRect(),h=hitQuilt((pin.mx-rc.left-V.ox)/V.ppi,(pin.my-rc.top-V.oy)/V.ppi);if(h&&h.t==='block')ui.sel=h.i;zoomView('block')}return}
+  if(ui.drag){const[u,v]=toU(e);ui.drag.B=snapPt(u,v,V.D);render()}
+  else if(ui.ghost){const[u,v]=toU(e);ui.ghost.c=snapC(u,v,V.D);render()}});const endDrag=e=>{if(!ui.drag)return;const{A,B}=ui.drag;ui.lastRaw=ui.drag.raw;ui.drag=null;quiet();
+  if(Math.hypot(B[0]-A[0],B[1]-A[1])<1e-6){const hit=hitDesign(V.D,...ui.lastRaw);ui.tmpl=hit&&{k:hit.k,j:hit.j};ui.msg=hit?'':'Drag from one edge or corner to another to draw a seam';return render()}
+  snap();const D=target(ui.sel);let n=0;for(const[a,b]of symSegs(A,B,D.g))if(seamApply(D,a,b))n++;
+  if(!n){undo.pop();ui.msg='A seam has to run all the way across a patch, edge to edge';return render()}
+  ui.tmpl=null;ui.msg=n>1?`${n} mirrored seams sewn`:'Seam sewn — tap a piece to see its cut shape';commit()};
+cv.addEventListener('pointerup',e=>{ptrs.delete(e.pointerId);if(pin){if(!ptrs.size)pin=null;quiet();return}
+  if(ui.ghost){const c=ui.ghost.c;ui.ghost=null;quiet();snap();const D=target(ui.sel),k=dropShape(D,c);if(!k){undo.pop();ui.msg='Slide the shape onto the block';return render()}
+    ui.tmpl=null;learn('shape',ui.shape+'/'+ui.sym+'/'+ui.ssz);ui.msg=`${PRE[ui.shape].name} sewn in${k>1?` with ${k-1} reflection${k>2?'s':''}`:''}`;return commit()}
+  endDrag(e)});
+cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);if(!ptrs.size)pin=null;ui.drag=null;ui.ghost=null;render()});
+cv.addEventListener('click',e=>{if(ui.skip)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;ui.msg='';
+  if(ui.view==='quilt')return quiltTap(hitQuilt((x-V.ox)/V.ppi,(y-V.oy)/V.ppi));
+  if(ui.tab==='blocks'&&ui.tool==='shape')return;const u=(x-V.bx)/V.bs*V.D.g,v=(y-V.by)/V.bs*V.D.g;if(u<0||v<0||u>V.D.g||v>V.D.g)return;
+  if(ui.tab==='fabric'||(ui.tab==='blocks'&&ui.tool==='paint')){snap();const D=target(ui.sel),hit=hitDesign(D,u,v);if(hit){D.p[hit.k].f[hit.i]=ui.brush;ui.tmpl={k:hit.k,j:hit.j}}return commit()}
+  if(ui.tab==='blocks'&&ui.tool!=='seam'){snap();const D=target(ui.sel);ui.msg=place(D,Math.floor(u),Math.floor(v));const hit=hitDesign(D,u,v);ui.tmpl=hit&&{k:hit.k,j:hit.j};return commit()}
+  const hit=hitDesign(V.D,u,v);ui.tmpl=hit&&{k:hit.k,j:hit.j};render()});
+
+/* ---------- cutting: every patch, pooled by fabric and size, planned into width-of-fabric strips ---------- */
+function plan(a,b,n){let best=null;for(const[w,l]of[[a,b],[b,a]]){if(l>S.wof)continue;const per=Math.floor(S.wof/l),st=Math.ceil(n/per),inc=st*w;if(!best||inc<best.inc-1e-9)best={w,l,per,st,inc}}return best}
+function calc(){const G=geo(),B=S.B,s=S.sash.w,per={},P=id=>per[id]||(per[id]={cuts:{},long:{},inc:0,pcs:0,lines:[]});
+  const add=(id,k,a,b,n,lab,ex,sig)=>{if(!n)return;a=up8(a);b=up8(b??a);if(k==='r'&&a>b)[a,b]=[b,a];if(k==='r'&&b>S.wof){const L=P(id).long;(L[a]||(L[a]=[])).push({L:b,n,lab});return}
+    const key=k+'|'+a+'|'+b+(sig?'|'+sig:''),c=P(id).cuts;const e=c[key]||(c[key]={k,a,b,n:0,lab:new Set(),ex:true});e.n+=n;e.lab.add(lab);if(!ex)e.ex=false};
+  const use={};for(const c of S.grid)use[c.d]=(use[c.d]||0)+1;
+  for(const id in use){const D=S.designs[id],u=B/D.g;for(const q of D.p)for(const R of regions(q)){const sp=spec(q,R.i,u);add(q.f[R.i],sp.k,sp.a,sp.b,use[id],D.name,sp.ex,sp.sig)}}
+  if(s>0){add(S.sash.f,'r',s+.5,B+.5,S.rows*(S.cols-1)+(S.rows-1)*S.cols,'Sashing',on8(s)&&on8(B));add(S.sash.cs,'r',s+.5,s+.5,(S.rows-1)*(S.cols-1),'Cornerstones',on8(s))}
+  let cw=G.iw,ch=G.ih;S.borders.forEach((b,k)=>{const nm='Border '+(k+1);add(b.f,'r',b.w+.5,ch+.5,2,nm+' sides',on8(b.w));add(b.f,'r',b.w+.5,cw+2*b.w+.5,2,nm+' top & bottom',on8(b.w));cw+=2*b.w;ch+=2*b.w});
+  for(const id in per){const F=per[id];
+    for(const e of Object.values(F.cuts)){const labs=[...e.lab].join(', ');
+      if(e.k==='t'){const p=plan(e.a,e.b,e.n)||{st:e.n,w:e.a,per:1,inc:e.n*e.b};F.inc+=p.inc;F.pcs+=e.n;
+        F.lines.push({cut:`Template pieces, each within ${inch(e.a)} × ${inch(e.b)}`,q:e.n,how:`${p.st} strip${p.st>1?'s':''} ${inch(p.w)} × WOF, ${p.per} per strip; trace the template (tap the piece in Block view for its exact edges and angles), flip it for mirror pieces`,lab:labs,ex:true})}
+      else if(e.k==='r'){const p=plan(e.a,e.b,e.n),dim=e.a===e.b?`${inch(e.a)} squares`:`${inch(e.a)} × ${inch(e.b)} rectangles`;F.inc+=p.inc;F.pcs+=e.n;
+        F.lines.push({cut:dim,q:e.n,how:`${p.st} strip${p.st>1?'s':''} ${inch(p.w)} × WOF, ${p.per} per strip, cut at ${inch(p.l)}`,lab:labs,ex:e.ex})}
+      else{const sqn=Math.ceil(e.n/e.k),p=plan(e.a,e.a,sqn);F.inc+=p.inc;F.pcs+=sqn;
+        F.lines.push({cut:`${inch(e.a)} squares`,q:sqn,how:`${p.st} strip${p.st>1?'s':''} ${inch(p.w)} × WOF, ${p.per} per strip; cut ${e.k===2?'once':'twice'} on the diagonal → ${e.n} triangles (${e.n%e.k?(sqn*e.k-e.n)+' spare':'none spare'})`,lab:labs,ex:e.ex})}}
+    for(const w in F.long){const list=F.long[w],tot=list.reduce((a,x)=>a+x.L*x.n,0),st=Math.ceil(tot/(S.wof-.5));F.inc+=st*w;F.pcs+=st;
+      F.lines.push({cut:`${inch(+w)} strips`,q:st,how:`${st} strips ${inch(+w)} × WOF, joined end to end, then cut `+list.map(x=>`${x.n} at ${inch(x.L)} (${x.lab})`).join(', '),lab:'Borders and long strips',ex:true})}}
+  const need=2*(G.W+G.H)+12,bst=Math.ceil(need/(S.wof-S.bind.w)),bf=P(S.bind.f);bf.inc+=bst*S.bind.w;bf.pcs+=bst;
+  bf.lines.push({cut:`${inch(S.bind.w)} binding strips`,q:bst,how:`${bst} strips ${inch(S.bind.w)} × WOF, joined on the diagonal and pressed in half: ${inch(need)} long (perimeter plus 12″)`,lab:'Binding',ex:true});
+  const bw=G.W+8,bh=G.H+8,opts=[];for(const[across,len]of[[bw,bh],[bh,bw]]){const n=across<=S.wof?1:Math.ceil(across/(S.wof-1));opts.push({n,len,inc:n*len,dir:across===bw?'seam running top to bottom':'seam running side to side'})}
+  const bo=opts.sort((a,b)=>a.inc-b.inc)[0],bk=P(S.back);bk.backInc=bo.inc;
+  bk.lines.push({cut:'Backing',q:bo.n,how:bo.n>1?`${bo.n} panels × ${inch(bo.len)} long, ${bo.dir}; trim to ${inch(bw)} × ${inch(bh)}`:`One piece ${inch(bo.len)} long; trim to ${inch(bw)} × ${inch(bh)}`,lab:'Backing (4″ extra all round)',ex:true});
+  for(const id in per){const F=per[id],t=(F.inc+(F.backInc||0))*(1+S.waste/100);F.topYd=Math.ceil(F.inc*(1+S.waste/100)/36*8-1e-9)/8;F.exactIn=F.inc+(F.backInc||0);F.yd=Math.ceil(t/36*8-1e-9)/8}
+  return{G,per,bw,bh}}
+const yd=y=>fr(y)+' yd';
+
+/* ---------- 3D: the finished quilt, lit by a window, with batting that puffs between the stitching ---------- */
+let T=null,t3=0,raf3=0;
+const req3=()=>{if(!raf3)raf3=requestAnimationFrame(()=>{raf3=0;draw3()})};
+function load3D(){return new Promise((res,rej)=>{if(window.THREE)return res();const s=document.createElement('script');s.src='three.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function want3D(){if(ui.view!=='3d')return;if(!window.THREE){hint.innerHTML='<b>Laying the quilt out in 3D…</b>';load3D().then(()=>{if(!T)init3D();rebuild3D()}).catch(()=>{hint.innerHTML='<b>The 3D view could not load on this connection.</b>'});return}
+  if(!T)init3D();clearTimeout(t3);t3=setTimeout(rebuild3D,60)}
+function init3D(){const THREE=window.THREE;let R;try{R=new THREE.WebGLRenderer({canvas:g3,antialias:true})}catch(e){hint.innerHTML='<b>This device cannot show 3D.</b>';return}
+  R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
+  const sc=new THREE.Scene();sc.background=new THREE.Color('#d6cdbf');const cam=new THREE.PerspectiveCamera(36,1,2,5000);
+  sc.add(new THREE.HemisphereLight(0xfff4e6,0x5e4a39,.62));
+  const sun=new THREE.DirectionalLight(0xfff0da,1.15);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.35;sc.add(sun,sun.target);
+  const fill=new THREE.DirectionalLight(0xdbe6ff,.28);fill.position.set(150,80,220);sc.add(fill);
+  const M=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r}),box=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o};
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),M('#6e4f33',.7));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;sc.add(floor);
+  const boards=new THREE.Group();for(let i=-40;i<40;i++){const b=new THREE.Mesh(new THREE.PlaneGeometry(.35,3000),M('#4e3522',.8));b.rotation.x=-Math.PI/2;b.position.set(i*7,.03,0);boards.add(b)}sc.add(boards);
+  const wall=new THREE.Mesh(new THREE.PlaneGeometry(3000,800),M('#e8e1d5',.95));wall.position.y=400;wall.receiveShadow=true;sc.add(wall);
+  const front=new THREE.MeshStandardMaterial({roughness:.93,metalness:0}),back=new THREE.MeshStandardMaterial({roughness:.95,side:THREE.BackSide});
+  const qf=new THREE.Mesh(new THREE.BufferGeometry(),front),qb=new THREE.Mesh(qf.geometry,back);qf.castShadow=qf.receiveShadow=qb.castShadow=qb.receiveShadow=true;sc.add(qf,qb);
+  const room=new THREE.Group();sc.add(room);
+  T={THREE,R,sc,cam,sun,wall,front,back,qf,qb,room,M,box,orb:{th:.6,ph:1.05,d:220,t:new THREE.Vector3()},key:''};bind3D();size3();
+  g3.addEventListener('webglcontextlost',e=>e.preventDefault());g3.addEventListener('webglcontextrestored',()=>{if(T){T.key='';rebuild3D()}})}
+function size3(){if(!T)return;T.R.setSize(W,H,false);T.cam.aspect=W/H;T.cam.updateProjectionMatrix();req3()}
+function setCam(){const o=T.orb,c=T.cam;c.position.set(o.t.x+o.d*Math.sin(o.ph)*Math.sin(o.th),o.t.y+o.d*Math.cos(o.ph),o.t.z+o.d*Math.sin(o.ph)*Math.cos(o.th));c.lookAt(o.t);c.updateMatrixWorld()}
+function draw3(){if(!T||ui.view!=='3d')return;setCam();T.R.render(T.sc,T.cam)}
+function blur(a,w,h,r){const t=new Float32Array(a.length),o=new Float32Array(a.length),k=1/(2*r+1);
+  for(let y=0;y<h;y++){const row=y*w;let s=0;for(let x=-r;x<=r;x++)s+=a[row+Math.min(w-1,Math.max(0,x))];for(let x=0;x<w;x++){t[row+x]=s*k;s+=a[row+Math.min(w-1,x+r+1)]-a[row+Math.max(0,x-r)]}}
+  for(let x=0;x<w;x++){let s=0;for(let y=-r;y<=r;y++)s+=t[Math.min(h-1,Math.max(0,y))*w+x];for(let y=0;y<h;y++){o[y*w+x]=s*k;s+=t[Math.min(h-1,y+r+1)*w+x]-t[Math.max(0,y-r)*w+x]}}return o}
+/* every stitch line: the seams (always) and the chosen quilting design */
+function stitches(g,p,seams,quilt){const G=geo(),s=S.sash.w,B=S.B,st=B+s;g.beginPath();
+  if(seams){let off=0;for(let k=S.borders.length-1;k>=0;k--){off+=S.borders[k].w;g.rect(off*p,off*p,(G.W-2*off)*p,(G.H-2*off)*p)}
+    if(s>0){for(let c=0;c<S.cols-1;c++){g.moveTo((G.bs+c*st+B)*p,G.bs*p);g.lineTo((G.bs+c*st+B)*p,(G.bs+G.ih)*p);g.moveTo((G.bs+c*st+st)*p,G.bs*p);g.lineTo((G.bs+c*st+st)*p,(G.bs+G.ih)*p)}
+      for(let r=0;r<S.rows-1;r++){g.moveTo(G.bs*p,(G.bs+r*st+B)*p);g.lineTo((G.bs+G.iw)*p,(G.bs+r*st+B)*p);g.moveTo(G.bs*p,(G.bs+r*st+st)*p);g.lineTo((G.bs+G.iw)*p,(G.bs+r*st+st)*p)}}
+    S.grid.forEach((cell,i)=>{const D=S.designs[cell.d],u=B/D.g,x0=G.bs+(i%S.cols)*st,y0=G.bs+(i/S.cols|0)*st;for(const q of D.p)for(const R of regions(q)){R.poly.forEach((pt,j)=>{const pp=rot(pt,cell.r,D.g/2,D.g/2),X=(x0+pp[0]*u)*p,Y=(y0+pp[1]*u)*p;j?g.lineTo(X,Y):g.moveTo(X,Y)});g.closePath()}})}
+  if(quilt){const q=S.q3.quilt,W2=G.W,H2=G.H;
+    if(q==='cross')for(let k=-H2;k<W2+H2;k+=2){g.moveTo(k*p,0);g.lineTo((k+H2)*p,H2*p);g.moveTo(k*p,0);g.lineTo((k-H2)*p,H2*p)}
+    else if(q==='grid'){for(let x=2;x<W2;x+=2){g.moveTo(x*p,0);g.lineTo(x*p,H2*p)}for(let y=2;y<H2;y+=2){g.moveTo(0,y*p);g.lineTo(W2*p,y*p)}}
+    else if(q==='echo')S.grid.forEach((cell,i)=>{const x0=G.bs+(i%S.cols)*st,y0=G.bs+(i/S.cols|0)*st;for(let e=B/8;e<B/2-.2;e+=B/8)g.rect((x0+e)*p,(y0+e)*p,(B-2*e)*p,(B-2*e)*p)});
+    else if(q==='stipple'){let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,sp=1.6;
+      for(let y=sp/2,row=0;y<H2;y+=sp,row++){const xs=[];for(let x=0;x<=W2;x+=sp)xs.push(x);if(row%2)xs.reverse();
+        xs.forEach((x,j)=>{const X=(x+(rnd()-.5)*sp*.9)*p,Y=(y+(rnd()-.5)*sp*.9)*p;if(!j&&row===0)g.moveTo(X,Y);else g.quadraticCurveTo(X+(rnd()-.5)*sp*p*1.6,Y+(rnd()-.5)*sp*p*1.6,X,Y)})}}}
+  g.stroke()}
+function heightMap(G){const hp=Math.min(12,1100/Math.max(G.W,G.H)),w=Math.ceil(G.W*hp),h=Math.ceil(G.H*hp),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,w,h);g.strokeStyle='#000';g.lineWidth=Math.max(1,hp*.13);g.lineJoin='round';stitches(g,hp,true,true);
+  const d=g.getImageData(0,0,w,h).data,n=w*h;let a=new Float32Array(n);for(let i=0;i<n;i++)a[i]=1-d[i*4]/255;
+  const rad=Math.max(1,Math.round(hp*.5));for(let k=0;k<3;k++)a=blur(a,w,h,rad);
+  const pf=new Float32Array(n);for(let i=0;i<n;i++){const t=Math.min(1,a[i]*3.4);pf[i]=1-t*t*(3-2*t)}
+  // raised layers stand up from the quilt by their layer number, softened at the edges like padded fabric
+  const lc=document.createElement('canvas');lc.width=w;lc.height=h;const lg=lc.getContext('2d'),st2=S.B+S.sash.w;lg.fillStyle='#000';lg.fillRect(0,0,w,h);let any=false;
+  S.grid.forEach((cell,ci)=>{const D=S.designs[cell.d],u=S.B/D.g,x0=G.bs+(ci%S.cols)*st2,y0=G.bs+(ci/S.cols|0)*st2;for(const q of D.p){const z=q.z||0;if(!z)continue;any=true;const v=Math.min(255,z*60);lg.fillStyle=`rgb(${v},${v},${v})`;
+    for(const R of regions(q)){lg.beginPath();R.poly.forEach((pt,j)=>{const pp=rot(pt,cell.r,D.g/2,D.g/2),X=(x0+pp[0]*u)*hp,Y=(y0+pp[1]*u)*hp;j?lg.lineTo(X,Y):lg.moveTo(X,Y)});lg.closePath();lg.fill()}}});
+  if(any){const ld=lg.getImageData(0,0,w,h).data;let la=new Float32Array(n);for(let i=0;i<n;i++)la[i]=ld[i*4]/60;la=blur(la,w,h,Math.max(1,Math.round(hp*.3)));for(let i=0;i<n;i++)pf[i]+=la[i]*1.4}
+  lc.width=lc.height=0;c.width=c.height=0;
+  const nc=document.createElement('canvas'),ac=document.createElement('canvas');nc.width=ac.width=w;nc.height=ac.height=h;const nd=new ImageData(w,h),ad=new ImageData(w,h),sl=S.q3.loft*hp*2.4;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,hx=(pf[i+(x<w-1?1:0)]-pf[i-(x>0?1:0)])*sl,hy=(pf[i+(y<h-1?w:0)]-pf[i-(y>0?w:0)])*sl,l=Math.hypot(hx,hy,1),j=i*4;
+    nd.data[j]=(-hx/l*.5+.5)*255;nd.data[j+1]=(hy/l*.5+.5)*255;nd.data[j+2]=(1/l*.5+.5)*255;nd.data[j+3]=255;const o=(.74+.26*pf[i])*255;ad.data[j]=ad.data[j+1]=ad.data[j+2]=o;ad.data[j+3]=255}
+  nc.getContext('2d').putImageData(nd,0,0);ac.getContext('2d').putImageData(ad,0,0);return{w,h,hp,pf,nc,ac}}
+function bedOf(G){const d=Math.min(16,Math.max(6,Math.min(G.W,G.H)*.17)),mw=Math.max(24,G.W-2*d),F=Math.min(14,G.H*.14),Zf=24;return{d,mw,F,Zf,L:Math.max(Zf+12,Zf+(G.H-F)-d),top:25}}
+function drape(d,r=1.8){if(d<=0)return[0,0];const q=Math.PI*r/2;if(d<q){const a=d/r;return[r*Math.sin(a),r*(1-Math.cos(a))]}return[r+(d-q)*.05,r+(d-q)]}
+function place3(u,v,G,P){if(S.q3.scene==='wall'){const k=v/G.H;return[u-G.W/2,G.H+28-v,2.4+(.8*Math.sin(u*.11+1)+.35*Math.sin(u*.37+v*.05))*Math.min(1,k*1.6)]}
+  const x0=u-G.W/2;let z0,y0;if(v>=P.F){z0=P.Zf+(v-P.F);y0=P.top}else{const a=P.F-v,rf=.9,q=Math.PI*rf;if(a<q){const an=a/rf;z0=P.Zf-rf*Math.sin(an);y0=P.top+rf-rf*Math.cos(an)}else{z0=P.Zf+(a-q);y0=P.top+2*rf}}
+  const dx=Math.max(0,Math.abs(x0)-P.mw/2),dz=v>=P.F?Math.max(0,z0-P.L):0;let[ox,yx]=drape(dx),[oz,yz]=drape(dz);
+  if(dx>0)ox+=(Math.sin(z0*.27+1.3)*1.1+Math.sin(z0*.69)*.4)*Math.min(1,dx/9);if(dz>0)oz+=(Math.sin(x0*.27+.4)*1.1+Math.sin(x0*.69+2)*.4)*Math.min(1,dz/9);
+  let y=y0-Math.max(yx,yz);if(y<.6){const ex=.6-y;y=.6;if(yx>=yz)ox+=ex;else oz+=ex}
+  return[dx>0?Math.sign(x0)*(P.mw/2+ox):x0,y,dz>0?P.L+oz:z0]}
+function texOf(f,G,THREE){const t=tile(f);if(f.p==='solid')return null;const tx=new THREE.CanvasTexture(t);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(G.W/f.s,G.H/f.s);tx.encoding=THREE.sRGBEncoding;return tx}
+function rebuild3D(){if(!T||ui.view!=='3d')return;const{THREE,R}=T,G=geo(),P=bedOf(G),wallScene=S.q3.scene==='wall';
+  // colour: the pieced top, shaded in the hollows of the quilting, with the thread showing
+  const tp=Math.min(22,2048/Math.max(G.W,G.H)),tc=document.createElement('canvas');tc.width=Math.round(G.W*tp);tc.height=Math.round(G.H*tp);const tg=tc.getContext('2d');drawQuiltTo(tg,tp,fills(tg,tp),0);
+  const hm=heightMap(G);tg.globalCompositeOperation='multiply';tg.drawImage(hm.ac,0,0,tc.width,tc.height);hm.ac.width=hm.ac.height=0;tg.globalCompositeOperation='source-over';
+  tg.strokeStyle='rgba(255,250,240,.28)';tg.lineWidth=Math.max(.6,tp*.035);tg.setLineDash([tp*.14,tp*.06]);stitches(tg,tp,false,true);tg.setLineDash([]);
+  for(const k of['map','normalMap'])if(T.front[k]){const im=T.front[k].image;T.front[k].dispose();if(im&&im.getContext)im.width=im.height=0}
+  const map=new THREE.CanvasTexture(tc);map.encoding=THREE.sRGBEncoding;map.anisotropy=R.capabilities.getMaxAnisotropy();
+  const nmap=new THREE.CanvasTexture(hm.nc);T.front.map=map;T.front.normalMap=nmap;T.front.normalScale=new THREE.Vector2(1,1);T.front.needsUpdate=true;
+  const bf=fab(S.back);if(T.back.map)T.back.map.dispose();T.back.map=texOf(bf,G,THREE);T.back.color.set(T.back.map?'#ffffff':bf.c1);T.back.needsUpdate=true;
+  // shape: lying on a bed with its top turned back, or hanging from a rod
+  const nu=Math.min(230,Math.max(40,Math.round(G.W*2))),nv=Math.min(270,Math.max(40,Math.round(G.H*2))),N=(nu+1)*(nv+1),pos=new Float32Array(N*3),uv=new Float32Array(N*2),UV=new Float32Array(N*2);
+  for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const k=j*(nu+1)+i,u=i/nu*G.W,v=j/nv*G.H,p=place3(u,v,G,P);pos.set(p,k*3);uv[k*2]=u/G.W;uv[k*2+1]=1-v/G.H;UV[k*2]=u;UV[k*2+1]=v}
+  const idx=new (N>65535?Uint32Array:Uint16Array)(nu*nv*6);let n=0;for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;idx[n++]=a;idx[n++]=c;idx[n++]=b;idx[n++]=b;idx[n++]=c;idx[n++]=d}
+  const geom=new THREE.BufferGeometry();geom.setAttribute('position',new THREE.BufferAttribute(pos,3));geom.setAttribute('uv',new THREE.BufferAttribute(uv,2));geom.setIndex(new THREE.BufferAttribute(idx,1));geom.computeVertexNormals();
+  const nr=geom.attributes.normal.array,lo=S.q3.loft;for(let k=0;k<N;k++){const x=Math.min(hm.w-1,UV[k*2]*hm.hp|0),y=Math.min(hm.h-1,UV[k*2+1]*hm.hp|0),h=hm.pf[y*hm.w+x]*lo;pos[k*3]+=nr[k*3]*h;pos[k*3+1]+=nr[k*3+1]*h;pos[k*3+2]+=nr[k*3+2]*h}
+  geom.computeVertexNormals();T.qf.geometry.dispose();T.qf.geometry=geom;T.qb.geometry=geom;
+  // the room around it
+  const key=S.q3.scene+'|'+G.W+'|'+G.H;if(key!==T.key){T.room.clear();const wood=T.M('#3d2617',.5),linen=T.M('#ece7de',.9);
+    if(wallScene){T.wall.position.z=0;const rod=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,G.W+8,24),wood);rod.rotation.z=Math.PI/2;rod.position.set(0,G.H+28.8,2.6);rod.castShadow=true;T.room.add(rod);
+      for(const s of[-1,1]){const k=new THREE.Mesh(new THREE.SphereGeometry(1.4,20,14),wood);k.position.set(s*(G.W/2+4.5),G.H+28.8,2.6);T.room.add(k)}
+      T.orb.t.set(0,G.H/2+28,0);T.orb.th=.32;T.orb.ph=1.42;T.orb.d=Math.max(G.W,G.H)*1.75+60}
+    else{T.wall.position.z=-4;T.room.add(T.box(P.mw+4,12,P.L+4,wood,0,6,P.L/2),T.box(P.mw,P.top-12.4,P.L,linen,0,12+(P.top-12.4)/2,P.L/2),T.box(P.mw+8,48,3,wood,0,24,-2.5));
+      const np=P.mw>48?2:1;for(let i=0;i<np;i++){const pl=new THREE.Mesh(new THREE.SphereGeometry(1,36,20),linen);pl.scale.set(Math.min(14,P.mw/(np*2.3)),3.8,8.5);pl.position.set(np>1?(i?1:-1)*P.mw/4:0,P.top+3,10);pl.castShadow=pl.receiveShadow=true;T.room.add(pl)}
+      T.orb.t.set(0,16,P.L*.55);T.orb.th=.62;T.orb.ph=.98;T.orb.d=Math.max(G.W,P.L)*(W<H?1.85:1.15)+30}
+    const S2=Math.max(G.W,G.H)*1.1;Object.assign(T.sun.shadow.camera,{left:-S2,right:S2,top:S2,bottom:-S2,near:1,far:S2*6});T.sun.shadow.camera.updateProjectionMatrix();T.key=key}
+  const S2=Math.max(G.W,G.H);T.sun.target.position.copy(T.orb.t);T.sun.position.set(T.orb.t.x-S2*.9,T.orb.t.y+S2*1.6,T.orb.t.z+S2*.9);req3();setHint()}
+function bind3D(){const pts=new Map();let st=null,pinch=0;
+  g3.addEventListener('pointerdown',e=>{try{g3.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)st={x:e.clientX,y:e.clientY,t:performance.now(),moved:false};else{if(st)st.moved=true;const v=[...pts.values()];pinch=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1])}});
+  g3.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const[px,py]=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);const o=T.orb;
+    if(pts.size===1){if(st&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>7)st.moved=true;o.th-=(e.clientX-px)*.0065;o.ph=Math.max(.2,Math.min(1.55,o.ph-(e.clientY-py)*.005))}
+    else if(pts.size===2){const v=[...pts.values()],d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);if(pinch)o.d=Math.max(40,Math.min(1200,o.d*pinch/d));pinch=d}req3()});
+  const up=e=>{const tap=st&&!st.moved&&pts.size===1&&performance.now()-st.t<600;pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!pts.size)st=null;if(tap)tap3(e)};
+  g3.addEventListener('pointerup',up);g3.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);st=null});
+  g3.addEventListener('wheel',e=>{e.preventDefault();T.orb.d=Math.max(40,Math.min(1200,T.orb.d*(1+e.deltaY*.0012)));req3()},{passive:false})}
+function tap3(e){setCam();const r=g3.getBoundingClientRect(),{THREE}=T,rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),T.cam);
+  const hit=rc.intersectObject(T.qf)[0];if(!hit||!hit.uv){ui.msg='';return}const G=geo();quiltTap(hitQuilt(hit.uv.x*G.W,(1-hit.uv.y)*G.H))}
+
+/* ---------- the stash: how much of each fabric she owns, as width × length (width 0 means the full width of fabric) ---------- */
+const HAVE=[['f8','Fat eighth',9,21],['fq','Fat quarter',18,21],['y25','¼ yd',0,9],['y5','½ yd',0,18],['y1','1 yd',0,36],['y2','2 yd',0,72],['y3','3 yd',0,108]];
+const haveYd=f=>f&&f.have?(f.have.w||S.wof)*f.have.l/(S.wof*36):null;
+function withS(C,fn){const o=S;S=C;try{return fn()}finally{S=o}}
+const stashSig=()=>S.fabrics.map(f=>[f.id,f.c1,f.img||'',f.have?f.have.k:''].join(':')).join('|')+'|'+S.cols+'x'+S.rows+'@'+S.B+'/'+S.wof;
+/* ---------- ideas: whole quilts designed from her own fabrics, each one sized down until it fits what she has ---------- */
+let rs=1;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
+const STY=['repeated','alternating with plain','with sashing','turned in fours'];
+const GEN=[[5,'four',6],[8,'four',5],[11,'off',10],[11,'four',5],[9,'off',12],[10,'off',12],[12,'off',9],[7,'four',5],[3,'off',12],[2,'four',6],[4,'four',6],[6,'eight',5],[13,'off',8],[14,'four',5],[15,'four',6],[0,'four',4]];
+function fitOf(C){return withS(C,()=>{const K=calc(),short=[],unk=[],need={};for(const id in K.per){const nd=K.per[id].topYd;if(!nd)continue;need[id]=nd;const h=haveYd(fab(id));if(h==null)unk.push(id);else if(nd>h+1e-9)short.push(id)}return{short,unk,need,W:K.G.W,H:K.G.H}})}
+/* trade two fabrics' jobs everywhere in a quilt (so the fabric there is least of does the small parts) */
+function swapIds(C,a,b){const sw=x=>x===a?b:x===b?a:x;for(const D of Object.values(C.designs))for(const q of D.p)q.f=q.f.map(sw);C.sash.f=sw(C.sash.f);C.sash.cs=sw(C.sash.cs);C.borders.forEach(o=>o.f=sw(o.f));C.bind.f=sw(C.bind.f)}
+function deficit(C,F){return withS(C,()=>Object.keys(F.need).reduce((t,id)=>{const h=haveYd(fab(id));return t+(h==null?0:Math.max(0,F.need[id]-h))},0))}
+function settle(C){let F=fitOf(C);if(F.short.length&&C.borders.length>1){C.borders.shift();F=fitOf(C)}let d=deficit(C,F);
+  for(let t=0;t<6&&F.short.length;t++){let best=null;
+    for(const a of F.short)for(const f of C.fabrics){if(f.id===a||f.blank)continue;swapIds(C,a,f.id);const F2=fitOf(C),d2=deficit(C,F2);swapIds(C,a,f.id);if(d2<d-1e-9&&(!best||d2<best.d))best={a,b:f.id,d:d2,F:F2}}
+    if(!best)break;swapIds(C,best.a,best.b);F=best.F;d=best.d}
+  return F}function makeIdea(seed){rs=(seed*48271)%2147483646+1;for(let k=0;k<3;k++)rnd();
+  const own=S.fabrics.filter(f=>!f.blank),ids=(own.length>1?own:S.fabrics).slice().sort((a,b)=>lum(b.c1)-lum(a.c1)).map(f=>f.id),N=ids.length,bg=rnd()<.2?ids[N-1]:ids[Math.floor(rnd()*Math.min(2,N))],rest=ids.filter(x=>x!==bg);
+  for(let i=rest.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}
+  const pk=k=>rest.length?rest[k%rest.length]:bg,slots=[bg,pk(0),pk(1),pk(2)],C=JSON.parse(JSON.stringify(S));
+  C.fabrics.sort((a,b)=>(b.id===bg)-(a.id===bg));C.designs={};let D;
+  if(rnd()<.5){const L=LIB.map((_,i)=>i).filter(i=>i!==PLAIN),T=LIB[L[Math.floor(rnd()*L.length)]];D={name:T.name,g:T.g,p:T.p.map(q=>({...q,f:q.f.map(k=>slots[k])}))}}
+  else{const o=GEN[Math.floor(rnd()*GEN.length)];D={name:PRE[o[0]].name,g:4,p:[sq(0,0,bg,4,4)]};const sv={shape:ui.shape,sym:ui.sym,ssz:ui.ssz,rot:ui.rot,how:ui.how,lift:ui.lift,brush:ui.brush};
+    Object.assign(ui,{shape:o[0],sym:o[1],ssz:o[2]*C.B/12,rot:rnd()<.25?45:0,how:'piece',lift:true,brush:slots[1]});
+    try{withS(C,()=>{dropShape(D,o[1]==='off'||rnd()<.45?[2,2]:[1,1]);if(o[1]!=='off'&&rnd()<.4){ui.brush=slots[2];ui.ssz*=.55;dropShape(D,[2,2])}})}finally{Object.assign(ui,sv)}}
+  C.designs.G1=D;C.designs.G0={name:'Plain',g:1,p:[sq(0,0,bg)]};const sty=Math.floor(rnd()*4);
+  const lay=()=>{C.grid=[];for(let i=0;i<C.cols*C.rows;i++){const r=i/C.cols|0,c=i%C.cols;C.grid.push({d:sty===1&&(r+c)%2?'G0':'G1',r:sty===3?[0,1,3,2][(r%2)*2+c%2]:0})}};
+  C.sash={w:sty===2?[1.5,2,2.5][Math.floor(rnd()*3)]:0,f:rnd()<.5?bg:pk(2),cs:pk(0)};C.borders=rnd()<.5?[{w:1.5,f:pk(1)},{w:4,f:pk(0)}]:[{w:3.5,f:pk(0)}];C.bind={w:2.5,f:pk(1)};lay();
+  let F=settle(C);while(F.short.length&&(C.cols>2||C.rows>2)){if(C.rows>=C.cols&&C.rows>2)C.rows--;else C.cols--;lay();F=settle(C)}
+  return{C,name:`${D.name}, ${STY[sty]}`,...F}}
+/* the showcase: advanced quilts, each built for real by the same shape engine (so every one cuts and sews exactly), in her own fabrics.
+   a drop is [shape, reflections, size as a share of the block, centre x, centre y (block of 4), turn, fabric slot, sewn] */
+const SHOW=[
+ {name:'Tumbling Cubes',about:'A field of 3D cubes: one light, one medium and one dark face each, the classic illusion.',cols:5,rows:6,sty:0,sash:0,bord:[[3,1]],drops:[[8,'four',.5,1,1,0,1,'piece'],[8,'off',.5,2,2,0,2,'piece']]},
+ {name:'Le Moyne Medallion',about:'A great eight-pointed star in every block with small stars dancing at the corners.',cols:4,rows:5,sty:3,sash:0,bord:[[1.5,2],[4.5,1]],drops:[[11,'off',.98,2,2,0,1,'piece'],[11,'four',.3,.6,.6,0,2,'appl']]},
+ {name:'Compass Rose',about:'Two stars laid one on the other, the second turned 22½°, for a sixteen-point mariner’s compass.',cols:4,rows:4,sty:0,sash:2,bord:[[4,1]],drops:[[11,'off',.98,2,2,0,1,'piece'],[11,'off',.72,2,2,22.5,2,'appl'],[13,'off',.16,2,2,0,3,'appl']]},
+ {name:'Attic Windows',about:'Every block a window with a light sill and a dark side, so the quilt looks out on your favourite fabric.',cols:5,rows:5,sty:0,sash:0,bord:[[2,2],[4,1]],drops:[[9,'off',1,2,2,0,1,'piece']]},
+ {name:'Pyramid Lattice',about:'Pyramids lit from one side and turned in fours, so the whole quilt rises and falls like carved stone.',cols:5,rows:6,sty:3,sash:0,bord:[[3,2]],drops:[[10,'off',1,2,2,0,1,'piece']]},
+ {name:'Kaleidoscope',about:'Eight kites reflected round the centre of every block around an octagon jewel.',cols:4,rows:5,sty:0,sash:0,bord:[[1.5,3],[4,1]],drops:[[14,'eight',.34,2,.95,0,1,'piece'],[13,'off',.3,2,2,0,2,'appl']]},
+ {name:'Jewel Box',about:'Faceted jewels that catch the light, a large one in the middle and four small ones around it.',cols:4,rows:5,sty:2,sash:1.5,bord:[[4,2]],drops:[[12,'off',.62,2,2,0,1,'piece'],[12,'four',.26,.62,.62,0,2,'piece']]},
+ {name:'Storm at Sea',about:'Squares within squares and diamonds that seem to curve and roll like waves, though every seam is straight.',cols:5,rows:6,sty:0,sash:0,bord:[[3.5,1]],drops:[[5,'off',.5,2,2,0,1,'piece'],[5,'four',.25,.5,.5,0,2,'piece'],[6,'four',.25,2,.5,0,3,'piece']]},
+ {name:'Grandmother’s Garden',about:'Hexagon flowers, each ringed by the reflections of the next.',cols:4,rows:5,sty:0,sash:0,bord:[[3,2]],drops:[[7,'off',.3,2,2,0,2,'appl'],[7,'eight',.24,2,1.15,0,1,'appl']]},
+ {name:'Starry Path',about:'Triangles turned eight ways round an octagon, joining block to block in a path of stars.',cols:5,rows:5,sty:0,sash:0,bord:[[1.5,2],[3.5,1]],drops:[[15,'eight',.3,2,.8,0,1,'piece'],[13,'off',.28,2,2,0,2,'piece']]}];
+function buildShow(R){const own=S.fabrics.filter(f=>!f.blank),use=own.length>=3?own:FAB0.map(f=>({...f,id:'s'+f.id,name:f.name+' (sample)'})),ids=use.slice().sort((a,b)=>lum(b.c1)-lum(a.c1)).map(f=>f.id),N=ids.length;
+  const bg=ids[0],slots=[bg,ids[Math.min(N-1,Math.round(N*.7))],ids[Math.min(N-1,1+Math.floor(N/3))],ids[N-1]].map((x,i)=>i&&x===bg?ids[Math.min(N-1,i)]:x);
+  const C=JSON.parse(JSON.stringify(S));if(use!==own)C.fabrics=C.fabrics.concat(use.filter(f=>!C.fabrics.some(x=>x.id===f.id)));C.fabrics.sort((a,b)=>(b.id===bg)-(a.id===bg));
+  C.designs={};C.cols=R.cols;C.rows=R.rows;const D={name:R.name,g:4,p:[sq(0,0,bg,4,4)]},sv={shape:ui.shape,sym:ui.sym,ssz:ui.ssz,rot:ui.rot,how:ui.how,lift:ui.lift,brush:ui.brush};
+  try{withS(C,()=>{for(const[sh,sym,sz,x,y,rot,sl,how]of R.drops){Object.assign(ui,{shape:sh,sym,ssz:sz*C.B,rot,how,lift:true,brush:slots[sl]});dropShape(D,[x,y])}})}finally{Object.assign(ui,sv)}
+  C.designs.G1=D;C.grid=[];for(let i=0;i<C.cols*C.rows;i++){const r=i/C.cols|0,c=i%C.cols;C.grid.push({d:'G1',r:R.sty===3?[0,1,3,2][(r%2)*2+c%2]:0})}
+  C.sash={w:R.sash,f:slots[3],cs:slots[2]};C.borders=R.bord.map(([w,sl])=>({w,f:slots[sl]}));C.bind={w:2.5,f:slots[3]};
+  return{C,name:R.name,about:R.about,sample:use!==own,...fitOf(C)}}
+function genIdeas(k){for(let i=0;i<k;i++)ui.ideas.push(makeIdea(ui.seed++))}
+
+/* ---------- Lola, the tiny sewing elf she talks to: she speaks, Lola arranges the quilt with these tools and answers aloud ---------- */
+const AI={sample:null,tts:null,dict:null,chat:[],busy:false,listening:false,speak:true,partial:'',heard:'',hands:false,wakeUntil:0,saying:0,earFails:0};
+function caps(){if(caps.done||!window.claude||!claude.use)return;caps.done=true;
+  claude.use('sample').then(x=>{AI.sample=x}).catch(()=>{});claude.use('tts').then(x=>{AI.tts=x}).catch(()=>{});
+  claude.use('dictation').then(d=>{AI.dict=d;if(!d)return;d.onPartial(({text})=>{AI.partial=((AI.heard?AI.heard+' ':'')+text).trim();talkRefresh()});d.onFinal(({text})=>{AI.heard=((AI.heard?AI.heard+' ':'')+text).trim();AI.partial=AI.heard;talkRefresh()});
+    d.onState(({state})=>{AI.listening=state==='listening';if(!AI.listening){const t=AI.heard;AI.heard='';AI.partial='';if(t)ask(t);else talkRefresh()}else talkRefresh()})}).catch(()=>{})}
+caps();setTimeout(caps,1500);
+const talkRefresh=()=>{if(ui.tab==='talk')renderPanel()};
+function colourName(h){const n=parseInt(String(h).slice(1),16)||0,r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,sat=d?d/(1-Math.abs(2*l-1)):0;
+  if(sat<.15||d<.06)return l>.8?'white':l>.6?'cream':l<.2?'black':'grey';let hu=d?(mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4)*60:0;
+  const nm=hu<14||hu>=345?'red':hu<40?(l<.45?'brown':'orange'):hu<66?'yellow':hu<165?'green':hu<195?'teal':hu<255?'blue':hu<290?'purple':'pink';return(l>.72?'light ':l<.3?'dark ':'')+nm}
+function findFab(name){const t=String(name||'').toLowerCase().trim(),L=S.fabrics;if(!t)throw new Error('Which fabric?');
+  let f=L.find(x=>x.id===name||x.name.toLowerCase()===t)||L.find(x=>x.name.toLowerCase().includes(t)||t.includes(x.name.toLowerCase()));
+  if(!f){const real=L.filter(x=>!x.blank);f=real.find(x=>colourName(x.c1).split(' ').some(w=>w.length>2&&t.includes(w)));if(!f&&/light|pale/.test(t))f=real.slice().sort((a,b)=>lum(b.c1)-lum(a.c1))[0];if(!f&&/dark|deep/.test(t))f=real.slice().sort((a,b)=>lum(a.c1)-lum(b.c1))[0]}
+  if(!f)throw new Error(`There is no fabric called "${name}". The fabrics are: ${L.map(x=>x.name).join(', ')}`);return f.id}
+function blockId(name){const t=String(name||'').toLowerCase();if(/selected|this|my |mine|current|the one|own/.test(t)||!t)return S.grid[ui.sel].d;
+  const li=LIB.findIndex(x=>x.name.toLowerCase()===t||t.includes(x.name.toLowerCase())||x.name.toLowerCase().includes(t));if(li>=0)return inst(S,li);
+  const id=Object.keys(S.designs).find(k=>S.designs[k].name.toLowerCase().includes(t));if(id)return id;throw new Error('Classic blocks are: '+LIB.map(x=>x.name).join(', '))}
+function summary(){const G=geo(),D=S.designs[S.grid[ui.sel].d],cnt={};for(const c of S.grid){const nm=emptyD(S.designs[c.d])?'(empty)':S.designs[c.d].name;cnt[nm]=(cnt[nm]||0)+1}
+  return{size:`${fr(G.W)} by ${fr(G.H)} inches`,blocks_across:S.cols,blocks_down:S.rows,block_inches:S.B,
+    fabrics:S.fabrics.map(f=>({name:f.name,colour:colourName(f.c1),value:lum(f.c1)>170?'light':lum(f.c1)>95?'medium':'dark',she_has:f.have?f.have.k:'not entered',placeholder:!!f.blank})),
+    squares:cnt,selected_square:{row:(ui.sel/S.cols|0)+1,column:ui.sel%S.cols+1,block:emptyD(D)?'(empty)':D.name,pieces:D.p.length},
+    sashing:S.sash.w?{width:S.sash.w,fabric:fab(S.sash.f).name,cornerstones:fab(S.sash.cs).name}:'none',borders:S.borders.map(b=>({width:b.w,fabric:fab(b.f).name})),binding:fab(S.bind.f).name,backing:fab(S.back).name,
+    view:ui.view,classic_blocks:LIB.map(x=>x.name),shapes:PRE.map(x=>x.name)}}
+const cint=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v)||a));
+function addShape({shape,size_inches,reflections,position,x_inches,y_inches,turn_degrees,fabric,method}){const q=String(shape||'').toLowerCase();
+  let si=PRE.findIndex(x=>x.name.toLowerCase()===q);if(si<0)si=PRE.findIndex(x=>q.includes(x.name.toLowerCase())||x.name.toLowerCase().includes(q));if(si<0&&/star/.test(q))si=11;if(si<0&&/diamond/.test(q))si=6;if(si<0&&/cube|box|block/.test(q))si=8;if(si<0&&/triangle/.test(q))si=2;
+  if(si<0)throw new Error('The shapes are: '+PRE.map(x=>x.name).join(', '));
+  const D=target(ui.sel),u=S.B/D.g,B=S.B;Object.assign(ui,{shape:si,ssz:Math.max(.5,Math.min(B*1.5,+size_inches||B/2)),sym:['off','mirror','four','eight'].includes(reflections)?reflections:'off',rot:+turn_degrees||0,how:method==='applique'?'appl':'piece'});if(fabric)ui.brush=findFab(fabric);
+  const pos=String(position||'center').toLowerCase(),h=ui.ssz/2;let x=B/2,y=B/2;
+  if(x_inches!=null&&y_inches!=null){x=+x_inches;y=+y_inches}else if(pos.includes('corner')){x=y=h;if(ui.sym==='off')ui.sym='four'}else{if(pos.includes('top'))y=h;if(pos.includes('bottom'))y=B-h;if(pos.includes('left'))x=h;if(pos.includes('right'))x=B-h}
+  const k=dropShape(D,[x/u,y/u]);ui.tmpl=null;learn('shape',ui.shape+'/'+ui.sym+'/'+ui.ssz);commit();return{sewn:k,shape:PRE[si].name,size:ui.ssz}}
+const fabProp={type:'object',properties:{fabric:{type:'string',description:'fabric name from the quilt'}},required:['fabric']};
+const GT=[
+ {name:'describe_quilt',description:'Everything about the quilt right now: size, her fabrics (names, colours, light/medium/dark, how much she has), what block is in each square, borders, sashing, binding, the selected square, and the names of the classic blocks and shapes.',inputSchema:{type:'object',properties:{}},execute:()=>summary()},
+ {name:'set_quilt_size',description:'Set the number of blocks across and down and/or the finished block size in inches. Bed sizes (finished): crib about 36x52, throw 54x72, twin 68x88, full 84x88, queen 90x108, king 108x108; choose counts that come closest including borders.',inputSchema:{type:'object',properties:{across:{type:'integer'},down:{type:'integer'},block_inches:{type:'number'}}},
+  execute:({across,down,block_inches})=>{if(block_inches>0&&block_inches<=24)S.B=+block_inches;resize(cint(across??S.cols,1,30),cint(down??S.rows,1,30));commit();return summary().size}},
+ {name:'set_borders',description:'Replace all borders, innermost first. An empty list removes the borders.',inputSchema:{type:'object',properties:{borders:{type:'array',items:{type:'object',properties:{width_inches:{type:'number'},fabric:{type:'string'}},required:['width_inches','fabric']}}},required:['borders']},
+  execute:({borders})=>{S.borders=(borders||[]).map(b=>({w:Math.max(.5,Math.min(24,+b.width_inches||3)),f:findFab(b.fabric)}));commit();return'borders set'}},
+ {name:'set_sashing',description:'Sashing strips between the blocks (width 0 removes them), with optional cornerstone fabric.',inputSchema:{type:'object',properties:{width_inches:{type:'number'},fabric:{type:'string'},cornerstone_fabric:{type:'string'}},required:['width_inches']},
+  execute:({width_inches,fabric,cornerstone_fabric})=>{S.sash.w=Math.max(0,Math.min(8,+width_inches||0));if(fabric)S.sash.f=findFab(fabric);if(cornerstone_fabric)S.sash.cs=findFab(cornerstone_fabric);commit();return'sashing set'}},
+ {name:'set_binding',description:'Fabric for the binding.',inputSchema:fabProp,execute:({fabric})=>{S.bind.f=findFab(fabric);commit();return'binding set'}},
+ {name:'set_backing',description:'Fabric for the backing.',inputSchema:fabProp,execute:({fabric})=>{S.back=findFab(fabric);commit();return'backing set'}},
+ {name:'place_block',description:'Put a block into squares of the quilt. block: a classic block name, or "selected" for the block she has been designing. where: every, empty, alternate (checkerboard with plain), row, column, or square (with row and column counted from 1).',
+  inputSchema:{type:'object',properties:{block:{type:'string'},where:{type:'string',enum:['every','empty','alternate','row','column','square']},row:{type:'integer'},column:{type:'integer'}},required:['block','where']},
+  execute:({block,where,row,column})=>{const id=blockId(block);let k=0;if(where==='alternate'){const pl=inst(S,PLAIN);S.grid.forEach((c,i)=>{c.d=((i/S.cols|0)+i%S.cols)%2?pl:id;c.r=0});k=S.grid.length}
+    else S.grid.forEach((c,i)=>{const r=(i/S.cols|0)+1,cc=i%S.cols+1;if(where==='every'||(where==='empty'&&emptyD(S.designs[c.d]))||(where==='row'&&r===+row)||(where==='column'&&cc===+column)||(where==='square'&&r===+row&&cc===+column)){c.d=id;c.r=0;k++}});commit();return{squares_filled:k}}},
+ {name:'select_square',description:'Choose which square of the quilt she is designing (row and column from 1).',inputSchema:{type:'object',properties:{row:{type:'integer'},column:{type:'integer'}},required:['row','column']},
+  execute:({row,column})=>{ui.sel=(cint(row,1,S.rows)-1)*S.cols+cint(column,1,S.cols)-1;render();return'selected'}},
+ {name:'add_shape',description:'Sew a shape into the selected block (and every square with the same block). reflections mirror it through the block centre: off, mirror, four or eight. position: center, corners, top, bottom, left, right, or give x_inches and y_inches from the block top-left. method pieced (sewn in) or applique (laid on top). The light picks light, medium and dark fabrics for shaded shapes around the fabric given.',
+  inputSchema:{type:'object',properties:{shape:{type:'string'},size_inches:{type:'number'},reflections:{type:'string',enum:['off','mirror','four','eight']},position:{type:'string'},x_inches:{type:'number'},y_inches:{type:'number'},turn_degrees:{type:'number'},fabric:{type:'string'},method:{type:'string',enum:['pieced','applique']}},required:['shape']},execute:addShape},
+ {name:'clear_block',description:'Start the selected block over as one plain background square.',inputSchema:{type:'object',properties:{}},execute:()=>{const D=target(ui.sel);D.g=4;D.p=[sq(0,0,S.fabrics[0].id,4,4)];ui.tmpl=null;commit();return'cleared'}},
+ {name:'paint',description:'Change the fabric of a part of the quilt. part: background (block backgrounds), replace (every patch now in from_fabric, anywhere in the quilt), borders, sashing, cornerstones or binding.',
+  inputSchema:{type:'object',properties:{part:{type:'string',enum:['background','replace','borders','sashing','cornerstones','binding']},fabric:{type:'string'},from_fabric:{type:'string'}},required:['part','fabric']},
+  execute:({part,fabric,from_fabric})=>{const f=findFab(fabric);if(part==='borders')S.borders.forEach(b=>b.f=f);else if(part==='sashing')S.sash.f=f;else if(part==='cornerstones')S.sash.cs=f;else if(part==='binding')S.bind.f=f;
+    else{const from=part==='replace'?findFab(from_fabric):S.fabrics[0].id,sw=x=>x===from||(part==='background'&&fab(x).blank)?f:x;for(const D of Object.values(S.designs))for(const q of D.p)q.f=q.f.map(sw);if(part==='replace'){S.borders.forEach(b=>b.f=sw(b.f));S.sash.f=sw(S.sash.f);S.sash.cs=sw(S.sash.cs);S.bind.f=sw(S.bind.f)}}commit();return'painted'}},
+ {name:'record_fabric_amount',description:'Record how much she has of one of her fabrics: yards, or a piece width_inches by length_inches (a fat quarter is 18 by 21).',inputSchema:{type:'object',properties:{fabric:{type:'string'},yards:{type:'number'},width_inches:{type:'number'},length_inches:{type:'number'}},required:['fabric']},
+  execute:({fabric,yards,width_inches,length_inches})=>{const f=fab(findFab(fabric));if(width_inches>0&&length_inches>0)f.have={w:+width_inches,l:+length_inches,k:`${inch(+width_inches)} × ${inch(+length_inches)} piece`};else if(yards>0)f.have={w:0,l:yards*36,k:yd(Math.round(yards*8)/8)};commit();return f.have?f.have.k:'nothing recorded'}},
+ {name:'rename_fabric',description:'Give one of her fabrics a new name.',inputSchema:{type:'object',properties:{fabric:{type:'string'},new_name:{type:'string'}},required:['fabric','new_name']},execute:({fabric,new_name})=>{fab(findFab(fabric)).name=String(new_name).slice(0,40);commit();return'renamed'}},
+ {name:'show',description:'Show her something: quilt (whole quilt), block (the block being designed, full size), 3d (on a bed), ideas or showcase (quilts made from her fabric), cutting (the cutting list), fabric (her fabrics).',inputSchema:{type:'object',properties:{what:{type:'string',enum:['quilt','block','3d','ideas','showcase','cutting','fabric']}},required:['what']},
+  execute:({what})=>{if(['quilt','block','3d'].includes(what))setView(what);else{ui.leaveTalk=what==='showcase'?'ideas':what}return'showing '+what}},
+ {name:'shopping_list',description:'What her own fabric covers and exactly what she would need to get to finish this quilt (fabric shortfalls in yards, placeholder fabrics, batting). Call when she asks what she needs, what to buy, or whether she has enough.',inputSchema:{type:'object',properties:{}},execute:()=>{ui.leaveTalk='cutting';return shopText()}},
+ {name:'remember',description:'Remember a lasting preference or habit she tells you about (for example: she always uses a 4 inch border, she loves scrappy quilts, her bed is a queen). Kept on her phone and used in future.',inputSchema:{type:'object',properties:{note:{type:'string'}},required:['note']},execute:({note})=>{LH.notes.push(String(note).slice(0,140));if(LH.notes.length>20)LH.notes.shift();hsave();return'remembered'}},
+ {name:'undo',description:'Take back her previous change.',inputSchema:{type:'object',properties:{}},execute:()=>{AI.wantUndo=true;return'will undo'}}];
+async function askClaude(text){const hist=AI.chat.slice(-7,-1).map(m=>(m.me?'She said: ':'You said: ')+m.t).join('\n');
+  const prompt=`You are Lola, a tiny sewing elf who lives in a bowl of thread inside Galleria, a quilt design app; you are a warm, patient quilting companion and a cutting expert who hates re-cutting. You are talking with an experienced quilter, an older woman who has quilted all her life; she speaks to you out loud. Do what she asks by calling the tools (as many as needed; call describe_quilt first when you need fabric names or what is where). Then answer in one or two short, warm, plain sentences saying what you did: no lists, no markdown, no emoji. If a request is unclear, make the most sensible quilter's choice and say what you chose. If she asks a quilting question, answer it briefly and kindly. Sizes are in inches.\n\nRecent conversation:\n${hist||'(none yet)'}\n\nWhat you have learned about her: ${habitsText()} Use her habits for anything she leaves unsaid. If she states a lasting preference, call remember.\n\nThe quilt right now:\n${JSON.stringify(summary())}\n\nWhat she just said: "${text.replace(/"/g,"'")}"`;
+  const r=await AI.sample(prompt,{tools:GT,modelTier:'default',cache:false});return String(r&&r.text||'All done.').trim()}
+/* without Claude: a few plain commands still work */
+function localDo(t){t=t.toLowerCase().replace(/\b(and )?a half\b/g,' .5').replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g,w=>' '+(['one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'].indexOf(w)+1)).replace(/(\d+) +\.5/g,'$1.5');const run=(nm,a)=>GT.find(x=>x.name===nm).execute(a);
+  if(/undo|take (that|it) back|go back/.test(t)){AI.wantUndo=true;return'I took that back.'}
+  if(/3 ?d|three d|on (a|the) bed/.test(t)){setView('3d');return'Here it is on the bed.'}
+  if(/showcase|idea|possibilit|suggest/.test(t)){ui.leaveTalk='ideas';return'Here are quilts made from your fabric.'}
+  if(/need|buy|shopping|enough|get more/.test(t)){ui.leaveTalk='cutting';const L=shopList(),s=L.out.filter(e=>e.st==='short');return L.all?'You have everything for this quilt in your own fabric.':s.length?'You need more of '+s.map(e=>e.f.name+' ('+yd(e.get)+')').join(', ')+'. The full list is on the Cutting tab.':'Here is what this quilt needs.'}
+  if(/cut/.test(t)){ui.leaveTalk='cutting';return'Here is your cutting list.'}
+  for(const[k,w,h]of PRESETS.map(p=>[p[0].toLowerCase(),p[1],p[2]]))if(t.includes(k)){act('preset',w+','+h);undo.pop();return`I made it ${k} size.`}
+  if(/bigger|larger|more blocks/.test(t)){resize(S.cols+1,S.rows+1);commit();return'I added a row and a column of blocks.'}
+  if(/smaller|fewer/.test(t)){resize(Math.max(1,S.cols-1),Math.max(1,S.rows-1));commit();return'I took away a row and a column.'}
+  if(/border/.test(t)){const fs=S.fabrics.filter(f=>!f.blank).sort((a,b)=>lum(a.c1)-lum(b.c1));const d=(/light|pale|cream|white/.test(t)?fs[fs.length-1]:fs[0])||S.fabrics[0];const m=t.match(/(\d+(?:\.\d+)?)\s*(?:"|″|in|inch)/);const w=m?Math.min(12,Math.max(.5,+m[1])):3.5;S.borders.push({w,f:d.id});commit();return`I added a ${fr(w)} inch border in ${d.name}.`}
+  const li=LIB.findIndex(x=>t.includes(x.name.toLowerCase()));if(li>=0){run('place_block',{block:LIB[li].name,where:/empty/.test(t)?'empty':'every'});return`I filled the quilt with ${LIB[li].name}.`}
+  const si=PRE.findIndex(x=>t.includes(x.name.toLowerCase().split(' ')[0].replace('°','')));if(si>=0||/star/.test(t)){const sym=/eight|8/.test(t)?'eight':/four|4|corner/.test(t)?'four':/mirror/.test(t)?'mirror':'off';
+    const r=addShape({shape:si>=0?PRE[si].name:'Le Moyne star',size_inches:/small|little/.test(t)?S.B/4:/big|large/.test(t)?S.B*.9:S.B/2,reflections:sym,position:/corner/.test(t)?'corners':'center'});return`I sewed a ${r.shape.toLowerCase()} into the block.`}
+  return'I can only do simple things on this device: try “add a border”, “make it queen size”, “put a star in the middle”, “fill it with Ohio Star”, or “show me in 3D”.'}
+/* ---------- Lola: a thread-bowl sewing elf, 24×29 pixels, lit from the upper left like everything else ---------- */
+window.Lola=(()=>{const W=24,Hh=29,PAL={T:'#e0b04a',t:'#a87a22',H:'#c0623a',h:'#8f4126',L:'#de8a5e',S:'#f3cba4',s:'#d69f78',R:'#e98b7c',E:'#2e1f15',G:'#8a6a45',A:'#fffaf2',a:'#e3d4ba',D:'#5f7f45',d:'#46612f',B:'#7a4e33',b:'#a8764c',k:'#4c2f1c','1':'#c0623a','2':'#2f4a7a','3':'#7f9a5a','4':'#e0b44a',N:'#d6d9de',n:'#8d939b',W:'#ffffff',Z:'#6b5a8a',O:'#c0623a'};
+  const base=['          T','         tT','         LH','        LHH','        LHHh','       LHHHh','      LLHHHhh','     LLHHHHHhh','    hhhhhhhhhhh','  S  SSSSSSSSS  S','  SS SSSSSSSSS SS','   SSGGGSSSGGGSS','    SGEGSSSGEGS','    SGGGSSSGGGS','    SRSSSsSSSRS','     SSSSSSSSs','      SSsssSs','       SSSSS','     DDAAAAAdd','    DDDAAAAAddd  N','   SDDDAAaAAdddS N','   S DDAAAAAdd SnN','     DDAAAAAdd   N',
+    ' bbbbbbbbbbbbbbbbbbbbbb','B1122BB33BB44BB1122B33B','BBBBBBBBBBBBBBBBBBBBBBB',' BBBBBBBBBBBBBBBBBBBBB','  kBBBBBBBBBBBBBBBBBk','    kkkkkkkkkkkkkkk'].map(r=>(r+' '.repeat(W)).slice(0,W));
+  if(base.length!==Hh)throw new Error('Lola sprite height');
+  const put=(G,r,c,ch)=>{if(r>=0&&r<Hh&&c>=0&&c<W)G[r][c]=ch};
+  function frame(state,t){const G=base.map(r=>r.split('')),body=23;let dy=0;
+    const blink=t%4200<140,ph=Math.floor(t/160)%2;
+    if(state==='idle'||state==='wave')dy=Math.floor(t/900)%2;
+    if(state==='cheer')dy=-[0,1,2,2,1,0][Math.floor(t/90)%6];
+    if(blink||state==='sleep'){put(G,12,6,'G');put(G,12,12,'G')}
+    if(state==='talk'&&ph){put(G,16,8,'E');put(G,16,9,'R');put(G,16,10,'E')}
+    if(state==='listen'){const w=Math.floor(t/300)%3;for(let k=0;k<=w;k++){put(G,9+k,0,'O');put(G,11-k,0,'O')}put(G,9,2,ph?' ':'S');put(G,8,1,ph?'S':' ')}
+    if(state==='think'){const n=Math.floor(t/400)%4;for(let k=0;k<n;k++)put(G,4,15+k*2,'G');put(G,12,6,'E');put(G,11,6,'E');put(G,12,12,'G');put(G,11,12,'E')}
+    if(state==='wave'){put(G,20,3,' ');put(G,21,3,' ');const up=ph?17:18;put(G,up,2,'S');put(G,up+1,3,'S');put(G,up-1,1,'S')}
+    if(state==='cheer'){for(const[r,c]of[[1,4],[3,18],[0,15],[5,2]])if((Math.floor(t/120)+r)%2)put(G,r,c,'4')}
+    if(state==='sleep'){const z=Math.floor(t/600)%3;for(let k=0;k<=z;k++){put(G,5-k*2,16+k*2,'Z');put(G,5-k*2,17+k*2,'Z')}}
+    if(state==='sew'||state==='talk'){const s=Math.floor(t/250)%2;if(state==='sew'){put(G,19-s,17,'N');put(G,22-s,17,' ')}}
+    return{G,dy,body}}
+  function drawSprite(ctx,x,y,px,state,t){const{G,dy,body}=frame(state,t||0);
+    for(let r=0;r<Hh;r++){const oy=r<body?dy:0;for(let c=0;c<W;c++){const ch=G[r][c];if(ch===' ')continue;const col=PAL[ch];if(!col)continue;ctx.fillStyle=col;ctx.fillRect(x+c*px,y+(r+oy)*px,px,px)}}}
+  return{size:{w:W,h:Hh},drawSprite,drawModel(){}}})();
+/* ---------- Lola's voice and ears ---------- */
+function say(t){if(!AI.speak)return;const ms=Math.min(15000,700+t.length*65);AI.saying=Date.now()+ms;
+  if(AI.tts){Promise.resolve(AI.tts.speak(t,{voice:'rounded',rate:.92})).then(()=>{AI.saying=0}).catch(()=>{AI.saying=0});return}
+  try{const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.onend=()=>{AI.saying=0};speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){AI.saying=0}}
+/* "Lola, …": her name wakes her; anything before it is ignored, anything after it is the request */
+const WAKE=/\b(?:hey |hi |okay |ok |oh )?(?:lola|lolla|lula|lowla|lo la|lolah|loula|lolo)\b[\s,.:;!?-]*/i;
+function wakeCut(t){const m=WAKE.exec(String(t||''));return m?String(t).slice(m.index+m[0].length).trim():null}
+async function ask(text){text=String(text||'').trim();const c=wakeCut(text);if(c!==null&&WAKE.exec(text).index<4)text=c;
+  if(!text){AI.wakeUntil=Date.now()+8000;say('Yes?');return talkRefresh()}
+  if(AI.busy)return;AI.chat.push({me:1,t:text});AI.busy=true;talkRefresh();const before=JSON.stringify(S);snap();let reply;
+  try{reply=AI.sample?await askClaude(text):localDo(text)}catch(e){reply=e&&e.code==='rate_limited'?'Let me catch my breath: please ask me again in a minute.':e&&e.code==='not_granted'?(AI.sample=null,localDo(text)):(e&&e.message&&!e.code?e.message:'I’m sorry, I didn’t manage that. Could you say it another way?')}
+  const changed=JSON.stringify(S)!==before;if(!changed)undo.pop();if(AI.wantUndo){AI.wantUndo=false;$('#undo').onclick()}
+  AI.busy=false;lolaMood(changed?'cheer':'idle',1600);AI.chat.push({t:reply});if(AI.chat.length>30)AI.chat.splice(0,AI.chat.length-30);if(ui.leaveTalk){ui.tab=ui.leaveTalk;ui.leaveTalk=null;ui.msg='Lola: '+reply}else if(ui.tab!=='talk')ui.msg='Lola: '+reply;commit();say(reply)}
+function listen(){caps();if(AI.hands)handsFree(false);if(AI.listening){if(AI.dict)AI.dict.stop().catch(()=>{});else if(AI.rec)try{AI.rec.stop()}catch(e){}return}
+  if(AI.dict){AI.heard='';AI.partial='';AI.dict.start().catch(()=>{AI.dict=null;AI.listening=false;talkRefresh()});AI.listening=true;return talkRefresh()}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR&&!AI.noMic){const r=new SR();r.lang='en-US';r.interimResults=true;r.continuous=false;AI.rec=r;let fin='';
+    r.onresult=ev=>{let it='';fin='';for(const x of ev.results){if(x.isFinal)fin+=x[0].transcript;else it+=x[0].transcript}AI.partial=(fin+' '+it).trim();talkRefresh()};
+    r.onend=()=>{AI.listening=false;AI.rec=null;const t=(fin||AI.partial||'').trim();AI.partial='';if(t)ask(t);else talkRefresh()};
+    r.onerror=e=>{AI.listening=false;if(e.error==='not-allowed'||e.error==='service-not-allowed'){AI.noMic=true;ui.msg='Tap the microphone on your keyboard to speak instead'}talkRefresh()};
+    try{r.start();AI.listening=true}catch(e){AI.noMic=true}return talkRefresh()}
+  AI.noMic=true;talkRefresh();setTimeout(()=>{const i=$('#say');if(i)i.focus()},50)}
+/* hands-free: Lola keeps one ear open and only answers when she hears her name */
+function earMark(){const b=$('#talk');if(b)b.classList.toggle('on',!!AI.hands)}
+function handsFree(on){if(!on){AI.hands=false;const r=AI.hrec;AI.hrec=null;AI.wakeUntil=0;if(r)try{r.onend=null;r.stop()}catch(e){}earMark();return talkRefresh()}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){AI.hands=false;ui.msg='This phone can’t keep listening, so tap Lola each time you want her';return talkRefresh()}
+  if(AI.listening)listen();const r=new SR();r.lang='en-US';r.continuous=true;r.interimResults=true;AI.hrec=r;AI.hands=true;
+  r.onresult=ev=>{if(AI.busy||Date.now()<AI.saying)return;for(let i=ev.resultIndex;i<ev.results.length;i++){const x=ev.results[i],t=x[0].transcript.trim(),c=wakeCut(t);
+      if(!x.isFinal){if(c!==null||Date.now()<AI.wakeUntil){AI.partial=c!==null?c:t;talkRefresh()}continue}
+      AI.partial='';if(c!==null)ask(t);else if(Date.now()<AI.wakeUntil){AI.wakeUntil=0;ask(t)}}};
+  r.onend=()=>{if(AI.hands&&AI.hrec===r)setTimeout(()=>{if(AI.hands&&AI.hrec===r)try{r.start()}catch(e){}},350)};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){AI.hands=false;AI.hrec=null;earMark();if(++AI.earFails>=3){ui.msg='Lola can’t hear: the microphone isn’t allowed for this page. Tap Lola to talk, or allow the microphone in the browser settings.';setHint()}talkRefresh()}};
+  try{r.start()}catch(e){AI.hands=false;AI.hrec=null}earMark();talkRefresh()}
+
+/* ---------- Lola herself: the little sewing elf drawn in every canvas marked data-lola ---------- */
+const LM={s:'idle',until:0};ui.lastTouch=Date.now();window.addEventListener('pointerdown',()=>{ui.lastTouch=Date.now()},true);
+function lolaMood(s,ms){LM.s=s;LM.until=ms?Date.now()+ms:0}
+function lolaState(){const now=Date.now();if(AI.busy)return'think';if(AI.listening||now<AI.wakeUntil)return'listen';if(now<AI.saying)return'talk';
+  if(LM.until&&now>LM.until){LM.s='idle';LM.until=0}if(LM.s==='idle'&&now-ui.lastTouch>240000)return'sleep';if(LM.s==='idle'&&ui.lola)return'wave';return LM.s}
+setInterval(()=>{if(!window.Lola||document.hidden)return;const st=lolaState(),t=performance.now();
+  for(const c of document.querySelectorAll('canvas[data-lola]')){const px=+c.dataset.lola,w=Lola.size.w*px,h=Lola.size.h*px;if(c.width!==w||c.height!==h){c.width=w;c.height=h}const g=c.getContext('2d');g.clearRect(0,0,w,h);try{Lola.drawSprite(g,0,0,px,st,t)}catch(e){}}},110);
+
+
+
+/* ---------- Lola watches how she quilts (on this phone only) and offers the next step before being asked ---------- */
+const HKEY=KEY+'.lola',LH=(()=>{try{return JSON.parse(localStorage.getItem(HKEY))||{}}catch(e){return{}}})();
+LH.c=LH.c||{};LH.seq=LH.seq||{};LH.no=LH.no||{};LH.yes=LH.yes||{};LH.notes=LH.notes||[];if(LH.on==null)LH.on=true;
+const hsave=()=>{try{localStorage.setItem(HKEY,JSON.stringify(LH))}catch(e){}};
+function learn(k,v){const key=k+'|'+v;LH.c[key]=(LH.c[key]||0)+1;if(LH.last&&LH.last!==k){const s=LH.last+'>'+k;LH.seq[s]=(LH.seq[s]||0)+1}LH.last=k;hsave()}
+function fav(k){let b=null,n=0;for(const key in LH.c)if(key.startsWith(k+'|')&&LH.c[key]>n){n=LH.c[key];b=key.slice(k.length+1)}return n?{v:b,n}:null}
+const val=id=>{const f=fab(id);return!f||f.blank?'blank':lum(f.c1)>170?'light':lum(f.c1)>95?'medium':'dark'};
+function byVal(v){const L=S.fabrics.filter(f=>!f.blank).sort((a,b)=>lum(a.c1)-lum(b.c1));if(!L.length)return null;return L[Math.round(({dark:0,medium:1,light:2}[v]??0)/2*(L.length-1))]}
+let OB=null;
+const obsSnap=()=>({cols:S.cols,rows:S.rows,B:S.B,nb:S.borders.length,sw:S.sash.w,bind:S.bind.f,names:S.grid.map(c=>emptyD(S.designs[c.d])?'':S.designs[c.d].name)});
+function observe(){const n=obsSnap(),o=OB;OB=n;if(!o||ui.noLearn){ui.noLearn=false;return suggest()}
+  if(n.cols!==o.cols||n.rows!==o.rows||n.B!==o.B)learn('size',n.cols+'x'+n.rows+'@'+n.B);
+  if(n.nb>o.nb){const b=S.borders[S.borders.length-1],v=val(b.f);learn('border',b.w+'|'+(v==='blank'?'any':v))}
+  if(n.sw&&n.sw!==o.sw)learn('sash',n.sw);
+  if(n.bind!==o.bind&&!fab(n.bind).blank)learn('bind',val(n.bind));
+  const add=n.names.find((x,i)=>x&&x!==o.names[i]);if(add){learn('block',add);ui.lastBlock=add}
+  suggest()}
+const hushed=id=>ui.hush&&ui.hush[id]!=null&&undo.length-ui.hush[id]<4;
+function suggest(){ui.lola=null;if(!LH.on)return;const names=S.grid.map(c=>emptyD(S.designs[c.d])?'':S.designs[c.d].name),filled=names.filter(Boolean).length,empty=names.length-filled,real=S.fabrics.filter(f=>!f.blank).length;
+  const offer=(id,text,go,nav,yes)=>{if(!ui.lola&&!hushed(id)&&(LH.no[id]||0)<3+2*(LH.yes[id]||0))ui.lola={id,text,go,nav,yes}};
+  if(LH.listen==null&&(window.SpeechRecognition||window.webkitSpeechRecognition))offer('ear','Hello, I’m Lola. Shall I keep an ear open? Then you can just say “Lola” and tell me what you’d like, any time.',()=>{LH.listen=true;hsave();handsFree(true)},1,'Allow')
+  const fs=fav('size');if(!filled&&fs&&fs.n>=2){const[cr,B]=fs.v.split('@'),[c,r]=cr.split('x').map(Number);if(c!==S.cols||r!==S.rows||+B!==S.B)offer('size',`Start with your usual ${c} by ${r} of ${fr(+B)}″ blocks?`,()=>{S.B=+B;resize(c,r)})}
+  if(filled&&empty&&LH.last==='block'){const cnt={};names.forEach(x=>{if(x)cnt[x]=(cnt[x]||0)+1});const nm=cnt[ui.lastBlock]?ui.lastBlock:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],id=S.grid[names.indexOf(nm)].d;
+    offer('fill',`Fill the other ${empty} square${empty>1?'s':''} with ${nm}?`,()=>S.grid.forEach(c=>{if(emptyD(S.designs[c.d])){c.d=id;c.r=0}}))}
+  const fb=fav('border');if(filled&&!empty&&!S.borders.length&&fb&&real){const[w,v]=fb.v.split('|'),f=byVal(v);if(f)offer('border',`Add your usual ${fr(+w)}″ ${v=='any'?'':v+' '}border in ${f.name}?`,()=>S.borders.push({w:+w,f:f.id}))}
+  const fsh=fav('sash');if(filled>1&&!S.sash.w&&fsh&&fsh.n>=2)offer('sash',`Put your usual ${fr(+fsh.v)}″ sashing between the blocks?`,()=>{S.sash.w=+fsh.v;const f=byVal('light');if(f&&fab(S.sash.f).blank)S.sash.f=f.id})
+  if(S.borders.length&&fab(S.bind.f).blank&&real){const fv=fav('bind'),f=byVal(fv?fv.v:'dark');if(f)offer('bind',`Bind it in ${f.name}${fv&&fv.n>1?', like you usually do':''}?`,()=>{S.bind.f=f.id})}
+  const fsp=fav('shape');if(ui.view==='block'&&ui.tab==='blocks'&&ui.tool==='shape'&&fsp&&fsp.n>=3){const[s,sy,sz]=fsp.v.split('/');if(+s!==ui.shape||sy!==ui.sym||+sz!==ui.ssz)offer('shape',`Set up your usual ${PRE[+s].name.toLowerCase()}, ${fr(+sz)}″${sy==='off'?'':' '+{mirror:'mirrored',four:'four ways',eight:'eight ways'}[sy]}?`,()=>Object.assign(ui,{shape:+s,sym:sy,ssz:+sz}),1)}
+  const nf=S.fabrics.find(f=>!f.blank&&!f.have&&f.p==='photo');if(nf&&ui.tab!=='fabric')offer('have',`How much of ${nf.name} do you have? I’ll check every quilt against it.`,()=>{ui.tab='fabric';ui.selFab=nf.id},1)}
+function lolaYes(){const L=ui.lola;if(!L)return;LH.yes[L.id]=(LH.yes[L.id]||0)+1;hsave();ui.lola=null;lolaMood('cheer',1500);
+  if(L.nav){L.go();ui.msg='';render();renderPanel();suggest();return setHint()}snap();L.go();ui.msg='Lola: done!';commit()}
+function lolaNo(){const L=ui.lola;if(!L)return;if(L.id==='ear'){LH.listen=false;hsave()}LH.no[L.id]=(LH.no[L.id]||0)+1;hsave();(ui.hush=ui.hush||{})[L.id]=undo.length;suggest();setHint()}
+function habitsText(){const out=[];for(const[k,lab]of[['size','quilt size (across x down @ block inches)'],['block','block'],['border','border (inches|value)'],['sash','sashing inches'],['bind','binding value'],['shape','shape (preset index/reflections/inches)']]){const f=fav(k);if(f&&f.n>1)out.push(`${lab}: ${f.v} (${f.n} times)`)}
+  return(out.length?'Habits you have noticed: '+out.join('; ')+'.':'No habits noticed yet.')+(LH.notes.length?' Things she has told you to remember: '+LH.notes.join('; ')+'.':'')}
+setTimeout(()=>{OB=obsSnap();gsig=S.grid.map(c=>c.d+':'+c.r);suggest();setHint()},0);
+const earOn=()=>{if(LH.listen&&!AI.hands&&!AI.listening&&AI.earFails<3)handsFree(true)};
+setTimeout(earOn,700);window.addEventListener('pointerdown',()=>setTimeout(earOn,0),true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(earOn,300)});
+
+/* ---------- the dock ---------- */
+function setHint(){const D=S.designs[S.grid[ui.sel].d],G=geo(),b=fab(ui.brush);let h;
+  if(ui.msg)h=`<b>${esc(ui.msg)}</b>`+(tmplText()?'<br>'+tmplText():'');
+  else if(tmplText())h=tmplText();
+  else if(ui.view==='3d')h=ui.tab==='fabric'?`Drag to look around, pinch to zoom, tap the quilt to paint it <b>${esc(b.name)}</b>`:ui.tab==='blocks'&&ui.mode==='place'?`Drag to look around · tap a block to place <b>${LIB[ui.lib].name}</b>`:'Drag to look around · pinch or scroll to zoom · set the scene and quilting on the Wall tab';
+  else if(ui.view==='block'&&ui.tab==='blocks'&&ui.tool==='paint')h=`Tap a patch to paint it <b>${esc(b.name)}</b>`;
+  else if(ui.view==='block'&&ui.tab==='blocks'&&ui.tool==='seam')h=`Drag across the block to sew a seam${ui.sym==='off'?'':' — <b>'+{mirror:'mirrored',four:'4-way symmetric',eight:'8-way symmetric'}[ui.sym]+'</b>'}`;
+  else if(ui.view==='block'){h=ui.tab==='fabric'?`Tap a patch to paint it <b>${esc(b.name)}</b>`:ui.tab==='blocks'?`Touch the block and slide: the <b>${PRE[ui.shape].name.toLowerCase()}</b>${ui.sym==='off'?'':' and its reflections'} follow your finger. Lift to sew it in.`:`<b>${esc(D.name)}</b> · tap a patch to see its exact cut shape`}
+  else h=ui.tab==='fabric'?`Tap any patch, sashing, border or the binding to paint it <b>${esc(b.name)}</b>`:ui.tab==='blocks'?(ui.mode==='place'?`Tap the quilt to place <b>${LIB[ui.lib].name}</b>`:ui.mode==='turn'?'Tap a block to turn it a quarter':'Tap a block to open it')+' · spread two fingers on a block to open it'
+    :ui.tab==='ideas'?'Every idea uses only your own fabric':ui.tab==='cutting'?'Every size below includes the ¼″ seam allowance':`<b>${inch(G.W)} × ${inch(G.H)}</b> · ${S.cols*S.rows} blocks of ${inch(S.B)} finished (${inch(S.B+.5)} unfinished)`;
+  if(ui.lola&&!tmplText()&&ui.tab!=='talk')h=`<div class="tip"><canvas data-lola="2" width="32" height="32" aria-hidden="true"></canvas><div style="flex:1"><span>${ui.msg?`<b>${esc(ui.msg)}</b><br>`:''}<b>Lola:</b> ${esc(ui.lola.text)}</span><div class="row" style="margin-top:5px"><button data-a="lyes">${ui.lola.yes||(ui.lola.nav?'Show me':'Yes please')}</button><button data-a="lno">Not now</button></div></div></div>`;
+  hint.innerHTML=h;$('#undo').disabled=!undo.length;$('#redo').disabled=!redo.length}
+const chip=(a,v,on,txt)=>`<button class="chip" data-a="${a}" data-v="${v}" aria-pressed="${on}">${txt}</button>`;
+const stepper=(a,val)=>`<span class="step"><button data-a="${a}" data-v="-1" aria-label="Fewer">−</button><b>${val}</b><button data-a="${a}" data-v="1" aria-label="More">+</button></span>`;
+const PRESETS=[['Baby',36,52],['Throw',54,72],['Twin',68,88],['Full',84,88],['Queen',90,108],['King',108,108]];
+/* ---------- true-size templates: every different patch shape once, finished line dashed, ¼″ cut line solid ---------- */
+function cleanPoly(P){return P.filter((p,i)=>{const a=P[(i+P.length-1)%P.length],b=P[(i+1)%P.length];return Math.abs((p[0]-a[0])*(b[1]-p[1])-(p[1]-a[1])*(b[0]-p[0]))>1e-7})}
+function shapeKey(P){const n=P.length,E=[];for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],c=P[(i+2)%n],ux=b[0]-a[0],uy=b[1]-a[1],vx=c[0]-b[0],vy=c[1]-b[1];E.push(Math.round(Math.hypot(ux,uy)*64)+':'+Math.round(Math.atan2(ux*vy-uy*vx,ux*vx+uy*vy)*180/Math.PI))}
+  let best=null;for(let i=0;i<n;i++){const s=E.slice(i).concat(E.slice(0,i)).join(',');if(best===null||s<best)best=s}return best}
+function patchList(){const used={};for(const c of S.grid)if(!emptyD(S.designs[c.d]))used[c.d]=(used[c.d]||0)+1;const M=new Map();
+  for(const id in used){const D=S.designs[id],u=S.B/D.g;for(const q of D.p)for(const R of regions(q)){const P=cleanPoly(R.poly.map(p=>[p[0]*u,p[1]*u]));if(P.length<3)continue;const f=q.f[R.i],key=shapeKey(P)+'|'+f,e=M.get(key);if(e)e.n+=used[id];else M.set(key,{P,f,n:used[id]})}}
+  return[...M.values()].sort((a,b)=>b.n-a.n)}
+function tplGeom(P){let A=0;P.forEach((a,i)=>{const b=P[(i+1)%P.length];A+=a[0]*b[1]-b[0]*a[1]});let C=offsetPoly(P,.25);const area=Q=>Math.abs(Q.reduce((s,a,i)=>{const b=Q[(i+1)%Q.length];return s+a[0]*b[1]-b[0]*a[1]},0));if(area(C)<Math.abs(A))C=offsetPoly(P,-.25);
+  const xs=C.map(p=>p[0]),ys=C.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys);const sh=Q=>Q.map(p=>[p[0]-x0,p[1]-y0]);return{F:sh(P),C:sh(C),w:Math.max(...xs)-x0,h:Math.max(...ys)-y0}}
+const pts=Q=>Q.map(p=>p[0].toFixed(4)+','+p[1].toFixed(4)).join(' ');
+function tplSection(){const L=patchList();if(!L.length)return'';
+  return`<h2>Templates</h2><p class="mute">Each different patch once, at true size: cut on the solid line, sew on the dashed line. Handy for scissors, rotary rulers or a die cutter.</p>
+    <div class="tpl">${L.slice(0,24).map(e=>{const T=tplGeom(e.P),m=Math.max(T.w,T.h);return`<figure><svg viewBox="-.1 -.1 ${m+.2} ${m+.2}"><polygon points="${pts(T.C)}" fill="${esc(fab(e.f).c1)}" fill-opacity=".35" stroke="#3b2a1e" stroke-width="${m/60}"/><polygon points="${pts(T.F)}" fill="none" stroke="#b4532a" stroke-width="${m/80}" stroke-dasharray="${m/25}"/></svg><div>${esc(fab(e.f).name)} × ${e.n}</div><div class="mute">${inch(T.w)} × ${inch(T.h)}</div></figure>`}).join('')}</div>
+    <div class="row" style="margin-top:10px"><button data-a="savetpl">Save templates to print</button></div><p class="mute">Print at 100% (“actual size”) and measure the 1″ test square before cutting.</p>`}
+function templatesSVG(){const L=patchList(),W=8.5,M=.5;let x=M,y=M+1.6,rowH=0,body='';
+  body+=`<text x="${M}" y="${M+.3}" font-size=".3" font-family="Georgia,serif" fill="#3b2a1e">Galleria templates · ${inch(S.B)} blocks · cut on solid lines, sew on dashed</text><rect x="${M}" y="${M+.5}" width="1" height="1" fill="none" stroke="#000" stroke-width=".02"/><text x="${M+1.15}" y="${M+1.1}" font-size=".22" font-family="sans-serif">1″ test square</text>`;
+  for(const e of L){const T=tplGeom(e.P);if(x+T.w>W-M&&x>M){x=M;y+=rowH+.45;rowH=0}
+    body+=`<g transform="translate(${x.toFixed(3)},${y.toFixed(3)})"><polygon points="${pts(T.C)}" fill="none" stroke="#000" stroke-width=".02"/><polygon points="${pts(T.F)}" fill="none" stroke="#777" stroke-width=".015" stroke-dasharray=".08 .06"/><text x="0" y="${(T.h+.25).toFixed(3)}" font-size=".18" font-family="sans-serif">${esc(fab(e.f).name)} × ${e.n} · ${inch(T.w)} × ${inch(T.h)}</text></g>`;
+    x+=T.w+.35;rowH=Math.max(rowH,T.h+.2)}
+  const Hh=Math.max(11,y+rowH+M);return`<svg xmlns="http://www.w3.org/2000/svg" width="${W}in" height="${Hh.toFixed(2)}in" viewBox="0 0 ${W} ${Hh.toFixed(3)}">${body}</svg>`}
+async function saveTemplates(){const s=templatesSVG();let dl=null;try{dl=window.claude&&claude.use?await claude.use('downloads'):null}catch(e){}
+  if(dl){try{await dl.save({filename:'galleria-templates.svg',data:s});ui.msg='Templates saved — open them and print at 100% (actual size)'}catch(e){ui.msg='The templates were not saved'}return setHint()}
+  const u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'})),a=document.createElement('a');a.href=u;a.download='galleria-templates.svg';document.body.appendChild(a);
+  try{a.click()}catch(e){}a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);ui.msg='Templates saved — open them and print at 100%';setHint()}
+/* ---------- what she has covers, and exactly what she would need to get ---------- */
+const BATT=[['Crib',45,60],['Twin',72,90],['Full',81,96],['Queen',90,108],['King',120,120]];
+function valueWord(h){const l=lum(h);return l>170?'light':l>95?'medium':'dark'}
+function shopList(){const C=calc(),out=[];let all=true;
+  for(const f of S.fabrics){const F=C.per[f.id];if(!F)continue;const need=F.yd,h=haveYd(f),role=[...new Set(F.lines.map(l=>l.lab))].join(', ');let st,get=0;
+    if(f.blank){st='choose';get=need}else if(h==null)st='unknown';else if(h+1e-9>=need)st='ok';else{st='short';get=Math.max(.125,Math.ceil((need-h)*8-1e-9)/8)}
+    if(st!=='ok')all=false;out.push({f,need,h,get,st,role,back:F.backInc?Math.ceil(F.backInc*(1+S.waste/100)/36*8-1e-9)/8:0})}
+  const bt=BATT.find(b=>(b[1]>=C.bw&&b[2]>=C.bh)||(b[2]>=C.bw&&b[1]>=C.bh));return{C,out,all,bt}}
+function shopText(){const L=shopList();let t=`Galleria — ${inch(L.C.G.W)} × ${inch(L.C.G.H)} quilt\n`;
+  for(const e of L.out){if(e.st==='ok')continue;t+=e.st==='short'?`- ${e.f.name} (${colourName(e.f.c1)}, ${e.f.c1}): get ${yd(e.get)} more (uses ${yd(e.need)}, have ${e.f.have.k})\n`:e.st==='choose'?`- A ${e.role==='Backing (4″ extra all round)'?'backing':'light background'} fabric: ${yd(e.need)}\n`:`- ${e.f.name} (${colourName(e.f.c1)}): uses ${yd(e.need)} — check how much you have\n`}
+  t+=`- Batting at least ${inch(L.C.bw)} × ${inch(L.C.bh)}${L.bt?` (a ${L.bt[0]} size, ${L.bt[1]}″ × ${L.bt[2]}″, is enough)`:''}\n`;return t}
+function shopSection(){const L=shopList(),row=(sw,top,sub,buy,cls)=>`<div class="srow ${cls||''}">${sw}<div><b>${top}</b><br><span class="mute">${sub}</span></div><span class="buy">${buy}</span></div>`;
+  return`<h2>${L.all?'Made entirely from your fabric ✓':'To finish this quilt'}</h2><div class="shop">${L.out.map(e=>{const sw=`<i style="background-image:url(${swatchURL(e.f)})"></i>`,col=`${colourName(e.f.c1)} · <span style="font-family:ui-monospace,monospace">${e.f.c1}</span>`,bk=e.back?` (${yd(e.back)} of it is the backing)`:'';
+    return e.st==='ok'?row(sw,esc(e.f.name),`${col}<br>uses ${yd(e.need)}${bk} of your ${esc(e.f.have.k)}`,'✓','ok')
+      :e.st==='short'?row(sw,esc(e.f.name),`${col}<br>uses ${yd(e.need)}${bk} — you have ${esc(e.f.have.k)}`,`Get ${yd(e.get)} more`,'no')
+      :e.st==='choose'?row(sw,'Choose a fabric',`${esc(e.role.length>60?e.role.slice(0,58)+'…':e.role)}: use one of yours, or get a light background fabric`,`Needs ${yd(e.need)}`,'no')
+      :row(sw,esc(e.f.name),`${col}<br>uses ${yd(e.need)}${bk} — how much do you have?`,`<button data-a="gofab" data-v="${e.f.id}">Enter it</button>`)}).join('')}
+    ${row('<i style="background:repeating-linear-gradient(45deg,#fbf6ec 0 3px,#efe6d6 3px 6px)"></i>','Batting',`at least ${inch(L.C.bw)} × ${inch(L.C.bh)}`,L.bt?L.bt[0]+' size':'cut to fit')}</div>
+    <div class="row" style="margin-top:8px"><button data-a="copyshop">Copy the shopping list</button></div>
+    <p class="mute">Amounts include ${S.waste}% extra for safety and are rounded up to the next ⅛ yard. The colour code next to each fabric matches it exactly on a phone or at the shop counter.</p>`}
+/* ---------- 48 ways: her own quilt seen from 48 perspectives spread by the golden angle — how the blocks are turned and set,
+   and which of her fabrics plays which part — every one measured against the fabric she has ---------- */
+const PHI=(1+Math.sqrt(5))/2;
+const SETS=[['Straight set',()=>0],['Alternating turns',(r,c)=>(r+c)%2],['Pinwheel',(r,c)=>[[0,1],[3,2]][r%2][c%2]],['Barn raising',(r,c,R,C)=>r<R/2?(c<C/2?0:1):(c<C/2?3:2)],
+  ['Streak of lightning',(r,c)=>(r+c)%4],['Turned rows',r=>r%4],['Mirrored columns',(r,c)=>c%2?2:0],['Sunshine and shadow',(r,c,R,C)=>Math.round(Math.max(Math.abs(r-(R-1)/2),Math.abs(c-(C-1)/2)))%4],['With plain alternate blocks',null]];
+function usedFabs(C){const s=new Set();for(const c of C.grid)for(const q of C.designs[c.d].p)q.f.forEach(x=>s.add(x));if(C.sash.w){s.add(C.sash.f);s.add(C.sash.cs)}C.borders.forEach(b=>s.add(b.f));s.add(C.bind.f);return[...s].filter(id=>!fab(id).blank)}
+function permsOf(a){if(a.length<2)return[a.slice()];const out=[];a.forEach((x,i)=>{for(const p of permsOf(a.filter((_,j)=>j!==i))){out.push([x,...p]);if(out.length>=24)return}});return out.slice(0,24)}
+function ways48(){const base=JSON.parse(JSON.stringify(S)),ids=usedFabs(base),bands={};ids.forEach(id=>(bands[valueWord(fab(id).c1)]=bands[valueWord(fab(id).c1)]||[]).push(id));
+  const groups=Object.values(bands),choices=groups.map(g=>permsOf(g)),total=choices.reduce((a,c)=>a*c.length,1),out=[],seen=new Set();
+  for(let k=0;k<48;k++){const a=((k*2*Math.PI/PHI)%(2*Math.PI))/(2*Math.PI),b=(.5+k*.5698402910)%1,si=Math.floor(a*SETS.length),pi=k?Math.floor(b*total):0;   // golden angle picks the setting, the plastic-number step the fabrics
+    const C=JSON.parse(JSON.stringify(base)),map={};let rest=pi;choices.forEach((ch,g)=>{const p=ch[rest%ch.length];rest=Math.floor(rest/ch.length);groups[g].forEach((id,j)=>map[id]=p[j])});
+    const sw=x=>map[x]||x;for(const D of Object.values(C.designs))for(const q of D.p)q.f=q.f.map(sw);C.sash.f=sw(C.sash.f);C.sash.cs=sw(C.sash.cs);C.borders.forEach(b=>b.f=sw(b.f));C.bind.f=sw(C.bind.f);
+    const[nm,fn]=SETS[si];if(fn)C.grid.forEach((c,i)=>{c.r=(c.r+fn(i/C.cols|0,i%C.cols,C.rows,C.cols))%4});else withS(C,()=>{const pl=inst(S,PLAIN);S.grid.forEach((c,i)=>{if(((i/S.cols|0)+i%S.cols)%2)c.d=pl})});
+    const swapped=ids.some(id=>map[id]!==id),key=JSON.stringify([C.grid.map(c=>c.d+c.r),map]);if(seen.has(key))continue;seen.add(key);
+    out.push({C,name:nm+(swapped?' · fabrics traded':''),...fitOf(C)})}
+  return out.sort((x,y)=>(x.short.length-y.short.length)||(x.unk.length-y.unk.length))}
+const v48Sig=()=>JSON.stringify([S.grid,S.designs,S.sash,S.borders,S.bind,stashSig()]);
+function ways48Section(){const filled=S.grid.some(c=>!emptyD(S.designs[c.d]));if(!filled)return'';
+  if(!ui.v48||ui.v48sig!==v48Sig())return`<h2>48 ways to set your quilt</h2><p class="mute" style="margin:0">Lola turns your blocks, sets them in classic layouts and trades your fabrics between their parts, 48 ways at once, and checks each against what you have.</p><div class="row" style="margin-top:8px"><button data-a="ways48">Show me 48 ways</button></div>`;
+  return`<h2>48 ways to set your quilt</h2><p class="mute" style="margin:0">Duplicates that look the same are left out. Tap one to make it your quilt; Undo brings yours back.</p>
+    <div class="ideas">${ui.v48.map((I,i)=>`<button class="idea" data-a="v48" data-v="${i}"><canvas data-v48="${i}" width="200" height="${Math.round(200*I.H/I.W)}"></canvas><b>${esc(I.name)}</b><span class="${I.short.length?'no':I.unk.length?'':'ok'}">${I.short.length?'Needs more '+I.short.map(id=>esc(fab(id).name)).join(', '):I.unk.length?'Amounts not entered':'✓ Fits your fabric'}</span></button>`).join('')}</div>`}function renderPanel(){const top=panel.scrollTop;let h='';const G=geo();
+  if(ui.tab==='layout'){const u8=S.grid.map(c=>S.designs[c.d]).filter(D=>!on8(S.B/D.g)),q3=`<h2>3D view and quilting</h2>
+    <div class="row">${[['bed','On a bed'],['wall','On the wall']].map(s=>chip('scene',s[0],S.q3.scene===s[0],s[1])).join('')}${ui.view==='3d'?'':`<button class="chip" data-a="view" data-v="3d">Open 3D</button>`}</div>
+    <div class="row" style="margin-top:8px"><label class="lab">Quilting</label>${[['ditch','In the ditch'],['cross','Crosshatch'],['grid','Straight grid'],['stipple','Stipple'],['echo','Echo']].map(s=>chip('quilt',s[0],S.q3.quilt===s[0],s[1])).join('')}</div>
+    <div class="row" style="margin-top:8px"><label class="lab">Batting loft</label>${[[.15,'Low'],[.3,'Medium'],[.5,'High']].map(s=>chip('loft',s[0],S.q3.loft===s[0],s[1])).join('')}</div>`;
+    if(ui.view==='3d')h+=q3;
+    h+=`<h2>Size presets</h2><div class="row">${PRESETS.map(p=>`<button class="chip" data-a="preset" data-v="${p[1]},${p[2]}">${p[0]} ${p[1]}×${p[2]}</button>`).join('')}</div>
+    <h2>Blocks</h2><div class="row"><label class="lab">Finished size <input type="text" id="bsize" inputmode="decimal" value="${fr(S.B)}" aria-label="Finished block size in inches"></label>${[6,8,9,10,12,14,16].map(v=>chip('bsize',v,S.B===v,v+'″')).join('')}</div>
+    <div class="row" style="margin-top:8px"><label class="lab">Across</label>${stepper('cols',S.cols)}<label class="lab">Down</label>${stepper('rows',S.rows)}</div>
+    ${u8.length?`<div class="warn">${esc(u8[0].name)} on a ${u8[0].g}×${u8[0].g} grid makes ${inch(S.B/u8[0].g)} units, which miss the ⅛″ ruler lines. Cuts are rounded up so you can trim. For exact cuts pick a block size divisible by ${u8[0].g}.</div>`:''}
+    <h2>Sashing</h2><div class="row">${[0,1,1.5,2,2.5,3].map(v=>chip('sash',v,S.sash.w===v,v?inch(v):'None')).join('')}</div>
+    <h2>Borders <span class="mute">(inner first)</span></h2><div class="blist">${S.borders.map((b,k)=>`<div class="brow"><i style="background-image:url(${swatchURL(fab(b.f))})"></i><label class="lab">Border ${k+1} <input type="text" data-bw="${k}" value="${fr(b.w)}" aria-label="Border ${k+1} width"></label><button class="chip" data-a="delb" data-v="${k}">Remove</button></div>`).join('')}</div>
+    <div class="row" style="margin-top:8px"><button class="chip" data-a="addb">Add a border</button></div>
+    <h2>Binding strips</h2><div class="row">${[2,2.25,2.5].map(v=>chip('bind',v,S.bind.w===v,inch(v))).join('')}</div>
+    <p class="mute">Paint borders, sashing, cornerstones and binding from the Fabric tab by tapping them on the quilt.</p>${ui.view==='3d'?'':q3}
+    <h2>Save or share this design</h2><div class="row"><button data-a="copycode">Copy design code</button><button data-a="fresh">Start a new quilt</button></div>
+    <textarea id="code" placeholder="Paste a design code here, then Load" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button data-a="loadcode">Load design code</button></div>
+    <p class="mute">Your quilt is also kept in this browser automatically. Photos stay on this device only.</p>`}
+  else if(ui.tab==='blocks'&&ui.view!=='block'){
+    const mine=[...new Set(S.grid.map(c=>c.d))].filter(id=>!emptyD(S.designs[id]));
+    h+=`<p class="mute" style="margin:8px 0 0">Slide a block up onto the quilt like a puzzle piece, or tap it and then tap the square where it goes.</p>
+    ${mine.length?`<h2>Blocks on your quilt</h2><div class="strip tray">${mine.map(id=>`<button class="tile" data-a="own" data-v="${id}" data-tile="d:${id}" aria-pressed="${ui.mode==='place'&&ui.own===id}"><canvas data-own="${id}" width="144" height="144"></canvas>${esc(S.designs[id].name)}</button>`).join('')}</div>`:''}
+    <h2>Classic blocks</h2><div class="strip tray">${LIB.map((T,i)=>i===PLAIN?'':`<button class="tile" data-a="lib" data-v="${i}" data-tile="l:${i}" aria-pressed="${ui.mode==='place'&&ui.own==null&&ui.lib===i}"><canvas data-li="${i}" width="144" height="144"></canvas>${T.name}</button>`).join('')}</div>
+    <div class="row" style="margin:12px 0 0">${['place','turn','edit'].map(m=>chip('mode',m,ui.mode===m,{place:'Place',turn:'Turn',edit:'Open to design'}[m])).join('')}</div>
+    <div class="row" style="margin-top:10px"><button data-a="fillempty">Fill the empty squares</button><button data-a="fillall">Fill every square</button><button data-a="alt">Alternate with plain</button><button data-a="emptyall">Empty the quilt</button></div>
+    <p class="mute">To design your own block, choose “Open to design” and tap a square, or tap Block at the top.</p>`}
+  else if(ui.tab==='blocks'){const D=S.designs[S.grid[ui.sel].d],symc=`<div class="row">${[['off','Off'],['mirror','Mirror'],['four','4-way'],['eight','8-way']].map(s=>chip('sym',s[0],ui.sym===s[0],s[1])).join('')}</div>`,
+      snapc=`<div class="row" style="margin-top:8px"><label class="lab">Snap</label>${[1,.5,.25,.125].map(v=>chip('snapin',v,ui.snapIn===v,inch(v))).join('')}</div>`,
+      shp=i=>`<button class="shp" data-a="shape" data-v="${i}" aria-pressed="${ui.tool==='shape'&&ui.shape===i}"><canvas data-pre="${i}" width="168" height="168"></canvas>${PRE[i].name}</button>`;
+    h+=`<div class="row" style="margin-top:8px">${TOOLS.map(s=>chip('tool',s[0],ui.tool===s[0],s[1])).join('')}</div>`;
+    if(ui.tool==='shape')h+=`<h2>Everyday shapes</h2><div class="strip">${[0,1,2,3,4,5,6,7].map(shp).join('')}</div>
+      <h2>Adventurous shapes <span class="mute">· shaded by the light</span></h2><div class="strip">${[8,9,10,11,12,13,14,15].map(shp).join('')}</div>
+      <div class="row"><label class="lab">Size</label>${stepper('ssz',inch(ui.ssz))}<label class="lab">Turn</label>${stepper('rot',ui.rot+'°')}</div>
+      <h2>Reflections through the block centre</h2>${symc}
+      <div class="row" style="margin-top:8px"><label class="lab">Sewn</label>${chip('how','piece',ui.how==='piece','Pieced in')}${chip('how','appl',ui.how==='appl','Appliquéd on top')}</div>
+      ${ui.how==='piece'?`<div class="row" style="margin-top:8px"><label class="lab">Depth</label>${chip('lift',1,ui.lift,'Raised layers')}${chip('lift',0,!ui.lift,'Flat')}</div>`:''}${snapc}
+      <div class="row" style="margin-top:12px"><button data-a="center">Sew one in the centre</button><button data-a="clearblk">Blank block</button><button data-a="useall">Use this block everywhere</button></div>
+      <p class="mute">Shapes are cut ¼″ larger all round automatically. Light, medium and dark fabrics for the shaded shapes come from your own fabrics, lightest to darkest; pick the middle one on the Fabric tab. Pinch the block closed to see the whole quilt.</p>`;
+    if(ui.tool==='paint')h+=`<h2>Fabric</h2><div class="sws">${S.fabrics.map(x=>`<button class="sw" data-a="brush" data-v="${x.id}" aria-pressed="${x.id===ui.brush}" aria-label="${esc(x.name)}" style="background-image:url(${swatchURL(x)})"></button>`).join('')}</div>`;
+    if(ui.tool==='seam')h+=`<p class="mute" style="margin:6px 0 0">Press on an edge or corner, drag across the block and let go: every patch the line crosses is split. Use it for any angle, any shape.</p>
+      <h2>Symmetry</h2>${symc}${snapc}<div class="row" style="margin-top:12px"><button data-a="clearblk">Blank block</button></div>`;
+    if(ui.focus)h=`<div class="row" style="margin-top:6px"><button data-a="focus">✕ Exit full screen</button><button data-a="view" data-v="quilt">See the whole quilt</button></div>`+h;
+    else h=`<div class="row" style="margin-top:8px"><button data-a="focus">⤢ Full screen</button><button data-a="view" data-v="quilt">See the whole quilt</button></div>`+h}  else if(ui.tab==='fabric'){const f=fab(ui.brush),C=calc(),need=C.per[f.id],ny=need?need.topYd:0,hy=haveYd(f);
+    const st=!ny?'Not in this quilt yet: tap it, then tap the quilt to use it.':hy==null?`This quilt uses about <b>${yd(ny)}</b> of it. Tell Lola how much you have to check.`
+      :ny<=hy+1e-9?`<b>✓ Enough.</b> This quilt uses ${yd(ny)} of your ${esc(f.have.k)}.`:`<b>Not quite enough:</b> this quilt uses ${yd(ny)} and you have ${esc(f.have.k)}. Ideas shows quilts that fit what you have.`;
+    h+=`<h2>My fabric</h2><div class="row"><button data-a="snapfab">📷 Take a photo</button><button data-a="pickfab">Choose from photos</button></div>
+    <p class="mute" style="margin:6px 0 0">Lay the fabric flat in daylight and fill the frame. Photos stay on this device.</p>
+    <h2>Tap a fabric, then tap the quilt</h2><div class="sws">${S.fabrics.map(x=>`<button class="sw" data-a="brush" data-v="${x.id}" aria-pressed="${x.id===ui.brush}" aria-label="${esc(x.name)}" style="background-image:url(${swatchURL(x)})"></button>`).join('')}<button class="sw add" data-a="addfab" aria-label="Add a plain colour">+</button></div>
+    <div class="row"><label class="lab">Name <input type="text" id="fname" value="${esc(f.name)}" style="width:190px"></label></div>
+    <h2>How much I have</h2><div class="row">${HAVE.map(x=>chip('have',x[0],!!(f.have&&f.have.c===x[0]),x[1])).join('')}</div>
+    <div class="row" style="margin-top:8px"><label class="lab">Or type it <input type="text" id="fhave" placeholder="1 3/8 yd or 18 x 22" value="${f.have&&!f.have.c?esc(f.have.k):''}" style="width:170px"></label>${f.have?chip('have','none',false,'Clear'):''}</div>
+    <p class="mute">${st}</p>
+    ${f.p==='photo'?`<div class="row"><label class="lab">The photo shows about <input type="range" id="scale" min="2" max="30" step="0.5" value="${f.s}"> <b id="sv">${inch(f.s)}</b> across</label></div>`
+      :`<h2>Print</h2><div class="row">${PRINTS.map(p=>chip('print',p[0],f.p===p[0],p[1])).join('')}</div>
+    <div class="row" style="margin-top:10px"><label class="lab">Colour <input type="color" id="c1" value="${f.c1}"></label>${f.p!=='solid'?`<label class="lab">Print colour <input type="color" id="c2" value="${f.c2}"></label>`:''}</div>
+    ${f.p!=='solid'?`<div class="row" style="margin-top:10px"><label class="lab">Repeat <input type="range" id="scale" min="0.5" max="12" step="0.5" value="${f.s}"> <b id="sv">${inch(f.s)}</b></label></div>`:''}`}
+    <div class="row" style="margin-top:10px"><button data-a="photo">${f.p==='photo'?'Replace the photo':'Use a photo for this one'}</button><button data-a="useback">Use as backing${S.back===f.id?' ✓':''}</button><button data-a="usebind">Use as binding${S.bind.f===f.id?' ✓':''}</button></div>
+    ${S.fabrics.length>1?`<div class="row" style="margin-top:8px"><button data-a="delfab">Remove this fabric</button></div>`:''}
+    ${S.fabrics.length<3?`<p class="mute">No photos yet? <button class="chip" data-a="sample">Try it with sample fabrics</button></p>`:''}`}
+  else if(ui.tab==='ideas'){if(ui.ideaSig!==stashSig()){ui.ideas=[];ui.seed=1;ui.ideaSig=stashSig();ui.show=SHOW.map(buildShow);if(S.fabrics.filter(f=>!f.blank).length>1)genIdeas(12)}
+    h+=ways48Section()+`<h2>The showcase <span class="mute">· for the adventurous</span></h2><p class="mute" style="margin:0">Advanced quilts worked out piece by piece${ui.show[0].sample?' (shown in sample fabrics until you add three of your own)':' in your own fabric'}. Every one is real: tap it and the full cutting list is ready.</p>
+    <div class="show">${ui.show.map((I,i)=>`<button class="idea" data-a="showpick" data-v="${i}"><canvas data-show="${i}" width="240" height="${Math.round(240*I.H/I.W)}"></canvas><span><b>${esc(I.name)}</b><br>${esc(I.about)}<br><span class="mute">${inch(I.W)} × ${inch(I.H)}</span><br><span class="${I.short.length?'no':I.unk.length||I.sample?'':'ok'}">${I.sample?'':I.short.length?'Needs more '+I.short.map(id=>esc(fab(id).name)).join(', '):I.unk.length?'':'✓ Fits the fabric you have'}</span></span></button>`).join('')}</div>`;
+    const known=S.fabrics.some(f=>f.have),list=ui.ideas.map((I,i)=>[I,i]).filter(([I])=>!(known&&ui.fitOnly)||!I.short.length);
+    h+=`<h2>Quilts made from your fabric</h2>`;
+    if(S.fabrics.filter(f=>!f.blank).length<2)h+=`<p class="mute">Add at least two of your fabrics on the Fabric tab (a photo of each), and Galleria will design quilts from them.</p><div class="row"><button data-a="snapfab">📷 Take a photo</button><button data-a="sample">Try with sample fabrics</button></div>`;
+    else{h+=`<p class="mute" style="margin:0">${known?'Each idea is sized down until it fits what you have, where it can.':'Tell Lola how much you have of each fabric (Fabric tab) and every idea will be checked against it.'} Tap an idea to make it your quilt; Undo brings yours back.</p>
+      ${known?`<div class="row" style="margin-top:8px">${chip('fitonly',1,ui.fitOnly,'Only ones that fit')}${chip('fitonly',0,!ui.fitOnly,'Show all')}</div>`:''}
+      <div class="ideas">${list.map(([I,i])=>`<button class="idea" data-a="idea" data-v="${i}"><canvas data-idea="${i}" width="300" height="${Math.round(300*I.H/I.W)}"></canvas><b>${esc(I.name)}</b><span>${inch(I.W)} × ${inch(I.H)} · ${I.C.cols*I.C.rows} blocks</span>
+        <span class="${I.short.length?'no':I.unk.length?'':'ok'}">${I.short.length?'Needs more '+I.short.map(id=>esc(fab(id).name)).join(', '):I.unk.length?'Amounts not entered for '+I.unk.length+' fabric'+(I.unk.length>1?'s':''):'✓ Fits the fabric you have'}</span></button>`).join('')}</div>
+      ${list.length?'':'<p class="mute">None of these fit yet: try Show more, Show all, or add more fabric.</p>'}
+      <div class="row" style="margin-top:12px"><button data-a="moreideas">Show more ideas</button></div>`}}  else if(ui.tab==='talk'){const SRok=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+    h+=`<div class="row" style="gap:14px;margin-top:10px;flex-wrap:nowrap"><canvas class="lolaBig" data-lola="3" width="32" height="32" role="button" aria-label="Lola"></canvas>
+      <div style="font-size:17px;flex:1">${AI.busy?'<b>Arranging your pieces…</b>':AI.listening?'<b>I’m listening…</b><br>Tap me again when you’re finished.':AI.hands?'<b>Just say “Lola”</b> and tell me what you’d like.':AI.noMic?'Type below, or tap the <b>microphone on your keyboard</b> and just speak.':'Tap me, or the microphone, and tell me what you’d like.'}</div>
+      <button class="mic" data-a="mic" aria-pressed="${AI.listening}" aria-label="${AI.listening?'Stop listening':'Speak to Lola'}">${AI.listening?'■':'🎙'}</button></div>
+    <div class="chat">${AI.chat.length?'':`<p class="her">Hello, I’m Lola. I live in the thread bowl. Tell me what you’d like and I’ll lay the pieces out for you. You can always say “undo”.</p>`}${AI.chat.map(m=>`<p class="${m.me?'me':'her'}">${esc(m.t)}</p>`).join('')}${(AI.listening||AI.hands)&&AI.partial?`<p class="me" style="opacity:.6">${esc(AI.partial)}</p>`:''}${AI.busy?'<p class="her">…</p>':''}</div>
+    <div class="row" style="flex-wrap:nowrap"><input type="text" id="say" enterkeyhint="send" placeholder="Or type it here" style="flex:1;width:auto"><button data-a="saysend">Send</button></div>
+    <div class="row" style="margin-top:10px">${SRok?`<button data-a="hands" aria-pressed="${AI.hands}">${AI.hands?'✓ Lola is listening (tap to stop)':'Let Lola listen all the time'}</button>`:''}</div>
+    <p class="mute">You might say: “Lola, put a big star in the middle”, “Lola, fill the empty squares with Ohio Star”, “Lola, add a dark border four inches wide”, “Lola, make it queen size”, “Lola, remember I always bind in navy”.</p>
+    <div class="row">${chip('speak',1,AI.speak,'Read replies aloud')}${chip('speak',0,!AI.speak,'Quiet')}</div>
+    <h2>Lola’s suggestions</h2><div class="row">${chip('lolaon',1,LH.on,'Offer to help')}${chip('lolaon',0,!LH.on,'Only when asked')}<button data-a="forget">Forget my habits</button></div>
+    <p class="mute">Lola notices what you do (your usual sizes, borders, binding, blocks and shapes) and offers it next time. It stays on this phone.</p>
+`}  else{const C=calc();
+    h+=shopSection()+`<h2>Fabric width you can use</h2><div class="row">${[40,42,44].map(v=>chip('wof',v,S.wof===v,v+'″')).join('')}<label class="lab">Extra for safety</label>${[0,5,10,15].map(v=>chip('waste',v,S.waste===v,v+'%')).join('')}</div>
+    <div class="row" style="margin-top:10px"><button data-a="copycut">Copy the cutting list</button></div>
+    <p class="mute">Quilt top ${inch(C.G.W)} × ${inch(C.G.H)} · blocks ${inch(S.B)} finished, ${inch(S.B+.5)} unfinished · backing and batting at least ${inch(C.bw)} × ${inch(C.bh)}.</p>
+    ${S.fabrics.filter(f=>C.per[f.id]).map(f=>{const F=C.per[f.id];return`<div class="fab"><div class="hd"><i style="background-image:url(${swatchURL(f)})"></i><b>${esc(f.name)}${f.blank?'<br><span class="mute">a placeholder: choose one of your fabrics for this</span>':''}${f.have?`<br><span class="mute">you have ${esc(f.have.k)}${haveYd(f)+1e-9<F.topYd?' — not enough':' ✓'}</span>`:''}</b><span class="buy">${yd(F.yd)}</span></div>
+      ${F.lines.map(l=>`<div class="cut"><span class="q">× ${l.q}</span><strong>${l.cut}</strong>${l.ex?'':' <span class="mute">≈ rounded up, trim after sewing</span>'}<p>${l.how}</p><p>For: ${esc(l.lab)}</p></div>`).join('')}</div>`}).join('')}
+    <div class="fab"><div class="hd"><b>Batting</b><span class="buy">${inch(C.bw)} × ${inch(C.bh)}</span></div><div class="cut"><p>At least 4″ larger than the top on every side.</p></div></div>${tplSection()}
+    <p class="mute">Squares for half-square triangles are cut ⅞″ over finished size, quarter-square triangles 1¼″ over, rectangles and squares ½″ over — each gives a ¼″ seam on every edge. Yardage is rounded up to the next ⅛ yard after the extra.</p>`}
+  panel.innerHTML=h;panel.scrollTop=top;
+  for(const c of panel.querySelectorAll('canvas[data-show]')){const I=ui.show[+c.dataset.show],g=c.getContext('2d');withS(I.C,()=>{const G=geo(),k=c.width/G.W;drawQuiltTo(g,k,fills(g,k),0,{d:1.5,b:.4})})}
+  { const cs=[...panel.querySelectorAll('canvas[data-v48]')],seenPx=new Set();let k=0;const step=()=>{for(let n=0;n<4&&k<cs.length;n++,k++){const c=cs[k];if(!c.isConnected)return;const I=ui.v48[+c.dataset.v48],g=c.getContext('2d');withS(I.C,()=>{const G=geo(),s=c.width/G.W;drawQuiltTo(g,s,fills(g,s),0,{d:1.2,b:0})});
+      const d=g.getImageData(0,0,c.width,c.height).data;let hsh=0;for(let j=0;j<d.length;j+=53)hsh=(hsh*31+d[j])|0;if(seenPx.has(hsh))c.closest('button').remove();else seenPx.add(hsh)}if(k<cs.length)setTimeout(step,16)};step() }
+  for(const c of panel.querySelectorAll('canvas[data-idea]')){const I=ui.ideas[+c.dataset.idea],g=c.getContext('2d');withS(I.C,()=>{const G=geo(),k=c.width/G.W;drawQuiltTo(g,k,fills(g,k),0,{d:1.5,b:0})})}
+  document.querySelector('.app').classList.toggle('tall',ui.tab==='ideas');
+  for(const c of panel.querySelectorAll('canvas[data-pre]'))drawPre(c.getContext('2d'),+c.dataset.pre,c.width);
+  for(const c of panel.querySelectorAll('canvas[data-li]')){const i=+c.dataset.li,g=c.getContext('2d'),D=S.designs['L'+i]||{g:LIB[i].g,p:LIB[i].p.map(q=>({...q,f:q.f.map(k=>(S.fabrics[Math.min(k,S.fabrics.length-1)]).id)}))};const k=c.width;drawDesign(g,D,0,0,k,0,fills(g,k/S.B),1,{d:3,b:1.2})}
+  for(const c of panel.querySelectorAll('canvas[data-own]')){const g=c.getContext('2d'),k=c.width;drawDesign(g,S.designs[c.dataset.own],0,0,k,0,fills(g,k/S.B),1,{d:3,b:1.2})}
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===ui.tab));setHint()}
+/* moving between one block and the whole quilt: the block itself flies to (or from) its place in the quilt */
+function bRect(){if(ui.view==='block')return[V.bx,V.by,V.bs];const G=geo(),st=S.B+S.sash.w,r=ui.sel/S.cols|0,c=ui.sel%S.cols;return[V.ox+(G.bs+c*st)*V.ppi,V.oy+(G.bs+r*st)*V.ppi,S.B*V.ppi]}
+function setView(v){ui.view=v;ui.tmpl=null;ui.msg='';ui.ghost=null;ui.drag=null;if(v==='block'&&ui.tab==='layout')ui.tab='blocks';if(v!=='block'&&ui.focus){ui.focus=false;document.querySelector('.app').classList.remove('focus')}
+  syncBar();render();renderPanel();updFloat();if(v==='3d')want3D()}
+function zoomView(v){if(ui.view===v||ui.anim)return;const from=ui.view;if(from==='3d'||v==='3d'||!W||!V.bs&&!V.ppi)return setView(v);
+  const snapIt=()=>{const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);return c};
+  const a=snapIt(),r0=bRect();setView(v);const r1=bRect(),b=snapIt();ui.anim=true;const t0=performance.now(),dur=440;
+  const done=()=>{if(!ui.anim)return;ui.anim=false;a.width=b.width=0;render()};setTimeout(done,dur+120);
+  const fr=()=>{if(!ui.anim)return;const t=Math.min(1,(performance.now()-t0)/dur),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,s=Math.exp(Math.log(r0[2])*(1-e)+Math.log(r1[2])*e),x=r0[0]+(r1[0]-r0[0])*e,y=r0[1]+(r1[1]-r0[1])*e;
+    ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#f3e9d8';ctx.fillRect(0,0,cv.width,cv.height);
+    for(const[img,r,al]of[[a,r0,1-e],[b,r1,e]]){const k=s/r[2];ctx.globalAlpha=al;ctx.setTransform(k,0,0,k,(x-k*r[0])*DPR,(y-k*r[1])*DPR);ctx.drawImage(img,0,0)}
+    ctx.globalAlpha=1;if(t<1)requestAnimationFrame(fr);else done()};requestAnimationFrame(fr)}
+function updFloat(){return;const f=$('#float');if(ui.view==='block')f.innerHTML=`<button data-a="focus">${ui.focus?'✕ Exit full screen':'⤢ Full screen'}</button><button data-a="view" data-v="quilt">Whole quilt</button>`;
+  else if(ui.view==='quilt')f.innerHTML=`<button data-a="view" data-v="block">Design this block</button>`;else f.innerHTML=''}
+function drawPre(g,i,sz){g.clearRect(0,0,sz,sz);const sc=sz*.4,fs=facetsOf(i,[0,0],1,[p=>p],0)[0],F=fills(g,sc/(ui.ssz/2)),P=Fc=>Fc.pts.map(p=>[sz/2+p[0]*sc,sz/2+p[1]*sc]);
+  const path=pts=>{g.beginPath();pts.forEach(([X,Y],j)=>j?g.lineTo(X,Y):g.moveTo(X,Y));g.closePath()};g.lineJoin='round';
+  g.save();g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=sz*.05;g.shadowOffsetX=sz*.04*LS[0];g.shadowOffsetY=sz*.04*LS[1];for(const Fc of fs){path(P(Fc));g.fillStyle=F(Fc.fid);g.fill()}g.restore();
+  for(const Fc of fs){const pts=P(Fc);path(pts);g.fillStyle=F(Fc.fid);g.fill();bevel(g,pts,sz*.018);path(pts);g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=1.5;g.stroke()}}
+function syncBar(){document.querySelectorAll('.bar [data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==='view'?b.dataset.v===ui.view:b.dataset.v===ui.scope))}
+
+function cutText(){const C=calc();let t=`QUILT CUTTING LIST\nQuilt top ${inch(C.G.W)} x ${inch(C.G.H)} finished; ${S.cols*S.rows} blocks ${inch(S.B)} finished (${inch(S.B+.5)} unfinished).\nAll sizes include 1/4" seam allowance. Usable fabric width ${S.wof}", ${S.waste}% extra.\n`;
+  for(const f of S.fabrics){const F=C.per[f.id];if(!F)continue;t+=`\n${f.name}: buy ${yd(F.yd)}\n`;for(const l of F.lines)t+=`  - ${l.cut} x ${l.q}${l.ex?'':' (rounded up, trim)'}: ${l.how}. For: ${l.lab}\n`}
+  return t+`\nBatting: ${inch(C.bw)} x ${inch(C.bh)}\n`}
+async function copy(text,btn){const old=btn.textContent;try{await navigator.clipboard.writeText(text);btn.textContent='Copied'}catch(e){const ta=$('#code');if(ta){ta.value=text;ta.select()}btn.textContent='Selected below — copy it'}setTimeout(()=>{btn.textContent=old},1800)}
+
+function act(a,v,btn){const n=Number(v);
+  if(a==='view')return zoomView(v);
+  if(a==='focus'){ui.focus=!ui.focus;if(ui.focus&&ui.view!=='block'){ui.view='block';ui.tab='blocks';syncBar()}document.querySelector('.app').classList.toggle('focus',ui.focus);ui.tmpl=null;renderPanel();updFloat();return}
+  if(a==='shape'){ui.shape=n;ui.tool='shape';ui.msg='';render();return renderPanel()}
+  if(a==='ssz'){ui.ssz=Math.max(.5,Math.min(S.B*2,ui.ssz+n*.5));render();return renderPanel()}
+  if(a==='rot'){ui.rot=(ui.rot+n*15+360)%360;render();return renderPanel()}
+  if(a==='lift'){ui.lift=v==='1';return renderPanel()}
+  if(a==='how'){ui.how=v;return renderPanel()}
+  if(a==='scope'){ui.scope=v;syncBar();return}
+  if(a==='brush'){ui.brush=v;ui.msg='';render();return renderPanel()}
+  if(a==='mode'){ui.mode=v;ui.msg='';render();return renderPanel()}
+  if(a==='lib'){ui.lib=n;ui.own=null;ui.mode='place';ui.msg='';render();return renderPanel()}
+  if(a==='own'){ui.own=v;ui.mode='place';ui.msg='';render();return renderPanel()}
+  if(a==='tool'){ui.tool=v;ui.msg='';render();return renderPanel()}
+  if(a==='sym'){ui.sym=v;render();return renderPanel()}
+  if(a==='snapin'){ui.snapIn=n;render();return renderPanel()}
+  if(a==='scene'||a==='quilt'||a==='loft'){S.q3[a]=a==='loft'?n:v;if(a==='scene'&&T)T.key='';save();renderPanel();if(ui.view==='3d')want3D();else{ui.view='3d';syncBar();render();want3D()}return}
+  if(a==='n'||a==='m'){ui[a]=Math.max(1,Math.min(8,ui[a]+n));return renderPanel()}
+  if(a==='copycode')return copy(JSON.stringify(S),btn);
+  if(a==='copycut')return copy(cutText(),btn);
+  if(a==='copyshop')return copy(shopText(),btn);if(a==='gofab'){ui.brush=v;ui.tab='fabric';ui.msg='';panel.scrollTop=0;render();return renderPanel()}
+  if(a==='photo'){ui.newPhoto=false;return $('#photo').click()}
+  if(a==='snapfab'||a==='pickfab'){ui.newPhoto=true;return $(a==='snapfab'?'#cam':'#photo').click()}
+  if(a==='moreideas'){genIdeas(12);return renderPanel()}
+  if(a==='mic')return listen();
+  if(a==='savetpl')return saveTemplates();
+  if(a==='ways48'){ui.v48=ways48();ui.v48sig=v48Sig();return renderPanel()}
+  if(a==='lyes')return lolaYes();if(a==='lno')return lolaNo();if(a==='hands'){LH.listen=!AI.hands;hsave();AI.earFails=0;return handsFree(!AI.hands)}
+  if(a==='lolaon'){LH.on=v==='1';hsave();suggest();setHint();return renderPanel()}if(a==='forget'){for(const k of['c','seq','no','yes'])LH[k]={};LH.notes=[];hsave();suggest();setHint();return renderPanel()}
+  if(a==='saysend'){const i=$('#say'),t=i?i.value:'';if(i)i.value='';return ask(t)}
+  if(a==='speak'){AI.speak=v==='1';if(!AI.speak){try{AI.tts&&AI.tts.stop();speechSynthesis.cancel()}catch(e){}}return renderPanel()}
+  if(a==='fitonly'){ui.fitOnly=v==='1';return renderPanel()}
+  snap();
+  if(a==='preset'){const[w,h]=v.split(',').map(Number),G=geo(),st=S.B+S.sash.w;S.cols;resize(Math.max(1,Math.round((w-2*G.bs+S.sash.w)/st)),Math.max(1,Math.round((h-2*G.bs+S.sash.w)/st)))}
+  else if(a==='cols')resize(Math.max(1,Math.min(30,S.cols+n)),S.rows);
+  else if(a==='rows')resize(S.cols,Math.max(1,Math.min(30,S.rows+n)));
+  else if(a==='bsize')S.B=n;
+  else if(a==='sash')S.sash.w=n;
+  else if(a==='bind')S.bind.w=n;
+  else if(a==='addb')S.borders.push({w:3,f:S.borders.length?S.borders[S.borders.length-1].f:S.fabrics[0].id});
+  else if(a==='delb')S.borders.splice(n,1);
+  else if(a==='fillall'){const id=ui.own&&S.designs[ui.own]?ui.own:inst(S,ui.lib);S.grid.forEach(c=>{c.d=id;c.r=0})}
+  else if(a==='fillempty'){const id=ui.own&&S.designs[ui.own]?ui.own:inst(S,ui.lib);S.grid.forEach(c=>{if(emptyD(S.designs[c.d])){c.d=id;c.r=0}})}
+  else if(a==='emptyall'){const e=emptyId();S.grid.forEach(c=>{c.d=e;c.r=0})}
+  else if(a==='alt')S.grid.forEach((c,i)=>{c.d=inst(S,((i/S.cols|0)+i%S.cols)%2?PLAIN:ui.lib);c.r=0});
+  else if(a==='grid'||a==='clearblk'){const D=target(ui.sel),g=a==='grid'?Math.max(1,Math.min(12,D.g+n)):D.g;D.g=g;D.p=a==='clearblk'?[sq(0,0,S.fabrics[0].id,g,g)]:[];if(a==='grid')for(let y=0;y<g;y++)for(let x=0;x<g;x++)D.p.push(sq(x,y,S.fabrics[0].id));ui.tmpl=null;ui.n=Math.min(ui.n,g);ui.m=Math.min(ui.m,g)}
+  else if(a==='center'){const D=target(ui.sel),k=dropShape(D,[D.g/2,D.g/2]);ui.tmpl=null;ui.msg=`${PRE[ui.shape].name} sewn in at the centre${k>1?` with ${k-1} reflection${k>2?'s':''}`:''}`}
+  else if(a==='useall'){const id=S.grid[ui.sel].d,r=S.grid[ui.sel].r;S.grid.forEach(c=>{c.d=id;c.r=r});ui.msg='This block now fills the whole quilt'}
+  else if(a==='print'){fab(ui.brush).p=v;if(v==='photo'&&!imgs[ui.brush]){undo.pop();ui.newPhoto=false;return $('#photo').click()}}
+  else if(a==='addfab'){const id='f'+(++S.n),hue=Math.random()*360|0;S.fabrics.push({id,name:'Fabric '+(S.fabrics.length+1),p:'solid',c1:hsl(hue,45,55),c2:hsl(hue,40,85),s:2});ui.brush=id}
+  else if(a==='delfab'){const id=ui.brush,rep=S.fabrics.find(f=>f.id!==id).id,sw=x=>x===id?rep:x;S.fabrics=S.fabrics.filter(f=>f.id!==id);for(const D of Object.values(S.designs))for(const q of D.p)q.f=q.f.map(sw);
+    S.sash.f=sw(S.sash.f);S.sash.cs=sw(S.sash.cs);S.borders.forEach(b=>b.f=sw(b.f));S.bind.f=sw(S.bind.f);S.back=sw(S.back);ui.brush=rep;try{localStorage.removeItem(KEY+'.img.'+id)}catch(e){}}
+  else if(a==='useback')S.back=ui.brush;
+  else if(a==='usebind')S.bind.f=ui.brush;
+  else if(a==='wof')S.wof=n;
+  else if(a==='waste')S.waste=n;
+  else if(a==='fresh'||a==='sample'){ui.noLearn=true;const pn=S.n,keep=a==='sample'?null:S.fabrics.filter(f=>f.id!=='a');S=fresh(a==='sample');if(keep)for(const f of keep){S.fabrics.push(f)}S.n=Math.max(S.n,pn);ui.sel=0;ui.brush=(S.fabrics[1]||S.fabrics[0]).id;ui.ideas=[];ui.ideaSig=''}
+  else if(a==='have'){const f=fab(ui.brush),x=HAVE.find(h=>h[0]===v);if(v==='none')delete f.have;else if(x)f.have={c:x[0],w:x[2],l:x[3],k:x[1]}}
+  else if(a==='idea'||a==='showpick'||a==='v48'){ui.noLearn=true;const I=(a==='idea'?ui.ideas:a==='v48'?ui.v48:ui.show)[n];if(!I){undo.pop();return}S=JSON.parse(JSON.stringify(I.C));ui.sel=0;ui.msg=`${I.name} is now your quilt — Undo brings back the last one`;if(ui.view==='block')setView('quilt')}
+  else if(a==='loadcode'){try{const t=JSON.parse($('#code').value);if(!(t&&t.v===1&&t.grid.length===t.cols*t.rows&&t.fabrics.length))throw 0;S=t;if(!S.q3)S.q3={scene:'bed',quilt:'ditch',loft:.3};ui.sel=0;ui.brush=S.fabrics[0].id;ui.msg='Design loaded'}catch(e){undo.pop();ui.msg='That code could not be read';return setHint()}}
+  commit()}
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return'#'+[0,8,4].map(n=>Math.round(f(n)*255).toString(16).padStart(2,'0')).join('')}
+function resize(c,r){const old=S.grid,oc=S.cols,or=S.rows,g=[];for(let y=0;y<r;y++)for(let x=0;x<c;x++)g.push({...old[(y%or)*oc+x%oc]});S.cols=c;S.rows=r;S.grid=g;if(ui.sel>=g.length)ui.sel=0}
+
+$('#talk').addEventListener('click',()=>{ui.tab='talk';ui.msg='';panel.scrollTop=0;renderPanel();if(!AI.listening&&!AI.busy)listen()});
+panel.addEventListener('keydown',e=>{if(e.target.id==='say'&&e.key==='Enter'){e.preventDefault();const t=e.target.value;e.target.value='';ask(t)}});
+$('#float').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b.dataset.v,b)});
+document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('gesturechange',e=>e.preventDefault());
+hint.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b.dataset.v,b)});
+document.querySelector('.bar').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b.dataset.v,b)});
+panel.addEventListener('click',e=>{if(Date.now()-(ui.tDragged||0)<450)return;if(e.target.classList.contains('lolaBig'))return listen();const b=e.target.closest('button[data-a]');if(b)act(b.dataset.a,b.dataset.v,b)});
+/* sliding a block from the tray up onto the quilt, like setting a puzzle piece: the square under the finger lights up, and it drops in where it is let go */
+let tdrag=null;
+panel.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-tile]');if(!b||ui.view!=='quilt'||tdrag)return;tdrag={b,id:b.dataset.tile,x:e.clientX,y:e.clientY,pid:e.pointerId,on:false}});
+window.addEventListener('pointermove',e=>{if(!tdrag||e.pointerId!==tdrag.pid)return;const dy=tdrag.y-e.clientY,dx=Math.abs(e.clientX-tdrag.x);
+  if(!tdrag.on){if(dy<12||dy<dx)return;tdrag.on=true;const c=tdrag.b.querySelector('canvas'),gh=document.createElement('canvas');gh.width=c.width;gh.height=c.height;gh.getContext('2d').drawImage(c,0,0);gh.className='dragghost';document.body.appendChild(gh);tdrag.gh=gh;try{tdrag.b.setPointerCapture(e.pointerId)}catch(_){}}
+  tdrag.gh.style.left=e.clientX+'px';tdrag.gh.style.top=e.clientY+'px';const r=cv.getBoundingClientRect();let i=null;
+  if(e.clientY>r.top&&e.clientY<r.bottom&&V.ppi){const qx=(e.clientX-r.left-V.ox)/V.ppi,qy=(e.clientY-r.top-V.oy)/V.ppi,R=S.B*.55;   // magnetic: over sashing, a border or just off the edge, the nearest square takes it
+    for(const[ax,ay]of[[0,0],[R,0],[-R,0],[0,R],[0,-R],[R,R],[-R,R],[R,-R],[-R,-R]]){const h=hitQuilt(qx+ax,qy+ay);if(h&&h.t==='block'){i=h.i;break}}}if(i!==ui.dropCell){ui.dropCell=i;render()}});
+window.addEventListener('pointerup',e=>{if(!tdrag||e.pointerId!==tdrag.pid)return;const d=tdrag;tdrag=null;if(!d.on)return;d.gh.remove();ui.tDragged=Date.now();const i=ui.dropCell;ui.dropCell=null;
+  if(i==null){ui.msg='Let go over a square of the quilt to set the block there';return render()}snap();const k=d.id[0],v=d.id.slice(2),c=S.grid[i];c.d=k==='d'?v:inst(S,+v);c.r=0;ui.sel=i;
+  if(k==='l'){ui.lib=+v;ui.own=null}else ui.own=v;ui.mode='place';ui.msg='Set in place — slide in another, or tap Fill the empty squares';commit()});
+window.addEventListener('pointercancel',e=>{if(!tdrag||e.pointerId!==tdrag.pid)return;if(tdrag.gh)tdrag.gh.remove();tdrag=null;ui.dropCell=null;render()});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;ui.tab=b.dataset.t;ui.msg='';panel.scrollTop=0;render();renderPanel()});
+panel.addEventListener('focusin',e=>{if(e.target.matches('input'))ui.pre=JSON.stringify(S)});
+const prePush=()=>{if(ui.pre){undo.push(ui.pre);redo.length=0;ui.pre=null}};
+panel.addEventListener('input',e=>{const t=e.target,f=fab(ui.brush);
+  if(t.id==='c1'||t.id==='c2'){f[t.id]=t.value;delete f.blank;render()}
+  else if(t.id==='scale'){f.s=+t.value;$('#sv').textContent=inch(f.s);render()}});
+panel.addEventListener('change',e=>{const t=e.target,f=fab(ui.brush);
+  if(t.id==='bsize'){const v=parseLen(t.value);if(v>0&&v<=48){prePush();S.B=v}return commit()}
+  if(t.dataset.bw!=null){const v=parseLen(t.value);if(v>0&&v<=24){prePush();S.borders[+t.dataset.bw].w=v}return commit()}
+  if(t.id==='fname'){prePush();f.name=t.value.trim()||f.name;return commit()}
+  if(t.id==='fhave'){const raw=t.value.toLowerCase().replace(/yards?|yds?/g,'').trim();prePush();
+    if(!raw)delete f.have;else if(/[x×]/.test(raw)){const[a,b]=raw.split(/[x×]/).map(parseLen);if(a>0&&b>0)f.have={w:a,l:b,k:`${inch(a)} × ${inch(b)} piece`}}else{const v=parseLen(raw);if(v>0)f.have={w:0,l:v*36,k:yd(Math.round(v*8)/8)}}return commit()}
+  if(t.id==='c1'||t.id==='c2'||t.id==='scale'){prePush();delete tiles[f.id];return commit()}});
+/* a photo of her own fabric: shrunk to keep on the phone, its average colour read so Galleria knows if it is light, medium or dark */
+function onPhoto(e){const file=e.target.files[0];e.target.value='';if(!file)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{
+    const k=Math.min(1,560/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);
+    const a=document.createElement('canvas');a.width=a.height=24;const ag=a.getContext('2d');ag.drawImage(c,0,0,24,24);const d=ag.getImageData(0,0,24,24).data;let r=0,gg=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i]*d[i];gg+=d[i+1]*d[i+1];b+=d[i+2]*d[i+2]}
+    const m=d.length/4,avg='#'+[r,gg,b].map(v=>Math.round(Math.sqrt(v/m)).toString(16).padStart(2,'0')).join('');a.width=a.height=0;
+    const data=c.toDataURL('image/jpeg',.82);c.width=c.height=0;snap();let f;
+    if(ui.newPhoto){const id='f'+(++S.n);f={id,name:'Fabric '+S.fabrics.length,p:'photo',c1:avg,c2:'#ffffff',s:8};S.fabrics.push(f);ui.brush=id;ui.msg='Fabric added — now tell Lola how much you have'}
+    else{f=fab(ui.brush);delete f.blank;f.p='photo';f.c1=avg;if(f.s<3)f.s=8;ui.msg='Photo updated'}
+    f.img=Date.now();try{localStorage.setItem(KEY+'.img.'+f.id,data)}catch(err){ui.msg='Photo used, but this device is out of room to keep it after closing'}
+    loadImg(f.id,data);ui.tab='fabric';commit()};im.onerror=()=>{ui.msg='That photo could not be opened';setHint()};im.src=rd.result};rd.readAsDataURL(file)}
+$('#photo').addEventListener('change',onPhoto);$('#cam').addEventListener('change',onPhoto);$('#undo').onclick=()=>{if(!undo.length)return;ui.noLearn=true;redo.push(JSON.stringify(S));S=JSON.parse(undo.pop());if(ui.sel>=S.grid.length)ui.sel=0;if(!S.fabrics.some(f=>f.id===ui.brush))ui.brush=S.fabrics[0].id;ui.tmpl=null;ui.msg='';commit()};
+$('#redo').onclick=()=>{if(!redo.length)return;ui.noLearn=true;undo.push(JSON.stringify(S));S=JSON.parse(redo.pop());if(ui.sel>=S.grid.length)ui.sel=0;if(!S.fabrics.some(f=>f.id===ui.brush))ui.brush=S.fabrics[0].id;ui.tmpl=null;ui.msg='';commit()};
+const ro=new ResizeObserver(size);ro.observe(stage);syncBar();renderPanel();updFloat();size();
+if(document.fonts)document.fonts.ready.then(()=>render());
+window.__q={get S(){return S},get T(){return T},calc,ui,render,renderPanel,act};
+}
+</script>
+</body>
+</html>

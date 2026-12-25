@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts/fonts.css"><title>The Hatchling Holds Still</title><!--share--><meta name="description" content="Coal, just out of the egg. Drag to lean around him, scroll to come closer."><link rel="canonical" href="https://sequesteredyeti.art/everything/coal/"><meta property="og:type" content="website"><meta property="og:title" content="The Hatchling Holds Still"><meta property="og:description" content="Coal, just out of the egg. Drag to lean around him, scroll to come closer."><meta property="og:url" content="https://sequesteredyeti.art/everything/coal/"><meta property="og:image" content="https://sequesteredyeti.art/everything/coal/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><!--/share-->
+<meta name="claude:search" content="The Hatchling Holds Still, a photorealistic fiction: a wildlife photograph of an animal that never existed. A newly hatched dragon with wet pewter scales, soft horns and an amber slit-pupil eye looks out of a cracked, speckled egg on wet slate under one lamp. It breathes, blinks and watches you. Touch it and it flinches; drag to lean around it; scroll or pinch to come closer.">
+
+
+<style>
+html,body{margin:0;height:100%;background:#07080d;overflow:hidden;overscroll-behavior:none}
+#still{position:fixed;left:50%;top:50%;width:max(100vw,103.5vh);transform:translate(-50%,-46%);max-width:none;display:block}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s;touch-action:none;cursor:grab;outline:none}
+canvas.live{opacity:1}canvas:active{cursor:grabbing}
+canvas:focus-visible{box-shadow:inset 0 0 0 2px #e8c87e}
+header{position:fixed;left:clamp(18px,3vw,44px);right:clamp(18px,3vw,44px);top:clamp(20px,5vh,46px);pointer-events:none;color:#eef2f5;text-shadow:0 1px 12px #07080d}
+h1{margin:0;font:300 clamp(24px,3vw,38px)/1.1 Fraunces,Georgia,serif}
+p{margin:.5em 0 0;font:500 13px/1.5 "IBM Plex Mono",ui-monospace,monospace;color:#aeb9c2;transition:opacity 1.2s}
+.used p{opacity:0}
+@media(prefers-reduced-motion:reduce){canvas,p{transition:none}}
+</style></head><body>
+<img id="still" src="hatchling-1k.jpg" alt="A newly hatched dragon with wet, dark scales and an amber eye looks out of a cracked, speckled egg on wet slate.">
+<canvas id="cv" tabindex="0" role="img" aria-label="The same hatchling, alive. Arrow keys lean around it, plus and minus move closer or back, space touches it."></canvas>
+<header><h1>The Hatchling Holds Still</h1><p>Touch it. Drag to lean around it. Scroll or pinch to come closer.</p></header>
+
+<script type="x-shader" id="look">#version 300 es
+precision highp float;
+// Units are the photograph's own: 1536 wide, y down, with 300 of dark added above and 320 of stone below.
+uniform sampler2D uPhoto,uDepth,uStone;
+uniform vec2 uRes,uMid,uLean,uTurn,uGaze;
+uniform float uScale,uLod,uBlink,uPupil,uBreath,uThroat,uSeed;
+out vec4 o;
+const vec2 SIZE=vec2(1536.,1484.),ORG=vec2(0.,-300.);
+const float PIVOT=1.04;
+float near(vec2 q){return texture(uDepth,(q-ORG)/SIZE).r;}
+float far(float y){float f=(y-200.)/545.;return y<200.?.2:f<1.1?max(f,.2):1.1+.25*(1.-exp((1.1-f)*4.));}
+float hash(vec2 p){vec3 k=fract(vec3(p.xyx)*.1031);k+=dot(k,k.yzx+33.33);return fract((k.x+k.y)*k.z);}
+// which part of the photograph is seen here once the camera has moved sideways
+vec2 lean(vec2 p){
+  if(dot(uLean,uLean)<.01)return p;
+  float d=1.3,b=d;
+  for(int i=0;i<30;i++){if(near(p-uLean*(d-PIVOT))>=d)break;b=d;d-=.018;}
+  float a=d;
+  for(int i=0;i<5;i++){float m=(a+b)*.5;if(near(p-uLean*(m-PIVOT))>=m)a=m;else b=m;}
+  return p-uLean*(a-PIVOT);
+}
+vec2 leanFar(vec2 p){vec2 q=p;for(int i=0;i<6;i++)q=p-uLean*(far(q.y)-PIVOT);return q;}
+vec3 photo(vec2 q){return textureLod(uPhoto,(q-ORG)/SIZE,uLod).rgb;}
+vec2 swell(vec2 q,vec2 c,vec2 r,float k){vec2 e=(q-c)/r;return q-(q-c)*k*exp(-dot(e,e)*1.6);}
+void main(){
+  vec2 px=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y),p=uMid+(px-uRes*.5)/uScale,q=lean(p);
+  float edge=texture(uDepth,(q-ORG)/SIZE).g;
+  // the head turns: what is nearest to you moves furthest
+  vec2 h=(q-vec2(890.,190.))/vec2(195.,145.);float m=max(0.,1.-dot(h,h));q-=uTurn*m*m*(3.-2.*m);edge=mix(edge,texture(uDepth,(q-ORG)/SIZE).g,step(.0001,m));
+  q=swell(q,vec2(790.,365.),vec2(105.,62.),.016*uBreath);
+  q=swell(q,vec2(862.,292.),vec2(58.,40.),.035*uThroat);
+  // the eye, in quarter units from (820,110)
+  vec2 e=(q-vec2(820.,110.))*4.;float x=(e.x-268.)/148.,glint=0.,shade=1.;
+  if(abs(x)<1.&&e.y>-20.&&e.y<430.){
+    float arc=pow(1.-x*x,.7),mid=230.+22.*x,up=mid-103.*arc,lo=mid+101.*arc,meet=mid+30.*arc,b=uBlink;
+    float u1=mix(up,meet,b),l1=mix(lo,meet,b),D=128.,B=78.;
+    // the rim of each lid travels whole; the folds behind it do the stretching
+    if(e.y<u1){float t=up-D,y=e.y,go=u1-up;if(y>t)e.y=y>u1-34.?y-go:t+(y-t)*(up-34.-t)/(u1-34.-t);shade=1.-.4*b*smoothstep(u1-70.,u1,y);}
+    else if(e.y>l1){float t=lo+B,y=e.y,go=lo-l1;if(y<t)e.y=y<l1+18.?y+go:t-(t-y)*(t-lo-18.)/(t-l1-18.);shade=1.-.3*b*smoothstep(l1+12.,l1,y);}
+    else{
+      vec2 s=e;shade=mix(1.,smoothstep(-6.,34.,e.y-u1),b);
+      vec2 n=(e-vec2(268.,mid))/vec2(141.,103.);e-=uGaze*smoothstep(1.,.3,length(n));
+      float w0=29.*pow(max(0.,1.-pow((e.y-224.)/72.,2.)),.8),w1=w0*uPupil,d=e.x-275.,a=abs(d),R=104.;
+      if(a<R&&w0>.3)e.x=275.+sign(d)*(a<w1?a*w0/w1:w0+(a-w1)*(R-w0)/(R-w1));
+      // the lamp itself, reflected in the wet of the eye
+      vec2 g=s-vec2(221.,180.)-uGaze*.12+uLean*.12;g+=vec2(.16*g.y,-.12*g.x);g.x+=g.y*g.y*.004;
+      vec2 k=abs(g)-vec2(12.,17.);float sd=length(max(k,0.))+min(max(k.x,k.y),0.)-6.;
+      glint=smoothstep(3.,-3.,sd)*(.78-.010*g.y)*smoothstep(-2.,10.,s.y-u1);
+    }
+    q=vec2(820.,110.)+e*.25;
+  }
+  vec3 c=photo(q)*shade;c+=glint*vec3(.86,.87,.83)*(1.-c);
+  if(edge<.996&&dot(uLean,uLean)>.01){vec3 s=textureLod(uStone,(leanFar(p)-ORG)/SIZE,max(0.,uLod-1.)).rgb;c=mix(s,c,edge);}
+  if(uRes.x/uScale>1500.){float off=max(0.,max(70.-p.x,p.x-1466.));c*=exp(-pow(off/90.,1.6));} // past the photograph there is only dark
+  c=c*1.10;c+=(hash(px+uSeed)-.5)/255.;
+  o=vec4(c,1.);
+}
+</script>
+<script>
+{
+const cv=document.getElementById("cv"),still=document.getElementById("still"),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const gl=cv.getContext("webgl2",{alpha:false,antialias:false,powerPreference:"high-performance"});
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),PW=1536,TOP=-300,BOT=1184,EYE=[887,167];
+
+// ---------- framing: the whole egg on any screen
+let W=1,H=1,dpr=1,zoom=1,zoomTo=1,mid=[752,405],midTo=[752,405];
+const base=()=>Math.max(Math.min(W/700,H/790),H/1440);
+function hold(){const hh=H/(2*base()*zoomTo);midTo[1]=clamp(midTo[1],TOP+20+hh,BOT-14-hh);midTo[0]=clamp(midTo[0],752-460*(1-1/zoomTo)-1,752+460*(1-1/zoomTo)+1)}
+function size(){const w=innerWidth,h=innerHeight;let d=Math.min(devicePixelRatio||1,2);d*=Math.min(1,Math.sqrt(4.2e6/(w*h*d*d)));dpr=d;W=w;H=h;cv.width=Math.round(w*d);cv.height=Math.round(h*d);hold();
+  const s=base();Object.assign(still.style,{width:PW*s+"px",left:w/2-midTo[0]*s+"px",top:h/2-(midTo[1]-TOP)*s+"px",transform:"none"})}
+const at=(x,y)=>[mid[0]+(x-W/2)/(base()*zoom),mid[1]+(y-H/2)/(base()*zoom)];
+
+// ---------- a body made of springs
+const spring=(n,k,d)=>({x:Array(n).fill(0),v:Array(n).fill(0),to:Array(n).fill(0),k,d});
+const step=(s,dt)=>{for(let i=0;i<s.x.length;i++){s.v[i]+=((s.to[i]-s.x[i])*s.k-s.v[i]*s.d)*dt;s.x[i]+=s.v[i]*dt}};
+const lean=spring(2,46,13),turn=spring(2,30,8.5),gaze=spring(2,420,38),pupil=spring(1,16,7);pupil.x[0]=pupil.to[0]=1;
+let now=0,seen=-99,blinkAt=-9,blinkLen=.24,nextBlink=2.6,nextDart=1.4,flutterAt=0,dart=[0,0],hang=[0,0],look=null;
+function blink(len=.24){if(now-blinkAt>len*.8){blinkAt=now;blinkLen=len}}
+function lids(){const t=(now-blinkAt)/blinkLen;if(t<0||t>1)return 0;const c=t<.34?t/.34:t<.46?1:1-(t-.46)/.54;return c*c*(3-2*c)}
+function live(dt){
+  now+=dt;
+  if(!calm){
+    if(now>nextBlink){blink(.22+Math.random()*.1);nextBlink=now+(Math.random()<.18?.45:3.5+Math.random()*6)}
+    if(now>nextDart){dart=[(Math.random()-.5)*9,(Math.random()-.5)*4];nextDart=now+.7+Math.random()*2.8}
+    if(now>flutterAt+4.2)flutterAt=now+1+Math.random()*3;
+  }
+  const watching=look&&now-seen<7,d=watching?[look[0]-EYE[0],look[1]-EYE[1]]:[-60,60],l=Math.hypot(d[0],d[1])+170;
+  gaze.to=[d[0]/l*34+dart[0],d[1]/l*13+dart[1]];
+  turn.to=watching?[clamp(d[0]/l,-1,1)*9,clamp(d[1]/l,-1,1)*6]:[0,0];
+  lean.to=[hang[0],hang[1]];pupil.to[0]+=(1-pupil.to[0])*Math.min(1,dt*.7);
+  const n=Math.ceil(dt/.008);for(let i=0;i<n;i++){step(lean,dt/n);step(turn,dt/n);step(gaze,dt/n);step(pupil,dt/n)}
+  const k=1-Math.exp(-dt*9);zoom+=(zoomTo-zoom)*k;mid=mid.map((m,i)=>m+(midTo[i]-m)*k);
+}
+function poke(p){
+  const r=Math.hypot(p[0]-EYE[0],p[1]-EYE[1]),on=Math.hypot((p[0]-880)/190,(p[1]-210)/150)<1||Math.hypot((p[0]-780)/160,(p[1]-370)/80)<1;
+  look=p;seen=now;
+  if(on){const a=[EYE[0]-p[0],EYE[1]-p[1]],l=Math.hypot(...a)||1;turn.v[0]+=(r<45?-1:a[0]/l)*120;turn.v[1]+=a[1]/l*60+30;blink(r<60?.5:.3);pupil.v[0]-=4.5;pupil.to[0]=.5;flutterAt=now}
+  else pupil.to[0]=1.35;
+}
+
+// ---------- hands
+const fingers=new Map();let drag=null,pinch=null;
+const used=()=>document.body.classList.add("used");
+function closer(f,x,y){const a=[mid[0]+(x-W/2)/(base()*zoomTo),0];a[0]=midTo[0]+(x-W/2)/(base()*zoomTo);a[1]=midTo[1]+(y-H/2)/(base()*zoomTo);zoomTo=clamp(zoomTo*f,1,5);midTo=[a[0]-(x-W/2)/(base()*zoomTo),a[1]-(y-H/2)/(base()*zoomTo)];if(zoomTo<1.02)midTo=[752,405];hold();used()}
+const lim=(x,y)=>{hang=[clamp(x,-78,78),clamp(y,-34,34)]};
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY]);if(fingers.size===2){const [a,b]=[...fingers.values()];pinch=[Math.hypot(a[0]-b[0],a[1]-b[1]),(a[0]+b[0])/2,(a[1]+b[1])/2];drag=null}else drag={x:e.clientX,y:e.clientY,h:[...hang],far:0}});
+cv.addEventListener("pointermove",e=>{
+  if(fingers.has(e.pointerId))fingers.set(e.pointerId,[e.clientX,e.clientY]);
+  if(fingers.size===2&&pinch){const [a,b]=[...fingers.values()],n=[Math.hypot(a[0]-b[0],a[1]-b[1]),(a[0]+b[0])/2,(a[1]+b[1])/2];midTo[0]-=(n[1]-pinch[1])/(base()*zoomTo);midTo[1]-=(n[2]-pinch[2])/(base()*zoomTo);closer(n[0]/pinch[0],n[1],n[2]);pinch=n;return}
+  look=at(e.clientX,e.clientY);seen=now;
+  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.far=Math.max(drag.far,Math.hypot(dx,dy));if(drag.far>5){used();lim(drag.h[0]+dx*240/Math.min(W,900),drag.h[1]+dy*140/Math.min(H,900))}}
+});
+const up=e=>{fingers.delete(e.pointerId);if(fingers.size<2)pinch=null;if(drag&&drag.far<=5&&e.type==="pointerup"){poke(at(e.clientX,e.clientY));used()}drag=null};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+cv.addEventListener("wheel",e=>{e.preventDefault();closer(Math.exp(-e.deltaY*(e.deltaMode?.04:.0014)),e.clientX,e.clientY)},{passive:false});
+cv.addEventListener("dblclick",()=>{zoomTo=1;midTo=[752,405];hang=[0,0];hold()});
+cv.addEventListener("keydown",e=>{const k={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-9],ArrowDown:[0,9]}[e.key];if(k)lim(hang[0]+k[0],hang[1]+k[1]);else if(e.key==="+"||e.key==="=")closer(1.2,W/2+(EYE[0]-mid[0])*base()*zoom,H/2+(EYE[1]-mid[1])*base()*zoom);else if(e.key==="-")closer(1/1.2,W/2,H/2);else if(e.key===" ")poke([930,215]);else return;e.preventDefault();used()});
+
+// ---------- the light table
+let prog,U={},texP,texD,texW=1280,ready=false;
+function build(){const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,`#version 300 es
+void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`],[gl.FRAGMENT_SHADER,document.getElementById("look").textContent.trim()]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);gl.attachShader(p,h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)&&!gl.isContextLost())console.error(gl.getShaderInfoLog(h))}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return false;gl.useProgram(p);for(const n of ["Photo","Depth","Stone","Res","Mid","Lean","Turn","Gaze","Scale","Lod","Blink","Pupil","Breath","Throat","Seed"])U[n]=gl.getUniformLocation(p,"u"+n);gl.uniform1i(U.Photo,0);gl.uniform1i(U.Depth,1);gl.uniform1i(U.Stone,2);prog=p;return true}
+async function picture(url){const r=await fetch(url);if(!r.ok)throw Error(url);const b=await r.blob();try{return await createImageBitmap(b,{colorSpaceConversion:"none",premultiplyAlpha:"none"})}catch{return await createImageBitmap(b)}}
+function film(bmp,slot=0){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+slot);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,bmp);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.MIRRORED_REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(!slot){if(texP)gl.deleteTexture(texP);texP=t;texW=bmp.width}bmp.close()}
+function distance(bmp){const c=document.createElement("canvas"),w=c.width=bmp.width,h=c.height=bmp.height,x=c.getContext("2d",{willReadFrequently:true});x.drawImage(bmp,0,0);const s=x.getImageData(0,0,w,h).data,f=new Float32Array(w*h*2);for(let i=0;i<w*h;i++){f[i*2]=.2+(s[i*4]*256+s[i*4+1])/65535*1.4;f[i*2+1]=s[i*4+2]/255}texD=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,texD);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG16F,w,h,0,gl.RG,gl.FLOAT,f);for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.MIRRORED_REPEAT],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b)}
+function draw(){
+  const s=base()*zoom*dpr,f=now-flutterAt,fl=calm||f<0||f>2.4?0:Math.sin(f*17)*Math.sin(f/2.4*Math.PI);
+  gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.Res,cv.width,cv.height);gl.uniform2fv(U.Mid,mid);gl.uniform2fv(U.Lean,lean.x);gl.uniform2fv(U.Turn,turn.x);gl.uniform2fv(U.Gaze,gaze.x);
+  gl.uniform1f(U.Scale,s);gl.uniform1f(U.Lod,Math.max(0,Math.log2(texW/PW/s)-.25));gl.uniform1f(U.Blink,lids());gl.uniform1f(U.Pupil,clamp(pupil.x[0],.35,1.8));gl.uniform1f(U.Breath,calm?0:Math.sin(now*1.75));gl.uniform1f(U.Throat,fl);gl.uniform1f(U.Seed,(now*60|0)%61);
+  gl.drawArrays(gl.TRIANGLES,0,3)}
+let last=0;
+function tick(t){requestAnimationFrame(tick);if(!ready||document.hidden){last=t;return}live(Math.min(.05,(t-last)/1000||.016));last=t;draw()}
+addEventListener("resize",size);size();
+async function open(){if(!build())return;const [a,b,c]=await Promise.all([picture("hatchling-1k.jpg"),picture("depth.png"),picture("stone.jpg")]);film(a);film(c,2);distance(b);if(!ready){ready=true;requestAnimationFrame(tick)}cv.classList.add("live");film(await picture("hatchling-4k.jpg"))}
+if(gl){const go=()=>open().catch(e=>console.error(e));cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ready=false;texP=null;cv.classList.remove("live")});cv.addEventListener("webglcontextrestored",()=>{go();requestAnimationFrame(t=>last=t)});go()}
+window.hatchling={set(o){ready=false;if(o.lean)lean.x=o.lean;if(o.turn)turn.x=o.turn;if(o.gaze)gaze.x=o.gaze;if(o.pupil)pupil.x[0]=o.pupil;if(o.zoom){zoom=zoomTo=o.zoom;mid=midTo=o.mid}now=100;blinkLen=1;blinkAt=100-(o.blink||9);draw();gl.finish();return cv.toDataURL("image/jpeg",.92)}};
+}
+</script></body></html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="fonts/fonts.css"><title>Cube 48 · From the Centre</title><!--share--><meta name="description" content="Stand inside the cube and send a ripple through it."><link rel="canonical" href="https://sequesteredyeti.art/everything/from-the-centre/"><meta property="og:type" content="website"><meta property="og:title" content="Cube 48 From the Centre"><meta property="og:description" content="Stand inside the cube and send a ripple through it."><meta property="og:url" content="https://sequesteredyeti.art/everything/from-the-centre/"><meta property="og:image" content="https://sequesteredyeti.art/everything/from-the-centre/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><!--/share-->
+<meta name="claude:search" content="An immersive view from inside a field of light: you stand at one fixed centre point while 48 nested layers of measured colour, calculated from twelve recorded videos, ripple and expand around you in every direction. What is behind you is mirrored over what is in front. Drag to look around, pinch or scroll to move in or out while the view keeps a constant volume, tap to send a ripple through the layers. Like being inside a slow, glowing nebula or a living tunnel.">
+<style>
+/* VOICE: quiet, immersive, exact; the viewer is the instrument
+   IDEA: standing at the centre point of a measured volume, watching it develop around you
+   PICTURE: the whole screen is the filled volume, layered and rippling, no empty black
+   COLOUR and TYPE: colour comes only from the data; Figtree in two weights for one caption
+   LAYOUT: full-bleed field, a small caption bottom left with the three gestures */
+:root{color-scheme:dark;--ink:#eef2f8;--dim:#b4bccb}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#10141b;color:var(--ink);font:15px/1.45 Figtree,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.cap{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));max-width:min(540px,calc(100% - 36px));pointer-events:none;text-shadow:0 1px 4px #000c}
+.cap h1{font-size:clamp(20px,3.2vw,28px);line-height:1.05;margin:0 0 4px;font-weight:800}
+.cap p{margin:0;color:var(--dim);font-size:13px}
+.cap .g{color:var(--ink)}
+@media(max-width:640px),(max-height:420px){.cap .x{display:none}}
+.ctl{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;font-size:13px;color:var(--dim)}
+.ctl label{display:flex;gap:8px;align-items:center;flex-direction:row-reverse}
+.ctl input{width:min(150px,30vw);accent-color:#c9d3e6}
+.ctl button{font:inherit;color:var(--ink);background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;cursor:pointer}
+.ctl button[aria-pressed="false"]{color:var(--dim);background:none}
+.cap{max-width:min(520px,calc(100% - 380px))}
+@media(max-width:900px){.cap{bottom:64px;max-width:min(540px,calc(100% - 36px))}}
+#st{position:fixed;inset:0;display:grid;place-items:center;color:var(--dim);font-size:14px;pointer-events:none}
+</style>
+
+
+</head>
+<body>
+<canvas id="gl" aria-label="An immersive field of rippling, layered light seen from its centre point"></canvas>
+<div id="st">Loading four calculated memories…</div>
+<div class="cap">
+  <h1>Cube 48 · From the Centre</h1>
+  <p><span class="x">You are the fixed point. Around you, 48 × 48 × 48 measured cells from 12 recorded figures ripple at their measured frequencies and expand outward 48:1, slowed 48×. What is behind you is mirrored over what is in front. Moving in or out, the view widens or narrows so the volume you see stays constant. </span><span class="g">Drag to look · pinch or scroll to move in or out · tap to send a ripple · slide from fluid to solid</span></p>
+</div>
+<div class="ctl">
+  <button id="graph" type="button" aria-pressed="true">Graph</button>
+  <label>Fluid<input id="flow" type="range" min="0" max="100" value="100" aria-label="From measured fluid to solid measured space">Solid</label>
+</div>
+<script>
+{
+const cv=document.getElementById("gl"),st=document.getElementById("st");
+const gl=cv.getContext("webgl2",{antialias:false});
+if(!gl){st.textContent="This piece needs WebGL2.";}
+else{
+const N=48,SLOW=48,R3=Math.cbrt(48);
+/* measured per clip in dissect.json (12 clips; perspective k belongs to clip k mod 12):
+   F  fold-crossing frequency, Hz of footage          -> wave frequency
+   K  360 deg x F / turn rate, capped at 24 (the most a 48-cell layer can hold) -> ripples per turn
+   B  direction of the measured drift (atan2 of shift)  -> trajectory angle of the wave
+   C  certainty (share of change the motion explains)   -> edge sharpness and wave strength */
+const F=[0.3,3.5,0.5,1.6,0.3,0.5,1.25,0.4444,0.3,0.0,1.775,0.6633];
+const K=[6.766,24,17.88,24,8.825,14.795,24,24,24,1,22.352,24];
+const B=[-2.1097,2.1649,-0.879,-3.1133,2.7631,-3.0185,1.4442,-2.8853,-1.5606,0.1095,3.0955,-0.0898];
+const C=[0.2483,0.5741,0.2166,0.3467,-0.4647,0.1575,0.0217,0.2432,0.0323,-0.0869,0.3465,-0.0074];
+const AMP=C.map(c=>0.6+1.6*(1-Math.abs(c))),EDGE=C.map(c=>0.5+1.5*Math.abs(c));
+/* expansion: the mean measured ln-scale per second (0.09838), slowed 48x, in layers per second (48 layers = 48:1) */
+const VEXP=48*0.09838/Math.log(48)/SLOW;
+/* mean measured turn, slowed 48x: the slow drift of the view when no one is touching it */
+const DRIFT=8.3833/SLOW*Math.PI/180;
+/* twist between neighbouring layers: measured turn per layer of expansion, 8.3833 deg / (48 x 0.09838 / ln 48 layers per s) = 6.87 deg, in cells of 7.5 deg */
+const TWIST=8.3833/(48*0.09838/Math.log(48))/7.5;
+const MEMS=[{f:"mem0.png",max:1.40625},{f:"mem1.png",max:1.3837890625},{f:"mem2.png",max:1.4189453125},{f:"mem3.png",max:1.4306640625}];
+const R0=0.05;
+
+function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+function prog(vs,fs){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(p,0,"aP");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));p.u={};return p;}
+const U=(p,n)=>p.u[n]??(p.u[n]=gl.getUniformLocation(p,n));
+
+/* shared by the fill and the points, so every measured point sits exactly where the filled volume puts it.
+   Each layer carries three waves: the measured (visible) band, and the higher and lower bands, which were not
+   measured and are carried here at 48^(1/3) times and 1/48^(1/3) times the measured frequency and ripple count. */
+const COMMON=`
+uniform float uPV[12],uPH[12],uPL[12],uK[12],uB[12],uAmp[12],uEdge[12],uTw,uFlow,uGr;uniform vec4 uTap[6];
+uniform sampler3D uM0,uM1,uM2,uM3;uniform vec4 uMax;
+float wave1(float th,float ph,float jc,int c,out float hi,out float lo){
+ float k=uK[c],sp=cos(uB[c])*th+sin(uB[c])*ph;
+ float v=sin(uPV[c]-k*sp+jc*0.5);
+ hi=sin(uPH[c]-min(k*${R3.toFixed(5)},24.)*sp+jc*1.8);
+ lo=sin(uPL[c]-k/${R3.toFixed(5)}*sp+jc*0.14);
+ return uAmp[c]*(v+0.45*hi+0.45*lo);}
+float waveAt(float th,float ph,float jc,float kf,out float hi,out float lo){
+ float b=floor(kf-0.5),f=smoothstep(0.,1.,kf-0.5-b),h0,l0,h1,l1;
+ float w0=wave1(th,ph,jc,int(mod(b,12.)),h0,l0),w1=wave1(th,ph,jc,int(mod(b+1.,12.)),h1,l1);
+ hi=mix(h0,h1,f);lo=mix(l0,l1,f);return mix(w0,w1,f);}
+float edgeAt(float kf){float b=floor(kf-0.5),f=smoothstep(0.,1.,kf-0.5-b);return mix(uEdge[int(mod(b,12.))],uEdge[int(mod(b+1.,12.))],f);}
+float tapAt(vec3 d,out float ring){float s=0.;ring=0.;for(int n=0;n<6;n++){vec4 T=uTap[n];if(T.w<0.)continue;
+ float a=acos(clamp(dot(d,T.xyz),-1.,1.)),fd=exp(-T.w/25.),x=a*10.-T.w*1.4;
+ s+=4.*fd*exp(-a*1.2)*sin(x);ring+=fd*exp(-a*1.1)*pow(max(sin(x),0.),14.);}return s;}
+vec3 mem(int m,vec3 q){return m==0?texture(uM0,q).rgb*uMax.x:m==1?texture(uM1,q).rgb*uMax.y:m==2?texture(uM2,q).rgb*uMax.z:texture(uM3,q).rgb*uMax.w;}
+vec3 memF(int m,ivec3 q){return m==0?texelFetch(uM0,q,0).rgb*uMax.x:m==1?texelFetch(uM1,q,0).rgb*uMax.y:m==2?texelFetch(uM2,q,0).rgb*uMax.z:texelFetch(uM3,q,0).rgb*uMax.w;}
+`;
+
+/* the fill: from the centre, every view ray passes out through 72 layers (48:1 and half again). Direction gives
+   the cell's perspective k (around) and position i (up and down); distance gives its layer j, on a log scale so
+   each step outward is the same ratio. Between measured cells the volume is filled by interpolating them. */
+const PV=prog(`#version 300 es
+in vec2 aP;out vec2 vU;void main(){vU=aP*0.5+0.5;gl_Position=vec4(aP,0.,1.);}`,
+`#version 300 es
+precision highp float;precision highp sampler3D;in vec2 vU;out vec4 o;
+uniform mat3 uCam;uniform vec2 uTan;uniform float uE,uMir;uniform vec3 uAmb,uFwd;
+${COMMON}
+vec4 march(vec3 d){
+ float th=acos(clamp(d.y,-1.,1.)),ph=atan(d.z,d.x);
+ float k=(ph/6.2831853+0.5)*48.,i0=th/3.1415927*48.,ring;
+ float tp=tapAt(d,ring),eg=edgeAt(k);vec3 acc=vec3(0.);float T=1.;
+ for(int s=0;s<72;s++){float u=float(s)+0.5,hi,lo,jc=u-uE;
+  jc+=(waveAt(th,ph,jc,k,hi,lo)+tp)*uFlow;float i=i0+0.6*lo*uFlow;
+  float w=floor(jc/48.),jl=jc-48.*w;int m=int(mod(w,4.));
+  float kk=k-uTw*jc;vec3 q=vec3(i/48.,jl/48.,kk/48.);
+  vec3 col=mem(m,q),nx=mem(m,vec3(q.x,(jl+0.8)/48.,q.z));
+  float lum=dot(col,vec3(.3,.5,.2)),l2=dot(nx,vec3(.3,.5,.2));
+  /* shadow: a layer whose light falls away outward faces you and is lit; one that rises is turned away, in shade */
+  float shade=clamp(0.75+(lum-l2)*6.*eg,0.15,1.7);
+  float seam=smoothstep(0.,3.,jl)*smoothstep(48.,45.,jl);
+  vec3 e=col*shade+vec3(0.6,0.4,1.)*max(hi,0.)*0.35*lum+vec3(1.,0.3,0.15)*max(lo,0.)*0.35*lum;
+  float dn=(0.035+lum*0.22)*mix(0.45,1.,seam);
+  e+=vec3(1.,0.95,0.85)*ring*0.45;acc+=T*e*dn;T*=1.-dn*0.85;if(T<0.02)break;}
+ return vec4(acc,T);}
+/* the mirror: what is behind you, reflected in the plane you face, laid over what is in front, so both sides of the
+   centre are seen at once and their development can be compared directly */
+void main(){vec2 p=vU*2.-1.;vec3 d=normalize(uCam*vec3(p.x*uTan.x,p.y*uTan.y,-1.));
+ vec4 F=march(d),B=march(reflect(d,uFwd));
+ vec3 x=F.rgb*1.5+F.a*uAmb+uMir*(B.rgb*1.5+B.a*uAmb);vec3 c=1.-exp(-x*1.7/(1.+uMir*0.6));o=vec4(mix(vec3(dot(c,vec3(.33))),c,0.35)*0.34+0.075,1.);}`);
+
+/* where a measured cell sits: shared by the points and the lines, so both land exactly where the fill puts the cell.
+   Drawn in light only: brightness is the cell's measured value, colour is kept only faintly. */
+const PLACE=`
+uniform mat4 uVP;uniform float uOff,uWr,uW,uMs;uniform vec3 uFwd;uniform int uMm;
+${COMMON}
+bool place(vec3 cell,out vec4 gp,out vec3 C,out float r){
+ float th=(cell.x+0.5)/48.*3.1415927,ph=((cell.z+0.5)/48.-0.5)*6.2831853;
+ float hi,lo,ring;ph+=uTw*(cell.y+uWr)*6.2831853/48.;vec3 d=vec3(sin(th)*cos(ph),cos(th),sin(th)*sin(ph));
+ float kp=fract((ph/6.2831853+0.5))*48.,dsp=(waveAt(th,ph,cell.y+uWr,kp,hi,lo)+tapAt(d,ring))*uFlow;
+ th-=0.6*lo*uFlow/48.*3.1415927;d=vec3(sin(th)*cos(ph),cos(th),sin(th)*sin(ph));
+ float u=cell.y+uOff-dsp;r=${R0}*pow(48.,u/48.);
+ vec3 col=memF(uMm,ivec3(cell.x,min(cell.y,47.),mod(cell.z,48.)));float lum=dot(col,vec3(.3,.5,.2));
+ col=mix(vec3(lum),col,0.3)+vec3(0.6,0.4,1.)*max(hi,0.)*0.25*lum+vec3(1.,0.3,0.15)*max(lo,0.)*0.25*lum;
+ float seam=smoothstep(0.,2.,cell.y)*smoothstep(48.,46.,cell.y)*smoothstep(0.,4.,u)*smoothstep(72.,60.,u);
+ C=(col*(0.25+lum)*uW+vec3(ring)*0.8)*seam;
+ vec3 P=d*r;if(uMs<1.){P=reflect(P,uFwd);C*=uMs;}
+ gp=uVP*vec4(P,1.);return u>=0.&&u<=72.;}`;
+
+/* the measured points: crisp discs, larger the nearer they are, like a lattice seen from inside its centre */
+const PP=prog(`#version 300 es
+precision highp float;precision highp sampler3D;
+in vec3 aP;out vec3 vC;
+${PLACE}
+void main(){vec3 cell=min(floor((aP+1.)*24.),47.);vec4 gp;vec3 C;float r;
+ if(!place(cell,gp,C,r)){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=0.;vC=vec3(0.);return;}
+ float ps=clamp(0.9/r,1.,14.);vC=C*min(1.,2.2/ps)*2.6;gl_Position=gp;gl_PointSize=ps;}`,
+`#version 300 es
+precision highp float;in vec3 vC;out vec4 o;void main(){float q=length(gl_PointCoord-0.5);o=vec4(vC*smoothstep(0.5,0.36,q),1.);}`);
+
+/* the lines: each layer's ring of 48 perspectives at 12 latitudes, and the rulings from each cell to the same cell one
+   layer out. Because each layer is turned 6.87 degrees against the one inside it, the straight rulings between two
+   rings sweep a curved, waisted surface, and the rings stacked outward on the log scale form a funnel. */
+const PL=prog(`#version 300 es
+precision highp float;precision highp sampler3D;
+in vec3 aP;out vec3 vC;
+${PLACE}
+void main(){vec4 gp;vec3 C;float r;bool ok=place(aP,gp,C,r);vC=!ok?vec3(0.):uGr>0.?vec3(0.2,0.21,0.24):C*0.42;gl_Position=gp;}`,
+`#version 300 es
+precision highp float;in vec3 vC;out vec4 o;void main(){o=vec4(vC,1.);}`);
+
+const LV=new Float32Array(N*N*N*3);{let i=0;const g=k=>-1+2*(k+0.5)/N;for(let a=0;a<N;a++)for(let b=0;b<N;b++)for(let c=0;c<N;c++){LV[i++]=g(c);LV[i++]=g(b);LV[i++]=g(a);}}
+const vaoP=gl.createVertexArray();gl.bindVertexArray(vaoP);{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,LV,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);}
+/* each ring segment in 4 pieces and each ruling in 3, so every line bends with the waves instead of cutting straight */
+const LL=[];for(let x=2;x<N;x+=4)for(let y=0;y<N;y++)for(let z=0;z<N;z++){for(let q=0;q<4;q++)LL.push(x,y,z+q/4,x,y,z+(q+1)/4);if(y<N-1)for(let q=0;q<3;q++)LL.push(x,y+q/3,z,x,y+(q+1)/3,z);}
+/* the graph: the same coordinates with no waves, so the flow can be read against measured space. Seen from the centre
+   every layer projects onto the same sphere of directions, so one layer of it is the whole graph: the 12 latitudes,
+   and a meridian every 4th perspective */
+const LG=[],GY=24;for(let x=2;x<N;x+=4)for(let z=0;z<N;z++)for(let q=0;q<4;q++)LG.push(x,GY,z+q/4,x,GY,z+(q+1)/4);
+for(let z=0;z<N;z+=4)for(let x=0;x<N-1;x++)for(let q=0;q<2;q++)LG.push(x+q/2,GY,z,x+(q+1)/2,GY,z);
+const GN=LG.length/3,vaoG=gl.createVertexArray();gl.bindVertexArray(vaoG);{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(LG),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);}
+const LN=LL.length/3,vaoL=gl.createVertexArray();gl.bindVertexArray(vaoL);{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(LL),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);}
+const vaoQ=gl.createVertexArray();gl.bindVertexArray(vaoQ);{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);}
+gl.bindVertexArray(null);
+
+/* each memory is stored losslessly as a PNG: the 48 layers tiled 8 across, 6 down */
+function unpack(img){const c=document.createElement("canvas");c.width=384;c.height=288;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0);
+  const d=g.getImageData(0,0,384,288).data,u=new Uint8Array(N*N*N*4),mean=[0,0,0];
+  for(let Y=0;Y<288;Y++)for(let X=0;X<384;X++){const z=Math.floor(Y/48)*8+Math.floor(X/48),j=((z*N+Y%48)*N+X%48)*4,i=(Y*384+X)*4;
+    u[j]=d[i];u[j+1]=d[i+1];u[j+2]=d[i+2];u[j+3]=255;mean[0]+=d[i];mean[1]+=d[i+1];mean[2]+=d[i+2];}
+  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_3D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA8,N,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,u);
+  for(const [p,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_R,gl.REPEAT]])gl.texParameteri(gl.TEXTURE_3D,p,v);
+  return {t,mean:mean.map(v=>v/(N*N*N)/255)};}
+const loadImg=f=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error(f));im.src=f;});
+
+/* the view: you stand at the centre; drag turns your gaze, pinch or scroll widens it, a tap sends a ripple */
+/* constant perceptual volume: the volume in view is (solid angle) x r^3. Moving s layers outward multiplies r^3 by
+   48^(3s/48); the solid angle (about tan^2 of the half-angle) must shrink by the same factor, so the volume never changes.
+   Inward is attraction (wide, near), outward is proportion (narrow, far). Left alone it breathes between them at the
+   measured fold rate, slowed 48x. */
+const TY0=Math.tan(37.5*Math.PI/180),SMIN=-8,SMAX=14;
+const fovOf=S=>360/Math.PI*Math.atan(TY0*Math.pow(48,-1.5*S/48));
+let zs=0,S=0,mirror=1,fov=75,flow=1,graph=true;
+const fl=document.getElementById("flow"),gb=document.getElementById("graph");
+fl.addEventListener("input",()=>{flow=fl.value/100;});
+gb.addEventListener("click",()=>{graph=!graph;gb.setAttribute("aria-pressed",graph);});
+let yaw=0,pitch=0.62,taps=[],last=performance.now();
+const ptrs=new Map();let drag=null,pinch=null;
+function basis(){const f=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];
+  let r=[-f[2],0,f[0]];const rl=Math.hypot(...r)||1;r=r.map(v=>v/rl);const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];return {f,r,u};}
+function dirAt(x,y){const rc=cv.getBoundingClientRect(),px=((x-rc.left)/rc.width)*2-1,py=1-((y-rc.top)/rc.height)*2,b=basis(),ty=Math.tan(fov*Math.PI/360),tx=ty*rc.width/rc.height;
+  const v=[0,1,2].map(i=>b.r[i]*px*tx+b.u[i]*py*ty+b.f[i]),l=Math.hypot(...v);return v.map(a=>a/l);}
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1)drag={x:e.clientX,y:e.clientY,yaw,pitch,t:performance.now(),moved:0};
+  if(ptrs.size===2){const p=[...ptrs.values()];pinch={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),zs};drag=null;}});
+cv.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&ptrs.size===2){const p=[...ptrs.values()],d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);zs=Math.max(SMIN,Math.min(SMAX,pinch.zs+48*Math.log(Math.max(d,1)/pinch.d)/Math.log(48)));}
+  else if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y,s=fov/innerHeight*Math.PI/180;drag.moved=Math.max(drag.moved,Math.hypot(dx,dy));
+    yaw=drag.yaw-dx*s;pitch=Math.max(-1.45,Math.min(1.45,drag.pitch+dy*s));}});
+function up(e){if(drag&&drag.moved<6&&performance.now()-drag.t<350){taps.push({d:dirAt(e.clientX,e.clientY),t0:performance.now()/1000});if(taps.length>6)taps.shift();}
+  ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(ptrs.size===0)drag=null;}
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",e=>{ptrs.delete(e.pointerId);drag=null;pinch=null;});
+cv.addEventListener("wheel",e=>{e.preventDefault();zs=Math.max(SMIN,Math.min(SMAX,zs-e.deltaY*0.01));},{passive:false});
+addEventListener("keydown",e=>{const s=0.06;if(e.key==="ArrowLeft")yaw+=s;if(e.key==="ArrowRight")yaw-=s;if(e.key==="ArrowUp")pitch=Math.min(1.45,pitch+s);if(e.key==="ArrowDown")pitch=Math.max(-1.45,pitch-s);if(e.key==="m"||e.key==="M")mirror=mirror?0:1;});
+
+let MEM=[];
+Promise.all(MEMS.map(m=>loadImg(m.f))).then(imgs=>{MEM=imgs.map((im,i)=>({...unpack(im),max:MEMS[i].max}));st.remove();requestAnimationFrame(frame);})
+  .catch(()=>{st.textContent="The calculated memories could not be loaded.";});
+
+const EPOCH=1.79e9,TAU=2*Math.PI,md=(a,b)=>a-b*Math.floor(a/b);
+function setCommon(p,t,now){
+  gl.uniform1fv(U(p,"uPV"),F.map(f=>md(TAU*f/SLOW*t,TAU)));gl.uniform1fv(U(p,"uPH"),F.map(f=>md(TAU*f*R3/SLOW*t,TAU)));gl.uniform1fv(U(p,"uPL"),F.map(f=>md(TAU*f/R3/SLOW*t,TAU)));
+  gl.uniform1fv(U(p,"uK"),K);gl.uniform1fv(U(p,"uB"),B);gl.uniform1fv(U(p,"uAmp"),AMP);gl.uniform1fv(U(p,"uEdge"),EDGE);gl.uniform1f(U(p,"uTw"),TWIST);gl.uniform1f(U(p,"uFlow"),flow);gl.uniform1f(U(p,"uGr"),0);
+  const T=new Float32Array(24).fill(-1);taps.forEach((a,n)=>{T.set([a.d[0],a.d[1],a.d[2],now-a.t0],n*4);});gl.uniform4fv(U(p,"uTap"),T);
+  MEM.forEach((M,q)=>{gl.activeTexture(gl.TEXTURE0+q);gl.bindTexture(gl.TEXTURE_3D,M.t);gl.uniform1i(U(p,"uM"+q),q);});gl.activeTexture(gl.TEXTURE0);
+  gl.uniform4f(U(p,"uMax"),MEM[0].max,MEM[1].max,MEM[2].max,MEM[3].max);}
+function frame(){
+  const dpr=Math.min(devicePixelRatio||1,1.5),W=Math.round(innerWidth*dpr),H=Math.round(innerHeight*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  const pn=performance.now(),dt=Math.min(0.1,(pn-last)/1000);last=pn;if(!drag&&!pinch)yaw+=DRIFT*dt;
+  const now=pn/1000;taps=taps.filter(a=>now-a.t0<90);
+  const t=Date.now()/1000-EPOCH+(window.__dt||0);
+  S=Math.max(SMIN,Math.min(SMAX,zs+4*Math.sin(2*Math.PI*0.9277/SLOW*md(t,SLOW/0.9277*1e3))));fov=fovOf(S);
+  const E=md(VEXP*t-S,192),asp=W/H,b=basis(),ty=Math.tan(fov*Math.PI/360);
+  gl.viewport(0,0,W,H);gl.disable(gl.BLEND);
+  /* the filled volume */
+  gl.useProgram(PV);gl.bindVertexArray(vaoQ);setCommon(PV,t,now);
+  gl.uniformMatrix3fv(U(PV,"uCam"),false,[...b.r,...b.u,...b.f.map(v=>-v)]);gl.uniform2f(U(PV,"uTan"),ty*asp,ty);gl.uniform1f(U(PV,"uE"),E);gl.uniform1f(U(PV,"uMir"),mirror*0.55);gl.uniform3fv(U(PV,"uFwd"),b.f);
+  {const a=[0,0,0];MEM.forEach(M=>M.mean.forEach((v,k)=>a[k]+=v*M.max/4));gl.uniform3fv(U(PV,"uAmb"),a.map(v=>v*0.5+0.035));}
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  /* the measured points, in each wrap of the 48 layers that is in view */
+  const tn=1/ty,nr=0.004,fa=40,P=[tn/asp,0,0,0,0,tn,0,0,0,0,(fa+nr)/(nr-fa),-1,0,0,2*fa*nr/(nr-fa),0],{r,u,f}=b;
+  const V=[r[0],u[0],-f[0],0,r[1],u[1],-f[1],0,r[2],u[2],-f[2],0,0,0,0,1],VP=new Array(16).fill(0);
+  for(let c=0;c<4;c++)for(let q=0;q<4;q++)for(let k=0;k<4;k++)VP[c*4+q]+=P[k*4+q]*V[c*4+k];
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+  /* only the waves are drawn: the measured points are residuals, which come after a wave has passed, so they are left out */
+  for(const [pg,va,mode,cnt] of [[PL,vaoL,gl.LINES,LN]]){
+   gl.useProgram(pg);gl.bindVertexArray(va);setCommon(pg,t,now);gl.uniformMatrix4fv(U(pg,"uVP"),false,VP);gl.uniform1f(U(pg,"uW"),0.9);gl.uniform3fv(U(pg,"uFwd"),b.f);
+   for(const ms of mirror?[1,0.35]:[1]){gl.uniform1f(U(pg,"uMs"),ms);
+    for(let w=Math.floor((-E-4)/48);w<=Math.floor((76-E)/48);w++){gl.uniform1f(U(pg,"uOff"),48*w+E);gl.uniform1f(U(pg,"uWr"),48*w);gl.uniform1i(U(pg,"uMm"),md(w,4));gl.drawArrays(mode,0,cnt);}}}
+  if(graph){gl.useProgram(PL);gl.bindVertexArray(vaoG);gl.uniform1f(U(PL,"uFlow"),0);gl.uniform1f(U(PL,"uGr"),1);gl.uniform1f(U(PL,"uMs"),1);
+   for(let w=Math.floor((-E-4)/48);w<=Math.floor((76-E)/48);w++){gl.uniform1f(U(PL,"uOff"),48*w+E);gl.uniform1f(U(PL,"uWr"),48*w);gl.uniform1i(U(PL,"uMm"),md(w,4));gl.drawArrays(gl.LINES,0,GN);}}
+  gl.disable(gl.BLEND);
+  requestAnimationFrame(frame);}
+}
+}
+</script>
+</body>
+</html>

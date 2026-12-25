@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Generative Art Studio · Interactive Masterpiece</title>
+<meta name="claude:search" content="An interactive generative art studio called GENESIS. Glowing particle flow fields, Clifford strange attractors, flocking swarms and Voronoi crystal cells draw themselves on a dark canvas and react to touch. A slim dock below the art switches style, colour palette, touch effect, speed, trails, density and kaleidoscope symmetry, and every change shows live on the art.">
+<style>
+/* VOICE: a quiet instrument; the art is the only loud thing.
+   IDEA: a synth with its keys below the screen, never on it.
+   PICTURE: the live canvas, always fully visible.
+   COLOUR and TYPE: near-black #07080c, indigo #6366f1 for the active choice, Inter-like system sans.
+   LAYOUT: phone = art on top, one-thumb dock below; wide = art left, panel right. Nothing overlays the art. */
+:root{--bg:#07080c;--panel:#10131c;--line:#232a3b;--ink:#e8ebf4;--mute:#8a93a8;--acc:#6366f1;--acc2:#a5b4fc}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:env(safe-area-inset-top)}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#4f46e5,#9333ea,#ec4899);flex:none}
+h1{font-size:16px;margin:0;letter-spacing:.04em;flex:1}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#161a26;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib:active{background:#222840}
+.stage{position:relative;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.dock{background:var(--panel);border-top:1px solid var(--line);padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
+#panel{height:108px;display:flex;flex-direction:column;justify-content:flex-start}#panel>*{width:100%}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#0b0d14;border-radius:12px;padding:3px;margin-bottom:8px}
+.tabs button{height:36px;border:0;border-radius:9px;background:none;color:var(--mute);font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:#1e2236;color:var(--acc2)}
+#panel>.row+.row{margin-top:4px}.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;min-height:52px;align-items:center}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#161a26;color:var(--ink);font:500 14px/1 inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{border-color:var(--acc);background:#1f2142;color:#fff}
+.sw{display:flex;height:16px;width:56px;border-radius:5px;overflow:hidden}.sw i{flex:1}
+.tune{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;width:100%}
+.tune label{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:13px;color:var(--mute)}
+.tune b{color:var(--acc2);font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;width:100%;height:28px;margin:0;-webkit-appearance:none;appearance:none;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:#262d42}
+input[type=range]::-moz-range-track{height:5px;border-radius:4px;background:#262d42}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8.5px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px rgba(99,102,241,.7)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--acc)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.hint{font-size:12px;color:var(--mute);margin:6px 2px 0}
+@media(min-width:900px){
+  .app{grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr)}
+  header{grid-column:1/-1}
+  .dock{border-top:0;border-left:1px solid var(--line);overflow-y:auto;padding:14px}
+  .row{flex-wrap:wrap}.chip{flex:1 1 140px}
+  .tune{grid-template-columns:1fr}
+  #panel{height:auto;display:block}#panel>.row+.row{margin-top:10px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo" aria-hidden="true"></div>
+    <h1>GENESIS</h1>
+    <button class="ib" id="bShuffle" title="Surprise me" aria-label="Surprise me"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+    <button class="ib" id="bClear" title="Clear" aria-label="Clear the canvas"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
+    <button class="ib" id="bPlay" title="Pause" aria-label="Pause"><svg viewBox="0 0 24 24" id="playIco"><path d="M8 5v14M16 5v14"/></svg></button>
+  </header>
+  <div class="stage" id="stage"><canvas id="art" role="img" aria-label="Live generative art"></canvas></div>
+  <nav class="dock" aria-label="Controls">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="style" aria-selected="true">Style</button>
+      <button role="tab" data-t="color" aria-selected="false">Color</button>
+      <button role="tab" data-t="touch" aria-selected="false">Touch</button>
+      <button role="tab" data-t="tune" aria-selected="false">Tune</button>
+    </div>
+    <div id="panel"></div>
+    <p class="hint" id="hint">Draw on the art with your finger.</p>
+  </nav>
+</div>
+<script>
+{
+const ALGOS=[['flowfield','Flow'],['strange','Attractor'],['boids','Swarm'],['voronoi','Crystal']];
+const PALS=[['cyberpunk','Neon',['#ff007f','#00f0ff','#7000ff','#fefe00','#00ff66']],['cosmos','Cosmos',['#4158D0','#C850C0','#FFCC70','#85FFBD','#7aa2ff']],['sunset','Sunset',['#ff4e50','#f9d423','#e14eca','#6a11cb','#2575fc']],['bio','Ocean glow',['#00f2fe','#4facfe','#00a896','#028090','#f0f3bd']]];
+const FORCES=[['attract','Pull'],['repel','Push'],['vortex','Swirl'],['paint','Paint']];
+const BLENDS=[['lighter','Glow'],['screen','Soft'],['source-over','Solid'],['difference','Invert']];
+
+class Noise{constructor(){this.p=new Uint8Array(512);for(let i=0;i<256;i++)this.p[i]=this.p[i+256]=Math.random()*256|0;this.g=[[1,1],[-1,1],[1,-1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]]}
+  n(x,y){const F=.5*(Math.sqrt(3)-1),G=(3-Math.sqrt(3))/6,s=(x+y)*F,i=Math.floor(x+s),j=Math.floor(y+s),t=(i+j)*G,x0=x-i+t,y0=y-j+t,i1=x0>y0?1:0,j1=1-i1,
+   x1=x0-i1+G,y1=y0-j1+G,x2=x0-1+2*G,y2=y0-1+2*G,ii=i&255,jj=j&255,p=this.p,g=this.g;let n=0;
+   const c=(tx,ty,gi)=>{let q=.5-tx*tx-ty*ty;if(q<0)return 0;q*=q;const v=g[gi%8];return q*q*(v[0]*tx+v[1]*ty)};
+   n=c(x0,y0,p[ii+p[jj]])+c(x1,y1,p[ii+i1+p[jj+j1]])+c(x2,y2,p[ii+1+p[jj+1]]);return 70*n}}
+
+const S={algo:'flowfield',pal:0,force:'attract',blend:'lighter',count:2000,speed:1,fade:.05,sym:1,paused:false};
+const cv=document.getElementById('art'),ctx=cv.getContext('2d'),stage=document.getElementById('stage'),noise=new Noise();
+let W=0,H=0,t=0,parts=[],seeds=[],mouse={x:-1e4,y:-1e4,down:false};
+const pal=()=>PALS[S.pal][2];
+function size(){const d=Math.min(devicePixelRatio||1,2),w=stage.clientWidth,h=stage.clientHeight;if(!w||!h||(w===W&&h===H))return;W=w;H=h;cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0);wipe()}
+function wipe(){ctx.globalCompositeOperation='source-over';ctx.fillStyle='#07080c';ctx.fillRect(0,0,W,H)}
+const mk=()=>({u:Math.random()*4-2,v:Math.random()*4-2,x:Math.random()*W,y:Math.random()*H,vx:Math.random()*2-1,vy:Math.random()*2-1,age:0,max:150+Math.random()*150,c:Math.random()*5|0});
+function seed(){parts=Array.from({length:S.count},mk);seeds=Array.from({length:35},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*1.5,vy:(Math.random()-.5)*1.5,c:i%5}))}
+function line(x1,y1,x2,y2,col,w){ctx.strokeStyle=col;ctx.lineWidth=w;const n=S.sym,cx=W/2,cy=H/2;
+  ctx.beginPath();for(let k=0;k<n;k++){const a=k*2*Math.PI/n,co=Math.cos(a),si=Math.sin(a);
+    ctx.moveTo(cx+(x1-cx)*co-(y1-cy)*si,cy+(x1-cx)*si+(y1-cy)*co);ctx.lineTo(cx+(x2-cx)*co-(y2-cy)*si,cy+(x2-cx)*si+(y2-cy)*co)}ctx.stroke()}
+function push(p,dx,dy,d,f){if(S.force==='attract'){p.vx+=dx/d*f;p.vy+=dy/d*f}else if(S.force==='repel'){p.vx-=dx/d*f;p.vy-=dy/d*f}else if(S.force==='vortex'){p.vx-=dy/d*f;p.vy+=dx/d*f}}
+const R={
+ flowfield(){const P=pal();for(const p of parts){const a=noise.n(p.x*.003,p.y*.003+t*.2)*Math.PI*4;p.vx=Math.cos(a)*1.8*S.speed;p.vy=Math.sin(a)*1.8*S.speed;
+   const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.hypot(dx,dy);if(d<180&&d>0)push(p,dx,dy,d,(1-d/180)*3.5);
+   const ox=p.x,oy=p.y;p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W||p.y<0||p.y>H||++p.age>p.max){Object.assign(p,mk());continue}line(ox,oy,p.x,p.y,P[p.c],1.4)}},
+ strange(){const P=pal(),cx=W/2,cy=H/2,sc=Math.min(W,H)*.23,a=-1.4+Math.sin(t*.3)*.08,b=1.6,c=1,d=.7,mx=mouse.x>-1e3?(mouse.x-cx)*.05:0,my=mouse.y>-1e3?(mouse.y-cy)*.05:0;
+   ctx.globalAlpha=.5;const n=S.sym;for(const p of parts){ctx.fillStyle=P[p.c];for(let k=0;k<3;k++){const xn=Math.sin(a*p.v)+c*Math.cos(a*p.u),yn=Math.sin(b*p.u)+d*Math.cos(b*p.v);p.u=xn;p.v=yn;
+     const X=xn*sc+mx,Y=yn*sc*.9+my;for(let j=0;j<n;j++){const q=j*2*Math.PI/n,co=Math.cos(q),si=Math.sin(q);ctx.fillRect(cx+X*co-Y*si,cy+X*si+Y*co,1.3,1.3)}}}ctx.globalAlpha=1},
+ boids(){const P=pal();for(const p of parts){const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.hypot(dx,dy);if(d<200&&d>0)push(p,dx,dy,d,.4);
+   const sp=Math.hypot(p.vx,p.vy);if(sp>4){p.vx*=4/sp;p.vy*=4/sp}p.x+=p.vx*S.speed;p.y+=p.vy*S.speed;if(p.x<0)p.x+=W;if(p.x>W)p.x-=W;if(p.y<0)p.y+=H;if(p.y>H)p.y-=H;
+   ctx.fillStyle=P[p.c];ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fill()}},
+ voronoi(){const P=pal();for(const s of seeds){const dx=mouse.x-s.x,dy=mouse.y-s.y,d=Math.hypot(dx,dy);if(d<200&&d>0)push(s,dx,dy,d,.05);
+   s.x+=s.vx*S.speed;s.y+=s.vy*S.speed;if(s.x<0||s.x>W)s.vx*=-1;if(s.y<0||s.y>H)s.vy*=-1;const v=Math.hypot(s.vx,s.vy);if(v>2.5){s.vx*=2.5/v;s.vy*=2.5/v}}
+   const st=W<500?18:24;for(let x=0;x<W;x+=st)for(let y=0;y<H;y+=st){let m1=1e12,m2=1e12,cl=seeds[0];for(const s of seeds){const q=(x-s.x)**2+(y-s.y)**2;if(q<m1){m2=m1;m1=q;cl=s}else if(q<m2)m2=q}
+     if(Math.sqrt(m2)-Math.sqrt(m1)<7){ctx.fillStyle=P[cl.c];ctx.fillRect(x,y,st,st)}}}};
+function frame(){requestAnimationFrame(frame);size();if(S.paused)return;t+=.012*S.speed;
+  ctx.globalCompositeOperation='source-over';ctx.fillStyle=`rgba(7,8,12,${S.fade})`;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation=S.blend;R[S.algo]()}
+
+/* touch and mouse on the art */
+function at(e){const r=cv.getBoundingClientRect(),q=e.touches?e.touches[0]:e;if(!q)return;mouse.x=q.clientX-r.left;mouse.y=q.clientY-r.top;
+  if(mouse.down&&S.force==='paint'&&parts.length<12000)for(let i=0;i<6;i++){const p=mk();p.x=mouse.x+(Math.random()-.5)*30;p.y=mouse.y+(Math.random()-.5)*30;parts.push(p)}}
+const up=()=>{mouse.down=false;mouse.x=mouse.y=-1e4};
+cv.addEventListener('pointerdown',e=>{mouse.down=true;cv.setPointerCapture(e.pointerId);at(e)});
+cv.addEventListener('pointermove',e=>{if(mouse.down||e.pointerType==='mouse')at(e)});
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')up()});
+
+/* the dock: one row of choices at a time; every change shows live above */
+const panel=document.getElementById('panel'),hint=document.getElementById('hint');let tab='style';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const chips=(list,key,extra)=>'<div class="row">'+list.map(([v,l],i)=>`<button class="chip" data-k="${key}" data-v="${esc(v)}" aria-pressed="${String(S[key])===String(v)}">${extra?extra(i):''}${esc(l)}</button>`).join('')+'</div>';
+const sl=(id,l,min,max,step,v,fmt)=>`<label>${l}<b id="${id}v">${fmt(v)}</b><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}"></label>`;
+const FMT={speed:v=>(+v).toFixed(1)+'×',fade:v=>v<.02?'Long':v<.08?'Medium':'Short',count:v=>(+v).toLocaleString(),sym:v=>v==1?'Off':v+'×'};
+function render(){
+  if(tab==='style')panel.innerHTML=chips(ALGOS,'algo');
+  if(tab==='color')panel.innerHTML=chips(PALS.map((p,i)=>[i,p[1]]),'pal',i=>`<span class="sw">${PALS[i][2].map(c=>`<i style="background:${c}"></i>`).join('')}</span>`)+chips(BLENDS,'blend');
+  if(tab==='touch')panel.innerHTML=chips(FORCES,'force');
+  if(tab==='tune')panel.innerHTML='<div class="tune">'+sl('sym','Kaleidoscope',1,12,1,S.sym,FMT.sym)+sl('speed','Speed',.2,3,.1,S.speed,FMT.speed)+sl('fade','Trails',.005,.25,.005,S.fade,FMT.fade)+sl('count','Particles',200,6000,200,S.count,FMT.count)+'</div>';
+  hint.textContent=tab==='touch'?'Pick an effect, then touch the art.':tab==='tune'?'Slide and watch the art change.':'Draw on the art with your finger.';
+  for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.t===tab)}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;render()}});
+panel.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k,v=b.dataset.v;
+  S[k]=k==='pal'?+v:v;if(k==='algo')wipe();
+  for(const c of b.parentNode.children)c.setAttribute('aria-pressed',c===b)});
+panel.addEventListener('input',e=>{const i=e.target;if(i.type!=='range')return;const v=+i.value;S[i.id]=v;document.getElementById(i.id+'v').textContent=FMT[i.id](v);if(i.id==='count')seed()});
+
+document.getElementById('bShuffle').onclick=()=>{S.algo=ALGOS[Math.random()*4|0][0];S.pal=Math.random()*4|0;S.sym=[1,1,3,4,5,6,8][Math.random()*7|0];S.speed=+(0.6+Math.random()*1.6).toFixed(1);S.force=FORCES[Math.random()*3|0][0];wipe();render()};
+document.getElementById('bClear').onclick=wipe;
+const ico=document.getElementById('playIco'),bp=document.getElementById('bPlay');
+bp.onclick=()=>{S.paused=!S.paused;ico.innerHTML=S.paused?'<path d="M7 4l13 8-13 8z"/>':'<path d="M8 5v14M16 5v14"/>';bp.setAttribute('aria-label',S.paused?'Play':'Pause');bp.title=S.paused?'Play':'Pause'};
+new ResizeObserver(()=>size()).observe(stage);
+size();seed();render();frame();
+}
+</script>
+</body>
+</html>

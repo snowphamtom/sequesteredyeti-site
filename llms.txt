@@ -9,6 +9,9 @@
 - [The Organism](https://sequesteredyeti.art/organism/): same live read, organism edition
 - [The Djinn](https://sequesteredyeti.art/djinn/): the site's AI, answers from admitted records only
 
+## Made here
+- [Everything we have made](https://sequesteredyeti.art/everything/): every game, living picture, tool and study, each with a link to share and most with a one-file download.
+
 ## Chambers
 - [The Vault](https://sequesteredyeti.art/vault/): The dossier.
 - [Open Data](https://sequesteredyeti.art/data/): The public proof.

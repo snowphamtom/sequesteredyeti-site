@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="fonts/fonts.css"><title>Shatterstone</title><!--share--><meta name="description" content="Drag stones onto the board. Fill a line and it shatters."><link rel="canonical" href="https://sequesteredyeti.art/everything/shatterstone/"><meta property="og:type" content="website"><meta property="og:title" content="Shatterstone"><meta property="og:description" content="Drag stones onto the board. Fill a line and it shatters."><meta property="og:url" content="https://sequesteredyeti.art/everything/shatterstone/"><meta property="og:image" content="https://sequesteredyeti.art/everything/shatterstone/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><!--/share-->
+<meta name="claude:search" content="Shatterstone is a photo-real 3D block puzzle game in the block blast family. Drag three pieces of ice, gold, lava, ruby, malachite and storm glass onto an eight by eight board, fill a row or column, and it shatters into real pieces. Build combos, veins and pure lines, call down a meteor, and turn every shattered block into forty-eight tiny cubes of a living voxel land kept in glass, with a slider that zooms 48 to 1 into it.">
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#120d0a;color:#fff4e2;font:500 16px/1.35 Rubik,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:fixed;inset:0 0 auto;max-width:640px;margin:auto;padding:12px 16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;pointer-events:none;text-shadow:0 2px 10px #000a}
+#hud small{display:block;font-size:13px;color:#ffe3b8;opacity:.9}
+#score{font:400 clamp(34px,10vw,54px)/1 Bungee,Impact,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+#left b,#lvl{font:400 18px/1.2 Bungee,Impact,sans-serif;font-variant-numeric:tabular-nums}
+#streak{text-align:center;min-height:20px;color:#ffc65a;font-weight:700}
+#right{justify-self:end;pointer-events:auto;display:flex;gap:8px}
+button{font:700 17px Rubik,system-ui,sans-serif;color:inherit;border:0;cursor:pointer}
+#boom,#snd{width:52px;height:52px;border-radius:50%;padding:0;position:relative;background:#1c120cc9}
+#snd{width:44px;height:44px;margin-top:4px}
+#boom svg,#snd svg{position:absolute;inset:0;width:100%;height:100%}
+#boom:disabled{cursor:default}#boom:disabled .rock{opacity:.4}
+#boom.on{outline:3px solid #ffd27a;outline-offset:2px}
+button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+#say{position:fixed;left:0;right:0;top:38%;text-align:center;pointer-events:none;font:400 clamp(30px,9.5vw,60px)/1.05 Bungee,Impact,sans-serif;text-shadow:0 3px 0 #0006,0 6px 26px #000}
+#say span{display:block;animation:up 1.25s cubic-bezier(.2,1.3,.4,1) both}
+#say i{display:block;font:700 18px Rubik,sans-serif;color:#ffe3b8}
+@keyframes up{0%{transform:scale(.3);opacity:0}22%{transform:scale(1.08);opacity:1}70%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+#bar{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:auto;padding:8px 18px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-shadow:0 1px 6px #000}
+#ratio{font:400 18px/1 Bungee,Impact,sans-serif;min-width:62px}#part{font-size:15px;color:#ffe3b8;min-width:84px;text-align:right}
+#zoom{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;touch-action:none;cursor:pointer}
+#zoom::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#7d4a1c,#ffcf73);box-shadow:inset 0 1px 3px #000a}
+#zoom::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#7d4a1c,#ffcf73)}
+#zoom::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:7px;background:linear-gradient(135deg,#dff6ff,#5fa9cf 55%,#2d6c92);box-shadow:0 3px 9px #000b,inset 0 1px 2px #fff}
+#zoom::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:7px;background:linear-gradient(135deg,#dff6ff,#5fa9cf 55%,#2d6c92)}
+#zoom:focus-visible{outline:3px solid #ffd27a;border-radius:8px}
+#back{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);min-height:48px;padding:0 22px;border-radius:14px;background:#1c120ce0;display:none}
+.in #back{display:block}.in #tip{display:none}
+#tip{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);width:max-content;max-width:92vw;text-align:center;font-size:15px;color:#ffe9c9;text-shadow:0 1px 6px #000,0 0 14px #000;pointer-events:none;transition:opacity .5s}
+dialog{border:0;border-radius:22px;padding:26px 26px 24px;width:min(340px,88vw);text-align:center;color:#fff4e2;background:linear-gradient(#3a2415,#1d120b);box-shadow:0 24px 70px #000c,inset 0 1px #ffdca055}
+dialog::backdrop{background:#0008}
+dialog h1{font:400 25px/1.1 Bungee,Impact,sans-serif;margin:0 0 8px}
+dialog p{margin:4px 0;color:#ffe3b8}
+#end{font:400 50px/1.1 Bungee,Impact,sans-serif}
+#again{margin-top:16px;width:100%;min-height:54px;border-radius:14px;color:#2a1404;background:linear-gradient(#ffe39a,#e7a233);box-shadow:0 4px 0 #8a5310}
+#again:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5310}
+@media(prefers-reduced-motion:reduce){#say span{animation-duration:1.6s;animation-timing-function:linear}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Game board. Drag a piece from the bottom onto the board."></canvas>
+<div id="hud">
+  <div id="left"><small>Best</small><b id="best">0</b><small id="lvl">Level 1</small></div>
+  <div><div id="score">0</div><div id="streak"></div></div>
+  <div id="right">
+    <button id="snd" aria-label="Sound on or off"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18v8h5l7 6V12l-7 6z" fill="currentColor"/><path id="wave" d="M29 17c3 3 3 7 0 10"/></svg></button>
+    <button id="boom" aria-label="Meteor" disabled><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" fill="none" stroke="#fff3" stroke-width="4"/><circle id="ring" cx="26" cy="26" r="23" fill="none" stroke="#ff9d2e" stroke-width="4" stroke-dasharray="0 200" transform="rotate(-90 26 26)" stroke-linecap="round"/><g class="rock"><path d="M38 12 27 19M40 19l-9 6M32 10l-7 6" stroke="#ffb648" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="30" r="9" fill="#ff7a1f"/><circle cx="19.5" cy="28" r="2.4" fill="#8c2f05"/><circle cx="25" cy="33" r="1.8" fill="#8c2f05"/></g></svg></button>
+  </div>
+</div>
+<div id="say" aria-live="polite"></div>
+<div id="bar"><span id="ratio">3:1</span><input id="zoom" type="range" min="0" max="1000" aria-label="Look into the world, from one block to forty-eight times closer"><span id="part">World 0%</span></div>
+<button id="back">Back to the board</button>
+<div id="tip">Drag a piece onto the board. Fill a whole line to shatter it.</div>
+<dialog id="over"><h1>No room left</h1><p id="note"></p><div id="end">0</div><p id="more"></p><button id="again">Play again</button></dialog>
+<script src="gfx.js"></script>
+<script>if(GFX)document.write('<script src="world.js"><\/script>')</script>
+<script src="game.js"></script>
+</body>
+</html>

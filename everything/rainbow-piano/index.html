@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="fonts/fonts.css"><title>Rainbow Piano</title><!--share--><meta name="description" content="Eight smiling keys and four nursery songs, for small hands."><link rel="canonical" href="https://sequesteredyeti.art/everything/rainbow-piano/"><meta property="og:type" content="website"><meta property="og:title" content="Rainbow Piano"><meta property="og:description" content="Eight smiling keys and four nursery songs, for small hands."><meta property="og:url" content="https://sequesteredyeti.art/everything/rainbow-piano/"><meta property="og:image" content="https://sequesteredyeti.art/everything/rainbow-piano/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><!--/share-->
+<meta name="claude:search" content="A toddler's toy piano. Eight smiling rainbow keys, C to C, sit under a 3D rainbow and a sunny face; each key dips when touched, sings a soft piano note with no hammer noise and sends up stars and bubbles in its colour. Four toy blocks, a duck, a rose, a bell and a lion, make it play a nursery song by itself.">
+
+<style>
+:root{color-scheme:light}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#9fe3cb;color:#24483f;font:600 14px/1.3 Fredoka,ui-rounded,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#fx{pointer-events:none}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline-offset:-4px;opacity:0;transition:opacity .7s}
+canvas.on{opacity:1}canvas.kb:focus-visible{outline:3px solid #b3195e}
+#m{position:fixed;inset:0;display:grid;place-content:center;gap:14px;text-align:center;font-size:16px;pointer-events:none;transition:opacity .5s}
+#m i{display:block;width:200px;height:4px;border-radius:2px;background:#ffffff99;overflow:hidden}#m b{display:block;height:100%;width:0;background:linear-gradient(90deg,#f33,#fa2,#fd3,#3c5,#2bd,#75f,#f4a)}
+#m.off{opacity:0}
+#cr{position:fixed;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));text-align:center;pointer-events:none;color:#4a3b2a;font-size:12px;white-space:nowrap}
+#cr a{color:inherit;pointer-events:auto}
+/* four wooden blocks: along a lacquer ledge on a tall screen, beside the keys on a wide one */
+.blk{appearance:none;border:0;padding:0;margin:0;background:none;color:#4a3322;font:600 15px/1.1 Fredoka,ui-rounded,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;cursor:pointer;touch-action:none;min-width:0}
+.blk img{display:block;width:100%;aspect-ratio:.68;pointer-events:none;-webkit-user-drag:none;transform-origin:50% 88%;transform:translateY(var(--dy,0)) scale(var(--sx,1),var(--sy,1));filter:brightness(var(--br,1)) drop-shadow(0 6px 5px #7a4a2055)}
+.blk span{margin-top:-5%}.blk[aria-pressed=true]{color:#b3195e}.blk:focus-visible{outline:3px solid #b3195e;outline-offset:-3px;border-radius:14px}
+#bl{position:fixed;opacity:0;transition:opacity .7s;pointer-events:none}#bl.on{opacity:1}#bl .blk{pointer-events:auto}
+.ledge #bl{left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 4px;padding:16px max(10px,calc(50% - 290px)) calc(38px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:linear-gradient(90deg,#f4464b,#ff9a2e,#ffd83b,#4ecb5c,#2fc4d6,#5b7bff,#a45cf0,#ff66ad) top/100% 10px no-repeat,#fff1d6;box-shadow:0 -6px 18px #1d6b5540}
+.sides #bl{inset:0}@media(max-width:520px){.blk{font-size:13px}}.sides .blk{font-size:13px}.sides .blk span{background:#fff1d6;border-radius:14px;padding:3px 8px;width:max-content;max-width:min(124px,calc(var(--bw) + 10px))}.sides .blk{position:absolute;width:var(--bw)}.sides .blk:nth-child(odd){left:max(6px,env(safe-area-inset-left))}.sides .blk:nth-child(even){right:max(6px,env(safe-area-inset-right))}.sides .blk:nth-child(-n+2){top:max(4px,calc(50% - var(--bh)))}.sides .blk:nth-child(n+3){top:50%}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" role="application" aria-label="Eight piano keys, C D E F G A B C. Touch them, or use the computer keys A S D F G H J K. Hold space for the sustain pedal."></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="bl" role="group" aria-label="Song blocks">
+<button class="blk" type="button" aria-pressed="false"><img src="b_duck.webp" alt=""><span>Five Little Ducks</span></button>
+<button class="blk" type="button" aria-pressed="false"><img src="b_rose.webp" alt=""><span>Ring Around the Rosie</span></button>
+<button class="blk" type="button" aria-pressed="false"><img src="b_bell.webp" alt=""><span>Jingle Bells</span></button>
+<button class="blk" type="button" aria-pressed="false"><img src="b_lion.webp" alt=""><span>Going on a Lion Hunt</span></button>
+</div>
+<div id="m" role="status"><span id="mt">Waking up the rainbow</span><i><b id="bar"></b></i></div>
+<div id="cr">Piano: <a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand</a> by A. Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, softened</div>
+<script>
+{
+const GEO={"polys": [[[0.23178, 0.86049], [0.29883, 0.86049], [0.32122, 0.21471], [0.26163, 0.21471], [0.2365, 0.88501], [0.30237, 0.88501]], [[0.29883, 0.86049], [0.36589, 0.86049], [0.38081, 0.21471], [0.32122, 0.21471], [0.30237, 0.88501], [0.36825, 0.88501]], [[0.36589, 0.86049], [0.43294, 0.86049], [0.44041, 0.21471], [0.38081, 0.21471], [0.36825, 0.88501], [0.43412, 0.88501]], [[0.43294, 0.86049], [0.5, 0.86049], [0.5, 0.21471], [0.44041, 0.21471], [0.43412, 0.88501], [0.5, 0.88501]], [[0.5, 0.86049], [0.56706, 0.86049], [0.55959, 0.21471], [0.5, 0.21471], [0.5, 0.88501], [0.56588, 0.88501]], [[0.56706, 0.86049], [0.63411, 0.86049], [0.61919, 0.21471], [0.55959, 0.21471], [0.56588, 0.88501], [0.63175, 0.88501]], [[0.63411, 0.86049], [0.70117, 0.86049], [0.67878, 0.21471], [0.61919, 0.21471], [0.63175, 0.88501], [0.69763, 0.88501]], [[0.70117, 0.86049], [0.76822, 0.86049], [0.73837, 0.21471], [0.67878, 0.21471], [0.69763, 0.88501], [0.7635, 0.88501]]], "wins": [[0.13958333333333334, 0.41388888888888886, 0.18518518518518517, 0.7001028806584362], [0.20625, 0.4736111111111111, 0.18518518518518517, 0.7001028806584362], [0.27291666666666664, 0.5326388888888889, 0.18518518518518517, 0.7001028806584362], [0.3402777777777778, 0.5923611111111111, 0.18518518518518517, 0.7001028806584362], [0.4076388888888889, 0.6597222222222222, 0.18518518518518517, 0.7001028806584362], [0.4673611111111111, 0.7263888888888889, 0.18518518518518517, 0.7001028806584362], [0.5263888888888889, 0.79375, 0.18518518518518517, 0.7001028806584362], [0.5861111111111111, 0.8604166666666667, 0.18518518518518517, 0.7001028806584362]], "aspect": 1.35};
+const $=i=>document.getElementById(i),cv=$('c'),gl=cv.getContext('webgl2',{antialias:false,alpha:false});
+const NK=8,IA=GEO.aspect;   // picture height for a width of 1
+/* ===== PICTURE: a ray-traced toy piano, plus every key ray-traced while pressed. What a moving key changes
+   (its own tilt, its shadow, its reflection in the lacquer) is added to the still picture, so chords combine. ===== */
+const VS=`#version 300 es
+in vec2 p;uniform vec4 uV;out vec2 q;void main(){vec2 a=vec2(p.x*.5+.5,.5-p.y*.5);q=uV.xy+a*uV.zw;gl_Position=vec4(p,0.,1.);}`;
+const FS=`#version 300 es
+precision highp float;precision highp sampler2DArray;in vec2 q;out vec4 o;uniform sampler2D B;uniform sampler2DArray K;uniform vec4 W[8];uniform vec2 S[8];uniform float D[8];uniform vec2 bs;
+vec3 l(vec3 c){return c*c*(c*.305306+.682171)+c*.0125228;}
+void main(){vec3 b=l(texture(B,q).rgb),c=b;for(int i=0;i<8;i++){float d=D[i];if(d<.002&&d>-.002)continue;vec4 w=W[i];vec2 f=(q-w.xy)/(w.zw-w.xy);if(f.x<=0.||f.x>=1.||f.y<=0.||f.y>=1.)continue;
+ vec2 e=smoothstep(vec2(0.),vec2(.07,.03),f)*smoothstep(vec2(0.),vec2(.07,.03),1.-f);vec3 z=l(texture(K,vec3(f*S[i],float(i))).rgb);
+ c+=e.x*e.y*(z-b)*d;}
+ for(int i=0;i<8;i++){vec4 w=W[i];float m=.5*(w.x+w.z),r=(w.z-w.x)*.5;c*=1.+D[i]*.16*smoothstep(r*.55,r*.1,abs(q.x-m))*smoothstep(.34,.42,q.y)*smoothstep(.70,.66,q.y);}
+ c=max(c,0.);c=mix(12.92*c,1.055*pow(max(c,1e-5),vec3(1./2.4))-.055,step(.0031308,c));o=vec4(c,1.);}`;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x;};
+const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);const u=n=>gl.getUniformLocation(P,n);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const pl=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
+const uD=u('D'),uV=u('uV'),key=Array.from({length:NK},()=>({d:0,v:0,down:0,vel:.5,hold:new Set()}));
+let view=[0,0,1,1],ready=false,dirty=true;
+function size(){const w=innerWidth,h=innerHeight,r=Math.min(devicePixelRatio||1,3);cv.width=Math.round(w*r);cv.height=Math.round(h*r);
+ /* frame the keys: as large as the screen allows, never past the edge of the picture */
+ const a=h/w,led=a>.85;let vw=a<1.05?Math.min(1,.63/a):.60,vh=vw*a/IA;if(vh>1){vh=1;vw=IA/a;}const cy=led?.50+.10*vh:.515;view=[.5-vw/2,Math.max(0,Math.min(1-vh,cy-vh/2)),vw,vh];
+ const st=document.documentElement;st.classList.toggle('ledge',led);st.classList.toggle('sides',!led);const side=(GEO.polys[0][4][0]-view[0])/vw*w-14,bw=Math.max(60,Math.min(side,((h-24)/2-50)*.68,230));st.style.setProperty('--bw',bw+'px');st.style.setProperty('--bh',bw/.68+44+'px');dirty=true;}
+addEventListener('resize',size);size();
+let lt=0;function loop(ms){requestAnimationFrame(loop);const dt=Math.min(.033,(ms-lt)/1000);lt=ms;let mv=false;
+ for(const k of key){const n=4,h=dt/n,t=k.down?1:0;const f=k.down?9000+26000*k.vel:5200,z=k.down?170+110*k.vel:118;   // a weighted key: driven down by the finger, stopped by felt, returned by the action
+  for(let i=0;i<n;i++){k.v+=((t-k.d)*f-k.v*z)*h;k.d+=k.v*h;if(k.d>1){k.d=1;k.v*=-.12;}if(k.d<-.03){k.d=-.03;k.v*=-.2;}}
+  if(Math.abs(k.v)>.01||Math.abs(t-k.d)>.002)mv=true;else if(k.d!==t){k.d=t;k.v=0;mv=true;}}
+ bounce(dt);magic(dt);
+ if(ready&&(mv||dirty)){dirty=false;gl.viewport(0,0,cv.width,cv.height);gl.uniform4fv(uV,view);gl.uniform1fv(uD,key.map(k=>Math.max(0,k.d)));gl.drawArrays(gl.TRIANGLES,0,3);}}
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;});cv.addEventListener('webglcontextrestored',()=>location.reload());
+
+/* ===== SOUND: a real grand piano, recorded softly, with the hammer and key knocks taken out so only the singing tone is left ===== */
+const NOTE=[['c4'],['d4'],['e4'],['f4'],['g4'],['a4'],['b4'],['c5']],LAY=['soft','full'],MID=[.35,.8];
+const raw=new Map(),buf=new Map();let ac=null,out=null,pedal=false;const voice=new Array(NK).fill(null);
+function wake(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{ac=new C({latencyHint:'interactive'});}catch(e){return;}
+  out=ac.createGain();out.gain.value=.8;const c=ac.createDynamicsCompressor();c.threshold.value=-7;c.knee.value=5;c.ratio.value=6;c.attack.value=.004;c.release.value=.2;out.connect(c);c.connect(ac.destination);
+  const n=Math.floor(ac.sampleRate*2.2),im=ac.createBuffer(2,n,ac.sampleRate);for(let h=0;h<2;h++){const d=im.getChannelData(h);let l=0;for(let i=0;i<n;i++){const t=i/n;l=l*(.35+.6*t)+(Math.random()*2-1)*(.65-.6*t);d[i]=l*Math.pow(1-t,3)*Math.min(1,i/900);}}const rv=ac.createConvolver(),rg=ac.createGain();rv.buffer=im;rg.gain.value=.22;out.connect(rv);rv.connect(rg);rg.connect(c);for(const n of raw.keys())decode(n);}
+ if(ac.state!=='running')ac.resume().catch(()=>{});}
+try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+/* decoded once; the silence before the hammer strikes is measured and skipped, so the sound meets the finger */
+function decode(n){const a=raw.get(n);if(!a||buf.has(n))return;buf.set(n,null);new Promise((y,x)=>{const p=ac.decodeAudioData(a.slice(0),y,x);if(p&&p.catch)p.catch(x);}).then(b=>{const d=b.getChannelData(0);let pk=0;for(let i=0;i<Math.min(d.length,b.sampleRate);i++)pk=Math.max(pk,Math.abs(d[i]));let i=0;while(i<d.length&&Math.abs(d[i])<pk*.035)i++;buf.set(n,{b,at:Math.max(0,i/b.sampleRate-.02)});
+  for(const w of wait.splice(0))if(performance.now()-w.t<700&&key[w.k].down)sound(w.k,w.v);}).catch(()=>buf.delete(n));}
+const wait=[];
+function sound(k,v){if(!ac)return;const [n]=NOTE[k],st=0;let best=-1,bd=9;LAY.forEach((l,i)=>{if(buf.get(n+'-'+l)){const d=Math.abs(MID[i]-v);if(d<bd){bd=d;best=i;}}});
+ if(best<0){wait.push({k,v,t:performance.now()});return;}stop(k,.03);const s=buf.get(n+'-'+LAY[best]),src=ac.createBufferSource(),g=ac.createGain(),p=ac.createStereoPanner?ac.createStereoPanner():null;src.buffer=s.b;src.playbackRate.value=2**(st/12);
+ g.gain.value=Math.max(.6,Math.min(1.1,1+(v-MID[best])*.8));src.connect(g);if(p){p.pan.value=(k-3.5)*.05;g.connect(p);p.connect(out);}else g.connect(out);src.start(ac.currentTime,s.at);voice[k]={src,g};src.onended=()=>{if(voice[k]&&voice[k].src===src)voice[k]=null;};}
+function stop(k,t){const o=voice[k];if(!o)return;voice[k]=null;const n=ac.currentTime;o.g.gain.cancelScheduledValues(n);o.g.gain.setTargetAtTime(0,n,t);try{o.src.stop(n+t*9);}catch(e){}}
+function damp(k){if(pedal||!voice[k])return;stop(k,.28);}   // fades away gently; no thud when a key comes up
+
+/* ===== TOUCH: ten fingers. Where, how broadly and how firmly a key is touched sets how hard the hammer strikes ===== */
+function at(e){return[view[0]+e.clientX/innerWidth*view[2],view[1]+e.clientY/innerHeight*view[3]];}
+function find(x,y){for(let k=0;k<NK;k++){const [a,b,c,d,e,f]=GEO.polys[k];if(y<c[1]-.012||y>e[1]+.03)continue;const t=Math.max(0,Math.min(1,(a[1]-y)/(a[1]-d[1])));if(x>=a[0]+(d[0]-a[0])*t&&x<b[0]+(c[0]-b[0])*t)return[k,t];}return null;}
+function force(e,t){let v=.66-.26*t;const r=Math.max(e.width||0,e.height||0);if(e.pointerType==='touch'&&r>2)v+=Math.max(-.14,Math.min(.2,(r-34)/130));if(e.pointerType!=='mouse'&&e.pressure>0&&e.pressure!==.5&&e.pressure<1)v+=(e.pressure-.4)*.7;return Math.max(.08,Math.min(1,v));}
+function press(k,id,v){const q=key[k];if(q.hold.has(id))return;q.hold.add(id);q.down=1;q.vel=v;if(q.d>.5){q.d=.35;}sound(k,v);pop(k,v);if(navigator.vibrate)try{navigator.vibrate(Math.round(5+9*v));}catch(e){}}
+function lift(k,id){const q=key[k];if(!q.hold.delete(id)||q.hold.size)return;q.down=0;damp(k);}
+const fing=new Map();
+cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.classList.remove('kb');wake();try{cv.setPointerCapture(e.pointerId);}catch(_){}cv.focus({preventScroll:true});const h=find(...at(e));fing.set(e.pointerId,h?h[0]:-1);if(h)press(h[0],e.pointerId,force(e,h[1]));});
+cv.addEventListener('pointermove',e=>{if(!fing.has(e.pointerId))return;const h=find(...at(e)),o=fing.get(e.pointerId),n=h?h[0]:-1;if(n===o)return;fing.set(e.pointerId,n);if(o>=0)lift(o,e.pointerId);if(h)press(n,e.pointerId,force(e,h[1])*.85);});   // sliding across plays a run
+for(const t of ['pointerup','pointercancel'])cv.addEventListener(t,e=>{const o=fing.get(e.pointerId);fing.delete(e.pointerId);if(o>=0)lift(o,e.pointerId);wake();});
+cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});cv.addEventListener('touchend',()=>wake(),{passive:true});
+for(const t of ['contextmenu','gesturestart','dblclick','selectstart'])document.addEventListener(t,e=>e.preventDefault());
+const KB='asdfghjk';addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key===' '){e.preventDefault();pedal=true;return;}const k=KB.indexOf(e.key.toLowerCase());if(k<0||e.repeat)return;cv.classList.add('kb');wake();press(k,'kb',e.shiftKey?.92:.6);});
+const up=()=>{pedal=false;key.forEach((q,k)=>{if(!q.down)damp(k);});};
+addEventListener('keyup',e=>{if(e.key===' ')return up();const k=KB.indexOf(e.key.toLowerCase());if(k>=0)lift(k,'kb');});
+const allUp=()=>{pedal=false;fing.clear();halt();key.forEach((q,k)=>{if(q.hold.size){q.hold.clear();q.down=0;if(ac)damp(k);}});};addEventListener('blur',allUp);document.addEventListener('visibilitychange',()=>{if(document.hidden){allUp();}else if(ac)ac.resume().catch(()=>{});});
+
+/* ===== MAGIC: stars, hearts, bubbles and music notes float up in each key's own colour ===== */
+const fx=$('fx'),fc=fx.getContext('2d'),COLS=['#ff3b45','#ff8a1f','#ffc900','#35c24a','#16bfae','#3a78ff','#9b4df0','#ff5cab'],bits=[];let fr=1;
+function fxs(){fr=Math.min(devicePixelRatio||1,2);fx.width=innerWidth*fr;fx.height=innerHeight*fr;}addEventListener('resize',fxs);fxs();
+const calmM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pop(k,v){if(calmM)return;const p=GEO.polys[k],x=((p[0][0]+p[1][0]+p[2][0]+p[3][0])/4-view[0])/view[2]*innerWidth,y=((p[0][1]*.45+p[3][1]*.55)-view[1])/view[3]*innerHeight,u=Math.min(innerWidth,innerHeight)/390;
+ for(let i=0;i<5&&bits.length<120;i++)bits.push({x:x+(Math.random()-.5)*24*u,y:y+(Math.random()-.5)*30*u,vx:(Math.random()-.5)*60*u,vy:-(90+Math.random()*130)*u,s:(8+Math.random()*11)*u*(.8+v*.5),t:0,l:1.3+Math.random()*.9,k:i%4,c:COLS[k],r:Math.random()*6,w:(Math.random()-.5)*3});}
+function magic(dt){if(!bits.length&&!magic.d)return;fc.setTransform(fr,0,0,fr,0,0);fc.clearRect(0,0,innerWidth,innerHeight);magic.d=bits.length;
+ for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.t+=dt;if(b.t>b.l){bits.splice(i,1);continue;}b.x+=(b.vx+Math.sin(b.t*4+b.r)*26)*dt;b.y+=b.vy*dt;b.vy*=1-.5*dt;b.r+=b.w*dt;const a=b.t/b.l,s=b.s*Math.min(1,b.t*7)*(1-.25*a);
+  fc.save();fc.translate(b.x,b.y);fc.rotate(b.k===1||b.k===3?Math.sin(b.r)*.3:b.r);fc.globalAlpha=Math.min(1,(1-a)*2.2);fc.fillStyle=b.c;fc.strokeStyle='#fff';fc.lineWidth=s*.22;fc.lineJoin='round';fc.beginPath();
+  if(b.k===0)for(let j=0;j<10;j++){const q=j*Math.PI/5-Math.PI/2,R=j%2?s*.48:s;fc.lineTo(Math.cos(q)*R,Math.sin(q)*R);}
+  else if(b.k===1){fc.moveTo(0,s*.8);fc.bezierCurveTo(-s*1.5,-s*.2,-s*.7,-s*1.1,0,-s*.35);fc.bezierCurveTo(s*.7,-s*1.1,s*1.5,-s*.2,0,s*.8);}
+  else if(b.k===2)fc.arc(0,0,s*.75,0,7);
+  else{fc.ellipse(-s*.25,s*.6,s*.42,s*.32,-.3,0,7);fc.moveTo(s*.1,s*.55);fc.lineTo(s*.1,-s*.9);fc.quadraticCurveTo(s*.75,-s*.6,s*.6,0);fc.quadraticCurveTo(s*.6,-s*.35,s*.28,-s*.4);fc.lineTo(s*.28,s*.55);}
+  fc.closePath();fc.stroke();fc.fill();if(b.k===2){fc.fillStyle='#ffffffb0';fc.beginPath();fc.arc(-s*.25,-s*.28,s*.2,0,7);fc.fill();}fc.restore();}}
+
+/* ===== SONGS: the piano plays itself. Every note really presses its key; touch along at any time =====
+   Written as key/beats, + for keys struck together, ' for the high C, _ for a rest, p soft and f loud. */
+const SONGS=[
+ {bpm:132,n:`F/1 F+C/1 F/1 F/1 A+F/1 C'/1 A/1 F/1  G+C/1 G/1 G/1 G/1 F+C/.5 E/.5 F/1 G/2
+  F+C/1 F/1 F/1 F/1 A+F/1 C'f/1 C'f/1 C'f/1  G+C/.5 G/.5 G/1 A/1 G/.5 G/.5 F+A/1 F/1 F+C+A/2
+  Fp/1 Fp/1 Fp/1 Fp/1 Ap/1 C'p/1 Ap/1 Fp/1  Gp/1 Gp/1 Gp/1 Gp/1 Fp/.5 Ep/.5 Fp/1 Gp/2
+  F+C/1 F/1 F/1 F/1 A+F/1 C'f/1 C'f/1 C'f/1  G+C/.5 G/.5 G/1 A/1 G/.5 G/.5 F+A/1 F/1 F+A+C'f/3`},
+ {bpm:168,n:`G+C/2 G/1 E/2 A/1 G+C/3 E/2 _/1  G+C/2 G/1 E/2 A/1 G+C/3 E/3
+  G+E/3 E+C/3 G+E/3 E+C/3  Gf/3 G+Ef/3 C+E+Gf/4 _/2
+  G+C/2 G/1 E/2 A/1 G+C/3 E/2 _/1  G+C/2 G/1 E/2 A/1 G+C/3 E/3
+  Gp/3 Ep/3 Gp/3 Ep/3  G/3 G/3 C'/.4286 B/.4286 A/.4286 G/.4286 F/.4286 E/.4286 D/.4286 C+E+Gf/4`},
+ {bpm:200,n:`E+C/1 E/1 E+C/2 E+C/1 E/1 E+C/2 E+C/1 G/1 C+E/1.5 D/.5 E+C/4
+  F+A/1 F/1 F+A/1.5 F/.5 F+C/1 E+C/1 E/1 E/.5 E/.5 E+C/1 D/1 D/1 E/1 D+G/2 G+Bf/2
+  E+C/1 E/1 E+C/2 E+C/1 E/1 E+C/2 E+C/1 G/1 C+E/1.5 D/.5 E+C/4
+  F+A/1 F/1 F+A/1.5 F/.5 F+C/1 E+C/1 E/1 E/.5 E/.5 G+Bf/1 G/1 F+Bf/1 D/1 C+E+G/2 _/1 C'f/.5 C'f/.5 C+E+G+C'f/3`},
+ {bpm:132,n:`G/.5 G/.5 E/.5 E/.5 A/.5 A/.5 G/1  Gp/.5 Gp/.5 Ep/.5 Ep/.5 Ap/.5 Ap/.5 Gp/1
+  G/.5 G/.5 E/.5 E/.5 A/.5 G/.5 E/1  Gp/.5 Gp/.5 Ep/.5 Ep/.5 Ap/.5 Gp/.5 Ep/1
+  E/.5 G/.5 A/.5 C'f/1.5 _/1  Ep/.5 Gp/.5 Ap/.5 C'p/1.5 _/1
+  C'/.5 A/.5 G/.5 E/.5 D/.5 C+E/1.5  C'p/.5 Ap/.5 Gp/.5 Ep/.5 Dp/.5 C+Ep/1.5
+  G+Bf/.75 E+Gf/1.25 _/2  Cp/.2 Dp/.2 Ep/.2 Fp/.2 Gp/.2 Ap/.2 B/.2 C'/.2 B/.2 Ap/.2 Gp/.2 Fp/.2 Ep/.2 Dp/.2 Cp/.2 _/1
+  Cp/.75 _/.25 Dp/.75 _/.25 Cp/.75 _/.25 Dp/.75 _/.25  C+D+E+Ff/.3 C+D+E+Ff/.3 C+D+E+F+Gf/1.6 _/1.8
+  C'/.25 A/.25 G/.25 E/.25 C'/.25 A/.25 G/.25 E/.25 D/.25 E/.25 G/.25 A/.25 D/.25 E/.25 G/.25 A/.25 G/.25 E/.25 D/.25 C/.25 G+B+Df/1 C+E+G+C'f/3`}];
+const IX={C:0,D:1,E:2,F:3,G:4,A:5,B:6,"C'":7};for(const q of SONGS)q.n=q.n.trim().split(/\s+/).map(t=>{const [a,b]=t.split('/'),v=a.endsWith('p')?.30:a.endsWith('f')?.72:.5;return{k:a==='_'?[]:a.replace(/[pf]$/,'').split('+').map(c=>IX[c]),b:+b,v};});
+const BL=[...document.querySelectorAll('.blk')],hop=BL.map(()=>({y:0,v:0}));let play=null;
+function halt(){if(!play)return;clearTimeout(play.t);for(const k of play.on)lift(k,'song');BL[play.i].setAttribute('aria-pressed','false');play=null;}
+function start(i){const was=play&&play.i===i;halt();hop[i].v=-7;if(was)return;const me=play={i,p:0,at:performance.now()+260,on:[],t:0},t0=performance.now();BL[i].setAttribute('aria-pressed','true');
+ const q=SONGS[i],beat=60000/q.bpm,next=()=>{if(play!==me)return;
+  if(ac&&(ac.state!=='running'||NOTE.some(n=>!buf.get(n[0]+'-soft')))&&performance.now()-t0<2500){me.at=performance.now()+120;me.t=setTimeout(next,60);return;}   // the first tap also wakes the recordings
+  const n=q.n[me.p];if(!n){halt();return;}const d=n.b*beat;for(const k of me.on)lift(k,'song');me.on=n.k;const strong=n.v;n.k.forEach((k,j)=>press(k,'song',Math.min(1,strong*(j&&strong<.8?.62:1)*(.95+Math.random()*.1))));if(n.k.length)hop[i].v=-(3+5*strong);
+  const off=setTimeout(()=>{if(play===me&&me.on===n.k){for(const k of n.k)lift(k,'song');me.on=[];}},Math.max(45,d-Math.min(110,d*.3)));
+  me.p++;me.at+=d;me.t=setTimeout(next,Math.max(0,me.at-performance.now()));};me.t=setTimeout(next,260);}
+BL.forEach((b,i)=>{b.addEventListener('pointerdown',e=>{e.preventDefault();wake();start(i);});b.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();e.stopPropagation();wake();start(i);}});b.addEventListener('click',e=>{if(e.detail===0&&e.isTrusted&&!e.pointerType){}});b.addEventListener('pointerup',()=>wake());});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt();});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bounce(dt){BL.forEach((b,i)=>{const h=hop[i];if(!h.y&&!h.v&&!(play&&play.i===i)){if(h.lit){h.lit=0;b.style.cssText='';}return;}h.lit=1;h.v+=62*dt;h.y+=h.v*dt*9;if(h.y>=0){h.y=0;h.v=h.v>1.6?-h.v*.32:0;}const sq=h.y===0?Math.min(.06,Math.abs(h.v)*.02):0,s=b.style;   // a little wooden hop on every note
+  if(!still){s.setProperty('--dy',(h.y*.9).toFixed(2)+'%');s.setProperty('--sy',(1-sq).toFixed(3));s.setProperty('--sx',(1+sq).toFixed(3));}s.setProperty('--br',play&&play.i===i?'1.22':'1');});}
+
+/* ===== LOADING: the picture and one full set of notes first, then the other strengths ===== */
+let got=0;const need=1+8+8,tick=()=>{got++;$('bar').style.width=Math.min(100,got/need*100)+'%';};
+const img=s=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=()=>n(Error(s));i.src=s;});
+const snd=n=>fetch('s/'+n+'.mp3').then(r=>{if(!r.ok)throw Error(n);return r.arrayBuffer();}).then(a=>{raw.set(n,a);if(ac)decode(n);});
+(async()=>{try{
+ const names=[];for(let k=0;k<NK;k++)names.push('k'+k+'_0.webp');const N=NOTE.map(n=>n[0]);
+ const jobs=[img('base.webp'),...names.map(img)].map(p=>p.then(x=>{tick();return x;})),first=N.map(n=>snd(n+'-soft').then(tick));const [b,...ks]=await Promise.all(jobs);
+ const tx=(t,un)=>{const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0+un);gl.bindTexture(t,x);for(const [a,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(t,a,v);};
+ tx(gl.TEXTURE_2D,0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,b);gl.generateMipmap(gl.TEXTURE_2D);
+ const mw=Math.max(...ks.map(i=>i.width)),mh=Math.max(...ks.map(i=>i.height));tx(gl.TEXTURE_2D_ARRAY,1);gl.texStorage3D(gl.TEXTURE_2D_ARRAY,4,gl.RGBA8,mw,mh,8);ks.forEach((i,n)=>gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,n,i.width,i.height,1,gl.RGBA,gl.UNSIGNED_BYTE,i));gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+ gl.uniform1i(u('B'),0);gl.uniform1i(u('K'),1);
+ const W=[],S=[];for(let k=0;k<NK;k++){const w=GEO.wins[k],i=ks[k],x0=Math.round(w[0]*b.width),y0=Math.round(w[2]*b.height);W.push(x0/b.width,y0/b.height,(x0+i.width)/b.width,(y0+i.height)/b.height);S.push(i.width/mw,i.height/mh);}gl.uniform4fv(u('W'),W);gl.uniform2fv(u('S'),S);
+ await Promise.all(first);ready=true;dirty=true;cv.classList.add('on');$('fx').classList.add('on');$('bl').classList.add('on');$('m').classList.add('off');
+ N.forEach(n=>snd(n+'-full').catch(()=>{}));
+}catch(e){$('mt').textContent='The rainbow could not finish loading. Check the connection, then reload.';}})();
+requestAnimationFrame(loop);
+window.__p={SONGS,start,halt,get play(){return play;},key,press,lift,find,view:()=>view,voice,buf,get ac(){return ac;},get out(){return out;},get ready(){return ready;}};
+}
+</script>
+</body>
+</html>
