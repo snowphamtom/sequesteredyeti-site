@@ -1,14 +1,14 @@
 {
- "at": "2026-12-25T05:16Z",
+ "at": "2026-12-25T06:48Z",
  "opened": 149,
  "heavy": [
   "/altyerr/",
   "/altyerr/chioni/",
-  "/everything/hold-the-angle/",
-  "/everything/perspective-studio/",
+  "/beyblade-tops/",
+  "/everything/underplaster/",
+  "/games/pool/",
   "/horizon/",
-  "/thousand-cube/",
-  "/watch/"
+  "/horizon/chioni/"
  ],
  "mend": [],
  "doors": [
@@ -310,7 +310,7 @@
   {
    "at": "/frosty-facts/",
    "title": "Frosty Facts",
-   "about": ""
+   "about": "48 things everybody knows, checked by a yeti. Play the book, hear six episodes, and compare scores."
   },
   {
    "at": "/games/",
