@@ -24,6 +24,7 @@ canvas{display:block;width:100vw;height:100vh;cursor:grab}
 #help table{border-collapse:collapse;width:100%;margin-bottom:12px}#help td{padding:2px 0;vertical-align:top}#help td:first-child{width:42%;opacity:.8}
 @media (max-width:640px){#hud{left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:none}#hud .lbl{flex-basis:100%;margin-top:2px}#hud button{padding:7px 10px;min-height:34px}}
 @media (pointer:coarse){#hud kbd{display:none}}
+#back[style*="block"]~#hive-home{display:none!important}   /* opened through the door: the way back is the door */
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="eco" style="display:none;position:fixed;right:14px;top:14px;font:10px Georgia,serif;letter-spacing:.1em;opacity:.55;text-align:right;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6)"></div>
