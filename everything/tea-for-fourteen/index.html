@@ -176,4 +176,4 @@ cv.addEventListener("pointerdown",async e=>{const x=e.clientX,y=e.clientY; let b
 cv.addEventListener("pointermove",e=>{if(drag&&e.buttons)hem(e.clientX,e.clientY)}); addEventListener("pointerup",()=>drag=false);
 // a silent rehearsal, used only to check the mix
 window.rehearse=async(from=0,to=END)=>{const o=new OfflineAudioContext(2,Math.ceil((to-from)*22050),22050), p=band(o,o.destination); for(const e of ev)if(e.t>=from&&e.t<to)p(e,e.t-from); return o.startRendering()};
-</script></body></html>
+</script><a id="hive-home" href="/" aria-label="Sequestered Yeti, home" style="position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#07080db3;color:#e8c87e;border:1px solid #c9a45c80;font:20px/1 system-ui,sans-serif;text-decoration:none">←</a></body></html>
