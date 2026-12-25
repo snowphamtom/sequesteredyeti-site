@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Checkout · Sequestered Yeti</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/front-door/theme.css">
+<style>
+body{min-height:100dvh;display:grid;place-items:center;padding:24px}
+main{max-width:34rem;text-align:center}h1{font:300 clamp(2rem,7vw,3.2rem)/1.1 var(--display);margin:14px 0}
+p{color:var(--pearl-dim);margin:0 0 14px}
+#again{margin:14px 0 22px;padding:15px 30px;border:1px solid var(--gold);border-radius:999px;color:#07080d;background:var(--gold-bright);font:500 14px var(--mono);cursor:pointer}
+#again[hidden]{display:none}
+</style>
+</head>
+<body><main>
+<p class="label">Sequestered Yeti</p>
+<h1 id="t">Checkout</h1>
+<p id="say" role="status">Opening your Square checkout…</p>
+<button id="again" hidden>Try again</button>
+<p><a id="back" href="/games/">Back to the shop</a></p>
+</main>
+<script>
+// A Square checkout made by its API takes one payment only, so every buyer gets a new one.
+const goods = {"thimble-hollow": {"name": "Thimble Hollow", "back": "/games/"}, "chameleon-pavilion": {"name": "Chameleon Pavilion", "back": "/games/"}, "sound-garden": {"name": "Sound Garden 48×48", "back": "/games/"}, "pool": {"name": "Pool", "back": "/games/"}, "web-of-48": {"name": "Web of 48", "back": "/games/"}, "glass": {"name": "Glass", "back": "/games/"}, "tops": {"name": "Tops", "back": "/games/"}, "spades": {"name": "Spades Sovereign Table", "back": "/games/"}, "pure-arc": {"name": "Pure Arc Window", "back": "/games/"}, "whole-set": {"name": "The Sequestered Yeti set", "back": "/games/"}, "falls": {"name": "Porcelain falls", "back": "/wall-art/"}, "jade": {"name": "Jade tree in layered paper", "back": "/wall-art/"}}, hook = 'https://hook.us2.make.com/sjihsx6s31i7tx6kehvxnj92wewmpvgv', g = new URLSearchParams(location.search).get('g'), $ = i => document.getElementById(i);
+const open = async () => {
+  $('again').hidden = true; $('say').textContent = 'Opening your Square checkout…';
+  try {
+    const r = await fetch(hook + '?' + new URLSearchParams({ g }), { signal: AbortSignal.timeout(20000) }), u = new URL((await r.json()).u);
+    if (u.protocol !== 'https:' || !['square.link', 'checkout.square.site'].includes(u.hostname)) throw Error('not Square');
+    location.replace(u);
+  } catch { $('say').textContent = 'Square did not open. Nothing has been charged.'; $('again').hidden = false; }
+};
+if (Object.hasOwn(goods, g || '')) { $('t').textContent = goods[g].name; $('back').href = goods[g].back; $('again').onclick = open; open(); }
+else $('say').textContent = 'Choose something in the shop first.';
+</script></body></html>
