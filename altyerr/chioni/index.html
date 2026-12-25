@@ -40,6 +40,7 @@ canvas{display:block;width:100vw;height:100vh;cursor:grab}
 <button type="button" data-act="closer" title="Come closer (+)">Closer<kbd>+</kbd></button>
 <button type="button" data-act="farther" title="Step back (-)">Farther<kbd>&minus;</kbd></button>
 <button type="button" data-act="orbit" aria-pressed="false" title="Turn slowly round her on your own (O)">Turn<kbd>O</kbd></button>
+<button type="button" data-act="tilt" aria-pressed="false" title="Turn your phone to go round her (T)">Phone turns<kbd>T</kbd></button>
 <button type="button" data-act="reset" title="Back to the opening view (R)">Reset<kbd>R</kbd></button></div>
 <div class="row"><span class="lbl">LIGHT</span>
 <button type="button" data-act="nacre" aria-pressed="true" title="Pearl nacre: the play of colour in her scales (N)">Pearl nacre<kbd>N</kbd></button>
@@ -61,6 +62,7 @@ canvas{display:block;width:100vw;height:100vh;cursor:grab}
 <tr><td>1 2 3 4</td><td>front, side, behind, above</td></tr>
 <tr><td>+ &minus;</td><td>closer, farther</td></tr>
 <tr><td>O &middot; R</td><td>turn on your own &middot; reset the view</td></tr>
+<tr><td>Turn your phone</td><td>go round her, as if you walked</td></tr>
 <tr><td>N K L D</td><td>pearl nacre, crystal sky, light shafts, air disc</td></tr>
 <tr><td>Space</td><td>hold her time</td></tr>
 <tr><td>E &middot; F &middot; H</td><td>readout &middot; full screen &middot; hide the controls</td></tr>
@@ -68,6 +70,7 @@ canvas{display:block;width:100vw;height:100vh;cursor:grab}
 </table>
 <button type="button" data-act="help">Close<kbd>Esc</kbd></button>
 </div>
+<div id="gyroHint" hidden style="position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 76px);transform:translateX(-50%);z-index:5;pointer-events:none;white-space:nowrap;background:rgba(8,12,18,.7);color:#eef3f2;border:1px solid rgba(238,243,242,.3);border-radius:18px;padding:10px 16px;font:14px Georgia,serif;letter-spacing:.04em"></div>
 <button id="back" style="position:fixed;left:16px;top:14px;display:none;background:rgba(11,26,31,.45);color:#eef3f2;border:1px solid rgba(238,243,242,.3);border-radius:18px;padding:7px 14px;font:12px Georgia,serif;letter-spacing:.12em;cursor:pointer">&larr; BACK THROUGH THE DOOR</button>
 <script>
 "use strict";
@@ -1458,12 +1461,33 @@ function ecoStep(dt){ECO.evo++;ECO.cre+=.42*dt;
 const VIEWS={front:{az:Math.PI,el:.14,d:.105*SZ},side:{az:Math.PI/2,el:.12,d:.105*SZ},behind:{az:0,el:.18,d:.105*SZ},above:{az:Math.PI,el:1.2,d:.13*SZ}};
 const CAM0={az:cam.az,el:cam.el,d:cam.d};
 let camT=null,keyTurn=0,keyTilt=0,hudN=0;
-function camGo(v){camT={az0:cam.az,el0:cam.el,d0:cam.d,az1:cam.az+wrapA(v.az-cam.az),el1:clamp(v.el,-.05,1.35),d1:clamp(v.d,.03*SZ,3*SZ),t:0};cam.lastIn=now;}
-function camStep(dt){
+function camGo(v){camT={az0:cam.az,el0:cam.el,d0:cam.d,az1:cam.az+wrapA(v.az-cam.az),el1:clamp(v.el,-.05,1.35),d1:clamp(v.d,.03*SZ,3*SZ),t:0};cam.lastIn=now;GY.x=0;}
+/* THE PHONE IS YOUR EYE: turn it and you go round her by the same angle, with her always in view, as if you walked round her holding
+   it (W3C deviceorientation: R = Rz(alpha) Rx(beta) Ry(gamma); the way the back of the phone looks, east-north-up into her world).
+   Only the change is used, so a drag, a view button or the slow turn all still work, and starting it moves nothing. */
+const GY={on:false,live:false,asked:false,seen:false,h:null,p:null,az:0,el:0,x:0},hintEl=document.getElementById("gyroHint");let hintT=0;
+const gyHint=(s,ms)=>{hintEl.textContent=s;hintEl.hidden=!s;clearTimeout(hintT);if(ms)hintT=setTimeout(()=>{hintEl.hidden=true;},ms);};
+const gyLook=(a,b,g)=>{const d=Math.PI/180,ca=Math.cos(a*d),sa=Math.sin(a*d),cb=Math.cos(b*d),sb=Math.sin(b*d),cg=Math.cos(g*d),sg=Math.sin(g*d);
+ return [ca*sg+sa*sb*cg,-cb*cg,ca*sb*cg-sa*sg];};
+function gyRead(e){if(e.alpha==null||e.beta==null||e.gamma==null)return;GY.live=true;if(!GY.on)return;const f=gyLook(e.alpha,e.beta,e.gamma),p=Math.asin(clamp(f[1],-1,1));
+ GY.seen=true;if(GY.p!==null)GY.el-=p-GY.p;GY.p=p;
+ if(Math.abs(f[1])>.985){GY.h=null;return;}   /* flat on a table the phone looks straight down and has no heading: wait until it has one */
+ const h=Math.atan2(f[0],f[2]);if(GY.h!==null)GY.az+=wrapA(h-GY.h);GY.h=h;}
+addEventListener("deviceorientation",gyRead);document.addEventListener("visibilitychange",()=>{GY.h=GY.p=null;});
+function gyOff(){GY.on=false;GY.h=GY.p=null;GY.az=GY.el=GY.x=0;}
+async function gyOn(tapped){if(GY.on||typeof DeviceOrientationEvent==="undefined")return;const D=DeviceOrientationEvent;
+ if(D.requestPermission){let ok="";try{ok=await D.requestPermission();}catch(_){ok="ask";}   /* an iPhone asks once, and only from a tap */
+  if(ok!=="granted"&&!GY.live){if(tapped)gyHint("Motion is off for this site. Drag to go round her.",6000);else gyHint("Tap, then turn your phone");return;}}
+ gyHint("");GY.on=true;GY.seen=false;GY.h=GY.p=null;GY.az=GY.el=GY.x=0;hudSync();
+ setTimeout(()=>{if(GY.on&&!GY.seen&&!document.hidden){gyOff();hudSync();gyHint("No motion reading here. Drag to go round her.",6000);}},3000);}
+function gyStep(){const t=performance.now(),dt=(t-(GY.t||t))/1000;GY.t=t;if(!GY.on)return;const k=1-Math.exp(-dt*18),a=GY.az*k,e=GY.el*k;GY.az-=a;GY.el-=e;
+ if(camT){return;}cam.az=wrapA(cam.az+a);
+ const w=cam.el+GY.x+e;cam.el=clamp(w,-.05,1.35);GY.x=w-cam.el;}   /* tilt past her limits is remembered, so the same hold always gives the same view */
+function camStep(dt){gyStep();
  if(camT){camT.t=Math.min(1,camT.t+dt/1.1);const u=camT.t*camT.t*(3-2*camT.t);
   cam.az=wrapA(camT.az0+(camT.az1-camT.az0)*u);cam.el=camT.el0+(camT.el1-camT.el0)*u;cam.d=camT.d0+(camT.d1-camT.d0)*u;if(camT.t>=1)camT=null;}
  else if(FX.orbit)cam.az=wrapA(cam.az-dt*.18);
- if(keyTurn)cam.az=wrapA(cam.az-keyTurn*dt*1.2);if(keyTilt)cam.el=clamp(cam.el+keyTilt*dt*.8,-.05,1.35);
+ if(keyTurn)cam.az=wrapA(cam.az-keyTurn*dt*1.2);if(keyTilt)GY.x=0,cam.el=clamp(cam.el+keyTilt*dt*.8,-.05,1.35);
  if(++hudN%10===0)hudSync();}
 const hud=document.getElementById("hud"),helpEl=document.getElementById("help"),ecoEl=document.getElementById("eco"),hudTg=document.getElementById("hudToggle");
 const near=(v)=>!camT&&Math.abs(wrapA(cam.az-v.az))<.03&&Math.abs(cam.el-v.el)<.02&&Math.abs(cam.d-v.d)<.01*v.d;
@@ -1471,6 +1495,7 @@ const canFull=!!(document.documentElement.requestFullscreen&&document.fullscreen
 const ACT={
  front:()=>camGo(VIEWS.front),side:()=>camGo(VIEWS.side),behind:()=>camGo(VIEWS.behind),above:()=>camGo(VIEWS.above),
  closer:()=>camGo({az:cam.az,el:cam.el,d:cam.d/1.3}),farther:()=>camGo({az:cam.az,el:cam.el,d:cam.d*1.3}),
+ tilt:()=>{GY.asked=true;if(GY.on)gyOff();else gyOn(true);},
  orbit:()=>{FX.orbit=!FX.orbit;},reset:()=>{FX.orbit=false;camGo(CAM0);},
  nacre:()=>{FX.nacre=!FX.nacre;fxSync();},sky:()=>{FX.sky=!FX.sky;fxSync();},shafts:()=>{FX.shafts=!FX.shafts;fxSync();},disc:()=>{FX.disc=!FX.disc;fxSync();},
  hold:()=>{FX.hold=!FX.hold;},
@@ -1479,16 +1504,18 @@ const ACT={
  hide:()=>{hud.classList.toggle("off");},
  help:()=>{helpEl.hidden=!helpEl.hidden;}};
 const PRESSED={front:()=>near(VIEWS.front),side:()=>near(VIEWS.side),behind:()=>near(VIEWS.behind),above:()=>near(VIEWS.above),
- orbit:()=>FX.orbit,nacre:()=>FX.nacre,sky:()=>FX.sky,shafts:()=>FX.shafts,disc:()=>FX.disc,hold:()=>FX.hold,
+ orbit:()=>FX.orbit,tilt:()=>GY.on,nacre:()=>FX.nacre,sky:()=>FX.sky,shafts:()=>FX.shafts,disc:()=>FX.disc,hold:()=>FX.hold,
  readout:()=>ecoEl.style.display!=="none",full:()=>!!document.fullscreenElement,help:()=>!helpEl.hidden};
 function hudSync(){for(const b of hud.querySelectorAll("button[data-act]")){const f=PRESSED[b.dataset.act];if(f)b.setAttribute("aria-pressed",f()?"true":"false");}
  for(const b of helpEl.querySelectorAll("button[data-act]"))b.removeAttribute("aria-pressed");
  hudTg.setAttribute("aria-expanded",hud.classList.contains("off")?"false":"true");}
 if(!canFull)hud.querySelector('[data-act="full"]').remove();   /* no dead buttons: where the browser cannot go full screen, the button is not shown */
+const PHONE=matchMedia("(pointer:coarse)").matches&&typeof DeviceOrientationEvent!=="undefined";
+if(!PHONE)hud.querySelector('[data-act="tilt"]').remove();
 for(const b of document.querySelectorAll("#hud button[data-act],#help button[data-act]"))b.addEventListener("click",e=>{const a=b.dataset.act;if(ACT[a])ACT[a]();b.blur();hudSync();});
 document.addEventListener("fullscreenchange",hudSync);
-cv.addEventListener("pointerdown",()=>{camT=null;});cv.addEventListener("wheel",()=>{camT=null;},{passive:true});
-const KEYS={"1":"front","2":"side","3":"behind","4":"above","+":"closer","=":"closer","-":"farther","_":"farther",o:"orbit",r:"reset",
+cv.addEventListener("pointerdown",()=>{camT=null;});cv.addEventListener("pointermove",()=>{if(ptrs.size===1)GY.x=0;});cv.addEventListener("wheel",()=>{camT=null;},{passive:true});
+const KEYS={"1":"front","2":"side","3":"behind","4":"above","+":"closer","=":"closer","-":"farther","_":"farther",o:"orbit",r:"reset",t:"tilt",
  n:"nacre",k:"sky",l:"shafts",d:"disc"," ":"hold",e:"readout",f:"full",h:"hide","?":"help","/":"help"};
 addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&t.tagName==="BUTTON"&&(e.key===" "||e.key==="Enter"))return;
  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){keyTurn=e.key==="ArrowLeft"?-1:1;camT=null;e.preventDefault();return;}
@@ -1499,7 +1526,9 @@ addEventListener("keyup",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight")keyTur
 addEventListener("blur",()=>{keyTurn=0;keyTilt=0;});
 if(innerWidth<640)hud.classList.add("off");   /* small screens open on her, the deck one tap away */
 hudSync();
-window.__chioni={FX,ACT,cam,VIEWS,hudSync};
+if(PHONE){gyOn(false);   /* most phones simply start; an iPhone needs one tap, and coming through the door it has already had it */
+ cv.addEventListener("click",()=>{if(!GY.on&&!GY.asked){GY.asked=true;gyOn(true);}});}
+window.__chioni={GY,FX,ACT,cam,VIEWS,hudSync};
 window.__snow={cam,PR,PH,ECO,FX};
 let tp=performance.now();
 function loop(t){try{const dt=Math.min(.05,(t-tp)/1000);tp=t;camStep(dt);update(FX.hold?0:dt);if(!FX.hold)ecoStep(dt);frame();}catch(e){fail(e);return;}requestAnimationFrame(loop);}

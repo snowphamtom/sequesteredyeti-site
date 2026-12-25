@@ -3457,7 +3457,7 @@ function drawHUD(r,u,f,hf,vf){hud.style.display=hudT.style.display=measure?"":"n
  {const zk=view===1?1:zoom;t+="\nscope "+D(SCOPE/zk)+"\u00b0  (arctan 4/3"+(zk>1?" \u00f7 "+(zk<10?zk.toFixed(1):Math.round(zk)):"")+")\nperipheral "+D(SCOPE/zk)+"\u00b0 \u2013"+D(2*SCOPE/zk)+"\u00b0, far beyond";}
  if(t!==hudS){hudS=t;hudT.textContent=t;}}
 addEventListener("deviceorientation",e=>{if(e.alpha!=null)DOR=[e.alpha,e.beta,e.gamma];});
-$("gyro").onclick=async()=>{if(!gyro&&typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){try{if(await DeviceOrientationEvent.requestPermission()!=="granted")return;}catch(_){return;}}
+$("gyro").onclick=async()=>{if(!gyro&&typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){try{if(await DeviceOrientationEvent.requestPermission()!=="granted"&&!DOR)return;}catch(_){if(!DOR)return;}}
  gyro=!gyro;gk=null;$("gyro").setAttribute("aria-pressed",gyro);if(gyro)setView(2);};
 /* dragging only turns your head; nothing turns by itself */
 let drag=null;
@@ -3613,7 +3613,7 @@ function setFly(on){if(on)return;   /* you no longer fly: you look, and Chioni's
  else{DR.fly=false;DR.thr=false;DR.spd=0;DWU[2]=0;}drn.hidden=true;gk=null;}
 $("dX").onclick=()=>{setFly(false);PRE[0]();};
 $("dPed").oninput=e=>{DR.pedal=e.target.value/100;};
-const sensOn=async()=>{if(DR.asked)return;DR.asked=true;if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){try{if(await DeviceOrientationEvent.requestPermission()!=="granted")return;}catch(_){return;}}
+const sensOn=async()=>{if(DR.asked)return;DR.asked=true;if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){try{if(await DeviceOrientationEvent.requestPermission()!=="granted"&&!DOR)return;}catch(_){if(!DOR)return;}}   /* a reading that arrives anyway is permission enough */
  DR.sens=true;$("dSen").textContent="Phone looks";if(!gyro){gyro=true;gk=null;$("gyro").setAttribute("aria-pressed",true);if(view!==2)setView(2);}};
 $("dSen").onclick=()=>{if(DR.sens){DR.sens=false;DR.asked=false;$("dSen").textContent="Motion sensors";if(gyro){gyro=false;$("gyro").setAttribute("aria-pressed",false);}}else sensOn();};
 /* the direction under a point of the screen, through the camera as it was last drawn (roll and all); CAM's first row points screen-left */
@@ -3897,7 +3897,7 @@ requestAnimationFrame(frame);
   const wake=async()=>{try{if(navigator.wakeLock)await navigator.wakeLock.request("screen");}catch(e){}};wake();
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)wake();});
   /* a frame that refuses motion (claude.ai sandboxes every artifact this way) sends no orientation at all: say so once, and fly by touch */
-  setTimeout(()=>{if(window.__hzDOR&&!window.__hzDOR()){h.textContent=(window.top!==window?"This frame blocks the phone's motion sensors · the gyro works at sequesteredyeti.art/horizon":"No motion reading yet · check the browser's motion permission")+" · drag to look round";h.classList.add("on");clearTimeout(ht);ht=setTimeout(()=>h.classList.remove("on"),7000);}},4500);
+  setTimeout(()=>{if(window.__hzDOR&&!window.__hzDOR()){h.textContent=(window.top!==window?"This frame blocks the phone's motion sensors · the gyro works at sequesteredyeti.art/altyerr":"No motion reading yet · check the browser's motion permission")+" · drag to look round";h.classList.add("on");clearTimeout(ht);ht=setTimeout(()=>h.classList.remove("on"),7000);}},4500);
 };})();
 </script>
 </body>
