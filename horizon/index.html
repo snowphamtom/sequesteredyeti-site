@@ -3460,7 +3460,9 @@ function drawHUD(r,u,f,hf,vf){hud.style.display=hudT.style.display=measure?"":"n
  {const zk=view===1?1:zoom;t+="\nscope "+D(SCOPE/zk)+"\u00b0  (arctan 4/3"+(zk>1?" \u00f7 "+(zk<10?zk.toFixed(1):Math.round(zk)):"")+")\nperipheral "+D(SCOPE/zk)+"\u00b0 \u2013"+D(2*SCOPE/zk)+"\u00b0, far beyond";}
  if(t!==hudS){hudS=t;hudT.textContent=t;}}
 addEventListener("deviceorientation",e=>{if(e.alpha!=null)DOR=[e.alpha,e.beta,e.gamma];});
-$("gyro").onclick=async()=>{if(!gyro&&typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){try{if(await DeviceOrientationEvent.requestPermission()!=="granted")return;}catch(_){return;}}
+let MOT=typeof DeviceOrientationEvent==="undefined"||!DeviceOrientationEvent.requestPermission;   /* motion granted; only iPhones and iPads have to ask */
+const askMotion=async()=>{if(!MOT)try{MOT=await DeviceOrientationEvent.requestPermission()==="granted";}catch(_){}return MOT||!!DOR;};
+$("gyro").onclick=async()=>{if(!gyro&&!await askMotion())return;
  gyro=!gyro;gk=null;$("gyro").setAttribute("aria-pressed",gyro);if(gyro)setView(2);
  if(gyro)setTimeout(()=>{if(gyro&&!DOR){gyro=false;gk=null;$("gyro").setAttribute("aria-pressed",false);const h=document.getElementById("hint");if(h){h.textContent="No motion sensor is reporting on this device \u00b7 drag to look round";h.classList.add("on");setTimeout(()=>h.classList.remove("on"),4200);}}},2500);};
 if(!matchMedia("(pointer:coarse)").matches)$("gyro").hidden=true;   /* a desktop has no gyroscope to offer */
@@ -3618,7 +3620,7 @@ function setFly(on){if(on)return;   /* you no longer fly: you look, and Chioni's
  else{DR.fly=false;DR.thr=false;DR.spd=0;DWU[2]=0;}drn.hidden=true;gk=null;}
 $("dX").onclick=()=>{setFly(false);PRE[0]();};
 $("dPed").oninput=e=>{DR.pedal=e.target.value/100;};
-const sensOn=async()=>{if(DR.asked)return;DR.asked=true;if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){try{if(await DeviceOrientationEvent.requestPermission()!=="granted")return;}catch(_){return;}}
+const sensOn=async()=>{if(DR.asked)return;DR.asked=true;if(!await askMotion()){DR.asked=false;return;}
  DR.sens=true;$("dSen").textContent="Phone looks";if(!gyro){gyro=true;gk=null;$("gyro").setAttribute("aria-pressed",true);if(view!==2)setView(2);}};
 $("dSen").onclick=()=>{if(DR.sens){DR.sens=false;DR.asked=false;$("dSen").textContent="Motion sensors";if(gyro){gyro=false;$("gyro").setAttribute("aria-pressed",false);}}else sensOn();};
 /* the direction under a point of the screen, through the camera as it was last drawn (roll and all); CAM's first row points screen-left */
@@ -3629,10 +3631,12 @@ const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const thumbDown=(x,y)=>{const [a,b]=dirUnder(x,y);DR.ty=a;DR.tp=Math.max(-1.4,Math.min(1.4,b));DR.last=[x,y];};
 const thumbMove=(x,y)=>thumbDown(x,y);
 const TOUCH=matchMedia("(pointer:coarse)").matches;
-let tapT=0,tapX=0,tapY=0;cv.addEventListener("pointerdown",e=>{if(!TOUCH)return;if(!gyro)$("gyro").click();const now=e.timeStamp;
+let tapT=0,tapX=0,tapY=0;cv.addEventListener("pointerdown",e=>{if(!TOUCH)return;if(!gyro&&MOT)$("gyro").click();const now=e.timeStamp;
  if(now-tapT<320&&Math.hypot(e.clientX-tapX,e.clientY-tapY)<40){tapT=0;if(DR.fly){setFly(false);DR.on=true;}else setFly(true);return;}tapT=now;tapX=e.clientX;tapY=e.clientY;});
 cv.addEventListener("dblclick",e=>{if(TOUCH)return;if(DR.fly){setFly(false);DR.on=true;}else setFly(true);});
-cv.addEventListener("pointerdown",e=>{if(!DR.fly)return;DR.thr=true;DR.aim=[e.clientX,e.clientY];thumbDown(e.clientX,e.clientY);if(TOUCH&&!DR.sens)sensOn();});
+cv.addEventListener("pointerdown",e=>{if(!DR.fly)return;DR.thr=true;DR.aim=[e.clientX,e.clientY];thumbDown(e.clientX,e.clientY);if(TOUCH&&!DR.sens&&MOT)sensOn();});
+let armM=false;cv.addEventListener("pointerdown",()=>{armM=TOUCH&&!MOT;});   /* a touch that began on the world asks as the finger lifts; the controls it uncovers may take the click itself */
+const liftM=async()=>{if(armM&&!MOT&&await askMotion()&&armM){armM=false;if(DR.fly)sensOn();else if(!gyro)$("gyro").click();}};addEventListener("touchend",liftM);addEventListener("click",liftM);
 const relAim=()=>{if(ptrs.size===0){DR.thr=false;DR.aim=null;DR.last=null;}};addEventListener("pointerup",()=>setTimeout(relAim,0));addEventListener("pointercancel",()=>setTimeout(relAim,0));
 addEventListener("keydown",e=>{if(!DR.fly||e.target.closest("input,textarea"))return;const k=e.key.toLowerCase();if(k==="escape"){setFly(false);PRE[0]();return;}if(k===" "||"wsadrf".includes(k)){DR.keys.add(k);e.preventDefault();}});
 addEventListener("keyup",e=>DR.keys.delete(e.key.toLowerCase()));
@@ -3668,7 +3672,7 @@ function droneStep(dt,STK=0){const G_=airStep(dt,STK);if(!DR.fly)return;const K=
  /* TWO HANDS, TWO JOBS. The phone is your head: turn it and you look round, nothing else. Your thumb is the course: where it
     touches is where you go, and sliding it turns the course. Without a phone to look with (a desktop, or motion refused), the
     view follows the course as you fly. Keys: A/D turn the course, R/F tip it up and down. */
- if(TOUCH&&DOR&&!DR.asked&&!(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission))sensOn();
+ if(TOUCH&&DOR&&!DR.asked&&MOT)sensOn();
  if(DR.ty==null){DR.ty=yaw;DR.tp=0;}
  if(K.has("a"))DR.ty=wrapA(DR.ty-dt*.9);if(K.has("d"))DR.ty=wrapA(DR.ty+dt*.9);if(K.has("r"))DR.tp=Math.min(1.4,DR.tp+dt*.7);if(K.has("f"))DR.tp=Math.max(-1.4,DR.tp-dt*.7);
  if(DR.aim&&DR.thr)thumbDown(DR.aim[0],DR.aim[1]);   /* the course is re-read under the thumb as the view turns */
@@ -3684,7 +3688,7 @@ function droneStep(dt,STK=0){const G_=airStep(dt,STK);if(!DR.fly)return;const K=
  $("dSpd").textContent=DR.spd.toFixed(1);$("dAlt").textContent=(DR.p[1]+2).toFixed(1);$("dHdg").textContent=((((-DR.ty/D2R)%360)+360)%360).toFixed(0);$("dPedT").textContent=Math.round(DR.pedal*100)+"%";$("dPed").value=Math.round(DR.pedal*100);}
 if(CAPQ)window.__stu={open:openStudio,fly:setFly,DR,STU,get BVH(){return BVH;},PRE,air:airStep,step:droneStep,FALLB,get mist(){return MISTK;},DROPS};
 /* you arrive flying, from the balcony */
-window.__hzFly=()=>DR.fly;window.__hzSens=()=>{DR.asked=false;sensOn();};window.__hzDOR=()=>!!DOR;setTimeout(()=>{if(scene===9)PRE[0]();},0);
+window.__hzFly=()=>DR.fly;window.__hzSens=()=>{DR.asked=false;sensOn();};window.__hzDOR=()=>DOR;setTimeout(()=>{if(scene===9)PRE[0]();},0);
 /* CHIONI'S DOOR (hz/door.js), where the hall behind you stood: touch it and it opens onto her realm. Its sizes are the part file's:
    H = 1.6 phi^3, W = H / phi, standing 4 (H - 1.6) / 3 m behind your eye on the 117.98 m floor */
 {const PHd=(1+Math.sqrt(5))/2,DH=1.6*PHd*PHd*PHd,DW=DH/PHd,DFY=117.98,DZd=-62-4*(DH-1.6)/3;let px0=0,py0=0,pt0=0,ifr=null;
@@ -3903,7 +3907,7 @@ requestAnimationFrame(frame);
   const wake=async()=>{try{if(navigator.wakeLock)await navigator.wakeLock.request("screen");}catch(e){}};wake();
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)wake();});
   /* a frame that refuses motion (claude.ai sandboxes every artifact this way) sends no orientation at all: say so once, and fly by touch */
-  setTimeout(()=>{if(window.__hzDOR&&!window.__hzDOR()){h.textContent=(window.top!==window?"This frame blocks the phone's motion sensors · the gyro works at sequesteredyeti.art/horizon":"No motion reading yet · check the browser's motion permission")+" · drag to look round";h.classList.add("on");clearTimeout(ht);ht=setTimeout(()=>h.classList.remove("on"),7000);}},4500);
+  setTimeout(()=>{if(window.__hzDOR&&!window.__hzDOR()){h.textContent=(window.top!==window?"This frame blocks the phone's motion sensors · it works at sequesteredyeti.art/altyerr":"No motion reading yet · close this tab, open it again and tap Allow")+" · drag to look round";h.classList.add("on");clearTimeout(ht);ht=setTimeout(()=>h.classList.remove("on"),7000);}},4500);
 };})();
 </script>
 </body>
