@@ -1,14 +1,9 @@
 {
- "at": "2026-12-25T04:35Z",
+ "at": "2026-12-25T04:41Z",
  "opened": 149,
  "heavy": [
   "/altyerr/",
-  "/altyerr/chioni/",
-  "/everything/underplaster/",
-  "/games/pool/",
-  "/horizon/",
-  "/horizon/chioni/",
-  "/watch/"
+  "/horizon/"
  ],
  "mend": [],
  "doors": [
@@ -254,7 +249,7 @@
   },
   {
    "at": "/everything/hold-the-angle/",
-   "title": "Hold the Angle",
+   "title": "Hold the Angle · free first-person night defence game, play in your browser",
    "about": "Alone in a house at night, keep the ember lit until morning. Mouse and keyboard, touch or controller."
   },
   {
@@ -274,7 +269,7 @@
   },
   {
    "at": "/everything/shatterstone/",
-   "title": "Shatterstone",
+   "title": "Shatterstone · free 3D block puzzle, play in your browser",
    "about": "Drag stones onto the board. Fill a line and it shatters."
   },
   {
