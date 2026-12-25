@@ -3747,7 +3747,7 @@ function frame(){
    if(gk===null)gk=yaw-Math.atan2(-f[0],f[2]);r=rotY(r,gk);u=rotY(u,gk);f=rotY(f,gk);yaw=Math.atan2(-f[0],f[2]);pitch=Math.asin(Math.max(-1,Math.min(1,f[1])));}
   else{const T_=pn/1000,yw=yaw+.0008*(Math.sin(T_*.69+1)+.55*Math.sin(T_*1.83+2)+.3*Math.sin(T_*3.97)+.17*Math.sin(T_*8.8+4))/2,pt=pitch+.0006*(Math.sin(T_*.53+3)+.55*Math.sin(T_*1.41)+.3*Math.sin(T_*3.3+1)+.17*Math.sin(T_*7.7+2))/2;const cy=Math.cos(yw),sy=Math.sin(yw),cp=Math.cos(pt),sp=Math.sin(pt);f=[-sy*cp,sp,cy*cp];r=[-cy,0,-sy];u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];}
   CAM.set([...r,...u,...f]);drawHUD(r,u,f,vf*W/H,vf);WSC.rot=pn/1000*.12;}
- gl.viewport(0,0,W,H);
+ gl.useProgram(P);gl.bindVertexArray(vao);gl.viewport(0,0,W,H);
  gl.uniform2f(U("uRes"),W,H);gl.uniform3fv(U("uEyeS"),eyeAt());gl.uniform3fv(U("uS"),s);gl.uniform3fv(U("uSunT"),trans(EYE,s));gl.uniform3fv(U("uSunTc"),trans(1800,s));
  gl.uniformMatrix3fv(U("uSky"),false,Rt);const zen=atmo([0,1,0],s);gl.uniform3fv(U("uAmb"),zen);gl.uniform1f(U("uT"),pn/1000%3600);gl.uniform1f(U("uDay"),t);gl.uniform1f(U("uBM"),BMv);gl.uniform1f(U("uFog"),FOG);gl.uniform3f(U("uWind"),WX,WZ,WS);gl.uniform2f(U("uCloud"),CLD[0],CLD[1]);
  gl.uniform1f(U("uView"),view);gl.uniformMatrix3fv(U("uCam"),false,CAM);gl.uniform2f(U("uRip"),FEYE[0],FEYE[1]);gl.uniform1f(U("uYaw"),yaw);gl.uniform1f(U("uPitch"),pitch);gl.uniform1f(U("uVF"),vf);gl.uniform1f(U("uHF"),vf*W/H);const FISH=.5*Math.hypot(W,H)/1.5;gl.uniform1f(U("uFish"),FISH);   /* the dome: screen corners reach 86 deg from straight up, so the sky fills the whole screen */
