@@ -6,14 +6,9 @@
 <style>
 html,body{margin:0;height:100%;background:#05070b;overflow:hidden;touch-action:none;font-family:"Cormorant Garamond",Georgia,serif;color:#eef3f2}
 canvas{display:block;width:100vw;height:100vh;cursor:grab}
-#cap{position:fixed;left:0;right:0;bottom:18px;text-align:center;font-size:13px;letter-spacing:.14em;opacity:.85;transition:opacity 3s;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 #err{position:fixed;inset:0;white-space:pre-wrap;font:11px monospace;color:#f99;background:#000c;padding:12px;overflow:auto;display:none}
-.tb{position:fixed;bottom:26px;width:78px;height:78px;border-radius:50%;border:1px solid rgba(238,243,242,.35);background:rgba(238,243,242,.07);display:none;align-items:center;justify-content:center;font-size:11px;letter-spacing:.12em;user-select:none;-webkit-user-select:none;touch-action:none}
-#stick{left:24px}#leap{right:24px}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="cap" style="display:none">CHIONI · 42.24 M · 297 T — DREAMING, EYES OPEN, ON NESTED TIME<br><span style="font-size:11px;opacity:.75">drag to turn round her · wheel or pinch to come closer</span></div>
-<div id="eco" style="display:none;position:fixed;right:14px;top:14px;font:10px Georgia,serif;letter-spacing:.1em;opacity:.55;text-align:right;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6)"></div>
 <div id="err"></div>
 <button id="back" style="position:fixed;left:16px;top:14px;display:none;background:rgba(11,26,31,.45);color:#eef3f2;border:1px solid rgba(238,243,242,.3);border-radius:18px;padding:7px 14px;font:12px Georgia,serif;letter-spacing:.12em;cursor:pointer">&larr; BACK THROUGH THE DOOR</button>
 <script>
@@ -42,7 +37,7 @@ canvas{display:block;width:100vw;height:100vh;cursor:grab}
    LENS: 24 mm sensor, 50 deg vertical view -> 25.7 mm, f/2.8, focused on her. */
 const SZ=192;
 const PHI=(1+Math.sqrt(5))/2,GA=Math.PI*(3-Math.sqrt(5)),SL=.22,ROOM=48*SL*SZ,PR=ROOM/(PHI*PHI)/2,PH=ROOM/Math.pow(PHI,6);
-const CYC=.42,HOP=.142,NT=80,DS=.0032;
+const CYC=.42;
 /* THE DOOR, the same door that stands behind the balcony on Horizon (hz/door.js): H = 1.6 phi^3 = 6.778 m, W = H/phi, frame H/phi^4.
    Here it stands on the lake facing her stone, its sill 48 of her lengths' half (5.28 m) plus its own height over phi^2 out from the centre.
    You come through it: eye 1.6 m up, 4 (H - 1.6) / 3 = 6.904 m in front of it, as you stood on the balcony. */
@@ -94,69 +89,7 @@ function mono(xs,ys){const n=xs.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((y
  return x=>{if(x<=xs[0])return ys[0];if(x>=xs[n-1])return ys[n-1];let i=0;while(x>xs[i+1])i++;const h=xs[i+1]-xs[i],t=(x-xs[i])/h,t2=t*t,t3=t2*t;
   return (2*t3-3*t2+1)*ys[i]+(t3-2*t2+t)*h*m[i]+(-2*t3+3*t2)*ys[i+1]+(t3-t2)*h*m[i+1];};}
 
-/* ================= CHIONI, built at rest: snout at z 0, tail tip at z -0.22, belly on y 0 =================
-   mat: 0 pearl skin, 1 galaxy eye, 2 gill, 3 whisker, 4 claw, 5 pearl barb, 6 gold, 7 web, 8 palm node
-   part: 0 body, 1-4 limbs (fore L, fore R, hind L, hind R), 5-10 gills, 11 whiskers, 13 ridge, 14 gold plume */
-const PX=[-.06,0,.35,1.15,2.0,2.9,4.0,5.5,7.5,10.5,14.5,17.0,19.5,22.0].map(v=>v/100),
- RXs=[0,.30,.70,.90,1.05,.98,.62,.70,.95,.88,.72,.48,.18,.02].map(v=>v/100),
- RYs=[0,.28,.64,.82,.925,.88,.60,.66,.90,.85,.70,.46,.17,.02].map(v=>v/100);
-const HDk=s=>1+0*(1-sstep(.020,.040,s));   /* canon head ellipsoid 3.20 x 2.10 x 1.86 cm is already the profile's own: no widening the trunk's width, as the curled plate shows; neck blends back to 1 */
-const rxF0=mono(PX,RXs),ryF0=mono(PX,RYs),rxF=s=>rxF0(s)*HDk(s),ryF=s=>ryF0(s)*HDk(s),flatF=s=>sstep(.03,.05,s)*(1-sstep(.15,.17,s)),kF=s=>1-.4*flatF(s),cyF=s=>ryF(s)*kF(s)+.0006;
-const bodyPt=(s,th)=>{const rx=rxF(s),ry=ryF(s),k=kF(s),cy=cyF(s),sn=Math.sin(th);return [rx*Math.cos(th),cy+(sn<0?ry*k:ry)*sn,-s];};
-const EYE=[.0093,cyF(.0195)+.0026,-.0195],EYR=.0021;
-const GILLS=[];for(const sd of [-1,1])for(let k=0;k<3;k++){const R=[sd*[.0055,.0062,.0066][k],[.0118,.0098,.0078][k],-[.034,.036,.038][k]];
- GILLS.push({R,D:nrm([sd*[.55,.75,.78][k],[.78,.32,-.10][k],-[.30,.55,.62][k]]),L:[.016,.018,.014][k],sd,idx:(sd>0?3:0)+k});}
-GILLS.sort((a,b)=>a.idx-b.idx);
-const LIMB=[];for(const [li,sd,s,hind] of [[1,-1,.072,0],[2,1,.072,0],[3,-1,.143,1],[4,1,.143,1]]){
- const g=hind?1.12:1,P0=[sd*rxF(s)*.74,cyF(s)-ryF(s)*kF(s)*.15,-s];LIMB.push({li,sd,s,hind,g,P0});}
-function buildSnow(){const K=Kit(3);
- grid(K,128,1040,(u,v)=>bodyPt(-.0006+v*.2206,-Math.PI/2+u*2*Math.PI),(u,v)=>{const s=-.0006+v*.2206;return [0,0,(u-.5)*Math.PI*(rxF(s)+ryF(s))];},
-  (u,v)=>{const s=-.0006+v*.2206;return [0,cyF(s),-s];},true);
- for(const sd of [-1,1])sphere(K,[sd*EYE[0],EYE[1],EYE[2]],[EYR,EYR,EYR],36,22,()=>[1,0,sd]);
- for(const G of GILLS){const st=t=>add(add(G.R,scl(G.D,G.L*t)),[0,.002*t*t,-.003*t*t]);
-  tube(K,st,t=>.0009*(1-.62*t)+.00005,6,14,t=>[2,5+G.idx,t]);
-  const P1=nrm(crs(G.D,[0,1,0])),P2=nrm(crs(G.D,P1));
-  for(let j=0;j<42;j++){const t=.12+.86*j/41,b=st(t),side=j%2?1:-1,pd=j%4<2?P1:P2,dir=nrm(add(scl(pd,side),scl(G.D,.55))),L=.0045*(1-.55*t)+.0012;
-   tube(K,q=>add(b,add(scl(dir,L*q),[0,-.0006*q*q,0])),q=>.00016*(1-.7*q)+.00003,3,3,()=>[2,5+G.idx,t]);}}
- for(const sd of [-1,1])tube(K,t=>[sd*(.0030+.016*Math.sin(1.6*t)),.0046-.006*t-.010*t*t,-.0030+.013*Math.sin(2.2*t)-.042*t*t],t=>.00032*(1-.75*t)+.00006,6,64,t=>[3,11,t]);
- for(let s=.012,n=0;s<.2;s+=.0016,n++){const Hs=s<.032?.006:s<.07?.0084:s<.15?.0084-.0034*(s-.07)/.08:.005-.0015*(s-.15)/.05,
-  jit=.0003*Math.sin(n*GA*7.1),B=[jit,cyF(s)+ryF(s)-.0002,-s],tw=.35+.25*Math.sin(n*1.3);
-  grid(K,1,8,(u,v)=>{const r=[0,Hs*(v-.32*v*v),-Hs*(.55*v+.45*v*v)],dr=nrm([0,Hs*(1-.64*v),-Hs*(.55+.9*v)]),side=nrm(add(scl([1,0,0],tw),scl([0,-dr[2],dr[1]],1-tw))),
-   w=.0012*Math.pow(Math.sin(Math.PI*Math.min(v*1.15,1)),.6)*Math.sqrt(Hs/.0084);return add(add(B,r),scl(side,(u-.5)*2*w));},(u,v)=>[5,13,v],null,false);}
- for(let s=.2,n=0;s<.2195;s+=.0013,n++){const ph=(n%2?1:-1)*(.2+1.7*((n*GA)%1)),th=Math.PI/2-ph,B=bodyPt(s,th),rad=nrm([Math.cos(th),Math.sin(th),0]),
-  dir=nrm([rad[0]*.6,rad[1]*.6,-1]),L=.006+.008*(s-.2)/.02,side=nrm(crs(dir,rad));
-  grid(K,1,8,(u,v)=>{const w=.0014*Math.pow(Math.sin(Math.PI*Math.min(v*1.1,1)),.6);return add(add(B,add(scl(dir,L*v),[0,-.0015*v*v,0])),scl(side,(u-.5)*2*w));},(u,v)=>[6,14,v],null,false);}
- for(const Lb of LIMB){const {sd,g,P0,hind,li}=Lb,f=hind?-1:1;
-  const P1=add(P0,scl([sd*(hind?.0090:.0085),hind?-.0006:-.0010,hind?-.0010:.0015],g)),P2=[P1[0]+sd*.0025*g,.0016,P1[2]+(hind?.0020:.0035)],
-   P3=[P2[0]+sd*(hind?.0012:.0010),.0009,P2[2]+(hind?.0032:.0030)],Lt=len(sub(P3,P0))+.006,ax=p=>[0,li,clamp(len(sub(p,P0))/Lt,0,1)];
-  tube(K,t=>mix(P0,P1,t),t=>(.0023-.0006*t)*(hind?1.08:1),12,8,(t,p)=>ax(p));
-  sphere(K,P1,[.0017,.0017,.0017],12,8,(u,v,p)=>[0,li,...[ax(p)[2]]].slice(0,3).map((x,i)=>i===0?0:x));
-  tube(K,t=>mix(P1,P2,t),t=>.0016-.0005*t,12,8,(t,p)=>ax(p));
-  const hd=sd*(hind?.45:.25),fw=a=>[Math.sin(a),0,Math.cos(a)];
-  grid(K,16,8,(u,v)=>{const t=u*2*Math.PI,ph=v*Math.PI,l=[.0026*Math.sin(ph)*Math.cos(t),.0008*Math.cos(ph),.0032*Math.sin(ph)*Math.sin(t)],c=Math.cos(hd),s=Math.sin(hd);
-   return add(P3,[c*l[0]+s*l[2],l[1],-s*l[0]+c*l[2]]);},(u,v,p)=>[0,li,ax(p)[2]],()=>P3,true);
-  const toes=[];
-  for(let k=0;k<5;k++){const a=hd+sd*[-.9,-.45,0,.42,.85][k],d=fw(a),st=add(P3,scl(d,.0018)),Lk=[.0038,.0048,.0054,.0050,.0040][k]*(hind?1.12:1);
-   const tp=t=>add(add(st,scl(d,Lk*t)),[0,.0004*Math.sin(Math.PI*t)-.0004*t,0]);toes.push(tp);
-   tube(K,tp,t=>(.00055-.0002*t)*(1+.15*Math.cos(t*6*Math.PI)),8,10,(t,p)=>ax(p));
-   const e=tp(1);tube(K,t=>add(e,add(scl(d,.0016*t),[0,-.00045*t*t-.0001*t,0])),t=>.00033*(1-t)+.00002,6,6,(t,p)=>[4,li,ax(p)[2]]);}
-  for(let k=0;k<4;k++)grid(K,8,10,(u,v)=>{const t=v*.6*(1-.35*Math.sin(Math.PI*u));return add(mix(toes[k](t),toes[k+1](t),u),[0,-.0001,0]);},(u,v,p)=>[7,li,ax(p)[2]],null,false);
-  const n0=[[-2,-1],[-1,-1],[0,-1],[1,-1],[2,-1],[-2,0],[-1,0],[0,0],[1,0],[2,0],[-2,1],[-1,1],[0,1],[1,1],[2,1],[-1,-2.2],[0,-2.3],[1,-2.2]];
-  const c=Math.cos(hd),s=Math.sin(hd);
-  for(const [a,b] of n0){const l=[a*.00095,0,b*.00105+.0004],q=add(P3,[c*l[0]+s*l[2],.00078,-s*l[0]+c*l[2]]);sphere(K,q,[.00042,.0003,.00042],8,5,(u,v,p)=>[8,li,ax(p)[2]]);}
- }
- return K;}
-
 /* ================= THE REALM ================= */
-/* the 12-cube's shadow: 12 directions on the upper hemisphere spaced by the golden angle */
-const ZG0=[];for(let k=0;k<12;k++){const y=1-(k+.5)/12,r=Math.sqrt(1-y*y),a=k*GA;ZG0.push([r*Math.cos(a),y,r*Math.sin(a)]);}
-let zmax=0;for(let i=0;i<4000;i++){const y=1-2*(i+.5)/4000,r=Math.sqrt(1-y*y),a=i*GA,e=[r*Math.cos(a),y,r*Math.sin(a)];let h=0;for(const g of ZG0)h+=Math.abs(dot(e,g))/2;zmax=Math.max(zmax,h);}
-const ZS=(ROOM/2)/zmax,ZG=ZG0.map(g=>scl(g,ZS));let zhd=0;for(const g of ZG)zhd+=Math.abs(g[1])/2;
-const ZC=[0,.55*zhd,0],ZPL=[],ZF=[];
-for(let i=0;i<12;i++)for(let j=i+1;j<12;j++){const n=nrm(crs(ZG[i],ZG[j]));let h=0;const s=[0,0,0];for(let k=0;k<12;k++){h+=Math.abs(dot(n,ZG[k]))/2;if(k!==i&&k!==j){const sg=Math.sign(dot(n,ZG[k]));s[0]+=sg*ZG[k][0]/2;s[1]+=sg*ZG[k][1]/2;s[2]+=sg*ZG[k][2]/2;}}
- ZPL.push([n,h]);ZF.push({c:add(ZC,s),a:ZG[i],b:ZG[j],n});ZF.push({c:sub(ZC,s),a:ZG[i],b:ZG[j],n:scl(n,-1)});}
-const inRoom=(p,m)=>ZPL.every(([n,h])=>Math.abs(dot(n,sub(p,ZC)))<=h-m);
-function clampRoom(p,m){let q=p.slice();for(let it=0;it<3;it++)for(const [n,h] of ZPL){const d=dot(n,sub(q,ZC)),l=h-m;if(Math.abs(d)>l)q=sub(q,scl(n,d-Math.sign(d)*l));}return q;}
 const groundY=(x,z)=>Math.hypot(x,z)<PR-.03*SZ?PH:0;
 /* the stone: a disc of blue-grey granite, its rim pulled out of true by the rock's own grain */
 const rimJ=t=>1+.010*(vn(t*5,1.3)-.5)*2+.005*(vn(t*17,7.1)-.5)*2;
@@ -165,10 +98,6 @@ function buildStatic(){const K=Kit(1);
  const L=[0];for(let i=1;i<prof.length;i++)L.push(L[i-1]+Math.hypot(prof[i][0]-prof[i-1][0],prof[i][1]-prof[i-1][1]));
  const pr=v=>{const d=v*L[L.length-1];let i=0;while(i<L.length-2&&d>L[i+1])i++;const t=(d-L[i])/(L[i+1]-L[i]);return [prof[i][0]+(prof[i+1][0]-prof[i][0])*t,prof[i][1]+(prof[i+1][1]-prof[i][1])*t];};
  grid(K,720,60,(u,v)=>{const a=u*2*Math.PI,[r,y]=pr(v),j=y<PH-.001?rimJ(u*8):1+(rimJ(u*8)-1)*sstep(PR*.6,PR-.12*SZ,r);return [Math.cos(a)*r*j,y,Math.sin(a)*r*j];},()=>[10],(u,v)=>[0,pr(v)[1]-.3*SZ,0],true);
- /* the twelve-cube's edges, drawn in frost-gold */
- const seen=new Set();for(const F of ZF){const C=[sub(sub(F.c,scl(F.a,.5)),scl(F.b,.5)),add(sub(F.c,scl(F.b,.5)),scl(F.a,.5)),add(add(F.c,scl(F.a,.5)),scl(F.b,.5)),sub(add(F.c,scl(F.b,.5)),scl(F.a,.5))];
-  for(let e=0;e<4;e++){const A=C[e],B=C[(e+1)%4],key=[A,B].map(p=>p.map(x=>x.toFixed(3)).join(",")).sort().join("|");if(seen.has(key))continue;seen.add(key);
-   if(A[1]<-.5&&B[1]<-.5)continue;}}
  return K;}
 function rbox(K,x0,y0,z0,x1,y1,z1,m,nu,nv){const c=[(x0+x1)/2,(y0+y1)/2,(z0+z1)/2],h=[(x1-x0)/2,(y1-y0)/2,(z1-z0)/2],sp=t=>Math.sign(t)*Math.pow(Math.abs(t),.18);
  grid(K,nu||40,nv||24,(u,v)=>{const a=u*2*Math.PI,f=v*Math.PI;return [c[0]+h[0]*sp(Math.sin(f)*Math.cos(a)),c[1]+h[1]*sp(Math.cos(f)),c[2]+h[2]*sp(Math.sin(f)*Math.sin(a))];},()=>[m],()=>c,true);}
@@ -195,35 +124,14 @@ function buildLeaf(s){const K=Kit(1),z=DZS+DT;   /* the face you see faces +z, t
  grid(K,48,16,(u,v)=>{const a=u*2*Math.PI,ph=v*Math.PI/2,rr=v<.25?r*(1+.18*Math.sin(v*4*Math.PI)):r*Math.cos(ph)*1.02,d=v<.25?.012+.03*v:.02+r*.62*Math.sin(ph);return [kx+Math.cos(a)*rr,ky+Math.sin(a)*rr,z+d];},()=>[17],()=>[kx,ky,z-.2],true);
  grid(K,48,6,(u,v)=>{const a=u*2*Math.PI,rr=r*(1.28+.14*v),d=.012+.016*Math.sin(v*Math.PI);return [kx+Math.cos(a)*rr,ky+Math.sin(a)*rr,z+d];},()=>[17],()=>[kx,ky,z-.2],true);
  return K;}
-function buildPanes(){const K=Kit(1);for(const F of ZF)grid(K,1,1,(u,v)=>add(F.c,add(scl(F.a,u-.5),scl(F.b,v-.5))),()=>[14],null,false);return K;}
 function buildRings(){const K=Kit(1);for(let k=0;k<7;k++){const R=.042/Math.pow(2,k),r=.00022+R*.0035,b=k*2*Math.PI/7,cb=Math.cos(b),sb=Math.sin(b);
  grid(K,64,6,(u,v)=>{const a=u*2*Math.PI,c=[R*Math.cos(a),.94*R*Math.sin(a)],cc=[cb*c[0]-sb*c[1],sb*c[0]+cb*c[1]],o=[cc[0]/R,cc[1]/R],w=v*2*Math.PI;
   return [cc[0]+o[0]*r*Math.cos(w),cc[1]+o[1]*r*Math.cos(w),r*Math.sin(w)];},()=>[k],(u,v)=>{const a=u*2*Math.PI,c=[R*Math.cos(a),.94*R*Math.sin(a)];return [cb*c[0]-sb*c[1],sb*c[0]+cb*c[1],0];},true);}return K;}
 
-/* ================= HER SKIN, from its optics =================
-   Skin is a turbid layer: absorption sa and reduced scattering ss (per mm, R G B). From them, by the dipole of Jensen et al. (2001):
-   albedo a' = ss/(ss+sa); effective transport str = sqrt(3 sa (sa+ss)); diffuse reflectance
-   Rd = a'/2 (1 + exp(-4/3 A sqrt(3(1-a')))) exp(-sqrt(3(1-a'))), A = (1+Fdr)/(1-Fdr), Fdr(eta) = -1.440/eta^2 + 0.710/eta + 0.668 + 0.0636 eta.
-   The diffusion length 1/str sets how far light wanders under her skin before leaving: wrapped round her body by the ratio of that path
-   to the body's own radius at that point. Over it, a coat of mucus (n 1.34, F0 = ((n-1)/(n+1))^2 = 0.021).
-   Her 3,000 scales (head 240, body 1,800, tail 600, limbs 360), 1.10 x 0.90 x 0.08 mm each, are set into that skin at the spacing her own
-   surface area gives them: area of each region / count, so they cover only a few parts in a hundred of her; between them, skin. */
-/* measured: Jensen et al. 2001, pale skin ("Skin2"): sa .013 .070 .145 /mm, ss' 1.09 1.59 1.79 /mm, eta 1.3. Her leucophores (guanine,
-   n 1.83 in cytoplasm 1.33) multiply the scattering; at phi^4 = 6.85 times the dipole gives Rd .80 .67 .59, the pale-pink of a leucistic animal. */
-const SKIN={sa:[.013,.070,.145],ss:[1.09,1.59,1.79].map(x=>x*Math.pow(PHI,4)),eta:1.3,mucusN:1.34};
-{const e=SKIN.eta,Fdr=-1.44/(e*e)+.71/e+.668+.0636*e,A=(1+Fdr)/(1-Fdr);SKIN.Rd=[];SKIN.str=[];SKIN.mfp=[];
- for(let c=0;c<3;c++){const sa=SKIN.sa[c],ss=SKIN.ss[c],al=ss/(ss+sa),q=Math.sqrt(3*(1-al));SKIN.Rd.push(al/2*(1+Math.exp(-4/3*A*q))*Math.exp(-q));
-  SKIN.str.push(Math.sqrt(3*sa*(sa+ss)));SKIN.mfp.push(1/(sa+ss));}
- SKIN.F0m=((SKIN.mucusN-1)/(SKIN.mucusN+1))**2;}
-const perimE=(a,b)=>Math.PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)));
-const regionArea=(s0,s1)=>{let A=0;const n=400;for(let i=0;i<n;i++){const s=s0+(i+.5)*(s1-s0)/n;A+=perimE(rxF(s),cyF(s)>0?(ryF(s)*(1+kF(s))/2):ryF(s))*(s1-s0)/n;}return A;};
-const SCP=[Math.sqrt(regionArea(0,.032)/240),Math.sqrt(regionArea(.032,.15)/1800),Math.sqrt(regionArea(.15,.22)/600)];
-const RTAB=[];for(let i=0;i<32;i++){const s=i/31*.22;RTAB.push(Math.max(.0004,Math.min(rxF(s),ryF(s))));}
-
 /* ================= SHADERS ================= */
 const COMMON=`
 uniform vec3 uLd,uLc,uAmb,uCam;uniform float uMir,uDepth,uTime,uFT;
-uniform highp sampler2DShadow uSMn,uSMf;uniform mat4 uLn,uLf;
+uniform highp sampler2DShadow uSMf;uniform mat4 uLf;
 float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 float hash3(vec3 p){vec3 p3=fract(p*.1031);p3+=dot(p3,p3.zyx+31.32);return fract((p3.x+p3.y)*p3.z);}
 float vn2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
@@ -240,7 +148,7 @@ vec3 fogC(vec3 d){return sky(normalize(vec3(d.x,max(d.y,0.)*.25+.02,d.z)))*.92;}
 vec3 fogged(vec3 c,vec3 P){vec3 d=P-uCam;float L=length(d);float f=1.-exp(-max(L-${(.12*SZ).toFixed(1)},0.)*${(Math.LN2/PR).toFixed(6)});return mix(c,fogC(d/L),clamp(f,0.,1.));}
 float pcf(highp sampler2DShadow m,vec3 c,float b){if(c.x<0.||c.y<0.||c.x>1.||c.y>1.||c.z>1.)return 1.;float t=1./2048.,s=0.;
  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)s+=texture(m,vec3(c.xy+vec2(i,j)*t,c.z-b));return s/9.;}
-float shadowAt(vec3 p,vec3 n){vec4 a=uLn*vec4(p+n*0.0192,1.),b=uLf*vec4(p+n*0.5760,1.);return pcf(uSMn,a.xyz*.5+.5,.00015)*pcf(uSMf,b.xyz*.5+.5,.0006);}
+float shadowAt(vec3 p,vec3 n){vec4 b=uLf*vec4(p+n*0.5760,1.);return pcf(uSMf,b.xyz*.5+.5,.0006);}
 vec3 shade(vec3 N,vec3 V,vec3 alb,float rough,vec3 F0,float wrap,float sh){float nl=dot(N,uLd),dif=max((nl+wrap)/(1.+wrap),0.);
  vec3 H=normalize(uLd+V);float nh=max(dot(N,H),0.),nv=max(dot(N,V),1e-3),a=max(rough*rough,.002),a2=a*a,dd=nh*nh*(a2-1.)+1.,D=a2/(3.14159*dd*dd),k=a*.5,nlc=max(nl,0.);
  float G=nv/(nv*(1.-k)+k)*nlc/(nlc*(1.-k)+k+1e-4);vec3 F=F0+(1.-F0)*pow(1.-max(dot(H,V),0.),5.),Fv=F0+(1.-F0)*pow(1.-nv,5.);
@@ -251,134 +159,6 @@ vec3 tone(vec3 c){c*=1.7;   /* exposed for her: pearl (Rd .80) under the 1.9 key
 `;
 const HEAD=`#version 300 es
 precision highp float;precision highp sampler2DShadow;`;
-/* HER WALKING WAVE, from real walking salamanders and lizards (Ijspeert, Crespi, Ryczko & Cabelguen, Science 315:1416, 2007;
-   trotting-lizard kinematics). On the ground the trunk bends in a STANDING wave whose nodes sit at the girdles: fore limbs s = 0.072,
-   hind s = 0.143 rest units, one half-wave L = 0.071 between them. It keeps step with the diagonal trot of her limbs (S.gait): when a
-   diagonal pair is fully back, the trunk is a C whose girdles turn that shoulder and that hip back with the stride, lengthening it.
-   The tail carries a TRAVELLING wave from the hind node to its tip (wavelength 2L = 0.142, exactly one leap, 14.2 cm), and the head is
-   held still in space (a lizard's gaze stabilisation): the wave fades out over the neck, from the skull's end (s 0.020) to the fore node.
-   AMPLITUDE, from her measured joint limit: 8 deg a joint over the trunk's 18 dorsal joints (5.5 cm, so 0.306 cm a joint).
-   A half-wave A sin(pi x/L) bends the joint at its crest most: A (pi/L)^2 x 0.306 cm. Walking draws on 1/phi^2 of the range,
-   8/phi^2 = 3.06 deg a joint, so A = 3.06 deg x L^2 / (pi^2 x 0.306 cm) = 0.892 cm rest (42.8 cm at her 48x), and each girdle turns
-   A pi/L = 22.6 deg, the size of girdle rotation filmed in walking salamanders and trotting lizards (about 20-30 deg).
-   The tail wave leaves the hind node with the trunk's own slope (so the spine stays smooth through it) and is held to the same
-   3.06 deg a joint over its 42 caudal joints (12.5 cm, 0.298 cm a joint): at most 3.06 deg / ((pi/L)^2 x 0.298 cm) = 0.915 cm.
-   The wave lives only while she walks: x S.move x (1 - S.air), gone in flight. Each ring of her turns with its own slope, so limbs
-   and gills turn with their girdle and the body stays one continuous surface. */
-const WSF=.072,WSH=.143,WL=WSH-WSF,WK=Math.PI/WL,WJ=8*Math.PI/180/(PHI*PHI),WAW=WJ*WL*WL/(Math.PI*Math.PI*(.055/18)),WAT=WJ/(WK*WK*(.125/42));
-function waveD(s,g,a){const c=-Math.sin(g);let d;if(s<WSF)d=WAW*Math.sin(WK*(s-WSF))*c*sstep(.020,WSF,s);else if(s<WSH)d=WAW*Math.sin(WK*(s-WSF))*c;
- else d=WAT*Math.tanh(WK*(s-WSH)*WAW/WAT)*Math.sin(g-WK*(s-WSH));return d*a;}
-const wvAmp=()=>S.move*(1-S.air);
-const WAVE_GLSL=`float wD(float s){float c=-sin(uGait),d;if(s<${WSF})d=${WAW.toFixed(7)}*sin(${WK.toFixed(5)}*(s-${WSF}))*c*smoothstep(.020,${WSF},s);
- else if(s<${WSH})d=${WAW.toFixed(7)}*sin(${WK.toFixed(5)}*(s-${WSF}))*c;
- else d=${WAT.toFixed(7)}*tanh(${WK.toFixed(5)}*(s-${WSH})*${(WAW/WAT).toFixed(6)})*sin(uGait-${WK.toFixed(5)}*(s-${WSH}));return d*uWv;}`;
-/* Chioni's pose: every point of her rides the path her head has drawn through the air (a serpent follows her own head).
-   The path is 80 points 3.2 mm apart, from snout to tail; a Catmull-Rom spline through them gives each ring its place and heading. */
-const SNOW_VS=`${HEAD}
-layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec3 aI;
-uniform mat4 uVP;uniform float uMir;uniform vec3 uTr[${NT}];uniform float uBT,uGait,uMove,uAir,uCoil,uExc,uWv,uAura;
-out vec3 vW,vN,vR,vRN,vI;
-const vec4 LP[4]=vec4[4](${LIMB.map(L=>`vec4(${L.P0.map(x=>x.toFixed(6)).join(",")},${L.s.toFixed(4)})`).join(",")});
-const vec3 GR[6]=vec3[6](${GILLS.map(G=>`vec3(${G.R.map(x=>x.toFixed(5)).join(",")})`).join(",")});
-vec3 rY(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);}
-vec3 rZ(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x-s*p.y,s*p.x+c*p.y,p.z);}
-vec3 rX(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);}
-${WAVE_GLSL}
-void trail(float s,out vec3 P,out vec3 T){float x=clamp(s/${DS},0.,${NT-2}.999);int i=int(floor(x));float f=x-float(i);
- vec3 p0=uTr[max(i-1,0)],p1=uTr[i],p2=uTr[i+1],p3=uTr[min(i+2,${NT-1})];vec3 a=2.*p0-5.*p1+4.*p2-p3,b=-p0+3.*p1-3.*p2+p3,c=-p0+p2;
- P=.5*(2.*p1+c*f+a*f*f+b*f*f*f);vec3 d=.5*(c+2.*a*f+3.*b*f*f);T=length(d)>1e-7?-normalize(d):vec3(0,0,1);}
-void main(){vec3 p=aP,n=aN;int pi=int(aI.y+.5);float aux=aI.z,s=max(-p.z,0.);
- if(pi>=1&&pi<=4){vec4 L=LP[pi-1];float sd=sign(L.x);bool fore=pi<=2;float ph=uGait+((pi==1||pi==4)?0.:3.14159);
-  float sw=.42*sin(ph)*uMove,lift=.0028*max(0.,cos(ph))*uMove;sw=mix(sw,fore?.75:-.7,uAir);lift=mix(lift,.0045,uAir);sw=mix(sw,fore?.35:-.35,uCoil*(1.-uAir));
-  vec3 q=p-L.xyz;q=rY(q,-sd*sw);n=rY(n,-sd*sw);q.y+=lift*aux;p=L.xyz+q;s=L.w;}
- else if(pi>=5&&pi<=10){vec3 R=GR[pi-5];float sd=sign(R.x),f=mix(.8,2.4,uExc),a=(.10+.08*uExc)*sin(6.2832*f*uBT+float(pi)*1.7)*(.35+.65*aux);
-  vec3 q=p-R;q=rZ(q,sd*a);n=rZ(n,sd*a);q=rX(q,.5*a);n=rX(n,.5*a);p=R+q;s=-R.z;}
- else if(pi==11){float sd=sign(p.x),a2=aux*aux;p.x+=sd*.004*a2*sin(1.3*uBT+sd)*(1.-uAir);p.z-=.035*a2*uAir;p.y+=.012*aux*uAir;s=max(-p.z,0.);}
- else if(pi==13){p.z+=.0025*aux*uAir;p.y+=.0008*aux*uAir;}
- else if(pi==14){p.x+=.004*aux*aux*sin(2.1*uBT+p.y*300.);}
- else if(pi==0){float br=.012*sin(6.2832*1.2*uBT)*smoothstep(.05,.08,s)*(1.-smoothstep(.13,.16,s));p.x*=1.+br;}
- vec3 P,T;trail(s,P,T);vec3 X=cross(vec3(0,1,0),T);X=length(X)>1e-4?normalize(X):vec3(1,0,0);vec3 U=cross(T,X);
- float dw=wD(s),ya=atan(-(wD(s+.0005)-wD(s-.0005))/.001);vec3 lv=rY(vec3(p.x,p.y,p.z+s),ya);n=rY(n,ya);   /* her walking wave: the ring sits out by dw, turned to its slope */
- vec3 w=P+(X*(lv.x+dw)+U*lv.y+T*lv.z)*${SZ}.,nw=normalize(X*n.x+U*n.y+T*n.z);
- if(uAura>0.){if(int(aI.x+.5)!=0||pi!=0){gl_Position=vec4(0,0,2,1);return;}w+=nw*uAura;}   /* the aura's shells: the skin of her body only (limbs lie inside it), pushed out along its normal */
- if(pi==11)w.y=max(w.y,P.y-.0002*${SZ}.);
- vR=aP;vRN=aN;vI=aI;if(uMir>.5){w.y=-w.y;nw.y=-nw.y;}vW=w;vN=nw;gl_Position=uVP*vec4(w,1.);}`;
-const SNOW_FS=`${HEAD}
-in vec3 vW,vN,vR,vRN,vI;out vec4 o;uniform float uFlash;
-const float RT[32]=float[32](${RTAB.map(x=>x.toFixed(6)).join(",")});
-${COMMON}
-void main(){if((uMir<.5&&vW.y<-.001)||(uMir>.5&&vW.y>.001))discard;if(uDepth>.5){o=vec4(0);return;}
- vec3 P=vW,N=normalize(vN),V=normalize(uCam-vW);if(uMir>.5){P.y=-P.y;N.y=-N.y;V=normalize(uCam-vW);V.y=-V.y;}
- int m=int(vI.x+.5),part=int(vI.y+.5);float aux=vI.z,s=-vR.z,px=length(fwidth(vR));
- vec3 alb=vec3(1),F0=vec3(.04),emit=vec3(0);float rough=.35,wrap=.3,h=0.,trans=0.;
- if(m==2||m==3||m==5||m==6||m==7){if(dot(N,V)<0.)N=-N;}
- bool skin=false;float scm=0.,rad=.004;
- if(m==0||m==8){   /* skin with pearl scales set into it */
-  float fade=1.-smoothstep(.0004,.0012,px);
-  int ri=int(clamp(s/.22*31.,0.,30.));rad=mix(RT[ri],RT[ri+1],fract(clamp(s/.22*31.,0.,30.999)));
-  float pch=part==0?(s<.032?${SCP[0].toFixed(6)}:s<.15?${SCP[1].toFixed(6)}:${SCP[2].toFixed(6)}):${(SCP[1]*0.8).toFixed(6)};
-  pch*=.25;   /* the curled plate: ~40 pebbles across her skull (3 cm) -> pitch ~0.8 mm, 1/4 of the 3,000-scale pitch (16x the count) */
-  fade*=1.-smoothstep(.30,.60,px/pch);   /* a scale narrower than ~3 px is seen only as its mean sheen: no shimmer */
-  vec2 pc=part==0?vec2(.00072,.00078):vec2(pch);   /* canon exposed pitch, plate 11 */
-  fade=1.-smoothstep(.30,.60,px/min(pc.x,pc.y));   /* a scale under ~3 px is seen only as its mean sheen */
-  vec2 sc=part==0?vec2(s,aux)/pc:vec2(vR.y*1.4-vR.z,vR.x+vR.z*.3)/pc;sc.y+=.5*floor(sc.x);vec2 id=floor(sc);
-  vec2 f=fract(sc)-.5;f.y+=(hash(id+7.7)-.5)*.06;
-  float ex=.5-1.4*f.y*f.y,tt=clamp((f.x+.5)/(ex+.5),0.,1.);   /* rounded free edge, tailward */
-  float edge=smoothstep(.80,1.,tt);
-  scm=mix(.97,1.-edge*.18,fade);   /* no voids (canon): the free edge is a fine line, not a crack */
-  h=(smoothstep(0.,.75,tt)*(1.-edge*edge)*.00008)*fade;   /* rises from under the scale before, rolls over its own rounded edge */   /* 0.08 mm canon scale thickness */
-  float hs=hash(id);
-  /* fine folds of the skin, a quarter millimetre apart, and the pores of the lateral line */
-  float fo=fbm3(vR*vec3(3800.,3800.,1400.));h+=(1.-scm)*.000018*(fo-.5)*fade;
-  skin=true;alb=vec3(${SKIN.Rd.map(x=>x.toFixed(4)).join(",")});
-  float ventr=smoothstep(-.2,-.85,vRN.y);alb*=mix(vec3(1.),vec3(1.,.93,.92),ventr);   /* where the skin is thinnest the blood shows */
-  float nv=max(dot(N,V),0.);vec3 ir=.5+.5*cos(6.2832*(vec3(0.,.33,.67)+1.6*nv+hs*.35));
-  vec3 pearl=vec3(.86,.85,.83)*(.95+.05*hs);
-  alb=mix(alb,pearl,scm)*mix(.93,1.,scm);F0=mix(vec3(.028),.11*mix(vec3(.92,.80,1.),vec3(.80,.92,1.),ir.g)+.02,scm);rough=mix(.5,.22,scm);
-  if(m==8){alb=mix(alb,vec3(${SKIN.Rd.map(x=>x.toFixed(4)).join(",")})*vec3(1.,.9,.9),.7);}
-  if(part==0){float g=smoothstep(.199,.213,s);alb=mix(alb,vec3(.95,.72,.30),g);F0=mix(F0,vec3(1.,.78,.34),g);rough=mix(rough,.3,g);if(g>.5)skin=false;
-   if(s<.022){float ym=.0047+.05*s,ml=(1.-smoothstep(.00007,.00022,abs(vR.y-ym)))*smoothstep(.003,.0045,abs(vR.x))*(1.-smoothstep(.016,.020,s));
-    float ns=(1.-smoothstep(.00018,.00034,length(vec2(abs(vR.x)-.0016,s-.0014))))*step(.0045,vR.y);alb*=1.-.55*max(ml,ns);h-=ns*.0001;}}}
- else if(m==1){   /* the galaxy eye: 4.2 mm, #0A0A0A, no pupil; 1,060 points of light in the left eye and 1,100 in the right, under a wet cornea 0.12 mm */
-  vec3 ec=vec3(sign(aux)*${EYE[0]},${EYE[1].toFixed(6)},${EYE[2]}),d=normalize(vR-ec),q=d*24.,ci=floor(q),fq=fract(q)-.5;
-  float hs=hash3(ci+aux*13.),on=step(.62,hs),cell=px/(${EYR}/24.);vec3 j=vec3(hash3(ci+1.),hash3(ci+2.),hash3(ci+3.))-.5;
-  float dd=length(fq-j*.6),st=on*exp(-dd*dd*90.)*(.4+.6*hash3(ci+4.)),hc=hash3(ci+5.);
-  vec3 scol=hc<.4?vec3(1.):hc<.65?vec3(1.,.78,.35):hc<.85?vec3(.72,.5,1.):vec3(.35,1.,.65);float tw=.6+.4*sin(uTime*(1.5+3.*hash3(ci+6.))+hs*40.);
-  emit=mix(scol*st*tw,vec3(.8,.78,.9)*.05,smoothstep(.4,1.4,cell))*(.35+1.6*uFlash)+mix(vec3(.25,.10,.55),vec3(.10,.25,.60),fbm3(d*5.+7.))*.10*fbm3(d*3.);   /* nebula behind the stars */
-  alb=vec3(10./255.);rough=.05;F0=vec3(.035);wrap=0.;}
- else if(m==2){alb=mix(vec3(.93,.40,.53),vec3(1.,.70,.78),aux);rough=.18;wrap=.6;trans=.55;}   /* gills, #FF8AA8, 42 filaments each */
- else if(m==3){alb=vec3(.95,.93,.90);rough=.25;F0=vec3(.05);wrap=.5;trans=.3;}
- else if(m==4){alb=vec3(.92,.86,.74);rough=.2;F0=vec3(.05);trans=.35;}
- else if(m==5){alb=mix(vec3(.97,.95,.92),vec3(1.,.62,.72),(1.-smoothstep(.03,.07,s))*(1.-aux)*.5);rough=.42;wrap=.6;trans=.4;
-  h=.000012*sin(aux*220.+vR.x*9000.);}
- else if(m==6){alb=vec3(1.,.80,.42)*.25;F0=vec3(1.,.78,.34)*.95;rough=.32;trans=.15;}
- else if(m==7){alb=vec3(.95,.90,.88);rough=.35;wrap=.7;trans=.6;}
- if(h!=0.){h*=${SZ}.;vec3 dpx=dFdx(P),dpy=dFdy(P);float hx=dFdx(h),hy=dFdy(h);vec3 r1=cross(dpy,N),r2=cross(N,dpx);float det=dot(dpx,r1);
-  if(abs(det)>1e-14){vec3 g=sign(det)*(hx*r1+hy*r2);N=normalize(abs(det)*N-g);}}
- float sh=shadowAt(P,N);vec3 c;
- if(skin){   /* light wanders under the skin by its mean free path, relative to her radius here; then leaves through the mucus */
-  vec3 w3=clamp(vec3(${SKIN.str.map(x=>(1/x/1000).toFixed(6)).join(",")})/(rad*${SZ}.),0.,1.);float nl=dot(N,uLd);vec3 dif=max((vec3(nl)+w3)/(1.+w3),0.);
-  float nv=max(dot(N,V),1e-3);vec3 Fv=F0+(1.-F0)*pow(1.-nv,5.);
-  vec3 base=alb*(1.-Fv)*(uAmb*(.55+.45*N.y)+uLc*dif*mix(vec3(sh),vec3(1.),w3*.35));
-  vec3 thr=exp(-vec3(${SKIN.str.map(x=>(x*1000).toFixed(3)).join(",")})*2.*rad*${SZ}.*(.15+.85*nv));
-  base+=alb*uLc*sh*thr*pow(max(dot(-V,uLd),0.),2.)*1.5;
-  vec3 Hh=normalize(uLd+V);float nh=max(dot(N,Hh),0.);
-  float cr=.045+.07*fbm3(vR*900.),a2=cr*cr*cr*cr,dd=nh*nh*(a2-1.)+1.,Dm=a2/(3.14159*dd*dd),Fm=${SKIN.F0m.toFixed(4)}+(1.-${SKIN.F0m.toFixed(4)})*pow(1.-max(dot(Hh,V),0.),5.);
-  float Fmv=${SKIN.F0m.toFixed(4)}+(1.-${SKIN.F0m.toFixed(4)})*pow(1.-nv,5.),nlc=max(nl,0.);
-  vec3 under=base+(shade(N,V,vec3(0.),rough,F0,0.,sh));
-  c=under*(1.-Fmv)+uLc*sh*Dm*Fm*nlc/(4.*nv+1e-3)*nlc*4.+Fmv*sky(reflect(-V,N))*.9;
-  c*=mix(.55,1.,smoothstep(.0,${(.006*SZ).toFixed(3)},P.y-${PH.toFixed(4)}+${(.003*SZ).toFixed(3)}*(1.-N.y)));   /* the stone takes the sky from under her */
- }else{c=shade(N,V,alb,rough,F0,wrap,sh);
-  c+=trans*alb*uLc*sh*(.6*pow(max(dot(-V,uLd),0.),3.)+.25*max(dot(-N,uLd),0.));}
- /* THE GRAVITY MANIFOLD: the torus organ between heart and lungs (chest, s = 5.5 cm; ring 4.5 mm, tube 1.6 mm at hatchling scale),
-    holding 0.12 g. Its ice-blue light (#7FD8FF) leaves through her skin by the skin's own diffusion length (1/str, red: 1.85 mm),
-    breathing once each phi^4 cycles (2.88 s); a pulse climbs her dorsal fins from it outward, as the charge climbs a kaiju's plates. */
- {vec3 q=vR-vec3(0.,${cyF(.055).toFixed(5)},-.055);float dT=length(vec2(length(q.xy)-.0045,q.z))-.0016,T4=${(CYC*Math.pow(PHI,4)).toFixed(4)};
-  float br=.62+.38*sin(6.2832*uTime/T4);vec3 gc=vec3(127.,216.,255.)/255.;
-  if(m==0&&part==0)c+=gc*4.*br*exp(-max(dT,0.)/${(1/SKIN.str[0]/1000).toFixed(6)});
-  if(m==5){float sd=abs(s-.055),wv=exp(-pow((sd-mod(uTime,T4)/T4*.16)/.012,2.));c+=mix(gc,vec3(.72,.62,1.),.5)*(.30+1.5*wv)*br;}}
- c+=emit;
- o=vec4(tone(fogged(c,P)),1.);}`;
 const STAT_VS=`${HEAD}
 layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in float aM;
 uniform mat4 uVP;uniform float uMir;uniform vec4 uHinge;out vec3 vW,vN,vL,vLN;flat out float vM;
@@ -390,8 +170,6 @@ in vec3 vW,vN,vL,vLN;flat in float vM;out vec4 o;
 ${COMMON}
 void main(){int m=int(vM+.5);if(m!=12&&m<15&&((uMir<.5&&vW.y<-.06)||(uMir>.5&&vW.y>.06)))discard;
  vec3 P=vW,N=normalize(vN),V=normalize(uCam-vW);if(uMir>.5){P.y=-P.y;N.y=-N.y;V.y=-V.y;}
- if(m==14){   /* the twelve-cube's faces: clear, seen only where they catch the sky at a glance */
-  if(uDepth>.5||P.y<0.)discard;if(dot(N,V)<0.)N=-N;float F=.02+.98*pow(1.-max(dot(N,V),0.),5.);o=vec4(tone(sky(reflect(-V,N))*1.1),F*.55);return;}
  if(uDepth>.5){o=vec4(0);return;}
  vec3 alb,F0=vec3(.04),c,emitF=vec3(0);float rough=.6,wrap=.2,h=0.,sh;
  if(m==10){   /* the stone: blue-grey granite with pale veins, hoar frost thick on its top */
@@ -472,74 +250,28 @@ function depthTarget(n){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,
  const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,t,0);
  gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);gl.bindFramebuffer(gl.FRAMEBUFFER,null);return {t,f,n};}
 
-let MFR,MLL,MLR,PS,PST,PL,PSK,PRG,PPT,MS,MST,MPN,MRG,vRI,bRI,vLK,vPT,NPT,SMn,SMf;
+let MFR,MLL,MLR,PST,PL,PSK,PRG,PPT,MST,MRG,vRI,bRI,vLK,vPT,NPT,SMf;
 try{
- PS=prog(SNOW_VS,SNOW_FS);PST=prog(STAT_VS,STAT_FS);PL=prog(LAKE_VS,LAKE_FS);PSK=prog(SKY_VS,SKY_FS);PRG=prog(RING_VS,RING_FS);PPT=prog(PART_VS,PART_FS);
- MS=meshVAO(buildSnow(),3);MFR=meshVAO(buildFrame(),1);MLL=meshVAO(buildLeaf(-1),1);MLR=meshVAO(buildLeaf(1),1);MST=meshVAO(buildStatic(),1);MPN=meshVAO(buildPanes(),1);
+ PST=prog(STAT_VS,STAT_FS);PL=prog(LAKE_VS,LAKE_FS);PSK=prog(SKY_VS,SKY_FS);PRG=prog(RING_VS,RING_FS);PPT=prog(PART_VS,PART_FS);
+ MFR=meshVAO(buildFrame(),1);MLL=meshVAO(buildLeaf(-1),1);MLR=meshVAO(buildLeaf(1),1);MST=meshVAO(buildStatic(),1);
  {const K=buildRings();vRI=gl.createVertexArray();gl.bindVertexArray(vRI);vbuf(new Float32Array(K.P),0,3);vbuf(new Float32Array(K.N),1,3);vbuf(new Float32Array(K.I),2,1);
   bRI=[vbuf(new Float32Array(48),3,3,1),vbuf(new Float32Array(64),4,4,1)];const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(K.X),gl.STATIC_DRAW);MRG={n:K.X.length};gl.bindVertexArray(null);}
  vLK=gl.createVertexArray();gl.bindVertexArray(vLK);vbuf(new Float32Array([-8000,-8000,8000,-8000,8000,8000,-8000,-8000,8000,8000,-8000,8000]),0,2);gl.bindVertexArray(null);
  NPT=4000;{const a=new Float32Array(NPT*4);for(let i=0;i<NPT;i++){a[i*4]=(Math.random()-.5)*12;a[i*4+1]=Math.random()*12;a[i*4+2]=(Math.random()-.5)*12;a[i*4+3]=Math.random();}
   vPT=gl.createVertexArray();gl.bindVertexArray(vPT);vbuf(a,0,4);gl.bindVertexArray(null);}
- SMn=depthTarget(2048);SMf=depthTarget(2048);
+ SMf=depthTarget(2048);
 }catch(e){fail(e);}
 
 /* ================= HER LIFE ================= */
 const LD=nrm([.6,.7071,-.37]),LC=[1,.992,.973].map(x=>x*1.9),AMB=[.105,.115,.135];   /* fill = key 1.9 / 16: four stops under, low-key studio */
-const SEGS0=(()=>{const b=[0,.020];for(let i=1;i<=9;i++)b.push(.020+.020*i/9);for(let i=1;i<=18;i++)b.push(.040+.055*i/18);for(let i=1;i<=42;i++)b.push(.095+.125*i/42);return b;})();
-const SEGS=SEGS0.map(x=>x*SZ),BEND=SEGS0.map((s,i)=>(i<2?0:s<=.04001?70/9:8)*Math.PI/180);
-const S={H:[0,PH,0],B:[0,PH,0],psi:0,vy:0,sp:0,w:0,V:[0,0,0],hd:[0,0,1],CH:null,dist:0,gait:0,bt:0,move:0,air:0,coil:0,exc:0,flash:0,hist:[],trail:null,
- leap:{on:false,t:0,S:null,E:null,ring:false,ground:false,dir:[0,0,1]},coiling:null,coiled:false};
-{const a=-2.2,p=[Math.cos(a)*PR*.35,PH,Math.sin(a)*PR*.35];S.psi=Math.atan2(-p[0],-p[2]);S.H=p.slice();S.B=p.slice();
- const f=[Math.sin(S.psi),0,Math.cos(S.psi)];S.hd=f;S.CH=SEGS.map(s=>sub(p,scl(f,s)));}
-const RINGS=[];let mt=0,now=0,frozen=false,IVPg=null;
+const RINGS=[];let mt=0,now=0;
 const IN={hold:2*CYC,swing:6*CYC,glide:12*CYC},INEND=IN.hold+IN.swing*.6+IN.glide;
 /* the leaves open 108 degrees (3/5 of a half turn) into her realm, eased; outside the arrival they stand open */
 function doorAngle(){const t=DOOR?(now-IN.hold)/IN.swing:1,u=clamp(t,0,1);return .6*Math.PI*u*u*(3-2*u);}
 const cam={az:Math.PI,el:.14,d:.105*SZ,t:null,eye:[0,1,0],lastIn:-99};
-/* HER SPINE: skull 2.0 cm (rigid, 28 bones), then 69 vertebrae: 9 cervical over 2.0 cm, 18 dorsal over 5.5 cm (to the vent at 9.5 cm),
-   42 caudal over 12.5 cm. Each joint bends at most its measured share: neck 70 deg / 9 = 7.8 deg, tail 336 deg / 42 = 8.0 deg (dorsal the same 8.0).
-   Every vertebra follows the one before it, so the whole body flows down the path the head has drawn, bending no more than bone allows. */
-function chainStep(){const C=S.CH;C[0]=S.H.slice();C[1]=sub(S.H,scl(S.hd,SEGS[1]));
- for(let i=2;i<C.length;i++){const L=SEGS[i]-SEGS[i-1],back=nrm(sub(C[i-1],C[i-2]));let d=sub(C[i],C[i-1]);d=len(d)>1e-9?nrm(d):back;
-  const cs=dot(d,back),mx=BEND[i];if(cs<Math.cos(mx)){let pp=sub(d,scl(back,cs));pp=len(pp)>1e-9?nrm(pp):[back[2],0,-back[0]];d=add(scl(back,Math.cos(mx)),scl(pp,Math.sin(mx)));}
-  C[i]=add(C[i-1],scl(d,L));const g=groundY(C[i][0],C[i][2]);if(C[i][1]<g)C[i][1]=g;}}
-function resample(){const C=S.CH,out=[C[0].slice()];let i=1,prev=C[0],acc=0;
- while(out.length<NT&&i<C.length){const p=C[i],seg=len(sub(p,prev));if(acc+seg>=DS*SZ){const f=(DS*SZ-acc)/seg,q=mix(prev,p,f);out.push(q);prev=q;acc=0;}else{acc+=seg;prev=p;i++;}}
- while(out.length<NT){const a=out[out.length-1],b=out[out.length-2];out.push(add(a,scl(nrm(sub(a,b)),DS*SZ)));}
- return out;}
-function trailAt(tr,s){const x=clamp(s/DS,0,NT-1.001),i=Math.floor(x),f=x-i;return mix(tr[i],tr[i+1],f);}
-function lookDir(){return nrm(sub(cam.t||S.H,cam.eye));}
-/* where a leap goes: where she is guided (or where you look), climbing 0.38 rad above your line of sight, so a level view climbs about 21 degrees */
-function leapDir(des){const lk=lookDir(),hz=des||nrm([lk[0],0,lk[2]]),y=clamp(lk[1]+.38,-.9,.9);return nrm(add(scl(hz,Math.sqrt(1-y*y)),[0,y,0]));}
-function startHop(E){const L=S.leap;L.t=0;L.ring=false;L.S=S.H.slice();
- if(!E){let d=L.dir;E=add(S.H,scl(d,HOP));}
- E=clampRoom(E,.06);const gy=groundY(E[0],E[2]);if(E[1]<gy)E[1]=gy;L.E=E;L.ground=Math.abs(S.H[1]-groundY(S.H[0],S.H[2]))<.002&&(E[1]-S.H[1])<.05;
- S.coiling=null;S.coiled=false;}
-function spawnRing(){const L=S.leap;RINGS.push({c:add(L.S,[0,.004*SZ,0]),n:nrm(L.v0),t:now});if(RINGS.length>16)RINGS.shift();}
-/* HER DREAM AT REST (flight set aside while she grows). She lies curled as a ball of herself, eyes open, held above her stone on the
-   seven nested rings of frozen time, 42 mm / phi^2 (3.1 m at her size) clear of the stone. The ball: her body after skull and neck (18 cm)
-   wound as a spiral on a sphere whose coils lie one body-width apart (d = 1.9 cm): 4 pi Rb^2 = L d, so Rb = sqrt(L d / 4 pi) = 1.65 cm,
-   turns n = pi Rb / d = 2.73. She is never still: the coils slide along themselves (winding, 3% of the spiral, once each phi^7 cycles),
-   a swell runs down them (1.2 mm, once each phi^4 cycles = 2.88 s), her head turns and lifts within her neck's 70 deg,
-   and the whole of her sways and settles on the rings. */
-const BD=.016,BL=.18,RB=Math.sqrt(BL*BD/(4*Math.PI)),BN=Math.PI*RB/BD,T4=CYC*Math.pow(PHI,4),T5=T4*PHI,T6=T5*PHI,T7=T6*PHI,GAPW=.042/(PHI*PHI)*SZ;
-const BC=[0,PH+GAPW+(RB+.0095)*SZ,0];
-function dreamPath(t){const P=[],yaw=.16*Math.sin(2*Math.PI*t/T6),pit=.07*Math.sin(2*Math.PI*t/T5+1),dl=.03*Math.sin(2*Math.PI*t/T7),
- K=[0,RB*.62,RB*1.05],dir=nrm([Math.sin(yaw)*Math.cos(pit),-.25+Math.sin(pit),Math.cos(yaw)*Math.cos(pit)]);   /* skull resting on the front of her coils, looking out and a little down, as in the plate */
- P.push(add(K,scl(dir,.020)));P.push(K);
- const th0=.55,th1=.35,sp=u=>{const uu=u+dl,th=Math.min(Math.PI-.12,th0+(Math.PI-th0-th1)*uu),ph=-Math.PI/2+2*Math.PI*BN*uu,w=1+(.0012/RB)*Math.sin(2*Math.PI*(u*BN*2-t/T4));
-  return scl([Math.sin(th)*Math.cos(ph),Math.cos(th),Math.sin(th)*Math.sin(ph)],RB*w);};
- const P0=sp(0),Cn=[0,RB+.008,-RB*.1];for(let i=1;i<=24;i++){const a=i/24,b=1-a;P.push(add(add(scl(K,b*b),scl(Cn,2*a*b)),scl(P0,a*a)));}
- for(let i=1;i<=1300;i++)P.push(sp(i/900));
- const out=[P[0]];let i=1,prev=P[0],acc=0;
- while(out.length<NT&&i<P.length){const p=P[i],seg=len(sub(p,prev));if(acc+seg>=DS){const f=(DS-acc)/seg,q=mix(prev,p,f);out.push(q);prev=q;acc=0;}else{acc+=seg;prev=p;i++;}}
- while(out.length<NT){const a=out[out.length-1],b=out[out.length-2];out.push(add(a,scl(nrm(sub(a,b)),DS)));}
- const by=.05*Math.sin(2*Math.PI*t/T7),cb=Math.cos(by),sb=Math.sin(by),bob=.0015*SZ*Math.sin(2*Math.PI*t/T5);
- return out.map(p=>[BC[0]+(cb*p[0]+sb*p[2])*SZ,BC[1]+p[1]*SZ+bob,BC[2]+(-sb*p[0]+cb*p[2])*SZ]);}
-function update(dt){now+=dt;mt+=dt;S.bt+=dt;S.move=0;S.air=0;S.coil=1;S.exc=.35;
- S.flash=.18+.18*Math.pow(Math.sin(Math.PI*now/T4),2);
- S.trail=dreamPath(now);S.H=S.trail[0];
+/* She lies curled in her shell, eyes open, held above her stone on the seven nested rings of frozen time, 42 mm / phi^2 (3.1 m at her size) clear of it. */
+const T4=CYC*Math.pow(PHI,4),T5=T4*PHI,T6=T5*PHI,T7=T6*PHI,GAPW=.042/(PHI*PHI)*SZ;
+function update(dt){now+=dt;mt+=dt;
  if(!RINGS.length)RINGS.push({c:[0,PH+GAPW*.62,0],n:[0,1,0],t:0});RINGS[0].t=now-.3;
  cam.t=[0,PH+GAPW+CH*.5,0];
  const o=[-Math.sin(cam.az)*Math.cos(cam.el)*cam.d,Math.sin(cam.el)*cam.d,-Math.cos(cam.az)*Math.cos(cam.el)*cam.d];let e=add(cam.t,o);
@@ -547,13 +279,9 @@ function update(dt){now+=dt;mt+=dt;S.bt+=dt;S.move=0;S.air=0;S.coil=1;S.exc=.35;
  if(DOOR&&now<INEND){const E0=[0,1.6,DZS+DEYE],T0=[0,1.6+(DH/2-1.6)*.5,DZS],g=sstep(IN.hold+IN.swing*.6,INEND,now);cam.ve=mix(E0,e,g);cam.vt=mix(T0,cam.t,g);cam.lastIn=now-2;}}
 
 /* ================= DRAWING ================= */
-const TR=new Float32Array(NT*3);
 function setCommon(P,VP,mir,depth){gl.useProgram(P.p);gl.uniformMatrix4fv(U(P,"uVP"),false,VP);gl.uniform1f(U(P,"uMir"),mir);gl.uniform1f(U(P,"uDepth"),depth);
  gl.uniform3fv(U(P,"uCam"),cam.ve||cam.eye);gl.uniform3fv(U(P,"uLd"),LD);gl.uniform3fv(U(P,"uLc"),LC);gl.uniform3fv(U(P,"uAmb"),AMB);gl.uniform1f(U(P,"uTime"),now);gl.uniform1f(U(P,"uFT"),mt);
- gl.uniformMatrix4fv(U(P,"uLn"),false,LVn);gl.uniformMatrix4fv(U(P,"uLf"),false,LVf);gl.uniform1i(U(P,"uSMn"),0);gl.uniform1i(U(P,"uSMf"),1);}
-function drawSnow(VP,mir,depth){setCommon(PS,VP,mir,depth);gl.uniform3fv(U(PS,"uTr"),TR);gl.uniform1f(U(PS,"uBT"),S.bt);gl.uniform1f(U(PS,"uGait"),S.gait);
- gl.uniform1f(U(PS,"uMove"),S.move);gl.uniform1f(U(PS,"uAir"),S.air);gl.uniform1f(U(PS,"uCoil"),S.coil);gl.uniform1f(U(PS,"uExc"),S.exc);gl.uniform1f(U(PS,"uFlash"),S.flash);gl.uniform1f(U(PS,"uWv"),wvAmp());
- gl.bindVertexArray(MS.v);gl.drawElements(gl.TRIANGLES,MS.n,gl.UNSIGNED_INT,0);}
+ gl.uniformMatrix4fv(U(P,"uLf"),false,LVf);gl.uniform1i(U(P,"uSMf"),1);}
 function drawStat(VP,mir,depth){setCommon(PST,VP,mir,depth);const hg=U(PST,"uHinge");gl.uniform4f(hg,0,0,0,0);
  for(const M of [MST,MFR]){gl.bindVertexArray(M.v);gl.drawElements(gl.TRIANGLES,M.n,gl.UNSIGNED_INT,0);}
  const a=doorAngle(),hz=DZS+DT/2;gl.uniform4f(hg,-DW/2,hz,a,1);gl.bindVertexArray(MLL.v);gl.drawElements(gl.TRIANGLES,MLL.n,gl.UNSIGNED_INT,0);
@@ -565,12 +293,12 @@ function drawRings(VP,mir){if(!RINGS.length)return;const C=new Float32Array(48),
 /* ================= THE LENS: she is filmed, not drawn =================
    A camera of 24 mm sensor height with the 50 degree vertical view has a 12/tan(25 deg) = 25.7 mm lens; at f/2.8, focused on her,
    the circle of confusion of a point at distance S is c = f^2 |S - Sf| / (N S (Sf - f)) on the sensor, drawn here in pixels (c / 24 mm x H).
-   Light falls off toward the corners by cos^4 of the ray's angle; the sensor adds its own shot noise. Four samples a pixel before the lens. */
-const LENS={sensor:.024,N:2.8,iso:.012};LENS.f=LENS.sensor/2/Math.tan(25*Math.PI/180);
+   Light falls off toward the corners by cos^4 of the ray's angle. Four samples a pixel before the lens. */
+const LENS={sensor:.024,N:2.8};LENS.f=LENS.sensor/2/Math.tan(25*Math.PI/180);
 const POST_VS=`${HEAD}
 out vec2 vU;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);vU=p;gl_Position=vec4(p*2.-1.,0,1);}`;
 const POST_FS=`${HEAD}
-in vec2 vU;out vec4 o;uniform sampler2D uC,uD;uniform vec2 uRes;uniform float uN,uF,uSf,uK,uT,uIso,uTanY,uAsp;
+in vec2 vU;out vec4 o;uniform sampler2D uC,uD;uniform vec2 uRes;uniform float uN,uF,uSf,uK,uTanY,uAsp;
 float lin(float d){float z=d*2.-1.;return 2.*uN*uF/(uF+uN-z*(uF-uN));}
 float coc(float S){return min(uK*abs(S-uSf)/S,48.);}   /* diameter in pixels */
 float h12(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -584,7 +312,6 @@ void main(){float S0=lin(texture(uD,vU).r),c0=coc(S0);vec3 acc=texture(uC,vU).rg
   acc+=texture(uC,uv).rgb*w;wsum+=w;}
  vec3 c=acc/wsum;
  vec2 nd=(vU*2.-1.)*vec2(uTanY*uAsp,uTanY);float ct=1./sqrt(1.+dot(nd,nd));c*=pow(ct,4.)/1.;   /* cos^4 law */
- float g=h12(gl_FragCoord.xy+fract(uT*7.13)*vec2(91.7,37.3))-.5;c+=g*uIso*sqrt(max(c,vec3(.002)));   /* shot noise grows as the root of the light */
  o=vec4(c,1.);}`;
 let PPO,FMS,FRS,TC,TDS,RBc,RBd,PW=0,PH2=0,SAMP=4;
 try{PPO=prog(POST_VS,POST_FS);SAMP=Math.min(4,gl.getParameter(gl.MAX_SAMPLES));}catch(e){fail(e);}
@@ -606,21 +333,18 @@ function lensPass(w,h,fov){gl.bindFramebuffer(gl.READ_FRAMEBUFFER,FMS);gl.bindFr
  gl.useProgram(PPO.p);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,TC);gl.uniform1i(U(PPO,"uC"),2);
  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,TDS);gl.uniform1i(U(PPO,"uD"),3);
  gl.uniform2f(U(PPO,"uRes"),w,h);gl.uniform1f(U(PPO,"uN"),.5);gl.uniform1f(U(PPO,"uF"),12000);gl.uniform1f(U(PPO,"uSf"),Sf);gl.uniform1f(U(PPO,"uK"),K);
- gl.uniform1f(U(PPO,"uT"),now);gl.uniform1f(U(PPO,"uIso"),LENS.iso);gl.uniform1f(U(PPO,"uTanY"),Math.tan(fov/2));gl.uniform1f(U(PPO,"uAsp"),w/h);
+ gl.uniform1f(U(PPO,"uTanY"),Math.tan(fov/2));gl.uniform1f(U(PPO,"uAsp"),w/h);
  gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);gl.activeTexture(gl.TEXTURE0);gl.enable(gl.DEPTH_TEST);}
-let LVn,LVf,W=1,H=1;
+let LVf,W=1,H=1;
 function frame(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*dpr),h=Math.floor(innerHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}W=w;H=h;
- for(let i=0;i<NT;i++)TR.set(S.trail[i],i*3);
- /* the light's two depth maps: one 0.9 m across round Chioni (0.44 mm a texel), one 24 m across round the stone */
- const sc=trailAt(S.trail,.1),tx=.9*SZ/2048,snap=v=>Math.round(v/tx)*tx;const cn=[snap(sc[0]),snap(sc[1]),snap(sc[2])];
- LVn=mmul(ortho(.45*SZ,SZ,5*SZ),look(add(cn,scl(LD,3*SZ)),cn,[0,1,0]));LVf=mmul(ortho(12*SZ,2*SZ,60*SZ),look(add([0,0,0],scl(LD,30*SZ)),[0,0,0],[0,1,0]));
- gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);
+ /* the light's depth map, 24 m x SZ across, round the stone */
+ LVf=mmul(ortho(12*SZ,2*SZ,60*SZ),look(add([0,0,0],scl(LD,30*SZ)),[0,0,0],[0,1,0]));
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
- gl.bindFramebuffer(gl.FRAMEBUFFER,SMn.f);gl.viewport(0,0,2048,2048);gl.clear(gl.DEPTH_BUFFER_BIT);
- gl.bindFramebuffer(gl.FRAMEBUFFER,SMf.f);gl.clear(gl.DEPTH_BUFFER_BIT);drawStat(LVf,0,1);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,SMf.f);gl.viewport(0,0,2048,2048);gl.clear(gl.DEPTH_BUFFER_BIT);drawStat(LVf,0,1);
  lensTargets(w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,FMS);gl.viewport(0,0,w,h);
- gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,SMn.t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,SMf.t);
- const fov=50*Math.PI/180,VP=mmul(persp(fov,w/h,.5,12000),look(cam.ve||cam.eye,cam.vt||cam.t,[0,1,0])),IVP=minv(VP);IVPg=IVP;
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,SMf.t);
+ const fov=50*Math.PI/180,VP=mmul(persp(fov,w/h,.5,12000),look(cam.ve||cam.eye,cam.vt||cam.t,[0,1,0])),IVP=minv(VP);
  gl.clearColor(0,0,0,1);gl.clearStencil(0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
  const sky=mir=>{setCommon(PSK,VP,mir,0);gl.uniformMatrix4fv(U(PSK,"uIVP"),false,IVP);gl.depthMask(false);gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthMask(true);};
  sky(0);
@@ -637,17 +361,16 @@ function frame(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWid
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.bindVertexArray(vPT);gl.drawArrays(gl.POINTS,0,NPT);gl.depthMask(true);gl.disable(gl.BLEND);
  lensPass(w,h,fov);}
 /* ================= CHIONI AS SHE IS NOW: the master plate, living =================
-   She sleeps curled, eyes open, held above her platform on nested time. Her form is the master plate (refs/12) itself,
-   cut from its studio and raised into relief by her own silhouette (a round profile: she is a ball of herself) plus the
-   plate's fine shading. Size from canon: outer radius = coil radius 1.65 cm + trunk radius 0.95 cm = 2.6 cm at hatchling
+   She sleeps curled, eyes open, held above her platform on nested time. Her form is sculpted in the round from the master
+   plate (refs/12) and lane S1's measured centreline (sculpt_data.json): see CHIONI IN THE ROUND below. Size from canon: outer radius = coil radius 1.65 cm + trunk radius 0.95 cm = 2.6 cm at hatchling
    scale, x SZ = 4.99 m, so she is 9.98 m across; height follows the plate (1334/1149). She floats GAPW (3.1 m) clear.
    Living: breath once each phi^4 cycles (2.88 s), a swell running down her coils, stars turning in her galaxy eyes,
    the manifold's ice-blue light (#7FD8FF) under her skin, a soft contact shadow (canon 25%) and her reflection in the
-   obsidian (canon 40%). Seen from the front, as the plate is; the observer turns within +-34 deg of it. */
+   obsidian (canon 40%). The observer walks all the way round her. */
 const CMASS=.042,CRHO=1050,CPACK=Math.PI/(2*Math.sqrt(3)),CVOL=CMASS/CRHO/CPACK,CF=.56944,
  CW=Math.cbrt(CVOL*SZ*SZ*SZ/CF),CH=CW*1334/1149,CDZ=CW*.5,CY0=PH+GAPW;   /* measured solid: front = her coils as round tubes (radius from the plate, creases between them), back = the ball's far half;
    closed shape factor .56055 width^3 -> 8.227 x 9.552 x 8.227 m, 312.18 m^3, from canon mass;
-   head sculpt (2026-12-16): canon head ellipsoid 3.20x2.10x1.86 cm fitted to plate 12 (yaw 11.8, pitch 24.7, roll -16.0 deg),
+   head sculpt (2026-12-16): canon head ellipsoid 3.20x2.10x1.86 cm fitted to plate 12 (yaw 11.8, tilt 24.7, roll -16.0 deg),
    snout, cheeks and sphere eyes smooth-max'd into the front depth: half-res sum(front+back) .55897 -> .56783 (x1.01585),
    so CF .56055 x 1.01585 = .56944 width^3 -> 8.184 x 9.502 x 8.184 m, still 312.18 m^3 */
 const EGG_K=-.155,EGG_A=(CW+2*.611)/2/1.0117,EGG_B=1.344*(CW+2*.611)/2,EGG_Y=CY0+CH*.5+.148*EGG_B;
@@ -694,106 +417,432 @@ float brk(vec3 q){Sc S=scale(q);return S.cf>S.lip?S.seam:-S.seam;}              
 /* region: 0 outside, 1 hollow, 2 broken-away part of the wall, 3 solid crystal */
 int region(vec3 q){vec3 n;float d=dEgg(q,n);if(d<-T)return 1;Sc S=scale(q);if(d-BULGE*domeOf(S)>0.)return 0;return S.cf>S.lip?2:3;}
 `;
-const RELIEF_VS=`#version 300 es
-precision highp float;
-layout(location=0) in vec2 aUV;
-uniform mat4 uVP;uniform sampler2D uDep;uniform float uTime,uMirY,uSide;
-out vec2 vUV;out float vD;out vec3 vW;
-void main(){vec2 uv=aUV,tx=1./vec2(textureSize(uDep,0));
- /* seal: a vertex outside or on her edge is carried along the silhouette's distance field to 1.5 px inside it, with depth 0,
-    so front and back meet on one shared rim (watertight); B channel = .5 + signed px/64 */
- float sd=(texture(uDep,uv).b-.5)*64.;bool rimV=sd<1.5;
- if(rimV){for(int k=0;k<3;k++){float s0=(textureLod(uDep,uv,0.).b-.5)*64.;
-   vec2 g=vec2(textureLod(uDep,uv+vec2(tx.x,0),0.).b-textureLod(uDep,uv-vec2(tx.x,0),0.).b,
-               textureLod(uDep,uv+vec2(0,tx.y),0.).b-textureLod(uDep,uv-vec2(0,tx.y),0.).b)*32.;
-   float gl2=max(dot(g,g),1e-4);uv+=g/gl2*(1.5-s0)*tx;}}
- vUV=uv;vec4 dd=texture(uDep,uv);float d=rimV?0.:(uSide>0.?dd.r:dd.g);vD=d;
- float T4=${T4.toFixed(4)},br=sin(6.2831853*uTime/T4);
- float sw=.012*sin(6.2831853*(uv.y*2.73-uTime/T4))*d;            /* swell down her 2.73 turns */
- vec3 p=vec3((uv.x-.5)*${CW.toFixed(4)},(1.-uv.y)*${CH.toFixed(4)},uSide*d*${CDZ.toFixed(4)}*(1.+sw));
- p.xz*=1.+.010*br;p.y*=1.+.006*br;                                  /* breath: 1% girth, 0.6% height */
- p.y+=${CY0.toFixed(4)}+.0015*${SZ}.*sin(6.2831853*uTime/(T4*${PHI.toFixed(6)}));   /* resting on nested time: 0.15 cm sway at hatchling scale */
- if(uMirY>0.)p.y=2.*uMirY-p.y;
- vW=p;gl_Position=uVP*vec4(p,1.);}`;
-const RELIEF_FS=`#version 300 es
-precision highp float;
-in vec2 vUV;in float vD;in vec3 vW;
-uniform sampler2D uImg,uDepF;uniform float uTime,uMirY,uFade,uSide,uEY;uniform vec3 uCam;
-out vec4 o;
-float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+/* ================= CHIONI IN THE ROUND (lane S2, 2026-12-17): a sculpt, not a relief =================
+   The relief (plate 12 pushed into depth) distorted her face as soon as the eye left the plate's own view. She is now a solid
+   sculpt, ray-marched as a signed distance field inside a bounding box, true from every side, writing true depth so the egg's
+   back wall (pass 0) and glass front (pass 1) composite round her.
+   MEASURED by lane S1 (chioni/sculpt_data.json, off plate 12, metres in this page's world frame, read at load):
+     body: 180 centreline samples, occiput -> tail tip, 43.14 m; radius .828 m at the neck tapering to .135 m at the tail tip.
+       That radius is the crease-split half-width of each visible band (the rest of the tube hides behind its neighbours),
+       so the sculpt takes it x RK, set here so her bands and silhouette meet the plate's from the front.
+     head: frame yaw 10.7, tilt -16.5, roll 24.1 deg; cranium, muzzle, two cheeks, jaw and two brows as ellipsoids in it,
+       blended at k .25 m; nostrils, mouth line, eyes. ears: root, tip, top and bottom of each fan, 5 rays.
+     forepaws: upper arm, forearm and paw axes; the claw tips the plate shows (2 on her right, 3 on her left).
+   MEASURED HERE (plate 12 skin, 1149 x 1334 px; 1 px = CW/1149 = 7.123 mm):
+     silhouette: rows 700-800 span x 6..1142 (half-width 568 px), foot y 1328, crown y 6; front depth bake 554-572 px mid-body.
+     scales: autocorrelation gives the great coil 39 px (its second lag; the cells counted in the plate are 27-31 px), face 19 px,
+       lower coils 20 px (S1: 15-25) -> 40 scales round each tube (spacing .157 r: 27 px on the great coil, 13-17 px on the thin
+       coils and tail), 16 px cells on the head, 12 px on the toes.
+     colour: great coil mean RGB (160,159,159) sd 47, median luma 167, p95 232; face (206,206,208) sd 22 under the top light;
+       left rim (170,168,173): neutral pearl with a breath of lavender at the rim.
+     eyes: visible discs r 78 px (her right, plate-left) and 57 px (her left, turned away) at (504,345) and (819,264).
+     forearms: the plate's elbow lumps are 150-165 px across -> radius 75 px (S1's .085-.13 m is the bony width of the paw).
+   Skin: every scale a domed bead in the surface's own coordinates (along each tube by arc length and round it by angle; 3D
+   cells on the head and toes), wet keratin's highlight on each; pearl wrap-lit by the beam through the crown (throughShell),
+   lavender at the rim, the manifold's ice-blue from within, 40% in the obsidian. Within 15 deg of the plate's own view the
+   plate itself is laid on her, fading out by 25 deg so it can never stretch. */
+const MPP=CW/1149,RK=1.0;
+const W2L=p=>[p[0]/MPP,(p[1]-CY0)/MPP,p[2]/MPP];          /* page world (m, before breath) -> her local px: x right, y up from her foot, z to the plate's camera */
+const S2L=(x,y,z)=>[x-574.5,1334-y,z];                      /* plate-12 skin px -> local px */
+const g3=a=>`vec3(${a.map(v=>(+v).toFixed(3)).join(",")})`,g1=v=>(+v).toFixed(4);
+const BMN=[-640,-40,-660],BMX=[640,1400,720],BNX=128,BNY=144,BNZ=136;   /* her bounds (local px) and the body bake's lattice: 10 px a voxel */
+const FMV=70;      /* S1's median seen-z offset from the plate's front bake, .499 m: the swelling keeps that far behind it */
+const FDV=178.3;   /* how far each tube swells behind the plate's view (px, 1.27 m): the baked solid then counts 283.1 m^3 (voxels
+                      of (10 MPP)^3, bisected: 150 px 270.8 m^3, 175 281.8, 178.1 283.04, 178.3 283.11, 178.5 283.19). See THE PRESSED BALL. */
+const sminJ=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25;};
+const sdEJ=(q,c,s)=>{const x=(q[0]-c[0])/s[0],y=(q[1]-c[1])/s[1],z=(q[2]-c[2])/s[2],k0=Math.hypot(x,y,z),k1=Math.hypot(x/s[0],y/s[1],z/s[2]);return k0*(k0-1)/Math.max(k1,1e-9);};
+const capJ=(p,a,b,ra,rb)=>{const pa=sub(p,a),ba=sub(b,a),h=clamp(dot(pa,ba)/dot(ba,ba),0,1);return len(sub(pa,scl(ba,h)))-(ra+(rb-ra)*h);};
+function sculptGeo(J){
+ const G={};
+ /* ---- chains: her body (S1 centreline) and the six limb bones; every sample [x,y,z,r] local px ---- */
+ /* S1 pinches stretches it infers hidden to .08 m to keep its gap rule; seen from behind they would be thin necks, so a hidden
+    stretch is held at >= .40 m (the plate's thinnest seen band, the lower inner tube, ~56 px), the tucked tail's last 27 samples
+    keep S1's taper, and the radius is smoothed over 5 samples so no tube steps */
+ const BP=J.body.points,nb=BP.length,r0=BP.map((p,i)=>i<nb-27?Math.max(p[3],.40):p[3]);
+ const rs=r0.map((_,i)=>{let s=0,c=0;for(let k=-2;k<=2;k++){const j=i+k;if(j>=0&&j<nb){s+=r0[j];c++;}}return s/c;});
+ const ch=[];ch.push(BP.map((p,i)=>[...W2L(p),rs[i]/MPP*RK]));
+ const LR={plateL:[75,62,46],plateR:[75,62,46]};                         /* limb radii, px: elbow lump 75 (measured), forearm 62, paw 46 */
+ G.paws=[];
+ for(const s of ["plateL","plateR"]){const F=J.forepaws[s],R=LR[s];
+  /* one arm, one tube: shoulder -> elbow -> wrist -> knuckles through S1's three bone axes (each joint the meeting of two bone
+     ends), Catmull-Rom'd 4 to a bone so the arm bends round, never capped mid-limb */
+  const ends=k=>{const e=F[k],c=W2L(e.c),L=e.semi[0]/MPP;return [add(c,scl(e.axis,-L)),add(c,scl(e.axis,L)),c];};
+  const ua=ends("upper_arm"),fa=ends("forearm"),pw=ends("paw"),near=(E,q)=>len(sub(E[0],q))<len(sub(E[1],q))?0:1;
+  const sh=ua[1-near(ua,fa[2])],el=scl(add(ua[near(ua,fa[2])],fa[near(fa,ua[2])]),.5),wr=scl(add(fa[near(fa,pw[2])],pw[near(pw,fa[2])]),.5),kn=pw[1-near(pw,fa[2])];
+  const K=[[...sh,R[0]],[...el,R[1]+6],[...wr,R[2]],[...kn,34]],C=[];
+  for(let i=0;i<3;i++){const p0=K[Math.max(i-1,0)],p1=K[i],p2=K[i+1],p3=K[Math.min(i+2,3)];
+   for(let s=0;s<4;s++){const t=s/4,t2=t*t,t3=t2*t;C.push(p1.map((_,j)=>.5*(2*p1[j]+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)));}}
+  C.push(K[3]);ch.push(C);
+  /* toes and claws: the claw tips seen, completed to four digits along their own spread (canon C5 open: the plate shows four) */
+  const pc=W2L(F.paw.c),tips=F.claw_tips.map(W2L);
+  while(tips.length<4){const n=tips.length,a=tips[n-1],b=tips[Math.max(n-2,0)],d=n>1?sub(a,b):[40,-8,0];tips.push(add(a,scl(nrm(d),Math.max(len(d),34)*.85)));}
+  for(const t of tips){const dir=nrm(add(nrm(sub(t,pc)),[0,-.6,.35])),cb=sub(t,scl(dir,30)),tb=add(pc,scl(sub(cb,pc),.35)),mid=add(sub(cb,scl(dir,-15)),[0,-3,2]);
+   G.paws.push({tb,cb,mid,t});}}
+ /* parallel-transport frames, and the scale lattice coordinate u along each tube: one scale = 2 pi r / 40 of arc */
+ const S=[];ch.forEach((c,id)=>{let N=null,u=0;c.forEach((p,i)=>{const T=nrm(sub(c[Math.min(i+1,c.length-1)],c[Math.max(i-1,0)]));
+   if(!N){N=nrm(crs(T,Math.abs(T[2])<.9?[0,0,1]:[1,0,0]));}else{N=nrm(sub(N,scl(T,dot(N,T))));}
+   if(i){const q=c[i-1];u+=len(sub(p,q))/(2*Math.PI*(p[3]+q[3])/2/40);}
+   S.push({p,N,u,id});});});
+ G.NS=S.length;G.NG=Math.ceil((G.NS-1)/8);G.W=Math.max(G.NS,G.NG);
+ const D=new Float32Array(G.W*4*4);
+ S.forEach((s,i)=>{D.set([s.p[0],s.p[1],s.p[2],s.p[3]],i*4);D.set([...s.N,s.u],(G.W+i)*4);D.set([s.id,0,0,0],(2*G.W+i)*4);});
+ for(let g=0;g<G.NG;g++){const a=g*8,b=Math.min(a+8,G.NS-1);let c=[0,0,0];for(let i=a;i<=b;i++)c=add(c,S[i].p.slice(0,3));c=scl(c,1/(b-a+1));
+  let r=0;for(let i=a;i<=b;i++)r=Math.max(r,len(sub(S[i].p.slice(0,3),c))+S[i].p[3]);D.set([...c,r+2],(3*G.W+g)*4);}
+ G.D=D;G.S=S;
+ /* ---- head, measured here off plate 12 (skin px, z toward the plate's camera): S1's head frame puts her crown at plate y ~131
+    and her eye centres outside her skull, so the head is fitted to the plate's own landmarks instead. Each part an ellipsoid
+    [x,y,z, semi x,y,z, blend k]: crown y 6 and cheek-to-cheek 300..880 at y 400 (the silhouette), the left cheek's bulge
+    under the eye (330..470, 400..500), the muzzle and snout tip round the nostrils (685,460) and (802,426), the jaw and chin to
+    y 560 under the smile, the two brows over the eyes (S1's brow points (489,289), (802,205)); depths from the canon head
+    (3.20 x 2.10 x 1.86 cm -> 863 x 566 x 501 px): skull 600 px deep, muzzle 70 px proud of the face. */
+ const HE=[[585,235,140,285,230,300,0],[585,320,-60,240,220,240,80],[700,430,300,180,125,200,70],[776,425,400,78,70,110,50],
+  [410,425,280,110,95,150,60],[850,375,220,70,95,125,60],[690,515,330,150,52,160,40],[500,290,330,115,50,110,40],[805,208,232,75,40,90,40]];
+ G.parts=HE.map(e=>[S2L(e[0],e[1],e[2]),[e[3],e[4],e[5]],e[6]]);
+ G.headJ=p=>{let d=1e9;G.parts.forEach(([c,s,k],i)=>{const e=sdEJ(p,c,s);d=i?sminJ(d,e,k):e;});return d;};
+ G.bodyJ=p=>{let d=1e9;for(let i=1;i<S.length;i++)if(S[i].id===S[i-1].id)d=Math.min(d,capJ(p,S[i-1].p,S[i].p,S[i-1].p[3],S[i].p[3]));return d;};
+ G.allJ=p=>sminJ(G.bodyJ(p),G.headJ(p),30);
+ G.grad=(f,p)=>nrm([f(add(p,[1,0,0]))-f(add(p,[-1,0,0])),f(add(p,[0,1,0]))-f(add(p,[0,-1,0])),f(add(p,[0,0,1]))-f(add(p,[0,0,-1]))]);
+ G.surfZ=(x,y,f)=>{let z=900;for(let i=0;i<400;i++){const d=(f||G.allJ)([x,y,z]);if(d<.3)break;z-=Math.max(d*.9,.3);if(z<-700)break;}return z;};
+ const onS=(x,y,sink)=>{const l=S2L(x,y,0);l[2]=G.surfZ(l[0],l[1],G.headJ);return sub(l,scl(G.grad(G.headJ,l),sink));};   /* on her skin where the plate shows it, then sunk */
+ /* eyes: one globe for both (radius 120 px), each sunk until the cap that shows is the plate's disc: 78 px on her right (to the
+    plate's camera) at (504,345), 57 px on her left (turned away) at (819,264) -> sunk sqrt(120^2 - a^2) under her skin */
+ G.eyes=[[504,345,78],[819,264,57]].map(([x,y,a])=>{const s=onS(x,y,0),n=G.grad(G.headJ,s),r=120;return {c:sub(s,scl(n,Math.sqrt(r*r-a*a))),r,s,n,a};});
+ /* S3: only that cap is eye. Her skull curves away from the cap's plane faster than the globe does, so an unclipped globe rose
+    out of her brow round the disc (the ring round her right eye); the globe is now held inside the disc's own cylinder */
+ G.nos=[onS(685,460,4),onS(802,426,3)];
+ G.mouth=J.head.plate_px.mouth.map(([x,y])=>onS(x-16,y-283,1.5));                    /* S1's smile, plate px -> skin px */
+ /* S1's head frame (origin, F snout, N her left, U crown; head-local metres): its ear points land on the plate's own ear points
+    to 1 px (checked: root, tip, top, bottom of both fans), so the frame is trusted for what lies behind her face */
+ const HF=J.head.frame,HO=W2L(HF.origin),h2l=q=>add(HO,scl(add(add(scl(HF.F,q[0]),scl(HF.N,q[1])),scl(HF.U,q[2])),1/MPP));
+ const toH=(v,s)=>{for(let i=0;i<4;i++)v=sub(v,scl(G.grad(G.headJ,v),G.headJ(v)+s));return v;};   /* onto her head, s px under */
+ /* ears (S3): S1's measured fans in 3D, spans 2.259 m (her right) and 2.322 m (her left) root to tip, 5 rays; each root sunk one
+    face scale (19 px, measured here) into her head so the membrane grows out of the skin */
+ G.fins=["plateL","plateR"].map(s=>{const E=J.head.ears[s],o=toH(h2l(E.root),19);
+  const tp=sub(h2l(E.top),o),tq=sub(h2l(E.tip),o),bt=sub(h2l(E.bot),o);
+  let n=nrm(crs(tp,bt));if(dot(n,sub(o,HO))<0)n=scl(n,-1);   /* the membrane's outer face looks away from her skull */
+  const pr=v=>sub(v,scl(n,dot(v,n))),e1=nrm(add(nrm(pr(tp)),nrm(pr(bt)))),e2=crs(n,e1),ang=v=>Math.atan2(dot(v,e2),dot(v,e1));
+  let A=[[ang(tp),len(pr(tp))],[ang(tq),len(pr(tq))],[ang(bt),len(pr(bt))]].sort((a,b)=>a[0]-b[0]);
+  if(A[1][0]-A[0][0]<.05)A[1][0]=A[0][0]+.05;if(A[2][0]-A[1][0]<.05)A[2][0]=A[1][0]+.05;
+  const R=Math.max(...A.map(a=>a[1]));return {o,e1,e2,n,A,b:[...add(o,scl(e1,R*.5)),R*1.15+30]};});
+ /* the back of her skull (S3), in S1's frame, laid on her head and grown in only behind what the plate sees (see crG below):
+    occipital crest: from ear root to ear root over the back of the crown, its apex on the midline at the fans' upper edge
+      (f = mean of the two ear tops, -1.04 m) on the canon cranium (semi 3.072 x 2.016 x 1.786 m); one crown scale proud (S1 25 px);
+    brow ridges: from S1's brow folds back along the skull to the crest, one face scale proud (16 px, the head's scale cells);
+    jaw hinges: where S1's jaw ellipsoid ends behind the smile (f = 2.563 - .945 m, u -.639 m), bulging its own half-height (.285 m) */
+ const EA=J.head.ears,fT=(EA.plateL.top[0]+EA.plateR.top[0])/2,ap=[fT,0,1.786*Math.sqrt(1-(fT/3.072)**2)];
+ const crest=[];for(let i=0;i<=8;i++){const t=i/8,l0=2*(t-.5)*(t-1),l1=-4*t*(t-1),l2=2*t*(t-.5);
+  crest.push(toH(h2l([0,1,2].map(j=>l0*EA.plateL.root[j]+l1*ap[j]+l2*EA.plateR.root[j])),0));}
+ G.ridges=[[]];for(let i=1;i<crest.length;i++)G.ridges[0].push([crest[i-1],crest[i],25]);
+ const HP=J.head.parts;
+ [[HP.brow_L.c,crest[2]],[HP.brow_R.c,crest[6]]].forEach(([b,c])=>{const a=toH(h2l(b),0),R=[];let q=a;
+  for(let i=1;i<=4;i++){const v=toH(add(a,scl(sub(c,a),i/4)),0);R.push([q,v,16]);q=v;}G.ridges.push(R);});
+ const jf=HP.jaw.c[0]-HP.jaw.semi[0],jr=HP.jaw.semi[2]/MPP;
+ G.hinges=[-1,1].map(s=>[toH(h2l([jf,s*HP.cranium.semi[1],HP.jaw.c[2]]),0),jr]);
+ G.HB=[...S2L(640,330,150),470];
+ G.PB=["L","R"].map((_,k)=>{const Q=G.paws.slice(k*4,k*4+4);let c=[0,0,0];Q.forEach(q=>c=add(c,scl(add(q.tb,q.t),.5)));c=scl(c,.25);
+  let r=0;Q.forEach(q=>{r=Math.max(r,len(sub(q.tb,c)),len(sub(q.t,c)));});return [...c,r+22];});
+ return G;}
+
+/* the skull's ridges (crest, two brow ridges) and jaw hinges, each group behind its own bounding sphere */
+function ridgeGLSL(G){
+ const grp=G.ridges.map(R=>{const P=R.flatMap(([a,b])=>[a,b]);let c=[0,0,0];P.forEach(q=>c=add(c,q));c=scl(c,1/P.length);
+  const rb=Math.max(...R.map(([a,b,w])=>Math.max(len(sub(a,c)),len(sub(b,c)))+w));
+  return `if(length(p-${g3(c)})-${g1(rb)}<d+16.){${R.map(([a,b,w])=>`r=min(r,sdCap(p,${g3(a)},${g3(b)},${g1(w)},${g1(w)}));`).join("")}}`;});
+ return grp.join("\n  ")+"\n  "+G.hinges.map(([c,w])=>`r=min(r,length(p-${g3(c)})-${g1(w)});`).join("");}
+/* ---- GLSL: the sculpt's distance fields, shared by the bake and the render ---- */
+function sculptGLSL(G){
+ const parts=G.parts.map(([c,s,k],i)=>i?`d=smin(d,sdE(p-${g3(c)},${g3(s)}),${g1(k)});`:`float d=sdE(p-${g3(c)},${g3(s)});`).join("\n ");
+ const mouth=G.mouth.slice(1).map((p,i)=>`m=min(m,sdCap(p,${g3(G.mouth[i])},${g3(p)},3.5,3.5));`).join("");
+ const fins=G.fins.map((f,k)=>`fin1(p,${g3(f.o)},${g3(f.e1)},${g3(f.e2)},${g3(f.n)},vec3(${f.A.map(a=>g1(a[0])).join(",")}),vec3(${f.A.map(a=>g1(a[1])).join(",")}),x${k})`);
+ const toes=G.paws.map(q=>`d=smin(d,sdCap(p,${g3(q.tb)},${g3(q.cb)},17.,12.),8.);`).join("\n ");
+ const claws=G.paws.map(q=>`c=min(c,min(sdCap(p,${g3(q.cb)},${g3(q.mid)},9.5,6.5),sdCap(p,${g3(q.mid)},${g3(q.t)},6.5,1.)));`).join("\n ");
+ return `
+const vec3 BMN=${g3(BMN)},BMX=${g3(BMX)};
+const int NS=${G.NS},NG=${G.NG};const float CK=34.;
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float smax(float a,float b,float k){return -smin(-a,-b,k);}
+float sdE(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/max(k1,1e-6);}
+float sdCap(vec3 p,vec3 a,vec3 b,float ra,float rb){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-mix(ra,rb,h);}
+/* her body: every tube a chain of round cones along the centreline; coils that touch meet in a soft crease (k 34 px = 24 cm),
+   a tube's own neighbours join hard (they are one tube). Groups farther than the nearest tube found so far are skipped. */
+float capMin(vec3 p,out int iS,out float hS,out float d1,out float d2){d1=1e5;d2=1e5;float cc=-1.;int i1=-99;hS=0.;
+ for(int g=0;g<NG;g++){vec4 Gs=texelFetch(uSeg,ivec2(g,3),0);if(length(p-Gs.xyz)-Gs.w>d1+CK)continue;
+  int a=g*8;vec4 P0=texelFetch(uSeg,ivec2(a,0),0);float c0=texelFetch(uSeg,ivec2(a,2),0).x;
+  for(int j=1;j<=8;j++){int i=a+j;if(i>=NS)break;vec4 P1=texelFetch(uSeg,ivec2(i,0),0);float c1=texelFetch(uSeg,ivec2(i,2),0).x;
+   if(c0==c1){vec3 pa=p-P0.xyz,ba=P1.xyz-P0.xyz;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);float d=length(pa-ba*h)-mix(P0.w,P1.w,h);
+    bool far=abs(i-i1)>6||c1!=cc;
+    if(d<d1){if(far&&i1>=0)d2=min(d2,d1);d1=d;i1=i;hS=h;cc=c1;}else if(far)d2=min(d2,d);}
+   P0=P1;c0=c1;}}
+ iS=i1;return smin(d1,d2,CK);}
+/* THE PRESSED BALL (S3). The plate's measured closed solid (chioni_depth.png, lane 1: R its front, G its back, x CDZ = 574.5 px;
+   it encloses 312.18 m^3) bounds her; canon mass makes her 283.1 m^3 of flesh in it (42 g / 1050 kg/m^3 x 192^3 = .9069 of it,
+   round coils pressed together). S1's tubes hold only 116 m^3 of that: each is the half-width of the band the plate shows, the
+   rest of it pressed behind its neighbours. So behind what the plate sees, every tube swells by FD (set so her whole solid is
+   283.1 m^3, counted in the baked lattice) until it meets its neighbours and the plate's back, and no nearer the plate's camera
+   than FM behind its front (S1's median seen-z offset from that front, .499 m), so from the plate's own view nothing changes.
+   Each swollen coil is pressed flat on that shell by itself, its edges rounding off over the plate's crease width (the 81 px
+   blackhat that found her creases), and only then joined to its neighbour in the coils' own crease: so the pressed coils still
+   part in valleys at her back as they do at her front. */
+const float FM=${FMV}.,FD=${FDV.toFixed(1)},FK=81.;
+/* the plate's solid (inside its silhouette, between its back and FM behind its front) as a true signed distance: built once
+   on her lattice by an exact Euclidean transform (shellField), so the march can step through it at full stride */
+float shellD(vec3 p){vec3 tc=(p-BMN)/(BMX-BMN),c=clamp(tc,0.,1.);return texture(uEnv,c).r+length((tc-c)*(BMX-BMN));}
+float frontD(vec3 p){vec2 uv=clamp(vec2((p.x+574.5)/1149.,(1334.-p.y)/1334.),0.,1.);return p.z-textureLod(uDep,uv,0.).r*574.5+FM;}   /* > 0: nearer the plate's camera than FM behind what it sees */
+float bodyD(vec3 p,out int iS,out float hS){float d1,d2;capMin(p,iS,hS,d1,d2);float e=shellD(p);
+ return smin(smin(d1,d2,CK),smin(smax(d1-FD,e,FK),smax(d2-FD,e,FK),CK),CK);}
+const vec4 EYL=vec4(${g3(G.eyes[0].c)},${g1(G.eyes[0].r)}),EYR=vec4(${g3(G.eyes[1].c)},${g1(G.eyes[1].r)});
+const vec4 EAL=vec4(${g3(G.eyes[0].s)},${g1(G.eyes[0].a)}),EAR=vec4(${g3(G.eyes[1].s)},${g1(G.eyes[1].a)});
+const vec3 ENL=${g3(G.eyes[0].n)},ENR=${g3(G.eyes[1].n)};
+float apert(vec3 p,vec4 A,vec3 n){vec3 q=p-A.xyz;return length(q-n*dot(q,n))-A.w;}   /* the plate's eye disc, as a cylinder down her skin's normal */
+/* her head (ellipsoids fitted to the plate), the eyes' sockets (the globe 9 px clear, only inside the disc), nostrils and the
+   smile cut in; behind what the plate sees, the crest, brow ridges and jaw hinges are laid on */
+float headD(vec3 p){
+ ${parts}
+ float fg=frontD(p);                                        /* only behind what the plate sees; each group walked only if near */
+ if(fg<16.){float r=1e5;
+  ${ridgeGLSL(G)}
+  d=smin(d,smax(r,fg,16.),16.);}
+ d=smax(d,-max(length(p-EYL.xyz)-EYL.w-9.,apert(p,EAL,ENL)-9.),16.);d=smax(d,-max(length(p-EYR.xyz)-EYR.w-9.,apert(p,EAR,ENR)-9.),16.);
+ d=smax(d,-(length(p-${g3(G.nos[0])})-11.),7.);d=smax(d,-(length(p-${g3(G.nos[1])})-9.),7.);
+ float m=1e5;${mouth}d=smax(d,-m,6.);
+ return d;}
+float eyeD(vec3 p){return min(max(length(p-EYL.xyz)-EYL.w,apert(p,EAL,ENL)),max(length(p-EYR.xyz)-EYR.w,apert(p,EAR,ENR)));}
+/* a fin-ear: a cupped membrane fanned from its root, its edge through the measured top, tip and bottom (quadratic in angle),
+   5 rays standing proud, the edge scalloped between their ends; FX keeps how far out (0 root .. 1 edge) the nearest fin was met */
+float FX=0.;
+float fin1(vec3 p,vec3 o,vec3 e1,vec3 e2,vec3 n,vec3 A,vec3 R,out float xo){vec3 d=p-o;vec3 q=vec3(dot(d,e1),dot(d,e2),dot(d,n));
+ float rho=length(q.xy),ph=atan(q.y,q.x),pc=clamp(ph,A.x,A.z),t=(pc-A.x)/(A.z-A.x);
+ float Rf=R.x*(pc-A.y)*(pc-A.z)/((A.x-A.y)*(A.x-A.z))+R.y*(pc-A.x)*(pc-A.z)/((A.y-A.x)*(A.y-A.z))+R.z*(pc-A.x)*(pc-A.y)/((A.z-A.x)*(A.z-A.y));
+ float ray=pow(abs(cos(12.566371*t)),6.);Rf*=1.-.07*(1.-ray);
+ float x=clamp(rho/Rf,0.,1.),h=q.z+.10*Rf*x*x,th=mix(7.,2.2,x)+4.5*ray*(1.-.55*x);
+ float d2=max(rho-Rf,max(A.x-ph,ph-A.z)*rho);vec2 w=vec2(d2,abs(h)-th);xo=x;return (min(max(w.x,w.y),0.)+length(max(w,0.)))*.8;}
+const vec4 FB0=vec4(${g3(G.fins[0].b.slice(0,3))},${g1(G.fins[0].b[3])}),FB1=vec4(${g3(G.fins[1].b.slice(0,3))},${g1(G.fins[1].b[3])});
+float finD(vec3 p){float x0,x1,a=${fins[0]},b=${fins[1]};FX=a<b?x0:x1;return min(a,b);}
+const vec4 PB0=vec4(${g3(G.PB[0].slice(0,3))},${g1(G.PB[0][3])}),PB1=vec4(${g3(G.PB[1].slice(0,3))},${g1(G.PB[1][3])});
+/* toes and claws: each claw a curved cone, 9.5 px at its root to a point (plate 15: pearl keratin, translucent) */
+float pawD(vec3 p,out float cl){float d=1e5,c=1e5;
+ ${toes}
+ ${claws}
+ cl=c<d?1.:0.;return min(d,c);}
+const vec4 HB=vec4(${g3(G.HB.slice(0,3))},${g1(G.HB[3])});
+`;}
+const CZ_VS=`#version 300 es
+precision highp float;layout(location=0) in vec3 aP;uniform mat4 uVP;uniform vec4 uXf;uniform float uMirY;out vec3 vW;
+void main(){vec3 p=vec3(aP.x*uXf.x,aP.y*uXf.y+uXf.z,aP.z*uXf.x);if(uMirY>0.)p.y=2.*uMirY-p.y;vW=p;gl_Position=uVP*vec4(p,1.);}`;
+function sculptFS(G,enc){return `#version 300 es
+precision highp float;precision highp sampler3D;
+in vec3 vW;uniform mat4 uVP;uniform vec3 uCam;uniform vec4 uXf;uniform float uTime,uMirY,uFade,uEY,uPix;uniform int uSteps;
+uniform highp sampler2D uSeg;uniform sampler3D uBody,uEnv;uniform sampler2D uImg,uDep;out vec4 o;
+${sculptGLSL(G)}
 ${EGG_GLSL}
-/* THROUGH THE SHELL: the beam reaches her only through the crown. Walk from her surface up the beam to the inner face,
-   find the shield it passes: a broken-away shield lets the beam in clean; an intact one focuses it through its dome
-   (a lens: bright at the crown of the shield, falling to the seam), tints it with the crystal and is shadowed by the frost. */
 vec3 throughShell(vec3 w,vec3 L){vec3 q=w-vec3(0.,uEY,0.),n;float lo=0.,hi=2.2*B;
  for(int i=0;i<14;i++){float m=.5*(lo+hi);if(dEgg(q+L*m,n)<-T)lo=m;else hi=m;}
  Sc S=scale(q+L*hi);if(S.cf>S.lip)return vec3(1.);
  float dm=domeOf(S),seam=1.-smoothstep(0.,.06,S.seam);
- float lens=.62+.55*pow(dm,2.);          /* dome focuses toward its crown; softened by the penumbra the beam's width throws over the 2-3 m fall */
- return vec3(.84,.79,1.)*lens*(1.-.35*seam);}                                /* crystal transmits violet-white; seams block */
-vec3 scl(vec2 q){vec2 O=vec2(.34,.53),Z=vec2(.26,.13),m=1.-abs(mod(q/Z,2.)-1.),pu=O+Z*m;     /* her scales from the great coil, */
- return texture(uImg,pu).rgb-textureLod(uImg,pu,5.).rgb;}                                   /* mirror-tiled, baked light removed */
-vec3 eye(vec2 uv,vec2 c,float r,float seed){vec2 q=(uv-c)/r;float l=length(q);if(l>1.)return vec3(0);
- vec2 g=q*14.;vec2 id=floor(g),f=fract(g)-.5;float hs=h2(id+seed),on=step(.82,hs);
- float tw=.5+.5*sin(uTime*(1.2+2.5*h2(id+3.))+hs*40.);float st=on*exp(-dot(f,f)*40.)*tw;
- vec3 col=hs<.86?vec3(1.):hs<.91?vec3(1.,.8,.4):hs<.96?vec3(.75,.55,1.):vec3(.4,1.,.7);
- return col*st*.9*smoothstep(1.,.75,l);}
-void main(){vec4 c=texture(uImg,vUV);if(c.a<.5)discard;vec3 col=c.rgb*1.049;
- /* her scales stay crisp when the eye comes close: the plate's own fine detail (its band above mip 1.2, every scale edge and
-    glint) lifted by half, as a lens resolves what a texture filter softens. Detail from the photograph only, nothing invented. */
- col+=(c.rgb-textureLod(uImg,vUV,1.2).rgb)*.5*clamp(1.5-length(fwidth(vUV))*1149.,0.,1.);   /* full when a texel spans >= 1.5 px (1149 px plate width), none when minified */
- vec3 Nw=normalize(cross(dFdx(vW),dFdy(vW)));if(dot(Nw,uCam-vW)<0.)Nw=-Nw;vec3 Vw=normalize(uCam-vW);
- {vec3 Pq=vec3(vW.x/${CW.toFixed(4)},(vW.y-${CY0.toFixed(4)})/${CH.toFixed(4)},vW.z/${CW.toFixed(4)});   /* her body in plate units */
-  /* (corrected) the stretch that matters is the plate laid onto her surface, which does not depend on the eye:
-     stretch = 1/|n.z| with n from her own baked depth (smooth, 2 texels each way), not from screen facets.
-     Plate held to stretch 1.6x, gone by 2.2x; those walls were seen edge-on by the photograph and take her pearl scales. */
-  vec2 dt=2./vec2(textureSize(uDepF,0));
-  float zx=(textureLod(uDepF,vUV+vec2(dt.x,0),1.).r-textureLod(uDepF,vUV-vec2(dt.x,0),1.).r)*${CDZ.toFixed(4)}/(2.*dt.x*${CW.toFixed(4)});
-  float zy=(textureLod(uDepF,vUV+vec2(0,dt.y),1.).r-textureLod(uDepF,vUV-vec2(0,dt.y),1.).r)*${CDZ.toFixed(4)}/(2.*dt.y*${CH.toFixed(4)});
-  vec2 d1=1./vec2(textureSize(uDepF,0));                                   /* and at full resolution, so no cliff hides in the blur */
-  float zx0=(textureLod(uDepF,vUV+vec2(d1.x,0),0.).r-textureLod(uDepF,vUV-vec2(d1.x,0),0.).r)*${CDZ.toFixed(4)}/(2.*d1.x*${CW.toFixed(4)});
-  float zy0=(textureLod(uDepF,vUV+vec2(0,d1.y),0.).r-textureLod(uDepF,vUV-vec2(0,d1.y),0.).r)*${CDZ.toFixed(4)}/(2.*d1.y*${CH.toFixed(4)});
-  float nz=min(1./sqrt(1.+zx*zx+zy*zy),1./sqrt(1.+zx0*zx0+zy0*zy0)),isoW=smoothstep(1./2.2,1./1.6,nz);
-  vec3 Nd=uSide>0.?normalize(vec3(-zx,zy,1.)):Nw;                          /* her smooth surface normal from the bake (front); the back keeps its facets */
-  vec3 wt=pow(abs(Nd),vec3(4.));wt/=wt.x+wt.y+wt.z;                         /* triplanar: each wall takes the axis facing it, never stretched */
-  vec3 hpS=wt.z*scl(Pq.xy)+wt.x*scl(Pq.zy)+wt.y*scl(Pq.xz);
-  vec3 Lb=normalize(vec3(-.30,.85,.40));                                  /* the beam from above, leaning as the plate's key */
-  vec3 tS=throughShell(vW,Lb);
-  vec3 lit=vec3(.34)+.72*max(dot(Nd,Lb),0.)*tS+.10*pow(1.-max(dot(Nd,Vw),0.),2.);
-  /* a fold (under her chin, under her paws) the photograph saw edge-on: its skin is the skin at the fold's lip, so it takes the
-     plate's colour 6 texels toward the nearer surface (up her depth gradient), softened to mip 1.5, with her scales on top */
-  vec2 gU=vec2(zx,zy);vec2 nearUV=vUV+(dot(gU,gU)>1e-8?normalize(gU):vec2(0.))*6./vec2(textureSize(uImg,0));
-  vec3 lipC=textureLod(uImg,nearUV,.5).rgb*1.049;
-  vec3 pearl=(mix(vec3(.80,.79,.82),lipC,.6)+hpS*1.1)*max(lit,vec3(.62));              /* pearl albedo measured off the plate's coils, led by the fold's own lip */
-  float rimK=1.-smoothstep(.39,.60,vD),front=smoothstep(.62,.85,normalize(uCam-vW).z);   /* rim band; how squarely she is seen from the front:
-   1 at the plate's own view (V.z .98), .93 at the +-34 deg canon turn (V.z .81), 0 by 52 deg (V.z .62) so steep head walls take pearl, not a smeared plate */
-
-  float plateW=uSide>0.?isoW*mix(1.,front,rimK):0.;
-  col=mix(pearl,col*mix(vec3(1.),tS,.45),plateW);}                         /* the photograph too takes the shell's light, at its key's share */   /* rim t=.08..20 -> shell .39..60 */   /* measured: plate p95 221.3 vs render 210.7 after the lens vignette -> x1.049 */
- float T4=${T4.toFixed(4)},br=.62+.38*sin(6.2831853*uTime/T4);
- if(uSide>0.)col+=eye(vUV,vec2(.439,.259),.068,1.)+eye(vUV,vec2(.713,.198),.050,7.);   /* her two galaxy eyes, stars turning */
- vec3 gc=vec3(127.,216.,255.)/255.;                                     /* the manifold, glowing from within */
- col+=gc*.10*br*exp(-dot(vUV-vec2(.52,.56),vUV-vec2(.52,.56))/.035)*(.4+.6*vD)*(uSide>0.?1.:.6);   /* the torus sits mid-body: seen through both faces */
- col+=gc*.06*br*pow(1.-max(dot(Nw,Vw),0.),3.);                          /* its light at her rim: Fresnel, where her skin turns from the eye */
- if(uMirY>0.){float k=clamp((uMirY-vW.y)/${(CH*.6).toFixed(3)},0.,1.);o=vec4(col*.40,(1.-k)*uFade);return;}
- o=vec4(col,1.);}`;
+ return vec3(.84,.79,1.)*(.62+.55*pow(dm,2.))*(1.-.35*seam);}
+vec3 L2W(vec3 l){return vec3(l.x*uXf.x,l.y*uXf.y+uXf.z,l.z*uXf.x);}
+vec3 W2Lc(vec3 w){return vec3(w.x/uXf.x,(w.y-uXf.z)/uXf.y,w.z/uXf.x);}
+float bodyT(vec3 p){vec3 tc=(p-BMN)/(BMX-BMN),c=clamp(tc,0.,1.);float d=texture(uBody,c).r;${enc?"d=(d-.5)*512.;":""}return d+length((tc-c)*(BMX-BMN));}
+float rest(vec3 p,float d){
+ if(length(p-HB.xyz)-HB.w<d+30.)d=smin(d,headD(p),30.);
+ d=min(d,eyeD(p));
+ if(min(length(p-FB0.xyz)-FB0.w,length(p-FB1.xyz)-FB1.w)<d+6.)d=smin(d,finD(p),6.);
+ if(min(length(p-PB0.xyz)-PB0.w,length(p-PB1.xyz)-PB1.w)<d+8.){float cl;d=smin(d,pawD(p,cl),8.);}
+ return d;}
+/* the march: body and head from the lattice (baked together), the thin parts (eyes, fins, toes) exact */
+float sceneM(vec3 p){float d=min(bodyT(p),eyeD(p));
+ if(min(length(p-FB0.xyz)-FB0.w,length(p-FB1.xyz)-FB1.w)<d+6.)d=smin(d,finD(p),6.);
+ if(min(length(p-PB0.xyz)-PB0.w,length(p-PB1.xyz)-PB1.w)<d+8.){float cl;d=smin(d,pawD(p,cl),8.);}
+ return d;}
+float sceneF(vec3 p){int i;float h;return rest(p,bodyD(p,i,h));}
+vec3 nrmF(vec3 p,float e){vec2 k=vec2(1,-1);return normalize(k.xyy*sceneF(p+k.xyy*e)+k.yyx*sceneF(p+k.yyx*e)+k.yxy*sceneF(p+k.yxy*e)+k.xxx*sceneF(p+k.xxx*e));}
+float hs3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+float hs2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(mix(hs3(i),hs3(i+vec3(1,0,0)),f.x),mix(hs3(i+vec3(0,1,0)),hs3(i+vec3(1,1,0)),f.x),f.y),
+            mix(mix(hs3(i+vec3(0,0,1)),hs3(i+vec3(1,0,1)),f.x),mix(hs3(i+vec3(0,1,1)),hs3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float gL=0.;
+float skin1(vec2 q,vec2 c,vec2 h){vec2 t=abs(mod(q/h+1.,4.)-2.)-1.;vec2 uv=(c+h*t)/vec2(1149.,1334.);
+ return dot(textureLod(uImg,uv,gL).rgb,vec3(.333))/max(dot(textureLod(uImg,uv,6.5).rgb,vec3(.333)),.15);}
+float skin3(vec3 p,vec3 n,vec2 c,vec2 h,float k){vec3 w=pow(abs(n),vec3(6.));w/=w.x+w.y+w.z;
+ return w.x*skin1(p.zy*k,c,h)+w.y*skin1(p.xz*k,c,h)+w.z*skin1(p.xy*k,c,h);}
+const vec2 PCB=vec2(540.,785.),PHB=vec2(180.,90.),PCH=vec2(520.,145.),PHH=vec2(90.,60.);
+vec3 envC(vec3 R){return vec3(.035,.035,.05)+vec3(.498,.847,1.)*.12*smoothstep(-.05,-.7,R.y)+vec3(1.,.992,.973)*.75*smoothstep(.45,1.,R.y);}   /* dark room, the glowing pool below, the beam's halo above */
+/* her galaxy eye: a glossy black dome (cornea n 1.376); inside, seen through it, star cells at depth and a violet-blue cloud */
+vec3 eyeShade(vec3 p,vec3 rd,vec4 E,float seed,vec3 Lb){vec3 n=normalize(p-E.xyz),V=-rd;float NV=max(dot(n,V),0.),F=.04+.96*pow(1.-NV,5.);
+ vec3 r=refract(rd,n,1./1.376),acc=vec3(0.);
+ for(int i=0;i<10;i++){vec3 q=(p+r*E.w*(.06+.17*float(i))-E.xyz)/E.w;if(dot(q,q)>1.)break;
+  vec3 g=q*9.+seed,id=floor(g),fq=fract(g)-.5;float h=hs3(id),on=step(.30,h);
+  vec3 off=(vec3(hs3(id+1.7),hs3(id+2.9),hs3(id+5.3))-.5)*.6;
+  float tw=.55+.45*sin(uTime*(1.2+2.5*hs3(id+3.))+h*40.),st=on*exp(-dot(fq-off,fq-off)*90.)*tw;
+  vec3 col=h<.70?vec3(1.):h<.80?vec3(1.,.8,.4):h<.92?vec3(.75,.55,1.):vec3(.4,1.,.7);   /* white, gold, violet, emerald (canon) */
+  acc+=col*st*1.3;
+  float nb=vn(q*2.6+seed)*.65+vn(q*5.3-seed)*.35;                     /* the nebula the plate shows: violet and blue clouds, a pale core */
+  acc+=mix(vec3(.35,.12,.65),vec3(.25,.55,1.),nb)*pow(nb,2.4)*.22*(1.15-dot(q,q))+vec3(.75,.7,1.)*exp(-5.*dot(q,q))*.05;}
+ vec3 H=normalize(Lb+V);float sp=pow(max(dot(n,H),0.),900.)*9.+pow(max(dot(n,H),0.),90.)*.25;
+ return (vec3(.035)+acc)*(1.-F)+envC(reflect(rd,n))*F*1.6+vec3(1.,.99,.97)*sp;}
+void main(){bool mir=uMirY>0.;vec3 pw=vW,ce=uCam;if(mir){pw.y=2.*uMirY-pw.y;ce.y=2.*uMirY-ce.y;}
+ vec3 ro=W2Lc(ce),rd=normalize(W2Lc(pw)-ro);
+ vec3 iv=1./rd,ta=(BMN-ro)*iv,tb=(BMX-ro)*iv,tn=min(ta,tb),tf=max(ta,tb);
+ float t0=max(max(max(tn.x,tn.y),tn.z),0.),t1=min(min(tf.x,tf.y),tf.z);if(t0>=t1)discard;
+ /* sphere tracing with over-relaxation (Keinert et al. 2014): steps of 1.25 d, falling back to d when they overshoot */
+ float t=t0,om=1.25,prevR=0.,stepL=0.,bestE=1e5,bestT=t0;bool hit=false;
+ for(int i=0;i<96;i++){if(i>=uSteps)break;float sd=sceneM(ro+rd*t),rad=abs(sd);
+  bool fl=om>1.&&(rad+prevR)<stepL;if(fl){stepL-=om*stepL;om=1.;}else stepL=sd*om;
+  prevR=rad;float e=rad/max(t,1.);if(!fl&&e<bestE){bestE=e;bestT=t;}
+  if(!fl&&e<uPix*.6){hit=true;break;}
+  t+=stepL;if(t>t1)break;}
+ if(!hit){if(bestE<uPix*3.)t=bestT;else discard;}
+ vec3 p=ro+rd*t;for(int k=0;k<2;k++)p+=rd*sceneF(p);
+ float eps=max(.35,length(p-ro)*uPix);vec3 N=nrmF(p,eps),V=-rd;
+ vec3 Lb=normalize(vec3(-.30,.85,.40));                       /* the beam from above, leaning as the plate's key */
+ vec3 w=L2W(p),tS=throughShell(w,Lb);
+ int iS;float hS;float dB=bodyD(p,iS,hS),dH=length(p-HB.xyz)-HB.w<20.?headD(p):1e5,dE=eyeD(p),dF=1e5,dP=1e5,cl=0.;
+ if(min(length(p-FB0.xyz)-FB0.w,length(p-FB1.xyz)-FB1.w)<20.)dF=finD(p);
+ if(min(length(p-PB0.xyz)-PB0.w,length(p-PB1.xyz)-PB1.w)<20.)dP=pawD(p,cl);
+ float dmin=min(min(dB,dH),min(dF,dP));
+ /* light that reaches her: occlusion from her own coils, and the beam's soft shadow */
+ float ao=1.,sh=1.;
+ {float a1=sceneM(p+N*14.),a2=sceneM(p+N*42.);ao=clamp(1.-.55*(14.-a1)/14.-.35*(42.-a2)/42.,.15,1.);}
+ if(!mir){float ts=5.;for(int i=0;i<12;i++){float h=sceneM(p+N*2.+Lb*ts);sh=min(sh,7.*h/ts);ts+=clamp(h,8.,120.);if(sh<.02||ts>1100.)break;}
+  sh=clamp(sh,0.,1.);sh=sh*sh*(3.-2.*sh);}
+ float NV=max(dot(N,V),0.),Fr=.04+.96*pow(1.-NV,5.);
+ vec3 col;
+ if(dE<=dmin+.5){vec4 E=length(p-EYL.xyz)-EYL.w<length(p-EYR.xyz)-EYR.w?EYL:EYR;col=eyeShade(p,rd,E,E==EYL?1.:7.,Lb)*mix(.75,1.,sh);}
+ else if(dF<=dmin+.5){                                              /* fin: smooth translucent pearl membrane; the beam shows through it */
+  /* plate 12, her right fan: (208,206,213) across it, (192,187,221) at 90% out to its edge (lavender, B-R +29), thinning there */
+  float ex=smoothstep(.70,.95,FX);vec3 fa=mix(vec3(208.,206.,213.),vec3(192.,187.,221.),ex)/255.;
+  float wrap=max((dot(N,Lb)+.5)/1.5,0.),bk=max(dot(-N,Lb),0.);
+  col=fa*(.30*ao+.78*wrap*tS*sh)+mix(vec3(.95,.92,1.),vec3(192.,187.,221.)/221.,ex)*(.30+.30*ex)*bk*tS;   /* the thin edge lets the beam through */
+  vec3 H=normalize(Lb+V);col+=vec3(1.)*(pow(max(dot(N,H),0.),70.)*.9*sh+Fr*.4)+envC(reflect(-V,N))*Fr;
+  col+=vec3(.62,.50,.95)*pow(1.-NV,3.)*.18;}
+ else if(dP<=dmin+.5&&cl>.5){                                       /* claw: translucent pearl-ivory keratin, glassy */
+  float wrap=max((dot(N,Lb)+.6)/1.6,0.);col=vec3(.93,.90,.86)*(.34*ao+.70*wrap*tS*sh);
+  vec3 H=normalize(Lb+V);col+=vec3(1.)*pow(max(dot(N,H),0.),160.)*2.2*sh+envC(reflect(-V,N))*Fr*1.4;}
+ else{                                                               /* her skin: pearl beads */
+  float wH=dH<1e4?smoothstep(-14.,14.,min(dB,dP)-dH):0.,wP=dP<1e4?smoothstep(-6.,6.,min(dB,dH)-dP):0.;
+  vec3 Nb=N;float cav=0.,hc=.5,det=1.;gL=log2(max(2.*length(p-ro)*uPix,1.));
+  if(wH<.999&&iS>0){vec4 P0=texelFetch(uSeg,ivec2(iS-1,0),0),P1=texelFetch(uSeg,ivec2(iS,0),0);
+   vec4 F0=texelFetch(uSeg,ivec2(iS-1,1),0),F1=texelFetch(uSeg,ivec2(iS,1),0);
+   vec3 Tt=normalize(P1.xyz-P0.xyz),ax=mix(P0.xyz,P1.xyz,hS),Nf=mix(F0.xyz,F1.xyz,hS);Nf=normalize(Nf-Tt*dot(Nf,Tt));vec3 Bf=cross(Tt,Nf);
+   vec3 rv=p-ax;
+   /* where the skin turns round a tube's end (the tail tip, the knuckles) the angle round it converges: there the same scales
+      are laid in 3D cells of the same spacing instead */
+   float wc=smoothstep(.35,.70,abs(dot(normalize(rv),Tt)));
+   /* S3: and wherever the lattice stretches: round the tube a row spans rho/r of its spacing (rho: the skin's distance from the
+      axis, past r in a crease or where the tube has swollen), along it 1 - k.rho on a bend (k from the tube's neighbouring
+      segments). The plate's own cells spread 27-31 px (ln 31/27 = .138): past that the cells turn 3D, wholly by twice it. */
+   vec3 rp=rv-Tt*dot(rv,Tt);float rho=max(length(rp),1.);
+   {float la=abs(log(rho/mix(P0.w,P1.w,hS)));
+    int ia=max(iS-2,0),ib=min(iS+1,NS-1);float c0=texelFetch(uSeg,ivec2(iS,2),0).x;
+    vec4 Pa=texelFetch(uSeg,ivec2(ia,0),0),Pb=texelFetch(uSeg,ivec2(ib,0),0);
+    bool ga=ia<iS-1&&texelFetch(uSeg,ivec2(ia,2),0).x==c0,gb=ib>iS&&texelFetch(uSeg,ivec2(ib,2),0).x==c0;
+    vec3 Ta=ga?normalize(P0.xyz-Pa.xyz):Tt,Tb=gb?normalize(Pb.xyz-P1.xyz):Tt;
+    float sl=length(P1.xyz-P0.xyz)+(ga?.5*length(P0.xyz-Pa.xyz):0.)+(gb?.5*length(Pb.xyz-P1.xyz):0.);
+    float lb=abs(log(max(1.-dot((Tb-Ta)/max(sl,1.),rp),.05)));
+    wc=max(wc,smoothstep(.138,.276,max(la,lb)));}
+   if(wc<.999){float th=atan(dot(rv,Bf),dot(rv,Nf));vec3 Tc=normalize(cross(Tt,rp/rho));
+    det=skin1(vec2(mix(F0.w,F1.w,hS)*27.,th/6.2831853*1080.),PCB,PHB);}
+   if(wc>0.)det=mix(det,skin3(p,N,PCB,PHB,clamp(27.*40./(6.2831853*rho),1.,2.)),wc);}
+  if(wH>.001)det=mix(det,skin3(p,N,PCH,PHH,1.),wH);
+  if(wP>.001)det=mix(det,skin3(p,N,PCH,PHH,1.5),wP);
+  det=clamp(det,.35,1.6);cav=clamp((.85-det)*2.,0.,1.);Nb=N;
+  vec3 alb=vec3(.81,.80,.81)*det;                      /* pearl: the plate's coils read neutral, B - R = 3 of 255 */
+  float wrap=max((dot(Nb,Lb)+.35)/1.35,0.),nv=max(dot(Nb,V),0.),Fb=.04+.96*pow(1.-nv,5.);
+  col=alb*(vec3(.30,.30,.31)*ao+.95*wrap*mix(vec3(1.),tS,.6)*sh)*(1.-.16*cav);   /* seams soft as in the plate (its scale seams dip ~16%, not 36); matched to the plate: key x.95, the shell's violet at .6 (it ran B-R 15-20 against the plate's 3) */
+  vec3 H=normalize(Lb+V);float nh=max(dot(Nb,H),0.);
+  col+=vec3(1.,.99,.97)*(pow(nh,60.)*.35+pow(nh,14.)*.05)*sh*(1.-cav)*det*det*tS;   /* the wet highlight on each bead's crown: a sharp glint in a soft sheen */
+  col+=envC(reflect(-V,Nb))*Fb*ao*(1.-.7*cav);
+  col+=vec3(.62,.50,.95)*pow(1.-NV,3.)*.12*ao;col*=.88;col=mix(col,.62+.38*(1.-exp(-(col-.62)/.38)),step(.62,col));}                    /* lavender at her rim: light scattered back out of the pearl */
+ float br=.62+.38*sin(6.2831853*uTime/${T4.toFixed(4)});vec3 gc=vec3(127.,216.,255.)/255.;
+ vec2 gq=p.xy-vec2(22.5,587.);col+=gc*.10*br*exp(-dot(gq,gq)/50400.)*(.4+.6*clamp((p.z+575.)/1150.,0.,1.));   /* the manifold, glowing from within */
+ col+=gc*.06*br*pow(1.-NV,3.);
+ if(mir){float k=clamp((w.y-uMirY)/${(CH*.6).toFixed(3)},0.,1.);gl_FragDepth=gl_FragCoord.z;o=vec4(col*.40,(1.-k)*uFade);return;}
+ /* the plate, laid on her where the eye is within 15 deg of its own view (gone by 25), on what the plate itself could see,
+    held where her surface faces its camera (stretch 1/N.z under 2.2) */
+ {vec3 vc=normalize(ro-vec3(0.,667.,0.));float ang=degrees(acos(clamp(vc.z,-1.,1.))),wv=1.-smoothstep(35.,62.,ang);
+  if(wv>0.){vec2 uv=vec2((p.x+574.5)/1149.,(1334.-p.y)/1334.);vec4 pc=texture(uImg,uv);
+   float vis=1.,tz=3.;for(int i=0;i<10;i++){float h=sceneM(p+N*1.5+vec3(0.,0.,tz));if(h<.4){vis=0.;break;}tz+=max(h,3.);if(tz>800.)break;}
+   float wp=wv*pc.a*mix(vis*smoothstep(.15,.55,N.z),1.,1.-smoothstep(12.,26.,ang))*step(0.,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);
+   col=mix(col,pc.rgb*1.049*mix(vec3(1.),tS,.45),wp);}}
+ vec4 cp=uVP*vec4(w,1.);gl_FragDepth=clamp(cp.z/cp.w*.5+.5,0.,1.);o=vec4(col,1.);}`;}
+const BAKE_VS=`#version 300 es
+void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`;
+function bakeFS(G,enc){return `#version 300 es
+precision highp float;precision highp sampler3D;uniform float uL;uniform highp sampler2D uSeg;uniform sampler2D uDep;uniform sampler3D uEnv;out vec4 o;
+${sculptGLSL(G)}
+void main(){vec3 p=BMN+vec3(gl_FragCoord.xy,uL+.5)/vec3(${BNX}.,${BNY}.,${BNZ}.)*(BMX-BMN);int i;float h;float d=bodyD(p,i,h);d=smin(d,headD(p),30.);o=vec4(${enc?"clamp(d/512.+.5,0.,1.)":"d"},0.,0.,1.);}`;}
+/* the box she is marched in: its faces wound counter-clockwise seen from outside */
+function boxVerts(){const c=[(BMN[0]+BMX[0])/2,(BMN[1]+BMX[1])/2,(BMN[2]+BMX[2])/2],h=[(BMX[0]-BMN[0])/2,(BMX[1]-BMN[1])/2,(BMX[2]-BMN[2])/2],V=[];
+ for(const [n,u,v] of [[[1,0,0],[0,1,0],[0,0,1]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[0,0,1],[1,0,0]],[[0,-1,0],[1,0,0],[0,0,1]],[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[0,1,0],[1,0,0]]]){
+  const q=(a,b)=>[0,1,2].map(k=>c[k]+h[k]*(n[k]+a*u[k]+b*v[k]));const A=q(-1,-1),B=q(1,-1),C=q(1,1),D=q(-1,1);V.push(...A,...B,...C,...A,...C,...D);}
+ return new Float32Array(V);}
+/* the plate's solid on her lattice (S3): each voxel in or out (inside the silhouette, B > .5; between the back -G and FM
+   behind the front R, x 574.5 px), then the exact signed Euclidean distance (Felzenszwalb & Huttenlocher's separable transform,
+   in and out), in px (voxels 10 x 10 x 10.15 px, taken as 10), half a voxel taken off so the surface sits between centres */
+function shellField(img){const cv2=document.createElement("canvas");cv2.width=img.width;cv2.height=img.height;
+ const c2=cv2.getContext("2d",{willReadFrequently:true,colorSpace:"srgb"});c2.drawImage(img,0,0);const W=img.width,H=img.height,px=c2.getImageData(0,0,W,H).data;
+ const at=(x,y,k)=>{const u=clamp((x+574.5)/1149*W-.5,0,W-1),v=clamp((1334-y)/1334*H-.5,0,H-1),i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,i1=Math.min(i+1,W-1),j1=Math.min(j+1,H-1);
+  return ((px[(j*W+i)*4+k]*(1-a)+px[(j*W+i1)*4+k]*a)*(1-b)+(px[(j1*W+i)*4+k]*(1-a)+px[(j1*W+i1)*4+k]*a)*b)/255;};
+ const N=BNX*BNY*BNZ,inn=new Uint8Array(N),vs=[(BMX[0]-BMN[0])/BNX,(BMX[1]-BMN[1])/BNY,(BMX[2]-BMN[2])/BNZ];
+ for(let j=0;j<BNY;j++){const y=BMN[1]+(j+.5)*vs[1];for(let i=0;i<BNX;i++){const x=BMN[0]+(i+.5)*vs[0];
+  if(at(x,y,2)<=.5)continue;const zf=at(x,y,0)*574.5-FMV,zb=-at(x,y,1)*574.5;
+  for(let k=0;k<BNZ;k++){const z=BMN[2]+(k+.5)*vs[2];if(z>zb&&z<zf)inn[(k*BNY+j)*BNX+i]=1;}}}
+ const BIG=1e20,M=Math.max(BNX,BNY,BNZ),f=new Float64Array(M),d=new Float64Array(M),v=new Int32Array(M),zz=new Float64Array(M+1);
+ const e1=n=>{let k=0;v[0]=0;zz[0]=-Infinity;zz[1]=Infinity;
+  for(let q=1;q<n;q++){let s;for(;;){const r=v[k];s=((f[q]+q*q)-(f[r]+r*r))/(2*q-2*r);if(s<=zz[k])k--;else break;}k++;v[k]=q;zz[k]=s;zz[k+1]=Infinity;}
+  k=0;for(let q=0;q<n;q++){while(zz[k+1]<q)k++;d[q]=(q-v[k])*(q-v[k])+f[v[k]];}};
+ const edt=want=>{const D=new Float64Array(N);for(let i=0;i<N;i++)D[i]=inn[i]===want?0:BIG;
+  for(const [n,st,n1,m1,n2,m2] of [[BNX,1,BNY,BNX,BNZ,BNX*BNY],[BNY,BNX,BNX,1,BNZ,BNX*BNY],[BNZ,BNX*BNY,BNX,1,BNY,BNX]]){   /* lines along x, y, z */
+   for(let b=0;b<n1;b++)for(let c=0;c<n2;c++){const base=b*m1+c*m2;
+    for(let q=0;q<n;q++)f[q]=D[base+q*st];e1(n);for(let q=0;q<n;q++)D[base+q*st]=d[q];}}
+  return D;};
+ const Dout=edt(1),Din=edt(0),S=new Float32Array(N),vx=vs[0];
+ for(let i=0;i<N;i++)S[i]=inn[i]?-(Math.sqrt(Din[i])-.5)*vx:(Math.sqrt(Dout[i])-.5)*vx;
+ const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_3D,tex);gl.texImage3D(gl.TEXTURE_3D,0,gl.R16F,BNX,BNY,BNZ,0,gl.RED,gl.FLOAT,S);
+ for(const [k,val] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_R,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_3D,k,val);
+ return tex;}
+function bakeBody(G,P,enc){const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_3D,tex);
+ gl.texStorage3D(gl.TEXTURE_3D,1,enc?gl.R8:gl.R16F,BNX,BNY,BNZ);
+ for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_R,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_3D,k,v);
+ const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTextureLayer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,tex,0,0);
+ if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE){gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(fb);gl.deleteTexture(tex);return null;}
+ gl.useProgram(P.p);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,G.seg);gl.uniform1i(U(P,"uSeg"),4);
+ gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,G.dep);gl.uniform1i(U(P,"uDep"),6);
+ gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_3D,G.env);gl.uniform1i(U(P,"uEnv"),7);
+ gl.viewport(0,0,BNX,BNY);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.disable(gl.STENCIL_TEST);gl.bindVertexArray(null);
+ for(let z=0;z<BNZ;z++){gl.framebufferTextureLayer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,tex,0,z);gl.uniform1f(U(P,"uL"),z);gl.drawArrays(gl.TRIANGLES,0,3);}
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(fb);gl.enable(gl.DEPTH_TEST);gl.activeTexture(gl.TEXTURE0);return tex;}
 const SHADOW_FS=`#version 300 es
 precision highp float;in vec2 vQ;out vec4 o;void main(){float r=dot(vQ,vQ);o=vec4(0,0,0,.25*exp(-r*3.));}`;
 const SHADOW_VS=`#version 300 es
 layout(location=0) in vec2 aUV;uniform mat4 uVP;out vec2 vQ;
 void main(){vQ=aUV*2.-1.;vec3 p=vec3(vQ.x*${(CW*.75).toFixed(3)},${(PH+.02).toFixed(3)},vQ.y*${(CW*.75).toFixed(3)});gl_Position=uVP*vec4(p,1.);}`;
-let PCH=null,PCS=null,vCH=null,nCH=0,vCQ=null,TCI=null,TCD=null,chReady=0;
-try{PCH=prog(RELIEF_VS,RELIEF_FS);PCS=prog(SHADOW_VS,SHADOW_FS);
- const N=256,V=[],I=[];for(let j=0;j<=N;j++)for(let i=0;i<=N;i++)V.push(i/N,j/N);
- for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+1,c=a+N+1,d=c+1;I.push(a,c,b,b,c,d);}
- vCH=gl.createVertexArray();gl.bindVertexArray(vCH);vbuf(new Float32Array(V),0,2);
- const eb=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,eb);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(I),gl.STATIC_DRAW);nCH=I.length;
+let PCS=null,vCQ=null,TCI=null,chReady=0,SCZ=null;
+try{PCS=prog(SHADOW_VS,SHADOW_FS);
  vCQ=gl.createVertexArray();gl.bindVertexArray(vCQ);vbuf(new Float32Array([0,0,1,0,1,1,0,0,1,1,0,1]),0,2);gl.bindVertexArray(null);
- const ld=(src,lin)=>{const tx=gl.createTexture(),im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);   /* depth: R = front face, G = back face */gl.generateMipmap(gl.TEXTURE_2D);
-   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);chReady++;};im.src=src;return tx;};
- TCI=ld("chioni_skin.webp",0);TCD=ld("chioni_depth.png",1);}catch(e){fail(e);}   /* skin = plate 12 with its painted whiskers taken out and its 6 keyed-out holes filled (lane 1); chioni_master.webp is untouched */
+ /* the plate's skin (plate 12, its painted whiskers taken out and its keyed-out holes filled; lane 1), laid on her near its own view */
+ TCI=gl.createTexture();const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,TCI);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
+  for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);chReady++;};
+ im.src="chioni_skin.webp";
+ /* her measured form (lane S1): built into the sculpt, her body baked once into a 128 x 144 x 136 distance lattice */
+ /* and the plate's measured closed solid (chioni_depth.png) that bounds the pressed ball */
+ const dIm=new Promise((ok,no)=>{const d=new Image();d.onload=()=>ok(d);d.onerror=()=>no(new Error("chioni_depth.png"));d.src="chioni_depth.png";});
+ Promise.all([fetch("sculpt_data.json").then(r=>r.json()),dIm]).then(([J,dI])=>{try{const G=sculptGeo(J);
+   G.dep=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,G.dep);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,dI);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.BROWSER_DEFAULT_WEBGL);   /* depths, not colours */
+   for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+   G.env=shellField(dI);
+   G.seg=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,G.seg);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,G.W,4,0,gl.RGBA,gl.FLOAT,G.D);
+   for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+   let enc=gl.getExtension("EXT_color_buffer_float")?0:1,body=bakeBody(G,prog(BAKE_VS,bakeFS(G,enc)),enc);   /* half floats; 8-bit if the GPU cannot render them */
+   if(!body&&!enc){enc=1;body=bakeBody(G,prog(BAKE_VS,bakeFS(G,1)),1);}
+   if(!body)throw new Error("her body lattice could not be baked");
+   G.body=body;G.P=prog(CZ_VS,sculptFS(G,enc));
+   G.vao=gl.createVertexArray();gl.bindVertexArray(G.vao);vbuf(boxVerts(),0,3);gl.bindVertexArray(null);
+   buildWhiskers(G);SCZ=G;}catch(e){fail(e);}}).catch(fail);
+}catch(e){fail(e);}
 /* ================= HER WHISKERS as real strands (lane 1, 2026-12-17) =================
    The plate's whiskers were painted flat into the cut-out, so off-axis they streaked across her relief. They are taken out of the
    skin (chioni_skin.webp: strokes over her inpainted from the skin round them, strokes over the studio made transparent) and drawn
@@ -809,7 +858,7 @@ try{PCH=prog(RELIEF_VS,RELIEF_FS);PCS=prog(SHADOW_VS,SHADOW_FS);
    (L1 42.5, L2 52.3, L3 73.5, L4 74.8, R1 59.9, R2 63.3, R3 66.0, R4 73.6 deg), so from the front it is exactly the plate and from every
    other side it is 6.144 m long. Gravity is in the plate path itself: each stroke leaves the muzzle level or rising and bends down.
    Checked against her front depth: every sample clears her skin (closest 7 mm, L1 beside its root).
-   ROOT: x,y from the plate, z from her front depth (R channel) at the root, with the same swell, breath and float her relief takes.
+   ROOT: x,y from the plate, z on her sculpted head's surface at the root (3 px inside), with the same breath and float as her body.
    WIDTH: FWHM across the strokes 2.69 px median (2.0-3.6 per strand) = 1.91 cm (0.10 mm hatchling). By quarters of length the plate
    shows 2.75/3.5/3.5/2.75 px: no taper it can resolve over 3/4, so the strand holds its width there and closes to a point over the
    last quarter, where the plate's strokes fade out. Never drawn under 1 px wide: below that its opacity takes the true/drawn width.
@@ -825,12 +874,11 @@ const WH_MPP=CW/1149,WH_LEN=.032*SZ,WH_D0=2.69*WH_MPP;   /* m per plate px; cano
 const WHISK_VS=`#version 300 es
 precision highp float;
 layout(location=0) in vec3 aO;layout(location=1) in vec3 aT;layout(location=2) in vec4 aU;   /* offset from root (m), tangent, (root uv, s, side) */
-uniform mat4 uVP;uniform sampler2D uDep;uniform float uTime,uMirY;uniform vec3 uCam;uniform vec2 uRes;
+uniform mat4 uVP;uniform float uTime,uMirY;uniform vec3 uCam;uniform vec2 uRes;
 out float vV,vCov;out vec3 vT,vW;
 void main(){vec2 uv=aU.xy;float s=aU.z,side=aU.w;
  float T4=${T4.toFixed(4)},br=sin(6.2831853*uTime/T4);
- float d=textureLod(uDep,uv,0.).r,sw=.012*sin(6.2831853*(uv.y*2.73-uTime/T4))*d;        /* her front at the root, swelling as her relief does */
- vec3 p=vec3((uv.x-.5)*${CW.toFixed(4)},(1.-uv.y)*${CH.toFixed(4)},d*${CDZ.toFixed(4)}*(1.+sw))+aO;
+ vec3 p=vec3((uv.x-.5)*${CW.toFixed(4)},(1.-uv.y)*${CH.toFixed(4)},0.)+aO;                /* aO.z carries the root's depth on her sculpted muzzle */
  p.y+=.010*${WH_LEN.toFixed(4)}*s*s*(6.-4.*s+s*s)/3.*br;                                   /* sway: cantilever shape, 1% of length at the tip */
  p.xz*=1.+.010*br;p.y*=1.+.006*br;                                                        /* her breath */
  p.y+=${CY0.toFixed(4)}+.0015*${SZ}.*sin(6.2831853*uTime/(T4*${PHI.toFixed(6)}));      /* her float on nested time */
@@ -850,27 +898,38 @@ void main(){float ch=sqrt(max(1.-vV*vV,0.));                                    
  if(uMirY>0.){float k=clamp((uMirY-vW.y)/${(CH*.6).toFixed(3)},0.,1.);o=vec4(col*.40,a*(1.-k)*uFade);return;}
  o=vec4(col,a);}`;
 const WHS={p:null,v:null,n:0};
-try{WHS.p=prog(WHISK_VS,WHISK_FS);const Lcp=WH_LEN/WH_MPP,O=[],TN=[],UX=[],I=[];
+/* ROOT DEPTH (lane S2): each root sits on her sculpted skin, found by marching her own distance field in from the front at
+   the root's plate x,y (3 px under the skin, so the strand grows out of it) */
+function buildWhiskers(G){try{WHS.p=prog(WHISK_VS,WHISK_FS);const Lcp=WH_LEN/WH_MPP,O=[],TN=[],UX=[],I=[];
  for(const w of WHK){const n=w.length/2,b0=O.length/3,Q=[];let Lp=0;for(let i=1;i<n;i++)Lp+=Math.hypot(w[2*i]-w[2*i-2],w[2*i+1]-w[2*i-1]);
   const k=Math.sqrt(Math.max((Lcp/Lp)**2-1,0));let l=0;                                  /* dz per px of plate path: canon length / painted length */
-  for(let i=0;i<n;i++){if(i)l+=Math.hypot(w[2*i]-w[2*i-2],w[2*i+1]-w[2*i-1]);Q.push([(w[2*i]-w[0])*WH_MPP,-(w[2*i+1]-w[1])*WH_MPP,k*l*WH_MPP,l/Lp]);}
+  const r0=S2L(w[0],w[1],0),z0=(G.surfZ(r0[0],r0[1])-3)*WH_MPP;
+  for(let i=0;i<n;i++){if(i)l+=Math.hypot(w[2*i]-w[2*i-2],w[2*i+1]-w[2*i-1]);Q.push([(w[2*i]-w[0])*WH_MPP,-(w[2*i+1]-w[1])*WH_MPP,z0+k*l*WH_MPP,l/Lp]);}
   Q.forEach((q,i)=>{const a=Q[Math.max(i-1,0)],c=Q[Math.min(i+1,n-1)],t=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],tl=Math.hypot(t[0],t[1],t[2]);
    for(const sd of [-1,1]){O.push(q[0],q[1],q[2]);TN.push(t[0]/tl,t[1]/tl,t[2]/tl);UX.push((w[0]+.5)/1149,(w[1]+.5)/1334,q[3],sd);}
    if(i<n-1){const v=b0+2*i;I.push(v,v+1,v+2,v+1,v+3,v+2);}});}
  WHS.v=gl.createVertexArray();gl.bindVertexArray(WHS.v);vbuf(new Float32Array(O),0,3);vbuf(new Float32Array(TN),1,3);vbuf(new Float32Array(UX),2,4);
- const eb=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,eb);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);WHS.n=I.length;gl.bindVertexArray(null);}catch(e){fail(e);}
-function drawWhiskers(VP,mir){if(!WHS.p||chReady<2)return;const P=WHS.p,vp=gl.getParameter(gl.VIEWPORT),wb=gl.isEnabled(gl.BLEND),dm=gl.getParameter(gl.DEPTH_WRITEMASK);
+ const eb=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,eb);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);WHS.n=I.length;gl.bindVertexArray(null);}catch(e){fail(e);}}
+function drawWhiskers(VP,mir){if(!WHS.v)return;const P=WHS.p,vp=gl.getParameter(gl.VIEWPORT),wb=gl.isEnabled(gl.BLEND),dm=gl.getParameter(gl.DEPTH_WRITEMASK);
  gl.useProgram(P.p);gl.uniformMatrix4fv(U(P,"uVP"),false,VP);gl.uniform1f(U(P,"uTime"),now);gl.uniform1f(U(P,"uMirY"),mir?PH:0);gl.uniform1f(U(P,"uFade"),mir?1:0);
- gl.uniform3fv(U(P,"uCam"),cam.ve||cam.eye);gl.uniform2f(U(P,"uRes"),vp[2],vp[3]);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,TCD);gl.uniform1i(U(P,"uDep"),3);
+ gl.uniform3fv(U(P,"uCam"),cam.ve||cam.eye);gl.uniform2f(U(P,"uRes"),vp[2],vp[3]);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.bindVertexArray(WHS.v);gl.drawElements(gl.TRIANGLES,WHS.n,gl.UNSIGNED_SHORT,0);
  gl.depthMask(dm);if(!wb)gl.disable(gl.BLEND);}
-function drawChioni(VP,mir){if(!PCH||chReady<2)return;gl.useProgram(PCH.p);gl.uniformMatrix4fv(U(PCH,"uVP"),false,VP);gl.uniform1f(U(PCH,"uTime"),now);
- gl.uniform1f(U(PCH,"uMirY"),mir?PH:0);gl.uniform1f(U(PCH,"uFade"),mir?1:0);gl.uniform3fv(U(PCH,"uCam"),cam.ve||cam.eye);
- gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,TCI);gl.uniform1i(U(PCH,"uImg"),2);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,TCD);gl.uniform1i(U(PCH,"uDep"),3);gl.uniform1i(U(PCH,"uDepF"),3);gl.uniform1f(U(PCH,"uEY"),eggY());
- gl.bindVertexArray(vCH);gl.enable(gl.CULL_FACE);
- for(const s of [1,-1]){gl.uniform1f(U(PCH,"uSide"),s);gl.cullFace((s>0)!==!!mir?gl.BACK:gl.FRONT);gl.drawElements(gl.TRIANGLES,nCH,gl.UNSIGNED_INT,0);}
- gl.disable(gl.CULL_FACE);drawWhiskers(VP,mir);gl.activeTexture(gl.TEXTURE0);}
-function drawChioniGround(VP){if(!PCH||chReady<2)return;gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+/* her breath (1% girth, 0.6% height, on T4 = 2.88 s) and her float on nested time, as one transform of her local frame */
+function sculptXf(){const br=Math.sin(2*Math.PI*now/T4);return [MPP*(1+.010*br),MPP*(1+.006*br),CY0+.0015*SZ*Math.sin(2*Math.PI*now/(T4*PHI)),0];}
+function drawChioni(VP,mir){const Z=SCZ;if(!Z||chReady<1)return;const P=Z.P;gl.useProgram(P.p);
+ gl.uniformMatrix4fv(U(P,"uVP"),false,VP);gl.uniform3fv(U(P,"uCam"),cam.ve||cam.eye);gl.uniform4fv(U(P,"uXf"),sculptXf());
+ gl.uniform1f(U(P,"uTime"),now);gl.uniform1f(U(P,"uMirY"),mir?PH:0);gl.uniform1f(U(P,"uFade"),mir?1:0);gl.uniform1f(U(P,"uEY"),eggY());
+ gl.uniform1f(U(P,"uPix"),2*Math.tan(25*Math.PI/180)/H);gl.uniform1i(U(P,"uSteps"),mir?64:96);   /* one pixel's angle (50 deg lens over H px) */
+ gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,TCI);gl.uniform1i(U(P,"uImg"),2);
+ gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,Z.seg);gl.uniform1i(U(P,"uSeg"),4);
+ gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_3D,Z.body);gl.uniform1i(U(P,"uBody"),5);
+ gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,Z.dep);gl.uniform1i(U(P,"uDep"),6);
+ gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_3D,Z.env);gl.uniform1i(U(P,"uEnv"),7);
+ /* only the box's far faces: the march runs from the eye (or the box's near face) through her */
+ gl.enable(gl.CULL_FACE);gl.cullFace(mir?gl.BACK:gl.FRONT);gl.bindVertexArray(Z.vao);gl.drawArrays(gl.TRIANGLES,0,36);gl.disable(gl.CULL_FACE);
+ drawWhiskers(VP,mir);gl.activeTexture(gl.TEXTURE0);}
+function drawChioniGround(VP){if(!SCZ||chReady<1)return;gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
  gl.useProgram(PCS.p);gl.uniformMatrix4fv(U(PCS,"uVP"),false,VP);gl.bindVertexArray(vCQ);gl.drawArrays(gl.TRIANGLES,0,6);   /* canon 25% soft contact shadow */
  gl.disable(gl.DEPTH_TEST);drawEgg(VP,1);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);drawChioni(VP,1);gl.enable(gl.DEPTH_TEST);                                        /* canon 40% reflection in the obsidian */
  gl.depthMask(true);gl.disable(gl.BLEND);}
@@ -1031,178 +1090,14 @@ const ptrs=new Map();let pinch=0;
 cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);cv.style.cursor="grabbing";});
 cv.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];ptrs.set(e.pointerId,[e.clientX,e.clientY]);
  if(ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)cam.d=clamp(cam.d*pinch/d,.03*SZ,3*SZ);pinch=d;return;}
- /* the turn round her is held to +-20 deg (.35 rad) and the rise to 0..30 deg: inside that her face keeps the photograph's true
-    proportions (foreshortening <= 1/cos 20 = 1.06); beyond it the relief would distort her until her full sculpt is built */
- cam.az=clamp(cam.az-dx*.006,Math.PI-.35,Math.PI+.35);cam.el=clamp(cam.el+dy*.005,0.,.52);cam.lastIn=now;});
+ /* she is a sculpt in the round (lane S2): the eye turns all the way round her, from just under her float (-3 deg) to 77 deg above */
+ cam.az=wrapA(cam.az-dx*.006);cam.el=clamp(cam.el+dy*.005,-.05,1.35);cam.lastIn=now;});
 const up=e=>{ptrs.delete(e.pointerId);pinch=0;cv.style.cursor="grab";};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
 cv.addEventListener("wheel",e=>{e.preventDefault();cam.d=clamp(cam.d*Math.exp(e.deltaY*.001),.03*SZ,3*SZ);cam.lastIn=now;},{passive:false});
-setTimeout(()=>{document.getElementById("cap").style.opacity=0;},9000);
 if(DOOR&&parent!==window){const b=document.getElementById("back");b.style.display="block";const go=()=>parent.postMessage("chioni:back","*");b.onclick=go;
  addEventListener("keydown",e=>{if(e.key==="Escape")go();});}
-/* ================= THE ECOSYSTEM (Snow Ecosystem Engine): code is DNA, screen is habitat, PC is body, Chioni is organism =================
-   Locked constants: genome 42,000 bp in 42 genes; nest 0.420 s; manifold radius 4.200 cm, gravity 0.120 inside it, 0.420 W;
-   eye emission 0.420 W; evolution 1 per frame; creativity 0.420 per second. One cycle, every 0.42 s of her own clock:
-   01 DNA read, 02 gills (0.8 Hz), 03 her eyes dream a world from a memory, 04 her palms nest it (0.42 s), 05 the manifold holds,
-   06 the cameras fuse, 07 the dream is written back as a memory, and a directed mutation is counted.
-   Memories are what she observes of her own life (observation only: nothing of yours reaches her); the engine's three seeds begin it.
-   Her dream worlds are held inside her (manifold 4.2 cm, 0.120 g): none is drawn outside her; they are carried as counts
-   (and kept on this machine while the page is closed). */
-const ECO={bp:42000,genes:42,mut:0,evo:0,cre:0,mem:[],worlds:[],next:0,obs:[],obsT:0,lastCyc:-1};
-const MR=.042,KEEP=48;
-const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");};
-function storeMemory(content,path){const id=fnv(content+now.toFixed(3)+ECO.mem.length);ECO.mem.push({id,content,path,t:now,gold:true});if(ECO.mem.length>420)ECO.mem.splice(0,ECO.mem.length-420);return id;}
-try{const sv=JSON.parse(localStorage.getItem("chioni.eco")||"null");if(sv){ECO.mut=sv.mut|0;ECO.evo=sv.evo|0;ECO.cre=+sv.cre||0;ECO.next=sv.next|0;ECO.memN=sv.memN|0;
- for(const w of sv.worlds||[])ECO.worlds.push({k:w.k,path:w.path,born:-99,id:w.id});}}catch(e){}
-if(!ECO.mem.length){   /* the engine's three seeds */
- storeMemory("window_edge_observed",[[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]]);
- storeMemory("file_content_read",[[-.8,.6],[.8,.6],[-.8,.2],[.6,.2],[-.8,-.2],[.8,-.2],[-.8,-.6],[.3,-.6]]);
- const c=[];for(let i=0;i<=24;i++){const a=i/24*2*Math.PI*1.618;c.push([Math.cos(a)*(.3+.6*i/24),Math.sin(a)*(.3+.6*i/24)]);}storeMemory("cursor_motion",c);}
-/* what she observes is her own life: each cycle the path she has just made, seen from above, joins her memories */
-function restAt(k){const a=k*GA,f=((k*PHI)%1),r=PR*(.32+.6*Math.sqrt(f));return [Math.cos(a)*r,PH+.22+.62*((k*PHI*PHI)%1),Math.sin(a)*r];}
-function ecoCycle(){   /* one cycle of the engine */
- if(S.trail){const o=S.trail.slice(0,48).map(q=>[q[0],-q[2]]),step=Math.max(1,Math.floor(o.length/24)),pth=[];let mx=0;for(let i=0;i<o.length;i+=step)pth.push(o[i]);
-  const cx=pth.reduce((s,p)=>s+p[0],0)/pth.length,cy=pth.reduce((s,p)=>s+p[1],0)/pth.length;for(const p of pth){p[0]-=cx;p[1]-=cy;mx=Math.max(mx,Math.hypot(p[0],p[1]));}
-  if(mx>.02){for(const p of pth){p[0]/=mx;p[1]/=mx;}storeMemory("own_path_observed",pth);}}
- const src=[...ECO.mem].reverse().find(m=>m.path)||ECO.mem[0];   /* 03: her eyes dream from the newest thing she has seen */
- if(!src)return;const id=fnv("world_"+src.id+now.toFixed(3));ECO.mut++;
- ECO.worlds.push({k:ECO.next++,path:src.path,born:now,id});if(ECO.worlds.length>KEEP)ECO.worlds.shift();   /* the oldest released from sight, still counted */
- storeMemory("dream_world_"+id+"_mut_"+ECO.mut,null);ECO.memN=(ECO.memN|0)+2;}
-function ecoStep(dt){ECO.evo++;ECO.cre+=.42*dt;
- const c=Math.floor(now/CYC);if(c!==ECO.lastCyc){ECO.lastCyc=c;ecoCycle();
-  if(c%24===0){try{localStorage.setItem("chioni.eco",JSON.stringify({mut:ECO.mut,evo:ECO.evo,cre:ECO.cre,next:ECO.next,memN:ECO.memN,worlds:ECO.worlds.slice(-KEEP).map(w=>({k:w.k,path:w.path,id:w.id}))}));}catch(e){}}}
- const el=document.getElementById("eco");if(el&&(ECO.evo%12===0))el.textContent=`dream worlds ${ECO.next.toLocaleString()} \u00b7 memories ${(ECO.memN|0).toLocaleString()} \u00b7 mutations ${ECO.mut.toLocaleString()} \u00b7 evolution ${ECO.evo.toLocaleString()} \u00b7 creativity ${ECO.cre.toFixed(3)} \u00b7 genome 42,000 bp`;}
-/* where each world is: born at her eyes, carried out over 12 cycles (5.04 s) to its rest, and held there; it moves only while time moves */
-function worldPos(w){const tr=S.trail||(S.trail=resample()),eye=add(trailAt(tr,.0195),[0,.014,0]),fwd=nrm(sub(trailAt(tr,0),trailAt(tr,.02))),b=add(eye,scl(fwd,MR*1.4)),R=restAt(w.k);
- const u=sstep(0,12*CYC,now-w.born),tg=now-(w.touchT||-99),g=sstep(0,2*CYC,now-w.born)*(1+.35*Math.exp(-tg*3)*Math.abs(Math.sin(tg*2*Math.PI*2.4)));const p=mix(b,R,u);p[1]+=.004*Math.sin(mt*.8+w.k)+.012*Math.exp(-tg*1.2);return {p,g};}
-const DREAM_VS=`${HEAD}
-layout(location=0) in vec3 aP;layout(location=1) in vec4 iC;uniform mat4 uVP;uniform float uMir;out vec3 vN,vW;out float vG;
-void main(){vec3 w=iC.xyz+aP*${MR}*iC.w;vN=aP;if(uMir>.5){w.y=-w.y;vN.y=-vN.y;}vW=w;vG=iC.w;gl_Position=uVP*vec4(w,1.);}`;
-const DREAM_FS=`${HEAD}
-in vec3 vN,vW;in float vG;out vec4 o;uniform vec3 uCam,uLd;uniform float uMir;
-void main(){if((uMir<.5&&vW.y<0.)||(uMir>.5&&vW.y>0.))discard;vec3 N=normalize(vN),V=normalize(uCam-vW);if(uMir>.5)V.y=-V.y;float nv=abs(dot(N,V)),F=.02+.98*pow(1.-nv,5.),sp=pow(max(dot(reflect(-V,N),uLd),0.),200.);
- o=vec4((vec3(.75,.92,1.)*F*.9+vec3(1.)*sp*2.)*vG,1.);}`;
-const THR_VS=`${HEAD}
-layout(location=0) in vec4 aP;uniform mat4 uVP;uniform float uMir;out float vA;out float vY;
-void main(){vec3 w=aP.xyz;if(uMir>.5)w.y=-w.y;vY=w.y;vA=aP.w;gl_Position=uVP*vec4(w,1.);}`;
-const THR_FS=`${HEAD}
-in float vA;in float vY;out vec4 o;uniform float uMir;void main(){if((uMir<.5&&vY<0.)||(uMir>.5&&vY>0.))discard;o=vec4(vec3(1.,.78,.36)*vA,1.);}`;
-let PDR,PTH,vDR,bDRI,nDR,vTH,bTH;
-try{PDR=prog(DREAM_VS,DREAM_FS);PTH=prog(THR_VS,THR_FS);
- const K=Kit(1);sphere(K,[0,0,0],[1,1,1],32,18,()=>[0]);nDR=K.X.length;vDR=gl.createVertexArray();gl.bindVertexArray(vDR);vbuf(new Float32Array(K.P),0,3);
- bDRI=vbuf(new Float32Array(KEEP*4),1,4,1);const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(K.X),gl.STATIC_DRAW);
- vTH=gl.createVertexArray();gl.bindVertexArray(vTH);bTH=vbuf(new Float32Array(KEEP*60*4),0,4,1);gl.vertexAttribDivisor(0,0);gl.bindVertexArray(null);}catch(e){fail(e);}
-const DI=new Float32Array(KEEP*4),TH=new Float32Array(KEEP*60*4);let nTH=0,nDI=0;
-function ecoGeom(){nDI=0;nTH=0;for(const w of ECO.worlds){const {p,g}=worldPos(w);DI.set([p[0],p[1],p[2],g],nDI*4);nDI++;
-  const P=w.path||[];for(let i=0;i+1<P.length&&nTH<KEEP*60-2;i++)for(const j of [i,i+1]){const q=P[j],z=.3*Math.sin(j*GA);TH.set([p[0]+q[0]*MR*.72*g,p[1]+q[1]*MR*.72*g,p[2]+z*MR*g,.9*g],nTH*4);nTH++;}}}
-function drawDreams(VP,mir){if(!nDI||!PDR)return;gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);
- gl.useProgram(PDR.p);gl.uniformMatrix4fv(U(PDR,"uVP"),false,VP);gl.uniform1f(U(PDR,"uMir"),mir);gl.uniform3fv(U(PDR,"uCam"),cam.ve||cam.eye);gl.uniform3fv(U(PDR,"uLd"),LD);
- gl.bindVertexArray(vDR);gl.bindBuffer(gl.ARRAY_BUFFER,bDRI);gl.bufferSubData(gl.ARRAY_BUFFER,0,DI,0,nDI*4);gl.drawElementsInstanced(gl.TRIANGLES,nDR,gl.UNSIGNED_INT,0,nDI);
- if(nTH){gl.useProgram(PTH.p);gl.uniformMatrix4fv(U(PTH,"uVP"),false,VP);gl.uniform1f(U(PTH,"uMir"),mir);gl.bindVertexArray(vTH);gl.bindBuffer(gl.ARRAY_BUFFER,bTH);gl.bufferSubData(gl.ARRAY_BUFFER,0,TH,0,nTH*4);gl.drawArrays(gl.LINES,0,nTH);}
- gl.depthMask(true);gl.disable(gl.BLEND);}
-/* ================= HER AURA: the light of a living dream, hugging her skin =================
-   Three shells of her own skin, pushed out along its normals and added as light, never drawn as a surface: their glow is weighted
-   by Fresnel's grazing term (1 - n.v)^2 so only her silhouette glows, and it is softened to nothing at the very edge, as a halo is.
-   DEPTH: the outer shell stands out by the fourth of her seven held-air rings, 42 mm / 2^3 = 5.25 mm (25.2 cm at her 48x); the two
-   inner shells by that over phi and phi^2 (15.6 cm, 9.6 cm), each with 1/phi of the light of the one outside it.
-   BREATH, by her 0.42 s clock: she gathers through Sense, Nest and Render (0 to 0.168 s) and gives out through Project, Move and
-   Store (0.168 to 0.420 s); the shells stand out by a further 1/phi^4 (14.6 %) at the full breath and their light sinks by 1/phi^3
-   (to 76.4 %) at its ebb, both on smooth (Hermite) curves so nothing snaps.
-   COLOUR, from her dossier: Pearl White #FFFDF8 at the head, cooling to Ice Blue #7FD8FF down the body, Aurora Green #2EFF9A in
-   threads that drift through it as the sky's aurora drifts, her own gold at the tail's tip. */
-const AUR_D=.042/8*SZ,AUR_I=.085;
-const AURA_FS=`${HEAD}
-in vec3 vW,vN,vR,vRN,vI;out vec4 o;uniform vec3 uCam;uniform float uMir,uFT,uGlow;
-float h3(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
-float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
- return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+1.),f.x),f.y),f.z);}
-void main(){if((uMir<.5&&vW.y<-.001)||(uMir>.5&&vW.y>.001))discard;
- vec3 N=normalize(vN),V=normalize(uCam-vW);float nv=abs(dot(N,V)),rim=pow(1.-nv,2.)*smoothstep(0.,.5,nv);
- float s=-vR.z,th=smoothstep(.55,.8,.62*n3(vR*vec3(160.,160.,55.)+vec3(0.,uFT*.21,uFT*.34))+.38*n3(vR*vec3(420.,420.,140.)-vec3(uFT*.13,0.,uFT*.55)));
- vec3 c=mix(vec3(1.,.992,.973),vec3(.498,.847,1.),smoothstep(.01,.09,s)*.62);c=mix(c,vec3(.180,1.,.604),th*.6);c=mix(c,vec3(.95,.72,.30),smoothstep(.195,.215,s));
- o=vec4(c*rim*uGlow,1.);}`;
-let PAU=null;try{PAU=prog(SNOW_VS,AURA_FS);}catch(e){fail(e);}
-function drawAura(VP,mir){if(!PAU)return;const P=PAU;setCommon(P,VP,mir,0);gl.uniform3fv(U(P,"uTr"),TR);gl.uniform1f(U(P,"uBT"),S.bt);gl.uniform1f(U(P,"uGait"),S.gait);
- gl.uniform1f(U(P,"uMove"),S.move);gl.uniform1f(U(P,"uAir"),S.air);gl.uniform1f(U(P,"uCoil"),S.coil);gl.uniform1f(U(P,"uExc"),S.exc);gl.uniform1f(U(P,"uWv"),wvAmp());
- const tc=now%CYC,b=tc<.168?sstep(0,.168,tc):1-sstep(.168,CYC,tc);
- gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.bindVertexArray(MS.v);
- for(let i=0;i<3;i++){gl.uniform1f(U(P,"uAura"),AUR_D/Math.pow(PHI,i)*(1+b/Math.pow(PHI,4)));gl.uniform1f(U(P,"uGlow"),AUR_I/Math.pow(PHI,i)*(1-(1-b)/Math.pow(PHI,3)));
-  gl.drawElements(gl.TRIANGLES,MS.n,gl.UNSIGNED_INT,0);}
- gl.uniform1f(U(P,"uAura"),0);gl.depthMask(true);gl.disable(gl.BLEND);}
-/* ================= HER WAKE: what she leaves in the air =================
-   Three ribbons flow out of her: one from the end of her gold tail plume (s 0.2313: the last barb, 13.8 mm long, swept back at
-   asin(1/sqrt(1.36)), reaches 0.2195 + 0.0118), and one from each whisker tip (the whisker's own end, moving as the whisker moves).
-   Each is the path that point has drawn through the air, sampled every 0.042 s (the length of her Sense phase) once it has moved
-   4.8 cm (1 mm at rest), joined by a Catmull-Rom spline, turned edge-on to the eye, and added as light.
-   LIFE: seven cycles, 7 x 0.42 = 2.94 s, one cycle for each of her seven held-air rings. Over its life a ribbon widens by phi
-   (2.6 times, as air spreads what it carries) and its light falls as (1 - age)^2; it is born at zero width at her, so it flows
-   out of her body and never begins as a spot.
-   WIDTH: the tail ribbon is the plume's root barb, 6 mm (28.8 cm at her 48x); a whisker ribbon is her eye's 4.2 mm (20.2 cm).
-   FILIGREE, in the golden nesting the realm is built on: inside each ribbon, pairs of fine strands braid like a woven lattice of
-   rounded strings; the first pair repeats every leap (14.2 cm, 6.82 m at her size), each finer pair every 1/phi of the one before
-   and turned by the golden angle (137.5 deg), each with 1/phi of the light; five pairs for the tail, three for each whisker.
-   The strands are fixed in the air where she passed (they are laid out by the distance she had flown), so they hang and open as
-   the ribbon ages. CURLS: once a cycle, while she moves, the tail leaves a golden spiral (radius grows by phi each quarter turn)
-   in the plane across her path, unfurling 1.5 turns over the first half of its life, to the largest held-air ring over phi^2
-   (16.0 mm rest, 77.0 cm at her size), on alternate sides of her path, as she alternates her circling.
-   COLOUR: gold from the plume, cooling through Aurora Green #2EFF9A and Ice Blue #7FD8FF as it ages; the whiskers' wake Pearl
-   White #FFFDF8 to Ice Blue. Drawn before the lens, so the lens blurs it with the depth behind it. */
-const RIB={life:7*CYC,dtS:.042,em:[],curls:[],lastCyc:-1},RMAX=8000,RBUF=new Float32Array(RMAX*8),RSEG=[],RC=.042*SZ/(PHI*PHI),RCW=.006*SZ/PHI,RIB_I=.32;
-for(const k of [0,1,1])RIB.em.push({h:[],odo:0,prev:null,cur:null,kind:k,w0:k?2*EYR*SZ:.006*SZ});
-const WTIP=[.0030+.016*Math.sin(1.6),.0046-.006-.010,-.0030+.013*Math.sin(2.2)-.042],TTIP=[0,cyF(.2195),-.2313];
-/* the same placing her vertex shader does: her path's frame at s, the walking wave's offset and turn, then x her size */
-function bodyW(p,s){const tr=S.trail,e=.0005,P=trailAt(tr,s),T=nrm(sub(trailAt(tr,Math.max(s-e,0)),trailAt(tr,s+e))),X0=crs([0,1,0],T),X=len(X0)>1e-4?nrm(X0):[1,0,0],Uu=crs(T,X);
- const a=wvAmp(),dw=waveD(s,S.gait,a),ya=Math.atan(-(waveD(s+e,S.gait,a)-waveD(s-e,S.gait,a))/(2*e)),c=Math.cos(ya),sn=Math.sin(ya),lz=p[2]+s,lx=c*p[0]+sn*lz,lzz=-sn*p[0]+c*lz;
- return add(P,scl(add(add(scl(X,lx+dw),scl(Uu,p[1])),scl(T,lzz)),SZ));}
-function emitters(){const out=[bodyW(TTIP,-TTIP[2])];
- for(const sd of [-1,1]){const p=[sd*WTIP[0]+sd*.004*Math.sin(1.3*S.bt+sd)*(1-S.air),WTIP[1]+.012*S.air,WTIP[2]-.035*S.air],w=bodyW(p,-p[2]),P=trailAt(S.trail,-p[2]);w[1]=Math.max(w[1],P[1]-.0002*SZ);out.push(w);}
- return out;}
-function ribStep(){if(!S.trail)return;const E=emitters();
- E.forEach((p,i)=>{const m=RIB.em[i];if(m.prev)m.odo+=len(sub(p,m.prev));m.prev=p;m.cur=p;const l=m.h[m.h.length-1];
-  if(!l||(now-l.t>=RIB.dtS&&len(sub(p,l.p))>.001*SZ))m.h.push({p,t:now,o:m.odo});
-  while(m.h.length&&now-m.h[0].t>RIB.life)m.h.shift();});
- const c=Math.floor(now/CYC);if(c!==RIB.lastCyc){RIB.lastCyc=c;const h=RIB.em[0].h;
-  if(h.length>1&&len(S.V)>.004*SZ){const T=nrm(sub(E[0],h[Math.max(0,h.length-3)].p)),a0=crs([0,1,0],T),a=len(a0)>1e-4?nrm(a0):[1,0,0],b=nrm(crs(T,a)),sg=c%2?1:-1;
-   RIB.curls.push({o:add(E[0],scl(a,sg*RC/PHI)),a,b,sg,t:now});}}
- while(RIB.curls.length&&now-RIB.curls[0].t>RIB.life)RIB.curls.shift();}
-const crp=(a,b,c,d,t)=>{const t2=t*t,t3=t2*t;return [0,1,2].map(k=>.5*(2*b[k]+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t2+(-a[k]+3*b[k]-3*c[k]+d[k])*t3));};
-const RIB_VS=`${HEAD}
-layout(location=0) in vec4 aA;layout(location=1) in vec4 aB;uniform mat4 uVP;uniform float uMir;out float vU,vV,vAge,vK,vY;
-void main(){vec3 w=aA.xyz;if(uMir>.5)w.y=-w.y;vY=w.y;vU=aA.w;vV=aB.x;vAge=aB.y;vK=aB.z;gl_Position=uVP*vec4(w,1.);}`;
-const RIB_FS=`${HEAD}
-in float vU,vV,vAge,vK,vY;out vec4 o;uniform float uMir;
-void main(){if((uMir<.5&&vY<-.001)||(uMir>.5&&vY>.001))discard;
- float au=abs(vU),aa=fwidth(vU)*1.5+1e-4,fade=(1.-vAge)*(1.-vAge),e=0.;
- vec3 gold=vec3(.95,.72,.30),green=vec3(.180,1.,.604),ice=vec3(.498,.847,1.),pearl=vec3(1.,.992,.973),col;
- if(vK>1.5){e=.9*(1.-smoothstep(.16,.16+aa,au))+.1*exp(-au*au*5.);col=mix(gold,green,smoothstep(0.,.8,vAge));}
- else{bool tl=vK<.5;float L0=tl?${(HOP*SZ).toFixed(4)}:${(HOP*SZ/PHI).toFixed(4)};int nl=tl?5:3;
-  for(int i=0;i<5;i++){if(i>=nl)break;float fi=float(i),lam=L0/pow(${PHI.toFixed(6)},fi),amp=(.22+.62*vAge)*(1.-.1*fi),ph=6.2831853*vV/lam+fi*${GA.toFixed(6)};
-   for(int j=0;j<2;j++){float c=amp*sin(ph+3.14159265*float(j));e+=(1.-smoothstep(.028,.028+aa,abs(vU-c)))/pow(${PHI.toFixed(6)},fi);}}
-  e=(e*.8+.28*exp(-au*au*6.))*smoothstep(1.,.72,au);
-  col=tl?mix(gold,mix(green,ice,.5+.5*sin(vV*${(2*Math.PI/(HOP*SZ)).toFixed(5)})),smoothstep(0.,.7,vAge)):mix(pearl,ice,smoothstep(0.,.6,vAge))*.8;}
- o=vec4(col*e*fade*${RIB_I},1.);}`;
-let PRB=null,vRB=null,bRB=null;
-try{PRB=prog(RIB_VS,RIB_FS);vRB=gl.createVertexArray();gl.bindVertexArray(vRB);bRB=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bRB);gl.bufferData(gl.ARRAY_BUFFER,RBUF.byteLength,gl.DYNAMIC_DRAW);
- gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.FLOAT,false,32,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,32,16);gl.bindVertexArray(null);}catch(e){fail(e);}
-function ribBuild(eye){let n=0;RSEG.length=0;if(!PRB)return;
- const put=(p,u,v,a,k,w0)=>{const o=n*8;RBUF[o]=p[0];RBUF[o+1]=p[1];RBUF[o+2]=p[2];RBUF[o+3]=u;RBUF[o+4]=v;RBUF[o+5]=a;RBUF[o+6]=k;RBUF[o+7]=w0;n++;};
- const strip=(Q,k,w0)=>{if(Q.length<2||n+2*Q.length>RMAX)return;const f=n;
-  for(let i=0;i<Q.length;i++){const a=Q[Math.max(i-1,0)].p,b=Q[Math.min(i+1,Q.length-1)].p;let t=sub(b,a);if(len(t)<1e-6)t=[1,0,0];
-   let sd=crs(t,sub(Q[i].p,eye));sd=len(sd)>1e-9?nrm(sd):[0,1,0];const hw=Q[i].w/2;
-   put(add(Q[i].p,scl(sd,-hw)),-1,Q[i].v,Q[i].a,k,w0);put(add(Q[i].p,scl(sd,hw)),1,Q[i].v,Q[i].a,k,w0);}
-  RSEG.push([f,n-f]);};
- for(const m of RIB.em){if(!m.cur)continue;const H=m.h.concat([{p:m.cur,t:now,o:m.odo}]);if(H.length<2)continue;const Q=[];
-  for(let i=0;i<H.length-1;i++){const A=H[Math.max(i-1,0)],B=H[i],C=H[i+1],D=H[Math.min(i+2,H.length-1)];
-   for(let j=0;j<4;j++){const f=j/4,t=B.t+(C.t-B.t)*f,a=clamp((now-t)/RIB.life,0,1);Q.push({p:crp(A.p,B.p,C.p,D.p,f),v:B.o+(C.o-B.o)*f,a,w:m.w0*(1+PHI*a)*sstep(0,.04,a)});}}
-  Q.push({p:m.cur,v:m.odo,a:0,w:0});strip(Q,m.kind,m.w0);}
- for(const c of RIB.curls){const a=clamp((now-c.t)/RIB.life,0,1),Th=3*Math.PI*sstep(0,.5,a);if(Th<.05)continue;const Q=[];
-  for(let j=0;j<48;j++){const th=Th*j/47,r=RC*Math.pow(PHI,2*th/Math.PI-6);Q.push({p:add(c.o,add(scl(c.a,r*Math.cos(th)*c.sg),scl(c.b,r*Math.sin(th)))),v:th,a,w:RCW*(.35+.65*Math.sqrt(r/RC))});}
-  strip(Q,2,RCW);}
- if(n){gl.bindBuffer(gl.ARRAY_BUFFER,bRB);gl.bufferSubData(gl.ARRAY_BUFFER,0,RBUF,0,n*8);}}
-function drawRibbons(VP,mir){if(!PRB||!RSEG.length)return;gl.useProgram(PRB.p);gl.uniformMatrix4fv(U(PRB,"uVP"),false,VP);gl.uniform1f(U(PRB,"uMir"),mir);
- gl.bindVertexArray(vRB);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);for(const [f,c] of RSEG)gl.drawArrays(gl.TRIANGLE_STRIP,f,c);
- gl.depthMask(true);gl.disable(gl.BLEND);gl.bindVertexArray(null);}
-window.__snow={S,cam,ROOM,PR,PH,ECO};
+window.__snow={cam,PR,PH};
 let tp=performance.now();
-function loop(t){try{const dt=Math.min(.05,(t-tp)/1000);tp=t;update(dt);ecoStep(dt);frame();}catch(e){fail(e);return;}requestAnimationFrame(loop);}
-if(PS)requestAnimationFrame(loop);
+function loop(t){try{const dt=Math.min(.05,(t-tp)/1000);tp=t;update(dt);frame();}catch(e){fail(e);return;}requestAnimationFrame(loop);}
+if(PST)requestAnimationFrame(loop);
 </script></body></html>
