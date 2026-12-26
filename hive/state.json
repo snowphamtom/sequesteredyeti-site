@@ -1,9 +1,9 @@
 {
- "at": "2026-12-25T23:38Z",
- "pages_looked_at": 131,
+ "at": "2026-12-26T07:55Z",
+ "pages_looked_at": 133,
  "pages_each_judge_would_change": {
-  "Hand": 11,
-  "Door": 24,
+  "Hand": 10,
+  "Door": 26,
   "Ink": 9,
   "Frame": 1
  },
@@ -22,7 +22,7 @@
    }
   },
   "/DRAWING_ROOM/": {
-   "looked": "2026-12-24T13:19Z",
+   "looked": "2026-12-26T07:55Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -79,7 +79,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/boards/data-biography/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-26T07:55Z"
   },
   "/boards/diu-status/": {
    "looked": "2026-12-24T13:19Z"
@@ -123,7 +123,7 @@
    }
   },
   "/cave/": {
-   "looked": "2026-12-24T13:19Z",
+   "looked": "2026-12-26T07:55Z",
    "wrong": {
     "Ink": {
      "9px words: sequesteredyeti.art • OWN CAVE V1 • AUTO": [
@@ -163,7 +163,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/crossings/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-26T07:55Z"
   },
   "/cube48/measured-forms/teardrop/": {
    "looked": "2026-12-24T13:19Z"
@@ -188,7 +188,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/data/spectral/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-26T07:55Z"
   },
   "/data/v4-sidon/": {
    "looked": "2026-12-24T13:19Z"
@@ -260,7 +260,7 @@
    }
   },
   "/enter/": {
-   "looked": "2026-12-24T13:19Z",
+   "looked": "2026-12-26T07:55Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -306,6 +306,17 @@
     }
    }
   },
+  "/everything/drawn-through/": {
+   "looked": "2026-12-26T07:55Z",
+   "wrong": {
+    "Door": {
+     "no way out": [
+      "phone",
+      "computer"
+     ]
+    }
+   }
+  },
   "/everything/from-the-centre/": {
    "looked": "2026-12-25T17:33Z",
    "heavy": "page.screenshot: Timeout 30000ms exceeded.",
@@ -325,6 +336,17 @@
   },
   "/everything/halloween-builder/": {
    "looked": "2026-12-25T23:38Z",
+   "wrong": {
+    "Door": {
+     "no way out": [
+      "phone",
+      "computer"
+     ]
+    }
+   }
+  },
+  "/everything/plaster-mountain/": {
+   "looked": "2026-12-26T07:55Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -364,7 +386,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/film/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-26T07:55Z"
   },
   "/forge-studio/": {
    "looked": "2026-12-24T17:34Z"
@@ -404,7 +426,7 @@
    }
   },
   "/games/seraphim-reckoning/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-26T07:55Z"
   },
   "/games/sound-garden/": {
    "looked": "2026-12-24T13:19Z",
@@ -452,7 +474,7 @@
    }
   },
   "/halloween/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-26T07:55Z"
   },
   "/heimdall-live/": {
    "looked": "2026-12-24T13:19Z",
@@ -512,7 +534,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/kimberling/walks/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-26T07:55Z"
   },
   "/lantern-garden/": {
    "looked": "2026-12-24T13:19Z"
@@ -537,23 +559,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/measured-house/": {
-   "looked": "2026-12-24T13:19Z",
-   "wrong": {
-    "Hand": {
-     "23×26px: 1": [
-      "phone"
-     ],
-     "23×26px: 2": [
-      "phone"
-     ],
-     "23×26px: 3": [
-      "phone"
-     ],
-     "23×26px: 4": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-26T07:55Z"
   },
   "/microsoft/": {
    "looked": "2026-12-24T13:19Z"
@@ -589,7 +595,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/pure-arc/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-26T07:55Z"
   },
   "/racing/": {
    "looked": "2026-12-24T13:19Z"
@@ -658,7 +664,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/seraphim-desk/": {
-   "looked": "2026-12-24T13:19Z",
+   "looked": "2026-12-26T07:55Z",
    "wrong": {
     "Ink": {
      "6.72px words: SERAPHIM DESK · UNIFIED": [
@@ -748,7 +754,7 @@
    }
   },
   "/swarm/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-26T07:55Z"
   },
   "/thimble-hollow/": {
    "looked": "2026-12-24T13:19Z"
@@ -781,7 +787,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/wall-art/": {
-   "looked": "2026-12-24T13:19Z",
+   "looked": "2026-12-26T07:55Z",
    "wrong": {
     "Door": {
      "#falls goes nowhere": [
@@ -818,7 +824,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/work/glass/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-26T07:55Z"
   },
   "/work/lit-wall/": {
    "looked": "2026-12-24T13:19Z"
@@ -842,7 +848,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/working-copy/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-26T07:55Z"
   },
   "/yeti/": {
    "looked": "2026-12-24T13:19Z",
