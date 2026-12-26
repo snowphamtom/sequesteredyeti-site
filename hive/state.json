@@ -1,9 +1,9 @@
 {
- "at": "2026-12-26T07:55Z",
+ "at": "2026-12-26T16:50Z",
  "pages_looked_at": 133,
  "pages_each_judge_would_change": {
   "Hand": 10,
-  "Door": 26,
+  "Door": 25,
   "Ink": 9,
   "Frame": 1
  },
@@ -55,7 +55,7 @@
    }
   },
   "/altyerr/chioni/": {
-   "looked": "2026-12-25T17:33Z",
+   "looked": "2026-12-26T16:50Z",
    "heavy": "too heavy to judge here"
   },
   "/altyerr/tools/gather-cycle-organize/": {
@@ -95,7 +95,7 @@
    }
   },
   "/boards/monetization-derivation/": {
-   "looked": "2026-12-25T17:33Z"
+   "looked": "2026-12-26T16:50Z"
   },
   "/boards/monetization-odds/": {
    "looked": "2026-12-24T13:19Z"
@@ -148,7 +148,8 @@
    }
   },
   "/chioni/": {
-   "looked": "2026-12-25T17:33Z"
+   "looked": "2026-12-26T16:50Z",
+   "heavy": "page.screenshot: Timeout 30000ms exceeded."
   },
   "/christmas/": {
    "looked": "2026-12-24T17:34Z"
@@ -172,8 +173,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/data/anchor/": {
-   "looked": "2026-12-25T17:33Z",
-   "heavy": "page.screenshot: Timeout 30000ms exceeded."
+   "looked": "2026-12-26T16:50Z"
   },
   "/data/codec-sets/": {
    "looked": "2026-12-24T17:34Z"
@@ -197,8 +197,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/decoder/": {
-   "looked": "2026-12-25T17:33Z",
-   "heavy": "too heavy to judge here"
+   "looked": "2026-12-26T16:50Z"
   },
   "/derivatives/": {
    "looked": "2026-12-24T17:34Z",
@@ -271,8 +270,7 @@
    }
   },
   "/everything/antikythera/": {
-   "looked": "2026-12-25T17:33Z",
-   "heavy": "page.goto: Timeout 30000ms exceeded.",
+   "looked": "2026-12-26T16:50Z",
    "wrong": {
     "Hand": {
      "176×20px: INPUT": [
@@ -290,7 +288,8 @@
     },
     "Door": {
      "no way out": [
-      "phone"
+      "phone",
+      "computer"
      ]
     }
    }
@@ -318,18 +317,12 @@
    }
   },
   "/everything/from-the-centre/": {
-   "looked": "2026-12-25T17:33Z",
+   "looked": "2026-12-26T16:50Z",
    "heavy": "page.screenshot: Timeout 30000ms exceeded.",
    "wrong": {
     "Hand": {
      "195×20px: From measured fluid to solid measured sp": [
       "phone"
-     ]
-    },
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
      ]
     }
    }
@@ -357,16 +350,7 @@
    }
   },
   "/everything/tea-for-fourteen/": {
-   "looked": "2026-12-25T17:33Z",
-   "heavy": "page.screenshot: Timeout 30000ms exceeded.",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-26T16:50Z"
   },
   "/everything/yeti-anatomy/": {
    "looked": "2026-12-25T23:38Z",
@@ -395,7 +379,8 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/frosty-facts/": {
-   "looked": "2026-12-25T17:33Z"
+   "looked": "2026-12-26T16:50Z",
+   "heavy": "too heavy to judge here"
   },
   "/games/": {
    "looked": "2026-12-24T23:52Z"
@@ -450,7 +435,7 @@
    }
   },
   "/games/web-of-48/": {
-   "looked": "2026-12-25T17:33Z",
+   "looked": "2026-12-26T16:50Z",
    "heavy": "too heavy to judge here"
   },
   "/games/yours/": {
@@ -492,8 +477,15 @@
    "heavy": "page.goto: Timeout 30000ms exceeded."
   },
   "/horizon/chioni/": {
-   "looked": "2026-12-25T17:33Z",
-   "heavy": "too heavy to judge here"
+   "looked": "2026-12-26T16:50Z",
+   "heavy": "too heavy to judge here",
+   "wrong": {
+    "Door": {
+     "no way out": [
+      "phone"
+     ]
+    }
+   }
   },
   "/index/": {
    "looked": "2026-12-24T23:52Z"
@@ -543,8 +535,7 @@
    "looked": "2026-12-24T17:34Z"
   },
   "/lean/": {
-   "looked": "2026-12-25T17:33Z",
-   "heavy": "too heavy to judge here"
+   "looked": "2026-12-26T16:50Z"
   },
   "/living/": {
    "looked": "2026-12-24T23:52Z"
@@ -580,7 +571,8 @@
    }
   },
   "/organism/": {
-   "looked": "2026-12-25T17:33Z"
+   "looked": "2026-12-26T16:50Z",
+   "heavy": "page.screenshot: Timeout 30000ms exceeded."
   },
   "/particles/": {
    "looked": "2026-12-24T23:52Z"
@@ -604,7 +596,7 @@
    "looked": "2026-12-24T17:34Z"
   },
   "/relay/": {
-   "looked": "2026-12-25T17:33Z"
+   "looked": "2026-12-26T16:50Z"
   },
   "/rff1/": {
    "looked": "2026-12-24T23:52Z"
@@ -715,7 +707,7 @@
    "looked": "2026-12-24T17:34Z"
   },
   "/software/live-cycle/": {
-   "looked": "2026-12-25T17:33Z",
+   "looked": "2026-12-26T16:50Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -764,7 +756,7 @@
    "heavy": "too heavy to judge here"
   },
   "/time/": {
-   "looked": "2026-12-25T17:33Z"
+   "looked": "2026-12-26T16:50Z"
   },
   "/toy-universe-inception/": {
    "looked": "2026-12-24T23:52Z"
@@ -801,7 +793,8 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/watch/": {
-   "looked": "2026-12-25T17:33Z",
+   "looked": "2026-12-26T16:50Z",
+   "heavy": "page.screenshot: Timeout 30000ms exceeded.",
    "wrong": {
     "Door": {
      "no way out": [
@@ -833,7 +826,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/work/sound-garden/": {
-   "looked": "2026-12-25T17:33Z"
+   "looked": "2026-12-26T16:50Z"
   },
   "/work/specimen/": {
    "looked": "2026-12-24T23:52Z"
