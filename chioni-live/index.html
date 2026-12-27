@@ -567,7 +567,7 @@ try{
 }catch(e){fail(e);}
 
 /* ================= HER LIFE ================= */
-const LD=nrm([.6,.7071,-.37]),LC=[1,.992,.973].map(x=>x*1.9),AMB=[.105,.115,.135];   /* fill = key 1.9 / 16: four stops under, low-key studio */
+const LD=nrm([.6,Math.SQRT1_2,-.37]),LC=[1,.992,.973].map(x=>x*1.9),AMB=[.105,.115,.135];   /* fill = key 1.9 / 16: four stops under, low-key studio */
 const RINGS=[];let mt=0,now=0;
 const IN={hold:2*CYC,swing:6*CYC,glide:12*CYC},INEND=IN.hold+IN.swing*.6+IN.glide;
 /* the leaves open 108 degrees (3/5 of a half turn) into her realm, eased; outside the arrival they stand open */
