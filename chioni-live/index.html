@@ -1115,8 +1115,10 @@ void main(){bool mir=uMirY>0.;vec3 pw=vW,ce=uCam;if(mir){pw.y=2.*uMirY-pw.y;ce.y
     det=skin1(vec2(mix(F0.w,F1.w,hS)*pitch,th/6.2831853*40.*pitch),cc,hh);
     if(wc>0.)det=mix(det,skin3(p,N,cc,hh,clamp(pitch*40./(6.2831853*rho),1.,2.)),wc);}
    else det=mix(det,skin3(p,N,vec2(579.,837.),vec2(125.,60.),clamp(28.6*40./(6.2831853*rho),1.,2.)),wc);}
-  if(wH>.001)det=mix(det,skin3(p,N,PCH,PHH,1.),wH);
-  if(wP>.001)det=mix(det,skin3(p,N,PCH,PHH,1.5),wP);
+  if(wH>.001){det=mix(det,skin3(p,N,vec2(584.,102.),vec2(60.,45.),1.),wH);   /* cranium crop, one plate pixel to one surface pixel */
+   float mz=min(sdE(p-${g3(G.parts[2][0])},${g3(G.parts[2][1])}),sdE(p-${g3(G.parts[3][0])},${g3(G.parts[3][1])}));
+   det=mix(det,skin3(p,N,vec2(634.,407.),vec2(50.,30.),1.),wH*(1.-smoothstep(0.,19.,mz)));}   /* muzzle crop, across one face scale (19 px) */
+  if(wP>.001)det=mix(det,skin3(p,N,vec2(384.,587.),vec2(50.,30.),1.),wP);
   float bead=dot(det,vec3(.333));cav=clamp((.85-bead)*2.,0.,1.);Nb=N;
   vec3 alb=det;                      /* the plate's own color, carried round the body; the photograph still covers the front */
   float wrap=max((dot(Nb,Lb)+.35)/1.35,0.),nv=max(dot(Nb,V),0.),Fb=.04+.96*pow(1.-nv,5.);
