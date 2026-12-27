@@ -1528,9 +1528,15 @@ if(innerWidth<640)hud.classList.add("off");   /* small screens open on her, the 
 hudSync();
 if(PHONE){gyOn(false);   /* most phones simply start; an iPhone needs one tap, and coming through the door it has already had it */
  cv.addEventListener("click",()=>{if(!GY.on&&!GY.asked){GY.asked=true;gyOn(true);}});}
+window.__handEnv={
+ cam,
+ turn(dx,dy){cam.az=wrapA(cam.az-dx*.006);cam.el=clamp(cam.el+dy*.005,-.05,1.35);cam.lastIn=now;},
+ reach(open){const target=.105*SZ*(1.45-open*.85);cam.d+=(clamp(target,.03*SZ,3*SZ)-cam.d)*.08;cam.lastIn=now;},
+ ripple(x,z){RINGS.push({c:[x,PH+.02,z],n:[0,1,0],t:now});if(RINGS.length>9)RINGS.splice(1,RINGS.length-9);}
+};
 window.__chioni={GY,FX,ACT,cam,VIEWS,hudSync};
 window.__snow={cam,PR,PH,ECO,FX};
 let tp=performance.now();
 function loop(t){try{const dt=Math.min(.05,(t-tp)/1000);tp=t;camStep(dt);update(FX.hold?0:dt);if(!FX.hold)ecoStep(dt);frame();}catch(e){fail(e);return;}requestAnimationFrame(loop);}
 if(PST)requestAnimationFrame(loop);
-</script><a id="hive-home" href="/" aria-label="Sequestered Yeti, home" style="position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#07080db3;color:#e8c87e;border:1px solid #c9a45c80;font:20px/1 system-ui,sans-serif;text-decoration:none">←</a></body></html>
+</script><script type="module" src="hand.js"></script><a id="hive-home" href="/" aria-label="Sequestered Yeti, home" style="position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#07080db3;color:#e8c87e;border:1px solid #c9a45c80;font:20px/1 system-ui,sans-serif;text-decoration:none">←</a></body></html>
