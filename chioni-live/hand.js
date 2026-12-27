@@ -94,7 +94,7 @@ function stone(lm) {
   return { H, omega: omega / FINGERS.length };
 }
 
-function jadeBone(x0, y0, x1, y1, width) {
+function jadeBone(x0, y0, x1, y1, width, pulse) {
   const dx = x1 - x0;
   const dy = y1 - y0;
   const L = Math.hypot(dx, dy);
@@ -118,7 +118,10 @@ function jadeBone(x0, y0, x1, y1, width) {
   body.addColorStop(0.58, "rgba(90,180,140,0.8)");
   body.addColorStop(1, "rgba(6,22,18,0.78)");
   ctx.fillStyle = body;
+  ctx.shadowColor = "rgba(90,255,190,0.5)";
+  ctx.shadowBlur = 8 + 16 * pulse;
   ctx.fill();
+  ctx.shadowBlur = 0;
   ctx.save();
   ctx.clip();
   ctx.strokeStyle = "rgba(186,240,214,0.42)";
