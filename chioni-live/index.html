@@ -449,8 +449,8 @@ vec3 sky(vec3 d){   /* the void: no backdrop (owner's direction); near-black, fa
  return c;}
 vec3 fogC(vec3 d){return sky(normalize(vec3(d.x,max(d.y,0.)*.25+.02,d.z)))*.92;}
 vec3 fogged(vec3 c,vec3 P){vec3 d=P-uCam;float L=length(d);float f=1.-exp(-max(L-${(.12*SZ).toFixed(1)},0.)*${(Math.LN2/PR).toFixed(6)});vec3 r=mix(c,fogC(d/L),clamp(f,0.,1.));if(uFx.z>0.)r+=frostInscatter(P)*uFx.z;return r;}
-float pcf(highp sampler2DShadow m,vec3 c,float b){if(c.x<0.||c.y<0.||c.x>1.||c.y>1.||c.z>1.)return 1.;float t=1./2048.,s=0.;
- for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)s+=texture(m,vec3(c.xy+vec2(i,j)*t,c.z-b));return s/9.;}
+float pcf(highp sampler2DShadow m,vec3 c,float b){if(c.x<0.||c.y<0.||c.x>1.||c.y>1.||c.z>1.)return 1.;float t=1./4096.,s=0.;
+ for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)s+=texture(m,vec3(c.xy+vec2(i,j)*t,c.z-b));return s/25.;}
 float shadowAt(vec3 p,vec3 n){vec4 b=uLf*vec4(p+n*0.5760,1.);return pcf(uSMf,b.xyz*.5+.5,.0006);}
 vec3 shade(vec3 N,vec3 V,vec3 alb,float rough,vec3 F0,float wrap,float sh){float nl=dot(N,uLd),dif=max((nl+wrap)/(1.+wrap),0.);
  vec3 H=normalize(uLd+V);float nh=max(dot(N,H),0.),nv=max(dot(N,V),1e-3),a=max(rough*rough,.002),a2=a*a,dd=nh*nh*(a2-1.)+1.,D=a2/(3.14159*dd*dd),k=a*.5,nlc=max(nl,0.);
@@ -563,7 +563,7 @@ try{
  vLK=gl.createVertexArray();gl.bindVertexArray(vLK);vbuf(new Float32Array([-8000,-8000,8000,-8000,8000,8000,-8000,-8000,8000,8000,-8000,8000]),0,2);gl.bindVertexArray(null);
  NPT=4000;{const a=new Float32Array(NPT*4);for(let i=0;i<NPT;i++){a[i*4]=(Math.random()-.5)*12;a[i*4+1]=Math.random()*12;a[i*4+2]=(Math.random()-.5)*12;a[i*4+3]=Math.random();}
   vPT=gl.createVertexArray();gl.bindVertexArray(vPT);vbuf(a,0,4);gl.bindVertexArray(null);}
- SMf=depthTarget(2048);
+ SMf=depthTarget(4096);
 }catch(e){fail(e);}
 
 /* ================= HER LIFE ================= */
@@ -627,19 +627,20 @@ in vec2 vU;out vec4 o;uniform sampler2D uC,uD;uniform vec2 uRes;uniform float uN
 float lin(float d){float z=d*2.-1.;return 2.*uN*uF/(uF+uN-z*(uF-uN));}
 float coc(float S){return min(uK*abs(S-uSf)/S,48.);}   /* diameter in pixels */
 float h12(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-void main(){float S0=lin(texture(uD,vU).r),c0=coc(S0);vec3 acc=texture(uC,vU).rgb;float wsum=1.;
- const int NT=48;float ga=2.39996323,rot=h12(gl_FragCoord.xy)*6.2832;
+void main(){float S0=lin(texture(uD,vU).r),c0=coc(S0);vec3 center=texture(uC,vU).rgb;vec3 c=center;
+ if(c0>1.25){vec3 acc=center;float wsum=1.;
+ const int NT=64;float ga=2.39996323,rot=h12(gl_FragCoord.xy)*6.2832;
  for(int i=1;i<NT;i++){float r=sqrt(float(i)/float(NT)),a=float(i)*ga+rot;vec2 off=vec2(cos(a),sin(a))*r;
-  vec2 uv=vU+off*(24./uRes);float Si=lin(texture(uD,uv).r),ci=coc(Si);
-  float reach=r*24.;   /* a sample counts if its own blur reaches this pixel, and a farther sample may not spill over a nearer, sharper one */
+  vec2 uv=vU+off*(c0/uRes);float Si=lin(texture(uD,uv).r),ci=coc(Si);
+  float reach=r*c0;
   float w=smoothstep(reach-1.,reach+1.,ci*.5)*(Si<S0+.002?1.:smoothstep(reach-1.,reach+1.,c0*.5));
   if(c0*.5<reach&&Si>S0)w*=0.;
   acc+=texture(uC,uv).rgb*w;wsum+=w;}
- vec3 c=acc/wsum;
- vec2 nd=(vU*2.-1.)*vec2(uTanY*uAsp,uTanY);float ct=1./sqrt(1.+dot(nd,nd));c*=pow(ct,4.)/1.;   /* cos^4 law */
+ c=acc/wsum;}
+ vec2 nd=(vU*2.-1.)*vec2(uTanY*uAsp,uTanY);float ct=1./sqrt(1.+dot(nd,nd));c*=pow(ct,4.);
  o=vec4(c,1.);}`;
 let PPO,FMS,FRS,TC,TDS,RBc,RBd,PW=0,PH2=0,SAMP=4;
-try{PPO=prog(POST_VS,POST_FS);SAMP=Math.min(4,gl.getParameter(gl.MAX_SAMPLES));}catch(e){fail(e);}
+try{PPO=prog(POST_VS,POST_FS);SAMP=Math.min(8,gl.getParameter(gl.MAX_SAMPLES));}catch(e){fail(e);}
 function lensTargets(w,h){if(w===PW&&h===PH2)return;PW=w;PH2=h;
  for(const x of [FMS,FRS])if(x)gl.deleteFramebuffer(x);for(const x of [RBc,RBd])if(x)gl.deleteRenderbuffer(x);for(const x of [TC,TDS])if(x)gl.deleteTexture(x);
  FMS=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,FMS);
@@ -666,7 +667,7 @@ function frame(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWid
  LVf=mmul(ortho(12*SZ,2*SZ,60*SZ),look(add([0,0,0],scl(LD,30*SZ)),[0,0,0],[0,1,0]));
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
- gl.bindFramebuffer(gl.FRAMEBUFFER,SMf.f);gl.viewport(0,0,2048,2048);gl.clear(gl.DEPTH_BUFFER_BIT);drawStat(LVf,0,1);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,SMf.f);gl.viewport(0,0,4096,4096);gl.clear(gl.DEPTH_BUFFER_BIT);drawStat(LVf,0,1);
  lensTargets(w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,FMS);gl.viewport(0,0,w,h);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,SMf.t);
  const fov=50*Math.PI/180,VP=mmul(persp(fov,w/h,.5,12000),look(cam.ve||cam.eye,cam.vt||cam.t,[0,1,0])),IVP=minv(VP);
@@ -1023,7 +1024,7 @@ void main(){bool mir=uMirY>0.;vec3 pw=vW,ce=uCam;if(mir){pw.y=2.*uMirY-pw.y;ce.y
   t+=stepL;if(t>t1)break;}
  if(!hit){if(bestE<uPix*3.)t=bestT;else discard;}
  vec3 p=ro+rd*t;for(int k=0;k<2;k++)p+=rd*sceneF(p);
- float eps=max(.35,length(p-ro)*uPix);vec3 N=nrmF(p,eps),V=-rd;
+ float eps=max(.08,length(p-ro)*uPix);vec3 N=nrmF(p,eps),V=-rd;
  vec3 Lb=normalize(vec3(-.30,.85,.40));                       /* the beam from above, leaning as the plate's key */
  vec3 w=L2W(p),tS=throughShell(w,Lb);
  vec3 nac=vec3(0.);int iS;float hS;float dB=bodyD(p,iS,hS),dH=length(p-HB.xyz)-HB.w<20.?headD(p):1e5,dE=eyeD(p),dF=1e5,dP=1e5,cl=0.;
@@ -1032,8 +1033,8 @@ void main(){bool mir=uMirY>0.;vec3 pw=vW,ce=uCam;if(mir){pw.y=2.*uMirY-pw.y;ce.y
  float dmin=min(min(dB,dH),min(dF,dP));
  /* light that reaches her: occlusion from her own coils, and the beam's soft shadow */
  float ao=1.,sh=1.;
- {float a1=sceneM(p+N*14.),a2=sceneM(p+N*42.);ao=clamp(1.-.55*(14.-a1)/14.-.35*(42.-a2)/42.,.15,1.);}
- if(!mir){float ts=5.;for(int i=0;i<12;i++){float h=sceneM(p+N*2.+Lb*ts);sh=min(sh,7.*h/ts);ts+=clamp(h,8.,120.);if(sh<.02||ts>1100.)break;}
+ {float a0=sceneM(p+N*4.),a1=sceneM(p+N*14.),a2=sceneM(p+N*42.);ao=clamp(1.-.28*(4.-a0)/4.-.40*(14.-a1)/14.-.22*(42.-a2)/42.,.12,1.);}
+ if(!mir){float ts=4.;for(int i=0;i<24;i++){float h=sceneM(p+N*2.+Lb*ts);sh=min(sh,7.*h/ts);ts+=clamp(h,4.,80.);if(sh<.02||ts>1100.)break;}
   sh=clamp(sh,0.,1.);sh=sh*sh*(3.-2.*sh);}
  float NV=max(dot(N,V),0.),Fr=.04+.96*pow(1.-NV,5.);
  vec3 col;

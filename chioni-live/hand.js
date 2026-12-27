@@ -35,8 +35,10 @@ let openState = false;
 let lastStamp = -1;
 
 function fit() {
-  paint.width = innerWidth;
-  paint.height = innerHeight;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  paint.width = Math.floor(innerWidth * dpr);
+  paint.height = Math.floor(innerHeight * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 addEventListener("resize", fit);
 fit();
@@ -66,16 +68,28 @@ function span(lm, a, b) {
 
 function stone(lm) {
   const r = span(lm, 0, 9) || 1e-6;
+  const kern = (a, b) => {
+    const dx = (lm[a].x - lm[b].x) / r;
+    const dy = (lm[a].y - lm[b].y) / r;
+    return Math.exp(-0.5 * (dx * dx + dy * dy));
+  };
+  const DK = (a, b) => Math.sqrt(Math.max(0, 2 - 2 * kern(a, b)));
   const dOf = (a, b) => span(lm, a, b) / r;
-  const pairs = BONES.map(([a, b]) => dOf(a, b));
   let num = 0;
-  for (const d of pairs) num += d;
-  const lambda = pairs.length ? Math.max(0, num / pairs.length) : 0;
-  const H = pairs.map((d) => d - lambda);
+  let den = 0;
+  const rows = BONES.map(([a, b]) => {
+    const d = dOf(a, b);
+    const g = DK(a, b);
+    num += d * g;
+    den += g * g;
+    return { a, b, d, g };
+  });
+  const lambda = den > 0 ? Math.max(0, num / den) : 0;
+  const H = rows.map((row) => row.d - lambda * row.g);
+  const hold = (a, b) => dOf(a, b) - lambda * DK(a, b);
   let omega = 0;
   for (const f of FINGERS) {
-    const chain = (dOf(f[0], f[1]) - lambda) + (dOf(f[1], f[2]) - lambda) + (dOf(f[2], f[3]) - lambda);
-    omega += chain - (dOf(f[0], f[3]) - lambda);
+    omega += hold(f[0], f[1]) + hold(f[1], f[2]) + hold(f[2], f[3]) - hold(f[0], f[3]);
   }
   return { H, omega: omega / FINGERS.length };
 }
@@ -130,16 +144,16 @@ function marbleMark(x, y) {
 function place(lm) {
   const vw = video.videoWidth || 640;
   const vh = video.videoHeight || 480;
-  const scale = Math.max(paint.width / vw, paint.height / vh);
-  const ox = (paint.width - vw * scale) / 2;
-  const oy = (paint.height - vh * scale) / 2;
+  const scale = Math.max(innerWidth / vw, innerHeight / vh);
+  const ox = (innerWidth - vw * scale) / 2;
+  const oy = (innerHeight - vh * scale) / 2;
   return lm.map((p) => [ox + (1 - p.x) * vw * scale, oy + p.y * vh * scale]);
 }
 
 function drawHand(lm, cut) {
   const pulse = 0.72 + 0.28 * Math.sin(performance.now() * 0.001 * 13.2 * Math.PI * 2);
   const pts = place(lm);
-  ctx.clearRect(0, 0, paint.width, paint.height);
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
   ctx.save();
   ctx.shadowColor = "rgba(80,255,190,0.35)";
   ctx.shadowBlur = 12 * pulse;
@@ -170,8 +184,8 @@ function drive(lm, cut) {
   if (!env) return;
   const tip = { x: 1 - lm[8].x, y: lm[8].y };
   if (prev) {
-    const dx = (tip.x - prev.x) * paint.width;
-    const dy = (tip.y - prev.y) * paint.height;
+    const dx = (tip.x - prev.x) * innerWidth;
+    const dy = (tip.y - prev.y) * innerHeight;
     if (dx * dx + dy * dy > 16) env.turn(dx, dy);
   }
   prev = tip;
@@ -188,7 +202,7 @@ function loseHand() {
   prev = null;
   smooth = null;
   openState = false;
-  ctx.clearRect(0, 0, paint.width, paint.height);
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
 }
 
 async function start() {
