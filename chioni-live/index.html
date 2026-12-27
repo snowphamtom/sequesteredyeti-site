@@ -685,7 +685,35 @@ function frame(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWid
  drawRings(VP,0);drawAirDisc(VP);
  gl.useProgram(PPT.p);gl.uniformMatrix4fv(U(PPT,"uVP"),false,VP);gl.uniform1f(U(PPT,"uMT"),mt);gl.uniform1f(U(PPT,"uFocal"),h/2/Math.tan(fov/2));gl.uniform3fv(U(PPT,"uCtr"),cam.ve||cam.eye);
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.bindVertexArray(vPT);gl.drawArrays(gl.POINTS,0,NPT);gl.depthMask(true);gl.disable(gl.BLEND);
- lensPass(w,h,fov);}
+ lensPass(w,h,fov);drawHyper();}
+/* 4D view of this angle: XW locked at arctan(4/3), so cos = 3/5 and sin = 4/5.
+   ZW uses the angle you are standing at. The two plane rotations are multiplied, then the 4D and 3D focals (both 14). */
+const hv=document.createElement("canvas");
+hv.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none";
+document.body.appendChild(hv);
+const hx=hv.getContext("2d");
+const HEDGE=[];
+{const V=[];for(let i=0;i<16;i++)V.push([(i&1)?1:-1,(i&2)?1:-1,(i&4)?1:-1,(i&8)?1:-1]);
+ for(let a=0;a<16;a++)for(let b=a+1;b<16;b++){let n=0;for(let k=0;k<4;k++)if(V[a][k]!==V[b][k])n++;if(n===1)HEDGE.push([V[a],V[b]]);}}
+function hyperPoint(p){
+ const cA=3/5,sA=4/5,beta=cam.az,cB=Math.cos(beta),sB=Math.sin(beta);
+ const z1=cB*p[2]-sB*p[3],w1=sB*p[2]+cB*p[3];
+ const x2=cA*p[0]-sA*w1,y2=p[1],z2=z1,w2=sA*p[0]+cA*w1;
+ const d4=14,den=d4-w2;if(Math.abs(den)<.25)return null;
+ const f4=d4/den,X=x2*f4,Y=y2*f4,Z=z2*f4;
+ const cT=Math.cos(cam.az),sT=Math.sin(cam.az),cP=Math.cos(cam.el),sP=Math.sin(cam.el);
+ const rx=X*cT-Z*sT,rz1=X*sT+Z*cT,ry=Y*cP-rz1*sP,rz=Y*sP+rz1*cP;
+ const d3=14,depth=Math.max(1.5,d3+rz),f3=d3/depth,combined=f3;
+ const base=.16*Math.min(innerWidth,innerHeight);
+ return [innerWidth/2+rx*base*combined,innerHeight/2-ry*base*combined];}
+function drawHyper(){
+ const dpr=Math.min(devicePixelRatio||1,2);
+ const W=Math.floor(innerWidth*dpr),H=Math.floor(innerHeight*dpr);
+ if(hv.width!==W||hv.height!==H){hv.width=W;hv.height=H;hx.setTransform(dpr,0,0,dpr,0,0);}
+ hx.clearRect(0,0,innerWidth,innerHeight);
+ hx.strokeStyle="rgba(184,255,224,.42)";hx.lineWidth=1;
+ for(const [a,b] of HEDGE){const A=hyperPoint(a),B=hyperPoint(b);if(!A||!B)continue;
+  hx.beginPath();hx.moveTo(A[0],A[1]);hx.lineTo(B[0],B[1]);hx.stroke();}}
 /* ================= CHIONI AS SHE IS NOW: the master plate, living =================
    She sleeps curled, eyes open, held above her platform on nested time. Her form is sculpted in the round from the master
    plate (refs/12) and lane S1's measured centreline (sculpt_data.json): see CHIONI IN THE ROUND below. Size from canon: outer radius = coil radius 1.65 cm + trunk radius 0.95 cm = 2.6 cm at hatchling
