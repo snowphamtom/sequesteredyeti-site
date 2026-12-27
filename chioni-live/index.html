@@ -1026,7 +1026,16 @@ vec3 skin1(vec2 q,vec2 c,vec2 h){vec2 t=abs(mod(q/h+1.,4.)-2.)-1.;vec2 uv=(c+h*t
  return s*clamp(n/max(b,.15),.35,1.6);}
 vec3 skin3(vec3 p,vec3 n,vec2 c,vec2 h,float k){vec3 w=pow(abs(n),vec3(6.));w/=w.x+w.y+w.z;
  return w.x*skin1(p.zy*k,c,h)+w.y*skin1(p.xz*k,c,h)+w.z*skin1(p.xy*k,c,h);}
-const vec2 PCB=vec2(540.,785.),PHB=vec2(180.,90.),PCH=vec2(520.,145.),PHH=vec2(90.,60.);
+/* each part's own crop, plate px shifted onto the skin image (x-16, y-283), and its measured scale pitch */
+void partCrop(float id,int iS,out vec2 c,out vec2 h,out float pitch){
+ if(id>.5){c=vec2(384.,587.);h=vec2(50.,30.);pitch=16.1;return;}                 /* the arms: the forearm crop */
+ if(iS<=12){c=vec2(384.,587.);h=vec2(50.,30.);pitch=16.1;return;}               /* neck and chest */
+ if(iS<=33){c=vec2(579.,837.);h=vec2(125.,60.);pitch=28.6;return;}              /* the great coil */
+ if(iS<=81){c=vec2(674.,1117.);h=vec2(70.,30.);pitch=22.9;return;}              /* lower inner tube, and the back, which has no crop of its own */
+ if(iS<=109){c=vec2(139.,707.);h=vec2(65.,90.);pitch=30.3;return;}              /* outer ring, plate-left */
+ if(iS<=135){c=vec2(574.,1269.5);h=vec2(110.,32.5);pitch=19.4;return;}          /* outer ring, bottom */
+ if(iS<=152){c=vec2(1044.,707.);h=vec2(50.,90.);pitch=20.6;return;}             /* outer ring, plate-right */
+ c=vec2(674.,1117.);h=vec2(70.,30.);pitch=22.9;}                                /* the tail */
 vec3 envC(vec3 R){return vec3(.035,.035,.05)+vec3(.498,.847,1.)*.12*smoothstep(-.05,-.7,R.y)+vec3(1.,.992,.973)*.75*smoothstep(.45,1.,R.y);}   /* dark room, the glowing pool below, the beam's halo above */
 /* her galaxy eye: a glossy black dome (cornea n 1.376); inside, seen through it, star cells at depth and a violet-blue cloud */
 vec3 eyeShade(vec3 p,vec3 rd,vec4 E,float seed,vec3 Lb){vec3 n=normalize(p-E.xyz),V=-rd;float NV=max(dot(n,V),0.),F=.04+.96*pow(1.-NV,5.);
@@ -1101,9 +1110,11 @@ void main(){bool mir=uMirY>0.;vec3 pw=vW,ce=uCam;if(mir){pw.y=2.*uMirY-pw.y;ce.y
     float sl=length(P1.xyz-P0.xyz)+(ga?.5*length(P0.xyz-Pa.xyz):0.)+(gb?.5*length(Pb.xyz-P1.xyz):0.);
     float lb=abs(log(max(1.-dot((Tb-Ta)/max(sl,1.),rp),.05)));
     wc=max(wc,smoothstep(.138,.276,max(la,lb)));}
-   if(wc<.999){float th=atan(dot(rv,Bf),dot(rv,Nf));vec3 Tc=normalize(cross(Tt,rp/rho));
-    det=skin1(vec2(mix(F0.w,F1.w,hS)*27.,th/6.2831853*1080.),PCB,PHB);}
-   if(wc>0.)det=mix(det,skin3(p,N,PCB,PHB,clamp(27.*40./(6.2831853*rho),1.,2.)),wc);}
+   if(wc<.999){float th=atan(dot(rv,Bf),dot(rv,Nf));
+    float cid=texelFetch(uSeg,ivec2(iS,2),0).x;vec2 cc,hh;float pitch;partCrop(cid,iS,cc,hh,pitch);
+    det=skin1(vec2(mix(F0.w,F1.w,hS)*pitch,th/6.2831853*40.*pitch),cc,hh);
+    if(wc>0.)det=mix(det,skin3(p,N,cc,hh,clamp(pitch*40./(6.2831853*rho),1.,2.)),wc);}
+   else det=mix(det,skin3(p,N,vec2(579.,837.),vec2(125.,60.),clamp(28.6*40./(6.2831853*rho),1.,2.)),wc);}
   if(wH>.001)det=mix(det,skin3(p,N,PCH,PHH,1.),wH);
   if(wP>.001)det=mix(det,skin3(p,N,PCH,PHH,1.5),wP);
   float bead=dot(det,vec3(.333));cav=clamp((.85-bead)*2.,0.,1.);Nb=N;
