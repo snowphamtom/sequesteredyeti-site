@@ -10,7 +10,7 @@ const TIPS = [4, 8, 12, 16, 20];
 
 const btn = document.createElement("button");
 btn.type = "button";
-btn.textContent = "Show my hand";
+btn.textContent = "Allow";
 btn.style.cssText = "position:fixed;z-index:6;left:16px;bottom:16px;background:#0c3d2e;color:#b8ffe0;border:1px solid #e8c87e;border-radius:999px;padding:8px 14px;font:13px Georgia,serif;letter-spacing:.08em;cursor:pointer";
 document.body.appendChild(btn);
 
@@ -132,7 +132,7 @@ async function start() {
   } catch {
     landmarker = await HandLandmarker.createFromOptions(vision, { ...options, baseOptions: { ...options.baseOptions, delegate: "CPU" } });
   }
-  btn.textContent = "Hand is live";
+  btn.remove();
   requestAnimationFrame(tick);
 }
 
