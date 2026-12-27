@@ -94,26 +94,77 @@ function stone(lm) {
   return { H, omega: omega / FINGERS.length };
 }
 
-function face(x0, y0, x1, y1, pulse) {
+function jadeBone(x0, y0, x1, y1, width) {
   const dx = x1 - x0;
   const dy = y1 - y0;
   const L = Math.hypot(dx, dy);
-  if (L < 3) return;
-  const ang = Math.atan2(dy, dx);
-  ctx.strokeStyle = `rgba(125,202,168,${0.55 + 0.3 * pulse})`;
-  ctx.lineWidth = 1.6;
+  if (L < 4) return;
+  const w = width;
+  const s = w * 0.62;
+  ctx.save();
+  ctx.translate(x0, y0);
+  ctx.rotate(Math.atan2(dy, dx));
   ctx.beginPath();
-  ctx.arc(x0, y0, L, ang - Math.PI / 3, ang + Math.PI / 3);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(x1, y1, L, ang + Math.PI - Math.PI / 3, ang + Math.PI + Math.PI / 3);
-  ctx.stroke();
-  ctx.strokeStyle = `rgba(232,200,126,${0.35 + 0.35 * pulse})`;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(x0, y0);
-  ctx.lineTo(x1, y1);
-  ctx.stroke();
+  ctx.moveTo(0, -w / 2);
+  ctx.lineTo(L, -w / 2);
+  ctx.arc(L, 0, w / 2, -Math.PI / 2, Math.PI / 2);
+  ctx.lineTo(0, w / 2);
+  ctx.arc(0, 0, w / 2, Math.PI / 2, -Math.PI / 2);
+  ctx.closePath();
+  const body = ctx.createLinearGradient(0, -w / 2, 0, w / 2);
+  body.addColorStop(0, "rgba(10,36,28,0.72)");
+  body.addColorStop(0.42, "rgba(120,210,168,0.78)");
+  body.addColorStop(0.5, "rgba(226,255,238,0.92)");
+  body.addColorStop(0.58, "rgba(90,180,140,0.8)");
+  body.addColorStop(1, "rgba(6,22,18,0.78)");
+  ctx.fillStyle = body;
+  ctx.fill();
+  ctx.save();
+  ctx.clip();
+  ctx.strokeStyle = "rgba(186,240,214,0.42)";
+  ctx.lineWidth = 0.7;
+  const rows = Math.ceil(L / s) + 2;
+  for (let row = -1; row <= rows; row++) {
+    for (let col = -2; col <= 2; col++) {
+      const ox = (row + (col & 1) * 0.5) * s;
+      const oy = col * s * 0.8660254;
+      ctx.beginPath();
+      ctx.arc(ox, oy, s, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "rgba(36,78,190,0.9)";
+      ctx.beginPath();
+      ctx.arc(ox, oy, Math.max(1.1, w * 0.06), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(210,230,255,0.85)";
+      ctx.beginPath();
+      ctx.arc(ox, oy, Math.max(0.4, w * 0.02), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+  ctx.globalCompositeOperation = "lighter";
+  const fringe = [
+    [1.4, "rgba(255,48,32,0.45)"],
+    [0, "rgba(80,255,170,0.18)"],
+    [-1.4, "rgba(48,72,255,0.45)"],
+  ];
+  ctx.lineWidth = 1.1;
+  for (const [off, color] of fringe) {
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, -w / 2 + off);
+    ctx.lineTo(L, -w / 2 + off);
+    ctx.moveTo(0, w / 2 + off);
+    ctx.lineTo(L, w / 2 + off);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function boneWidth(a, b, L) {
+  const palm = a <= 17 && b <= 17 && (a === 0 || b - a > 1);
+  const tip = TIPS.indexOf(b) >= 0;
+  return Math.max(6, Math.min(28, L * (palm ? 0.22 : tip ? 0.16 : 0.2)));
 }
 
 function leftover(x0, y0, x1, y1, h) {
