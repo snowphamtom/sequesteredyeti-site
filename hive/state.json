@@ -1,11 +1,11 @@
 {
- "at": "2026-12-27T18:41Z",
+ "at": "2026-12-27T23:27Z",
  "pages_looked_at": 142,
  "pages_each_judge_would_change": {
   "Hand": 9,
   "Door": 28,
   "Frame": 1,
-  "Ink": 8
+  "Ink": 7
  },
  "pages": {
   "/": {
@@ -62,7 +62,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/app/": {
-   "looked": "2026-12-25T23:38Z"
+   "looked": "2026-12-27T23:27Z"
   },
   "/beyblade-tops/": {
    "looked": "2026-12-27T02:06Z"
@@ -90,7 +90,7 @@
    "looked": "2026-12-26T16:50Z"
   },
   "/boards/monetization-odds/": {
-   "looked": "2026-12-27T18:41Z"
+   "looked": "2026-12-27T23:27Z"
   },
   "/boards/position-examination/": {
    "looked": "2026-12-25T23:38Z"
@@ -124,8 +124,7 @@
    }
   },
   "/chioni/": {
-   "looked": "2026-12-26T16:50Z",
-   "heavy": "page.screenshot: Timeout 30000ms exceeded."
+   "looked": "2026-12-27T23:27Z"
   },
   "/christmas/": {
    "looked": "2026-12-27T18:41Z"
@@ -149,7 +148,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/data/anchor/": {
-   "looked": "2026-12-26T16:50Z"
+   "looked": "2026-12-27T23:27Z"
   },
   "/data/codec-sets/": {
    "looked": "2026-12-27T18:41Z"
@@ -173,7 +172,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/decoder/": {
-   "looked": "2026-12-26T16:50Z"
+   "looked": "2026-12-27T23:27Z"
   },
   "/derivatives/": {
    "looked": "2026-12-27T18:41Z",
@@ -249,7 +248,7 @@
    "looked": "2026-12-27T11:34Z"
   },
   "/everything/antikythera/": {
-   "looked": "2026-12-26T16:50Z",
+   "looked": "2026-12-27T23:27Z",
    "wrong": {
     "Hand": {
      "176×20px: INPUT": [
@@ -329,7 +328,7 @@
    }
   },
   "/everything/from-the-centre/": {
-   "looked": "2026-12-26T16:50Z",
+   "looked": "2026-12-27T23:27Z",
    "heavy": "page.screenshot: Timeout 30000ms exceeded.",
    "wrong": {
     "Hand": {
@@ -379,7 +378,7 @@
    }
   },
   "/everything/tea-for-fourteen/": {
-   "looked": "2026-12-26T16:50Z"
+   "looked": "2026-12-27T23:27Z"
   },
   "/everything/underplaster/": {
    "looked": "2026-12-27T18:41Z"
@@ -411,8 +410,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/frosty-facts/": {
-   "looked": "2026-12-26T16:50Z",
-   "heavy": "too heavy to judge here"
+   "looked": "2026-12-27T23:27Z"
   },
   "/games/": {
    "looked": "2026-12-27T18:41Z"
@@ -467,8 +465,7 @@
    }
   },
   "/games/web-of-48/": {
-   "looked": "2026-12-26T16:50Z",
-   "heavy": "too heavy to judge here"
+   "looked": "2026-12-27T23:27Z"
   },
   "/games/yours/": {
    "looked": "2026-12-27T18:41Z"
@@ -501,12 +498,13 @@
    "heavy": "page.goto: Timeout 30000ms exceeded."
   },
   "/horizon/chioni/": {
-   "looked": "2026-12-26T16:50Z",
-   "heavy": "too heavy to judge here",
+   "looked": "2026-12-27T23:27Z",
+   "heavy": "page.screenshot: Timeout 30000ms exceeded.",
    "wrong": {
     "Door": {
      "no way out": [
-      "phone"
+      "phone",
+      "computer"
      ]
     }
    }
@@ -556,7 +554,7 @@
    "looked": "2026-12-27T11:34Z"
   },
   "/lattice/": {
-   "looked": "2026-12-24T17:34Z"
+   "looked": "2026-12-27T23:27Z"
   },
   "/lean/": {
    "looked": "2026-12-26T16:50Z"
@@ -580,19 +578,8 @@
    "looked": "2026-12-27T11:34Z"
   },
   "/monetize/": {
-   "looked": "2026-12-24T17:34Z",
-   "wrong": {
-    "Ink": {
-     "9.75px words: H": [
-      "phone",
-      "computer"
-     ],
-     "9.75px words: solv": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-27T23:27Z",
+   "heavy": "too heavy to judge here"
   },
   "/organism/": {
    "looked": "2026-12-26T16:50Z",
@@ -618,7 +605,8 @@
    "heavy": "page.goto: Timeout 30000ms exceeded."
   },
   "/record/": {
-   "looked": "2026-12-24T17:34Z"
+   "looked": "2026-12-27T23:27Z",
+   "heavy": "too heavy to judge here"
   },
   "/relay/": {
    "looked": "2026-12-26T16:50Z"
@@ -729,7 +717,7 @@
    "looked": "2026-12-27T11:34Z"
   },
   "/software/": {
-   "looked": "2026-12-24T17:34Z"
+   "looked": "2026-12-27T23:27Z"
   },
   "/software/live-cycle/": {
    "looked": "2026-12-26T16:50Z",
@@ -777,8 +765,7 @@
    "looked": "2026-12-27T11:34Z"
   },
   "/thousand-cube/": {
-   "looked": "2026-12-24T17:34Z",
-   "heavy": "too heavy to judge here"
+   "looked": "2026-12-27T23:27Z"
   },
   "/time/": {
    "looked": "2026-12-26T16:50Z"
@@ -818,7 +805,7 @@
    "looked": "2026-12-27T11:34Z"
   },
   "/wall-art/yours/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-27T23:27Z"
   },
   "/watch/": {
    "looked": "2026-12-26T16:50Z",
@@ -851,7 +838,7 @@
    "looked": "2026-12-27T11:34Z"
   },
   "/work/roster/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-27T23:27Z"
   },
   "/work/sound-garden/": {
    "looked": "2026-12-26T16:50Z"
