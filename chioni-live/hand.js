@@ -7,6 +7,7 @@ const BONES = [
   [5, 9], [9, 13], [13, 17],
 ];
 const TIPS = [4, 8, 12, 16, 20];
+const TIP_BONE = new Set(["3-4", "7-8", "11-12", "15-16", "19-20"]);
 
 const btn = document.createElement("button");
 btn.type = "button";
@@ -28,7 +29,8 @@ video.style.cssText = "position:fixed;width:1px;height:1px;opacity:0;pointer-eve
 
 let landmarker = null;
 let prev = null;
-let wasOpen = false;
+let smooth = null;
+let openState = false;
 let lastStamp = -1;
 
 function fit() {
@@ -38,6 +40,18 @@ function fit() {
 addEventListener("resize", fit);
 fit();
 
+function follow(lm) {
+  if (!smooth || smooth.length !== lm.length) {
+    smooth = lm.map((p) => ({ x: p.x, y: p.y }));
+    return smooth;
+  }
+  for (let i = 0; i < lm.length; i++) {
+    smooth[i].x += (lm[i].x - smooth[i].x) * 0.45;
+    smooth[i].y += (lm[i].y - smooth[i].y) * 0.45;
+  }
+  return smooth;
+}
+
 function openness(lm) {
   const w = lm[0];
   let s = 0;
@@ -45,68 +59,57 @@ function openness(lm) {
   return Math.min(1, Math.max(0, (s / TIPS.length - 0.12) / 0.22));
 }
 
-function vesica(x0, y0, x1, y1, pulse) {
+function bone(x0, y0, x1, y1, pulse, tip) {
   const dx = x1 - x0;
   const dy = y1 - y0;
   const L = Math.hypot(dx, dy);
-  if (L < 2) return;
-  const r = Math.max(5, L * 0.22);
-  const n = Math.max(2, Math.round(L / r));
+  if (L < 3) return;
+  const r0 = Math.max(3.2, L * (tip ? 0.1 : 0.14));
+  const r1 = Math.max(2, r0 * (tip ? 0.42 : 0.7));
+  const n = Math.max(3, Math.round(L / ((r0 + r1) * 0.72)));
   for (let i = 0; i <= n; i++) {
     const t = i / n;
+    const r = r0 + (r1 - r0) * t;
     const x = x0 + dx * t;
     const y = y0 + dy * t;
-    const g = ctx.createRadialGradient(x - r * 0.25, y - r * 0.3, r * 0.05, x, y, r);
-    g.addColorStop(0, `rgba(184,255,224,${0.72 * pulse})`);
-    g.addColorStop(0.42, "rgba(31,138,98,0.92)");
-    g.addColorStop(1, "rgba(8,36,28,0.05)");
-    ctx.fillStyle = g;
     ctx.beginPath();
+    ctx.fillStyle = `rgba(31,138,98,${0.42 + 0.28 * pulse})`;
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
   }
-  ctx.strokeStyle = `rgba(232,200,126,${0.35 + 0.45 * pulse})`;
-  ctx.lineWidth = 1.1;
+  ctx.strokeStyle = `rgba(232,200,126,${0.4 + 0.4 * pulse})`;
+  ctx.lineWidth = 1.15;
   ctx.beginPath();
   ctx.moveTo(x0, y0);
   ctx.lineTo(x1, y1);
   ctx.stroke();
 }
 
-function drawHand(lm) {
-  const pulse = 0.72 + 0.28 * Math.sin(performance.now() * 0.001 * 13.2 * Math.PI * 2);
+function place(lm) {
   const vw = video.videoWidth || 640;
   const vh = video.videoHeight || 480;
-  const pts = lm.map((p) => [(1 - p.x) * vw, p.y * vh]);
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-  for (const [x, y] of pts) {
-    if (x < minX) minX = x;
-    if (y < minY) minY = y;
-    if (x > maxX) maxX = x;
-    if (y > maxY) maxY = y;
-  }
-  const bw = Math.max(8, maxX - minX);
-  const bh = Math.max(8, maxY - minY);
-  const size = Math.min(paint.width, paint.height) * 0.62;
-  const scale = size / Math.max(bw, bh);
-  const ox = paint.width * 0.5 - ((minX + maxX) / 2) * scale;
-  const oy = paint.height * 0.58 - ((minY + maxY) / 2) * scale;
-  const pt = (i) => [ox + pts[i][0] * scale, oy + pts[i][1] * scale];
+  const scale = Math.max(paint.width / vw, paint.height / vh);
+  const ox = (paint.width - vw * scale) / 2;
+  const oy = (paint.height - vh * scale) / 2;
+  return lm.map((p) => [ox + (1 - p.x) * vw * scale, oy + p.y * vh * scale]);
+}
+
+function drawHand(lm) {
+  const pulse = 0.72 + 0.28 * Math.sin(performance.now() * 0.001 * 13.2 * Math.PI * 2);
+  const pts = place(lm);
   ctx.clearRect(0, 0, paint.width, paint.height);
   ctx.save();
-  ctx.shadowColor = "rgba(80,255,190,0.45)";
-  ctx.shadowBlur = 16 * pulse;
+  ctx.shadowColor = "rgba(80,255,190,0.4)";
+  ctx.shadowBlur = 14 * pulse;
   for (const [a, b] of BONES) {
-    const [x0, y0] = pt(a);
-    const [x1, y1] = pt(b);
-    vesica(x0, y0, x1, y1, pulse);
+    bone(pts[a][0], pts[a][1], pts[b][0], pts[b][1], pulse, TIP_BONE.has(a + "-" + b));
   }
   ctx.restore();
   for (let i = 0; i < pts.length; i++) {
-    const [x, y] = pt(i);
-    ctx.fillStyle = i === 8 ? "#e8c87e" : "#b8ffe0";
+    const [x, y] = pts[i];
+    ctx.fillStyle = i === 8 ? "#e8c87e" : "#d7ffe9";
     ctx.beginPath();
-    ctx.arc(x, y, i === 0 ? 7 : 3.5, 0, Math.PI * 2);
+    ctx.arc(x, y, i === 0 ? 6 : 3.2, 0, Math.PI * 2);
     ctx.fill();
   }
 }
@@ -116,16 +119,26 @@ function drive(lm) {
   if (!env) return;
   const tip = { x: 1 - lm[8].x, y: lm[8].y };
   if (prev) {
-    env.turn((tip.x - prev.x) * paint.width, (tip.y - prev.y) * paint.height);
+    const dx = (tip.x - prev.x) * paint.width;
+    const dy = (tip.y - prev.y) * paint.height;
+    if (dx * dx + dy * dy > 16) env.turn(dx, dy);
   }
   prev = tip;
   const open = openness(lm);
   env.reach(open);
-  if (open > 0.72 && !wasOpen) {
+  const opened = open > (openState ? 0.55 : 0.78);
+  if (opened && !openState) {
     const palm = lm[9];
     env.ripple((0.5 - (1 - palm.x)) * 6, (palm.y - 0.55) * 6);
   }
-  wasOpen = open > 0.72;
+  openState = opened;
+}
+
+function loseHand() {
+  prev = null;
+  smooth = null;
+  openState = false;
+  ctx.clearRect(0, 0, paint.width, paint.height);
 }
 
 async function start() {
@@ -156,14 +169,13 @@ function tick(t) {
   if (landmarker && video.readyState >= 2 && t !== lastStamp) {
     lastStamp = t;
     const result = landmarker.detectForVideo(video, t);
-    const lm = result.landmarks && result.landmarks[0];
-    if (lm) {
+    const raw = result.landmarks && result.landmarks[0];
+    if (raw) {
+      const lm = follow(raw);
       drawHand(lm);
       drive(lm);
     } else {
-      prev = null;
-      wasOpen = false;
-      ctx.clearRect(0, 0, paint.width, paint.height);
+      loseHand();
     }
   }
   requestAnimationFrame(tick);
