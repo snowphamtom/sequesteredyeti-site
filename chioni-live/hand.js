@@ -23,6 +23,8 @@ const video = document.createElement("video");
 video.playsInline = true;
 video.muted = true;
 video.autoplay = true;
+video.setAttribute("aria-hidden", "true");
+video.style.cssText = "position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;top:-10px";
 
 let landmarker = null;
 let prev = null;
@@ -73,10 +75,24 @@ function vesica(x0, y0, x1, y1, pulse) {
 
 function drawHand(lm) {
   const pulse = 0.72 + 0.28 * Math.sin(performance.now() * 0.001 * 13.2 * Math.PI * 2);
-  const w = paint.width;
-  const h = paint.height;
-  const pt = (i) => [(1 - lm[i].x) * w, lm[i].y * h];
-  ctx.clearRect(0, 0, w, h);
+  const vw = video.videoWidth || 640;
+  const vh = video.videoHeight || 480;
+  const pts = lm.map((p) => [(1 - p.x) * vw, p.y * vh]);
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const [x, y] of pts) {
+    if (x < minX) minX = x;
+    if (y < minY) minY = y;
+    if (x > maxX) maxX = x;
+    if (y > maxY) maxY = y;
+  }
+  const bw = Math.max(8, maxX - minX);
+  const bh = Math.max(8, maxY - minY);
+  const size = Math.min(paint.width, paint.height) * 0.62;
+  const scale = size / Math.max(bw, bh);
+  const ox = paint.width * 0.5 - ((minX + maxX) / 2) * scale;
+  const oy = paint.height * 0.58 - ((minY + maxY) / 2) * scale;
+  const pt = (i) => [ox + pts[i][0] * scale, oy + pts[i][1] * scale];
+  ctx.clearRect(0, 0, paint.width, paint.height);
   ctx.save();
   ctx.shadowColor = "rgba(80,255,190,0.45)";
   ctx.shadowBlur = 16 * pulse;
@@ -86,7 +102,7 @@ function drawHand(lm) {
     vesica(x0, y0, x1, y1, pulse);
   }
   ctx.restore();
-  for (let i = 0; i < lm.length; i++) {
+  for (let i = 0; i < pts.length; i++) {
     const [x, y] = pt(i);
     ctx.fillStyle = i === 8 ? "#e8c87e" : "#b8ffe0";
     ctx.beginPath();
