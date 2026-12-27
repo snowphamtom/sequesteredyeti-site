@@ -1,9 +1,9 @@
 {
- "at": "2026-12-27T11:34Z",
+ "at": "2026-12-27T18:41Z",
  "pages_looked_at": 142,
  "pages_each_judge_would_change": {
   "Hand": 9,
-  "Door": 30,
+  "Door": 28,
   "Frame": 1,
   "Ink": 8
  },
@@ -59,7 +59,7 @@
    "heavy": "too heavy to judge here"
   },
   "/altyerr/tools/gather-cycle-organize/": {
-   "looked": "2026-12-26T20:35Z"
+   "looked": "2026-12-27T18:41Z"
   },
   "/app/": {
    "looked": "2026-12-25T23:38Z"
@@ -90,7 +90,7 @@
    "looked": "2026-12-26T16:50Z"
   },
   "/boards/monetization-odds/": {
-   "looked": "2026-12-26T20:35Z"
+   "looked": "2026-12-27T18:41Z"
   },
   "/boards/position-examination/": {
    "looked": "2026-12-25T23:38Z"
@@ -128,7 +128,7 @@
    "heavy": "page.screenshot: Timeout 30000ms exceeded."
   },
   "/christmas/": {
-   "looked": "2026-12-26T20:35Z"
+   "looked": "2026-12-27T18:41Z"
   },
   "/contact/": {
    "looked": "2026-12-25T23:38Z"
@@ -152,7 +152,7 @@
    "looked": "2026-12-26T16:50Z"
   },
   "/data/codec-sets/": {
-   "looked": "2026-12-26T20:35Z"
+   "looked": "2026-12-27T18:41Z"
   },
   "/data/genesis-census/": {
    "looked": "2026-12-25T23:38Z"
@@ -176,7 +176,7 @@
    "looked": "2026-12-26T16:50Z"
   },
   "/derivatives/": {
-   "looked": "2026-12-26T20:35Z",
+   "looked": "2026-12-27T18:41Z",
    "wrong": {
     "Ink": {
      "9px words: OWN KEYS": [
@@ -274,7 +274,7 @@
    }
   },
   "/everything/art-studio/": {
-   "looked": "2026-12-26T20:35Z",
+   "looked": "2026-12-27T18:41Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -340,15 +340,7 @@
    }
   },
   "/everything/galleria/": {
-   "looked": "2026-12-26T20:35Z",
-   "heavy": "too heavy to judge here",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-27T18:41Z"
   },
   "/everything/halloween-builder/": {
    "looked": "2026-12-25T23:38Z",
@@ -390,15 +382,7 @@
    "looked": "2026-12-26T16:50Z"
   },
   "/everything/underplaster/": {
-   "looked": "2026-12-26T20:35Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-27T18:41Z"
   },
   "/everything/yeti-anatomy/": {
    "looked": "2026-12-25T23:38Z",
@@ -431,7 +415,7 @@
    "heavy": "too heavy to judge here"
   },
   "/games/": {
-   "looked": "2026-12-26T20:35Z"
+   "looked": "2026-12-27T18:41Z"
   },
   "/games/arcworks/": {
    "looked": "2026-12-25T23:38Z"
@@ -487,7 +471,7 @@
    "heavy": "too heavy to judge here"
   },
   "/games/yours/": {
-   "looked": "2026-12-26T20:35Z"
+   "looked": "2026-12-27T18:41Z"
   },
   "/gate/": {
    "looked": "2026-12-25T23:38Z"
@@ -528,7 +512,7 @@
    }
   },
   "/index/": {
-   "looked": "2026-12-26T20:35Z"
+   "looked": "2026-12-27T18:41Z"
   },
   "/jungle-groove/": {
    "looked": "2026-12-25T23:38Z",
@@ -578,7 +562,7 @@
    "looked": "2026-12-26T16:50Z"
   },
   "/living/": {
-   "looked": "2026-12-26T20:35Z"
+   "looked": "2026-12-27T18:41Z"
   },
   "/living/fold/": {
    "looked": "2026-12-25T23:38Z"
@@ -615,7 +599,7 @@
    "heavy": "page.screenshot: Timeout 30000ms exceeded."
   },
   "/particles/": {
-   "looked": "2026-12-26T20:35Z"
+   "looked": "2026-12-27T18:41Z"
   },
   "/pass/": {
    "looked": "2026-12-25T23:38Z"
@@ -640,7 +624,7 @@
    "looked": "2026-12-26T16:50Z"
   },
   "/rff1/": {
-   "looked": "2026-12-26T20:35Z"
+   "looked": "2026-12-27T18:41Z"
   },
   "/sbir/": {
    "looked": "2026-12-25T23:38Z",
@@ -759,7 +743,7 @@
    }
   },
   "/sound-garden/": {
-   "looked": "2026-12-26T20:35Z",
+   "looked": "2026-12-27T18:41Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -800,7 +784,7 @@
    "looked": "2026-12-26T16:50Z"
   },
   "/toy-universe-inception/": {
-   "looked": "2026-12-26T20:35Z"
+   "looked": "2026-12-27T18:41Z"
   },
   "/twenty-one/": {
    "looked": "2026-12-25T23:38Z",
@@ -849,7 +833,7 @@
    }
   },
   "/work/bloom/": {
-   "looked": "2026-12-26T20:35Z"
+   "looked": "2026-12-27T18:41Z"
   },
   "/work/coil/": {
    "looked": "2026-12-25T23:38Z"
@@ -873,7 +857,7 @@
    "looked": "2026-12-26T16:50Z"
   },
   "/work/specimen/": {
-   "looked": "2026-12-26T20:35Z"
+   "looked": "2026-12-27T18:41Z"
   },
   "/work/the-king/": {
    "looked": "2026-12-25T23:38Z"
