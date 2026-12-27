@@ -7,7 +7,8 @@ const BONES = [
   [5, 9], [9, 13], [13, 17],
 ];
 const TIPS = [4, 8, 12, 16, 20];
-const TIP_BONE = new Set(["3-4", "7-8", "11-12", "15-16", "19-20"]);
+const MARBLE = 0.000127;
+const FINGERS = [[5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]];
 
 const btn = document.createElement("button");
 btn.type = "button";
@@ -59,30 +60,71 @@ function openness(lm) {
   return Math.min(1, Math.max(0, (s / TIPS.length - 0.12) / 0.22));
 }
 
-function bone(x0, y0, x1, y1, pulse, tip) {
+function span(lm, a, b) {
+  return Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y);
+}
+
+function stone(lm) {
+  const r = span(lm, 0, 9) || 1e-6;
+  const dOf = (a, b) => span(lm, a, b) / r;
+  const pairs = BONES.map(([a, b]) => dOf(a, b));
+  let num = 0;
+  for (const d of pairs) num += d;
+  const lambda = pairs.length ? Math.max(0, num / pairs.length) : 0;
+  const H = pairs.map((d) => d - lambda);
+  let omega = 0;
+  for (const f of FINGERS) {
+    const chain = (dOf(f[0], f[1]) - lambda) + (dOf(f[1], f[2]) - lambda) + (dOf(f[2], f[3]) - lambda);
+    omega += chain - (dOf(f[0], f[3]) - lambda);
+  }
+  return { H, omega: omega / FINGERS.length };
+}
+
+function face(x0, y0, x1, y1, pulse) {
   const dx = x1 - x0;
   const dy = y1 - y0;
   const L = Math.hypot(dx, dy);
   if (L < 3) return;
-  const r0 = Math.max(3.2, L * (tip ? 0.1 : 0.14));
-  const r1 = Math.max(2, r0 * (tip ? 0.42 : 0.7));
-  const n = Math.max(3, Math.round(L / ((r0 + r1) * 0.72)));
-  for (let i = 0; i <= n; i++) {
-    const t = i / n;
-    const r = r0 + (r1 - r0) * t;
-    const x = x0 + dx * t;
-    const y = y0 + dy * t;
-    ctx.beginPath();
-    ctx.fillStyle = `rgba(31,138,98,${0.42 + 0.28 * pulse})`;
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.strokeStyle = `rgba(232,200,126,${0.4 + 0.4 * pulse})`;
-  ctx.lineWidth = 1.15;
+  const ang = Math.atan2(dy, dx);
+  ctx.strokeStyle = `rgba(125,202,168,${0.55 + 0.3 * pulse})`;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.arc(x0, y0, L, ang - Math.PI / 3, ang + Math.PI / 3);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x1, y1, L, ang + Math.PI - Math.PI / 3, ang + Math.PI + Math.PI / 3);
+  ctx.stroke();
+  ctx.strokeStyle = `rgba(232,200,126,${0.35 + 0.35 * pulse})`;
+  ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(x0, y0);
   ctx.lineTo(x1, y1);
   ctx.stroke();
+}
+
+function leftover(x0, y0, x1, y1, h) {
+  const dx = x1 - x0;
+  const dy = y1 - y0;
+  const L = Math.hypot(dx, dy);
+  if (L < 3 || Math.abs(h) <= MARBLE) return;
+  const nx = -dy / L;
+  const ny = dx / L;
+  const midX = (x0 + x1) / 2;
+  const midY = (y0 + y1) / 2;
+  const len = Math.max(-36, Math.min(36, h * 28));
+  ctx.strokeStyle = "rgba(232,236,228,0.9)";
+  ctx.lineWidth = 1.25;
+  ctx.beginPath();
+  ctx.moveTo(midX, midY);
+  ctx.lineTo(midX + nx * len, midY + ny * len);
+  ctx.stroke();
+}
+
+function marbleMark(x, y) {
+  ctx.fillStyle = "rgba(231,225,214,0.95)";
+  ctx.beginPath();
+  ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+  ctx.fill();
 }
 
 function place(lm) {
@@ -94,27 +136,36 @@ function place(lm) {
   return lm.map((p) => [ox + (1 - p.x) * vw * scale, oy + p.y * vh * scale]);
 }
 
-function drawHand(lm) {
+function drawHand(lm, cut) {
   const pulse = 0.72 + 0.28 * Math.sin(performance.now() * 0.001 * 13.2 * Math.PI * 2);
   const pts = place(lm);
   ctx.clearRect(0, 0, paint.width, paint.height);
   ctx.save();
-  ctx.shadowColor = "rgba(80,255,190,0.4)";
-  ctx.shadowBlur = 14 * pulse;
-  for (const [a, b] of BONES) {
-    bone(pts[a][0], pts[a][1], pts[b][0], pts[b][1], pulse, TIP_BONE.has(a + "-" + b));
-  }
+  ctx.shadowColor = "rgba(80,255,190,0.35)";
+  ctx.shadowBlur = 12 * pulse;
+  BONES.forEach(([a, b], i) => {
+    const [x0, y0] = pts[a];
+    const [x1, y1] = pts[b];
+    face(x0, y0, x1, y1, pulse);
+    leftover(x0, y0, x1, y1, cut.H[i]);
+  });
   ctx.restore();
+  const [wx, wy] = pts[0];
+  const [mx, my] = pts[9];
+  const ax = mx - wx;
+  const ay = my - wy;
+  const al = Math.hypot(ax, ay) || 1;
+  marbleMark(wx + (-ay / al) * 28, wy + (ax / al) * 28);
   for (let i = 0; i < pts.length; i++) {
     const [x, y] = pts[i];
     ctx.fillStyle = i === 8 ? "#e8c87e" : "#d7ffe9";
     ctx.beginPath();
-    ctx.arc(x, y, i === 0 ? 6 : 3.2, 0, Math.PI * 2);
+    ctx.arc(x, y, i === 0 ? 5 : 2.6, 0, Math.PI * 2);
     ctx.fill();
   }
 }
 
-function drive(lm) {
+function drive(lm, cut) {
   const env = window.__handEnv;
   if (!env) return;
   const tip = { x: 1 - lm[8].x, y: lm[8].y };
@@ -124,9 +175,8 @@ function drive(lm) {
     if (dx * dx + dy * dy > 16) env.turn(dx, dy);
   }
   prev = tip;
-  const open = openness(lm);
-  env.reach(open);
-  const opened = open > (openState ? 0.55 : 0.78);
+  env.reach(openness(lm));
+  const opened = cut.omega < (openState ? -0.35 : -0.55);
   if (opened && !openState) {
     const palm = lm[9];
     env.ripple((0.5 - (1 - palm.x)) * 6, (palm.y - 0.55) * 6);
@@ -172,8 +222,9 @@ function tick(t) {
     const raw = result.landmarks && result.landmarks[0];
     if (raw) {
       const lm = follow(raw);
-      drawHand(lm);
-      drive(lm);
+      const cut = stone(lm);
+      drawHand(lm, cut);
+      drive(lm, cut);
     } else {
       loseHand();
     }
