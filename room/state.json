@@ -1,20 +1,11 @@
 {
- "at": "2026-12-27T22:42Z",
- "opened": 150,
+ "at": "2026-12-27T22:55Z",
+ "opened": 152,
  "heavy": [
   "/altyerr/",
-  "/everything/hold-the-angle/",
-  "/horizon/",
-  "/horizon/chioni/"
+  "/horizon/"
  ],
- "mend": [
-  {
-   "at": "/work/roster/",
-   "wrong": [
-    "503 /assets/gallery/titan-400.avif"
-   ]
-  }
- ],
+ "mend": [],
  "doors": [
   {
    "at": "/4d-brain/",
@@ -105,6 +96,11 @@
    "at": "/chameleon-pavilion/",
    "title": "Chameleon Pavilion · free toddler music game, play in your browser",
    "about": "A toddler music toy. Touch the pavilion and a chameleon catches every note and turns its colour. No reading, no losing, no ads."
+  },
+  {
+   "at": "/chioni-live/",
+   "title": "Chioni's Realm",
+   "about": ""
   },
   {
    "at": "/chioni/",
@@ -389,6 +385,11 @@
   {
    "at": "/index/",
    "title": "THE TOTAL INDEX — MIRROR ON THE SITE",
+   "about": ""
+  },
+  {
+   "at": "/jade-skeleton/",
+   "title": "Jade skeleton lattice — existing plates",
    "about": ""
   },
   {
