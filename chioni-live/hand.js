@@ -208,16 +208,12 @@ function drawHand(lm, cut) {
   const pulse = 0.72 + 0.28 * Math.sin(performance.now() * 0.001 * 13.2 * Math.PI * 2);
   const pts = place(lm);
   ctx.clearRect(0, 0, innerWidth, innerHeight);
-  ctx.save();
-  ctx.shadowColor = "rgba(90,255,190,0.45)";
-  ctx.shadowBlur = 18 * pulse;
   BONES.forEach(([a, b], i) => {
     const [x0, y0] = pts[a];
     const [x1, y1] = pts[b];
-    jadeBone(x0, y0, x1, y1, boneWidth(a, b, Math.hypot(x1 - x0, y1 - y0)));
+    jadeBone(x0, y0, x1, y1, boneWidth(a, b, Math.hypot(x1 - x0, y1 - y0)), pulse);
     leftover(x0, y0, x1, y1, cut.H[i]);
   });
-  ctx.restore();
   for (let i = 0; i < pts.length; i++) {
     const [x, y] = pts[i];
     const r = i === 0 ? 7 : 3.4;
@@ -236,6 +232,8 @@ function drawHand(lm, cut) {
   const ay = my - wy;
   const al = Math.hypot(ax, ay) || 1;
   marbleMark(wx + (-ay / al) * 28, wy + (ax / al) * 28);
+  const spanN = Math.hypot(lm[9].x - lm[0].x, lm[9].y - lm[0].y);
+  window.__handShadow = { x: pts[9][0], y: pts[9][1], span: Math.hypot(pts[9][0] - pts[0][0], pts[9][1] - pts[0][1]), near: Math.max(0, Math.min(1, (spanN - 0.12) / 0.22)), on: true };
 }
 
 function drive(lm, cut) {
@@ -261,6 +259,7 @@ function loseHand() {
   prev = null;
   smooth = null;
   openState = false;
+  if (window.__handShadow) window.__handShadow.on = false;
   ctx.clearRect(0, 0, innerWidth, innerHeight);
 }
 
