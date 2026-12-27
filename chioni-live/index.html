@@ -662,6 +662,35 @@ function lensPass(w,h,fov){gl.bindFramebuffer(gl.READ_FRAMEBUFFER,FMS);gl.bindFr
  gl.uniform1f(U(PPO,"uTanY"),Math.tan(fov/2));gl.uniform1f(U(PPO,"uAsp"),w/h);
  gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);gl.activeTexture(gl.TEXTURE0);gl.enable(gl.DEPTH_TEST);}
 let LVf,W=1,H=1;
+let handSh=null;
+function drawHandShadow(VP,IVP){
+ const S=window.__handShadow;if(!S||!S.on)return;
+ const eye=cam.ve||cam.eye;if(!eye||!cam.d)return;
+ const nx=(S.x/innerWidth)*2-1,ny=1-(S.y/innerHeight)*2;
+ const unp=nz=>{const o=[0,0,0,0];for(let i=0;i<4;i++)o[i]=IVP[i]*nx+IVP[4+i]*ny+IVP[8+i]*nz+IVP[12+i];const w=o[3]||1e-6;return [o[0]/w,o[1]/w,o[2]/w];};
+ const dir=nrm(sub(unp(1),unp(-1)));
+ const hand=add(eye,scl(dir,(cam.d)*(0.95-S.near*0.6)));
+ let y=groundY(hand[0],hand[2]),hit=null;
+ const down=scl(LD,-1);
+ if(down[1]<0&&hand[1]>y){for(let k=0;k<3;k++){const t=(y+.02-hand[1])/down[1];if(!(t>0))break;hit=add(hand,scl(down,t));const y2=groundY(hit[0],hit[2]);if(Math.abs(y2-y)<.02){y=y2;break;}y=y2;}}
+ if(!hit)return;
+ const lift=Math.max(0,hand[1]-y);
+ const dist=Math.max(len(sub(hand,eye)),.2);
+ const radius=Math.max(.06,(S.span/((innerHeight/2)/Math.tan(25*Math.PI/180)))*dist*.55)*(1+lift/1.6);
+ const alpha=Math.max(.18,.55-lift/4);
+ if(!handSh){const vs=`#version 300 es
+precision highp float;layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uC;uniform float uR;out vec2 vP;
+void main(){vP=aP;gl_Position=uVP*vec4(uC.x+aP.x*uR,uC.y,uC.z+aP.y*uR,1.);}`;
+  const fs=`#version 300 es
+precision highp float;in vec2 vP;uniform float uA;out vec4 o;
+void main(){float r=length(vP);if(r>1.)discard;float body=smoothstep(1.,.15,r);float rim=smoothstep(.78,.96,r)*(1.-smoothstep(.96,1.,r));
+ o=vec4(0.,0.,0.,body*uA)+vec4(.45,.62,.55,rim*.9);}`;
+  try{handSh={p:prog(vs,fs)};const P=[],N=24;for(let i=0;i<N;i++){const t0=i/N*6.2831853,t1=(i+1)/N*6.2831853;P.push(0,0,Math.cos(t0),Math.sin(t0),Math.cos(t1),Math.sin(t1));}
+   handSh.v=gl.createVertexArray();gl.bindVertexArray(handSh.v);vbuf(new Float32Array(P),0,2);handSh.n=N*3;gl.bindVertexArray(null);}catch(e){fail(e);handSh=null;return;}}
+ gl.useProgram(handSh.p.p);gl.uniformMatrix4fv(U(handSh.p,"uVP"),false,VP);
+ gl.uniform3f(U(handSh.p,"uC"),hit[0],y+.03,hit[2]);gl.uniform1f(U(handSh.p,"uR"),radius);gl.uniform1f(U(handSh.p,"uA"),alpha);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.DEPTH_TEST);gl.depthMask(false);
+ gl.bindVertexArray(handSh.v);gl.drawArrays(gl.TRIANGLES,0,handSh.n);gl.bindVertexArray(null);gl.depthMask(true);gl.disable(gl.BLEND);}
 function frame(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*dpr),h=Math.floor(innerHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}W=w;H=h;
  /* the light's depth map, 24 m x SZ across, round the stone */
  LVf=mmul(ortho(12*SZ,2*SZ,60*SZ),look(add([0,0,0],scl(LD,30*SZ)),[0,0,0],[0,1,0]));
