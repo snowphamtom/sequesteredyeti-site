@@ -71,7 +71,7 @@ canvas{display:block;width:100vw;height:100vh;cursor:grab}
 <button type="button" data-act="help">Close<kbd>Esc</kbd></button>
 </div>
 <div id="gyroHint" hidden style="position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 76px);transform:translateX(-50%);z-index:5;pointer-events:none;white-space:nowrap;background:rgba(8,12,18,.7);color:#eef3f2;border:1px solid rgba(238,243,242,.3);border-radius:18px;padding:10px 16px;font:14px Georgia,serif;letter-spacing:.04em"></div>
-<button id="back" style="position:fixed;left:16px;top:14px;display:none;background:rgba(11,26,31,.45);color:#eef3f2;border:1px solid rgba(238,243,242,.3);border-radius:18px;padding:7px 14px;font:12px Georgia,serif;letter-spacing:.12em;cursor:pointer">&larr; BACK THROUGH THE DOOR</button>
+<button id="back" style="position:fixed;left:16px;top:14px;display:block;background:rgba(11,26,31,.45);color:#eef3f2;border:1px solid rgba(238,243,242,.3);border-radius:18px;padding:7px 14px;font:12px Georgia,serif;letter-spacing:.12em;cursor:pointer;z-index:6" title="Coal stands on the pier, 32.84 degrees to the right of ahead">&larr; SEQUESTERED ALTYERR</button>
 <script>
 "use strict";
 /* CHIONI'S REALM. Every length here is taken from Chioni's locked anatomy (Drive: SNOW - ANATOMY CORE - LOCKED; the atlas
@@ -1511,8 +1511,18 @@ cv.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;const p=p
  cam.az=wrapA(cam.az-dx*.006);cam.el=clamp(cam.el+dy*.005,-.05,1.35);cam.lastIn=now;});
 const up=e=>{ptrs.delete(e.pointerId);pinch=0;cv.style.cursor="grab";};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
 cv.addEventListener("wheel",e=>{e.preventDefault();cam.d=clamp(cam.d*Math.exp(e.deltaY*.001),.03*SZ,3*SZ);cam.lastIn=now;},{passive:false});
-if(DOOR&&parent!==window){const b=document.getElementById("back");b.style.display="block";const go=()=>parent.postMessage("chioni:back","*");b.onclick=go;
- addEventListener("keydown",e=>{if(e.key==="Escape")go();});}
+function leaveRealm(){if(parent!==window)parent.postMessage("chioni:back","*");else location.href="/altyerr/";}
+function hitDoor(cx,cy){const e=cam.ve||cam.eye,t=cam.vt||cam.t;if(!e||!t)return false;
+ const nx=(cx/innerWidth)*2-1,ny=1-(cy/innerHeight)*2,ty=Math.tan(25*Math.PI/180),tx=ty*(innerWidth/innerHeight);
+ const z=nrm(sub(e,t)),x=nrm(crs([0,1,0],z)),y=crs(z,x),dir=add(add(scl(x,nx*tx),scl(y,ny*ty)),scl(z,-1));
+ if(Math.abs(dir[2])<1e-6)return false;const k=(DZS-e[2])/dir[2];if(k<=0)return false;const p=add(e,scl(dir,k));
+ return Math.abs(p[0])<DW/2+DFW&&p[1]>0&&p[1]<DH;}
+const backBtn=document.getElementById("back");backBtn.onclick=leaveRealm;
+addEventListener("keydown",e=>{if(e.key==="Escape")leaveRealm();});
+let tap0=null;
+cv.addEventListener("pointerdown",e=>{tap0=[e.clientX,e.clientY,e.timeStamp];});
+cv.addEventListener("pointerup",e=>{if(!tap0)return;const [x,y,t]=tap0;tap0=null;
+ if(e.timeStamp-t<600&&Math.hypot(e.clientX-x,e.clientY-y)<10&&hitDoor(e.clientX,e.clientY))leaveRealm();});
 /* ================= THE ECOSYSTEM (Snow Ecosystem Engine): code is DNA, screen is habitat, PC is body, Chioni is organism =================
    Locked constants: genome 42,000 bp in 42 genes; nest 0.420 s; manifold radius 4.200 cm, gravity 0.120 inside it, 0.420 W;
    eye emission 0.420 W; evolution 1 per frame; creativity 0.420 per second. One cycle, every 0.42 s of her own clock:
