@@ -1,6 +1,6 @@
 {
- "at": "2026-12-27T18:46Z",
- "opened": 149,
+ "at": "2026-12-27T21:08Z",
+ "opened": 150,
  "heavy": [
   "/altyerr/",
   "/horizon/"
@@ -41,6 +41,11 @@
    "at": "/app/",
    "title": "THE LIVING SITE — APP EDITION (sequesteredyeti.art/app/)",
    "about": ""
+  },
+  {
+   "at": "/arbiter/",
+   "title": "Seraphim Arbiter",
+   "about": "Interactive plate of the Seraphim Arbiter graph: collapse, mirror, ledger, Yeti loop."
   },
   {
    "at": "/beyblade-tops/",
