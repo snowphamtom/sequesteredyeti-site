@@ -681,7 +681,7 @@ function frame(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWid
  sky(1);drawStat(VP,1,0);drawRings(VP,1);gl.disable(gl.STENCIL_TEST);
  gl.clear(gl.DEPTH_BUFFER_BIT);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);setCommon(PL,VP,0,0);gl.bindVertexArray(vLK);gl.drawArrays(gl.TRIANGLES,0,6);gl.disable(gl.BLEND);
- drawStat(VP,0,0);drawChioniGround(VP);drawEgg(VP,0,0);drawChioni(VP,0);drawEgg(VP,0,1);drawBeam(VP);
+ drawStat(VP,0,0);drawChioniGround(VP);drawEgg(VP,0,0);drawChioni(VP,0);drawEgg(VP,0,1);drawBeam(VP);drawHandShadow(VP,IVP);
  drawRings(VP,0);drawAirDisc(VP);
  gl.useProgram(PPT.p);gl.uniformMatrix4fv(U(PPT,"uVP"),false,VP);gl.uniform1f(U(PPT,"uMT"),mt);gl.uniform1f(U(PPT,"uFocal"),h/2/Math.tan(fov/2));gl.uniform3fv(U(PPT,"uCtr"),cam.ve||cam.eye);
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.bindVertexArray(vPT);gl.drawArrays(gl.POINTS,0,NPT);gl.depthMask(true);gl.disable(gl.BLEND);
