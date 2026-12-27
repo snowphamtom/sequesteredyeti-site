@@ -206,28 +206,33 @@ function drawHand(lm, cut) {
   const pts = place(lm);
   ctx.clearRect(0, 0, innerWidth, innerHeight);
   ctx.save();
-  ctx.shadowColor = "rgba(80,255,190,0.35)";
-  ctx.shadowBlur = 12 * pulse;
+  ctx.shadowColor = "rgba(90,255,190,0.45)";
+  ctx.shadowBlur = 18 * pulse;
   BONES.forEach(([a, b], i) => {
     const [x0, y0] = pts[a];
     const [x1, y1] = pts[b];
-    face(x0, y0, x1, y1, pulse);
+    jadeBone(x0, y0, x1, y1, boneWidth(a, b, Math.hypot(x1 - x0, y1 - y0)));
     leftover(x0, y0, x1, y1, cut.H[i]);
   });
   ctx.restore();
+  for (let i = 0; i < pts.length; i++) {
+    const [x, y] = pts[i];
+    const r = i === 0 ? 7 : 3.4;
+    const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.2, x, y, r);
+    g.addColorStop(0, "rgba(236,255,244,0.95)");
+    g.addColorStop(0.55, "rgba(70,170,130,0.9)");
+    g.addColorStop(1, "rgba(8,30,24,0.2)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
   const [wx, wy] = pts[0];
   const [mx, my] = pts[9];
   const ax = mx - wx;
   const ay = my - wy;
   const al = Math.hypot(ax, ay) || 1;
   marbleMark(wx + (-ay / al) * 28, wy + (ax / al) * 28);
-  for (let i = 0; i < pts.length; i++) {
-    const [x, y] = pts[i];
-    ctx.fillStyle = i === 8 ? "#e8c87e" : "#d7ffe9";
-    ctx.beginPath();
-    ctx.arc(x, y, i === 0 ? 5 : 2.6, 0, Math.PI * 2);
-    ctx.fill();
-  }
 }
 
 function drive(lm, cut) {
