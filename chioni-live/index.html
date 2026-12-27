@@ -71,7 +71,7 @@ canvas{display:block;width:100vw;height:100vh;cursor:grab}
 <button type="button" data-act="help">Close<kbd>Esc</kbd></button>
 </div>
 <div id="gyroHint" hidden style="position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 76px);transform:translateX(-50%);z-index:5;pointer-events:none;white-space:nowrap;background:rgba(8,12,18,.7);color:#eef3f2;border:1px solid rgba(238,243,242,.3);border-radius:18px;padding:10px 16px;font:14px Georgia,serif;letter-spacing:.04em"></div>
-<button id="back" style="position:fixed;left:16px;top:14px;display:block;background:rgba(11,26,31,.45);color:#eef3f2;border:1px solid rgba(238,243,242,.3);border-radius:18px;padding:7px 14px;font:12px Georgia,serif;letter-spacing:.12em;cursor:pointer;z-index:6" title="Coal stands on the pier, 32.84 degrees to the right of ahead">&larr; SEQUESTERED ALTYERR</button>
+<button id="back" style="position:fixed;left:16px;top:14px;display:block;background:rgba(11,26,31,.45);color:#eef3f2;border:1px solid rgba(238,243,242,.3);border-radius:18px;padding:7px 14px;font:12px Georgia,serif;letter-spacing:.12em;cursor:pointer;z-index:6" title="This door is the balcony door. Coal, the other hatchling, is on the pier past it.">&larr; THE BALCONY</button>
 <script>
 "use strict";
 /* CHIONI'S REALM. Every length here is taken from Chioni's locked anatomy (Drive: SNOW - ANATOMY CORE - LOCKED; the atlas
@@ -710,7 +710,7 @@ function frame(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWid
  sky(1);drawStat(VP,1,0);drawRings(VP,1);gl.disable(gl.STENCIL_TEST);
  gl.clear(gl.DEPTH_BUFFER_BIT);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);setCommon(PL,VP,0,0);gl.bindVertexArray(vLK);gl.drawArrays(gl.TRIANGLES,0,6);gl.disable(gl.BLEND);
- drawStat(VP,0,0);drawChioniGround(VP);drawEgg(VP,0,0);drawChioni(VP,0);drawEgg(VP,0,1);drawBeam(VP);drawHandShadow(VP,IVP);
+ drawStat(VP,0,0);drawChioniGround(VP);drawEgg(VP,0,0);drawChioni(VP,0);drawCoal(VP);drawEgg(VP,0,1);drawBeam(VP);drawHandShadow(VP,IVP);
  drawRings(VP,0);drawAirDisc(VP);
  gl.useProgram(PPT.p);gl.uniformMatrix4fv(U(PPT,"uVP"),false,VP);gl.uniform1f(U(PPT,"uMT"),mt);gl.uniform1f(U(PPT,"uFocal"),h/2/Math.tan(fov/2));gl.uniform3fv(U(PPT,"uCtr"),cam.ve||cam.eye);
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.bindVertexArray(vPT);gl.drawArrays(gl.POINTS,0,NPT);gl.depthMask(true);gl.disable(gl.BLEND);
