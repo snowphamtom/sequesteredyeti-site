@@ -1,12 +1,10 @@
 {
- "at": "2026-12-28T11:41Z",
+ "at": "2026-12-28T11:56Z",
  "opened": 156,
  "heavy": [
   "/altyerr/",
-  "/altyerr/chioni/",
   "/everything/hold-the-angle/",
-  "/horizon/",
-  "/watch/"
+  "/horizon/"
  ],
  "mend": [
   {
@@ -394,8 +392,8 @@
   },
   {
    "at": "/horizon/sort/",
-   "title": "Event horizon sort",
-   "about": "Twelve seconds. The inner orbit laps once. The shadow is the square root of 27 masses. Inclination is alpha, arctan of four over three."
+   "title": "Event horizon, 8D",
+   "about": "An eight-dimensional torus projected onto the calculated shadow. The shadow is a circle of radius the square root of 27 masses. The inner orbit laps once in twelve seconds."
   },
   {
    "at": "/index/",
