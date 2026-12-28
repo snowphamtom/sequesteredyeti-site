@@ -1,9 +1,15 @@
 {
- "at": "2026-12-28T02:11Z",
- "opened": 154,
+ "at": "2026-12-28T02:23Z",
+ "opened": 155,
  "heavy": [
   "/altyerr/",
-  "/horizon/"
+  "/altyerr/chioni/",
+  "/everything/drawn-through/",
+  "/everything/hold-the-angle/",
+  "/everything/underplaster/",
+  "/games/pool/",
+  "/horizon/",
+  "/horizon/chioni/"
  ],
  "mend": [
   {
@@ -433,6 +439,11 @@
    "at": "/living/fold/",
    "title": "The Fold — E3 inside E6 · Living Software",
    "about": "Nested deeper in the fold: E3 inside E6, same light, same certainty pointers, generator register view. Computed in your browser."
+  },
+  {
+   "at": "/living/generators/",
+   "title": "Generators",
+   "about": ""
   },
   {
    "at": "/living/space/",
