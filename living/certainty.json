@@ -3715,8 +3715,8 @@
    "bodies": "REFUSED-UNHELD",
    "door": "Composio toolkit gemini_notebook can list, get, and list sources. Managed auth is not configured. Setup required before notebooks.list can run.",
    "titlesFromMail": [
-    {"title": "COHOCF Original Hybrid Synthesis: The Cold-Path Masterpiece", "mail": "2026-12-20", "role": "viewer invite", "body": 0},
-    {"title": "Snow Ecosystem Engine Architecture", "mail": "2026-12-09", "role": "viewer request", "body": 0},
+    {"title": "COHOCF Original Hybrid Synthesis: The Cold-Path Masterpiece", "mail": "2026-12-20", "role": "viewer invite", "id": "7d4afe7a-6b2a-4a07-b781-6383bdbda728", "shell": "SIGN-IN", "body": 0, "source": {"drive": "1Ryqlh_47mrfHV6bzgZzJfiXcW1laoo_o", "bytes": 261256, "linesRead": 462, "truncated": true}},
+    {"title": "Snow Ecosystem Engine Architecture", "mail": "2026-12-09", "role": "viewer request", "id": "efe41004-43f6-47e8-9ad8-7eb523a46297", "body": 0},
     {"title": "Autonomous Engineering Agent Harness for Kaggle", "mail": "2026-11-24", "role": "viewer request", "body": 0},
     {"title": "Colored Frequency Visualization", "mail": "2026-11-18", "role": "editor request", "body": 0}
    ]
