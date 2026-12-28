@@ -3695,8 +3695,8 @@
   "unsignedFetch": {
    "when": "2026-12-28T08:54:00Z",
    "analysisFile": "NOTEBOOKLM_ANALYSIS_2026-10-23.md ABSENT from Drive",
-   "linksFound": 6,
-   "fetches": 8,
+   "linksFound": 7,
+   "fetches": 9,
    "contentsHeld": 0,
    "result": "SIGN-IN WALL",
    "notebooks": [
@@ -3707,11 +3707,19 @@
     {"id": "1ca4fd11-519b-4555-8970-62840228e1fa", "mail": "2026-06-20", "contents": 0},
     {"id": "f55bd280-318b-4670-86ca-b205ef2db8d7", "mail": "2026-06-20", "contents": 0},
     {"id": "5bf5dc1e-7bfc-4961-90c6-80fa967585f6", "priorRead": "2026-11-04 counts only", "contentsThisFetch": 0},
-    {"id": "815f38f9-e194-4f48-87de-3ce4121ab5da", "priorRead": "2026-11-04 counts only", "contentsThisFetch": 0}
+    {"id": "815f38f9-e194-4f48-87de-3ce4121ab5da", "priorRead": "2026-11-04 counts only", "contentsThisFetch": 0},
+    {"id": "0b664133-72cc-44e3-85eb-b22a240ea001", "via": "notebooklm.link.google/DMNelxxOjvNc", "skid": "3964a453-c9d9-4010-8f2d-e02b0551c335", "contentsThisFetch": 0}
    ],
-   "idsHeld": 8,
+   "idsHeld": 9,
    "remainder": "UNLISTED — analysis file absent, 154 minus 8 not computed",
-   "bodies": "REFUSED-UNHELD"
+   "bodies": "REFUSED-UNHELD",
+   "door": "Composio toolkit gemini_notebook can list, get, and list sources. Managed auth is not configured. Setup required before notebooks.list can run.",
+   "titlesFromMail": [
+    {"title": "COHOCF Original Hybrid Synthesis: The Cold-Path Masterpiece", "mail": "2026-12-20", "role": "viewer invite", "body": 0},
+    {"title": "Snow Ecosystem Engine Architecture", "mail": "2026-12-09", "role": "viewer request", "body": 0},
+    {"title": "Autonomous Engineering Agent Harness for Kaggle", "mail": "2026-11-24", "role": "viewer request", "body": 0},
+    {"title": "Colored Frequency Visualization", "mail": "2026-11-18", "role": "editor request", "body": 0}
+   ]
   }
  },
  "siteConductor": {
