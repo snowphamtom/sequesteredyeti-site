@@ -31,6 +31,7 @@ a,button.link{color:#e8c87e;background:none;border:0;padding:0;font:inherit;text
 <canvas id="c"></canvas>
 <footer>
   <p id="law">The surface is the level set at 0.650.</p>
+  <p id="paper">168 on the sphere, step 360°/7. Second axis (1,1,1)/√3. Lynchpin 0.48. Cameras and the 1.2 MHz lock stay unresolved.</p>
   <p>Share, then Add to Home Screen. Or <button class="link" id="save" type="button">save the file</button>. <a href="../space/">the figures</a></p>
 </footer>
 <script>
@@ -176,6 +177,29 @@ function axis(cth,sth,cph,sph){
     prev=q;
   }
 }
+const SWARM=168, GA=Math.PI*(3-Math.sqrt(5)), DW=2*Math.PI/7, VH=1/Math.sqrt(3);
+function swarm(cth,sth,cph,sph){
+  for(let i=0;i<SWARM;i++){
+    const y=1-(i/(SWARM-1))*2, rr=Math.sqrt(1-y*y), t=GA*i;
+    const p=project(Math.cos(t)*rr, y, Math.sin(t)*rr, Math.sin(i*DW), cth,sth,cph,sph);
+    const q=screen(p[0],p[1]);
+    const c=RGB[Math.round(i/(SWARM-1)*370)];
+    ctx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},0.95)`;
+    ctx.fillRect(q[0]-1.3, q[1]-1.3, 2.6, 2.6);
+  }
+}
+function vhat(cth,sth,cph,sph){
+  wipe();
+  let prev=null;
+  for(let i=0;i<=28;i++){
+    const s=-1.35+2.7*i/28;
+    const p=project(VH*s, VH*s, VH*s, 0, cth,sth,cph,sph);
+    const q=screen(p[0],p[1]);
+    if(prev) seg(i/28, prev[0],prev[1], q[0],q[1]);
+    prev=q;
+  }
+  flush(0.95, 1.7);
+}
 function frame(){
   size();
   ctx.globalCompositeOperation="source-over";
@@ -252,6 +276,8 @@ function frame(){
     }
     flush(0.7, 1.05);
   }
+  swarm(cth,sth,cph,sph);
+  vhat(cth,sth,cph,sph);
   wipe();
   axis(cth,sth,cph,sph);
   flush(0.9, 1.3);
