@@ -27,7 +27,6 @@ canvas{display:block;width:100vw;height:100vh;cursor:grab}
 #back[style*="block"]~#hive-home{display:none!important}   /* opened through the door: the way back is the door */
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="eco" style="display:none;position:fixed;right:14px;top:14px;font:10px Georgia,serif;letter-spacing:.1em;opacity:.55;text-align:right;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6)"></div>
 <div id="err"></div>
 <div id="hud" role="toolbar" aria-label="Chioni controls">
 <button id="hudToggle" type="button" data-act="hide" aria-expanded="true" aria-controls="hudBody" title="Show or hide the controls (H)">CONTROLS<kbd>H</kbd></button>
@@ -293,7 +292,7 @@ const float FZ_BAND = 0.014000, FZ_GLINT = 0.350000;
 const float FZ_SIGMA = 0.001790; // per metre: the page's own fog extinction (ln2 / stone radius)
 const float FZ_G = 0.760000, FZ_HAZE = 1.000000;
 
-/* the cage as light: 12 zone great-circles (faint), 66 facet mirrors throwing the key, optional 557.7 nm curtains */
+/* the cage as light: 12 zone great-circles, 66 facet mirrors throwing the key */
 vec3 frostCrystalSky(vec3 d){
   vec3 c = FROST_ENV(d);
   float z = 0.;
