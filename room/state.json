@@ -1,10 +1,12 @@
 {
- "at": "2026-12-28T10:48Z",
- "opened": 155,
+ "at": "2026-12-28T11:41Z",
+ "opened": 156,
  "heavy": [
   "/altyerr/",
+  "/altyerr/chioni/",
   "/everything/hold-the-angle/",
-  "/horizon/"
+  "/horizon/",
+  "/watch/"
  ],
  "mend": [
   {
@@ -389,6 +391,11 @@
    "at": "/heimdall-live/",
    "title": "HEIMDALL LIVE",
    "about": ""
+  },
+  {
+   "at": "/horizon/sort/",
+   "title": "Event horizon sort",
+   "about": "Twelve seconds. The inner orbit laps once. The shadow is the square root of 27 masses. Inclination is alpha, arctan of four over three."
   },
   {
    "at": "/index/",
