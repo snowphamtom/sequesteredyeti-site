@@ -72,6 +72,11 @@ summary{cursor:pointer;color:#e8c87e;letter-spacing:.08em;text-transform:upperca
   <div id="lline"></div>
 </figure>
 <p class="note" id="held"></p>
+<figure>
+  <figcaption>Overlaps, under one semitone</figcaption>
+  <div id="over"></div>
+</figure>
+<p class="note" id="over-note"></p>
 <details>
   <summary>The register, as a table</summary>
   <h2>Frequency</h2>
@@ -593,6 +598,16 @@ fetch("../cycles.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   $("#beam").textContent="Beam "+bm.equation+". Roots "+bm.roots.map(x=>x.toFixed(12)).join(", ")+". The printed plate roots are the rounded ones.";
   const b=s.bragg;
   $("#held").textContent="Rank 1 reflects near "+b.stackLambda80Nm+" nm and "+b.stackLambda120Nm+" nm. Rank 3 reflects near "+b.gyroidLambdaNm+" nm. A mark inside the window is drawn in its own colour. Anything else stays gold, white, or grey by its tier. "+s.notMapped.length+" plates are counts, so they are not on the lines.";
+  const w=s.waves;
+  if(w){
+    const box=$("#over");
+    w.overlaps.forEach(o=>{
+      const p=document.createElement("p");
+      p.textContent=o.cents.toFixed(2)+" cents, "+o.a+" and "+o.b+(o.sized?" — the bar was cut toward this pitch":" — not the same object");
+      box.appendChild(p);
+    });
+    $("#over-note").textContent=w.law+" The fifth mode of the long bar sits "+w.harmony.find(h=>h.mode==="barC1mode5").cents+" cents from A4. Inside a material the wavelength shortens by the index and the frequency does not. "+w.unresolvedNotMeasured.join("; ")+" stay unmeasured.";
+  }
 }).catch(()=>{$("#law").textContent="The register could not be read."});
 </script>
 </body></html>
