@@ -694,7 +694,7 @@ function frame(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWid
  LVf=mmul(ortho(12*SZ,2*SZ,60*SZ),look(add([0,0,0],scl(LD,30*SZ)),[0,0,0],[0,1,0]));
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
- gl.bindFramebuffer(gl.FRAMEBUFFER,SMf.f);gl.viewport(0,0,4096,4096);gl.clear(gl.DEPTH_BUFFER_BIT);drawStat(LVf,0,1);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,SMf.f);gl.viewport(0,0,4096,4096);gl.clear(gl.DEPTH_BUFFER_BIT);drawStat(LVf,0,1);drawHalls(LVf,0,1);
  if(SMc){CLf=mmul(ortho(9000,80,56000),look(add(CASTC,scl(LD,28000)),CASTC,[0,1,0]));
   gl.bindFramebuffer(gl.FRAMEBUFFER,SMc.f);gl.viewport(0,0,2048,2048);gl.clear(gl.DEPTH_BUFFER_BIT);drawCastle(CLf,0,1);}
  lensTargets(w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,FMS);gl.viewport(0,0,w,h);
@@ -707,10 +707,10 @@ function frame(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWid
  gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.ALWAYS,1,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.REPLACE);gl.colorMask(false,false,false,false);gl.depthMask(false);
  setCommon(PL,VP,0,0);gl.bindVertexArray(vLK);gl.drawArrays(gl.TRIANGLES,0,6);
  gl.colorMask(true,true,true,true);gl.depthMask(true);gl.stencilFunc(gl.EQUAL,1,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.KEEP);
- sky(1);drawStat(VP,1,0);drawCastle(VP,1,0);drawRings(VP,1);gl.disable(gl.STENCIL_TEST);
+ sky(1);drawStat(VP,1,0);drawCastle(VP,1,0);drawHalls(VP,1,0);drawRings(VP,1);gl.disable(gl.STENCIL_TEST);
  gl.clear(gl.DEPTH_BUFFER_BIT);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);setCommon(PL,VP,0,0);gl.bindVertexArray(vLK);gl.drawArrays(gl.TRIANGLES,0,6);gl.disable(gl.BLEND);
- drawStat(VP,0,0);drawCastle(VP,0,0);drawChioniGround(VP);drawEgg(VP,0,0);drawChioni(VP,0);drawCoal(VP);drawEgg(VP,0,1);drawBeam(VP);drawHandShadow(VP,IVP);
+ drawStat(VP,0,0);drawCastle(VP,0,0);drawHalls(VP,0,0);drawChioniGround(VP);drawEgg(VP,0,0);drawChioni(VP,0);drawCoal(VP);drawEgg(VP,0,1);drawBeam(VP);drawHandShadow(VP,IVP);
  drawRings(VP,0);drawAirDisc(VP);
  gl.useProgram(PPT.p);gl.uniformMatrix4fv(U(PPT,"uVP"),false,VP);gl.uniform1f(U(PPT,"uMT"),mt);gl.uniform1f(U(PPT,"uFocal"),h/2/Math.tan(fov/2));gl.uniform3fv(U(PPT,"uCtr"),cam.ve||cam.eye);
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.bindVertexArray(vPT);gl.drawArrays(gl.POINTS,0,NPT);gl.depthMask(true);gl.disable(gl.BLEND);
@@ -845,6 +845,52 @@ function drawCastle(VP,mir,depth){if(!PCA||!MCA||!SMc)return;if(depth<.5&&!stone
   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,SMc.t);gl.uniform1i(U(PCA,"uCSf"),2);
   if(CLf)gl.uniformMatrix4fv(U(PCA,"uCLf"),false,CLf);}
  gl.bindVertexArray(MCA.v);gl.drawElements(gl.TRIANGLES,MCA.n,gl.UNSIGNED_INT,0);gl.bindVertexArray(null);gl.activeTexture(gl.TEXTURE1);}
+/* Jade hall, hall of the sky, and the perch between them. One frame: water at y=0 is the sea (altyerr y=-2),
+   the balcony faces her, and its door is this door. The sky hall is slid out of her stone onto the lake. */
+const HALL_VS=`${HEAD}
+layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in float aM;
+uniform mat4 uVP;uniform float uMir;out vec3 vW,vN;flat out float vM;
+void main(){vec3 w=aP,n=aN;if(uMir>.5){w.y=-w.y;n.y=-n.y;}vW=w;vN=n;vM=aM;gl_Position=uVP*vec4(w,1.);}`;
+const HALL_FS=`${HEAD}
+in vec3 vW,vN;flat in float vM;out vec4 o;
+${COMMON}
+float dielH(float n){float f=(n-1.)/(n+1.);return f*f;}
+float metalH(float n,float k){float a=n-1.,b=n+1.;return (a*a+k*k)/(b*b+k*k);}
+vec3 envH(vec3 d){d=normalize(d);float mu=max(dot(d,normalize(uLd)),0.);
+ vec3 c=mix(vec3(.62,.58,.52),vec3(.16,.30,.52),smoothstep(-.05,.55,d.y));
+ return c+vec3(1.,.97,.92)*pow(mu,48.)*.9;}
+void main(){if(uDepth>.5){o=vec4(0.);return;}
+ vec3 P=vW,N=normalize(vN),V=normalize(uCam-P);if(uMir>.5){P.y=-P.y;N.y=-N.y;V.y=-V.y;}
+ int m=int(vM+.5);vec3 alb;float rough;vec3 F0;
+ if(m==1||m==2){alb=vec3(0.);rough=m==2?.28:.18;F0=vec3(metalH(.266,2.960),metalH(.432,2.455),metalH(1.461,1.957));
+   if(m==2){vec2 q=P.xz*1.4;float cf=step(.82,max(fract(q.x),fract(q.y)));alb=vec3(.02)*cf;rough=mix(rough,.45,cf);}}
+ else if(m==0){alb=vec3(.018,.016,.015);rough=.1;F0=vec3(dielH(1.50));}
+ else if(m==10||m==11||m==27){alb=m==11?vec3(.05,.16,.11):vec3(.10,.28,.18);rough=m==27?.22:.16;F0=vec3(dielH(1.610));}
+ else if(m==13){alb=vec3(.62,.58,.50);rough=.48;F0=vec3(dielH(1.54));}
+ else if(m==14){alb=vec3(.04,.12,.09);rough=.06;F0=vec3(dielH(1.333));}
+ else if(m==8){alb=vec3(.78,.76,.72);rough=.35;F0=vec3(dielH(1.52));}
+ else if(m==57){alb=vec3(.02,.02,.022);rough=.22;F0=vec3(metalH(.8,2.2),metalH(.9,2.4),metalH(1.1,2.6));}
+ else {alb=vec3(.45,.43,.40);rough=.55;F0=vec3(dielH(1.54));}
+ float nv=max(dot(N,V),1e-3),nl=max(dot(N,normalize(uLd)),0.);
+ vec3 Fv=F0+(1.-F0)*pow(1.-nv,5.);
+ float sh=shadowAt(P,N);
+ vec3 c=alb*(1.-Fv)*(uAmb*(.55+.45*N.y)+uLc*nl*sh)+Fv*envH(reflect(-V,N))*(.25+.75*sh);
+ o=vec4(tone(fogged(c,P)),1.);}`;
+let PHALL=null,hallVao=null,hallN=0;
+try{PHALL=prog(HALL_VS,HALL_FS);
+ fetch("halls.bin").then(r=>{if(!r.ok)throw new Error("halls.bin");return r.arrayBuffer();}).then(buf=>{
+  const nV=new DataView(buf).getUint32(0,true), nI=new DataView(buf).getUint32(4,true);
+  const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(buf,8,nV*7),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,28,0);
+  gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,28,12);
+  gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,1,gl.FLOAT,false,28,24);
+  const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(buf,8+nV*28,nI),gl.STATIC_DRAW);
+  gl.bindVertexArray(null);hallVao=vao;hallN=nI;
+ }).catch(e=>{console.warn(e);});
+}catch(e){console.warn(e);}
+function drawHalls(VP,mir,depth){if(!PHALL||!hallVao)return;setCommon(PHALL,VP,mir,depth);
+ gl.bindVertexArray(hallVao);gl.drawElements(gl.TRIANGLES,hallN,gl.UNSIGNED_INT,0);gl.bindVertexArray(null);}
 /* The cage is the 4D cell at her measured width. XW stays at arctan(4/3).
    ZW is the angle you are standing at. The camera then looks at that result once.
    No 4D focal was measured; it stays 14, the focal the projection note gives. */
