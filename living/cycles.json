@@ -552,6 +552,9 @@
    "contrast3D": 2.4336,
    "nAvg": 1.1899,
    "gyroidLambdaNm": 556.97,
+   "levelSet": "sin(x)cos(y)+sin(y)cos(z)+sin(z)cos(x) > 0.650",
+   "levelSetTier": "DERIVED",
+   "levelSetNote": "0.650 is the threshold at which the volume above the standard level set equals the plate fill 0.29. The SAXS paper did not print this threshold.",
    "stackLambda80Nm": 585.6,
    "stackLambda120Nm": 878.4
   },
