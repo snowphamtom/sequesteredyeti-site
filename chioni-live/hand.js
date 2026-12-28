@@ -164,10 +164,19 @@ function jadeBone(x0, y0, x1, y1, width, pulse) {
   ctx.restore();
 }
 
+function boneAspect(a, b) {
+  if (a <= 17 && b <= 17 && (a === 0 || b - a > 1)) return 0.22;
+  if (TIPS.indexOf(b) >= 0) return 0.16;
+  return 0.2;
+}
+
 function boneWidth(a, b, L) {
-  const palm = a <= 17 && b <= 17 && (a === 0 || b - a > 1);
-  const tip = TIPS.indexOf(b) >= 0;
-  return Math.max(6, Math.min(28, L * (palm ? 0.22 : tip ? 0.16 : 0.2)));
+  return Math.max(6, Math.min(28, L * boneAspect(a, b)));
+}
+
+function boneHz(a, b, lm) {
+  const d = Math.max(span(lm, a, b) / (span(lm, 0, 9) || 1e-6), 0.05);
+  return Math.min(24, 13.2 * (boneAspect(a, b) / 0.22) / d);
 }
 
 function leftover(x0, y0, x1, y1, h) {
@@ -205,12 +214,13 @@ function place(lm) {
 }
 
 function drawHand(lm, cut) {
-  const pulse = 0.72 + 0.28 * Math.sin(performance.now() * 0.001 * 13.2 * Math.PI * 2);
+  const t = performance.now() * 0.001;
   const pts = place(lm);
   ctx.clearRect(0, 0, innerWidth, innerHeight);
   BONES.forEach(([a, b], i) => {
     const [x0, y0] = pts[a];
     const [x1, y1] = pts[b];
+    const pulse = 0.72 + 0.28 * Math.sin(t * boneHz(a, b, lm) * Math.PI * 2);
     jadeBone(x0, y0, x1, y1, boneWidth(a, b, Math.hypot(x1 - x0, y1 - y0)), pulse);
     leftover(x0, y0, x1, y1, cut.H[i]);
   });
