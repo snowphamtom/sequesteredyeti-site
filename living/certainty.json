@@ -7421,5 +7421,111 @@
   "sourceBytes": 370292,
   "sourceSha256": "c3dab46d570283fe303c7e2926621f5b379986a86afb5236e22916ab905998af",
   "terminal": false
+ },
+ 
+ "chopinPleyelNephrite": {
+  "mergedWith": "jadeLatticeVesicaHowardCusp",
+  "doesNotUpgrade": "resonanceHzReported 13.2 remains REPORTED",
+  "tremolite": {
+   "claimsTier": "MEASURED",
+   "mineral": "Fe-free tremolite, the crystal nephrite is felted from",
+   "densityGPerCm3": 3.0,
+   "KsGPa": 86,
+   "KsUncertaintyGPa": 6,
+   "shearGPa": 59,
+   "shearUncertaintyGPa": 4,
+   "VpKmPerS": 7.37,
+   "VpUncertaintyKmPerS": 0.1,
+   "VsKmPerS": 4.42,
+   "VsUncertaintyKmPerS": 0.1
+  },
+  "derivedIsotropic": {
+   "claimsTier": "DERIVED",
+   "law": "E=9*K*G/(3*K+G); nu=(3*K-2*G)/(2*(3*K+G))",
+   "E_GPa": 144.0568,
+   "nu": 0.2208,
+   "bendSpeedMPerS": 2000.39,
+   "freeFreeCoef": 7123.04,
+   "freeFreeLaw": "f = coef * h / L^2, h and L in metres"
+  },
+  "freeBarNodes": {
+   "claimsTier": "DERIVED",
+   "equation": "cos(betaL)*cosh(betaL)=1",
+   "betaL": [
+    4.73004,
+    7.8532,
+    10.99561,
+    14.13717,
+    17.27876
+   ],
+   "overtoneToFundamental": [
+    1.0,
+    2.7565,
+    5.4039,
+    8.933,
+    13.3443
+   ],
+   "nodesMode1": [
+    0.2242,
+    0.7758
+   ],
+   "nodesMode2": [
+    0.1321,
+    0.5,
+    0.8679
+   ]
+  },
+  "pleyel": {
+   "claimsTier": "SOURCE",
+   "compassNamed": "CC to g4",
+   "low": "C1",
+   "high": "G7",
+   "lowMidi": 24,
+   "highMidi": 103,
+   "keys": 80,
+   "semitoneSpan": 79,
+   "needsBelowC1": false,
+   "keyDipMmReported": 8,
+   "modernKeyDipMmReported": 10,
+   "fork": "A4=440 is the reprint only; the Paris fork was not measured here"
+  },
+  "frequenciesA440Hz": {
+   "claimsTier": "DERIVED",
+   "C1": 32.703,
+   "C4": 261.626,
+   "A4": 440,
+   "G7": 3135.963
+  },
+  "againstReportedClock": {
+   "hz": 13.2,
+   "claimsTier": "REPORTED",
+   "semitonesBelowC1": 15.71,
+   "semitonesBelowA0": 12.71
+  },
+  "nephriteBarLengthM": {
+   "claimsTier": "DERIVED",
+   "C1_thickness2cm": 2.087,
+   "A4_thickness1_5cm": 0.493,
+   "G7_thickness1cm": 0.151
+  },
+  "parisHand": {
+   "claimsTier": "REPORTED",
+   "source": "Projet de methode and Mikuli",
+   "naturalPosition": [
+    "E",
+    "F#",
+    "G#",
+    "A#",
+    "B"
+   ],
+   "cMajorCalledHardest": true,
+   "pivotFinger": 3,
+   "weakFinger": 4,
+   "fourthBoundToThird": true,
+   "separateFourthFromThird": false,
+   "wristIsBreath": true,
+   "rubato": "hands out of phase, then the bar is filled; left hand keeps time"
+  },
+  "terminal": false
  }
 }
