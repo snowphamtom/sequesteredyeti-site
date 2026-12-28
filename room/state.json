@@ -1,13 +1,18 @@
 {
- "at": "2026-12-28T02:54Z",
+ "at": "2026-12-28T03:10Z",
  "opened": 155,
  "heavy": [
   "/altyerr/",
-  "/altyerr/chioni/",
   "/everything/hold-the-angle/",
   "/horizon/"
  ],
  "mend": [
+  {
+   "at": "/app/",
+   "wrong": [
+    "503 /assets/ds/type.css"
+   ]
+  },
   {
    "at": "/chioni-live/",
    "wrong": [
