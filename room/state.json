@@ -1,16 +1,10 @@
 {
- "at": "2026-12-28T00:41Z",
- "opened": 152,
+ "at": "2026-12-28T01:06Z",
+ "opened": 153,
  "heavy": [
   "/altyerr/",
   "/altyerr/chioni/",
-  "/everything/eight-key-piano/",
-  "/everything/hold-the-angle/",
-  "/everything/perspective-studio/",
-  "/everything/shatterstone/",
-  "/everything/underplaster/",
-  "/horizon/",
-  "/horizon/chioni/"
+  "/horizon/"
  ],
  "mend": [
   {
@@ -435,6 +429,11 @@
    "at": "/living/fold/",
    "title": "The Fold — E3 inside E6 · Living Software",
    "about": "Nested deeper in the fold: E3 inside E6, same light, same certainty pointers, generator register view. Computed in your browser."
+  },
+  {
+   "at": "/living/space/",
+   "title": "One measured space",
+   "about": "Every measured frequency on one line, every length on another. The stack and the gyroid share the Bragg law and nothing else."
   },
   {
    "at": "/living/swarm/",
