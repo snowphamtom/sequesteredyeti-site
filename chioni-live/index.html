@@ -575,10 +575,14 @@ const cam={az:Math.PI,el:.14,d:.105*SZ,t:null,eye:[0,1,0],lastIn:-99};
 const T4=CYC*Math.pow(PHI,4),GAPW=.042/(PHI*PHI)*SZ;
 function update(dt){now+=dt;mt+=dt;
  if(!RINGS.length)RINGS.push({c:[0,PH+GAPW*.62,0],n:[0,1,0],t:0});RINGS[0].t=now-.3;
- cam.t=[0,PH+GAPW+CH*.5,0];
- const o=[-Math.sin(cam.az)*Math.cos(cam.el)*cam.d,Math.sin(cam.el)*cam.d,-Math.cos(cam.az)*Math.cos(cam.el)*cam.d];let e=add(cam.t,o);
- const ge=groundY(e[0],e[2])+.012*SZ;if(e[1]<ge)e[1]=ge;cam.eye=e;cam.ve=e;cam.vt=cam.t;
- if(DOOR&&now<INEND){const E0=[0,1.6,DZS+DEYE],T0=[0,1.6+(DH/2-1.6)*.5,DZS],g=sstep(IN.hold+IN.swing*.6,INEND,now);cam.ve=mix(E0,e,g);cam.vt=mix(T0,cam.t,g);cam.lastIn=now-2;}}
+ const her=[0,PH+GAPW+CH*.5,0];
+ cam.t=her;
+ if(cam.obs&&cam.want&&!(DOOR&&now<INEND)){const k=1-Math.exp(-dt*.85);cam.obs=mix(cam.obs,cam.want,k);
+  if(cam.dFrame)cam.d+=(cam.dFrame-cam.d)*(1-Math.exp(-dt*.7));if(len(sub(cam.obs,cam.want))<.5)cam.want=null;}
+ const focus=(DOOR&&now<INEND)?her:(cam.obs||her);
+ const o=[-Math.sin(cam.az)*Math.cos(cam.el)*cam.d,Math.sin(cam.el)*cam.d,-Math.cos(cam.az)*Math.cos(cam.el)*cam.d];let e=add(focus,o);
+ const ge=groundY(e[0],e[2])+.012*SZ;if(e[1]<ge)e[1]=ge;cam.eye=e;cam.ve=e;cam.vt=focus;
+ if(DOOR&&now<INEND){const E0=[0,1.6,DZS+DEYE],T0=[0,1.6+(DH/2-1.6)*.5,DZS],g=sstep(IN.hold+IN.swing*.6,INEND,now);cam.ve=mix(E0,e,g);cam.vt=mix(T0,her,g);cam.lastIn=now-2;}}
 
 /* ================= DRAWING ================= */
 function setCommon(P,VP,mir,depth){gl.useProgram(P.p);gl.uniformMatrix4fv(U(P,"uVP"),false,VP);gl.uniform1f(U(P,"uMir"),mir);gl.uniform1f(U(P,"uDepth"),depth);
@@ -667,24 +671,27 @@ function drawHandShadow(VP,IVP){
  const nx=(S.x/innerWidth)*2-1,ny=1-(S.y/innerHeight)*2;
  const unp=nz=>{const o=[0,0,0,0];for(let i=0;i<4;i++)o[i]=IVP[i]*nx+IVP[4+i]*ny+IVP[8+i]*nz+IVP[12+i];const w=o[3]||1e-6;return [o[0]/w,o[1]/w,o[2]/w];};
  const dir=nrm(sub(unp(1),unp(-1)));
- const rayBox=(b0,b1)=>{let t0=.05,t1=8000,axis=1,sg=1;
+ const rayBox=(b0,b1,far)=>{far=far||8000;let t0=.05,t1=far,axis=1,sg=1;
   for(let i=0;i<3;i++){if(Math.abs(dir[i])<1e-8){if(eye[i]<b0[i]||eye[i]>b1[i])return null;continue;}
    let a=(b0[i]-eye[i])/dir[i],b=(b1[i]-eye[i])/dir[i],s0=-1;if(a>b){const t=a;a=b;b=t;s0=1;}
    if(a>t0){t0=a;axis=i;sg=s0;}t1=Math.min(t1,b);if(t0>t1)return null;}
-  if(t0>8000)return null;const p=add(eye,scl(dir,t0)),n=[0,0,0];n[axis]=sg;return {p,n,t:t0};};
+  if(t0>far)return null;const p=add(eye,scl(dir,t0)),n=[0,0,0];n[axis]=sg;return {p,n,t:t0};};
  const hits=[];
- const g=(()=>{let best=null;for(const plane of [PH,0]){if(Math.abs(dir[1])<1e-6)continue;const t=(plane-eye[1])/dir[1];if(t<.3)continue;
+ const g=(()=>{let best=null;for(const plane of [PH,0]){if(Math.abs(dir[1])<1e-6)continue;const t=(plane-eye[1])/dir[1];if(t<.3||t>90000)continue;
   const p=add(eye,scl(dir,t)),inside=Math.hypot(p[0],p[2])<PR-.03*SZ;if((plane===PH)!==inside)continue;if(!best||t<best.t)best={p,n:[0,1,0],t};}return best;})();
  if(g)hits.push(g);
  const jade=rayBox([-10.4,119.1,390.1],[10.4,136.7,482]);if(jade)hits.push(jade);
- const skyH=rayBox([14, -0.5, 402.4],[50.1,12.5,451.9]);if(skyH)hits.push(skyH);
+ const skyH=rayBox([14,-.5,402.4],[50.1,12.5,451.9]);if(skyH)hits.push(skyH);
+ const coal=rayBox([-13.2,-3.8,DZS+15],[-2.4,6.8,DZS+23]);if(coal)hits.push(coal);
+ const keep=rayBox([-4600,1600,-28600],[4600,10400,-19400],90000);if(keep)hits.push(keep);
  {const c0=[0,CY0+CH*.45,0],rad=Math.max(CW,CH)*.42,oc=sub(c0,eye),b=dot(oc,dir),d2=dot(oc,oc)-b*b,r2=rad*rad;
   if(d2<=r2){const h=Math.sqrt(r2-d2),t=b-h;if(t>.3){const p=add(eye,scl(dir,t));hits.push({p,n:nrm(sub(p,c0)),t});}}}
- let hit=null;for(const h of hits)if(!hit||h.t<hit.t)hit=h;
+ let hit=null,seen=false;for(const h of hits)if(!hit||h.t<hit.t)hit=h;
+ if(hit)seen=true;
  if(!hit){const hand=add(eye,scl(dir,cam.d*(.95-S.near*.6)));let y=groundY(hand[0],hand[2]);const down=scl(LD,-1);
   if(down[1]<0&&hand[1]>y){for(let k=0;k<3;k++){const t=(y+.02-hand[1])/down[1];if(!(t>0))break;const q=add(hand,scl(down,t));const y2=groundY(q[0],q[2]);if(Math.abs(y2-y)<.02){y=y2;hit={p:q,n:[0,1,0],t:len(sub(q,eye))};break;}y=y2;}}}
  if(!hit){window.__handHit=null;return;}
- window.__handHit={p:hit.p.slice(),n:hit.n.slice()};
+ window.__handHit={p:hit.p.slice(),n:hit.n.slice(),t:hit.t,seen};
  const up=Math.abs(hit.n[1])<.9?[0,1,0]:[1,0,0],T=nrm(crs(up,hit.n)),B=crs(hit.n,T);
  const dist=Math.max(hit.t,.2);
  const radius=Math.max(.08,(S.span/((innerHeight/2)/Math.tan(25*Math.PI/180)))*dist*.45);
@@ -1697,11 +1704,11 @@ function drawBeam(VP){if(!PBM)return;gl.useProgram(PBM.p);gl.uniformMatrix4fv(U(
 const ptrs=new Map();let pinch=0;
 cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);cv.style.cursor="grabbing";});
 cv.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];ptrs.set(e.pointerId,[e.clientX,e.clientY]);
- if(ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)cam.d=clamp(cam.d*pinch/d,.03*SZ,3*SZ);pinch=d;return;}
+ if(ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)cam.d=clamp(cam.d*pinch/d,.03*SZ,cam.obs?8000:3*SZ);pinch=d;return;}
  /* she is a sculpt in the round (lane S2): the eye turns all the way round her, from just under her float (-3 deg) to 77 deg above */
  cam.az=wrapA(cam.az-dx*.006);cam.el=clamp(cam.el+dy*.005,-.05,1.35);cam.lastIn=now;});
 const up=e=>{ptrs.delete(e.pointerId);pinch=0;cv.style.cursor="grab";};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
-cv.addEventListener("wheel",e=>{e.preventDefault();cam.d=clamp(cam.d*Math.exp(e.deltaY*.001),.03*SZ,3*SZ);cam.lastIn=now;},{passive:false});
+cv.addEventListener("wheel",e=>{e.preventDefault();cam.d=clamp(cam.d*Math.exp(e.deltaY*.001),.03*SZ,cam.obs?8000:3*SZ);cam.lastIn=now;},{passive:false});
 function leaveRealm(){if(parent!==window)parent.postMessage("chioni:back","*");else location.href="/altyerr/";}
 function hitDoor(cx,cy){const e=cam.ve||cam.eye,t=cam.vt||cam.t;if(!e||!t)return false;
  const nx=(cx/innerWidth)*2-1,ny=1-(cy/innerHeight)*2,ty=Math.tan(25*Math.PI/180),tx=ty*(innerWidth/innerHeight);
