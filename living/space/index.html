@@ -40,6 +40,25 @@ summary{cursor:pointer;color:#e8c87e;letter-spacing:.08em;text-transform:upperca
   <p class="note" id="curve-note"></p>
 </figure>
 <figure>
+  <figcaption>Visible window, 380 to 750 nm</figcaption>
+  <div id="spec"></div>
+  <p class="note" id="spec-note"></p>
+</figure>
+<figure>
+  <figcaption>Temperature, integrated across that window</figcaption>
+  <div id="temp"></div>
+  <p class="note" id="temp-note"></p>
+</figure>
+<figure>
+  <figcaption>Material and the light it sends back</figcaption>
+  <div id="mat"></div>
+  <p class="note" id="mat-note"></p>
+</figure>
+<figure>
+  <figcaption>Water drops in the air</figcaption>
+  <div id="bowfig"></div>
+</figure>
+<figure>
   <figcaption>Frequency, octaves above A4</figcaption>
   <div id="fline"></div>
 </figure>
@@ -162,10 +181,140 @@ function spine(items, value, label, colorOf){
     const col=colorOf(r.it);
     body+=`<line x1="${rail-5}" y1="${r.y}" x2="${rail+5}" y2="${r.y}" stroke="${col}"/>`;
     if(Math.abs(r.ly-r.y)>0.5) body+=`<line x1="${rail+5}" y1="${r.y}" x2="${rail+14}" y2="${r.ly}" stroke="${col}" stroke-opacity=".45"/>`;
-    body+=`<text x="${rail+18}" y="${r.ly+4}" fill="${col}" font-size="12">${esc(label(r.it))}</text>`;
+    body+=`<rect x="${rail+16}" y="${r.ly-5}" width="10" height="10" fill="${col}"/>`;
+    body+=`<text x="${rail+30}" y="${r.ly+4}" fill="${col}" font-size="12">${esc(label(r.it))}</text>`;
   });
-  return svg(W, H, body);
+  return svg(400, H, body);
 }
+
+const CMF=[[380,0.001368,3.9e-05,0.00645],[390,0.004243,0.00012,0.02005],[400,0.01431,0.000396,0.06785],[410,0.04351,0.00121,0.2074],[420,0.13438,0.004,0.6456],[430,0.2839,0.0116,1.3856],[440,0.34828,0.023,1.74706],[450,0.3362,0.038,1.77211],[460,0.2908,0.06,1.6692],[470,0.19536,0.09098,1.28764],[480,0.09564,0.13902,0.81295],[490,0.03201,0.20802,0.46518],[500,0.0049,0.323,0.272],[510,0.0093,0.503,0.1582],[520,0.06327,0.71,0.078249],[530,0.1655,0.862,0.04216],[540,0.2904,0.954,0.0203],[550,0.43345,0.99495,0.008749],[560,0.5945,0.995,0.0039],[570,0.7621,0.952,0.0021],[580,0.9163,0.87,0.00165],[590,1.0263,0.757,0.0011],[600,1.0622,0.631,0.0008],[610,1.0026,0.503,0.00034],[620,0.85445,0.381,0.00019],[630,0.6424,0.265,5e-05],[640,0.4479,0.175,2e-05],[650,0.2835,0.107,0.0],[660,0.1649,0.061,0.0],[670,0.0874,0.032,0.0],[680,0.04677,0.017,0.0],[690,0.0227,0.00821,0.0],[700,0.011359,0.004102,0.0],[710,0.00579,0.002091,0.0],[720,0.002899,0.001047,0.0],[730,0.00144,0.00052,0.0],[740,0.00069,0.000249,0.0],[750,0.000332,0.00012,0.0]];
+const C=299792458;
+function cmf(nm){
+  if(nm<=CMF[0][0]) return CMF[0].slice(1);
+  if(nm>=CMF[CMF.length-1][0]) return CMF[CMF.length-1].slice(1);
+  let i=1; while(CMF[i][0]<nm) i++;
+  const a=CMF[i-1], b=CMF[i], t=(nm-a[0])/(b[0]-a[0]);
+  return [0,1,2].map(k=>a[k+1]*(1-t)+b[k+1]*t);
+}
+function srgbCh(c){c=c<0?0:c; const g=c<=0.0031308?12.92*c:1.055*Math.pow(c,1/2.4)-0.055; return Math.max(0,Math.min(1,g));}
+function locus(nm){
+  const [X,Y,Z]=cmf(nm);
+  const M=[[3.2406,-1.5372,-0.4986],[-0.9689,1.8758,0.0415],[0.0557,-0.2040,1.0570]];
+  const rgb=M.map(r=>r[0]*X+r[1]*Y+r[2]*Z);
+  const peak=Math.max(...rgb);
+  if(peak<=0) return "#000";
+  const h=rgb.map(v=>Math.round(srgbCh(v/peak)*255));
+  return "#"+h.map(v=>v.toString(16).padStart(2,"0")).join("");
+}
+function planck(nm,T){return Math.pow(nm,-5)/(Math.exp(1.4387769e7/(nm*T))-1);}
+function blackbody(T){
+  let X=0,Y=0,Z=0;
+  for(let nm=380;nm<=750;nm++){const b=planck(nm,T), m=cmf(nm); X+=b*m[0]; Y+=b*m[1]; Z+=b*m[2];}
+  const M=[[3.2406,-1.5372,-0.4986],[-0.9689,1.8758,0.0415],[0.0557,-0.2040,1.0570]];
+  const rgb=M.map(r=>r[0]*X/Y+r[1]+r[2]*Z/Y);
+  const peak=Math.max(...rgb);
+  const h=rgb.map(v=>Math.round(srgbCh(v/peak)*255));
+  return "#"+h.map(v=>v.toString(16).padStart(2,"0")).join("");
+}
+function cool(age){return 6500*Math.pow(1+170*age,-1/3);}
+function bow(a){
+  const cen=[0.7390,0.7318,0.7135], sec=[0.8800,0.8930,0.9200];
+  return [0,1,2].map(i=>Math.exp(-(((a-cen[i])/0.030)**2))+0.43*Math.exp(-(((a-sec[i])/0.042)**2)));
+}
+function rgbHex(rgb){return "#"+rgb.map(v=>Math.round(srgbCh(v)*255).toString(16).padStart(2,"0")).join("");}
+function spectrum(marks, outside){
+  const x0=16,x1=344,y0=28,y1=78,W=360;
+  const X=nm=>x0+(nm-380)/(750-380)*(x1-x0);
+  let body="";
+  for(let nm=380;nm<750;nm++){
+    body+=`<rect x="${X(nm).toFixed(2)}" y="${y0}" width="${(X(nm+1)-X(nm)+0.4).toFixed(2)}" height="${y1-y0}" fill="${locus(nm)}"/>`;
+  }
+  const rows=marks.slice().sort((a,b)=>a.nm-b.nm);
+  let last=y1+16;
+  const placed=[];
+  rows.forEach(m=>{const y=Math.max(last, y1+16); placed.push({m,y}); last=y+15;});
+  placed.forEach(p=>{
+    const x=X(p.m.nm);
+    body+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${p.y-10}" stroke="${locus(p.m.nm)}" stroke-width="1"/>`;
+    body+=`<text x="${x+3}" y="${p.y}" fill="${locus(p.m.nm)}" font-size="11">${esc(p.m.name)} ${p.m.nm.toFixed(1)}</text>`;
+  });
+  body+=`<text x="16" y="18" fill="#c9a45c" font-size="11">380</text><text x="318" y="18" fill="#c9a45c" font-size="11">750 nm</text>`;
+  if(outside) body+=`<text x="16" y="${last+16}" fill="#8a93a6" font-size="12">${esc(outside)}</text>`;
+  return svg(W, last+28, body);
+}
+function temperature(){
+  const x0=16,x1=344,y0=36,y1=78,W=360,H=150;
+  const T0=Math.log(900), T1=Math.log(12000);
+  const X=T=>x0+(Math.log(T)-T0)/(T1-T0)*(x1-x0);
+  let body="";
+  const n=160;
+  for(let i=0;i<n;i++){
+    const t=Math.exp(T0+(T1-T0)*i/n);
+    const x=X(t), w=(X(Math.exp(T0+(T1-T0)*(i+1)/n))-x)+0.4;
+    body+=`<rect x="${x.toFixed(2)}" y="${y0}" width="${w.toFixed(2)}" height="${y1-y0}" fill="${blackbody(t)}"/>`;
+  }
+  const marks=[{T:6500,name:"6500 K, the white the shader divides by"}];
+  [0,0.25,0.5,1,1.6].forEach(age=>marks.push({T:cool(age), name:"age "+age+"  "+Math.round(cool(age))+" K"}));
+  let y=y1+18;
+  marks.sort((a,b)=>a.T-b.T).forEach(m=>{
+    const x=X(m.T);
+    body+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y-8}" stroke="#eef2f5" stroke-opacity=".7"/>`;
+    body+=`<rect x="16" y="${y-9}" width="12" height="12" fill="${blackbody(m.T)}"/>`;
+    body+=`<text x="32" y="${y}" fill="#eef2f5" font-size="12">${esc(m.name)}</text>`;
+    y+=16;
+  });
+  body+=`<text x="16" y="22" fill="#c9a45c" font-size="11">900 K</text><text x="292" y="22" fill="#c9a45c" font-size="11">12,000 K</text>`;
+  return svg(W, y+8, body);
+}
+function materials(s){
+  const F0=n=>((n-1)/(n+1))**2;
+  const morpho=s.frequency.find(p=>p.name==="morphoBragg");
+  const morphoNm=C/morpho.Hz*1e9;
+  const rows=[
+    {name:"Guanine, 80 nm plate", text:"reflects "+s.bragg.stackLambda80Nm+" nm", color:locus(s.bragg.stackLambda80Nm)},
+    {name:"Guanine, 120 nm plate", text:"reflects "+s.bragg.stackLambda120Nm+" nm, outside the window", color:null},
+    {name:"Gyroid, (110)", text:"reflects "+s.bragg.gyroidLambdaNm+" nm", color:locus(s.bragg.gyroidLambdaNm)},
+    {name:"Morpho, chitin and air", text:"reflects "+morphoNm.toFixed(1)+" nm", color:locus(morphoNm)}
+  ];
+  let body="", y=20;
+  rows.forEach(r=>{
+    body+=`<rect x="16" y="${y-12}" width="28" height="18" fill="${r.color||"#1a1c24"}" stroke="#c9a45c"/>`;
+    body+=`<text x="52" y="${y}" fill="#eef2f5" font-size="13">${esc(r.name)}</text>`;
+    body+=`<text x="52" y="${y+14}" fill="#c9a45c" font-size="11">${esc(r.text)}</text>`;
+    y+=40;
+  });
+  y+=8;
+  body+=`<text x="16" y="${y}" fill="#c9a45c" font-size="11">Reflectance at a flat face, ((n-1)/(n+1))^2. No hue is invented from the index.</text>`;
+  y+=18;
+  const maxF=Math.max(...s.index.map(i=>F0(i.n)));
+  s.index.forEach(i=>{
+    const f=F0(i.n), w=Math.max(2, f/maxF*180);
+    body+=`<text x="16" y="${y}" fill="#eef2f5" font-size="12">${esc(i.name)}  n ${i.n}</text>`;
+    body+=`<rect x="150" y="${y-10}" width="${w.toFixed(1)}" height="10" fill="#e8c87e"/>`;
+    body+=`<text x="${(156+w).toFixed(1)}" y="${y}" fill="#c9a45c" font-size="11">${(f*100).toFixed(2)}%</text>`;
+    y+=18;
+  });
+  return svg(360, y+8, body);
+}
+function rainbow(){
+  const cx=180, cy=150, W=360, H=200;
+  let body=`<text x="16" y="18" fill="#c9a45c" font-size="11">Primary near 42°, second bow near 51°. Color is the shader's own mix, not three pure primaries.</text>`;
+  for(let d=380;d<=560;d++){
+    const a=d/10*Math.PI/180;
+    const col=rgbHex(bow(a));
+    const r=d<480?118:78;
+    const x2=cx+r*Math.sin(a), y2=cy-r*Math.cos(a);
+    const x1=cx+(r-16)*Math.sin(a), y1=cy-(r-16)*Math.cos(a);
+    body+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="2.2"/>`;
+  }
+  [[40.9,118],[42.0,118],[42.34,118],[51,78]].forEach(([deg,r])=>{
+    const a=deg*Math.PI/180;
+    const x=cx+(r+8)*Math.sin(a), y=cy-(r+8)*Math.cos(a);
+    body+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="#eef2f5" font-size="11">${deg}°</text>`;
+  });
+  return svg(W,H,body);
+}
+
 fetch("../cycles.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   const s=d.measuredSpace;
   if(!s){$("#law").textContent="The register has no measured space yet.";return}
@@ -174,9 +323,21 @@ fetch("../cycles.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   $("#tri-note").textContent="The right angle is exact. The gold side is the hypotenuse. 4/3 is this tangent, the vesica ratio, and the cloud's spiral coefficient. Same number, three uses, not one object.";
   $("#curve").innerHTML=curve(s.solution.displayInverse, s.display.grey);
   $("#curve-note").textContent=s.solution.displayInverse.notInvertible+". Scene light is on a log scale. The dots are the greys in the register.";
-  const tone=p=>p.tier==="REPORTED"?"#8a93a6":p.tier==="LOCKED"||p.tier==="SOURCE"?"#eef2f5":"#e8c87e";
-  $("#fline").innerHTML=spine(s.frequency, p=>p.octavesAboveA4, p=>nice(p.name)+"  "+sci(p.Hz), tone);
-  $("#lline").innerHTML=spine(s.length, p=>Math.log10(p.m), p=>nice(p.name)+"  "+metres(p.m), tone);
+  const nmOfF=p=>{const nm=C/p.Hz*1e9; return nm>=380&&nm<=750?nm:0;};
+  const nmOfL=p=>{const nm=p.m*1e9; return nm>=380&&nm<=750?nm:0;};
+  const tone=(nm,tier)=>nm?locus(nm):tier==="REPORTED"?"#8a93a6":tier==="LOCKED"||tier==="SOURCE"?"#eef2f5":"#e8c87e";
+  $("#fline").innerHTML=spine(s.frequency, p=>p.octavesAboveA4, p=>nice(p.name)+"  "+sci(p.Hz), p=>tone(nmOfF(p), p.tier));
+  $("#lline").innerHTML=spine(s.length, p=>Math.log10(p.m), p=>nice(p.name)+"  "+metres(p.m), p=>tone(nmOfL(p), p.tier));
+  const seen=new Set(), marks=[];
+  s.length.forEach(p=>{const nm=nmOfL(p); if(nm){marks.push({nm,name:nice(p.name)}); seen.add(nm.toFixed(0));}});
+  s.frequency.forEach(p=>{const nm=nmOfF(p); if(nm && !seen.has(nm.toFixed(0))){marks.push({nm,name:nice(p.name)}); seen.add(nm.toFixed(0));}});
+  $("#spec").innerHTML=spectrum(marks, s.bragg.stackLambda120Nm+" nm from the thick guanine plate is past red, so it has no place on this strip.");
+  $("#spec-note").textContent="Each stripe is the 1931 colour of that wavelength, brought into sRGB and clipped where the colour is outside the screen. A sound is still not given a colour.";
+  $("#temp").innerHTML=temperature();
+  $("#temp-note").textContent="Each temperature is a Planck radiator summed from 380 to 750 nm with the shader's constant 1.4387769e7, then shown at constant brightness. The ages are the shader's carbon cooling law. Brightness itself is not drawn.";
+  $("#mat").innerHTML=materials(s);
+  $("#mat-note").textContent="A reflected colour is drawn only where a thickness and an index already give a wavelength. The bars under that are reflectance, not colour.";
+  $("#bowfig").innerHTML=rainbow();
   const fb=$("#freq tbody"), lb=$("#len tbody"), ab=$("#ang tbody"), db=$("#disp tbody");
   s.frequency.forEach(p=>row(fb,[p.name+" · "+sci(p.Hz), (p.octavesAboveA4>0?"+":"")+p.octavesAboveA4, p.tier]));
   s.length.forEach(p=>row(lb,[p.name, metres(p.m), p.tier]));
@@ -186,7 +347,7 @@ fetch("../cycles.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   const bm=s.solution.beam;
   $("#beam").textContent="Beam "+bm.equation+". Roots "+bm.roots.map(x=>x.toFixed(12)).join(", ")+". The printed plate roots are the rounded ones.";
   const b=s.bragg;
-  $("#held").textContent="Rank 1 reflects near "+b.stackLambda80Nm+" nm and "+b.stackLambda120Nm+" nm. Rank 3 reflects near "+b.gyroidLambdaNm+" nm. Reported marks are grey. Derived marks are gold. "+s.notMapped.length+" plates are counts, so they are not on the lines.";
+  $("#held").textContent="Rank 1 reflects near "+b.stackLambda80Nm+" nm and "+b.stackLambda120Nm+" nm. Rank 3 reflects near "+b.gyroidLambdaNm+" nm. A mark inside the window is drawn in its own colour. Anything else stays gold, white, or grey by its tier. "+s.notMapped.length+" plates are counts, so they are not on the lines.";
 }).catch(()=>{$("#law").textContent="The register could not be read."});
 </script>
 </body></html>
