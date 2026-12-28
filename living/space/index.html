@@ -483,10 +483,18 @@ function showSky(s, marks){
           ctx.fillRect(-16,-7,32,3);
           ctx.fillRect(-16,4,32,3);
         }else if(o.kind==="gyroid"){
-          ctx.beginPath();
-          ctx.moveTo(-14,0); ctx.lineTo(0,-12); ctx.lineTo(14,0); ctx.lineTo(0,12); ctx.closePath();
-          ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(-10,6); ctx.lineTo(10,-6); ctx.moveTo(-10,-6); ctx.lineTo(10,6); ctx.stroke();
+          ctx.fillStyle="#e8c87e";
+          ctx.font="10px system-ui,sans-serif";
+          ctx.fillText("Γ", -2, 3);
+          ctx.strokeStyle=col; ctx.lineWidth=1.6;
+          ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(16,-8); ctx.stroke();
+          ctx.fillStyle=col; ctx.fillText("N", 14, -10);
+          ctx.strokeStyle="#e8c87e"; ctx.lineWidth=1;
+          ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(-2,-16); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(-15,7); ctx.stroke();
+          ctx.fillStyle="#e8c87e";
+          ctx.fillText("P", -8, -16);
+          ctx.fillText("H", -20, 12);
         }else{
           for(let i=-3;i<=3;i++){ctx.beginPath(); ctx.moveTo(i*4,-12); ctx.lineTo(i*4,12); ctx.stroke();}
         }
@@ -556,7 +564,7 @@ fetch("../cycles.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   $("#mat-note").textContent="A reflected colour is drawn only where a thickness and an index already give a wavelength. The bars under that are reflectance, not colour.";
   $("#bowfig").innerHTML=rainbow();
   showSky(s, marks);
-  $("#sky-note").textContent="The arms are the log spiral at 4/3. The halo is the display curve applied to the visible brightness of that temperature. The flower is 19 circles at 60°. The two plates, the (110) cross, and the ridges are the three reflections. The bar is the first free-free mode, with nodes at 0.224 and 0.776 of its length. The bow and the spectrum are unchanged.";
+  $("#sky-note").textContent="The arms are the log spiral at 4/3. The halo is the display curve applied to the visible brightness of that temperature. The flower is 19 circles at 60°. Guanine is two plates. The gyroid mark is the zone center Γ with three lines: only Γ–N, the (110) Bragg estimate at 557 nm, has a colour. Γ–P and Γ–H are real stop-band directions and have no wavelength on the plate. The contrast 2.43 does not open a complete gap. Morpho is a ridge grating. The bar is the first free-free mode, nodes at 0.224 and 0.776. The bow and the spectrum are unchanged.";
   const fb=$("#freq tbody"), lb=$("#len tbody"), ab=$("#ang tbody"), db=$("#disp tbody");
   s.frequency.forEach(p=>row(fb,[p.name+" · "+sci(p.Hz), (p.octavesAboveA4>0?"+":"")+p.octavesAboveA4, p.tier]));
   s.length.forEach(p=>row(lb,[p.name, metres(p.m), p.tier]));
