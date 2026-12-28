@@ -695,9 +695,11 @@ function frame(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWid
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
  gl.bindFramebuffer(gl.FRAMEBUFFER,SMf.f);gl.viewport(0,0,4096,4096);gl.clear(gl.DEPTH_BUFFER_BIT);drawStat(LVf,0,1);
+ if(SMc){CLf=mmul(ortho(9000,80,56000),look(add(CASTC,scl(LD,28000)),CASTC,[0,1,0]));
+  gl.bindFramebuffer(gl.FRAMEBUFFER,SMc.f);gl.viewport(0,0,2048,2048);gl.clear(gl.DEPTH_BUFFER_BIT);drawCastle(CLf,0,1);}
  lensTargets(w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,FMS);gl.viewport(0,0,w,h);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,SMf.t);
- const fov=50*Math.PI/180,VP=mmul(persp(fov,w/h,.5,12000),look(cam.ve||cam.eye,cam.vt||cam.t,[0,1,0])),IVP=minv(VP);
+ const fov=50*Math.PI/180,VP=mmul(persp(fov,w/h,.5,90000),look(cam.ve||cam.eye,cam.vt||cam.t,[0,1,0])),IVP=minv(VP);
  gl.clearColor(0,0,0,1);gl.clearStencil(0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
  const sky=mir=>{setCommon(PSK,VP,mir,0);gl.uniformMatrix4fv(U(PSK,"uIVP"),false,IVP);gl.depthMask(false);gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthMask(true);};
  sky(0);
@@ -705,10 +707,10 @@ function frame(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWid
  gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.ALWAYS,1,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.REPLACE);gl.colorMask(false,false,false,false);gl.depthMask(false);
  setCommon(PL,VP,0,0);gl.bindVertexArray(vLK);gl.drawArrays(gl.TRIANGLES,0,6);
  gl.colorMask(true,true,true,true);gl.depthMask(true);gl.stencilFunc(gl.EQUAL,1,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.KEEP);
- sky(1);drawStat(VP,1,0);drawRings(VP,1);gl.disable(gl.STENCIL_TEST);
+ sky(1);drawStat(VP,1,0);drawCastle(VP,1,0);drawRings(VP,1);gl.disable(gl.STENCIL_TEST);
  gl.clear(gl.DEPTH_BUFFER_BIT);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);setCommon(PL,VP,0,0);gl.bindVertexArray(vLK);gl.drawArrays(gl.TRIANGLES,0,6);gl.disable(gl.BLEND);
- drawStat(VP,0,0);drawChioniGround(VP);drawEgg(VP,0,0);drawChioni(VP,0);drawCoal(VP);drawEgg(VP,0,1);drawBeam(VP);drawHandShadow(VP,IVP);
+ drawStat(VP,0,0);drawCastle(VP,0,0);drawChioniGround(VP);drawEgg(VP,0,0);drawChioni(VP,0);drawCoal(VP);drawEgg(VP,0,1);drawBeam(VP);drawHandShadow(VP,IVP);
  drawRings(VP,0);drawAirDisc(VP);
  gl.useProgram(PPT.p);gl.uniformMatrix4fv(U(PPT,"uVP"),false,VP);gl.uniform1f(U(PPT,"uMT"),mt);gl.uniform1f(U(PPT,"uFocal"),h/2/Math.tan(fov/2));gl.uniform3fv(U(PPT,"uCtr"),cam.ve||cam.eye);
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.bindVertexArray(vPT);gl.drawArrays(gl.POINTS,0,NPT);gl.depthMask(true);gl.disable(gl.BLEND);
@@ -750,6 +752,99 @@ function drawCoal(VP){if(!PCOAL||!coalTex)return;gl.useProgram(PCOAL.p);gl.unifo
  gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  gl.bindVertexArray(coalVao);gl.drawArrays(gl.TRIANGLES,0,12);gl.bindVertexArray(null);gl.disable(gl.BLEND);
  gl.activeTexture(gl.TEXTURE1);}
+/* THE SKY CASTLE. Stone from the five photographed layers (jade, inlaid jade, ashlar, cliff, engraved).
+   Reflectance is the Fresnel of the mineral, not a chosen colour.
+   Calcite n_o 1.658, nephrite 1.610, glass 1.520. Gold from n,k (Johnson & Christy) at 612, 549, 465 nm. */
+const CASTC=[0,3200,-24000];
+function buildCastle(){
+ const K=Kit(1),TAU=Math.PI*2,Y=CASTC[1]+1100;
+ function tri(a,b,c,m){const n=nrm(crs(sub(b,a),sub(c,a))),base=K.P.length/3;
+  for(const p of [a,b,c]){K.P.push(p[0],p[1],p[2]);K.N.push(n[0],n[1],n[2]);K.I.push(m);}K.X.push(base,base+1,base+2);}
+ function quad(a,b,c,d,m){tri(a,b,c,m);tri(a,c,d,m);}
+ function box(x0,y0,z0,x1,y1,z1,m){
+  quad([x1,y0,z1],[x1,y1,z1],[x1,y1,z0],[x1,y0,z0],m);
+  quad([x0,y0,z0],[x0,y1,z0],[x0,y1,z1],[x0,y0,z1],m);
+  quad([x0,y1,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],m);
+  quad([x0,y0,z0],[x0,y0,z1],[x1,y0,z1],[x1,y0,z0],m);
+  quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],m);
+  quad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],m);}
+ function prism(cx,cz,r0,r1,y0,y1,n,m,inward){
+  const P=(r,a,y)=>[cx+Math.cos(a)*r,y,cz+Math.sin(a)*r];
+  for(let i=0;i<n;i++){const a0=i/n*TAU,a1=(i+1)/n*TAU,A=P(r0,a0,y0),B=P(r0,a1,y0),C=P(r1,a1,y1),D=P(r1,a0,y1);
+   if(inward)quad(A,B,C,D,m);else quad(B,A,D,C,m);}}
+ function cap(cx,cz,r,y,n,m,up){const c=[cx,y,cz];
+  for(let i=0;i<n;i++){const a0=i/n*TAU,a1=(i+1)/n*TAU,p0=[cx+Math.cos(a0)*r,y,cz+Math.sin(a0)*r],p1=[cx+Math.cos(a1)*r,y,cz+Math.sin(a1)*r];
+   if(up)tri(c,p0,p1,m);else tri(c,p1,p0,m);}}
+ grid(K,96,32,(u,v)=>{const a=u*TAU,f=v*Math.PI;return [CASTC[0]+Math.cos(a)*4600*Math.sin(f),CASTC[1]-200+Math.cos(f)*1400,CASTC[2]+Math.sin(a)*4600*Math.sin(f)];},()=>[33],()=>[CASTC[0],CASTC[1]-200,CASTC[2]],true);
+ prism(CASTC[0],CASTC[2],3100,3100,Y,Y+1100,24,31,false);
+ prism(CASTC[0],CASTC[2],2860,2860,Y,Y+1020,24,31,true);
+ for(let i=0;i<24;i++){const a0=i/24*TAU,a1=(i+1)/24*TAU,r0=2860,r1=3100;
+  const q=(r,a)=>[CASTC[0]+Math.cos(a)*r,Y+1100,CASTC[2]+Math.sin(a)*r];
+  quad(q(r0,a0),q(r1,a0),q(r1,a1),q(r0,a1),31);
+  if(i%2===0){const am=(a0+a1)/2,x=CASTC[0]+Math.cos(am)*2980,z=CASTC[2]+Math.sin(am)*2980;box(x-70,Y+1100,z-70,x+70,Y+1380,z+70,31);}}
+ for(let i=0;i<8;i++){const a=i/8*TAU,x=CASTC[0]+Math.cos(a)*2700,z=CASTC[2]+Math.sin(a)*2700;
+  prism(x,z,480,480,Y-80,Y+2800,12,31,false);cap(x,z,480,Y+2800,12,31,true);prism(x,z,500,40,Y+2800,Y+4300,12,31,false);}
+ box(CASTC[0]-820,Y,CASTC[2]-820,CASTC[0]+820,Y+3800,CASTC[2]+820,31);
+ box(CASTC[0]-860,Y+2500,CASTC[2]-860,CASTC[0]+860,Y+2580,CASTC[2]+860,34);
+ box(CASTC[0]-860,Y+2200,CASTC[2]-860,CASTC[0]+860,Y+2360,CASTC[2]+860,36);
+ prism(CASTC[0],CASTC[2],560,36,Y+3800,Y+6100,8,31,false);
+ box(CASTC[0]-380,Y+40,CASTC[2]+800,CASTC[0]+380,Y+1500,CASTC[2]+900,35);
+ box(CASTC[0]-460,Y+1480,CASTC[2]+790,CASTC[0]+460,Y+1960,CASTC[2]+880,32);
+ for(let i=-2;i<=2;i++)box(CASTC[0]+i*280-70,Y+2100,CASTC[2]+800,CASTC[0]+i*280+70,Y+3000,CASTC[2]+860,35);
+ return K;}
+const CAST_VS=`${HEAD}
+layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in float aM;
+uniform mat4 uVP;uniform float uMir;out vec3 vW,vN;flat out float vM;
+void main(){vec3 w=aP,n=aN;if(uMir>.5){w.y=-w.y;n.y=-n.y;}vW=w;vN=n;vM=aM;gl_Position=uVP*vec4(w,1.);}`;
+const CAST_FS=`${HEAD}
+in vec3 vW,vN;flat in float vM;out vec4 o;
+uniform highp sampler2DArray uStone;uniform highp sampler2DShadow uCSf;uniform mat4 uCLf;
+${COMMON}
+float diel(float n){float f=(n-1.)/(n+1.);return f*f;}
+float metalR(float n,float k){float a=n-1.,b=n+1.;return (a*a+k*k)/(b*b+k*k);}
+float csh(vec3 p,vec3 n){vec4 b=uCLf*vec4(p+n*18.,1.);vec3 c=b.xyz*.5+.5;if(c.x<0.||c.y<0.||c.x>1.||c.y>1.||c.z>1.)return 1.;
+ float s=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)s+=texture(uCSf,vec3(c.xy+vec2(i,j)/2048.,c.z-.002));return s/9.;}
+void main(){if(uDepth>.5){o=vec4(0.);return;}
+ vec3 P=vW,N=normalize(vN),V=normalize(uCam-P);if(uMir>.5){P.y=-P.y;N.y=-N.y;V.y=-V.y;}
+ int m=int(vM+.5);float layer=2.,S=4.6,H=0.03,rough=.42;vec3 F0=vec3(diel(1.658));
+ if(m==33){layer=3.;S=18.;H=.8;rough=.78;F0=vec3(diel(1.540));}
+ else if(m==32){layer=0.;S=1.618;H=.004;rough=.08;F0=vec3(diel(1.610));}
+ else if(m==36){layer=4.;S=2.4;H=.012;rough=.30;F0=vec3(diel(1.560));}
+ vec3 alb; 
+ if(m==34){alb=vec3(0.);rough=.16;F0=vec3(metalR(.266,2.960),metalR(.432,2.455),metalR(1.461,1.957));}
+ else if(m==35){alb=vec3(.015,.02,.028);rough=.02;F0=vec3(diel(1.520));}
+ else{vec3 a1=abs(N.y)>max(abs(N.x),abs(N.z))?vec3(1,0,0):abs(N.x)>abs(N.z)?vec3(0,0,1):vec3(1,0,0);
+  vec3 a2=abs(N.y)>max(abs(N.x),abs(N.z))?vec3(0,0,1):abs(N.x)>abs(N.z)?vec3(0,1,0):vec3(0,1,0);
+  vec2 uv=vec2(dot(P,a1),dot(P,a2))/S;vec4 t=texture(uStone,vec3(uv,layer));
+  float e=2./1024.;float hu=texture(uStone,vec3(uv+vec2(e,0.),layer)).a,hv=texture(uStone,vec3(uv+vec2(0.,e),layer)).a;
+  N=normalize(N+((hu-t.a)*a1+(hv-t.a)*a2)*(H/(e*S)));
+  alb=pow(max(t.rgb,0.),vec3(2.2))*mix(.62,1.,t.a);}
+ float sh=csh(P,N);vec3 c=shade(N,V,alb,rough,F0,.15,sh);
+ o=vec4(tone(fogged(c,P)),1.);}`;
+let PCA=null,MCA=null,stoneTex=null,SMc=null,CLf=null;
+try{
+ MCA=meshVAO(buildCastle(),1);PCA=prog(CAST_VS,CAST_FS);SMc=depthTarget(2048);
+ const im=new Image();im.onload=()=>{const N=im.width,layers=im.height/N|0;if(!layers)return;
+  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D_ARRAY,tex);
+  const mips=Math.floor(Math.log2(N))+1;gl.texStorage3D(gl.TEXTURE_2D_ARRAY,mips,gl.RGBA8,N,N,layers);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  for(let i=0;i<layers;i++){const sl=document.createElement("canvas");sl.width=N;sl.height=N;sl.getContext("2d").drawImage(im,0,i*N,N,N,0,0,N,N);
+   gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,i,N,N,1,gl.RGBA,gl.UNSIGNED_BYTE,sl);}
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+  gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_WRAP_S,gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_WRAP_T,gl.REPEAT);
+  stoneTex=tex;};
+ im.src="stone.webp";
+}catch(e){fail(e);}
+function drawCastle(VP,mir,depth){if(!PCA||!MCA||!SMc)return;if(depth<.5&&!stoneTex)return;
+ setCommon(PCA,VP,mir,depth);
+ if(depth<.5){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D_ARRAY,stoneTex);gl.uniform1i(U(PCA,"uStone"),0);
+  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,SMc.t);gl.uniform1i(U(PCA,"uCSf"),2);
+  if(CLf)gl.uniformMatrix4fv(U(PCA,"uCLf"),false,CLf);}
+ gl.bindVertexArray(MCA.v);gl.drawElements(gl.TRIANGLES,MCA.n,gl.UNSIGNED_INT,0);gl.bindVertexArray(null);gl.activeTexture(gl.TEXTURE1);}
 /* The cage is the 4D cell at her measured width. XW stays at arctan(4/3).
    ZW is the angle you are standing at. The camera then looks at that result once.
    No 4D focal was measured; it stays 14, the focal the projection note gives. */
