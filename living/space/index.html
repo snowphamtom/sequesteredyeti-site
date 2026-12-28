@@ -3,75 +3,190 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="index,follow">
 <title>One measured space</title>
-<meta name="description" content="Every plate joined. Frequencies, lengths, and angles on their own lines. Bragg at two ranks. The display curve maps light after it is already a color.">
+<meta name="description" content="The 3-4-5 triangle, the display curve, and every frequency and length on its own line.">
 <meta property="og:title" content="One measured space">
-<meta property="og:description" content="Counts stay counts. Shared numbers are marked. A sound is not a color.">
+<meta property="og:description" content="The triangle is 3-4-5. The curve is the one the shader applies. Counts stay counts.">
 <meta property="og:image" content="https://sequesteredyeti.art/hive/cards/living.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/look.css">
 <style>
-body{margin:0;background:#07080d;color:#eef2f5;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:720px;margin:0 auto;padding:28px 16px 64px}
-h1{font-size:clamp(32px,8vw,56px);line-height:.95;letter-spacing:-.03em;margin:12px 0}
+body{margin:0;background:#07080d;color:#eef2f5;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 16px 72px}
+h1{font-size:clamp(32px,8vw,56px);line-height:.95;letter-spacing:-.03em;margin:12px 0 16px}
 .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:#e8c87e}
 p{color:#c9a45c}
 a{color:#e8c87e}
+figure{margin:8px 0 28px}
+figcaption{color:#e8c87e;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:0 0 8px}
+svg{width:100%;height:auto;display:block;background:#0c0e16;border-radius:12px}
+.note{margin:8px 0 0;font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 28px}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid rgba(238,242,245,.14);vertical-align:top}
 th{color:#e8c87e;font-weight:650}
-.tier{font-size:11px;letter-spacing:.08em}
+details{margin-top:12px}
+summary{cursor:pointer;color:#e8c87e;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
 </style></head><body><main>
 <p class="eyebrow">Living · one space</p>
 <h1>One measured space</h1>
 <p id="law">Loading the register.</p>
-<p>A sound is not a color. Counts of bones, voxels, and scripts stay counts. What is hybridized is a shared rule or a shared number: the Bragg law at two ranks, arctan(4/3) for the prior-art angle and the cloud arm, and the display curve that runs only after the light is already a color.</p>
-<h2>Frequency, octaves above A4</h2>
-<table id="freq"><thead><tr><th>Mark</th><th>Octaves</th><th>Tier</th></tr></thead><tbody></tbody></table>
-<h2>Length</h2>
-<table id="len"><thead><tr><th>Mark</th><th>Metres</th><th>Tier</th></tr></thead><tbody></tbody></table>
-<h2>Angle</h2>
-<table id="ang"><thead><tr><th>Mark</th><th>Degrees</th><th>Tier</th></tr></thead><tbody></tbody></table>
-<h2>Display, scene grey to the screen</h2>
-<table id="disp"><thead><tr><th>Scene</th><th>Hill, applied</th><th>Narkowicz, not applied</th></tr></thead><tbody></tbody></table>
-<h2>Solution</h2>
-<table id="sol"><thead><tr><th>Name</th><th>Closed form</th><th>Value</th></tr></thead><tbody></tbody></table>
-<p id="beam"></p>
-<p id="held"></p>
+<figure>
+  <figcaption>3-4-5</figcaption>
+  <div id="tri"></div>
+  <p class="note" id="tri-note"></p>
+</figure>
+<figure>
+  <figcaption>Display curve, neutral axis</figcaption>
+  <div id="curve"></div>
+  <p class="note" id="curve-note"></p>
+</figure>
+<figure>
+  <figcaption>Frequency, octaves above A4</figcaption>
+  <div id="fline"></div>
+</figure>
+<figure>
+  <figcaption>Length</figcaption>
+  <div id="lline"></div>
+</figure>
+<p class="note" id="held"></p>
+<details>
+  <summary>The register, as a table</summary>
+  <h2>Frequency</h2>
+  <table id="freq"><thead><tr><th>Mark</th><th>Octaves</th><th>Tier</th></tr></thead><tbody></tbody></table>
+  <h2>Length</h2>
+  <table id="len"><thead><tr><th>Mark</th><th>Metres</th><th>Tier</th></tr></thead><tbody></tbody></table>
+  <h2>Angle</h2>
+  <table id="ang"><thead><tr><th>Mark</th><th>Degrees</th><th>Tier</th></tr></thead><tbody></tbody></table>
+  <h2>Display</h2>
+  <table id="disp"><thead><tr><th>Scene</th><th>Hill, applied</th><th>Narkowicz, not applied</th></tr></thead><tbody></tbody></table>
+  <h2>Closed forms</h2>
+  <table id="sol"><thead><tr><th>Name</th><th>Closed form</th><th>Value</th></tr></thead><tbody></tbody></table>
+  <p id="beam"></p>
+</details>
 <p><a href="../cycles.json">cycles.json</a> · <a href="../">up to /living/</a></p>
 </main>
 <script>
 const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/&/g,"&").replace(/</g,"<");
+const nice=n=>n.replace(/([a-z])([A-Z])/g,"$1 $2").replace(/([A-Za-z])(\d)/g,"$1 $2").replace(/(\d)([A-Za-z])/g,"$1 $2");
 function row(table, cells){
   const tr=document.createElement("tr");
   cells.forEach(c=>{const td=document.createElement("td"); td.textContent=c; tr.appendChild(td)});
   table.appendChild(tr);
 }
 function sci(n){
-  if(n>=1e12) return (n/1e12).toFixed(3)+" THz";
-  if(n>=1e6) return (n/1e6).toFixed(3)+" MHz";
-  if(n>=1000) return n.toFixed(1)+" Hz";
-  return n.toFixed(3)+" Hz";
+  if(n>=1e12) return (n/1e12).toFixed(2)+" THz";
+  if(n>=1e6) return (n/1e6).toFixed(2)+" MHz";
+  if(n>=1000) return n.toFixed(0)+" Hz";
+  if(n>=1) return n.toFixed(2)+" Hz";
+  return n.toFixed(4)+" Hz";
 }
 function metres(m){
   if(m<1e-6) return (m*1e9).toFixed(1)+" nm";
+  if(m<0.01) return (m*1e3).toFixed(2)+" mm";
   if(m<1) return (m*100).toFixed(1)+" cm";
   return m.toFixed(3)+" m";
+}
+function svg(w,h,body){
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" font-family="system-ui,sans-serif">${body}</svg>`;
+}
+function triangle(){
+  const u=52, ax=46, ay=292;
+  const bx=ax+3*u, by=ay, cx=bx, cy=ay-4*u;
+  const r=58, cos=3/5, sin=4/5;
+  const x1=ax+r, y1=ay, x2=ax+r*cos, y2=ay-r*sin;
+  const mx=(ax+cx)/2, my=(ay+cy)/2;
+  const label=`<text x="${(ax+bx)/2}" y="${ay+26}" text-anchor="middle" fill="#eef2f5" font-size="16">3</text>
+    <text x="${bx+16}" y="${(by+cy)/2}" fill="#eef2f5" font-size="16">4</text>
+    <text x="${mx-18}" y="${my-8}" text-anchor="end" fill="#e8c87e" font-size="16">5</text>
+    <text x="${x2+8}" y="${y2-8}" fill="#e8c87e" font-size="13">arctan(4/3)</text>
+    <text x="${ax}" y="28" fill="#c9a45c" font-size="13">sin = 4/5</text>
+    <text x="${ax}" y="46" fill="#c9a45c" font-size="13">cos = 3/5</text>`;
+  const body=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#eef2f5" stroke-width="1.5"/>
+    <line x1="${bx}" y1="${by}" x2="${cx}" y2="${cy}" stroke="#eef2f5" stroke-width="1.5"/>
+    <line x1="${ax}" y1="${ay}" x2="${cx}" y2="${cy}" stroke="#e8c87e" stroke-width="1.5"/>
+    <path d="M ${bx-14} ${by} L ${bx-14} ${by-14} L ${bx} ${by-14}" fill="none" stroke="#eef2f5" stroke-width="1.25"/>
+    <path d="M ${x1} ${y1} A ${r} ${r} 0 0 0 ${x2} ${y2}" fill="none" stroke="#e8c87e" stroke-width="1.25"/>
+    ${label}`;
+  return svg(340, 340, body);
+}
+function curve(inv, greys){
+  const a=inv.a,b=inv.b,c=inv.c,d=inv.d,e=inv.e;
+  const fit=x=>Math.min(1,Math.max(0,(x*(x+a)-b)/(x*(c*x+d)+e)));
+  const nark=x=>{const A=2.51,B=0.03,C=2.43,D=0.59,E=0.14;return Math.min(1,Math.max(0,(x*(A*x+B))/(x*(C*x+D)+E)));};
+  const x0=48,x1=332,y0=40,y1=188,W=360,H=230;
+  const log0=Math.log10(0.02), log1=Math.log10(80);
+  const X=v=>x0+(Math.log10(v)-log0)/(log1-log0)*(x1-x0);
+  const Y=v=>y1-v*(y1-y0);
+  let hill="", other="";
+  const n=120;
+  for(let i=0;i<n;i++){
+    const t=Math.pow(10, log0+(log1-log0)*i/(n-1));
+    hill+=(i?"L":"M")+X(t).toFixed(2)+" "+Y(fit(t)).toFixed(2)+" ";
+    other+=(i?"L":"M")+X(t).toFixed(2)+" "+Y(nark(t)).toFixed(2)+" ";
+  }
+  let grid="";
+  for(const v of [0.1,1,10]){
+    const x=X(v);
+    grid+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="rgba(238,242,245,.12)"/>`;
+    grid+=`<text x="${x}" y="${y1+16}" text-anchor="middle" fill="#c9a45c" font-size="11">${v}</text>`;
+  }
+  for(const v of [0,0.5,1]){
+    const y=Y(v);
+    grid+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="rgba(238,242,245,.12)"/>`;
+    grid+=`<text x="${x0-8}" y="${y+4}" text-anchor="end" fill="#c9a45c" font-size="11">${v}</text>`;
+  }
+  let dots="";
+  (greys||[]).forEach(g=>{
+    if(g.scene<0.02||g.scene>80) return;
+    dots+=`<circle cx="${X(g.scene)}" cy="${Y(g.hill)}" r="3.5" fill="#e8c87e"/>`;
+    dots+=`<circle cx="${X(g.scene)}" cy="${Y(g.narkowiczNotApplied)}" r="3.5" fill="none" stroke="#8a93a6" stroke-width="1.25"/>`;
+  });
+  const key=`<line x1="48" y1="18" x2="68" y2="18" stroke="#e8c87e" stroke-width="1.5"/>
+    <text x="72" y="22" fill="#e8c87e" font-size="11">Hill, applied</text>
+    <line x1="168" y1="18" x2="188" y2="18" stroke="#8a93a6" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <text x="192" y="22" fill="#8a93a6" font-size="11">Narkowicz, not applied</text>`;
+  return svg(W,H, grid+`<path d="${other}" fill="none" stroke="#8a93a6" stroke-width="1.25" stroke-dasharray="4 3"/>`+`<path d="${hill}" fill="none" stroke="#e8c87e" stroke-width="1.75"/>`+dots+key);
+}
+function spine(items, value, label, colorOf){
+  const vals=items.map(value);
+  const lo=Math.min(...vals), hi=Math.max(...vals);
+  const top=12, gap=18, rail=22, W=360;
+  const span=Math.max(items.length*gap+top*2, 280);
+  const yTrue=v=>top+(hi-v)/(hi-lo||1)*(span-top*2);
+  const rows=items.map(it=>({it, y:yTrue(value(it))})).sort((a,b)=>a.y-b.y);
+  let last=top;
+  rows.forEach(r=>{r.ly=Math.max(r.y, last); last=r.ly+gap;});
+  const H=last+8;
+  let body=`<line x1="${rail}" y1="${top}" x2="${rail}" y2="${H-10}" stroke="rgba(232,200,126,.45)"/>`;
+  rows.forEach(r=>{
+    const col=colorOf(r.it);
+    body+=`<line x1="${rail-5}" y1="${r.y}" x2="${rail+5}" y2="${r.y}" stroke="${col}"/>`;
+    if(Math.abs(r.ly-r.y)>0.5) body+=`<line x1="${rail+5}" y1="${r.y}" x2="${rail+14}" y2="${r.ly}" stroke="${col}" stroke-opacity=".45"/>`;
+    body+=`<text x="${rail+18}" y="${r.ly+4}" fill="${col}" font-size="12">${esc(label(r.it))}</text>`;
+  });
+  return svg(W, H, body);
 }
 fetch("../cycles.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   const s=d.measuredSpace;
   if(!s){$("#law").textContent="The register has no measured space yet.";return}
   $("#law").textContent=s.law;
+  $("#tri").innerHTML=triangle();
+  $("#tri-note").textContent="The right angle is exact. The gold side is the hypotenuse. 4/3 is this tangent, the vesica ratio, and the cloud's spiral coefficient. Same number, three uses, not one object.";
+  $("#curve").innerHTML=curve(s.solution.displayInverse, s.display.grey);
+  $("#curve-note").textContent=s.solution.displayInverse.notInvertible+". Scene light is on a log scale. The dots are the greys in the register.";
+  const tone=p=>p.tier==="REPORTED"?"#8a93a6":p.tier==="LOCKED"||p.tier==="SOURCE"?"#eef2f5":"#e8c87e";
+  $("#fline").innerHTML=spine(s.frequency, p=>p.octavesAboveA4, p=>nice(p.name)+"  "+sci(p.Hz), tone);
+  $("#lline").innerHTML=spine(s.length, p=>Math.log10(p.m), p=>nice(p.name)+"  "+metres(p.m), tone);
   const fb=$("#freq tbody"), lb=$("#len tbody"), ab=$("#ang tbody"), db=$("#disp tbody");
   s.frequency.forEach(p=>row(fb,[p.name+" · "+sci(p.Hz), (p.octavesAboveA4>0?"+":"")+p.octavesAboveA4, p.tier]));
   s.length.forEach(p=>row(lb,[p.name, metres(p.m), p.tier]));
-  (s.angle||[]).forEach(p=>row(ab,[p.name, String(Math.round(p.degrees*1e4)/1e4), p.tier]));
-  (s.display&&s.display.grey||[]).forEach(p=>row(db,[String(p.scene), String(p.hill), String(p.narkowiczNotApplied)]));
-  const b=s.bragg;
-  const sb=$("#sol tbody");
-  (s.solution.identities||[]).forEach(p=>row(sb,[p.name, p.closed, String(p.value)]));
+  (s.angle||[]).forEach(p=>row(ab,[p.name, String(Math.round(p.degrees*1e5)/1e5), p.tier]));
+  (s.display.grey||[]).forEach(p=>row(db,[String(p.scene), String(p.hill), String(p.narkowiczNotApplied)]));
+  (s.solution.identities||[]).forEach(p=>row($("#sol tbody"),[p.name, p.closed, String(p.value)]));
   const bm=s.solution.beam;
-  $("#beam").textContent="Beam equation "+bm.equation+". Roots "+bm.roots.map(x=>x.toFixed(12)).join(", ")+". The five numbers printed on the plate are the rounded ones, and they are not these roots.";
-  $("#held").textContent="Rank 1 stops at "+b.stackLambda80Nm+" nm for an 80 nm plate and "+b.stackLambda120Nm+" nm for a 120 nm plate. Rank 3, cell 331 nm, reflects near "+b.gyroidLambdaNm+" nm. "+s.joined.length+" plates are joined. "+s.notMapped.length+" of them are counts only, so they are not on these lines.";
+  $("#beam").textContent="Beam "+bm.equation+". Roots "+bm.roots.map(x=>x.toFixed(12)).join(", ")+". The printed plate roots are the rounded ones.";
+  const b=s.bragg;
+  $("#held").textContent="Rank 1 reflects near "+b.stackLambda80Nm+" nm and "+b.stackLambda120Nm+" nm. Rank 3 reflects near "+b.gyroidLambdaNm+" nm. Reported marks are grey. Derived marks are gold. "+s.notMapped.length+" plates are counts, so they are not on the lines.";
 }).catch(()=>{$("#law").textContent="The register could not be read."});
 </script>
 </body></html>
