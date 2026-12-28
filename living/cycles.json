@@ -904,7 +904,8 @@
    "610 nm is not 612 nm, and 466 nm is not 465 nm",
    "the spiral angle and the prior-art angle are the same number and not the same object",
    "the display curve is not a wavelength",
-   "a count of bones, voxels, scripts, or pixels is not a length"
+   "a count of bones, voxels, scripts, or pixels is not a length",
+   "the five printed beam roots are rounded and are not the roots of the beam equation"
   ],
   "joined": [
    "ecosystem",
@@ -1035,6 +1036,94 @@
    "snowVolumeMovements",
    "snowSingularCoreCube",
    "deadCodeRemoved"
-  ]
+  ],
+  "solution": {
+   "tier": "DERIVED",
+   "triangle": "3-4-5. tan is 4/3, sin is 4/5, cos is 3/5. That tangent is the vesica ratio and the cloud spiral coefficient. Same number, three uses.",
+   "identities": [
+    {
+     "name": "etaMax",
+     "closed": "pi/sqrt(18)",
+     "value": 0.7404804896930611
+    },
+    {
+     "name": "residual",
+     "closed": "1-pi/sqrt(18)",
+     "value": 0.25951951030693887
+    },
+    {
+     "name": "howardAtDEqualsRCoeff",
+     "closed": "5*pi/12",
+     "value": 1.3089969389957472
+    },
+    {
+     "name": "howardRatioToSphere",
+     "closed": "5/16",
+     "value": 0.3125
+    },
+    {
+     "name": "vesicaAndSpiral",
+     "closed": "4/3",
+     "value": 1.3333333333333333
+    },
+    {
+     "name": "thetaDegrees",
+     "closed": "arctan(4/3)*180/pi",
+     "value": 53.13010235415598
+    },
+    {
+     "name": "sinTheta",
+     "closed": "4/5",
+     "value": 0.8
+    },
+    {
+     "name": "cosTheta",
+     "closed": "3/5",
+     "value": 0.6
+    }
+   ],
+   "beam": {
+    "equation": "cos(betaL)*cosh(betaL)=1",
+    "roots": [
+     4.730040744862704,
+     7.853204624095838,
+     10.995607838001671,
+     14.137165491257464,
+     17.27875965739948
+    ],
+    "residual": [
+     -1.532107773982716e-14,
+     -5.333511410299252e-13,
+     1.1634027075047015e-11,
+     -1.998803345060196e-10,
+     -2.7403513014334635e-08
+    ],
+    "platePrinted": [
+     4.73004,
+     7.8532,
+     10.99561,
+     14.13717,
+     17.27876
+    ],
+    "note": "The plate prints those five roots rounded. The rounded numbers do not satisfy the equation. These roots do, to the residual on each one."
+   },
+   "displayInverse": {
+    "equation": "(c*y-1)*x*x+(d*y-a)*x+(e*y+b)=0",
+    "a": 0.0245786,
+    "b": 9.0537e-05,
+    "c": 0.983729,
+    "d": 0.432951,
+    "e": 0.238081,
+    "root": "the non-negative root",
+    "checkedScene": [
+     0.18,
+     1,
+     4,
+     8,
+     60
+    ],
+    "notInvertible": "a channel the finish shader has clamped to 0 or 1 has no unique scene value"
+   }
+  }
  }
 }
