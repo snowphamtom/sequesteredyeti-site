@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Generators">
+<meta name="theme-color" content="#07080d">
+<title>Generators</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+html,body{margin:0;height:100%;background:#07080d;color:#c9a45c}
+body{display:flex;flex-direction:column;height:100dvh;font:15px/1.4 system-ui,sans-serif}
+nav{display:flex;gap:8px;padding:14px 12px 8px}
+button{flex:1;background:transparent;color:#e8c87e;border:1px solid rgba(232,200,126,.45);border-radius:999px;padding:10px 0;font:inherit}
+button.on{background:#e8c87e;color:#07080d;border-color:#e8c87e}
+canvas{flex:1;width:100%;min-height:0;touch-action:none;display:block}
+footer{padding:8px 14px calc(12px + env(safe-area-inset-bottom));font-size:13px}
+a,button.link{color:#e8c87e;background:none;border:0;padding:0;font:inherit;text-decoration:underline}
+</style>
+</head>
+<body>
+<nav>
+  <button id="b-surface" class="on" type="button">Surface</button>
+  <button id="b-spiral" type="button">Spiral</button>
+  <button id="b-modes" type="button">Modes</button>
+</nav>
+<canvas id="c"></canvas>
+<footer>
+  <p id="law">The surface is the level set at 0.650.</p>
+  <p>Share, then Add to Home Screen. Or <button class="link" id="save" type="button">save the file</button>. <a href="../space/">the figures</a></p>
+</footer>
+<script>
+const ROOTS=[4.730040744862704,7.853204624095838,10.995607838001671,14.137165491257464,17.27875965739948];
+const GOLD="#e8c87e", PAPER="#eef2f5", GREEN="#75ff00";
+const cv=document.getElementById("c");
+const law=document.getElementById("law");
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let mode="surface", hold=null, drag=0.35;
+const laws={
+  surface:"sin x cos y + sin y cos z + sin z cos x = 0.650. Drag to turn the slice.",
+  spiral:"θ = (4/3) ln r. Two arms, and a third at lower weight. Drag to turn it.",
+  modes:"Five roots of cos β cosh β = 1. Drag to bring one mode forward."
+};
+function select(name){
+  mode=name; drag=0.35;
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.id==="b-"+name));
+  law.textContent=laws[name];
+}
+document.getElementById("b-surface").onclick=()=>select("surface");
+document.getElementById("b-spiral").onclick=()=>select("spiral");
+document.getElementById("b-modes").onclick=()=>select("modes");
+cv.addEventListener("pointerdown", e=>{hold=e.pointerId; drag=Math.min(1,Math.max(0,e.offsetX/cv.clientWidth)); cv.setPointerCapture(e.pointerId);});
+cv.addEventListener("pointermove", e=>{if(hold===e.pointerId) drag=Math.min(1,Math.max(0,e.offsetX/cv.clientWidth));});
+cv.addEventListener("pointerup", ()=>{hold=null;});
+cv.addEventListener("pointercancel", ()=>{hold=null;});
+document.getElementById("save").onclick=async()=>{
+  const text=await fetch("index.html").then(r=>r.text());
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:"text/html"}));
+  a.download="generators.html";
+  a.click();
+};
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+const off=document.createElement("canvas");
+off.width=180; off.height=320;
+const ox=off.getContext("2d",{willReadFrequently:true});
+let painted=-99;
+function paintSurface(z){
+  if(Math.abs(z-painted)<0.03) return;
+  painted=z;
+  const img=ox.createImageData(off.width, off.height), d=img.data, t=0.650;
+  for(let y=0;y<off.height;y++){
+    const Y=y/off.height*Math.PI*4;
+    for(let x=0;x<off.width;x++){
+      const X=x/off.width*Math.PI*4;
+      const f=Math.sin(X)*Math.cos(Y)+Math.sin(Y)*Math.cos(z)+Math.sin(z)*Math.cos(X);
+      const e=Math.abs(f-t);
+      if(e>0.1) continue;
+      const dx=Math.cos(X)*Math.cos(Y)-Math.sin(z)*Math.sin(X);
+      const dy=-Math.sin(X)*Math.sin(Y)+Math.cos(Y)*Math.cos(z);
+      const dz=-Math.sin(Y)*Math.sin(z)+Math.cos(z)*Math.cos(X);
+      const a110=Math.abs(dx+dy)/Math.SQRT2;
+      const a111=Math.abs(dx+dy+dz)/Math.sqrt(3);
+      const a100=Math.max(Math.abs(dx),Math.abs(dy),Math.abs(dz));
+      const near=a110>=a111 && a110>=a100;
+      const col=near?[117,255,0]:[232,200,126];
+      const a=Math.round(230*(1-e/0.1));
+      const i=(y*off.width+x)*4;
+      d[i]=col[0]; d[i+1]=col[1]; d[i+2]=col[2]; d[i+3]=a;
+    }
+  }
+  ox.putImageData(img,0,0);
+}
+function modeY(n,x){
+  const b=ROOTS[n], z=b*x;
+  const sig=(Math.cosh(b)-Math.cos(b))/(Math.sinh(b)-Math.sin(b));
+  return Math.cosh(z)+Math.cos(z)-sig*(Math.sinh(z)+Math.sin(z));
+}
+const dpr=Math.min(devicePixelRatio||1, 2);
+let W=0,H=0,ctx;
+function size(){
+  const w=cv.clientWidth||360, h=cv.clientHeight||480;
+  if(w===W&&h===H) return;
+  W=w; H=h;
+  cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  ctx=cv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function frame(now){
+  size();
+  ctx.fillStyle="#07080d"; ctx.fillRect(0,0,W,H);
+  const slide=hold===null && !calm ? (0.5+0.5*Math.sin(now*0.00025)) : drag;
+  if(mode==="surface"){
+    paintSurface(slide*Math.PI*2);
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(off,0,0,W,H);
+    ctx.imageSmoothingEnabled=true;
+  }else if(mode==="spiral"){
+    const u=Math.min(W,H)*0.09;
+    const ax=W*0.28, ay=H*0.72, bx=ax+3*u, by=ay, cx=bx, cy=ay-4*u;
+    ctx.lineWidth=1.4; ctx.strokeStyle=PAPER;
+    ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(bx,by); ctx.lineTo(cx,cy); ctx.stroke();
+    ctx.strokeStyle=GOLD;
+    ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(cx,cy); ctx.stroke();
+    ctx.beginPath(); ctx.arc(ax,ay,u*0.55,0,-Math.atan(4/3),true); ctx.stroke();
+    const phase=slide*Math.PI*2;
+    const k=4/3;
+    for(let arm=0; arm<3; arm++){
+      ctx.globalAlpha=arm===2?0.4:0.95;
+      ctx.fillStyle=GOLD;
+      const ph=arm*Math.PI+(arm===2?0.9:0)+phase;
+      for(let i=0;i<420;i++){
+        const s=0.05+i*0.006;
+        const r=Math.exp(s)*Math.min(W,H)*0.012;
+        const th=k*s+ph;
+        ctx.fillRect(ax+Math.cos(th)*r, ay-Math.sin(th)*r*0.72, arm===2?1.2:1.8, arm===2?1.2:1.8);
+      }
+    }
+    ctx.globalAlpha=1;
+    ctx.fillStyle=GOLD; ctx.font="14px system-ui,sans-serif";
+    ctx.fillText("3",(ax+bx)/2-4,ay+18);
+    ctx.fillText("4",bx+8,(by+cy)/2);
+    ctx.fillText("5",(ax+cx)/2-18,(ay+cy)/2);
+  }else{
+    const pick=Math.min(4, Math.floor(slide*5));
+    for(let n=0;n<5;n++){
+      const samples=[];
+      let peak=1e-6;
+      for(let i=0;i<=200;i++){const v=modeY(n,i/200); samples.push(v); peak=Math.max(peak,Math.abs(v));}
+      const base=H*(0.12+n*0.16);
+      const tall=n===pick? H*0.07 : H*0.035;
+      ctx.beginPath();
+      samples.forEach((v,i)=>{
+        const x=16+i*(W-32)/200, y=base-v/peak*tall;
+        if(i) ctx.lineTo(x,y); else ctx.moveTo(x,y);
+      });
+      ctx.strokeStyle=n===pick?GREEN:GOLD;
+      ctx.lineWidth=n===pick?2:1.2;
+      ctx.stroke();
+    }
+    ctx.fillStyle=PAPER; ctx.font="13px system-ui,sans-serif";
+    ctx.fillText("mode "+(Math.min(4,Math.floor(slide*5))+1), 16, 22);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
