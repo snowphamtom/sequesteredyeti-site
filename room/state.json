@@ -1,12 +1,10 @@
 {
- "at": "2026-12-28T12:15Z",
+ "at": "2026-12-28T21:27Z",
  "opened": 156,
  "heavy": [
   "/altyerr/",
-  "/altyerr/chioni/",
-  "/forge-studio/",
-  "/horizon/",
-  "/horizon/chioni/"
+  "/everything/hold-the-angle/",
+  "/horizon/"
  ],
  "mend": [
   {
@@ -394,8 +392,8 @@
   },
   {
    "at": "/horizon/sort/",
-   "title": "Event horizon line",
-   "about": "The event horizon is the circle at 2M inside the shadow. Every pixel on that line carries eight coordinates."
+   "title": "Past the critical curve",
+   "about": "The shadow edge is unstable. Twelve arms cross it and fall from 3M to the horizon at 2M. Redshift kills them on that line."
   },
   {
    "at": "/index/",
