@@ -1,9 +1,8 @@
 {
- "at": "2026-12-28T02:04Z",
- "opened": 153,
+ "at": "2026-12-28T02:11Z",
+ "opened": 154,
  "heavy": [
   "/altyerr/",
-  "/everything/hold-the-angle/",
   "/horizon/"
  ],
  "mend": [
@@ -424,6 +423,11 @@
    "at": "/living/",
    "title": "Snow",
    "about": "Hello, I'll be your personal Snow and escort. How can I help you?"
+  },
+  {
+   "at": "/living/art/",
+   "title": "The numbers, overlapped",
+   "about": ""
   },
   {
    "at": "/living/fold/",
