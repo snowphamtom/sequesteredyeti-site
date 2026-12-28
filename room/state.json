@@ -1,22 +1,22 @@
 {
- "at": "2026-12-28T08:52Z",
+ "at": "2026-12-28T09:04Z",
  "opened": 155,
  "heavy": [
   "/altyerr/",
-  "/horizon/"
+  "/altyerr/chioni/",
+  "/everything/from-the-centre/",
+  "/everything/underplaster/",
+  "/games/cube48/",
+  "/games/pool/",
+  "/horizon/",
+  "/horizon/chioni/",
+  "/work/glass/"
  ],
  "mend": [
   {
    "at": "/chioni-live/",
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
-   ]
-  },
-  {
-   "at": "/cube48/measured-forms/teardrop/",
-   "down": true,
-   "wrong": [
-    "answers 503"
    ]
   }
  ],
@@ -140,6 +140,11 @@
    "at": "/crimson-dragon/",
    "title": "Crimson Dragon",
    "about": ""
+  },
+  {
+   "at": "/cube48/measured-forms/teardrop/",
+   "title": "Cube 48 · Measured Forms — Form 6 · Teardrop",
+   "about": "Teardrop, Form 6 of 8: r = 0.55·sin(πv)·(1 − 0.35h), exact volume 0.9655462505, measured in the 110,592-cell Cube 48."
   },
   {
    "at": "/data/",
