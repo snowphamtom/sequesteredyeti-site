@@ -127,21 +127,147 @@ const embers = [];
 let bolt = null;
 let boltAt = 0;
 
-function jag(x0, y0, x1, y1, sway) {
+function blackbody(T) {
+  const band = (nm) => {
+    const l = nm * 1e-9;
+    const x = 0.014388 / (l * T);
+    return 1 / (l ** 5 * (Math.exp(Math.min(x, 80)) - 1));
+  };
+  const r = band(610);
+  const g = band(550);
+  const b = band(450);
+  const m = Math.max(r, g, b);
+  return [r / m, g / m, b / m];
+}
+
+function softSprite(stops) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 48;
+  const g = c.getContext("2d");
+  const rg = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+  for (const [t, color] of stops) rg.addColorStop(t, color);
+  g.fillStyle = rg;
+  g.fillRect(0, 0, 48, 48);
+  return c;
+}
+
+const FLAME = [1400, 1700, 2000, 2400, 2900].map((T) => {
+  const [r, g, b] = blackbody(T).map((v) => Math.round(v * 255));
+  return {
+    T,
+    img: softSprite([
+      [0, "rgba(255,255,255,1)"],
+      [0.16, `rgba(${r},${g},${b},0.9)`],
+      [0.42, `rgba(${r},${g},${b},0.22)`],
+      [1, `rgba(${r},${g},${b},0)`],
+    ]),
+  };
+});
+const SMOKE = softSprite([
+  [0, "rgba(28,28,30,0.45)"],
+  [0.45, "rgba(18,18,20,0.16)"],
+  [1, "rgba(10,10,12,0)"],
+]);
+
+function flameSprite(T) {
+  let best = FLAME[0];
+  for (const s of FLAME) if (Math.abs(s.T - T) < Math.abs(best.T - T)) best = s;
+  return best.img;
+}
+
+function channel(x0, y0, x1, y1, sway) {
   const out = [[x0, y0]];
-  const n = 7;
+  const n = 16;
+  const dx = (x1 - x0) / n;
+  const dy = (y1 - y0) / n;
+  let px = x0;
+  let py = y0;
   for (let i = 1; i < n; i++) {
-    const t = i / n;
-    const x = x0 + (x1 - x0) * t;
-    const y = y0 + (y1 - y0) * t;
-    const nx = -(y1 - y0);
-    const ny = x1 - x0;
+    const nx = -dy;
+    const ny = dx;
     const L = Math.hypot(nx, ny) || 1;
-    const j = (Math.random() - 0.5) * sway * Math.sin(Math.PI * t);
-    out.push([x + (nx / L) * j, y + (ny / L) * j]);
+    px += dx + (nx / L) * (Math.random() - 0.5) * sway;
+    py += dy + (ny / L) * (Math.random() - 0.5) * sway;
+    out.push([px, py]);
   }
   out.push([x1, y1]);
   return out;
+}
+
+function feedFire(pts, open) {
+  const ids = [0, 5, 9, 13, 17];
+  let px = 0;
+  let py = 0;
+  for (const i of ids) {
+    px += pts[i][0];
+    py += pts[i][1];
+  }
+  px /= ids.length;
+  py /= ids.length;
+  const n = 4 + Math.floor(open * 5);
+  for (let k = 0; k < n; k++) {
+    if (embers.length > 160) embers.shift();
+    embers.push({
+      x: px + (Math.random() - 0.5) * 14,
+      y: py + (Math.random() - 0.5) * 8,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: -1.35 - Math.random() * 0.7,
+      T: 2600 + Math.random() * 500,
+      r: 7 + Math.random() * 6 * open,
+    });
+  }
+}
+
+function drawFire() {
+  ctx.save();
+  for (let i = embers.length - 1; i >= 0; i--) {
+    const e = embers[i];
+    e.x += e.vx;
+    e.y += e.vy;
+    e.vy -= 0.02;
+    e.vx += (Math.random() - 0.5) * 0.12;
+    e.vx *= 0.98;
+    e.T -= 28;
+    e.r += 0.12;
+    if (e.T < 700) {
+      embers.splice(i, 1);
+      continue;
+    }
+    const rad = e.r * (e.T > 1200 ? 1 : 1.6);
+    if (e.T < 1100) {
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = Math.min(0.35, (1100 - e.T) / 900);
+      ctx.drawImage(SMOKE, e.x - rad, e.y - rad, rad * 2, rad * 2);
+    } else {
+      const hot = Math.min(1, (e.T - 1100) / 1600);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = 0.25 + hot * 0.75;
+      const img = flameSprite(e.T);
+      ctx.drawImage(img, e.x - rad, e.y - rad, rad * 2, rad * 2);
+    }
+  }
+  ctx.restore();
+}
+
+function castBolt(pts) {
+  const [wx, wy] = pts[0];
+  const [mx, my] = pts[9];
+  const dx = mx - wx;
+  const dy = my - wy;
+  const L = Math.hypot(dx, dy) || 1;
+  const reach = Math.min(260, Math.max(110, L * 2.4));
+  const x1 = mx + (dx / L) * reach;
+  const y1 = my + (dy / L) * reach;
+  const main = channel(mx, my, x1, y1, 11);
+  const forks = [];
+  for (let f = 0; f < 3; f++) {
+    const i = 3 + ((Math.random() * (main.length - 6)) | 0);
+    const [x, y] = main[i];
+    const ang = Math.atan2(y1 - my, x1 - mx) + (Math.random() - 0.5) * 1.4;
+    const len = reach * (0.18 + Math.random() * 0.28);
+    forks.push(channel(x, y, x + Math.cos(ang) * len, y + Math.sin(ang) * len, 8));
+  }
+  bolt = { main, forks, born: performance.now() };
 }
 
 function strokeBolt(points, width, color) {
@@ -155,88 +281,51 @@ function strokeBolt(points, width, color) {
   ctx.stroke();
 }
 
-function feedFire(pts, open) {
-  const sources = [0, 5, 9, 13, 17, 4, 8, 12];
-  const n = 3 + Math.floor(open * 4);
-  for (let k = 0; k < n; k++) {
-    if (embers.length > 240) embers.shift();
-    const [x, y] = pts[sources[(Math.random() * sources.length) | 0]];
-    embers.push({
-      x: x + (Math.random() - 0.5) * 12,
-      y: y + (Math.random() - 0.5) * 8,
-      vx: (Math.random() - 0.5) * 0.7,
-      vy: -1.1 - Math.random() * 2.1,
-      life: 1,
-      decay: 0.016 + Math.random() * 0.02,
-      r: 2.2 + Math.random() * 5 * open,
-      hot: Math.random(),
-    });
-  }
-}
-
-function drawFire() {
-  ctx.save();
-  for (let i = embers.length - 1; i >= 0; i--) {
-    const e = embers[i];
-    e.x += e.vx;
-    e.y += e.vy;
-    e.vy -= 0.03;
-    e.life -= e.decay;
-    if (e.life <= 0) {
-      embers.splice(i, 1);
-      continue;
-    }
-    const a = e.life * e.life;
-    const r = e.r * (0.55 + e.life);
-    const g = ctx.createRadialGradient(e.x, e.y - r * 0.2, r * 0.05, e.x, e.y, r * 2.4);
-    g.addColorStop(0, `rgba(255,244,220,${a})`);
-    g.addColorStop(0.28, `rgba(255,132,32,${a * 0.72})`);
-    g.addColorStop(0.62, `rgba(160,28,4,${a * 0.28})`);
-    g.addColorStop(1, "rgba(40,4,0,0)");
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(e.x, e.y, r * 2.4, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.restore();
-}
-
-function castBolt(pts) {
-  const [wx, wy] = pts[0];
-  const [mx, my] = pts[9];
-  const dx = mx - wx;
-  const dy = my - wy;
-  const L = Math.hypot(dx, dy) || 1;
-  const reach = Math.min(220, Math.max(90, L * 2.2));
-  const main = jag(mx, my, mx + (dx / L) * reach, my + (dy / L) * reach, 28);
-  const arcs = [[4, 8], [8, 12], [12, 16], [16, 20], [5, 17]].map(([a, b]) => jag(pts[a][0], pts[a][1], pts[b][0], pts[b][1], 16));
-  bolt = { main, arcs };
+function boltLevel() {
+  if (!bolt) return 0;
+  const age = performance.now() - bolt.born;
+  if (age < 18) return 1;
+  if (age < 140) return Math.exp(-(age - 18) / 42);
+  return 0;
 }
 
 function drawBolt() {
-  if (!bolt) return;
+  const a = boltLevel();
+  if (!bolt || a <= 0.01) return;
   ctx.save();
   ctx.globalCompositeOperation = "lighter";
-  strokeBolt(bolt.main, 6, "rgba(186,206,230,0.16)");
-  strokeBolt(bolt.main, 1.15, "rgba(255,255,255,0.92)");
-  for (const arc of bolt.arcs) {
-    strokeBolt(arc, 2.4, "rgba(170,190,220,0.14)");
-    strokeBolt(arc, 0.7, "rgba(255,255,255,0.7)");
+  ctx.globalAlpha = a * 0.45;
+  strokeBolt(bolt.main, 7, "rgba(186,208,255,0.55)");
+  ctx.globalAlpha = a;
+  strokeBolt(bolt.main, 1.15, "rgba(255,255,255,1)");
+  for (const fork of bolt.forks) {
+    ctx.globalAlpha = a * 0.28;
+    strokeBolt(fork, 3.2, "rgba(186,208,255,0.4)");
+    ctx.globalAlpha = a * 0.7;
+    strokeBolt(fork, 0.6, "rgba(255,255,255,0.9)");
   }
   ctx.restore();
+}
+
+function fireLevel() {
+  const t = performance.now() / 1000;
+  return 0.78 + 0.14 * Math.sin(t * 7.6) + 0.08 * Math.sin(t * 18.4);
 }
 
 function magic(pts, open) {
   const now = performance.now();
   if (open > 0.42) feedFire(pts, open);
-  else if (now - boltAt > 64) {
-    boltAt = now;
-    castBolt(pts);
+  else if (!bolt || now - bolt.born > 420) {
+    if (now - boltAt > 80) {
+      boltAt = now;
+      castBolt(pts);
+    }
   }
   if (open > 0.42) bolt = null;
-  else if (embers.length) embers.splice(0, Math.ceil(embers.length * 0.25));
+  else if (embers.length) embers.splice(0, Math.ceil(embers.length * 0.3));
   drawFire();
   if (open <= 0.42) drawBolt();
+  return open > 0.42 ? fireLevel() : boltLevel();
 }
 
 function drawHand(lm) {
@@ -261,8 +350,7 @@ function drawHand(lm) {
   }
   const spanN = Math.hypot(lm[9].x - lm[0].x, lm[9].y - lm[0].y);
   const open = openness(lm);
-  window.__handShadow = { x: pts[9][0], y: pts[9][1], span: Math.hypot(pts[9][0] - pts[0][0], pts[9][1] - pts[0][1]), near: Math.max(0, Math.min(1, (spanN - 0.12) / 0.22)), on: true, kind: open > 0.42 ? "fire" : "bolt" };
-  magic(pts, open);
+  window.__handShadow = { x: pts[9][0], y: pts[9][1], span: Math.hypot(pts[9][0] - pts[0][0], pts[9][1] - pts[0][1]), near: Math.max(0, Math.min(1, (spanN - 0.12) / 0.22)), on: true, kind: open > 0.42 ? "fire" : "bolt", flash: magic(pts, open) };
 }
 
 function drive(lm) {
