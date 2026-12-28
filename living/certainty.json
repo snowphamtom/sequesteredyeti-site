@@ -3691,7 +3691,28 @@
     "viewersObserved": 0,
     "trafficReports": 0
    }
-  ]
+  ],
+  "unsignedFetch": {
+   "when": "2026-12-28T08:54:00Z",
+   "analysisFile": "NOTEBOOKLM_ANALYSIS_2026-10-23.md ABSENT from Drive",
+   "linksFound": 6,
+   "fetches": 8,
+   "contentsHeld": 0,
+   "result": "SIGN-IN WALL",
+   "notebooks": [
+    {"id": "eeba5760-bbe9-4598-b64e-0a8fe8c09dd0", "via": "notebooklm.link.google/xxyJQbtBX0Qt", "mail": "2026-12-20", "contents": 0},
+    {"id": "ffdac980-8f02-4e74-aba9-10b455286f18", "mail": "2026-06-24", "contents": 0},
+    {"id": "b38970d6-378d-42a1-bd5a-b86a055f63bc", "mail": "2026-06-21", "contents": 0},
+    {"id": "b0bef564-ef31-431a-aab0-b507ba24c767", "mail": "2026-06-20", "contents": 0},
+    {"id": "1ca4fd11-519b-4555-8970-62840228e1fa", "mail": "2026-06-20", "contents": 0},
+    {"id": "f55bd280-318b-4670-86ca-b205ef2db8d7", "mail": "2026-06-20", "contents": 0},
+    {"id": "5bf5dc1e-7bfc-4961-90c6-80fa967585f6", "priorRead": "2026-11-04 counts only", "contentsThisFetch": 0},
+    {"id": "815f38f9-e194-4f48-87de-3ce4121ab5da", "priorRead": "2026-11-04 counts only", "contentsThisFetch": 0}
+   ],
+   "idsHeld": 8,
+   "remainder": "UNLISTED — analysis file absent, 154 minus 8 not computed",
+   "bodies": "REFUSED-UNHELD"
+  }
  },
  "siteConductor": {
   "canvases": 19,
