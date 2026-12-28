@@ -1,11 +1,11 @@
 {
- "at": "2026-12-28T08:57Z",
+ "at": "2026-12-28T21:20Z",
  "pages_looked_at": 144,
  "pages_each_judge_would_change": {
-  "Hand": 9,
-  "Door": 27,
+  "Hand": 8,
+  "Door": 26,
   "Frame": 1,
-  "Ink": 8
+  "Ink": 7
  },
  "pages": {
   "/": {
@@ -62,7 +62,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/app/": {
-   "looked": "2026-12-27T23:27Z"
+   "looked": "2026-12-28T21:20Z"
   },
   "/beyblade-tops/": {
    "looked": "2026-12-27T02:06Z"
@@ -90,7 +90,7 @@
    "looked": "2026-12-26T16:50Z"
   },
   "/boards/monetization-odds/": {
-   "looked": "2026-12-27T23:27Z"
+   "looked": "2026-12-28T21:20Z"
   },
   "/boards/position-examination/": {
    "looked": "2026-12-25T23:38Z"
@@ -127,7 +127,7 @@
    }
   },
   "/chioni/": {
-   "looked": "2026-12-27T23:27Z"
+   "looked": "2026-12-28T21:20Z"
   },
   "/christmas/": {
    "looked": "2026-12-27T18:41Z"
@@ -151,7 +151,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/data/anchor/": {
-   "looked": "2026-12-27T23:27Z"
+   "looked": "2026-12-28T21:20Z"
   },
   "/data/codec-sets/": {
    "looked": "2026-12-27T18:41Z"
@@ -175,7 +175,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/decoder/": {
-   "looked": "2026-12-27T23:27Z"
+   "looked": "2026-12-28T21:20Z"
   },
   "/derivatives/": {
    "looked": "2026-12-27T18:41Z",
@@ -251,7 +251,8 @@
    "looked": "2026-12-27T11:34Z"
   },
   "/everything/antikythera/": {
-   "looked": "2026-12-27T23:27Z",
+   "looked": "2026-12-28T21:20Z",
+   "heavy": "page.goto: Timeout 30000ms exceeded.",
    "wrong": {
     "Hand": {
      "176×20px: INPUT": [
@@ -269,8 +270,7 @@
     },
     "Door": {
      "no way out": [
-      "phone",
-      "computer"
+      "phone"
      ]
     }
    }
@@ -323,7 +323,7 @@
    }
   },
   "/everything/from-the-centre/": {
-   "looked": "2026-12-27T23:27Z",
+   "looked": "2026-12-28T21:20Z",
    "heavy": "page.screenshot: Timeout 30000ms exceeded.",
    "wrong": {
     "Hand": {
@@ -373,7 +373,7 @@
    }
   },
   "/everything/tea-for-fourteen/": {
-   "looked": "2026-12-27T23:27Z"
+   "looked": "2026-12-28T21:20Z"
   },
   "/everything/underplaster/": {
    "looked": "2026-12-27T18:41Z"
@@ -405,7 +405,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/frosty-facts/": {
-   "looked": "2026-12-27T23:27Z"
+   "looked": "2026-12-28T21:20Z"
   },
   "/games/": {
    "looked": "2026-12-27T18:41Z"
@@ -460,7 +460,8 @@
    }
   },
   "/games/web-of-48/": {
-   "looked": "2026-12-27T23:27Z"
+   "looked": "2026-12-28T21:20Z",
+   "heavy": "too heavy to judge here"
   },
   "/games/yours/": {
    "looked": "2026-12-27T18:41Z"
@@ -493,7 +494,7 @@
    "heavy": "page.goto: Timeout 30000ms exceeded."
   },
   "/horizon/chioni/": {
-   "looked": "2026-12-27T23:27Z",
+   "looked": "2026-12-28T21:20Z",
    "heavy": "page.screenshot: Timeout 30000ms exceeded.",
    "wrong": {
     "Door": {
@@ -546,7 +547,8 @@
    "looked": "2026-12-26T07:55Z"
   },
   "/lantern-garden/": {
-   "looked": "2026-12-27T11:34Z"
+   "looked": "2026-12-28T21:20Z",
+   "heavy": "page.goto: Timeout 30000ms exceeded."
   },
   "/lattice/": {
    "looked": "2026-12-27T23:27Z"
@@ -564,7 +566,7 @@
    "looked": "2026-12-25T23:38Z"
   },
   "/living/swarm/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-28T21:20Z"
   },
   "/matrixx/": {
    "looked": "2026-12-24T13:19Z"
@@ -601,7 +603,8 @@
    "looked": "2026-12-25T23:38Z"
   },
   "/perspectives/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-28T21:20Z",
+   "heavy": "page.screenshot: Timeout 30000ms exceeded."
   },
   "/prime/": {
    "looked": "2026-12-24T13:19Z"
@@ -638,40 +641,8 @@
    }
   },
   "/sbir/10-10-filing-ready/": {
-   "looked": "2026-12-27T02:06Z",
-   "wrong": {
-    "Ink": {
-     "contrast 3.9 needs 4.5: 17/17": [
-      "phone"
-     ],
-     "contrast 3.0 needs 4.5: Cover + abstract filed content only C+R≤": [
-      "phone",
-      "computer"
-     ],
-     "contrast 3.0 needs 4.5: TOC": [
-      "phone",
-      "computer"
-     ],
-     "contrast 3.0 needs 4.5: Problem": [
-      "phone",
-      "computer"
-     ],
-     "contrast 3.0 needs 4.5: Solution FIG1 product order": [
-      "computer"
-     ]
-    },
-    "Hand": {
-     "24×18px: COPY": [
-      "phone"
-     ]
-    },
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-28T21:20Z",
+   "heavy": "page.goto: Timeout 30000ms exceeded."
   },
   "/seed-of-life/": {
    "looked": "2026-12-24T13:19Z"
@@ -753,7 +724,7 @@
    "looked": "2026-12-25T23:38Z"
   },
   "/stage/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-28T21:20Z"
   },
   "/swarm-ai/": {
    "looked": "2026-12-24T13:19Z",
@@ -793,7 +764,7 @@
    }
   },
   "/value/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-28T21:20Z"
   },
   "/vault/": {
    "looked": "2026-12-24T13:19Z"
@@ -834,7 +805,7 @@
    "looked": "2026-12-25T23:38Z"
   },
   "/work/colosseum/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-28T21:20Z"
   },
   "/work/fontenelle-gyro-window/": {
    "looked": "2026-12-24T13:19Z"
@@ -858,7 +829,7 @@
    "looked": "2026-12-25T23:38Z"
   },
   "/work/the-network/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-28T21:20Z"
   },
   "/work/the-walker/": {
    "looked": "2026-12-24T13:19Z"
