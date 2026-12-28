@@ -141,20 +141,7 @@ function grid(K,nu,nv,f,attr,inner,wrapU){const base=K.P.length/3,e=1e-3;
   n=nrm(n);if(inner){const c=inner(u,v),d=sub(p,c);if(len(d)>1e-12&&dot(n,d)<0)n=scl(n,-1);}
   K.P.push(p[0],p[1],p[2]);K.N.push(n[0],n[1],n[2]);const a=attr(u,v,p);for(let q=0;q<K.nI;q++)K.I.push(a[q]);}
  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=base+j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;K.X.push(a,b,d,a,d,c);}}
-function tube(K,path,rad,nu,nv,attr){const fr=t=>{const a=path(Math.max(t-1e-3,0)),b=path(Math.min(t+1e-3,1)),T=nrm(sub(b,a)),r=Math.abs(T[1])<.9?[0,1,0]:[1,0,0],X=nrm(crs(r,T)),Y=crs(T,X);return [X,Y];};
- grid(K,nu,nv,(u,v)=>{const c=path(v),[X,Y]=fr(v),a=u*2*Math.PI,r=rad(v);return add(c,add(scl(X,Math.cos(a)*r),scl(Y,Math.sin(a)*r)));},(u,v,p)=>attr(v,p),(u,v)=>path(v),true);}
-function sphere(K,c,r,nu,nv,attr){grid(K,nu,nv,(u,v)=>{const t=u*2*Math.PI,f=v*Math.PI;return [c[0]+r[0]*Math.sin(f)*Math.cos(t),c[1]+r[1]*Math.cos(f),c[2]+r[2]*Math.sin(f)*Math.sin(t)];},attr,()=>c,true);}
-function mono(xs,ys){const n=xs.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((ys[i+1]-ys[i])/(xs[i+1]-xs[i]));
- m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
- for(let i=0;i<n-1;i++){if(d[i]===0){m[i]=m[i+1]=0;continue;}const a=m[i]/d[i],b=m[i+1]/d[i],h=a*a+b*b;if(h>9){const t=3/Math.sqrt(h);m[i]=t*a*d[i];m[i+1]=t*b*d[i];}}
- return x=>{if(x<=xs[0])return ys[0];if(x>=xs[n-1])return ys[n-1];let i=0;while(x>xs[i+1])i++;const h=xs[i+1]-xs[i],t=(x-xs[i])/h,t2=t*t,t3=t2*t;
-  return (2*t3-3*t2+1)*ys[i]+(t3-2*t2+t)*h*m[i]+(-2*t3+3*t2)*ys[i+1]+(t3-t2)*h*m[i+1];};}
-
-/* ================= THE REALM ================= */
-const groundY=(x,z)=>Math.hypot(x,z)<PR-.03*SZ?PH:0;
-/* the stone: a disc of blue-grey granite, its rim pulled out of true by the rock's own grain */
-const rimJ=t=>1+.010*(vn(t*5,1.3)-.5)*2+.005*(vn(t*17,7.1)-.5)*2;
-function buildStatic(){const K=Kit(1);
+function grid(K,nu,nv,f,attr,inner,wrapU){const base=K.P.length/3,e=1e-3;
  const z=SZ,prof=[[PR-.03*z,-.05*z],[PR+.008*z,.06*z],[PR+.014*z,.24*z],[PR+.002*z,.44*z],[PR-.012*z,PH-.05*z],[PR-.06*z,PH-.004*z],[PR-.12*z,PH],[PR*.6,PH],[0,PH]];
  const L=[0];for(let i=1;i<prof.length;i++)L.push(L[i-1]+Math.hypot(prof[i][0]-prof[i-1][0],prof[i][1]-prof[i-1][1]));
  const pr=v=>{const d=v*L[L.length-1];let i=0;while(i<L.length-2&&d>L[i+1])i++;const t=(d-L[i])/(L[i+1]-L[i]);return [prof[i][0]+(prof[i+1][0]-prof[i][0])*t,prof[i][1]+(prof[i+1][1]-prof[i][1])*t];};
