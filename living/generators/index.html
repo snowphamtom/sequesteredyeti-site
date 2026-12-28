@@ -31,7 +31,7 @@ a,button.link{color:#e8c87e;background:none;border:0;padding:0;font:inherit;text
 <canvas id="c"></canvas>
 <footer>
   <p id="law">The surface is the level set at 0.650.</p>
-  <p id="paper">168 on the sphere, step 360°/7. Second axis (1,1,1)/√3. Lynchpin 0.48. Cameras and the 1.2 MHz lock stay unresolved.</p>
+  <p id="paper">168 on the sphere, step 360°/7. The field edge is the outer cube. The inner cube is 1/48 on each edge. Volume 48³.</p>
   <p>Share, then Add to Home Screen. Or <button class="link" id="save" type="button">save the file</button>. <a href="../space/">the figures</a></p>
 </footer>
 <script>
@@ -281,7 +281,41 @@ function frame(){
   wipe();
   axis(cth,sth,cph,sph);
   flush(0.9, 1.3);
+  cube48();
   requestAnimationFrame(frame);
+}
+function cube48(){
+  const vf=W<H?1.6:1.1;
+  const half=W<H?Math.atan(Math.tan(vf/2)*(W/H)):vf/2;
+  const D=0.5/Math.tan(half);
+  const side=Math.min(W,H);
+  const face=(z,scale)=>{
+    const pix=side*(scale/z)*D;
+    const x=W/2-pix/2, y=H/2-pix/2;
+    return [x,y,x+pix,y+pix];
+  };
+  const link=(a,b)=>{
+    ctx.beginPath();
+    for(let i=0;i<4;i++){
+      const x0=i&1?a[2]:a[0], y0=i&2?a[3]:a[1];
+      const x1=i&1?b[2]:b[0], y1=i&2?b[3]:b[1];
+      ctx.moveTo(x0,y0); ctx.lineTo(x1,y1);
+    }
+    ctx.stroke();
+  };
+  const box=(z0,z1,scale)=>{
+    const a=face(z0,scale), b=face(z1,scale);
+    ctx.strokeRect(a[0],a[1],a[2]-a[0],a[3]-a[1]);
+    ctx.strokeRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);
+    link(a,b);
+  };
+  ctx.globalCompositeOperation="source-over";
+  ctx.lineWidth=1.25;
+  ctx.strokeStyle="rgba(232,200,126,0.9)";
+  box(D, D+1, 1);
+  ctx.strokeStyle="rgba(238,242,245,0.95)";
+  const zc=D+0.5, s=1/48;
+  box(zc-s/2, zc+s/2, s);
 }
 requestAnimationFrame(frame);
 </script>

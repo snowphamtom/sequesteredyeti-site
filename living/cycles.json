@@ -912,7 +912,8 @@
    "a length that is not a wavelength is not given a hertz",
    "48 rays around the circle are not the scope of arctan(4/3)",
    "a bar overtone is not the reprint pitch it falls near",
-   "the C1 bar was cut toward the reprint C1; the remaining fraction of a cent is the length, not a second tone"
+   "the C1 bar was cut toward the reprint C1; the remaining fraction of a cent is the length, not a second tone",
+   "110592 is the volume ratio of the 48:1 cube and also the cell count of a 48 by 48 by 48 grid. Same number, not the same object."
   ],
   "joined": [
    "ecosystem",
@@ -1767,6 +1768,13 @@
     "16-camera rig, 22.5 degree step",
     "1.2 MHz caption"
    ]
+  },
+  "cubicScale": {
+   "linear": "48:1",
+   "eachAxis": 48,
+   "volume": 110592,
+   "volumeClosed": "48*48*48",
+   "note": "The inner cube's edge is 1/48 of the outer edge, on x, on y, and on z. The volume ratio is 48 cubed. The next nest is 1/2304 of the edge and is under a pixel on a phone, so it is not drawn. 110592 is also the cell count of a 48 by 48 by 48 grid. Same number. Not the same object. The 48 horizon rays are a third use of 48."
   }
  }
 }
