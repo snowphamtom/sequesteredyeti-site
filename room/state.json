@@ -1,10 +1,14 @@
 {
- "at": "2026-12-28T11:56Z",
+ "at": "2026-12-28T12:05Z",
  "opened": 156,
  "heavy": [
   "/altyerr/",
-  "/everything/hold-the-angle/",
-  "/horizon/"
+  "/altyerr/chioni/",
+  "/everything/underplaster/",
+  "/games/cube48/",
+  "/horizon/",
+  "/horizon/chioni/",
+  "/thousand-cube/"
  ],
  "mend": [
   {
@@ -392,8 +396,8 @@
   },
   {
    "at": "/horizon/sort/",
-   "title": "Event horizon, 8D",
-   "about": "An eight-dimensional torus projected onto the calculated shadow. The shadow is a circle of radius the square root of 27 masses. The inner orbit laps once in twelve seconds."
+   "title": "Event horizon streams",
+   "about": "Data streams in forced perspective. Size and distance run 48 to 1 on a cube. They bend by 4M/b and by the logarithm at the photon ring."
   },
   {
    "at": "/index/",
