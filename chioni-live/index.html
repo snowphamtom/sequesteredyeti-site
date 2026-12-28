@@ -450,11 +450,28 @@ vec3 fogged(vec3 c,vec3 P){vec3 pe=P-uCam;float s=length(pe);if(s<1e-3)return c;
 float pcf(highp sampler2DShadow m,vec3 c,float b){if(c.x<0.||c.y<0.||c.x>1.||c.y>1.||c.z>1.)return 1.;float t=1./4096.,s=0.;
  for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)s+=texture(m,vec3(c.xy+vec2(i,j)*t,c.z-b));return s/25.;}
 float shadowAt(vec3 p,vec3 n){vec4 b=uLf*vec4(p+n*0.5760,1.);return pcf(uSMf,b.xyz*.5+.5,.0006);}
-vec3 shade(vec3 N,vec3 V,vec3 alb,float rough,vec3 F0,float wrap,float sh){float nl=dot(N,uLd),dif=max((nl+wrap)/(1.+wrap),0.);
+uniform vec4 uMag;uniform vec3 uMagC;
+vec3 magAdd(vec3 P,vec3 N,vec3 V,vec3 alb,vec3 F0,float rough,inout float sh,inout vec3 amb){
+ if(uMag.w<0.001)return vec3(0.);
+ bool fire=uMagC.r>uMagC.b;
+ float pulse=fire?(0.82+0.18*sin(uTime*5.5)):(0.22+0.78*step(0.55,fract(uTime*16.)));
+ float magW=uMag.w*pulse;
+ if(fire){sh=mix(sh,1.,0.5);amb+=uMagC*0.07;}
+ else{sh*=0.58;amb*=vec3(0.68,0.82,1.22);}
+ vec3 Lp=uMag.xyz-P;float d=length(Lp);vec3 L=Lp/max(d,1e-3);
+ float att=magW/(1.+d*d*0.004);
+ float mnl=max(dot(N,L),0.);
+ vec3 Hm=normalize(L+V);
+ float spec=pow(max(dot(N,Hm),0.),mix(12.,80.,1.-rough));
+ vec3 Fm=F0+(1.-F0)*pow(1.-max(dot(Hm,V),0.),5.);
+ vec3 R=reflect(-V,N);
+ float gloss=pow(max(dot(R,L),0.),mix(8.,56.,1.-rough));
+ return (alb*(1.-Fm)*mnl+Fm*spec+gloss*(0.4+0.6*(1.-rough)))*uMagC*att;}
+vec3 shade(vec3 P,vec3 N,vec3 V,vec3 alb,float rough,vec3 F0,float wrap,float sh){vec3 amb=uAmb;vec3 extra=magAdd(P,N,V,alb,F0,rough,sh,amb);float nl=dot(N,uLd),dif=max((nl+wrap)/(1.+wrap),0.);
  vec3 H=normalize(uLd+V);float nh=max(dot(N,H),0.),nv=max(dot(N,V),1e-3),a=max(rough*rough,.002),a2=a*a,dd=nh*nh*(a2-1.)+1.,D=a2/(3.14159*dd*dd),k=a*.5,nlc=max(nl,0.);
  float G=nv/(nv*(1.-k)+k)*nlc/(nlc*(1.-k)+k+1e-4);vec3 F=F0+(1.-F0)*pow(1.-max(dot(H,V),0.),5.),Fv=F0+(1.-F0)*pow(1.-nv,5.);
  vec3 sp=D*G*F/(4.*nv+1e-4);
- return alb*(1.-Fv)*(uAmb*(.55+.45*N.y)+uLc*dif*sh)+sp*uLc*sh+Fv*sky(reflect(-V,N))*(1.-rough*.85)*.8;}
+ return alb*(1.-Fv)*(amb*(.55+.45*N.y)+uLc*dif*sh)+sp*uLc*sh+Fv*sky(reflect(-V,N))*(1.-rough*.85)*.8+extra;}
 vec3 tone(vec3 c){c*=1.7;   /* exposed for her: pearl (Rd .80) under the 1.9 key lands near .85 on screen; the void stays black */
  c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
 ${FROST_ATMOS}
@@ -495,7 +512,7 @@ void main(){int m=int(vM+.5);if(m!=12&&m<15&&((uMir<.5&&vW.y<-.06)||(uMir>.5&&vW
  else {alb=vec3(1.,.80,.42)*.2;F0=vec3(.95,.82,.55);rough=.35;}   /* frost-gold edges */
  if(h!=0.){vec3 dpx=dFdx(P),dpy=dFdy(P);float hx=dFdx(h),hy=dFdy(h);vec3 r1=cross(dpy,N),r2=cross(N,dpx);float det=dot(dpx,r1);
   if(abs(det)>1e-14){vec3 gg=sign(det)*(hx*r1+hy*r2);N=normalize(abs(det)*N-gg);}}
- sh=shadowAt(P,N);c=shade(N,V,alb,rough,F0,wrap,sh)+emitF;
+ sh=shadowAt(P,N);c=shade(P,N,V,alb,rough,F0,wrap,sh)+emitF;
  o=vec4(tone(fogged(c,P)),1.);}`;
 const LAKE_VS=`${HEAD}
 layout(location=0) in vec2 aP;uniform mat4 uVP;out vec3 vW;
@@ -509,7 +526,7 @@ void main(){vec2 q=vW.xz;float L=length(q);
  vec3 N=normalize(vec3((fbm(q*3.)-.5)*.02*sn,1.,(fbm(q*3.+4.)-.5)*.02*sn)),V=normalize(uCam-vW);float nv=max(dot(N,V),1e-3),F=.02+.98*pow(1.-nv,5.);
  float refl=mix(.40,.04,sn);refl=refl+(1.-refl)*F*(1.-sn);
  vec3 alb=mix(vec3(.05,.17,.21),vec3(.86,.92,.96),sn);alb=mix(alb,vec3(.6,.8,.85),cr*.3*(1.-sn));
- float sh=shadowAt(vW,N);vec3 c=shade(N,V,alb,mix(.05,.8,sn),vec3(.02),.2,sh)*(1.-refl*(1.-sn));
+ float sh=shadowAt(vW,N);vec3 c=shade(vW,N,V,alb,mix(.05,.8,sn),vec3(.02),.2,sh)*(1.-refl*(1.-sn));
  o=vec4(tone(fogged(c,vW)),1.-refl*(1.-smoothstep(1600.,6000.,L)));}`;
 const SKY_VS=`${HEAD}
 out vec2 vQ;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);vQ=p;gl_Position=vec4(p,.9999,1.);}`;
@@ -565,7 +582,8 @@ try{
 }catch(e){fail(e);}
 
 /* ================= HER LIFE ================= */
-const LD=nrm([.6,Math.SQRT1_2,-.37]),LC=[1,.992,.973].map(x=>x*1.9),AMB=[.105,.115,.135];   /* fill = key 1.9 / 16: four stops under, low-key studio */
+const LD=nrm([.6,Math.SQRT1_2,-.37]),LC=[1,.992,.973].map(x=>x*1.9),AMB=[.105,.115,.135];
+const MAG={p:[0,1,0],c:[1,.4,.08],w:0};
 const RINGS=[];let mt=0,now=0,herTouch=0;
 const IN={hold:2*CYC,swing:6*CYC,glide:12*CYC},INEND=IN.hold+IN.swing*.6+IN.glide;
 /* the leaves open 108 degrees (3/5 of a half turn) into her realm, eased; outside the arrival they stand open */
@@ -586,7 +604,7 @@ function update(dt){now+=dt;mt+=dt;
 
 /* ================= DRAWING ================= */
 function setCommon(P,VP,mir,depth){gl.useProgram(P.p);gl.uniformMatrix4fv(U(P,"uVP"),false,VP);gl.uniform1f(U(P,"uMir"),mir);gl.uniform1f(U(P,"uDepth"),depth);
- gl.uniform3fv(U(P,"uCam"),cam.ve||cam.eye);gl.uniform3fv(U(P,"uLd"),LD);gl.uniform3fv(U(P,"uLc"),LC);gl.uniform3fv(U(P,"uAmb"),AMB);gl.uniform1f(U(P,"uTime"),now);gl.uniform1f(U(P,"uFT"),mt);
+ gl.uniform3fv(U(P,"uCam"),cam.ve||cam.eye);gl.uniform3fv(U(P,"uLd"),LD);gl.uniform3fv(U(P,"uLc"),LC);gl.uniform3fv(U(P,"uAmb"),AMB);gl.uniform4f(U(P,"uMag"),MAG.p[0],MAG.p[1],MAG.p[2],MAG.w);gl.uniform3fv(U(P,"uMagC"),MAG.c);gl.uniform1f(U(P,"uTime"),now);gl.uniform1f(U(P,"uFT"),mt);
  gl.uniformMatrix4fv(U(P,"uLf"),false,LVf);gl.uniform1i(U(P,"uSMf"),1);gl.uniform4fv(U(P,"uFx"),FXU);}
 function drawStat(VP,mir,depth){setCommon(PST,VP,mir,depth);const hg=U(PST,"uHinge");gl.uniform4f(hg,0,0,0,0);
  for(const M of [MST,MFR]){gl.bindVertexArray(M.v);gl.drawElements(gl.TRIANGLES,M.n,gl.UNSIGNED_INT,0);}
@@ -666,8 +684,8 @@ function lensPass(w,h,fov){gl.bindFramebuffer(gl.READ_FRAMEBUFFER,FMS);gl.bindFr
 let LVf,W=1,H=1;
 let handSh=null;
 function drawHandShadow(VP,IVP){
- const S=window.__handShadow;if(!S||!S.on){window.__handHit=null;return;}
- const eye=cam.ve||cam.eye;if(!eye||!cam.d){window.__handHit=null;return;}
+ const S=window.__handShadow;if(!S||!S.on){window.__handHit=null;MAG.w=0;return;}
+ const eye=cam.ve||cam.eye;if(!eye||!cam.d){window.__handHit=null;MAG.w=0;return;}
  const nx=(S.x/innerWidth)*2-1,ny=1-(S.y/innerHeight)*2;
  const unp=nz=>{const o=[0,0,0,0];for(let i=0;i<4;i++)o[i]=IVP[i]*nx+IVP[4+i]*ny+IVP[8+i]*nz+IVP[12+i];const w=o[3]||1e-6;return [o[0]/w,o[1]/w,o[2]/w];};
  const dir=nrm(sub(unp(1),unp(-1)));
@@ -690,8 +708,9 @@ function drawHandShadow(VP,IVP){
  if(hit)seen=true;
  if(!hit){const hand=add(eye,scl(dir,cam.d*(.95-S.near*.6)));let y=groundY(hand[0],hand[2]);const down=scl(LD,-1);
   if(down[1]<0&&hand[1]>y){for(let k=0;k<3;k++){const t=(y+.02-hand[1])/down[1];if(!(t>0))break;const q=add(hand,scl(down,t));const y2=groundY(q[0],q[2]);if(Math.abs(y2-y)<.02){y=y2;hit={p:q,n:[0,1,0],t:len(sub(q,eye))};break;}y=y2;}}}
- if(!hit){window.__handHit=null;return;}
+ if(!hit){window.__handHit=null;MAG.w=0;return;}
  window.__handHit={p:hit.p.slice(),n:hit.n.slice(),t:hit.t,seen};
+ const fire=S.kind==="fire";MAG.p=add(hit.p,scl(hit.n,.45));MAG.c=fire?[1,.38,.06]:[.62,.78,1];MAG.w=fire?42:58;
  const up=Math.abs(hit.n[1])<.9?[0,1,0]:[1,0,0],T=nrm(crs(up,hit.n)),B=crs(hit.n,T);
  const dist=Math.max(hit.t,.2);
  const radius=Math.max(.08,(S.span/((innerHeight/2)/Math.tan(25*Math.PI/180)))*dist*.45);
@@ -847,7 +866,7 @@ void main(){if(uDepth>.5){o=vec4(0.);return;}
   float e=2./1024.;float hu=texture(uStone,vec3(uv+vec2(e,0.),layer)).a,hv=texture(uStone,vec3(uv+vec2(0.,e),layer)).a;
   N=normalize(N+((hu-t.a)*a1+(hv-t.a)*a2)*(H/(e*S)));
   alb=pow(max(t.rgb,0.),vec3(2.2))*mix(.62,1.,t.a);}
- float sh=csh(P,N);vec3 c=shade(N,V,alb,rough,F0,.15,sh);
+ float sh=csh(P,N);vec3 c=shade(P,N,V,alb,rough,F0,.15,sh);
  o=vec4(tone(fogged(c,P)),1.);}`;
 let PCA=null,MCA=null,stoneTex=null,SMc=null,CLf=null;
 try{
@@ -901,8 +920,8 @@ void main(){if(uDepth>.5){o=vec4(0.);return;}
  else {alb=vec3(.45,.43,.40);rough=.55;F0=vec3(dielH(1.54));}
  float nv=max(dot(N,V),1e-3),nl=max(dot(N,normalize(uLd)),0.);
  vec3 Fv=F0+(1.-F0)*pow(1.-nv,5.);
- float sh=shadowAt(P,N);
- vec3 c=alb*(1.-Fv)*(uAmb*(.55+.45*N.y)+uLc*nl*sh)+Fv*envH(reflect(-V,N))*(.25+.75*sh);
+ float sh=shadowAt(P,N);vec3 amb=uAmb;vec3 extra=magAdd(P,N,V,alb,F0,rough,sh,amb);
+ vec3 c=alb*(1.-Fv)*(amb*(.55+.45*N.y)+uLc*nl*sh)+Fv*envH(reflect(-V,N))*(.25+.75*sh)+extra;
  o=vec4(tone(fogged(c,P)),1.);}`;
 let PHALL=null,hallVao=null,hallN=0;
 try{PHALL=prog(HALL_VS,HALL_FS);
@@ -1219,7 +1238,7 @@ precision highp float;layout(location=0) in vec3 aP;uniform mat4 uVP;uniform vec
 void main(){vec3 p=vec3(aP.x*uXf.x,aP.y*uXf.y+uXf.z,aP.z*uXf.x);if(uMirY>0.)p.y=2.*uMirY-p.y;vW=p;gl_Position=uVP*vec4(p,1.);}`;
 function sculptFS(G,enc){return `#version 300 es
 precision highp float;precision highp sampler3D;
-in vec3 vW;uniform mat4 uVP;uniform vec3 uCam;uniform vec4 uXf;uniform float uTime,uMirY,uFade,uEY,uPix;uniform int uSteps;
+in vec3 vW;uniform mat4 uVP;uniform vec3 uCam;uniform vec4 uXf;uniform float uTime,uMirY,uFade,uEY,uPix;uniform int uSteps;uniform vec4 uMag;uniform vec3 uMagC;
 uniform highp sampler2D uSeg;uniform sampler3D uBody,uEnv;uniform sampler2D uImg,uDep;out vec4 o;
 ${sculptGLSL(G)}
 ${EGG_GLSL}
@@ -1371,6 +1390,10 @@ void main(){bool mir=uMirY>0.;vec3 pw=vW,ce=uCam;if(mir){pw.y=2.*uMirY-pw.y;ce.y
   vec3 H=normalize(Lb+V);float nh=max(dot(Nb,H),0.);
   col+=vec3(1.,.99,.97)*(pow(nh,60.)*.35+pow(nh,14.)*.05)*sh*(1.-cav)*bead*bead*tS;   /* the wet highlight on each bead's crown: a sharp glint in a soft sheen */
   col+=envC(reflect(-V,Nb))*Fb*ao*(1.-.7*cav);
+  if(uMag.w>0.001){bool fire=uMagC.r>uMagC.b;float pulse=fire?(0.82+0.18*sin(uTime*5.5)):(0.22+0.78*step(0.55,fract(uTime*16.)));
+   vec3 Lp=uMag.xyz-w;float d=length(Lp);vec3 L=Lp/max(d,1e-3);float att=uMag.w*pulse/(1.+d*d*.008);
+   float mnl=max(dot(Nb,L),0.);float gloss=pow(max(dot(reflect(-V,Nb),L),0.),40.);
+   if(fire)col+=uMagC*(alb*mnl*.45+gloss)*att;else{col*=mix(1.,.55+.45*mnl,.7);col+=uMagC*(alb*mnl*.3+gloss*1.15)*att;}}
   if(uFx.x>0.){float sd=dot(p,vec3(.0021,.0017,.0013))+.35*sin(dot(p,vec3(.011,-.007,.009))),Fm=frMucus(nv);vec3 Rn=frNacre(nv,sd);   /* Frost: each scale's guanine stack, under the mucus coat */
    nac=Rn*(1.-Fm)*(envC(reflect(-V,Nb))*ao*1.6+vec3(1.,.99,.97)*(pow(nh,14.)*.35+.06)*sh*tS)*(1.-.55*cav)*uFx.x;}
   col+=vec3(.62,.50,.95)*pow(1.-NV,3.)*.12*ao;col*=.88;col=mix(col,.62+.38*(1.-exp(-(col-.62)/.38)),step(.62,col));}                    /* lavender at her rim: light scattered back out of the pearl */
@@ -1541,7 +1564,8 @@ function sculptXf(){const br=Math.sin(2*Math.PI*now/T4);const left=herTouch-now;
 function drawChioni(VP,mir){const Z=SCZ;if(!Z||chReady<1)return;const P=Z.P;gl.useProgram(P.p);gl.uniform4fv(U(P,"uFx"),FXU);
  gl.uniformMatrix4fv(U(P,"uVP"),false,VP);gl.uniform3fv(U(P,"uCam"),cam.ve||cam.eye);gl.uniform4fv(U(P,"uXf"),sculptXf());
  gl.uniform1f(U(P,"uTime"),now);gl.uniform1f(U(P,"uMirY"),mir?PH:0);gl.uniform1f(U(P,"uFade"),mir?1:0);gl.uniform1f(U(P,"uEY"),eggY());
- gl.uniform1f(U(P,"uPix"),2*Math.tan(25*Math.PI/180)/H);gl.uniform1i(U(P,"uSteps"),mir?64:96);   /* one pixel's angle (50 deg lens over H px) */
+ gl.uniform1f(U(P,"uPix"),2*Math.tan(25*Math.PI/180)/H);gl.uniform1i(U(P,"uSteps"),mir?64:96);
+ gl.uniform4f(U(P,"uMag"),MAG.p[0],MAG.p[1],MAG.p[2],MAG.w);gl.uniform3fv(U(P,"uMagC"),MAG.c);   /* one pixel's angle (50 deg lens over H px) */
  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,TCI);gl.uniform1i(U(P,"uImg"),2);
  gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,Z.seg);gl.uniform1i(U(P,"uSeg"),4);
  gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_3D,Z.body);gl.uniform1i(U(P,"uBody"),5);
@@ -1569,7 +1593,7 @@ void main(){float th=aUV.x*6.2831853,v=aUV.y*2.-1.,k=${EGG_K.toFixed(4)};
  vec3 p=vec3(r*sin(th),v*(${EGG_B.toFixed(4)}+${EGG_T.toFixed(4)})+uEY,r*cos(th));
  if(uMirY>0.)p.y=2.*uMirY-p.y;vW=p;gl_Position=uVP*vec4(p,1.);}`;
 const EGG_FS=`#version 300 es
-precision highp float;in vec3 vW;uniform vec3 uCam;uniform mat4 uVP;uniform float uTime,uMirY,uEY;uniform int uPass;out vec4 o;
+precision highp float;in vec3 vW;uniform vec3 uCam;uniform mat4 uVP;uniform float uTime,uMirY,uEY;uniform int uPass;uniform vec4 uMag;uniform vec3 uMagC;out vec4 o;
 float gA=1.;                                                                         /* the outer skin's opacity, set by shade() */
 ${EGG_GLSL}float n3h(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}
 float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);                         /* value noise for the skin's micro-relief */
@@ -1643,6 +1667,10 @@ vec3 shade(vec3 p,vec3 rd,int kind,vec3 N){vec3 q=p-vec3(0.,uEY,0.);Sc S=scale(q
   c+=vec3(.498,.847,1.)*br*1.6*max(dot(N,Lh/dh),0.)*(.373+.611*.611)/(dh*dh+.373);
   vec3 Le=vec3(${((.576-.5)*CW).toFixed(3)},${(CY0+(1.-.23)*CH-EGG_Y).toFixed(3)},${(CDZ*.8).toFixed(3)})-q;float de=length(Le);
   c+=vec3(.78,.68,1.)*(.8+.2*sin(uTime*2.3))*.9*max(dot(N,Le/de),0.)/(1.+de*de*.35);}
+ if(uMag.w>0.001){bool fire=uMagC.r>uMagC.b;float pulse=fire?(0.82+0.18*sin(uTime*5.5)):(0.22+0.78*step(0.55,fract(uTime*16.)));
+  vec3 Lp=uMag.xyz-p;float d=length(Lp);vec3 L=Lp/max(d,1e-3);float att=uMag.w*pulse/(1.+d*d*.01);
+  float mnl=max(dot(N,L),0.);vec3 R=reflect(rd,N);float gloss=pow(max(dot(R,L),0.),36.);
+  if(fire)c+=uMagC*(mnl*0.22+gloss*0.55)*att;else{c*=mix(1.,0.62+0.38*mnl,0.7);c+=uMagC*(mnl*0.16+gloss*0.7)*att;}}
  return c;}
 void main(){bool mir=uMirY>0.;vec3 pw=vW,ce=uCam;if(mir){pw.y=2.*uMirY-pw.y;ce.y=2.*uMirY-ce.y;}
  vec3 c0=vec3(0.,uEY,0.),rd=normalize(pw-ce),ro=pw-c0;float t=0.,stp=0.;int kind=0;bool hit=false;bool been=false;
@@ -1678,6 +1706,7 @@ try{PEG=prog(EGG_VS,EGG_FS);const N=96,M=64,V=[],I=[];for(let j=0;j<=M;j++)for(l
 function drawEgg(VP,mir,pass){if(!PEG)return;gl.useProgram(PEG.p);gl.uniformMatrix4fv(U(PEG,"uVP"),false,VP);gl.uniform3fv(U(PEG,"uCam"),cam.ve||cam.eye);
  const ey=eggY(),ps=mir?2:(pass|0);
  gl.uniform1f(U(PEG,"uTime"),now);gl.uniform1f(U(PEG,"uMirY"),mir?PH:0);gl.uniform1f(U(PEG,"uEY"),ey);gl.uniform1i(U(PEG,"uPass"),ps);
+ gl.uniform4f(U(PEG,"uMag"),MAG.p[0],MAG.p[1],MAG.p[2],MAG.w);gl.uniform3fv(U(PEG,"uMagC"),MAG.c);
  /* only the proxy faces turned to the eye: the march runs from there through the whole egg (winding is clockwise outside) */
  gl.enable(gl.CULL_FACE);gl.cullFace(mir?gl.BACK:gl.FRONT);
  if(mir||ps==1){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);}if(ps==1)gl.depthMask(false);
@@ -1847,4 +1876,4 @@ window.__snow={cam,PR,PH,ECO,FX};
 let tp=performance.now();
 function loop(t){try{const dt=Math.min(.05,(t-tp)/1000);tp=t;camStep(dt);update(FX.hold?0:dt);if(!FX.hold)ecoStep(dt);frame();}catch(e){fail(e);return;}requestAnimationFrame(loop);}
 if(PST)requestAnimationFrame(loop);
-</script><script type="module" src="hand.js?v=her"></script><a id="hive-home" href="/" aria-label="Sequestered Yeti, home" style="position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#07080db3;color:#e8c87e;border:1px solid #c9a45c80;font:20px/1 system-ui,sans-serif;text-decoration:none">←</a></body></html>
+</script><script type="module" src="hand.js?v=room"></script><a id="hive-home" href="/" aria-label="Sequestered Yeti, home" style="position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#07080db3;color:#e8c87e;border:1px solid #c9a45c80;font:20px/1 system-ui,sans-serif;text-decoration:none">←</a></body></html>
