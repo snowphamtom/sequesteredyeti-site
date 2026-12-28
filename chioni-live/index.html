@@ -1642,7 +1642,7 @@ vec3 shade(vec3 p,vec3 rd,int kind,vec3 N){vec3 q=p-vec3(0.,uEY,0.);Sc S=scale(q
   c+=(env*mix(vec3(1.),irid,.5)+vec3(1.,.992,.973)*sp)*Fs;                          /* the skin as a mirror: room, pool, the one light */
   /* OPACITY: clear crystal seen square-on (she shows through, a dragon in her egg), milky toward the silhouette where the eye
      crosses more wall (path ~ 1/cos), solid where frost, the glass rims and the highlight are */
-  gA=clamp(.10+.60*pow(1.-cv,2.)+.30*clamp(fr,0.,1.)+.40*groove+.5*Fs+.3*sp*Fs,0.,.96);   /* square-on 10%: glass, never a milky veil over her */
+  gA=clamp(.05+.22*pow(1.-cv,2.)+.08*clamp(fr,0.,1.)+.10*groove+.14*Fs,0.,.38);   /* glass in front of her: she stays the thing you see */
   /* milky veils inside each shield (plate 13's marbling): the crystal is not clear all through */
   float veil=smoothstep(.55,1.,sin(q.x*3.1+2.*sin(q.y*1.7+q.z))*sin(q.z*2.7+1.5*sin(q.y*2.3)));c+=vec3(.92,.90,1.)*veil*.12*dome;}
  else if(kind==1){c=vec3(.25,.24,.31)*(.45+.55*up)+vec3(.55,.50,.75)*pow(max(dot(N,Lb),0.),3.)*.25;   /* the shell's inside: deep, cool crystal (plate 12's studio grey sets her off; she is the brightest thing in her egg) */
@@ -1857,12 +1857,8 @@ if(PHONE){gyOn(false);   /* most phones simply start; an iPhone needs one tap, a
 window.__handEnv={
  cam,
  turn(dx,dy){cam.az=wrapA(cam.az-dx*.006);cam.el=clamp(cam.el+dy*.005,-.05,1.35);cam.lastIn=now;},
- reach(open){const her=[0,PH+GAPW+CH*.5,0],away=cam.obs?len(sub(cam.obs,her)):0;
-  if(away<25){const target=.105*SZ*(1.45-open*.85);cam.d+=(clamp(target,.03*SZ,3*SZ)-cam.d)*.08;}
-  else{const span=cam.span||cam.d,target=span*(1.45-open*.85);cam.d+=(clamp(target,6,8000)-cam.d)*.08;}
-  cam.lastIn=now;},
- aim(){const h=window.__handHit;if(!h||!h.seen||h.t<2)return;if(!cam.obs)cam.obs=(cam.vt||cam.t).slice();
-  cam.want=h.p.slice();cam.dFrame=clamp(h.t*.62,8,5000);cam.lastIn=now;},
+ reach(open){cam.obs=null;cam.want=null;const target=.105*SZ*(1.45-open*.85);cam.d+=(clamp(target,.03*SZ,3*SZ)-cam.d)*.08;cam.lastIn=now;},
+ aim(){cam.obs=null;cam.want=null;cam.dFrame=null;},
  release(){cam.want=null;cam.dFrame=null;cam.span=cam.d;},
  ripple(x,z){const h=window.__handHit,c=h?add(h.p,scl(h.n,.08)):[x,PH+.02,z],n=h?h.n.slice():[0,1,0];
   RINGS.push({c,n,t:now});if(RINGS.length>9)RINGS.splice(1,RINGS.length-9);}
