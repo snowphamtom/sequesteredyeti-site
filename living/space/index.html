@@ -18,7 +18,7 @@ p{color:#c9a45c}
 a{color:#e8c87e}
 figure{margin:8px 0 28px}
 figcaption{color:#e8c87e;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:0 0 8px}
-svg{width:100%;height:auto;display:block;background:#0c0e16;border-radius:12px}
+#sky{width:100%;height:auto;display:block;border-radius:12px;background:#07080d;touch-action:none}
 .note{margin:8px 0 0;font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 28px}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid rgba(238,242,245,.14);vertical-align:top}
@@ -29,6 +29,11 @@ summary{cursor:pointer;color:#e8c87e;letter-spacing:.08em;text-transform:upperca
 <p class="eyebrow">Living · one space</p>
 <h1>One measured space</h1>
 <p id="law">Loading the register.</p>
+<figure>
+  <figcaption>One view</figcaption>
+  <canvas id="sky" width="720" height="640"></canvas>
+  <p class="note" id="sky-note"></p>
+</figure>
 <figure>
   <figcaption>3-4-5</figcaption>
   <div id="tri"></div>
@@ -315,6 +320,120 @@ function rainbow(){
   return svg(W,H,body);
 }
 
+function showSky(s, marks){
+  const cv=$("#sky"); if(!cv) return;
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const spec=new Map();
+  let yMax=1e-6;
+  for(let nm=380;nm<=750;nm++){
+    const m=cmf(nm); yMax=Math.max(yMax,m[1]);
+    spec.set(nm, locus(nm));
+  }
+  const temps=[];
+  for(let T=900;T<=12000;T+=40) temps.push([T, blackbody(T)]);
+  function bbAt(T){
+    let i=1; while(i<temps.length && temps[i][0]<T) i++;
+    const a=temps[i-1], b=temps[Math.min(i,temps.length-1)];
+    return T-a[0]<b[0]-T?a[1]:b[1];
+  }
+  const morpho=s.frequency.find(p=>p.name==="morphoBragg");
+  const orbs=[
+    {nm:s.bragg.stackLambda80Nm, name:"guanine 80 nm"},
+    {nm:s.bragg.gyroidLambdaNm, name:"gyroid"},
+    {nm:C/morpho.Hz*1e9, name:"morpho"}
+  ];
+  const dpr=Math.min(devicePixelRatio||1, 2);
+  let w=0,h=0,ctx;
+  function fit(){
+    const cssW=cv.clientWidth||360;
+    const cssH=Math.max(560, Math.min(760, Math.round(cssW*1.2)));
+    if(cssW===w && cssH===h) return;
+    w=cssW; h=cssH;
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+"px";
+    ctx=cv.getContext("2d");
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function glow(x,y,r,hex,a){
+    const n=parseInt(hex.slice(1),16), R=(n>>16)&255, G=(n>>8)&255, B=n&255;
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,`rgba(${R},${G},${B},${a})`);
+    g.addColorStop(0.42,`rgba(${R},${G},${B},${a*0.35})`);
+    g.addColorStop(1,`rgba(${R},${G},${B},0)`);
+    ctx.fillStyle=g;
+    ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill();
+  }
+  function frame(now){
+    fit();
+    const age=calm?0:(1-Math.cos(now*0.00022))*0.8;
+    const T=cool(age);
+    const sun=bbAt(T);
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle="#07080d"; ctx.fillRect(0,0,w,h);
+    const sx=w*0.70, sy=h*0.26;
+    glow(sx,sy,Math.min(w,h)*0.34,sun,0.9);
+    glow(sx,sy,Math.min(w,h)*0.11,sun,1);
+    ctx.fillStyle="#eef2f5";
+    ctx.font="600 "+Math.round(Math.min(w,h)*0.055)+"px system-ui,sans-serif";
+    ctx.fillText(Math.round(T)+" K", 20, 46);
+    ctx.fillStyle="#c9a45c";
+    ctx.font="12px system-ui,sans-serif";
+    ctx.fillText("carbon cooling, age "+age.toFixed(2), 20, 66);
+    const ox=w*0.70, oy=h*0.78, px=Math.min(w,h)*0.0068;
+    ctx.lineCap="round";
+    for(let deg=36; deg<=56; deg+=0.2){
+      const rgb=bow(deg*Math.PI/180);
+      const sum=rgb[0]+rgb[1]+rgb[2];
+      if(sum<0.08) continue;
+      ctx.strokeStyle=rgbHex(rgb);
+      ctx.globalAlpha=Math.min(0.95, sum*0.75);
+      ctx.lineWidth=Math.max(1.2, px*0.28);
+      ctx.beginPath();
+      ctx.arc(ox, oy, deg*px, Math.PI*1.08, Math.PI*1.92);
+      ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    const floor=h-86, band=22, x0=16, x1=w-16;
+    for(let nm=380;nm<750;nm++){
+      const x=x0+(nm-380)/370*(x1-x0);
+      const yb=cmf(nm)[1]/yMax;
+      ctx.fillStyle=spec.get(nm);
+      ctx.globalAlpha=0.95;
+      ctx.fillRect(x, floor, (x1-x0)/370+0.6, band);
+      ctx.globalAlpha=0.55+0.45*yb;
+      ctx.fillRect(x, floor-yb*(h*0.16), (x1-x0)/370+0.6, yb*(h*0.16));
+    }
+    ctx.globalAlpha=1;
+    ctx.font="11px system-ui,sans-serif";
+    marks.slice().sort((a,b)=>a.nm-b.nm).forEach((m,i)=>{
+      const x=x0+(m.nm-380)/370*(x1-x0);
+      const col=locus(m.nm);
+      ctx.strokeStyle=col; ctx.lineWidth=1.4;
+      ctx.beginPath(); ctx.moveTo(x, floor-h*0.16); ctx.lineTo(x, floor-h*0.24); ctx.stroke();
+      ctx.fillStyle=col;
+      ctx.fillText(m.nm.toFixed(0), x-10, floor-h*0.24-(i%2)*13);
+    });
+    orbs.forEach((o,i)=>{
+      const x=36+i*58, y=h*0.64, col=locus(o.nm);
+      glow(x,y,26,col,0.9);
+      ctx.fillStyle=col; ctx.font="11px system-ui,sans-serif";
+      ctx.fillText(o.name, x-28, y+36);
+    });
+    const u=14, ax=18, ay=h*0.50;
+    ctx.strokeStyle="#e8c87e"; ctx.lineWidth=1.3; ctx.globalAlpha=1;
+    ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(ax+3*u,ay); ctx.lineTo(ax+3*u,ay-4*u); ctx.closePath(); ctx.stroke();
+    const m=u*0.32;
+    ctx.beginPath(); ctx.moveTo(ax+3*u-m,ay); ctx.lineTo(ax+3*u-m,ay-m); ctx.lineTo(ax+3*u,ay-m); ctx.stroke();
+    ctx.beginPath(); ctx.arc(ax, ay, u*0.85, 0, -Math.atan(4/3), true); ctx.stroke();
+    ctx.fillStyle="#e8c87e"; ctx.font="13px system-ui,sans-serif";
+    ctx.fillText("3", ax+1.5*u-4, ay+16);
+    ctx.fillText("4", ax+3*u+6, ay-2*u);
+    ctx.fillText("5", ax+u, ay-2.4*u);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
 fetch("../cycles.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   const s=d.measuredSpace;
   if(!s){$("#law").textContent="The register has no measured space yet.";return}
@@ -338,6 +457,8 @@ fetch("../cycles.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   $("#mat").innerHTML=materials(s);
   $("#mat-note").textContent="A reflected colour is drawn only where a thickness and an index already give a wavelength. The bars under that are reflectance, not colour.";
   $("#bowfig").innerHTML=rainbow();
+  showSky(s, marks);
+  $("#sky-note").textContent="The star is the carbon-cooling law, coloured as a Planck sum from 380 to 750 nm. The bow is the shader's mix at its own angles. The filaments are the eye's brightness, the 1931 y function. The triangle is 3, 4 and 5.";
   const fb=$("#freq tbody"), lb=$("#len tbody"), ab=$("#ang tbody"), db=$("#disp tbody");
   s.frequency.forEach(p=>row(fb,[p.name+" · "+sci(p.Hz), (p.octavesAboveA4>0?"+":"")+p.octavesAboveA4, p.tier]));
   s.length.forEach(p=>row(lb,[p.name, metres(p.m), p.tier]));
