@@ -667,18 +667,31 @@ function drawHandShadow(VP,IVP){
  const nx=(S.x/innerWidth)*2-1,ny=1-(S.y/innerHeight)*2;
  const unp=nz=>{const o=[0,0,0,0];for(let i=0;i<4;i++)o[i]=IVP[i]*nx+IVP[4+i]*ny+IVP[8+i]*nz+IVP[12+i];const w=o[3]||1e-6;return [o[0]/w,o[1]/w,o[2]/w];};
  const dir=nrm(sub(unp(1),unp(-1)));
- const hand=add(eye,scl(dir,(cam.d)*(0.95-S.near*0.6)));
- let y=groundY(hand[0],hand[2]),hit=null;
- const down=scl(LD,-1);
- if(down[1]<0&&hand[1]>y){for(let k=0;k<3;k++){const t=(y+.02-hand[1])/down[1];if(!(t>0))break;hit=add(hand,scl(down,t));const y2=groundY(hit[0],hit[2]);if(Math.abs(y2-y)<.02){y=y2;break;}y=y2;}}
+ const rayBox=(b0,b1)=>{let t0=.05,t1=8000,axis=1,sg=1;
+  for(let i=0;i<3;i++){if(Math.abs(dir[i])<1e-8){if(eye[i]<b0[i]||eye[i]>b1[i])return null;continue;}
+   let a=(b0[i]-eye[i])/dir[i],b=(b1[i]-eye[i])/dir[i],s0=-1;if(a>b){const t=a;a=b;b=t;s0=1;}
+   if(a>t0){t0=a;axis=i;sg=s0;}t1=Math.min(t1,b);if(t0>t1)return null;}
+  if(t0>8000)return null;const p=add(eye,scl(dir,t0)),n=[0,0,0];n[axis]=sg;return {p,n,t:t0};};
+ const hits=[];
+ const g=(()=>{let best=null;for(const plane of [PH,0]){if(Math.abs(dir[1])<1e-6)continue;const t=(plane-eye[1])/dir[1];if(t<.3)continue;
+  const p=add(eye,scl(dir,t)),inside=Math.hypot(p[0],p[2])<PR-.03*SZ;if((plane===PH)!==inside)continue;if(!best||t<best.t)best={p,n:[0,1,0],t};}return best;})();
+ if(g)hits.push(g);
+ const jade=rayBox([-10.4,119.1,390.1],[10.4,136.7,482]);if(jade)hits.push(jade);
+ const skyH=rayBox([14, -0.5, 402.4],[50.1,12.5,451.9]);if(skyH)hits.push(skyH);
+ {const c0=[0,CY0+CH*.45,0],rad=Math.max(CW,CH)*.42,oc=sub(c0,eye),b=dot(oc,dir),d2=dot(oc,oc)-b*b,r2=rad*rad;
+  if(d2<=r2){const h=Math.sqrt(r2-d2),t=b-h;if(t>.3){const p=add(eye,scl(dir,t));hits.push({p,n:nrm(sub(p,c0)),t});}}}
+ let hit=null;for(const h of hits)if(!hit||h.t<hit.t)hit=h;
+ if(!hit){const hand=add(eye,scl(dir,cam.d*(.95-S.near*.6)));let y=groundY(hand[0],hand[2]);const down=scl(LD,-1);
+  if(down[1]<0&&hand[1]>y){for(let k=0;k<3;k++){const t=(y+.02-hand[1])/down[1];if(!(t>0))break;const q=add(hand,scl(down,t));const y2=groundY(q[0],q[2]);if(Math.abs(y2-y)<.02){y=y2;hit={p:q,n:[0,1,0],t:len(sub(q,eye))};break;}y=y2;}}}
  if(!hit)return;
- const lift=Math.max(0,hand[1]-y);
- const dist=Math.max(len(sub(hand,eye)),.2);
- const radius=Math.max(.06,(S.span/((innerHeight/2)/Math.tan(25*Math.PI/180)))*dist*.55)*(1+lift/1.6);
- const alpha=Math.max(.18,.55-lift/4);
+ const up=Math.abs(hit.n[1])<.9?[0,1,0]:[1,0,0],T=nrm(crs(up,hit.n)),B=crs(hit.n,T);
+ const dist=Math.max(hit.t,.2);
+ const radius=Math.max(.08,(S.span/((innerHeight/2)/Math.tan(25*Math.PI/180)))*dist*.45);
+ const alpha=.5;
+ const at=add(hit.p,scl(hit.n,.04+dist*.0004));
  if(!handSh){const vs=`#version 300 es
-precision highp float;layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uC;uniform float uR;out vec2 vP;
-void main(){vP=aP;gl_Position=uVP*vec4(uC.x+aP.x*uR,uC.y,uC.z+aP.y*uR,1.);}`;
+precision highp float;layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uC,uT,uB;uniform float uR;out vec2 vP;
+void main(){vP=aP;gl_Position=uVP*vec4(uC+uT*aP.x*uR+uB*aP.y*uR,1.);}`;
   const fs=`#version 300 es
 precision highp float;in vec2 vP;uniform float uA;out vec4 o;
 void main(){float r=length(vP);if(r>1.)discard;float body=smoothstep(1.,.15,r);float rim=smoothstep(.78,.96,r)*(1.-smoothstep(.96,1.,r));
@@ -686,7 +699,8 @@ void main(){float r=length(vP);if(r>1.)discard;float body=smoothstep(1.,.15,r);f
   try{handSh={p:prog(vs,fs)};const P=[],N=24;for(let i=0;i<N;i++){const t0=i/N*6.2831853,t1=(i+1)/N*6.2831853;P.push(0,0,Math.cos(t0),Math.sin(t0),Math.cos(t1),Math.sin(t1));}
    handSh.v=gl.createVertexArray();gl.bindVertexArray(handSh.v);vbuf(new Float32Array(P),0,2);handSh.n=N*3;gl.bindVertexArray(null);}catch(e){fail(e);handSh=null;return;}}
  gl.useProgram(handSh.p.p);gl.uniformMatrix4fv(U(handSh.p,"uVP"),false,VP);
- gl.uniform3f(U(handSh.p,"uC"),hit[0],y+.03,hit[2]);gl.uniform1f(U(handSh.p,"uR"),radius);gl.uniform1f(U(handSh.p,"uA"),alpha);
+ gl.uniform3f(U(handSh.p,"uC"),at[0],at[1],at[2]);gl.uniform3f(U(handSh.p,"uT"),T[0],T[1],T[2]);gl.uniform3f(U(handSh.p,"uB"),B[0],B[1],B[2]);
+ gl.uniform1f(U(handSh.p,"uR"),radius);gl.uniform1f(U(handSh.p,"uA"),alpha);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.DEPTH_TEST);gl.depthMask(false);
  gl.bindVertexArray(handSh.v);gl.drawArrays(gl.TRIANGLES,0,handSh.n);gl.bindVertexArray(null);gl.depthMask(true);gl.disable(gl.BLEND);}
 function frame(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*dpr),h=Math.floor(innerHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}W=w;H=h;
