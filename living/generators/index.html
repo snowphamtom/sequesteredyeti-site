@@ -39,7 +39,7 @@ const law=document.getElementById("law");
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let mode="surface", hold=null, drag=0.35;
 const laws={
-  surface:"Spins in (x, y) at ω and in (z, w) at (4/3)ω. Axis leans at arctan(4/3). A string burns when it meets 0.650.",
+  surface:"Spins in (x, y) at ω and in (z, w) at (4/3)ω. The green is only where a string crosses 0.650.",
   spiral:"Seventy-two strings on the same gyroscope. θ = (4/3) ln r.",
   modes:"Ninety-six strings. The rotor spins at ω and precesses at (4/3)ω."
 };
@@ -88,7 +88,7 @@ const RATIO=ROOTS.map(b=>(b/ROOTS[0])*(b/ROOTS[0]));
 const CT=0.6, ST=0.8;
 const ROWS=180, COLS=64;
 const BX=new Float32Array(ROWS*COLS), BY=new Float32Array(ROWS*COLS), BZ=new Float32Array(ROWS*COLS), BW=new Float32Array(ROWS*COLS);
-const PX=new Float32Array(ROWS*COLS), PY=new Float32Array(ROWS*COLS);
+const PX=new Float32Array(ROWS*COLS), PY=new Float32Array(ROWS*COLS), PF=new Float32Array(ROWS*COLS);
 for(let s=0;s<ROWS;s++){
   const v=(s+0.5)/ROWS-0.5;
   for(let i=0;i<COLS;i++){
@@ -110,7 +110,9 @@ function project(x,y,z,w,cth,sth,cph,sph){
   const z1=z*cph-w*sph;
   const y2=y1*CT-z1*ST, z2=y1*ST+z1*CT;
   const p=3.2/(3.2+z2);
-  return [x1*p, y2*p];
+  const X=x1*2.5, Y=y1*2.5, Z=z1*2.5;
+  const f=Math.sin(X)*Math.cos(Y)+Math.sin(Y)*Math.cos(Z)+Math.sin(Z)*Math.cos(X);
+  return [x1*p, y2*p, f];
 }
 function gyroidAt(x,y,z,w,cth,sth,cph,sph){
   const x1=(x*cth-y*sth)*2.5, y1=(x*sth+y*cth)*2.5, z1=(z*cph-w*sph)*2.5;
@@ -147,29 +149,35 @@ function frame(){
   if(mode==="surface"){
     for(let k=0;k<ROWS*COLS;k++){
       const p=project(BX[k],BY[k],BZ[k],BW[k],cth,sth,cph,sph);
-      const q=screen(p[0],p[1]); PX[k]=q[0]; PY[k]=q[1];
+      const q=screen(p[0],p[1]); PX[k]=q[0]; PY[k]=q[1]; PF[k]=p[2];
     }
     ctx.lineWidth=1;
+    ctx.strokeStyle="rgba(232,200,126,0.22)";
     for(let s=0;s<ROWS;s++){
       ctx.beginPath();
       for(let i=0;i<COLS;i++){
         const k=s*COLS+i;
         if(i) ctx.lineTo(PX[k],PY[k]); else ctx.moveTo(PX[k],PY[k]);
       }
-      const k0=s*COLS+(COLS>>1);
-      const f=gyroidAt(BX[k0],BY[k0],BZ[k0],BW[k0],cth,sth,cph,sph);
-      ctx.strokeStyle=Math.abs(f-0.65)<0.28?"rgba(117,255,0,0.8)":"rgba(232,200,126,0.38)";
       ctx.stroke();
     }
-    for(let i=0;i<COLS;i++){
+    ctx.lineWidth=1.7;
+    ctx.strokeStyle="rgba(170,255,40,0.92)";
+    const cut=(a,b)=>{
+      let on=false;
       ctx.beginPath();
-      for(let s=0;s<ROWS;s+=2){
-        const k=s*COLS+i;
-        if(s) ctx.lineTo(PX[k],PY[k]); else ctx.moveTo(PX[k],PY[k]);
+      for(let n=0;n<a;n++){
+        const k=b(n);
+        const near=Math.abs(PF[k]-0.65)<0.16;
+        if(near){
+          if(on) ctx.lineTo(PX[k],PY[k]);
+          else { ctx.moveTo(PX[k],PY[k]); on=true; }
+        }else if(on){ ctx.lineTo(PX[k],PY[k]); ctx.stroke(); ctx.beginPath(); on=false; }
       }
-      ctx.strokeStyle="rgba(117,255,0,0.18)";
-      ctx.stroke();
-    }
+      if(on) ctx.stroke();
+    };
+    for(let s=0;s<ROWS;s++) cut(COLS, i=>s*COLS+i);
+    for(let i=0;i<COLS;i++) cut(ROWS, s=>s*COLS+i);
   }else if(mode==="spiral"){
     const arms=72, k=4/3;
     ctx.lineWidth=1;

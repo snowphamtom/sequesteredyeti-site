@@ -1,4 +1,4 @@
-const CACHE = "generators-4";
+const CACHE = "generators-5";
 const FILES = ["./","index.html","manifest.webmanifest","icon-180.png","icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
