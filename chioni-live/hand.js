@@ -1,15 +1,8 @@
-const BONES = [
-  [0, 1], [1, 2], [2, 3], [3, 4],
-  [0, 5], [5, 6], [6, 7], [7, 8],
-  [0, 9], [9, 10], [10, 11], [11, 12],
-  [0, 13], [13, 14], [14, 15], [15, 16],
-  [0, 17], [17, 18], [18, 19], [19, 20],
-  [5, 9], [9, 13], [13, 17],
-];
-const TIPS = [4, 8, 12, 16, 20];
-const MARBLE = 0.000127;
-const FINGERS = [[5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]];
-
+/* The picture of the camera stays off the screen. The pose of the visible person places a jade lattice:
+   a skull on the face points, seven cervical joints from the ears to the shoulders,
+   twelve thoracic and five lumbar joints spaced on the measured torso,
+   twelve rib pairs bowed out to the measured shoulder width.
+   Those joint counts are the adult numbers. The tracker does not see each bone. */
 const btn = document.createElement("button");
 btn.type = "button";
 btn.textContent = "Allow";
@@ -45,53 +38,15 @@ fit();
 
 function follow(lm) {
   if (!smooth || smooth.length !== lm.length) {
-    smooth = lm.map((p) => ({ x: p.x, y: p.y }));
+    smooth = lm.map((p) => ({ x: p.x, y: p.y, visibility: p.visibility }));
     return smooth;
   }
   for (let i = 0; i < lm.length; i++) {
     smooth[i].x += (lm[i].x - smooth[i].x) * 0.45;
     smooth[i].y += (lm[i].y - smooth[i].y) * 0.45;
+    smooth[i].visibility = lm[i].visibility;
   }
   return smooth;
-}
-
-function openness(lm) {
-  const w = lm[0];
-  let s = 0;
-  for (const i of TIPS) s += Math.hypot(lm[i].x - w.x, lm[i].y - w.y);
-  return Math.min(1, Math.max(0, (s / TIPS.length - 0.12) / 0.22));
-}
-
-function span(lm, a, b) {
-  return Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y);
-}
-
-function stone(lm) {
-  const r = span(lm, 0, 9) || 1e-6;
-  const kern = (a, b) => {
-    const dx = (lm[a].x - lm[b].x) / r;
-    const dy = (lm[a].y - lm[b].y) / r;
-    return Math.exp(-0.5 * (dx * dx + dy * dy));
-  };
-  const DK = (a, b) => Math.sqrt(Math.max(0, 2 - 2 * kern(a, b)));
-  const dOf = (a, b) => span(lm, a, b) / r;
-  let num = 0;
-  let den = 0;
-  const rows = BONES.map(([a, b]) => {
-    const d = dOf(a, b);
-    const g = DK(a, b);
-    num += d * g;
-    den += g * g;
-    return { a, b, d, g };
-  });
-  const lambda = den > 0 ? Math.max(0, num / den) : 0;
-  const H = rows.map((row) => row.d - lambda * row.g);
-  const hold = (a, b) => dOf(a, b) - lambda * DK(a, b);
-  let omega = 0;
-  for (const f of FINGERS) {
-    omega += hold(f[0], f[1]) + hold(f[1], f[2]) + hold(f[2], f[3]) - hold(f[0], f[3]);
-  }
-  return { H, omega: omega / FINGERS.length };
 }
 
 function jadeBone(x0, y0, x1, y1, width, pulse) {
@@ -164,44 +119,9 @@ function jadeBone(x0, y0, x1, y1, width, pulse) {
   ctx.restore();
 }
 
-function boneAspect(a, b) {
-  if (a <= 17 && b <= 17 && (a === 0 || b - a > 1)) return 0.22;
-  if (TIPS.indexOf(b) >= 0) return 0.16;
-  return 0.2;
-}
 
-function boneWidth(a, b, L) {
-  return Math.max(6, Math.min(28, L * boneAspect(a, b)));
-}
-
-function boneHz(a, b, lm) {
-  const d = Math.max(span(lm, a, b) / (span(lm, 0, 9) || 1e-6), 0.05);
-  return Math.min(24, 13.2 * (boneAspect(a, b) / 0.22) / d);
-}
-
-function leftover(x0, y0, x1, y1, h) {
-  const dx = x1 - x0;
-  const dy = y1 - y0;
-  const L = Math.hypot(dx, dy);
-  if (L < 3 || Math.abs(h) <= MARBLE) return;
-  const nx = -dy / L;
-  const ny = dx / L;
-  const midX = (x0 + x1) / 2;
-  const midY = (y0 + y1) / 2;
-  const len = Math.max(-36, Math.min(36, h * 28));
-  ctx.strokeStyle = "rgba(232,236,228,0.9)";
-  ctx.lineWidth = 1.25;
-  ctx.beginPath();
-  ctx.moveTo(midX, midY);
-  ctx.lineTo(midX + nx * len, midY + ny * len);
-  ctx.stroke();
-}
-
-function marbleMark(x, y) {
-  ctx.fillStyle = "rgba(231,225,214,0.95)";
-  ctx.beginPath();
-  ctx.arc(x, y, 3.2, 0, Math.PI * 2);
-  ctx.fill();
+function seen(p) {
+  return !!p && (p.visibility == null || p.visibility >= 0.5);
 }
 
 function place(lm) {
@@ -213,56 +133,218 @@ function place(lm) {
   return lm.map((p) => [ox + (1 - p.x) * vw * scale, oy + p.y * vh * scale]);
 }
 
-function drawHand(lm, cut) {
-  const t = performance.now() * 0.001;
-  const pts = place(lm);
-  ctx.clearRect(0, 0, innerWidth, innerHeight);
-  BONES.forEach(([a, b], i) => {
-    const [x0, y0] = pts[a];
-    const [x1, y1] = pts[b];
-    const pulse = 0.72 + 0.28 * Math.sin(t * boneHz(a, b, lm) * Math.PI * 2);
-    jadeBone(x0, y0, x1, y1, boneWidth(a, b, Math.hypot(x1 - x0, y1 - y0)), pulse);
-    leftover(x0, y0, x1, y1, cut.H[i]);
-  });
-  for (let i = 0; i < pts.length; i++) {
-    const [x, y] = pts[i];
-    const r = i === 0 ? 7 : 3.4;
-    const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.2, x, y, r);
-    g.addColorStop(0, "rgba(236,255,244,0.95)");
-    g.addColorStop(0.55, "rgba(70,170,130,0.9)");
-    g.addColorStop(1, "rgba(8,30,24,0.2)");
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  const [wx, wy] = pts[0];
-  const [mx, my] = pts[9];
-  const ax = mx - wx;
-  const ay = my - wy;
-  const al = Math.hypot(ax, ay) || 1;
-  marbleMark(wx + (-ay / al) * 28, wy + (ax / al) * 28);
-  const spanN = Math.hypot(lm[9].x - lm[0].x, lm[9].y - lm[0].y);
-  window.__handShadow = { x: pts[9][0], y: pts[9][1], span: Math.hypot(pts[9][0] - pts[0][0], pts[9][1] - pts[0][1]), near: Math.max(0, Math.min(1, (spanN - 0.12) / 0.22)), on: true };
+function mid(a, b, t = 0.5) {
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 }
 
-function drive(lm, cut) {
+function dir(a, b) {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const L = Math.hypot(dx, dy) || 1;
+  return { x: dx / L, y: dy / L, L };
+}
+
+function go(p, d, s) {
+  return [p[0] + d.x * s, p[1] + d.y * s];
+}
+
+function chain(a, b, n) {
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(mid(a, b, n === 1 ? 0 : i / (n - 1)));
+  return out;
+}
+
+function qbez(a, c, b, n) {
+  const out = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const u = 1 - t;
+    out.push([
+      u * u * a[0] + 2 * u * t * c[0] + t * t * b[0],
+      u * u * a[1] + 2 * u * t * c[1] + t * t * b[1],
+    ]);
+  }
+  return out;
+}
+
+function link(points, w, bag, bone) {
+  for (let i = 1; i < points.length; i++) bag.push([points[i - 1], points[i], w, bone]);
+}
+
+function ring(c, rx, ry, w, bag) {
+  const n = 8;
+  const pts = [];
+  for (let i = 0; i <= n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    pts.push([c[0] + Math.cos(a) * rx, c[1] + Math.sin(a) * ry]);
+  }
+  link(pts, w, bag, false);
+}
+
+function strut(x0, y0, x1, y1, w) {
+  const L = Math.hypot(x1 - x0, y1 - y0);
+  if (L < 1.2) return;
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "rgba(18,48,38,0.88)";
+  ctx.lineWidth = w;
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.lineTo(x1, y1);
+  ctx.stroke();
+  ctx.strokeStyle = "rgba(226,255,238,0.75)";
+  ctx.lineWidth = Math.max(0.7, w * 0.34);
+  ctx.stroke();
+}
+
+function node(x, y, r) {
+  const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
+  g.addColorStop(0, "rgba(236,255,244,0.95)");
+  g.addColorStop(0.55, "rgba(70,170,130,0.92)");
+  g.addColorStop(1, "rgba(8,30,24,0.05)");
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawBody(lm) {
+  const pts = place(lm);
+  const at = (i) => (seen(lm[i]) ? pts[i] : null);
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  const bag = [];
+  const knots = [];
+  const ls = at(11);
+  const rs = at(12);
+  const sw = ls && rs ? dir(ls, rs).L : 140;
+  const w = Math.max(2.4, Math.min(7, sw * 0.02));
+  const nose = at(0);
+  const le = at(2);
+  const re = at(5);
+  const lear = at(7);
+  const rear = at(8);
+  if (nose && le && re && lear && rear) {
+    const eyeMid = mid(le, re);
+    const earMid = mid(lear, rear);
+    const up = dir(earMid, eyeMid);
+    const earSpan = dir(lear, rear).L;
+    const crown = go(eyeMid, up, earSpan * 0.7);
+    const occiput = go(earMid, up, -earSpan * 0.22);
+    link(qbez(lear, crown, rear, 8), w * 1.35, bag, true);
+    link(qbez(lear, occiput, rear, 6), w * 1.05, bag, true);
+    link([crown, eyeMid, nose], w, bag, true);
+    link([lear, le, eyeMid, re, rear], w * 0.85, bag, false);
+    ring(le, earSpan * 0.13, earSpan * 0.16, w * 0.7, bag);
+    ring(re, earSpan * 0.13, earSpan * 0.16, w * 0.7, bag);
+    const ml = at(9);
+    const mr = at(10);
+    const mouth = ml && mr ? mid(ml, mr) : go(nose, up, -earSpan * 0.26);
+    link([eyeMid, nose, mouth], w * 0.75, bag, false);
+    const jawL = ml || go(mouth, dir(rear, lear), earSpan * 0.16);
+    const jawR = mr || go(mouth, dir(lear, rear), earSpan * 0.16);
+    const chin = go(mouth, up, -earSpan * 0.2);
+    link([lear, jawL, chin, jawR, rear], w * 0.95, bag, true);
+    knots.push([crown, w * 1.3], [chin, w * 1.15], [le, w * 0.7], [re, w * 0.7], [nose, w * 0.8]);
+  }
+  let frame = null;
+  if (ls && rs) {
+    const shoulder = mid(ls, rs);
+    const side = dir(ls, rs);
+    let skullBase;
+    let down;
+    if (lear && rear) {
+      skullBase = mid(lear, rear);
+      down = dir(skullBase, shoulder);
+    } else {
+      const perp = { x: -side.y, y: side.x };
+      const towardTop = perp.y > 0 ? { x: -perp.x, y: -perp.y } : perp;
+      skullBase = go(shoulder, towardTop, sw * 0.38);
+      down = dir(skullBase, shoulder);
+    }
+    const cervical = chain(skullBase, shoulder, 7);
+    link(cervical, w * 1.7, bag, true);
+    cervical.forEach((p) => knots.push([p, w * 0.85]));
+    const lh = at(23);
+    const rh = at(24);
+    const hip = lh && rh ? mid(lh, rh) : null;
+    const end = hip || go(shoulder, down, sw * 1.15);
+    const ribEnd = hip ? mid(shoulder, hip, 12 / 17) : end;
+    const thoracic = chain(shoulder, ribEnd, 12);
+    link(thoracic, w * 1.85, bag, true);
+    thoracic.forEach((p) => knots.push([p, w * 0.9]));
+    if (hip) {
+      const lumbar = chain(ribEnd, hip, 5);
+      link(lumbar, w * 1.9, bag, true);
+      lumbar.forEach((p) => knots.push([p, w]));
+    }
+    const sternums = [];
+    for (let i = 0; i < 12; i++) {
+      const vert = thoracic[i];
+      const belly = Math.sin(Math.PI * Math.min(1, (i + 0.55) / 8.2));
+      let half = sw * 0.5 * (0.28 + 0.68 * belly);
+      if (i >= 10) half *= 0.55;
+      const left = [vert[0] - side.x * half, vert[1] - side.y * half];
+      const right = [vert[0] + side.x * half, vert[1] + side.y * half];
+      const drop = sw * (i < 7 ? 0.018 * (i + 1) : 0.12);
+      const stern = [vert[0] + down.x * drop, vert[1] + down.y * drop];
+      if (i >= 10) {
+        link([vert, left], w * 0.72, bag, false);
+        link([vert, right], w * 0.72, bag, false);
+      } else if (i >= 7) {
+        link(qbez(vert, left, mid(left, stern, 0.62), 5), w * 0.72, bag, false);
+        link(qbez(vert, right, mid(right, stern, 0.62), 5), w * 0.72, bag, false);
+      } else {
+        link(qbez(vert, left, stern, 5), w * 0.8, bag, false);
+        link(qbez(vert, right, stern, 5), w * 0.8, bag, false);
+        sternums.push(stern);
+      }
+    }
+    if (sternums.length > 1) link(sternums, w * 0.95, bag, true);
+    frame = true;
+  }
+  for (const [a, b, width, bone] of bag) {
+    const long = Math.hypot(b[0] - a[0], b[1] - a[1]) >= 8;
+    if (bone && long) jadeBone(a[0], a[1], b[0], b[1], Math.max(6, width * 2.1), 0.35);
+    else strut(a[0], a[1], b[0], b[1], width);
+  }
+  for (const [p, r] of knots) node(p[0], p[1], Math.max(2.2, r));
+  const wristLm = seen(lm[16]) ? 16 : seen(lm[15]) ? 15 : -1;
+  if (wristLm >= 0) {
+    const index = wristLm === 16 ? 20 : 19;
+    const shoulderN = ls && rs ? Math.hypot(lm[11].x - lm[12].x, lm[11].y - lm[12].y) : 0.25;
+    let near = 0.4;
+    if (seen(lm[index])) {
+      const reach = Math.hypot(lm[index].x - lm[wristLm].x, lm[index].y - lm[wristLm].y) / (shoulderN || 0.25);
+      near = Math.min(1, Math.max(0, (reach - 0.22) / 0.5));
+    }
+    window.__handShadow = { x: pts[wristLm][0], y: pts[wristLm][1], span: sw, near, on: true };
+  } else if (window.__handShadow) window.__handShadow.on = false;
+  return frame;
+}
+
+function drive(lm) {
   const env = window.__handEnv;
-  if (!env) return;
-  const tip = { x: 1 - lm[8].x, y: lm[8].y };
-  const opened = cut.omega < (openState ? -0.35 : -0.55);
+  const wrist = seen(lm[16]) ? lm[16] : seen(lm[15]) ? lm[15] : null;
+  if (!env || !wrist) return;
+  const tip = { x: 1 - wrist.x, y: wrist.y };
+  const shoulder = seen(lm[11]) && seen(lm[12]) ? Math.hypot(lm[11].x - lm[12].x, lm[11].y - lm[12].y) : 0.25;
+  const index = seen(lm[20]) ? lm[20] : seen(lm[19]) ? lm[19] : null;
+  let openAmt = 0.4;
+  if (index) {
+    const reach = Math.hypot(index.x - wrist.x, index.y - wrist.y) / (shoulder || 0.25);
+    openAmt = Math.min(1, Math.max(0, (reach - 0.22) / 0.5));
+  }
+  const opened = openAmt > (openState ? 0.35 : 0.55);
   if (opened && prev) {
     const dx = (tip.x - prev.x) * innerWidth;
     const dy = (tip.y - prev.y) * innerHeight;
     if (dx * dx + dy * dy > 16) env.turn(dx, dy);
   }
   prev = tip;
-  if (opened) env.reach(openness(lm));
+  if (opened) env.reach(openAmt);
   else env.aim();
   if (opened && !openState) {
     env.release();
-    const palm = lm[9];
-    env.ripple((0.5 - (1 - palm.x)) * 6, (palm.y - 0.55) * 6);
+    env.ripple((0.5 - (1 - wrist.x)) * 6, (wrist.y - 0.55) * 6);
   }
   openState = opened;
 }
@@ -281,19 +363,19 @@ async function start() {
   const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 640, height: 480 }, audio: false });
   video.srcObject = stream;
   await video.play();
-  const { HandLandmarker, FilesetResolver } = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.17");
+  const { PoseLandmarker, FilesetResolver } = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.17");
   const vision = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.17/wasm");
   const options = {
     baseOptions: {
-      modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+      modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
     },
     runningMode: "VIDEO",
-    numHands: 1,
+    numPoses: 1,
   };
   try {
-    landmarker = await HandLandmarker.createFromOptions(vision, { ...options, baseOptions: { ...options.baseOptions, delegate: "GPU" } });
+    landmarker = await PoseLandmarker.createFromOptions(vision, { ...options, baseOptions: { ...options.baseOptions, delegate: "GPU" } });
   } catch {
-    landmarker = await HandLandmarker.createFromOptions(vision, { ...options, baseOptions: { ...options.baseOptions, delegate: "CPU" } });
+    landmarker = await PoseLandmarker.createFromOptions(vision, { ...options, baseOptions: { ...options.baseOptions, delegate: "CPU" } });
   }
   btn.remove();
   requestAnimationFrame(tick);
@@ -304,14 +386,11 @@ function tick(t) {
     lastStamp = t;
     const result = landmarker.detectForVideo(video, t);
     const raw = result.landmarks && result.landmarks[0];
-    if (raw) {
+    if (raw && raw.length >= 33) {
       const lm = follow(raw);
-      const cut = stone(lm);
-      drawHand(lm, cut);
-      drive(lm, cut);
-    } else {
-      loseHand();
-    }
+      drawBody(lm);
+      drive(lm);
+    } else loseHand();
   }
   requestAnimationFrame(tick);
 }
