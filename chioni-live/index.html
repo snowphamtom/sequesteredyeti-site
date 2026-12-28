@@ -566,7 +566,7 @@ try{
 
 /* ================= HER LIFE ================= */
 const LD=nrm([.6,Math.SQRT1_2,-.37]),LC=[1,.992,.973].map(x=>x*1.9),AMB=[.105,.115,.135];   /* fill = key 1.9 / 16: four stops under, low-key studio */
-const RINGS=[];let mt=0,now=0;
+const RINGS=[];let mt=0,now=0,herTouch=0;
 const IN={hold:2*CYC,swing:6*CYC,glide:12*CYC},INEND=IN.hold+IN.swing*.6+IN.glide;
 /* the leaves open 108 degrees (3/5 of a half turn) into her realm, eased; outside the arrival they stand open */
 function doorAngle(){const t=DOOR?(now-IN.hold)/IN.swing:1,u=clamp(t,0,1);return .6*Math.PI*u*u*(3-2*u);}
@@ -685,7 +685,7 @@ function drawHandShadow(VP,IVP){
  const coal=rayBox([-13.2,-3.8,DZS+15],[-2.4,6.8,DZS+23]);if(coal)hits.push(coal);
  const keep=rayBox([-4600,1600,-28600],[4600,10400,-19400],90000);if(keep)hits.push(keep);
  {const c0=[0,CY0+CH*.45,0],rad=Math.max(CW,CH)*.42,oc=sub(c0,eye),b=dot(oc,dir),d2=dot(oc,oc)-b*b,r2=rad*rad;
-  if(d2<=r2){const h=Math.sqrt(r2-d2),t=b-h;if(t>.3){const p=add(eye,scl(dir,t));hits.push({p,n:nrm(sub(p,c0)),t});}}}
+  if(d2<=r2){const h=Math.sqrt(r2-d2),t=b-h;if(t>.3){const p=add(eye,scl(dir,t));hits.push({p,n:nrm(sub(p,c0)),t,her:1});}}}
  let hit=null,seen=false;for(const h of hits)if(!hit||h.t<hit.t)hit=h;
  if(hit)seen=true;
  if(!hit){const hand=add(eye,scl(dir,cam.d*(.95-S.near*.6)));let y=groundY(hand[0],hand[2]);const down=scl(LD,-1);
@@ -701,16 +701,22 @@ function drawHandShadow(VP,IVP){
 precision highp float;layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uC,uT,uB;uniform float uR;out vec2 vP;
 void main(){vP=aP;gl_Position=uVP*vec4(uC+uT*aP.x*uR+uB*aP.y*uR,1.);}`;
   const fs=`#version 300 es
-precision highp float;in vec2 vP;uniform float uA;out vec4 o;
-void main(){float r=length(vP);if(r>1.)discard;float body=smoothstep(1.,.15,r);float rim=smoothstep(.78,.96,r)*(1.-smoothstep(.96,1.,r));
+precision highp float;in vec2 vP;uniform float uA;uniform vec3 uHot;out vec4 o;
+void main(){float r=length(vP);if(r>1.)discard;float body=smoothstep(1.,.15,r);
+ if(dot(uHot,uHot)>1e-4){float c=smoothstep(1.,.02,r);o=vec4(uHot*c,c);return;}
+ float rim=smoothstep(.78,.96,r)*(1.-smoothstep(.96,1.,r));
  o=vec4(0.,0.,0.,body*uA)+vec4(.45,.62,.55,rim*.9);}`;
   try{handSh={p:prog(vs,fs)};const P=[],N=24;for(let i=0;i<N;i++){const t0=i/N*6.2831853,t1=(i+1)/N*6.2831853;P.push(0,0,Math.cos(t0),Math.sin(t0),Math.cos(t1),Math.sin(t1));}
    handSh.v=gl.createVertexArray();gl.bindVertexArray(handSh.v);vbuf(new Float32Array(P),0,2);handSh.n=N*3;gl.bindVertexArray(null);}catch(e){fail(e);handSh=null;return;}}
  gl.useProgram(handSh.p.p);gl.uniformMatrix4fv(U(handSh.p,"uVP"),false,VP);
  gl.uniform3f(U(handSh.p,"uC"),at[0],at[1],at[2]);gl.uniform3f(U(handSh.p,"uT"),T[0],T[1],T[2]);gl.uniform3f(U(handSh.p,"uB"),B[0],B[1],B[2]);
- gl.uniform1f(U(handSh.p,"uR"),radius);gl.uniform1f(U(handSh.p,"uA"),alpha);
+ gl.uniform1f(U(handSh.p,"uR"),radius);gl.uniform1f(U(handSh.p,"uA"),alpha);gl.uniform3f(U(handSh.p,"uHot"),0,0,0);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.DEPTH_TEST);gl.depthMask(false);
- gl.bindVertexArray(handSh.v);gl.drawArrays(gl.TRIANGLES,0,handSh.n);gl.bindVertexArray(null);gl.depthMask(true);gl.disable(gl.BLEND);}
+ gl.bindVertexArray(handSh.v);gl.drawArrays(gl.TRIANGLES,0,handSh.n);
+ if(hit.her&&S.kind){herTouch=now+.32;const hot=S.kind==="fire"?[1,.42,.08]:[.72,.84,1];
+  gl.blendFunc(gl.ONE,gl.ONE);gl.uniform3f(U(handSh.p,"uHot"),hot[0],hot[1],hot[2]);gl.uniform1f(U(handSh.p,"uR"),radius*(S.kind==="fire"?1.7:1.15));
+  gl.drawArrays(gl.TRIANGLES,0,handSh.n);gl.uniform3f(U(handSh.p,"uHot"),0,0,0);}
+ gl.bindVertexArray(null);gl.depthMask(true);gl.disable(gl.BLEND);}
 function frame(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*dpr),h=Math.floor(innerHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}W=w;H=h;
  /* the light's depth map, 24 m x SZ across, round the stone */
  LVf=mmul(ortho(12*SZ,2*SZ,60*SZ),look(add([0,0,0],scl(LD,30*SZ)),[0,0,0],[0,1,0]));
@@ -1531,7 +1537,7 @@ function drawWhiskers(VP,mir){if(!WHS.v)return;const P=WHS.p,vp=gl.getParameter(
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.bindVertexArray(WHS.v);gl.drawElements(gl.TRIANGLES,WHS.n,gl.UNSIGNED_SHORT,0);
  gl.depthMask(dm);if(!wb)gl.disable(gl.BLEND);}
 /* her breath (1% girth, 0.6% height, on T4 = 2.88 s) and her float on nested time, as one transform of her local frame */
-function sculptXf(){const br=Math.sin(2*Math.PI*now/T4);return [MPP*(1+.010*br),MPP*(1+.006*br),CY0+.0015*SZ*Math.sin(2*Math.PI*now/(T4*PHI)),0];}
+function sculptXf(){const br=Math.sin(2*Math.PI*now/T4);const left=herTouch-now;const fl=left>0?Math.sin(left*26)*left*1.4:0;return [MPP*(1+.010*br),MPP*(1+.006*br),CY0+.0015*SZ*Math.sin(2*Math.PI*now/(T4*PHI))+fl,0];}
 function drawChioni(VP,mir){const Z=SCZ;if(!Z||chReady<1)return;const P=Z.P;gl.useProgram(P.p);gl.uniform4fv(U(P,"uFx"),FXU);
  gl.uniformMatrix4fv(U(P,"uVP"),false,VP);gl.uniform3fv(U(P,"uCam"),cam.ve||cam.eye);gl.uniform4fv(U(P,"uXf"),sculptXf());
  gl.uniform1f(U(P,"uTime"),now);gl.uniform1f(U(P,"uMirY"),mir?PH:0);gl.uniform1f(U(P,"uFade"),mir?1:0);gl.uniform1f(U(P,"uEY"),eggY());
@@ -1841,4 +1847,4 @@ window.__snow={cam,PR,PH,ECO,FX};
 let tp=performance.now();
 function loop(t){try{const dt=Math.min(.05,(t-tp)/1000);tp=t;camStep(dt);update(FX.hold?0:dt);if(!FX.hold)ecoStep(dt);frame();}catch(e){fail(e);return;}requestAnimationFrame(loop);}
 if(PST)requestAnimationFrame(loop);
-</script><script type="module" src="hand.js?v=magic"></script><a id="hive-home" href="/" aria-label="Sequestered Yeti, home" style="position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#07080db3;color:#e8c87e;border:1px solid #c9a45c80;font:20px/1 system-ui,sans-serif;text-decoration:none">←</a></body></html>
+</script><script type="module" src="hand.js?v=her"></script><a id="hive-home" href="/" aria-label="Sequestered Yeti, home" style="position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#07080db3;color:#e8c87e;border:1px solid #c9a45c80;font:20px/1 system-ui,sans-serif;text-decoration:none">←</a></body></html>

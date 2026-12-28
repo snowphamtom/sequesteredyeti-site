@@ -7,8 +7,6 @@ const BONES = [
   [5, 9], [9, 13], [13, 17],
 ];
 const TIPS = [4, 8, 12, 16, 20];
-const MARBLE = 0.000127;
-const FINGERS = [[5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]];
 
 const btn = document.createElement("button");
 btn.type = "button";
@@ -60,38 +58,6 @@ function openness(lm) {
   let s = 0;
   for (const i of TIPS) s += Math.hypot(lm[i].x - w.x, lm[i].y - w.y);
   return Math.min(1, Math.max(0, (s / TIPS.length - 0.12) / 0.22));
-}
-
-function span(lm, a, b) {
-  return Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y);
-}
-
-function stone(lm) {
-  const r = span(lm, 0, 9) || 1e-6;
-  const kern = (a, b) => {
-    const dx = (lm[a].x - lm[b].x) / r;
-    const dy = (lm[a].y - lm[b].y) / r;
-    return Math.exp(-0.5 * (dx * dx + dy * dy));
-  };
-  const DK = (a, b) => Math.sqrt(Math.max(0, 2 - 2 * kern(a, b)));
-  const dOf = (a, b) => span(lm, a, b) / r;
-  let num = 0;
-  let den = 0;
-  const rows = BONES.map(([a, b]) => {
-    const d = dOf(a, b);
-    const g = DK(a, b);
-    num += d * g;
-    den += g * g;
-    return { a, b, d, g };
-  });
-  const lambda = den > 0 ? Math.max(0, num / den) : 0;
-  const H = rows.map((row) => row.d - lambda * row.g);
-  const hold = (a, b) => dOf(a, b) - lambda * DK(a, b);
-  let omega = 0;
-  for (const f of FINGERS) {
-    omega += hold(f[0], f[1]) + hold(f[1], f[2]) + hold(f[2], f[3]) - hold(f[0], f[3]);
-  }
-  return { H, omega: omega / FINGERS.length };
 }
 
 function jadeBone(x0, y0, x1, y1, width, pulse) {
@@ -172,36 +138,6 @@ function boneAspect(a, b) {
 
 function boneWidth(a, b, L) {
   return Math.max(6, Math.min(28, L * boneAspect(a, b)));
-}
-
-function boneHz(a, b, lm) {
-  const d = Math.max(span(lm, a, b) / (span(lm, 0, 9) || 1e-6), 0.05);
-  return Math.min(24, 13.2 * (boneAspect(a, b) / 0.22) / d);
-}
-
-function leftover(x0, y0, x1, y1, h) {
-  const dx = x1 - x0;
-  const dy = y1 - y0;
-  const L = Math.hypot(dx, dy);
-  if (L < 3 || Math.abs(h) <= MARBLE) return;
-  const nx = -dy / L;
-  const ny = dx / L;
-  const midX = (x0 + x1) / 2;
-  const midY = (y0 + y1) / 2;
-  const len = Math.max(-36, Math.min(36, h * 28));
-  ctx.strokeStyle = "rgba(232,236,228,0.9)";
-  ctx.lineWidth = 1.25;
-  ctx.beginPath();
-  ctx.moveTo(midX, midY);
-  ctx.lineTo(midX + nx * len, midY + ny * len);
-  ctx.stroke();
-}
-
-function marbleMark(x, y) {
-  ctx.fillStyle = "rgba(231,225,214,0.95)";
-  ctx.beginPath();
-  ctx.arc(x, y, 3.2, 0, Math.PI * 2);
-  ctx.fill();
 }
 
 function place(lm) {
@@ -326,16 +262,13 @@ function magic(pts, open) {
   if (open <= 0.42) drawBolt();
 }
 
-function drawHand(lm, cut) {
-  const t = performance.now() * 0.001;
+function drawHand(lm) {
   const pts = place(lm);
   ctx.clearRect(0, 0, innerWidth, innerHeight);
-  BONES.forEach(([a, b], i) => {
+  BONES.forEach(([a, b]) => {
     const [x0, y0] = pts[a];
     const [x1, y1] = pts[b];
-    const pulse = 0.72 + 0.28 * Math.sin(t * boneHz(a, b, lm) * Math.PI * 2);
-    jadeBone(x0, y0, x1, y1, boneWidth(a, b, Math.hypot(x1 - x0, y1 - y0)), pulse);
-    leftover(x0, y0, x1, y1, cut.H[i]);
+    jadeBone(x0, y0, x1, y1, boneWidth(a, b, Math.hypot(x1 - x0, y1 - y0)), 0.82);
   });
   for (let i = 0; i < pts.length; i++) {
     const [x, y] = pts[i];
@@ -349,29 +282,25 @@ function drawHand(lm, cut) {
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
   }
-  const [wx, wy] = pts[0];
-  const [mx, my] = pts[9];
-  const ax = mx - wx;
-  const ay = my - wy;
-  const al = Math.hypot(ax, ay) || 1;
-  marbleMark(wx + (-ay / al) * 28, wy + (ax / al) * 28);
   const spanN = Math.hypot(lm[9].x - lm[0].x, lm[9].y - lm[0].y);
-  window.__handShadow = { x: pts[9][0], y: pts[9][1], span: Math.hypot(pts[9][0] - pts[0][0], pts[9][1] - pts[0][1]), near: Math.max(0, Math.min(1, (spanN - 0.12) / 0.22)), on: true };
-  magic(pts, openness(lm));
+  const open = openness(lm);
+  window.__handShadow = { x: pts[9][0], y: pts[9][1], span: Math.hypot(pts[9][0] - pts[0][0], pts[9][1] - pts[0][1]), near: Math.max(0, Math.min(1, (spanN - 0.12) / 0.22)), on: true, kind: open > 0.42 ? "fire" : "bolt" };
+  magic(pts, open);
 }
 
-function drive(lm, cut) {
+function drive(lm) {
   const env = window.__handEnv;
   if (!env) return;
   const tip = { x: 1 - lm[8].x, y: lm[8].y };
-  const opened = cut.omega < (openState ? -0.35 : -0.55);
+  const open = openness(lm);
+  const opened = open > (openState ? 0.38 : 0.52);
   if (opened && prev) {
     const dx = (tip.x - prev.x) * innerWidth;
     const dy = (tip.y - prev.y) * innerHeight;
     if (dx * dx + dy * dy > 16) env.turn(dx, dy);
   }
   prev = tip;
-  if (opened) env.reach(openness(lm));
+  if (opened) env.reach(open);
   else env.aim();
   if (opened && !openState) {
     env.release();
@@ -422,9 +351,8 @@ function tick(t) {
     const raw = result.landmarks && result.landmarks[0];
     if (raw) {
       const lm = follow(raw);
-      const cut = stone(lm);
-      drawHand(lm, cut);
-      drive(lm, cut);
+      drawHand(lm);
+      drive(lm);
     } else {
       loseHand();
     }
