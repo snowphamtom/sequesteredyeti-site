@@ -213,6 +213,119 @@ function place(lm) {
   return lm.map((p) => [ox + (1 - p.x) * vw * scale, oy + p.y * vh * scale]);
 }
 
+const embers = [];
+let bolt = null;
+let boltAt = 0;
+
+function jag(x0, y0, x1, y1, sway) {
+  const out = [[x0, y0]];
+  const n = 7;
+  for (let i = 1; i < n; i++) {
+    const t = i / n;
+    const x = x0 + (x1 - x0) * t;
+    const y = y0 + (y1 - y0) * t;
+    const nx = -(y1 - y0);
+    const ny = x1 - x0;
+    const L = Math.hypot(nx, ny) || 1;
+    const j = (Math.random() - 0.5) * sway * Math.sin(Math.PI * t);
+    out.push([x + (nx / L) * j, y + (ny / L) * j]);
+  }
+  out.push([x1, y1]);
+  return out;
+}
+
+function strokeBolt(points, width, color) {
+  ctx.beginPath();
+  ctx.moveTo(points[0][0], points[0][1]);
+  for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.stroke();
+}
+
+function feedFire(pts, open) {
+  const sources = [0, 5, 9, 13, 17, 4, 8, 12];
+  const n = 3 + Math.floor(open * 4);
+  for (let k = 0; k < n; k++) {
+    if (embers.length > 240) embers.shift();
+    const [x, y] = pts[sources[(Math.random() * sources.length) | 0]];
+    embers.push({
+      x: x + (Math.random() - 0.5) * 12,
+      y: y + (Math.random() - 0.5) * 8,
+      vx: (Math.random() - 0.5) * 0.7,
+      vy: -1.1 - Math.random() * 2.1,
+      life: 1,
+      decay: 0.016 + Math.random() * 0.02,
+      r: 2.2 + Math.random() * 5 * open,
+      hot: Math.random(),
+    });
+  }
+}
+
+function drawFire() {
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  for (let i = embers.length - 1; i >= 0; i--) {
+    const e = embers[i];
+    e.x += e.vx;
+    e.y += e.vy;
+    e.vy -= 0.03;
+    e.life -= e.decay;
+    if (e.life <= 0) {
+      embers.splice(i, 1);
+      continue;
+    }
+    const a = e.life * e.life;
+    const r = e.r * (0.35 + e.life);
+    ctx.fillStyle = e.hot > 0.72 ? `rgba(255,246,220,${a})` : e.hot > 0.38 ? `rgba(255,148,36,${a})` : `rgba(255,54,12,${a * 0.85})`;
+    ctx.beginPath();
+    ctx.arc(e.x, e.y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function castBolt(pts) {
+  const [wx, wy] = pts[0];
+  const [mx, my] = pts[9];
+  const dx = mx - wx;
+  const dy = my - wy;
+  const L = Math.hypot(dx, dy) || 1;
+  const reach = Math.min(220, Math.max(90, L * 2.2));
+  const main = jag(mx, my, mx + (dx / L) * reach, my + (dy / L) * reach, 28);
+  const arcs = [[4, 8], [8, 12], [12, 16], [16, 20], [5, 17]].map(([a, b]) => jag(pts[a][0], pts[a][1], pts[b][0], pts[b][1], 16));
+  bolt = { main, arcs };
+}
+
+function drawBolt() {
+  if (!bolt) return;
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  strokeBolt(bolt.main, 8, "rgba(70,130,255,0.38)");
+  strokeBolt(bolt.main, 2.4, "rgba(214,232,255,0.95)");
+  strokeBolt(bolt.main, 1, "rgba(255,255,255,0.95)");
+  for (const arc of bolt.arcs) {
+    strokeBolt(arc, 4.5, "rgba(130,80,255,0.32)");
+    strokeBolt(arc, 1.4, "rgba(236,226,255,0.85)");
+  }
+  ctx.restore();
+}
+
+function magic(pts, open) {
+  const now = performance.now();
+  if (open > 0.42) feedFire(pts, open);
+  else if (now - boltAt > 64) {
+    boltAt = now;
+    castBolt(pts);
+  }
+  if (open > 0.42) bolt = null;
+  else if (embers.length) embers.splice(0, Math.ceil(embers.length * 0.25));
+  drawFire();
+  if (open <= 0.42) drawBolt();
+}
+
 function drawHand(lm, cut) {
   const t = performance.now() * 0.001;
   const pts = place(lm);
@@ -244,6 +357,7 @@ function drawHand(lm, cut) {
   marbleMark(wx + (-ay / al) * 28, wy + (ax / al) * 28);
   const spanN = Math.hypot(lm[9].x - lm[0].x, lm[9].y - lm[0].y);
   window.__handShadow = { x: pts[9][0], y: pts[9][1], span: Math.hypot(pts[9][0] - pts[0][0], pts[9][1] - pts[0][1]), near: Math.max(0, Math.min(1, (spanN - 0.12) / 0.22)), on: true };
+  magic(pts, openness(lm));
 }
 
 function drive(lm, cut) {
@@ -271,6 +385,8 @@ function loseHand() {
   prev = null;
   smooth = null;
   openState = false;
+  embers.length = 0;
+  bolt = null;
   if (window.__handShadow) window.__handShadow.on = false;
   ctx.clearRect(0, 0, innerWidth, innerHeight);
 }
