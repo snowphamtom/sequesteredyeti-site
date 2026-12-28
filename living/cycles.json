@@ -541,7 +541,7 @@
   "terminal": false
  },
  "measuredSpace": {
-  "law": "One frequency line, octaves above A4=440. One length line, metres. A sound is not set equal to a light. The only hybrid is the Bragg law, used at two ranks.",
+  "law": "Every plate is joined. Counts stay counts. Frequencies go on one line, lengths on another, angles on a third. The Bragg law is shared at two ranks. arctan(4/3) is shared by the prior-art angle and the cloud arm. The display curve maps light after it is already a color. A sound is not set equal to a light.",
   "bragg": {
    "formula": "lambda = 2 * sum(n_i * d_i)",
    "rank1": "matched guanine pair: n*d equal, so lambda = 4 * 1.830 * d",
@@ -556,6 +556,27 @@
    "stackLambda120Nm": 878.4
   },
   "frequency": [
+   {
+    "name": "presenceReciprocal",
+    "Hz": 0.0008333333333333334,
+    "octavesAboveA4": -19.0102,
+    "tier": "DERIVED",
+    "note": "1/1200 s, the presence threshold. A reciprocal, not a pitch."
+   },
+   {
+    "name": "masterCycle",
+    "Hz": 0.028935185185185185,
+    "octavesAboveA4": -13.8924,
+    "tier": "DERIVED",
+    "note": "1/34.560 s, the 48-beat cycle. A reciprocal, not a pitch."
+   },
+   {
+    "name": "gait",
+    "Hz": 0.6944444444444444,
+    "octavesAboveA4": -9.3074,
+    "tier": "DERIVED",
+    "note": "1/1.440 s, the gait cycle and the walk beat. A reciprocal, not a pitch."
+   },
    {
     "name": "reportedClock",
     "Hz": 13.2,
@@ -613,11 +634,25 @@
     "note": "120 nm plate, quarter-wave, past red"
    },
    {
+    "name": "visibleLong",
+    "Hz": 399723277333333.3,
+    "octavesAboveA4": 39.7246,
+    "tier": "DERIVED",
+    "note": "750 nm, the long edge of spectrumDesign. A window edge, not a sample."
+   },
+   {
     "name": "wave612",
     "Hz": 489856957516339.9,
     "octavesAboveA4": 40.018,
     "tier": "DERIVED",
     "note": "locked sample wavelength 612 nm"
+   },
+   {
+    "name": "cloudSample610",
+    "Hz": 491463045901639.25,
+    "octavesAboveA4": 40.0227,
+    "tier": "DERIVED",
+    "note": "Drawn Through blackbody sample, 610 nm. Not the locked 612 nm."
    },
    {
     "name": "guanineQuarter80",
@@ -638,7 +673,14 @@
     "Hz": 546070051001821.44,
     "octavesAboveA4": 40.1747,
     "tier": "DERIVED",
-    "note": "locked sample wavelength 549 nm"
+    "note": "locked sample wavelength 549 nm The cloud blackbody uses this same 549 nm."
+   },
+   {
+    "name": "cloudSample466",
+    "Hz": 643331454935622.2,
+    "octavesAboveA4": 40.4112,
+    "tier": "DERIVED",
+    "note": "Drawn Through blackbody sample, 466 nm. Not the locked 465 nm."
    },
    {
     "name": "wave465",
@@ -653,6 +695,13 @@
     "octavesAboveA4": 40.6155,
     "tier": "DERIVED",
     "note": "104 nm chitin + 40 nm air, representative TEM pair"
+   },
+   {
+    "name": "visibleShort",
+    "Hz": 788927521052631.5,
+    "octavesAboveA4": 40.7055,
+    "tier": "DERIVED",
+    "note": "380 nm, the short edge of spectrumDesign. A window edge, not a sample."
    }
   ],
   "length": [
@@ -693,10 +742,118 @@
     "note": "Cyanophrys herodotus SAXS"
    },
    {
+    "name": "visibleShort",
+    "m": 3.8e-07,
+    "tier": "DERIVED",
+    "note": "same mark as the frequency row"
+   },
+   {
+    "name": "wave465",
+    "m": 4.65e-07,
+    "tier": "DERIVED",
+    "note": "same mark as the frequency row, c=f\u03bb"
+   },
+   {
+    "name": "cloudSample466",
+    "m": 4.66e-07,
+    "tier": "DERIVED",
+    "note": "same mark as the frequency row. Not 465 nm."
+   },
+   {
+    "name": "wave549",
+    "m": 5.49e-07,
+    "tier": "DERIVED",
+    "note": "locked sample and the cloud's green sample. Same wavelength."
+   },
+   {
+    "name": "gyroidReflection",
+    "m": 5.5697e-07,
+    "tier": "DERIVED",
+    "note": "rounded Bragg rank-3 wavelength already on the Bragg block"
+   },
+   {
+    "name": "stackReflection80",
+    "m": 5.856e-07,
+    "tier": "DERIVED",
+    "note": "rounded Bragg rank-1 wavelength for the 80 nm plate"
+   },
+   {
     "name": "morphoRidgePitch",
     "m": 6e-07,
     "tier": "SOURCE",
     "note": "about 600 nm, Berthier"
+   },
+   {
+    "name": "cloudSample610",
+    "m": 6.1e-07,
+    "tier": "DERIVED",
+    "note": "same mark as the frequency row. Not 612 nm."
+   },
+   {
+    "name": "wave612",
+    "m": 6.12e-07,
+    "tier": "DERIVED",
+    "note": "same mark as the frequency row, c=f\u03bb"
+   },
+   {
+    "name": "visibleLong",
+    "m": 7.5e-07,
+    "tier": "DERIVED",
+    "note": "same mark as the frequency row"
+   },
+   {
+    "name": "stackReflection120",
+    "m": 8.784e-07,
+    "tier": "DERIVED",
+    "note": "rounded Bragg rank-1 wavelength for the 120 nm plate"
+   },
+   {
+    "name": "skinStack",
+    "m": 0.0008,
+    "tier": "DERIVED",
+    "note": "0.8 mm, carried from the three snow skin plates. One number, one stack."
+   },
+   {
+    "name": "voxelEdge",
+    "m": 0.0012903149327892543,
+    "tier": "DERIVED",
+    "note": "carried from snowPerfectLattice.voxelEdgeCm"
+   },
+   {
+    "name": "adultSkinStack",
+    "m": 0.0024,
+    "tier": "DERIVED",
+    "note": "2.4 mm, carried from snowSkinStratigraphyCube.adultStackMm"
+   },
+   {
+    "name": "cubeInch",
+    "m": 0.0254,
+    "tier": "DERIVED",
+    "note": "the matrix cube is defined as 1 inch"
+   },
+   {
+    "name": "snowBoundDepth",
+    "m": 0.05032228237878092,
+    "tier": "DERIVED",
+    "note": "snowPerfectLattice boundsCm[2]"
+   },
+   {
+    "name": "snowBoundWidth",
+    "m": 0.09290267516082631,
+    "tier": "DERIVED",
+    "note": "snowPerfectLattice boundsCm[0]"
+   },
+   {
+    "name": "snowBoundHeight",
+    "m": 0.15096684713634276,
+    "tier": "DERIVED",
+    "note": "snowPerfectLattice boundsCm[1]"
+   },
+   {
+    "name": "snowLength",
+    "m": 0.22,
+    "tier": "DERIVED",
+    "note": "22 cm, the stated length of that lattice"
    },
    {
     "name": "nephriteBarC1",
@@ -742,13 +899,142 @@
    "1,200,000 Hz is a caption, not a measured tone",
    "a pixel average is not a wavelength",
    "the flower drawing is not a photonic lattice; the repeat is not a few hundred nanometres",
-   "his Paris fork was not measured; pitches are the A4=440 reprint"
+   "his Paris fork was not measured; pitches are the A4=440 reprint",
+   "a beat period's reciprocal is not a pitch",
+   "610 nm is not 612 nm, and 466 nm is not 465 nm",
+   "the spiral angle and the prior-art angle are the same number and not the same object",
+   "the display curve is not a wavelength",
+   "a count of bones, voxels, scripts, or pixels is not a length"
   ],
   "joined": [
+   "ecosystem",
+   "spectrumDesign",
+   "optimalCombinationsJointMovement",
+   "cubePerspectivesStairsFiguresHand",
+   "dragonDesigned",
+   "dragonPhotorealSnow",
+   "snowMatrix48",
+   "snowMovementMechanics",
+   "snowVolumeMovements",
+   "snowSingularCoreCube",
+   "snowSkinStratigraphyCube",
+   "snowFlowerLifeSkinCube",
+   "snowFlowerCubeArcsNature",
    "jadeLatticeVesicaHowardCusp",
    "priorArtFlowerSuture",
+   "sphereCubeInteractionVesicaDeltoid",
+   "snowPerfectLattice",
+   "deadCodeRemoved",
    "chopinPleyelNephrite"
   ],
-  "terminal": false
+  "terminal": false,
+  "angle": [
+   {
+    "name": "spiralAndPriorArt",
+    "degrees": 53.13010235415598,
+    "tier": "DERIVED",
+    "note": "arctan(4/3). Prior-art thetaDeg, and the angle between a cloud arm and the outward radius. Same number. Not the same object."
+   },
+   {
+    "name": "neighborArc",
+    "degrees": 60,
+    "tier": "DERIVED",
+    "note": "carried from snowFlowerCubeArcsNature. A flower angle, not the spiral."
+   },
+   {
+    "name": "vesicaArc",
+    "degrees": 120,
+    "tier": "DERIVED",
+    "note": "carried from snowFlowerCubeArcsNature."
+   }
+  ],
+  "display": {
+   "law": "Hill's fit of the ACES reference rendering transform and the sRGB output transform, the function in the Drawn Through finish shader. Three.js r169 ships Narkowicz's different fit and it is not applied.",
+   "applied": "FIN only",
+   "threeAcesApplied": false,
+   "exposure": 1,
+   "cap": 60,
+   "tier": "DERIVED",
+   "grey": [
+    {
+     "scene": 0.18,
+     "hill": 0.105591,
+     "narkowiczNotApplied": 0.266899
+    },
+    {
+     "scene": 1,
+     "hill": 0.619115,
+     "narkowiczNotApplied": 0.803797
+    },
+    {
+     "scene": 4,
+     "hill": 0.909014,
+     "narkowiczNotApplied": 0.973417
+    },
+    {
+     "scene": 8,
+     "hill": 0.963039,
+     "narkowiczNotApplied": 1.0
+    },
+    {
+     "scene": 60,
+     "hill": 1.0,
+     "narkowiczNotApplied": 1.0
+    }
+   ],
+   "red4": {
+    "hill": [
+     1.0,
+     0.154313,
+     0.037482
+    ],
+    "narkowiczNotApplied": [
+     0.973417,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "sharedNumbers": [
+   {
+    "value": 1.3333333333333333,
+    "where": [
+     "vesicaAlmondRatio",
+     "cloud spiral coefficient 1.333",
+     "tan of the prior-art angle"
+    ],
+    "sameObject": false
+   },
+   {
+    "value": 549,
+    "unit": "nm",
+    "where": [
+     "locked sample wave549",
+     "Drawn Through blackbody green"
+    ],
+    "sameWavelength": true,
+    "sameUse": false
+   },
+   {
+    "value": 0.8,
+    "unit": "mm",
+    "where": [
+     "snowSkinStratigraphyCube",
+     "snowFlowerLifeSkinCube",
+     "snowFlowerCubeArcsNature"
+    ],
+    "sameObject": true
+   }
+  ],
+  "notMapped": [
+   "ecosystem",
+   "cubePerspectivesStairsFiguresHand",
+   "dragonDesigned",
+   "dragonPhotorealSnow",
+   "snowMovementMechanics",
+   "snowVolumeMovements",
+   "snowSingularCoreCube",
+   "deadCodeRemoved"
+  ]
  }
 }

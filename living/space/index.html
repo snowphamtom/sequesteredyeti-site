@@ -3,9 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="index,follow">
 <title>One measured space</title>
-<meta name="description" content="Every measured frequency on one line, every length on another. The stack and the gyroid share the Bragg law and nothing else.">
+<meta name="description" content="Every plate joined. Frequencies, lengths, and angles on their own lines. Bragg at two ranks. The display curve maps light after it is already a color.">
 <meta property="og:title" content="One measured space">
-<meta property="og:description" content="Frequencies and lengths on two lines. Tiers kept. Bragg law at two ranks.">
+<meta property="og:description" content="Counts stay counts. Shared numbers are marked. A sound is not a color.">
 <meta property="og:image" content="https://sequesteredyeti.art/hive/cards/living.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/look.css">
@@ -24,11 +24,15 @@ th{color:#e8c87e;font-weight:650}
 <p class="eyebrow">Living · one space</p>
 <h1>One measured space</h1>
 <p id="law">Loading the register.</p>
-<p>A sound is not a color. The only thing hybridized is the reflection rule: wavelength equals twice the sum of index times thickness. Her skin uses it in one direction. A butterfly scale's gyroid uses it along the (110) planes.</p>
+<p>A sound is not a color. Counts of bones, voxels, and scripts stay counts. What is hybridized is a shared rule or a shared number: the Bragg law at two ranks, arctan(4/3) for the prior-art angle and the cloud arm, and the display curve that runs only after the light is already a color.</p>
 <h2>Frequency, octaves above A4</h2>
 <table id="freq"><thead><tr><th>Mark</th><th>Octaves</th><th>Tier</th></tr></thead><tbody></tbody></table>
 <h2>Length</h2>
 <table id="len"><thead><tr><th>Mark</th><th>Metres</th><th>Tier</th></tr></thead><tbody></tbody></table>
+<h2>Angle</h2>
+<table id="ang"><thead><tr><th>Mark</th><th>Degrees</th><th>Tier</th></tr></thead><tbody></tbody></table>
+<h2>Display, scene grey to the screen</h2>
+<table id="disp"><thead><tr><th>Scene</th><th>Hill, applied</th><th>Narkowicz, not applied</th></tr></thead><tbody></tbody></table>
 <p id="held"></p>
 <p><a href="../cycles.json">cycles.json</a> · <a href="../">up to /living/</a></p>
 </main>
@@ -54,11 +58,13 @@ fetch("../cycles.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   const s=d.measuredSpace;
   if(!s){$("#law").textContent="The register has no measured space yet.";return}
   $("#law").textContent=s.law;
-  const fb=$("#freq tbody"), lb=$("#len tbody");
+  const fb=$("#freq tbody"), lb=$("#len tbody"), ab=$("#ang tbody"), db=$("#disp tbody");
   s.frequency.forEach(p=>row(fb,[p.name+" · "+sci(p.Hz), (p.octavesAboveA4>0?"+":"")+p.octavesAboveA4, p.tier]));
   s.length.forEach(p=>row(lb,[p.name, metres(p.m), p.tier]));
+  (s.angle||[]).forEach(p=>row(ab,[p.name, String(Math.round(p.degrees*1e4)/1e4), p.tier]));
+  (s.display&&s.display.grey||[]).forEach(p=>row(db,[String(p.scene), String(p.hill), String(p.narkowiczNotApplied)]));
   const b=s.bragg;
-  $("#held").textContent="Rank 1 stops at "+b.stackLambda80Nm+" nm for an 80 nm plate and "+b.stackLambda120Nm+" nm for a 120 nm plate. Rank 3, cell 331 nm, reflects near "+b.gyroidLambdaNm+" nm. Contrast "+b.contrast1D+" and "+b.contrast3D+". Neither gap closes every direction.";
+  $("#held").textContent="Rank 1 stops at "+b.stackLambda80Nm+" nm for an 80 nm plate and "+b.stackLambda120Nm+" nm for a 120 nm plate. Rank 3, cell 331 nm, reflects near "+b.gyroidLambdaNm+" nm. "+s.joined.length+" plates are joined. "+s.notMapped.length+" of them are counts only, so they are not on these lines.";
 }).catch(()=>{$("#law").textContent="The register could not be read."});
 </script>
 </body></html>
