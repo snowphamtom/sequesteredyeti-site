@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The numbers, overlapped</title>
+<style>
+html,body{margin:0;background:#07080d;height:100%}
+canvas{display:block;width:100%;height:100vh;height:100dvh;touch-action:none}
+p{position:fixed;left:14px;right:14px;bottom:12px;margin:0;font:12px/1.45 system-ui,sans-serif;color:#c9a45c}
+a{color:#e8c87e}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<p id="n">Reading the numbers. <a href="../space/">the figures</a></p>
+<script>
+const CMF=[[380,0.001368,3.9e-05,0.00645],[390,0.004243,0.00012,0.02005],[400,0.01431,0.000396,0.06785],[410,0.04351,0.00121,0.2074],[420,0.13438,0.004,0.6456],[430,0.2839,0.0116,1.3856],[440,0.34828,0.023,1.74706],[450,0.3362,0.038,1.77211],[460,0.2908,0.06,1.6692],[470,0.19536,0.09098,1.28764],[480,0.09564,0.13902,0.81295],[490,0.03201,0.20802,0.46518],[500,0.0049,0.323,0.272],[510,0.0093,0.503,0.1582],[520,0.06327,0.71,0.078249],[530,0.1655,0.862,0.04216],[540,0.2904,0.954,0.0203],[550,0.43345,0.99495,0.008749],[560,0.5945,0.995,0.0039],[570,0.7621,0.952,0.0021],[580,0.9163,0.87,0.00165],[590,1.0263,0.757,0.0011],[600,1.0622,0.631,0.0008],[610,1.0026,0.503,0.00034],[620,0.85445,0.381,0.00019],[630,0.6424,0.265,5e-05],[640,0.4479,0.175,2e-05],[650,0.2835,0.107,0],[660,0.1649,0.061,0],[670,0.0874,0.032,0],[680,0.04677,0.017,0],[690,0.0227,0.00821,0],[700,0.011359,0.004102,0],[710,0.00579,0.002091,0],[720,0.002899,0.001047,0],[730,0.00144,0.00052,0],[740,0.00069,0.000249,0],[750,0.000332,0.00012,0]];
+const C=299792458;
+function cmf(nm){
+  if(nm<=380) return CMF[0].slice(1);
+  if(nm>=750) return CMF[CMF.length-1].slice(1);
+  let i=1; while(CMF[i][0]<nm) i++;
+  const a=CMF[i-1], b=CMF[i], t=(nm-a[0])/(b[0]-a[0]);
+  return [0,1,2].map(k=>a[k+1]*(1-t)+b[k+1]*t);
+}
+function srgb(c){c=c<0?0:c; return Math.max(0,Math.min(1,c<=0.0031308?12.92*c:1.055*Math.pow(c,1/2.4)-0.055));}
+function locus(nm){
+  const [X,Y,Z]=cmf(nm);
+  const M=[[3.2406,-1.5372,-0.4986],[-0.9689,1.8758,0.0415],[0.0557,-0.2040,1.0570]];
+  const rgb=M.map(r=>r[0]*X+r[1]*Y+r[2]*Z);
+  const peak=Math.max(...rgb,1e-6);
+  return rgb.map(v=>Math.round(srgb(v/peak)*255));
+}
+function planck(nm,T){return Math.pow(nm,-5)/(Math.exp(1.4387769e7/(nm*T))-1);}
+function bb(T){
+  let X=0,Y=0,Z=0;
+  for(let nm=380;nm<=750;nm+=2){const b=planck(nm,T),m=cmf(nm); X+=b*m[0]; Y+=b*m[1]; Z+=b*m[2];}
+  const M=[[3.2406,-1.5372,-0.4986],[-0.9689,1.8758,0.0415],[0.0557,-0.2040,1.0570]];
+  const rgb=M.map(r=>r[0]*X/Y+r[1]+r[2]*Z/Y);
+  const peak=Math.max(...rgb,1e-6);
+  return rgb.map(v=>Math.round(srgb(v/peak)*255));
+}
+function bow(a){
+  const cen=[0.7390,0.7318,0.7135], sec=[0.8800,0.8930,0.9200];
+  return [0,1,2].map(i=>Math.exp(-(((a-cen[i])/0.03)**2))+0.43*Math.exp(-(((a-sec[i])/0.042)**2)));
+}
+const ROOTS=[4.730040744862704,7.853204624095838,10.995607838001671,14.137165491257464,17.27875965739948];
+function modeY(n,x){
+  const b=ROOTS[n], z=b*x;
+  const sig=(Math.cosh(b)-Math.cos(b))/(Math.sinh(b)-Math.sin(b));
+  return Math.cosh(z)+Math.cos(z)-sig*(Math.sinh(z)+Math.sin(z));
+}
+const cv=document.getElementById("c");
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const spec=new Map();
+let yMax=1e-9;
+for(let nm=380;nm<=750;nm++){const y=cmf(nm)[1]; if(y>yMax) yMax=y; spec.set(nm,locus(nm));}
+const temps=[];
+for(let T=1000;T<=6500;T+=80) temps.push([T,bb(T)]);
+function sunAt(T){
+  let i=1; while(i<temps.length && temps[i][0]<T) i++;
+  const a=temps[i-1], b=temps[Math.min(i,temps.length-1)];
+  return (T-a[0]<b[0]-T?a:b)[1];
+}
+const off=document.createElement("canvas");
+off.width=160; off.height=280;
+const octx=off.getContext("2d",{willReadFrequently:true});
+let gyZ=-1;
+function gyroid(z){
+  if(Math.abs(z-gyZ)<0.02) return;
+  gyZ=z;
+  const img=octx.createImageData(off.width,off.height);
+  const d=img.data, t=0.650;
+  const green=locus(556.97);
+  for(let y=0;y<off.height;y++){
+    const Y=y/off.height*Math.PI*4;
+    for(let x=0;x<off.width;x++){
+      const X=x/off.width*Math.PI*4;
+      const f=Math.sin(X)*Math.cos(Y)+Math.sin(Y)*Math.cos(z)+Math.sin(z)*Math.cos(X);
+      const e=Math.abs(f-t);
+      if(e>0.09) continue;
+      const dx=Math.cos(X)*Math.cos(Y)-Math.sin(z)*Math.sin(X);
+      const dy=-Math.sin(X)*Math.sin(Y)+Math.cos(Y)*Math.cos(z);
+      const dz=-Math.sin(Y)*Math.sin(z)+Math.cos(z)*Math.cos(X);
+      const a110=Math.abs(dx+dy)/Math.SQRT2;
+      const a111=Math.abs(dx+dy+dz)/Math.sqrt(3);
+      const a100=Math.max(Math.abs(dx),Math.abs(dy),Math.abs(dz));
+      const col=a110>=a111 && a110>=a100 ? green : [232,200,126];
+      const a=1-e/0.09;
+      const i=(y*off.width+x)*4;
+      d[i]=col[0]; d[i+1]=col[1]; d[i+2]=col[2]; d[i+3]=Math.round(210*a);
+    }
+  }
+  octx.putImageData(img,0,0);
+}
+function cluster(values){
+  const s=values.filter(v=>v>=380 && v<=900).sort((a,b)=>a-b);
+  const out=[];
+  s.forEach(v=>{
+    const last=out[out.length-1];
+    if(last && Math.abs(last-v)<0.001) return;
+    out.push(v);
+  });
+  return out;
+}
+fetch("../cycles.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
+  const s=d.measuredSpace;
+  const fromF=s.frequency.filter(p=>p.Hz>1e12).map(p=>C/p.Hz*1e9);
+  const fromL=s.length.map(p=>p.m*1e9);
+  const marks=cluster(fromF.concat(fromL));
+  const audible=s.frequency.map(p=>p.Hz).filter(h=>h>20 && h<4000).sort((a,b)=>a-b);
+  const inv=s.solution.displayInverse;
+  const fit=x=>(x*(x+inv.a)-inv.b)/(x*(inv.c*x+inv.d)+inv.e);
+  document.getElementById("n").innerHTML="One stroke where the values already meet. 465 stays off 466. 610 stays off 612. The lens is the 0.028 nm gap. <a href='../space/'>the figures</a>";
+  const dpr=Math.min(devicePixelRatio||1,2);
+  let w=0,h=0,ctx;
+  function fitSize(){
+    const W=cv.clientWidth||360, H=cv.clientHeight||640;
+    if(W===w && H===h) return;
+    w=W; h=H;
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    ctx=cv.getContext("2d");
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function frame(now){
+    fitSize();
+    const z=calm?1.2:now*0.00015;
+    gyroid(z);
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle="#07080d"; ctx.fillRect(0,0,w,h);
+    ctx.globalAlpha=0.9;
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(off,0,0,w,h);
+    ctx.imageSmoothingEnabled=true;
+    ctx.globalAlpha=1;
+    const age=calm?0:(1-Math.cos(now*0.0002))*0.75;
+    const T=6500*Math.pow(1+170*age,-1/3);
+    const sun=sunAt(T);
+    const sx=w*0.78, sy=h*0.14, R=Math.min(w,h)*0.16;
+    const g=ctx.createRadialGradient(sx,sy,0,sx,sy,R);
+    g.addColorStop(0,`rgba(${sun[0]},${sun[1]},${sun[2]},.95)`);
+    g.addColorStop(1,`rgba(${sun[0]},${sun[1]},${sun[2]},0)`);
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(sx,sy,R,0,6.3); ctx.fill();
+    const u=Math.min(w,h)*0.105;
+    const bx=w*0.64, by=h*0.70, ax=bx-3*u, ay=by, cx=bx, cy=by-4*u;
+    ctx.strokeStyle="rgba(238,242,245,.85)"; ctx.lineWidth=1.15;
+    ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(bx,by); ctx.lineTo(cx,cy); ctx.stroke();
+    ctx.strokeStyle="#e8c87e";
+    ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(cx,cy); ctx.stroke();
+    ctx.beginPath(); ctx.arc(ax,ay,u*0.7,0,-Math.atan(4/3),true); ctx.stroke();
+    const m=u*0.22;
+    ctx.strokeStyle="rgba(238,242,245,.85)";
+    ctx.beginPath(); ctx.moveTo(bx-m,by); ctx.lineTo(bx-m,by-m); ctx.lineTo(bx,by-m); ctx.stroke();
+    ctx.fillStyle="#e8c87e"; ctx.font="13px system-ui,sans-serif";
+    ctx.fillText("3", (ax+bx)/2-4, ay+16);
+    ctx.fillText("4", bx+6, (by+cy)/2);
+    ctx.fillText("5", (ax+cx)/2-16, (ay+cy)/2);
+    let peak=0; for(let i=0;i<=48;i++) peak=Math.max(peak, Math.abs(modeY(0,i/48)));
+    ctx.beginPath();
+    for(let i=0;i<=48;i++){
+      const x=16+i*(w*0.34)/48, y=h*0.90-modeY(0,i/48)/peak*18;
+      if(i) ctx.lineTo(x,y); else ctx.moveTo(x,y);
+    }
+    ctx.strokeStyle="#e8c87e"; ctx.stroke();
+    [0.2242,0.7758].forEach(f=>{
+      ctx.fillStyle="#eef2f5";
+      ctx.beginPath(); ctx.arc(16+f*w*0.34, h*0.90, 2, 0, 6.3); ctx.fill();
+    });
+    audible.forEach(hz=>{
+      const oct=Math.log2(hz/440);
+      const r=22+(oct+4)*Math.min(w,h)*0.028;
+      ctx.strokeStyle="rgba(232,200,126,.55)"; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(bx,by,r,0,6.3); ctx.stroke();
+    });
+    const yb=h*0.50, x0=8, x1=w-8;
+    for(let nm=380;nm<750;nm++){
+      const x=x0+(nm-380)/370*(x1-x0);
+      const yv=cmf(nm)[1]/yMax;
+      const col=spec.get(nm);
+      ctx.fillStyle=`rgb(${col[0]},${col[1]},${col[2]})`;
+      ctx.globalAlpha=0.9;
+      ctx.fillRect(x,yb,(x1-x0)/370+0.8,16);
+      ctx.globalAlpha=0.35+0.6*yv;
+      ctx.fillRect(x,yb-yv*h*0.12,(x1-x0)/370+0.8,yv*h*0.12);
+    }
+    ctx.globalAlpha=1;
+    ctx.font="10px system-ui,sans-serif";
+    marks.forEach(nm=>{
+      if(nm<380||nm>750) return;
+      const x=x0+(nm-380)/370*(x1-x0);
+      const col=locus(nm);
+      ctx.strokeStyle=`rgb(${col[0]},${col[1]},${col[2]})`;
+      ctx.beginPath(); ctx.moveTo(x,yb-h*0.12); ctx.lineTo(x,yb-h*0.16); ctx.stroke();
+    });
+    [[465,"465"],[466,"466"],[610,"610"],[612,"612"]].forEach(([nm,lab],i)=>{
+      const x=x0+(nm-380)/370*(x1-x0);
+      const col=locus(nm);
+      ctx.fillStyle=`rgb(${col[0]},${col[1]},${col[2]})`;
+      ctx.fillText(lab, x-8, yb-h*0.17-(i%2)*11);
+    });
+    const lx=x0+(557-380)/370*(x1-x0), ly=yb+28;
+    ctx.strokeStyle="rgba(232,200,126,.7)";
+    ctx.beginPath(); ctx.arc(lx,ly,26,0,6.3); ctx.stroke();
+    [556.97,556.9746].forEach((nm,i)=>{
+      const x=lx-22+(nm-556.90)/0.15*44;
+      const col=locus(557);
+      ctx.strokeStyle=`rgb(${col[0]},${col[1]},${col[2]})`;
+      ctx.beginPath(); ctx.moveTo(x,ly-16); ctx.lineTo(x,ly+10); ctx.stroke();
+      ctx.fillStyle=`rgb(${col[0]},${col[1]},${col[2]})`;
+      ctx.fillText(nm.toFixed(i?4:2), x-16, ly+(i?22:-2));
+    });
+    ctx.lineWidth=1.4;
+    for(let deg=36;deg<=56;deg+=0.25){
+      const rgb=bow(deg*Math.PI/180), sum=rgb[0]+rgb[1]+rgb[2];
+      if(sum<0.08) continue;
+      ctx.strokeStyle=`rgb(${Math.round(srgb(rgb[0])*255)},${Math.round(srgb(rgb[1])*255)},${Math.round(srgb(rgb[2])*255)})`;
+      ctx.globalAlpha=Math.min(0.9,sum);
+      ctx.beginPath();
+      ctx.arc(w*0.5,h*0.92,deg*Math.min(w,h)*0.0062,Math.PI*1.15,Math.PI*1.85);
+      ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    const xA=18, yA=h*0.80, ww=w*0.42, hh=36;
+    ctx.beginPath();
+    for(let i=0;i<=60;i++){
+      const scene=0.18*Math.pow(60/0.18,i/60);
+      const y=Math.max(0,Math.min(1.12,fit(scene)));
+      const x=xA+Math.log(scene/0.18)/Math.log(60/0.18)*ww;
+      const yy=yA-Math.min(y,1)/1*hh;
+      if(i) ctx.lineTo(x,yy); else ctx.moveTo(x,yy);
+    }
+    ctx.strokeStyle="#eef2f5"; ctx.stroke();
+    ctx.setLineDash([2,3]);
+    ctx.beginPath();
+    ctx.moveTo(xA+ww, yA-hh);
+    ctx.lineTo(xA+ww+10, yA-hh*Math.min(fit(60),1.12));
+    ctx.stroke();
+    ctx.setLineDash([]);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}).catch(()=>{document.getElementById("n").textContent="The register could not be read.";});
+</script>
+</body>
+</html>
