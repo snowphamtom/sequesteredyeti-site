@@ -39,9 +39,9 @@ const law=document.getElementById("law");
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let mode="surface", hold=null, drag=0.35;
 const laws={
-  surface:"One hundred and eighty strings across, ninety-six down, bent by the level set at 0.650.",
-  spiral:"Seventy-two strings. θ = (4/3) ln r. Drag to turn them.",
-  modes:"Ninety-six roots of cos β cosh β = 1. Each root is one string."
+  surface:"Spins in (x, y) at ω and in (z, w) at (4/3)ω. Axis leans at arctan(4/3). A string burns when it meets 0.650.",
+  spiral:"Seventy-two strings on the same gyroscope. θ = (4/3) ln r.",
+  modes:"Ninety-six strings. The rotor spins at ω and precesses at (4/3)ω."
 };
 function select(name){
   mode=name; drag=0.35;
@@ -85,11 +85,41 @@ const SHAPES=ROOTS.map(beta=>{
   return row;
 });
 const RATIO=ROOTS.map(b=>(b/ROOTS[0])*(b/ROOTS[0]));
-const ROWS=180, COLS=96;
-const SY=new Float32Array(ROWS), CY=new Float32Array(ROWS);
-for(let s=0;s<ROWS;s++){const Y=((s+0.5)/ROWS)*Math.PI*8; SY[s]=Math.sin(Y); CY[s]=Math.cos(Y);}
-const SX=new Float32Array(COLS+1), CX=new Float32Array(COLS+1);
-for(let i=0;i<=COLS;i++){const X=(i/COLS)*Math.PI*6; SX[i]=Math.sin(X); CX[i]=Math.cos(X);}
+const CT=0.6, ST=0.8;
+const ROWS=180, COLS=64;
+const BX=new Float32Array(ROWS*COLS), BY=new Float32Array(ROWS*COLS), BZ=new Float32Array(ROWS*COLS), BW=new Float32Array(ROWS*COLS);
+const PX=new Float32Array(ROWS*COLS), PY=new Float32Array(ROWS*COLS);
+for(let s=0;s<ROWS;s++){
+  const v=(s+0.5)/ROWS-0.5;
+  for(let i=0;i<COLS;i++){
+    const u=i/(COLS-1)-0.5, k=s*COLS+i;
+    BX[k]=u*2.6; BY[k]=v*2.6;
+    BZ[k]=0.62*Math.sin(u*Math.PI*2);
+    BW[k]=0.62*Math.cos(v*Math.PI*2);
+  }
+}
+let spin=0.6;
+function rotor(){
+  if(hold!==null) spin=drag*Math.PI*2;
+  else if(!calm) spin+=0.008;
+  const ph=spin*4/3;
+  return [Math.cos(spin),Math.sin(spin),Math.cos(ph),Math.sin(ph)];
+}
+function project(x,y,z,w,cth,sth,cph,sph){
+  const x1=x*cth-y*sth, y1=x*sth+y*cth;
+  const z1=z*cph-w*sph;
+  const y2=y1*CT-z1*ST, z2=y1*ST+z1*CT;
+  const p=3.2/(3.2+z2);
+  return [x1*p, y2*p];
+}
+function gyroidAt(x,y,z,w,cth,sth,cph,sph){
+  const x1=(x*cth-y*sth)*2.5, y1=(x*sth+y*cth)*2.5, z1=(z*cph-w*sph)*2.5;
+  return Math.sin(x1)*Math.cos(y1)+Math.sin(y1)*Math.cos(z1)+Math.sin(z1)*Math.cos(x1);
+}
+function screen(x,y){
+  const s=Math.min(W,H)*0.33;
+  return [W*0.5+x*s, H*0.5+y*s];
+}
 const dpr=Math.min(devicePixelRatio||1, 2);
 let W=0,H=0,ctx;
 function size(){
@@ -101,74 +131,83 @@ function size(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.lineJoin="round"; ctx.lineCap="round";
 }
-function frame(now){
+function axis(cth,sth,cph,sph){
+  const a=project(0,-1.6,0,0,cth,sth,cph,sph), b=project(0,1.6,0,0,cth,sth,cph,sph);
+  const A=screen(a[0],a[1]), B=screen(b[0],b[1]);
+  ctx.strokeStyle="rgba(238,242,245,0.35)"; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(A[0],A[1]); ctx.lineTo(B[0],B[1]); ctx.stroke();
+}
+function frame(){
   size();
   ctx.globalCompositeOperation="source-over";
   ctx.globalAlpha=1;
   ctx.fillStyle="#05060a"; ctx.fillRect(0,0,W,H);
-  const slide=hold===null && !calm ? (0.5+0.5*Math.sin(now*0.00022)) : drag;
+  const [cth,sth,cph,sph]=rotor();
   ctx.globalCompositeOperation="lighter";
   if(mode==="surface"){
-    const z=slide*Math.PI*2, cz=Math.cos(z), sz=Math.sin(z), t=0.650;
+    for(let k=0;k<ROWS*COLS;k++){
+      const p=project(BX[k],BY[k],BZ[k],BW[k],cth,sth,cph,sph);
+      const q=screen(p[0],p[1]); PX[k]=q[0]; PY[k]=q[1];
+    }
     ctx.lineWidth=1;
     for(let s=0;s<ROWS;s++){
-      const v=(s+0.5)/ROWS, sy=SY[s], cy=CY[s];
       ctx.beginPath();
-      for(let i=0;i<=COLS;i++){
-        const u=i/COLS;
-        const f=SX[i]*cy+sy*cz+sz*CX[i];
-        const x=u*W, y=v*H+(f-t)*H*0.055;
-        if(i) ctx.lineTo(x,y); else ctx.moveTo(x,y);
+      for(let i=0;i<COLS;i++){
+        const k=s*COLS+i;
+        if(i) ctx.lineTo(PX[k],PY[k]); else ctx.moveTo(PX[k],PY[k]);
       }
-      ctx.strokeStyle="rgba(232,200,126,0.34)";
+      const k0=s*COLS+(COLS>>1);
+      const f=gyroidAt(BX[k0],BY[k0],BZ[k0],BW[k0],cth,sth,cph,sph);
+      ctx.strokeStyle=Math.abs(f-0.65)<0.28?"rgba(117,255,0,0.8)":"rgba(232,200,126,0.38)";
       ctx.stroke();
     }
-    for(let s=0;s<COLS;s++){
-      const u=(s+0.5)/COLS, sx=SX[s], cx=CX[s];
+    for(let i=0;i<COLS;i++){
       ctx.beginPath();
-      for(let i=0;i<=ROWS;i+=2){
-        const v=i/ROWS;
-        const f=sx*CY[Math.min(i,ROWS-1)]+SY[Math.min(i,ROWS-1)]*cz+sz*cx;
-        const x=u*W+(f-t)*W*0.04, y=v*H;
-        if(i) ctx.lineTo(x,y); else ctx.moveTo(x,y);
+      for(let s=0;s<ROWS;s+=2){
+        const k=s*COLS+i;
+        if(s) ctx.lineTo(PX[k],PY[k]); else ctx.moveTo(PX[k],PY[k]);
       }
-      ctx.strokeStyle="rgba(117,255,0,0.16)";
+      ctx.strokeStyle="rgba(117,255,0,0.18)";
       ctx.stroke();
     }
   }else if(mode==="spiral"){
-    const arms=72, k=4/3, phase=slide*Math.PI*2;
-    const cx=W*0.50, cy=H*0.50, unit=Math.min(W,H);
+    const arms=72, k=4/3;
     ctx.lineWidth=1;
     for(let arm=0;arm<arms;arm++){
-      const ph=phase+arm*Math.PI*2/arms;
+      const off=arm*Math.PI*2/arms;
       ctx.beginPath();
-      for(let i=0;i<=260;i++){
-        const s=i*0.016, r=Math.exp(s)*unit*0.0036, th=k*s+ph;
-        const x=cx+Math.cos(th)*r, y=cy-Math.sin(th)*r;
-        if(i) ctx.lineTo(x,y); else ctx.moveTo(x,y);
+      for(let i=0;i<=200;i++){
+        const s=i*0.02, r=Math.exp(s)*0.055, th=k*s+off;
+        const p=project(r*Math.cos(th), r*Math.sin(th), 0.12*Math.sin(off), 0.12*Math.cos(th), cth,sth,cph,sph);
+        const q=screen(p[0],p[1]);
+        if(i) ctx.lineTo(q[0],q[1]); else ctx.moveTo(q[0],q[1]);
       }
-      ctx.strokeStyle=arm%9===0?"rgba(117,255,0,0.75)":"rgba(232,200,126,0.42)";
+      ctx.strokeStyle=arm%9===0?"rgba(117,255,0,0.7)":"rgba(232,200,126,0.4)";
       ctx.stroke();
     }
   }else{
-    const N=SHAPES.length, gap=H/N, pick=Math.min(N-1,Math.floor(drag*N));
+    const N=SHAPES.length;
+    const lead=((spin%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
+    const hot=Math.min(N-1, Math.floor(lead/(Math.PI*2)*N));
     for(let n=0;n<N;n++){
-      const ph=calm?0.65:Math.cos(now*0.00032*RATIO[n]);
-      const base=(n+0.5)*gap;
-      const reach=gap*(n<6?5.5:1.35);
+      const ang=n/N*Math.PI*2, ca=Math.cos(ang), sa=Math.sin(ang);
+      const wave=Math.cos(spin*RATIO[n]);
       const row=SHAPES[n];
       ctx.beginPath();
-      for(let i=0;i<SAMPLES;i++){
-        const x=i/(SAMPLES-1)*W, y=base-ph*row[i]*reach;
-        if(i) ctx.lineTo(x,y); else ctx.moveTo(x,y);
+      for(let i=0;i<SAMPLES;i+=2){
+        const along=(i/(SAMPLES-1)-0.5)*2.5;
+        const radial=0.78+row[i]*wave*0.2;
+        const p=project(radial*ca, along, radial*sa, row[i]*0.25, cth,sth,cph,sph);
+        const q=screen(p[0],p[1]);
+        if(i) ctx.lineTo(q[0],q[1]); else ctx.moveTo(q[0],q[1]);
       }
-      const hot=n===pick;
-      ctx.strokeStyle=hot?"rgba(255,250,230,0.95)":"rgba(232,200,126,0.62)";
-      ctx.lineWidth=hot?2.2:1;
+      ctx.strokeStyle=n===hot?"rgba(255,250,230,0.95)":"rgba(232,200,126,0.5)";
+      ctx.lineWidth=n===hot?1.8:1;
       ctx.stroke();
     }
   }
   ctx.globalCompositeOperation="source-over";
+  axis(cth,sth,cph,sph);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
