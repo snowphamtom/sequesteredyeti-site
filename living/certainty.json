@@ -3589,6 +3589,110 @@
   "quadActor": "REFUSED-UNHELD",
   "servingRepo": "snowphamtom/sequesteredyeti-site"
  },
+ "notebookArtifacts": {
+  "absorbed": "2026-12-28T08:46:00Z",
+  "rule": "counts, formulas, and pointers only; NotebookLM answers are reported perspective, not measured proof; unopened contents stay REFUSED-UNHELD",
+  "account": {
+   "notebooks": 154,
+   "sourcesDec22": 1609,
+   "sourcesOct23RecountedDec27": "~1400",
+   "dec27Recount": "REUSED the October 23 source count, not a new listing",
+   "publicAnyoneWithLink": 27,
+   "publicFraction": "27/154",
+   "opened": 2,
+   "unopened": 152,
+   "unopenedContents": "REFUSED-UNHELD",
+   "viewers": "UNMEASURED",
+   "titleSuffixPlantDec27": "NOT DONE"
+  },
+  "openedNotebooks": [
+   {
+    "title": "Master PDF: Kimberling Measured Bridge Proof and Hybridized Systems",
+    "id": "5bf5dc1e-7bfc-4961-90c6-80fa967585f6",
+    "read": "2026-11-04",
+    "access": "private",
+    "sources": 23,
+    "distinctSources": 22,
+    "duplicateUploads": 1,
+    "chatPromptsAnswered": 10,
+    "studioReports": 2,
+    "studioAudio": 0,
+    "studioVideo": 0,
+    "studioDecks": 0,
+    "bodiesCopied": 0
+   },
+   {
+    "title": "Braided Residual Reconstruction",
+    "id": "815f38f9-e194-4f48-87de-3ce4121ab5da",
+    "read": "2026-11-04",
+    "access": "shared",
+    "sourceRows": 125,
+    "activeSources": 123,
+    "removedSources": 2,
+    "chatMessages": 10,
+    "studioReports": 19,
+    "studioAudio": 10,
+    "studioVideo": 6,
+    "studioDecks": 6,
+    "studioInfographics": 5,
+    "studioArtifacts": "200+",
+    "bodiesCopied": 0
+   }
+  ],
+  "artifacts": [
+   {
+    "name": "Every Calculable Wave",
+    "id": "agentic_artifact_465414951356",
+    "also": "48 Perspective Lenses",
+    "exportDate": "2026-12-27",
+    "filedCst": "2026-12-27T22:55:00-06:00/2026-12-27T23:03:00-06:00",
+    "canonical": [
+     "1Z9QDmAxOkDy-8xsxDjdAfWTjSWxpLFhpY2OKy3kVYDk",
+     "19klv3qEf2WR9qs3TWXSwo1XkmrBDUwfGbIOj7es52BU",
+     "1rqGvjhX4GzLhmla44Cgc2537aBX4GDmC2VxR85t8NTI",
+     "1Gl2WDUCqwcz8w84_9yLiwmyzr-BF61nT"
+    ],
+    "notCanonical": "18f1YFwUVONFvF2BaGftRYyTKtCN4_XUENA-rHEM6mYE",
+    "mediaPresent": ["explainer", "visual-1-retina", "visual-2-disparity", "visual-3-movement"],
+    "mediaAbsent": ["visual-4-spherical-rings"],
+    "mediaLabels": "garbled, not for public release",
+    "clipFilenamesDated": "2026-12-19",
+    "geometry": {
+     "statement": "three orthogonal projections of one spherical wave",
+     "x": "r*sin(theta)*cos(phi)",
+     "y": "r*sin(theta)*sin(phi)",
+     "z": "r*cos(theta)",
+     "halfTick": "s=r*deltaTheta/2",
+     "deltaThetaDeg": 10,
+     "halfRad": "5*pi/180",
+     "arcAt1m": "5*pi/180",
+     "shellArea": "4*pi*r^2",
+     "volume": "4/3*pi*r^3",
+     "coneAlphaDeg": 67.5,
+     "coneSolidAngle": "2*pi*(1-cos(67.5*pi/180))",
+     "coneSheetSr": 3.878714388,
+     "coneSheetFraction": 0.3086582838,
+     "ellipticalField": "200 by 135 degrees, about 6.5 sr, APPROXIMATE, a different model",
+     "foveaHalfAngleDeg": 1,
+     "foveaSolidAngle": "2*pi*(1-cos(pi/180))",
+     "foveaSheetSr": 0.0009569595556,
+     "sync": "X Y Z at 1 Hz phase 0 forces R=1 and beat 0; CONSTRUCTED, not measured",
+     "physicalExpansionFromHalfTicks": "OPEN"
+    }
+   },
+   {
+    "name": "THE UNCOUNTED",
+    "id": "agentic_artifact_349679520397",
+    "read": "2026-12-27",
+    "grid": "48x48",
+    "cells": 2304,
+    "litCells": 24,
+    "litStatus": "REPORTED from the opened note, grid file not opened",
+    "viewersObserved": 0,
+    "trafficReports": 0
+   }
+  ]
+ },
  "siteConductor": {
   "canvases": 19,
   "beats": 48,
