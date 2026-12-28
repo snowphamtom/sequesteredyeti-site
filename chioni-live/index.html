@@ -442,7 +442,6 @@ vec3 atmo(vec3 d,vec3 s,out vec3 T){d=normalize(d);s=normalize(s);vec3 o=vec3(0.
  return SUNI*(sR*bR*pR+sM*bM*pM);}
 vec3 sky(vec3 d){vec3 T;vec3 L=atmo(d,uLd,T);float c=dot(normalize(d),normalize(uLd));
  if(c>cos(SUNR)){float r=acos(min(c,1.))/SUNR;L+=SUNI*T*(1.-.6*(1.-sqrt(max(0.,1.-r*r))));}return L;}
-vec3 fogC(vec3 d){return sky(d);}
 vec3 fogged(vec3 c,vec3 P){vec3 pe=P-uCam;float s=length(pe);if(s<1e-3)return c;vec3 rd=pe/s;float alt=max(uCam.y,0.);
  vec3 ext=bR*exp(-alt/Hr)+vec3(bM*1.1*exp(-alt/Hm));vec3 Tm=exp(-ext*s);float mu=dot(rd,normalize(uLd));
  float pR=3./(16.*3.14159265)*(1.+mu*mu),den=max(1.+MieG*MieG-2.*MieG*mu,1e-4);
@@ -574,7 +573,7 @@ const IN={hold:2*CYC,swing:6*CYC,glide:12*CYC},INEND=IN.hold+IN.swing*.6+IN.glid
 function doorAngle(){const t=DOOR?(now-IN.hold)/IN.swing:1,u=clamp(t,0,1);return .6*Math.PI*u*u*(3-2*u);}
 const cam={az:Math.PI,el:.14,d:.105*SZ,t:null,eye:[0,1,0],lastIn:-99};
 /* She lies curled in her shell, eyes open, held above her stone on the seven nested rings of frozen time, 42 mm / phi^2 (3.1 m at her size) clear of it. */
-const T4=CYC*Math.pow(PHI,4),T5=T4*PHI,T6=T5*PHI,T7=T6*PHI,GAPW=.042/(PHI*PHI)*SZ;
+const T4=CYC*Math.pow(PHI,4),GAPW=.042/(PHI*PHI)*SZ;
 function update(dt){now+=dt;mt+=dt;
  if(!RINGS.length)RINGS.push({c:[0,PH+GAPW*.62,0],n:[0,1,0],t:0});RINGS[0].t=now-.3;
  cam.t=[0,PH+GAPW+CH*.5,0];
@@ -1568,10 +1567,10 @@ cv.addEventListener("pointerup",e=>{if(!tap0)return;const [x,y,t]=tap0;tap0=null
    Memories are what she observes of her own life (observation only: nothing of yours reaches her); the engine's three seeds begin it.
    Her dream worlds are held inside her (manifold 4.2 cm, 0.120 g): none is drawn outside her; they are carried as counts
    (and kept on this machine while the page is closed). */
-const ECO={bp:42000,genes:42,mut:0,evo:0,cre:0,mem:[],worlds:[],next:0,obs:[],obsT:0,lastCyc:-1};
-const MR=.042,KEEP=48;
+const ECO={mut:0,evo:0,cre:0,mem:[],worlds:[],next:0,lastCyc:-1};
+const KEEP=48;
 const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,"0");};
-function storeMemory(content,path){const id=fnv(content+now.toFixed(3)+ECO.mem.length);ECO.mem.push({id,content,path,t:now,gold:true});if(ECO.mem.length>420)ECO.mem.splice(0,ECO.mem.length-420);return id;}
+function storeMemory(content,path){const id=fnv(content+now.toFixed(3)+ECO.mem.length);ECO.mem.push({id,content,path,t:now});if(ECO.mem.length>420)ECO.mem.splice(0,ECO.mem.length-420);return id;}
 try{const sv=JSON.parse(localStorage.getItem("chioni.eco")||"null");if(sv){ECO.mut=sv.mut|0;ECO.evo=sv.evo|0;ECO.cre=+sv.cre||0;ECO.next=sv.next|0;ECO.memN=sv.memN|0;
  for(const w of sv.worlds||[])ECO.worlds.push({k:w.k,path:w.path,born:-99,id:w.id});}}catch(e){}
 if(!ECO.mem.length){   /* the engine's three seeds */
@@ -1587,7 +1586,7 @@ function ecoCycle(){   /* one cycle of the engine */
 function ecoStep(dt){ECO.evo++;ECO.cre+=.42*dt;
  const c=Math.floor(now/CYC);if(c!==ECO.lastCyc){ECO.lastCyc=c;ecoCycle();
   if(c%24===0){try{localStorage.setItem("chioni.eco",JSON.stringify({mut:ECO.mut,evo:ECO.evo,cre:ECO.cre,next:ECO.next,memN:ECO.memN,worlds:ECO.worlds.slice(-KEEP).map(w=>({k:w.k,path:w.path,id:w.id}))}));}catch(e){}}}
- const el=document.getElementById("eco");if(el&&(ECO.evo%12===0))el.textContent=`dream worlds ${ECO.next.toLocaleString()} \u00b7 memories ${(ECO.memN|0).toLocaleString()} \u00b7 mutations ${ECO.mut.toLocaleString()} \u00b7 evolution ${ECO.evo.toLocaleString()} \u00b7 creativity ${ECO.cre.toFixed(3)} \u00b7 genome 42,000 bp`;}
+}
 /* ================= THE DECK: views, light layers, her time; every button and key does exactly what it says =================
    Views turn the observer's eye only (she is not touched); light switches change the shaders' uFx; Hold time stops her clock
    (body, wave, snow, air disc), while the eye can still move round her. */
