@@ -442,13 +442,34 @@ float fbm(vec2 p){return .5*vn2(p)+.27*vn2(p*2.07+5.3)+.15*vn2(p*4.3+1.7)+.08*vn
 float vn3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x),mix(hash3(i+vec3(0,1,1)),hash3(i+1.),f.x),f.y),f.z);}
 float fbm3(vec3 p){return .5*vn3(p)+.27*vn3(p*2.03+3.1)+.15*vn3(p*4.1+7.7)+.08*vn3(p*8.3+1.3);}
-/* the sky over Chioni's realm: mist at the rim, deep teal above, the aurora's curtains (oxygen green, 557.7 nm) drifting */
-vec3 sky(vec3 d){   /* the void: no backdrop (owner's direction); near-black, faintly cool above */
- vec3 c=mix(vec3(.006,.007,.010),vec3(.012,.014,.022),smoothstep(-.1,.7,d.y));
- float g=max(dot(d,uLd),0.);c+=vec3(1.,.992,.973)*(pow(g,40.)*.35+pow(g,6.)*.02);   /* canon key #FFFDF8 at 45 deg, as a soft-box */
- return c;}
-vec3 fogC(vec3 d){return sky(normalize(vec3(d.x,max(d.y,0.)*.25+.02,d.z)))*.92;}
-vec3 fogged(vec3 c,vec3 P){vec3 d=P-uCam;float L=length(d);float f=1.-exp(-max(L-${(.12*SZ).toFixed(1)},0.)*${(Math.LN2/PR).toFixed(6)});vec3 r=mix(c,fogC(d/L),clamp(f,0.,1.));if(uFx.z>0.)r+=frostInscatter(P)*uFx.z;return r;}
+/* THE AIR. One integral for every line of sight.
+   Scale height kT/mg: R_specific 287.05287 J/kg/K, ISA 288.15 K, g 9.80665 -> Hr.
+   Rayleigh β(λ)=(8π³(n²-1)²)/(3 N λ⁴)·(6+3δ)/(6-7δ), δ=0.0279,
+   N=P/kT at 101325 Pa, n from Peck–Reeder, λ = 612, 549, 465 nm (the same three the nacre uses).
+   Haze scale 1200 m and βM 21e-6 are the balcony's measured aerosol. Mie g = 0.76.
+   Earth radius 6371 km, shell 60 km. Sun half-angle atan(R_sun/AU). */
+const float Re=6371000., Ra=Re+60000., Hr=${(287.05287*288.15/9.80665).toFixed(2)}, Hm=1200.;
+const vec3 bR=vec3(${[7.4338e-6,1.1567e-5,2.2824e-5].join(",")});
+const float bM=21e-6, MieG=.76, SUNI=20., SUNR=${Math.atan(696340/149597870.7).toFixed(7)};
+vec2 rsA(vec3 o,vec3 d,float r){float b=dot(o,d),c=dot(o,o)-r*r,h=b*b-c;if(h<0.)return vec2(-1.);h=sqrt(h);return vec2(-b-h,-b+h);}
+bool odA(vec3 p,vec3 s,out vec2 od){vec2 g=rsA(p,s,Re);if(g.x>0.)return false;float dl=max(rsA(p,s,Ra).y,0.)/4.;od=vec2(0.);
+ for(int j=0;j<4;j++){float h=length(p+s*(dl*(float(j)+.5)))-Re;od+=vec2(exp(-max(h,0.)/Hr),exp(-max(h,0.)/Hm))*dl;}return true;}
+vec3 atmo(vec3 d,vec3 s,out vec3 T){d=normalize(d);s=normalize(s);vec3 o=vec3(0.,Re+max(uCam.y,0.),0.);
+ float tm=max(rsA(o,d,Ra).y,0.);vec2 g=rsA(o,d,Re);if(g.x>0.)tm=g.x;float ds=tm/12.;vec2 od=vec2(0.);vec3 sR=vec3(0.),sM=vec3(0.);
+ for(int i=0;i<12;i++){vec3 p=o+d*(ds*(float(i)+.5));float h=length(p)-Re;vec2 hh=vec2(exp(-max(h,0.)/Hr),exp(-max(h,0.)/Hm))*ds;od+=hh;
+  vec2 l;if(!odA(p,s,l))continue;vec3 a=exp(-(bR*(od.x+l.x)+bM*1.1*(od.y+l.y)));sR+=a*hh.x;sM+=a*hh.y;}
+ T=exp(-(bR*od.x+bM*1.1*od.y));float mu=dot(d,s),pR=3./(16.*3.14159265)*(1.+mu*mu);
+ float den=max(1.+MieG*MieG-2.*MieG*mu,1e-3),pM=3./(8.*3.14159265)*((1.-MieG*MieG)*(1.+mu*mu))/((2.+MieG*MieG)*den*sqrt(den));
+ return SUNI*(sR*bR*pR+sM*bM*pM);}
+vec3 sky(vec3 d){vec3 T;vec3 L=atmo(d,uLd,T);float c=dot(normalize(d),normalize(uLd));
+ if(c>cos(SUNR)){float r=acos(min(c,1.))/SUNR;L+=SUNI*T*(1.-.6*(1.-sqrt(max(0.,1.-r*r))));}return L;}
+vec3 fogC(vec3 d){return sky(d);}
+vec3 fogged(vec3 c,vec3 P){vec3 pe=P-uCam;float s=length(pe);if(s<1e-3)return c;vec3 rd=pe/s;float alt=max(uCam.y,0.);
+ vec3 ext=bR*exp(-alt/Hr)+vec3(bM*1.1*exp(-alt/Hm));vec3 Tm=exp(-ext*s);float mu=dot(rd,normalize(uLd));
+ float pR=3./(16.*3.14159265)*(1.+mu*mu),den=max(1.+MieG*MieG-2.*MieG*mu,1e-4);
+ float pM=3./(8.*3.14159265)*((1.-MieG*MieG)*(1.+mu*mu))/((2.+MieG*MieG)*den*sqrt(den));
+ vec3 emit=SUNI*(bR*exp(-alt/Hr)*pR+vec3(bM*exp(-alt/Hm)*pM));
+ vec3 r=c*Tm+emit/max(ext,vec3(1e-8))*(vec3(1.)-Tm);if(uFx.z>0.)r+=frostInscatter(P)*uFx.z;return r;}
 float pcf(highp sampler2DShadow m,vec3 c,float b){if(c.x<0.||c.y<0.||c.x>1.||c.y>1.||c.z>1.)return 1.;float t=1./4096.,s=0.;
  for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)s+=texture(m,vec3(c.xy+vec2(i,j)*t,c.z-b));return s/25.;}
 float shadowAt(vec3 p,vec3 n){vec4 b=uLf*vec4(p+n*0.5760,1.);return pcf(uSMf,b.xyz*.5+.5,.0006);}
