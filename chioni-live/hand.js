@@ -66,7 +66,6 @@ function jadeBone(x0, y0, x1, y1, width, pulse) {
   const L = Math.hypot(dx, dy);
   if (L < 4) return;
   const w = width;
-  const s = w * 0.62;
   ctx.save();
   ctx.translate(x0, y0);
   ctx.rotate(Math.atan2(dy, dx));
@@ -84,49 +83,24 @@ function jadeBone(x0, y0, x1, y1, width, pulse) {
   body.addColorStop(0.58, "rgba(90,180,140,0.8)");
   body.addColorStop(1, "rgba(6,22,18,0.78)");
   ctx.fillStyle = body;
-  ctx.shadowColor = "rgba(90,255,190,0.5)";
-  ctx.shadowBlur = 8 + 16 * pulse;
+  ctx.shadowColor = "rgba(0,0,0,0.55)";
+  ctx.shadowBlur = Math.max(4, w * 0.45);
+  ctx.shadowOffsetY = w * 0.28;
   ctx.fill();
+  ctx.shadowColor = "transparent";
   ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
   ctx.save();
   ctx.clip();
-  ctx.strokeStyle = "rgba(186,240,214,0.42)";
-  ctx.lineWidth = 0.7;
-  const rows = Math.ceil(L / s) + 2;
-  for (let row = -1; row <= rows; row++) {
-    for (let col = -2; col <= 2; col++) {
-      const ox = (row + (col & 1) * 0.5) * s;
-      const oy = col * s * 0.8660254;
-      ctx.beginPath();
-      ctx.arc(ox, oy, s, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.fillStyle = "rgba(36,78,190,0.9)";
-      ctx.beginPath();
-      ctx.arc(ox, oy, Math.max(1.1, w * 0.06), 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "rgba(210,230,255,0.85)";
-      ctx.beginPath();
-      ctx.arc(ox, oy, Math.max(0.4, w * 0.02), 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
+  const sheen = ctx.createLinearGradient(0, -w / 2, 0, w / 2);
+  sheen.addColorStop(0, "rgba(0,0,0,0.28)");
+  sheen.addColorStop(0.22, "rgba(0,0,0,0)");
+  sheen.addColorStop(0.38, "rgba(255,252,244,0.62)");
+  sheen.addColorStop(0.46, "rgba(255,252,244,0.05)");
+  sheen.addColorStop(1, "rgba(0,0,0,0.22)");
+  ctx.fillStyle = sheen;
+  ctx.fillRect(-w, -w, L + w * 2, w * 2);
   ctx.restore();
-  ctx.globalCompositeOperation = "lighter";
-  const fringe = [
-    [1.4, "rgba(255,48,32,0.45)"],
-    [0, "rgba(80,255,170,0.18)"],
-    [-1.4, "rgba(48,72,255,0.45)"],
-  ];
-  ctx.lineWidth = 1.1;
-  for (const [off, color] of fringe) {
-    ctx.strokeStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(0, -w / 2 + off);
-    ctx.lineTo(L, -w / 2 + off);
-    ctx.moveTo(0, w / 2 + off);
-    ctx.lineTo(L, w / 2 + off);
-    ctx.stroke();
-  }
   ctx.restore();
 }
 
@@ -202,7 +176,6 @@ function feedFire(pts, open) {
 
 function drawFire() {
   ctx.save();
-  ctx.globalCompositeOperation = "lighter";
   for (let i = embers.length - 1; i >= 0; i--) {
     const e = embers[i];
     e.x += e.vx;
@@ -214,10 +187,15 @@ function drawFire() {
       continue;
     }
     const a = e.life * e.life;
-    const r = e.r * (0.35 + e.life);
-    ctx.fillStyle = e.hot > 0.72 ? `rgba(255,246,220,${a})` : e.hot > 0.38 ? `rgba(255,148,36,${a})` : `rgba(255,54,12,${a * 0.85})`;
+    const r = e.r * (0.55 + e.life);
+    const g = ctx.createRadialGradient(e.x, e.y - r * 0.2, r * 0.05, e.x, e.y, r * 2.4);
+    g.addColorStop(0, `rgba(255,244,220,${a})`);
+    g.addColorStop(0.28, `rgba(255,132,32,${a * 0.72})`);
+    g.addColorStop(0.62, `rgba(160,28,4,${a * 0.28})`);
+    g.addColorStop(1, "rgba(40,4,0,0)");
+    ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.arc(e.x, e.y, r, 0, Math.PI * 2);
+    ctx.arc(e.x, e.y, r * 2.4, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();
@@ -239,12 +217,11 @@ function drawBolt() {
   if (!bolt) return;
   ctx.save();
   ctx.globalCompositeOperation = "lighter";
-  strokeBolt(bolt.main, 8, "rgba(70,130,255,0.38)");
-  strokeBolt(bolt.main, 2.4, "rgba(214,232,255,0.95)");
-  strokeBolt(bolt.main, 1, "rgba(255,255,255,0.95)");
+  strokeBolt(bolt.main, 6, "rgba(186,206,230,0.16)");
+  strokeBolt(bolt.main, 1.15, "rgba(255,255,255,0.92)");
   for (const arc of bolt.arcs) {
-    strokeBolt(arc, 4.5, "rgba(130,80,255,0.32)");
-    strokeBolt(arc, 1.4, "rgba(236,226,255,0.85)");
+    strokeBolt(arc, 2.4, "rgba(170,190,220,0.14)");
+    strokeBolt(arc, 0.7, "rgba(255,255,255,0.7)");
   }
   ctx.restore();
 }
@@ -274,9 +251,9 @@ function drawHand(lm) {
     const [x, y] = pts[i];
     const r = i === 0 ? 7 : 3.4;
     const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.2, x, y, r);
-    g.addColorStop(0, "rgba(236,255,244,0.95)");
-    g.addColorStop(0.55, "rgba(70,170,130,0.9)");
-    g.addColorStop(1, "rgba(8,30,24,0.2)");
+    g.addColorStop(0, "rgba(236,242,236,0.95)");
+    g.addColorStop(0.45, "rgba(62,108,86,0.92)");
+    g.addColorStop(1, "rgba(8,18,14,0.05)");
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);

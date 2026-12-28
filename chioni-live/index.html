@@ -454,19 +454,15 @@ uniform vec4 uMag;uniform vec3 uMagC;
 vec3 magAdd(vec3 P,vec3 N,vec3 V,vec3 alb,vec3 F0,float rough,inout float sh,inout vec3 amb){
  if(uMag.w<0.001)return vec3(0.);
  bool fire=uMagC.r>uMagC.b;
- float pulse=fire?(0.82+0.18*sin(uTime*5.5)):(0.22+0.78*step(0.55,fract(uTime*16.)));
+ float pulse=fire?(0.92+0.08*sin(uTime*3.2)):(0.08+0.92*step(0.88,fract(uTime*1.7)));
  float magW=uMag.w*pulse;
- if(fire){sh=mix(sh,1.,0.5);amb+=uMagC*0.07;}
- else{sh*=0.58;amb*=vec3(0.68,0.82,1.22);}
  vec3 Lp=uMag.xyz-P;float d=length(Lp);vec3 L=Lp/max(d,1e-3);
- float att=magW/(1.+d*d*0.004);
+ float att=magW/(1.+d*d*0.12);
  float mnl=max(dot(N,L),0.);
  vec3 Hm=normalize(L+V);
- float spec=pow(max(dot(N,Hm),0.),mix(12.,80.,1.-rough));
+ float spec=pow(max(dot(N,Hm),0.),mix(28.,140.,1.-rough));
  vec3 Fm=F0+(1.-F0)*pow(1.-max(dot(Hm,V),0.),5.);
- vec3 R=reflect(-V,N);
- float gloss=pow(max(dot(R,L),0.),mix(8.,56.,1.-rough));
- return (alb*(1.-Fm)*mnl+Fm*spec+gloss*(0.4+0.6*(1.-rough)))*uMagC*att;}
+ return (alb*(1.-Fm)*mnl+Fm*spec*(1.-rough*.3))*uMagC*att;}
 vec3 shade(vec3 P,vec3 N,vec3 V,vec3 alb,float rough,vec3 F0,float wrap,float sh){vec3 amb=uAmb;vec3 extra=magAdd(P,N,V,alb,F0,rough,sh,amb);float nl=dot(N,uLd),dif=max((nl+wrap)/(1.+wrap),0.);
  vec3 H=normalize(uLd+V);float nh=max(dot(N,H),0.),nv=max(dot(N,V),1e-3),a=max(rough*rough,.002),a2=a*a,dd=nh*nh*(a2-1.)+1.,D=a2/(3.14159*dd*dd),k=a*.5,nlc=max(nl,0.);
  float G=nv/(nv*(1.-k)+k)*nlc/(nlc*(1.-k)+k+1e-4);vec3 F=F0+(1.-F0)*pow(1.-max(dot(H,V),0.),5.),Fv=F0+(1.-F0)*pow(1.-nv,5.);
@@ -710,7 +706,7 @@ function drawHandShadow(VP,IVP){
   if(down[1]<0&&hand[1]>y){for(let k=0;k<3;k++){const t=(y+.02-hand[1])/down[1];if(!(t>0))break;const q=add(hand,scl(down,t));const y2=groundY(q[0],q[2]);if(Math.abs(y2-y)<.02){y=y2;hit={p:q,n:[0,1,0],t:len(sub(q,eye))};break;}y=y2;}}}
  if(!hit){window.__handHit=null;MAG.w=0;return;}
  window.__handHit={p:hit.p.slice(),n:hit.n.slice(),t:hit.t,seen};
- const fire=S.kind==="fire";MAG.p=add(hit.p,scl(hit.n,.45));MAG.c=fire?[1,.38,.06]:[.62,.78,1];MAG.w=fire?42:58;
+ const fire=S.kind==="fire";MAG.p=add(hit.p,scl(hit.n,.45));MAG.c=fire?[1,.42,.08]:[.75,.84,1];MAG.w=fire?7:16;
  const up=Math.abs(hit.n[1])<.9?[0,1,0]:[1,0,0],T=nrm(crs(up,hit.n)),B=crs(hit.n,T);
  const dist=Math.max(hit.t,.2);
  const radius=Math.max(.08,(S.span/((innerHeight/2)/Math.tan(25*Math.PI/180)))*dist*.45);
@@ -732,8 +728,8 @@ void main(){float r=length(vP);if(r>1.)discard;float body=smoothstep(1.,.15,r);
  gl.uniform1f(U(handSh.p,"uR"),radius);gl.uniform1f(U(handSh.p,"uA"),alpha);gl.uniform3f(U(handSh.p,"uHot"),0,0,0);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.DEPTH_TEST);gl.depthMask(false);
  gl.bindVertexArray(handSh.v);gl.drawArrays(gl.TRIANGLES,0,handSh.n);
- if(hit.her&&S.kind){herTouch=now+.32;const hot=S.kind==="fire"?[1,.42,.08]:[.72,.84,1];
-  gl.blendFunc(gl.ONE,gl.ONE);gl.uniform3f(U(handSh.p,"uHot"),hot[0],hot[1],hot[2]);gl.uniform1f(U(handSh.p,"uR"),radius*(S.kind==="fire"?1.7:1.15));
+ if(hit.her&&S.kind){herTouch=now+.32;const hot=S.kind==="fire"?[.55,.16,.02]:[.42,.5,.62];
+  gl.blendFunc(gl.ONE,gl.ONE);gl.uniform3f(U(handSh.p,"uHot"),hot[0],hot[1],hot[2]);gl.uniform1f(U(handSh.p,"uR"),radius*(S.kind==="fire"?1.15:.55));
   gl.drawArrays(gl.TRIANGLES,0,handSh.n);gl.uniform3f(U(handSh.p,"uHot"),0,0,0);}
  gl.bindVertexArray(null);gl.depthMask(true);gl.disable(gl.BLEND);}
 function frame(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.floor(innerWidth*dpr),h=Math.floor(innerHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}W=w;H=h;
@@ -1390,10 +1386,10 @@ void main(){bool mir=uMirY>0.;vec3 pw=vW,ce=uCam;if(mir){pw.y=2.*uMirY-pw.y;ce.y
   vec3 H=normalize(Lb+V);float nh=max(dot(Nb,H),0.);
   col+=vec3(1.,.99,.97)*(pow(nh,60.)*.35+pow(nh,14.)*.05)*sh*(1.-cav)*bead*bead*tS;   /* the wet highlight on each bead's crown: a sharp glint in a soft sheen */
   col+=envC(reflect(-V,Nb))*Fb*ao*(1.-.7*cav);
-  if(uMag.w>0.001){bool fire=uMagC.r>uMagC.b;float pulse=fire?(0.82+0.18*sin(uTime*5.5)):(0.22+0.78*step(0.55,fract(uTime*16.)));
-   vec3 Lp=uMag.xyz-w;float d=length(Lp);vec3 L=Lp/max(d,1e-3);float att=uMag.w*pulse/(1.+d*d*.008);
-   float mnl=max(dot(Nb,L),0.);float gloss=pow(max(dot(reflect(-V,Nb),L),0.),40.);
-   if(fire)col+=uMagC*(alb*mnl*.45+gloss)*att;else{col*=mix(1.,.55+.45*mnl,.7);col+=uMagC*(alb*mnl*.3+gloss*1.15)*att;}}
+  if(uMag.w>0.001){bool fire=uMagC.r>uMagC.b;float pulse=fire?(0.92+0.08*sin(uTime*3.2)):(0.08+0.92*step(0.88,fract(uTime*1.7)));
+   vec3 Lp=uMag.xyz-w;float d=length(Lp);vec3 L=Lp/max(d,1e-3);float att=uMag.w*pulse/(1.+d*d*.12);
+   float mnl=max(dot(Nb,L),0.);float gloss=pow(max(dot(reflect(-V,Nb),L),0.),64.);
+   col+=uMagC*(alb*mnl*.5+vec3(gloss)*.35)*att;}
   if(uFx.x>0.){float sd=dot(p,vec3(.0021,.0017,.0013))+.35*sin(dot(p,vec3(.011,-.007,.009))),Fm=frMucus(nv);vec3 Rn=frNacre(nv,sd);   /* Frost: each scale's guanine stack, under the mucus coat */
    nac=Rn*(1.-Fm)*(envC(reflect(-V,Nb))*ao*1.6+vec3(1.,.99,.97)*(pow(nh,14.)*.35+.06)*sh*tS)*(1.-.55*cav)*uFx.x;}
   col+=vec3(.62,.50,.95)*pow(1.-NV,3.)*.12*ao;col*=.88;col=mix(col,.62+.38*(1.-exp(-(col-.62)/.38)),step(.62,col));}                    /* lavender at her rim: light scattered back out of the pearl */
@@ -1667,10 +1663,10 @@ vec3 shade(vec3 p,vec3 rd,int kind,vec3 N){vec3 q=p-vec3(0.,uEY,0.);Sc S=scale(q
   c+=vec3(.498,.847,1.)*br*1.6*max(dot(N,Lh/dh),0.)*(.373+.611*.611)/(dh*dh+.373);
   vec3 Le=vec3(${((.576-.5)*CW).toFixed(3)},${(CY0+(1.-.23)*CH-EGG_Y).toFixed(3)},${(CDZ*.8).toFixed(3)})-q;float de=length(Le);
   c+=vec3(.78,.68,1.)*(.8+.2*sin(uTime*2.3))*.9*max(dot(N,Le/de),0.)/(1.+de*de*.35);}
- if(uMag.w>0.001){bool fire=uMagC.r>uMagC.b;float pulse=fire?(0.82+0.18*sin(uTime*5.5)):(0.22+0.78*step(0.55,fract(uTime*16.)));
-  vec3 Lp=uMag.xyz-p;float d=length(Lp);vec3 L=Lp/max(d,1e-3);float att=uMag.w*pulse/(1.+d*d*.01);
-  float mnl=max(dot(N,L),0.);vec3 R=reflect(rd,N);float gloss=pow(max(dot(R,L),0.),36.);
-  if(fire)c+=uMagC*(mnl*0.22+gloss*0.55)*att;else{c*=mix(1.,0.62+0.38*mnl,0.7);c+=uMagC*(mnl*0.16+gloss*0.7)*att;}}
+ if(uMag.w>0.001){bool fire=uMagC.r>uMagC.b;float pulse=fire?(0.92+0.08*sin(uTime*3.2)):(0.08+0.92*step(0.88,fract(uTime*1.7)));
+  vec3 Lp=uMag.xyz-p;float d=length(Lp);vec3 L=Lp/max(d,1e-3);float att=uMag.w*pulse/(1.+d*d*.12);
+  float mnl=max(dot(N,L),0.);vec3 R=reflect(rd,N);float gloss=pow(max(dot(R,L),0.),48.);
+  c+=uMagC*(mnl*0.16+gloss*0.28)*att;}
  return c;}
 void main(){bool mir=uMirY>0.;vec3 pw=vW,ce=uCam;if(mir){pw.y=2.*uMirY-pw.y;ce.y=2.*uMirY-ce.y;}
  vec3 c0=vec3(0.,uEY,0.),rd=normalize(pw-ce),ro=pw-c0;float t=0.,stp=0.;int kind=0;bool hit=false;bool been=false;
@@ -1876,4 +1872,4 @@ window.__snow={cam,PR,PH,ECO,FX};
 let tp=performance.now();
 function loop(t){try{const dt=Math.min(.05,(t-tp)/1000);tp=t;camStep(dt);update(FX.hold?0:dt);if(!FX.hold)ecoStep(dt);frame();}catch(e){fail(e);return;}requestAnimationFrame(loop);}
 if(PST)requestAnimationFrame(loop);
-</script><script type="module" src="hand.js?v=room"></script><a id="hive-home" href="/" aria-label="Sequestered Yeti, home" style="position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#07080db3;color:#e8c87e;border:1px solid #c9a45c80;font:20px/1 system-ui,sans-serif;text-decoration:none">←</a></body></html>
+</script><script type="module" src="hand.js?v=photo"></script><a id="hive-home" href="/" aria-label="Sequestered Yeti, home" style="position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#07080db3;color:#e8c87e;border:1px solid #c9a45c80;font:20px/1 system-ui,sans-serif;text-decoration:none">←</a></body></html>
