@@ -1645,7 +1645,7 @@
     {
      "mode": "barC1mode1",
      "Hz": 32.70460157381437,
-     "nearestReprint": "D#1",
+     "nearestReprint": "C1",
      "nearestHz": 32.70319566257483,
      "cents": 0.07,
      "sameObject": false
@@ -1653,7 +1653,7 @@
     {
      "mode": "barC1mode2",
      "Hz": 90.15149359758134,
-     "nearestReprint": "A2",
+     "nearestReprint": "F#2",
      "nearestHz": 92.4986056779086,
      "cents": -44.5,
      "sameObject": false
@@ -1661,7 +1661,7 @@
     {
      "mode": "barC1mode3",
      "Hz": 176.73297310480683,
-     "nearestReprint": "G#3",
+     "nearestReprint": "F3",
      "nearestHz": 174.61411571650194,
      "cents": 20.88,
      "sameObject": false
@@ -1669,7 +1669,7 @@
     {
      "mode": "barC1mode4",
      "Hz": 292.1485821533157,
-     "nearestReprint": "F4",
+     "nearestReprint": "D4",
      "nearestHz": 293.6647679174076,
      "cents": -8.96,
      "sameObject": false
@@ -1677,7 +1677,7 @@
     {
      "mode": "barC1mode5",
      "Hz": 436.4195796031284,
-     "nearestReprint": "C4",
+     "nearestReprint": "A4",
      "nearestHz": 440.0,
      "cents": -14.15,
      "sameObject": false
@@ -1685,7 +1685,7 @@
     {
      "mode": "barA4mode1",
      "Hz": 439.605182494065,
-     "nearestReprint": "C4",
+     "nearestReprint": "A4",
      "nearestHz": 440.0,
      "cents": -1.55,
      "sameObject": false
@@ -1693,7 +1693,7 @@
     {
      "mode": "barA4mode2",
      "Hz": 1211.7886134655962,
-     "nearestReprint": "F#6",
+     "nearestReprint": "D#6",
      "nearestHz": 1244.5079348883237,
      "cents": -46.12,
      "sameObject": false
@@ -1701,7 +1701,7 @@
     {
      "mode": "barA4mode3",
      "Hz": 2375.590196966766,
-     "nearestReprint": "F7",
+     "nearestReprint": "D7",
      "nearestHz": 2349.31814333926,
      "cents": 19.25,
      "sameObject": false
@@ -1709,7 +1709,7 @@
     {
      "mode": "barA4mode4",
      "Hz": 3926.9712698692806,
-     "nearestReprint": "D7",
+     "nearestReprint": "B7",
      "nearestHz": 3951.066410048992,
      "cents": -10.59,
      "sameObject": false
@@ -1717,7 +1717,7 @@
     {
      "mode": "barA4mode5",
      "Hz": 5866.217587222557,
-     "nearestReprint": "A8",
+     "nearestReprint": "F#8",
      "nearestHz": 5919.91076338615,
      "cents": -15.77,
      "sameObject": false
@@ -1725,7 +1725,7 @@
     {
      "mode": "barG7mode1",
      "Hz": 3124.0033331871414,
-     "nearestReprint": "A#7",
+     "nearestReprint": "G7",
      "nearestHz": 3135.9634878539946,
      "cents": -6.62,
      "sameObject": false
@@ -1733,7 +1733,7 @@
     {
      "mode": "barG7mode2",
      "Hz": 8611.435484238988,
-     "nearestReprint": "D#9",
+     "nearestReprint": "C9",
      "nearestHz": 8372.018089619156,
      "cents": 48.81,
      "sameObject": false
@@ -1741,7 +1741,7 @@
     {
      "mode": "barG7mode3",
      "Hz": 16881.856695834264,
-     "nearestReprint": "D#10",
+     "nearestReprint": "C10",
      "nearestHz": 16744.036179238312,
      "cents": 14.19,
      "sameObject": false
@@ -1749,7 +1749,7 @@
     {
      "mode": "barG7mode4",
      "Hz": 27906.566676036397,
-     "nearestReprint": "C10",
+     "nearestReprint": "A10",
      "nearestHz": 28160.0,
      "cents": -15.65,
      "sameObject": false
@@ -1757,7 +1757,7 @@
     {
      "mode": "barG7mode5",
      "Hz": 41687.59611002019,
-     "nearestReprint": "G11",
+     "nearestReprint": "E11",
      "nearestHz": 42192.32728484734,
      "cents": -20.83,
      "sameObject": false
