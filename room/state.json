@@ -1,14 +1,12 @@
 {
- "at": "2026-12-28T12:05Z",
+ "at": "2026-12-28T12:15Z",
  "opened": 156,
  "heavy": [
   "/altyerr/",
   "/altyerr/chioni/",
-  "/everything/underplaster/",
-  "/games/cube48/",
+  "/forge-studio/",
   "/horizon/",
-  "/horizon/chioni/",
-  "/thousand-cube/"
+  "/horizon/chioni/"
  ],
  "mend": [
   {
@@ -396,8 +394,8 @@
   },
   {
    "at": "/horizon/sort/",
-   "title": "Event horizon streams",
-   "about": "Data streams in forced perspective. Size and distance run 48 to 1 on a cube. They bend by 4M/b and by the logarithm at the photon ring."
+   "title": "Event horizon line",
+   "about": "The event horizon is the circle at 2M inside the shadow. Every pixel on that line carries eight coordinates."
   },
   {
    "at": "/index/",
