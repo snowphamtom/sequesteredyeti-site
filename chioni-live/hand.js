@@ -240,15 +240,17 @@ function drive(lm, cut) {
   const env = window.__handEnv;
   if (!env) return;
   const tip = { x: 1 - lm[8].x, y: lm[8].y };
-  if (prev) {
+  const opened = cut.omega < (openState ? -0.35 : -0.55);
+  if (opened && prev) {
     const dx = (tip.x - prev.x) * innerWidth;
     const dy = (tip.y - prev.y) * innerHeight;
     if (dx * dx + dy * dy > 16) env.turn(dx, dy);
   }
   prev = tip;
-  env.reach(openness(lm));
-  const opened = cut.omega < (openState ? -0.35 : -0.55);
+  if (opened) env.reach(openness(lm));
+  else env.aim();
   if (opened && !openState) {
+    env.release();
     const palm = lm[9];
     env.ripple((0.5 - (1 - palm.x)) * 6, (palm.y - 0.55) * 6);
   }

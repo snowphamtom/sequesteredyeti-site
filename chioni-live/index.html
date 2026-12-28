@@ -1755,7 +1755,8 @@ function ecoStep(dt){ECO.evo++;ECO.cre+=.42*dt;
 const VIEWS={front:{az:Math.PI,el:.14,d:.105*SZ},side:{az:Math.PI/2,el:.12,d:.105*SZ},behind:{az:0,el:.18,d:.105*SZ},above:{az:Math.PI,el:1.2,d:.13*SZ}};
 const CAM0={az:cam.az,el:cam.el,d:cam.d};
 let camT=null,keyTurn=0,keyTilt=0,hudN=0;
-function camGo(v){camT={az0:cam.az,el0:cam.el,d0:cam.d,az1:cam.az+wrapA(v.az-cam.az),el1:clamp(v.el,-.05,1.35),d1:clamp(v.d,.03*SZ,3*SZ),t:0};cam.lastIn=now;GY.x=0;}
+function camGo(v){const home=v===VIEWS.front||v===VIEWS.side||v===VIEWS.behind||v===VIEWS.above;if(home){cam.obs=null;cam.want=null;cam.dFrame=null;cam.span=null;}
+ const dMax=cam.obs?8000:3*SZ;camT={az0:cam.az,el0:cam.el,d0:cam.d,az1:cam.az+wrapA(v.az-cam.az),el1:clamp(v.el,-.05,1.35),d1:clamp(v.d,.03*SZ,dMax),t:0};cam.lastIn=now;GY.x=0;}
 /* THE PHONE IS YOUR EYE: turn it and you go round her by the same angle, with her always in view, as if you walked round her holding
    it (W3C deviceorientation: R = Rz(alpha) Rx(beta) Ry(gamma); the way the back of the phone looks, east-north-up into her world).
    Only the change is used, so a drag, a view button or the slow turn all still work, and starting it moves nothing. */
@@ -1790,7 +1791,7 @@ const ACT={
  front:()=>camGo(VIEWS.front),side:()=>camGo(VIEWS.side),behind:()=>camGo(VIEWS.behind),above:()=>camGo(VIEWS.above),
  closer:()=>camGo({az:cam.az,el:cam.el,d:cam.d/1.3}),farther:()=>camGo({az:cam.az,el:cam.el,d:cam.d*1.3}),
  tilt:()=>{GY.asked=true;if(GY.on)gyOff();else gyOn(true);},
- orbit:()=>{FX.orbit=!FX.orbit;},reset:()=>{FX.orbit=false;camGo(CAM0);},
+ orbit:()=>{FX.orbit=!FX.orbit;},reset:()=>{FX.orbit=false;cam.obs=null;cam.want=null;cam.dFrame=null;cam.span=null;camGo(CAM0);},
  nacre:()=>{FX.nacre=!FX.nacre;fxSync();},sky:()=>{FX.sky=!FX.sky;fxSync();},shafts:()=>{FX.shafts=!FX.shafts;fxSync();},disc:()=>{FX.disc=!FX.disc;fxSync();},
  hold:()=>{FX.hold=!FX.hold;},
  readout:()=>{ecoEl.style.display=ecoEl.style.display==="none"?"block":"none";},
@@ -1825,7 +1826,13 @@ if(PHONE){gyOn(false);   /* most phones simply start; an iPhone needs one tap, a
 window.__handEnv={
  cam,
  turn(dx,dy){cam.az=wrapA(cam.az-dx*.006);cam.el=clamp(cam.el+dy*.005,-.05,1.35);cam.lastIn=now;},
- reach(open){const target=.105*SZ*(1.45-open*.85);cam.d+=(clamp(target,.03*SZ,3*SZ)-cam.d)*.08;cam.lastIn=now;},
+ reach(open){const her=[0,PH+GAPW+CH*.5,0],away=cam.obs?len(sub(cam.obs,her)):0;
+  if(away<25){const target=.105*SZ*(1.45-open*.85);cam.d+=(clamp(target,.03*SZ,3*SZ)-cam.d)*.08;}
+  else{const span=cam.span||cam.d,target=span*(1.45-open*.85);cam.d+=(clamp(target,6,8000)-cam.d)*.08;}
+  cam.lastIn=now;},
+ aim(){const h=window.__handHit;if(!h||!h.seen||h.t<2)return;if(!cam.obs)cam.obs=(cam.vt||cam.t).slice();
+  cam.want=h.p.slice();cam.dFrame=clamp(h.t*.62,8,5000);cam.lastIn=now;},
+ release(){cam.want=null;cam.dFrame=null;cam.span=cam.d;},
  ripple(x,z){const h=window.__handHit,c=h?add(h.p,scl(h.n,.08)):[x,PH+.02,z],n=h?h.n.slice():[0,1,0];
   RINGS.push({c,n,t:now});if(RINGS.length>9)RINGS.splice(1,RINGS.length-9);}
 };
