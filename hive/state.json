@@ -1,11 +1,11 @@
 {
- "at": "2026-12-27T23:27Z",
- "pages_looked_at": 142,
+ "at": "2026-12-28T08:57Z",
+ "pages_looked_at": 144,
  "pages_each_judge_would_change": {
   "Hand": 9,
-  "Door": 28,
+  "Door": 27,
   "Frame": 1,
-  "Ink": 7
+  "Ink": 8
  },
  "pages": {
   "/": {
@@ -22,7 +22,7 @@
    }
   },
   "/DRAWING_ROOM/": {
-   "looked": "2026-12-26T07:55Z",
+   "looked": "2026-12-28T08:57Z",
    "wrong": {
     "Door": {
      "no way out": [
@@ -68,7 +68,7 @@
    "looked": "2026-12-27T02:06Z"
   },
   "/boards/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-28T08:57Z"
   },
   "/boards/data-biography/": {
    "looked": "2026-12-26T07:55Z"
@@ -97,6 +97,9 @@
   },
   "/brain-map/": {
    "looked": "2026-12-27T02:06Z"
+  },
+  "/buy/": {
+   "looked": "2026-12-28T08:57Z"
   },
   "/cave/": {
    "looked": "2026-12-26T07:55Z",
@@ -133,7 +136,7 @@
    "looked": "2026-12-25T23:38Z"
   },
   "/corpus/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-28T08:57Z"
   },
   "/crimson-dragon/": {
    "looked": "2026-12-24T13:19Z"
@@ -157,7 +160,7 @@
    "looked": "2026-12-25T23:38Z"
   },
   "/data/hdl-decoders/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-28T08:57Z"
   },
   "/data/kimberling/": {
    "looked": "2026-12-24T13:19Z"
@@ -215,7 +218,7 @@
    "looked": "2026-12-25T23:38Z"
   },
   "/earth-cpu/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-28T08:57Z"
   },
   "/earth-lattice/": {
    "looked": "2026-12-24T13:19Z",
@@ -295,15 +298,7 @@
    }
   },
   "/everything/chioni-stealth/": {
-   "looked": "2026-12-27T02:06Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-28T08:57Z"
   },
   "/everything/drawn-through/": {
    "looked": "2026-12-26T07:55Z",
@@ -353,7 +348,7 @@
    }
   },
   "/everything/hold-the-angle/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-28T08:57Z"
   },
   "/everything/plaster-mountain/": {
    "looked": "2026-12-26T07:55Z",
@@ -395,7 +390,7 @@
    }
   },
   "/examine/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-28T08:57Z"
   },
   "/fidelity/": {
    "looked": "2026-12-24T13:19Z"
@@ -419,7 +414,7 @@
    "looked": "2026-12-25T23:38Z"
   },
   "/games/cube48/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-28T08:57Z"
   },
   "/games/pool/": {
    "looked": "2026-12-24T13:19Z",
@@ -474,7 +469,7 @@
    "looked": "2026-12-25T23:38Z"
   },
   "/glass/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-28T08:57Z"
   },
   "/glutton-ai/": {
    "looked": "2026-12-24T13:19Z",
@@ -513,7 +508,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/jungle-groove/": {
-   "looked": "2026-12-25T23:38Z",
+   "looked": "2026-12-28T08:57Z",
    "wrong": {
     "Ink": {
      "9px words: live website": [
@@ -562,6 +557,9 @@
   "/living/": {
    "looked": "2026-12-27T18:41Z"
   },
+  "/living/art/": {
+   "looked": "2026-12-28T08:57Z"
+  },
   "/living/fold/": {
    "looked": "2026-12-25T23:38Z"
   },
@@ -578,8 +576,19 @@
    "looked": "2026-12-27T11:34Z"
   },
   "/monetize/": {
-   "looked": "2026-12-27T23:27Z",
-   "heavy": "too heavy to judge here"
+   "looked": "2026-12-28T08:57Z",
+   "wrong": {
+    "Ink": {
+     "9.75px words: H": [
+      "phone",
+      "computer"
+     ],
+     "9.75px words: solv": [
+      "phone",
+      "computer"
+     ]
+    }
+   }
   },
   "/organism/": {
    "looked": "2026-12-26T16:50Z",
@@ -605,8 +614,7 @@
    "heavy": "page.goto: Timeout 30000ms exceeded."
   },
   "/record/": {
-   "looked": "2026-12-27T23:27Z",
-   "heavy": "too heavy to judge here"
+   "looked": "2026-12-28T08:57Z"
   },
   "/relay/": {
    "looked": "2026-12-26T16:50Z"
@@ -717,7 +725,7 @@
    "looked": "2026-12-27T11:34Z"
   },
   "/software/": {
-   "looked": "2026-12-27T23:27Z"
+   "looked": "2026-12-28T08:57Z"
   },
   "/software/live-cycle/": {
    "looked": "2026-12-26T16:50Z",
@@ -765,7 +773,7 @@
    "looked": "2026-12-27T11:34Z"
   },
   "/thousand-cube/": {
-   "looked": "2026-12-27T23:27Z"
+   "looked": "2026-12-28T08:57Z"
   },
   "/time/": {
    "looked": "2026-12-26T16:50Z"
@@ -805,7 +813,7 @@
    "looked": "2026-12-27T11:34Z"
   },
   "/wall-art/yours/": {
-   "looked": "2026-12-27T23:27Z"
+   "looked": "2026-12-28T08:57Z"
   },
   "/watch/": {
    "looked": "2026-12-26T16:50Z",
@@ -838,7 +846,7 @@
    "looked": "2026-12-27T11:34Z"
   },
   "/work/roster/": {
-   "looked": "2026-12-27T23:27Z"
+   "looked": "2026-12-28T08:57Z"
   },
   "/work/sound-garden/": {
    "looked": "2026-12-26T16:50Z"
