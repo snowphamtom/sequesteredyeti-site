@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html data-look="colour" lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>One measured space</title>
+<meta name="description" content="Every measured frequency on one line, every length on another. The stack and the gyroid share the Bragg law and nothing else.">
+<meta property="og:title" content="One measured space">
+<meta property="og:description" content="Frequencies and lengths on two lines. Tiers kept. Bragg law at two ranks.">
+<meta property="og:image" content="https://sequesteredyeti.art/hive/cards/living.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/look.css">
+<style>
+body{margin:0;background:#07080d;color:#eef2f5;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(32px,8vw,56px);line-height:.95;letter-spacing:-.03em;margin:12px 0}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:#e8c87e}
+p{color:#c9a45c}
+a{color:#e8c87e}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 28px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid rgba(238,242,245,.14);vertical-align:top}
+th{color:#e8c87e;font-weight:650}
+.tier{font-size:11px;letter-spacing:.08em}
+</style></head><body><main>
+<p class="eyebrow">Living · one space</p>
+<h1>One measured space</h1>
+<p id="law">Loading the register.</p>
+<p>A sound is not a color. The only thing hybridized is the reflection rule: wavelength equals twice the sum of index times thickness. Her skin uses it in one direction. A butterfly scale's gyroid uses it along the (110) planes.</p>
+<h2>Frequency, octaves above A4</h2>
+<table id="freq"><thead><tr><th>Mark</th><th>Octaves</th><th>Tier</th></tr></thead><tbody></tbody></table>
+<h2>Length</h2>
+<table id="len"><thead><tr><th>Mark</th><th>Metres</th><th>Tier</th></tr></thead><tbody></tbody></table>
+<p id="held"></p>
+<p><a href="../cycles.json">cycles.json</a> · <a href="../">up to /living/</a></p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+function row(table, cells){
+  const tr=document.createElement("tr");
+  cells.forEach(c=>{const td=document.createElement("td"); td.textContent=c; tr.appendChild(td)});
+  table.appendChild(tr);
+}
+function sci(n){
+  if(n>=1e12) return (n/1e12).toFixed(3)+" THz";
+  if(n>=1e6) return (n/1e6).toFixed(3)+" MHz";
+  if(n>=1000) return n.toFixed(1)+" Hz";
+  return n.toFixed(3)+" Hz";
+}
+function metres(m){
+  if(m<1e-6) return (m*1e9).toFixed(1)+" nm";
+  if(m<1) return (m*100).toFixed(1)+" cm";
+  return m.toFixed(3)+" m";
+}
+fetch("../cycles.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
+  const s=d.measuredSpace;
+  if(!s){$("#law").textContent="The register has no measured space yet.";return}
+  $("#law").textContent=s.law;
+  const fb=$("#freq tbody"), lb=$("#len tbody");
+  s.frequency.forEach(p=>row(fb,[p.name+" · "+sci(p.Hz), (p.octavesAboveA4>0?"+":"")+p.octavesAboveA4, p.tier]));
+  s.length.forEach(p=>row(lb,[p.name, metres(p.m), p.tier]));
+  const b=s.bragg;
+  $("#held").textContent="Rank 1 stops at "+b.stackLambda80Nm+" nm for an 80 nm plate and "+b.stackLambda120Nm+" nm for a 120 nm plate. Rank 3, cell 331 nm, reflects near "+b.gyroidLambdaNm+" nm. Contrast "+b.contrast1D+" and "+b.contrast3D+". Neither gap closes every direction.";
+}).catch(()=>{$("#law").textContent="The register could not be read."});
+</script>
+</body></html>

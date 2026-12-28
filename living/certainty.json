@@ -7422,7 +7422,6 @@
   "sourceSha256": "c3dab46d570283fe303c7e2926621f5b379986a86afb5236e22916ab905998af",
   "terminal": false
  },
- 
  "chopinPleyelNephrite": {
   "mergedWith": "jadeLatticeVesicaHowardCusp",
   "doesNotUpgrade": "resonanceHzReported 13.2 remains REPORTED",
@@ -7526,6 +7525,217 @@
    "wristIsBreath": true,
    "rubato": "hands out of phase, then the bar is filled; left hand keeps time"
   },
+  "terminal": false
+ },
+ "measuredSpace": {
+  "law": "One frequency line, octaves above A4=440. One length line, metres. A sound is not set equal to a light. The only hybrid is the Bragg law, used at two ranks.",
+  "bragg": {
+   "formula": "lambda = 2 * sum(n_i * d_i)",
+   "rank1": "matched guanine pair: n*d equal, so lambda = 4 * 1.830 * d",
+   "rank3": "single gyroid I4_132, (110) planes: lambda = 2 * n_avg * a/sqrt(2)",
+   "sameObject": false,
+   "completeGap": false,
+   "contrast1D": 1.8932,
+   "contrast3D": 2.4336,
+   "nAvg": 1.1899,
+   "gyroidLambdaNm": 556.97,
+   "stackLambda80Nm": 585.6,
+   "stackLambda120Nm": 878.4
+  },
+  "frequency": [
+   {
+    "name": "reportedClock",
+    "Hz": 13.2,
+    "octavesAboveA4": -5.0589,
+    "tier": "REPORTED",
+    "note": "jade lattice caption; not a measured bar or a color"
+   },
+   {
+    "name": "modernA0",
+    "Hz": 27.5,
+    "octavesAboveA4": -4.0,
+    "tier": "DERIVED",
+    "note": "modern piano bottom; outside his compass"
+   },
+   {
+    "name": "C1",
+    "Hz": 32.703196,
+    "octavesAboveA4": -3.75,
+    "tier": "DERIVED",
+    "note": "Pleyel CC, reprint fork A4=440"
+   },
+   {
+    "name": "C4",
+    "Hz": 261.625565,
+    "octavesAboveA4": -0.75,
+    "tier": "DERIVED",
+    "note": "reprint fork"
+   },
+   {
+    "name": "A4",
+    "Hz": 440.0,
+    "octavesAboveA4": 0.0,
+    "tier": "DERIVED",
+    "note": "reprint fork; his Paris fork was not measured"
+   },
+   {
+    "name": "G7",
+    "Hz": 3135.963488,
+    "octavesAboveA4": 2.8333,
+    "tier": "DERIVED",
+    "note": "Pleyel g4, top of the 80-key compass"
+   },
+   {
+    "name": "artCaption",
+    "Hz": 1200000,
+    "octavesAboveA4": 11.4132,
+    "tier": "REPORTED",
+    "note": "prior-art label; legal claim refused"
+   },
+   {
+    "name": "guanineQuarter120",
+    "Hz": 341293781876138.4,
+    "octavesAboveA4": 39.4966,
+    "tier": "DERIVED",
+    "note": "120 nm plate, quarter-wave, past red"
+   },
+   {
+    "name": "wave612",
+    "Hz": 489856957516339.9,
+    "octavesAboveA4": 40.018,
+    "tier": "DERIVED",
+    "note": "locked sample wavelength 612 nm"
+   },
+   {
+    "name": "guanineQuarter80",
+    "Hz": 511940672814207.6,
+    "octavesAboveA4": 40.0816,
+    "tier": "DERIVED",
+    "note": "80 nm plate, quarter-wave"
+   },
+   {
+    "name": "gyroid110",
+    "Hz": 538251621038285.4,
+    "octavesAboveA4": 40.1539,
+    "tier": "DERIVED",
+    "note": "2 * n_avg * a/sqrt(2), a=331 nm, fill 0.29"
+   },
+   {
+    "name": "wave549",
+    "Hz": 546070051001821.44,
+    "octavesAboveA4": 40.1747,
+    "tier": "DERIVED",
+    "note": "locked sample wavelength 549 nm"
+   },
+   {
+    "name": "wave465",
+    "Hz": 644714963440860.1,
+    "octavesAboveA4": 40.4143,
+    "tier": "DERIVED",
+    "note": "locked sample wavelength 465 nm"
+   },
+   {
+    "name": "morphoBragg",
+    "Hz": 741179929786392.4,
+    "octavesAboveA4": 40.6155,
+    "tier": "DERIVED",
+    "note": "104 nm chitin + 40 nm air, representative TEM pair"
+   }
+  ],
+  "length": [
+   {
+    "name": "morphoAirFilm",
+    "m": 4e-08,
+    "tier": "SOURCE",
+    "note": "representative TEM low-index film, not a mean"
+   },
+   {
+    "name": "guaninePlateMin",
+    "m": 8e-08,
+    "tier": "LOCKED",
+    "note": "FR_DMIN"
+   },
+   {
+    "name": "morphoChitinFilm",
+    "m": 1.04e-07,
+    "tier": "SOURCE",
+    "note": "representative TEM high-index film"
+   },
+   {
+    "name": "guaninePlateMax",
+    "m": 1.2e-07,
+    "tier": "LOCKED",
+    "note": "FR_DMAX"
+   },
+   {
+    "name": "gyroid110Spacing",
+    "m": 2.3405234457274723e-07,
+    "tier": "DERIVED",
+    "note": "a/sqrt(2)"
+   },
+   {
+    "name": "gyroidCell",
+    "m": 3.3100000000000004e-07,
+    "tier": "SOURCE",
+    "note": "Cyanophrys herodotus SAXS"
+   },
+   {
+    "name": "morphoRidgePitch",
+    "m": 6e-07,
+    "tier": "SOURCE",
+    "note": "about 600 nm, Berthier"
+   },
+   {
+    "name": "nephriteBarC1",
+    "m": 2.0871,
+    "tier": "DERIVED",
+    "note": "free-free, 2 cm thick, tremolite E"
+   }
+  ],
+  "index": [
+   {
+    "name": "cytoplasm",
+    "n": 1.33,
+    "tier": "LOCKED"
+   },
+   {
+    "name": "mucus",
+    "n": 1.34,
+    "tier": "LOCKED"
+   },
+   {
+    "name": "nephrite",
+    "n": 1.61,
+    "tier": "LOCKED"
+   },
+   {
+    "name": "chitin",
+    "n": 1.56,
+    "tier": "SOURCE"
+   },
+   {
+    "name": "guanine",
+    "n": 1.83,
+    "tier": "LOCKED"
+   },
+   {
+    "name": "gyroidAverage",
+    "n": 1.1899,
+    "tier": "DERIVED"
+   }
+  ],
+  "doesNotIdentify": [
+   "13.2 Hz is not a color and not the fundamental of a hand-sized nephrite bar",
+   "1,200,000 Hz is a caption, not a measured tone",
+   "a pixel average is not a wavelength",
+   "the flower drawing is not a photonic lattice; the repeat is not a few hundred nanometres",
+   "his Paris fork was not measured; pitches are the A4=440 reprint"
+  ],
+  "joined": [
+   "jadeLatticeVesicaHowardCusp",
+   "priorArtFlowerSuture",
+   "chopinPleyelNephrite"
+  ],
   "terminal": false
  }
 }
