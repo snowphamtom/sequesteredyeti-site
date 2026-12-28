@@ -662,8 +662,8 @@ function lensPass(w,h,fov){gl.bindFramebuffer(gl.READ_FRAMEBUFFER,FMS);gl.bindFr
 let LVf,W=1,H=1;
 let handSh=null;
 function drawHandShadow(VP,IVP){
- const S=window.__handShadow;if(!S||!S.on)return;
- const eye=cam.ve||cam.eye;if(!eye||!cam.d)return;
+ const S=window.__handShadow;if(!S||!S.on){window.__handHit=null;return;}
+ const eye=cam.ve||cam.eye;if(!eye||!cam.d){window.__handHit=null;return;}
  const nx=(S.x/innerWidth)*2-1,ny=1-(S.y/innerHeight)*2;
  const unp=nz=>{const o=[0,0,0,0];for(let i=0;i<4;i++)o[i]=IVP[i]*nx+IVP[4+i]*ny+IVP[8+i]*nz+IVP[12+i];const w=o[3]||1e-6;return [o[0]/w,o[1]/w,o[2]/w];};
  const dir=nrm(sub(unp(1),unp(-1)));
@@ -683,7 +683,8 @@ function drawHandShadow(VP,IVP){
  let hit=null;for(const h of hits)if(!hit||h.t<hit.t)hit=h;
  if(!hit){const hand=add(eye,scl(dir,cam.d*(.95-S.near*.6)));let y=groundY(hand[0],hand[2]);const down=scl(LD,-1);
   if(down[1]<0&&hand[1]>y){for(let k=0;k<3;k++){const t=(y+.02-hand[1])/down[1];if(!(t>0))break;const q=add(hand,scl(down,t));const y2=groundY(q[0],q[2]);if(Math.abs(y2-y)<.02){y=y2;hit={p:q,n:[0,1,0],t:len(sub(q,eye))};break;}y=y2;}}}
- if(!hit)return;
+ if(!hit){window.__handHit=null;return;}
+ window.__handHit={p:hit.p.slice(),n:hit.n.slice()};
  const up=Math.abs(hit.n[1])<.9?[0,1,0]:[1,0,0],T=nrm(crs(up,hit.n)),B=crs(hit.n,T);
  const dist=Math.max(hit.t,.2);
  const radius=Math.max(.08,(S.span/((innerHeight/2)/Math.tan(25*Math.PI/180)))*dist*.45);
@@ -1818,7 +1819,8 @@ window.__handEnv={
  cam,
  turn(dx,dy){cam.az=wrapA(cam.az-dx*.006);cam.el=clamp(cam.el+dy*.005,-.05,1.35);cam.lastIn=now;},
  reach(open){const target=.105*SZ*(1.45-open*.85);cam.d+=(clamp(target,.03*SZ,3*SZ)-cam.d)*.08;cam.lastIn=now;},
- ripple(x,z){RINGS.push({c:[x,PH+.02,z],n:[0,1,0],t:now});if(RINGS.length>9)RINGS.splice(1,RINGS.length-9);}
+ ripple(x,z){const h=window.__handHit,c=h?add(h.p,scl(h.n,.08)):[x,PH+.02,z],n=h?h.n.slice():[0,1,0];
+  RINGS.push({c,n,t:now});if(RINGS.length>9)RINGS.splice(1,RINGS.length-9);}
 };
 window.__chioni={GY,FX,ACT,cam,VIEWS,hudSync};
 window.__snow={cam,PR,PH,ECO,FX};
