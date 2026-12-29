@@ -243,6 +243,51 @@ jobs:
                           ext_failures.append({"url": url, "source": external[url],
                                                "result": "HTTP " + str(result[0]) if result[0] else "request failed or timed out"})
 
+              public_repos = {}
+
+              def hide_unavailable_repository(row):
+                  u = urllib.parse.urlsplit(row["url"])
+                  host = (u.hostname or "").lower()
+                  parts = [p for p in u.path.split("/") if p]
+                  key = None
+                  known = False
+                  if host in ("github.com", "www.github.com", "raw.githubusercontent.com"):
+                      known = True
+                      if len(parts) >= 2:
+                          key = (parts[0], parts[1])
+                  elif host == "api.github.com":
+                      known = True
+                      if len(parts) >= 3 and parts[0] == "repos":
+                          key = (parts[1], parts[2])
+                  elif host == "cdn.jsdelivr.net" and parts and parts[0] == "gh":
+                      known = True
+                      if len(parts) >= 3:
+                          key = (parts[1], parts[2].split("@")[0])
+                  elif host.endswith(".github.io"):
+                      # Owner-level GitHub Pages may refer to the owner's user site.
+                      owner = host.split(".")[0]
+                      key = (owner, parts[0]) if parts else (owner, host)
+                      known = True
+                  if not known:
+                      return row
+                  visible = False
+                  if key:
+                      if key not in public_repos:
+                          try:
+                              endpoint = "https://api.github.com/repos/" + "/".join(urllib.parse.quote(p, safe="") for p in key)
+                              req = urllib.request.Request(endpoint, headers={"User-Agent": "sequesteredyeti-link-sweep/1.0"})
+                              with urllib.request.urlopen(req, timeout=15) as response:
+                                  info = json.load(response)
+                              public_repos[key] = info.get("private") is False
+                          except Exception:
+                              public_repos[key] = False
+                      visible = public_repos[key]
+                  if not visible:
+                      return {**row, "url": "[external repository link omitted: not confirmed public]"}
+                  return row
+
+              ext_failures = [hide_unavailable_repository(r) for r in ext_failures]
+
               report = {
                   "internalChecked": checked, "internalLimit": LIMIT, "internalLimitReached": limited,
                   "internalFailures": failures, "externalChecked": ext_checked,
