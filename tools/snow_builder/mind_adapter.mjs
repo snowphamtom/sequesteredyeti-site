@@ -137,23 +137,47 @@ export async function loadMind(repoRoot, options = {}) {
   if (fs.existsSync(mindPath)) {
     try {
       const mod = await import(pathToFileURL(mindPath).href);
+      // SNOW's mind.js exports plain functions (no createMind/default engine object).
+      const required = ["normalizeBrain", "extractLivingPassages", "buildIndex", "queryIndex"];
+      const missing = required.filter((k) => typeof mod[k] !== "function");
+      if (missing.length) throw new Error("snow/mind.js missing exports: " + missing.join(", "));
       const corpus = readJsonSafe(path.join(repoRoot, "snow/corpus.json"));
-      const engine = typeof mod.createMind === "function"
-        ? mod.createMind(corpus)
-        : (typeof mod.default === "function" ? mod.default(corpus) : mod);
+      const norm = mod.normalizeBrain(corpus);
+      if (!norm || !norm.ok) throw new Error("snow/mind.js could not normalize snow/corpus.json");
+      const living = readLivingLayer(repoRoot);
+      const livingPassages = mod.extractLivingPassages({
+        certainty: living.certainty,
+        cycles: living.cycles,
+        light: living.light,
+        heimdall: living.heimdall,
+        board: living.board,
+      }, norm.version) || [];
+      const passages = [...norm.passages, ...livingPassages];
+      const index = mod.buildIndex(passages);
+      // Round-trip through the mind's own serializer to prove the index is the real one.
+      if (typeof mod.serializeIndex === "function" && typeof mod.deserializeIndex === "function") {
+        const rt = mod.deserializeIndex(JSON.parse(JSON.stringify(mod.serializeIndex(index))));
+        if (!rt) throw new Error("snow/mind.js index round-trip failed");
+      }
       return {
         mode: "snow/mind.js",
         livingHash,
-        corpusCount: Array.isArray(corpus?.passages) ? corpus.passages.length : 0,
+        corpusCount: norm.passages.length,
+        indexCount: index.count,
+        livingPassages: livingPassages.length,
         query(q, limit = 5) {
-          if (typeof engine?.query === "function") return engine.query(q, { limit });
-          if (typeof engine?.search === "function") return engine.search(q, limit);
-          if (typeof engine?.answer === "function") return engine.answer(q, { limit });
-          return [];
+          const res = mod.queryIndex(index, q, { topK: limit });
+          return (res && Array.isArray(res.sources) ? res.sources : []).map((src) => ({
+            id: src.id, title: src.title, url: src.url, score: src.score,
+          }));
+        },
+        answer(q, limit = 3) {
+          return mod.queryIndex(index, q, { topK: limit });
         },
       };
-    } catch {
+    } catch (err) {
       // Fall back cleanly if snow/mind.js is mid-edit or browser-coupled
+      if (process.env.SNOW_ADAPTER_DEBUG) console.error("mind adapter fallback:", err && err.message);
     }
   }
 
