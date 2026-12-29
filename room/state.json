@@ -1,15 +1,26 @@
 {
- "at": "2026-12-29T09:05Z",
+ "at": "2026-12-29T09:21Z",
  "opened": 159,
  "heavy": [
   "/altyerr/",
-  "/horizon/"
+  "/altyerr/chioni/",
+  "/everything/hold-the-angle/",
+  "/forge-studio/",
+  "/horizon/",
+  "/horizon/chioni/"
  ],
  "mend": [
   {
    "at": "/chioni-live/",
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
+   ]
+  },
+  {
+   "at": "/measured-house/",
+   "down": true,
+   "wrong": [
+    "answers 503"
    ]
   }
  ],
@@ -458,11 +469,6 @@
    "at": "/living/swarm/",
    "title": "Swarm — Arbiters & Architects",
    "about": ""
-  },
-  {
-   "at": "/measured-house/",
-   "title": "The Measured House",
-   "about": "Six graph plates and a judge slate, drawn from measured records only, on the staggered-ignition rotational weave. Nothing random."
   },
   {
    "at": "/microsoft/",
