@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Braided Living Core — Monsters Ink LLC</title>
+<style>
+:root{--bg:#07080d;--ink:#e8e4d8;--gold:#d4af37;--mut:#9a958a;--card:#10121c;--line:#262a3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.5 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header,main{max-width:880px;margin:auto;padding:20px}
+h1{font-size:28px;margin:8px 0 4px;letter-spacing:.02em}h2{font-size:19px;color:var(--gold);margin:28px 0 10px}
+.sub{color:var(--mut)}canvas{width:100%;aspect-ratio:1;display:block;border:1px solid var(--line);
+border-radius:18px;background:radial-gradient(circle at 50% 45%,#141728,#07080d 70%);touch-action:none}
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.cell b{display:block;font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums}
+.cell span{color:var(--mut);font-size:13px}
+.door{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;cursor:pointer}
+.door:active{border-color:var(--gold)}.door .when{color:var(--gold);font-weight:600}
+.door .st{color:var(--mut);font-size:14px}.door .cd{float:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+button{background:var(--gold);color:#141005;border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px}
+button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}footer{color:var(--mut);font-size:13px;padding:20px}
+code{color:var(--gold)}li{margin:6px 0}
+</style></head><body>
+<header><div class="sub">MONSTERS INK LLC · ONE CORE, MANY PERSPECTIVES</div>
+<h1>Braided Living Core</h1>
+<p class="sub">Strands braid autonomously. Where two meet — ★ interaction — the leftover is
+<b>measured from the live geometry</b>, and the gate admits only what fits inside it.
+Everything else is refused and recorded. Drag on the braid to perturb it; it re-braids itself.
+Zero here is ignition, not absence.</p></header>
+<main>
+<canvas id="c" aria-label="Living braided system"></canvas>
+<div class="row"><button id="pause">Pause breath</button>
+<button class="ghost" id="perturb">Perturb ★</button>
+<button class="ghost" id="reset">Reset counters</button></div>
+
+<div class="ledger" id="ledger"></div>
+<p class="sub" id="gateLine"></p>
+
+<h2>Measured core — recomputed, not estimated</h2>
+<ul>
+<li>Codec doors: <b>7,140</b> total oriented doors; distance histogram
+488+1,696+2,548+1,864+544 = 7,140. Unique merge pairs <b>944</b>;
+944+124+60 = <b>1,128</b> = C(48,2) pairs of 48 masks. Clean hallway 360/7,140.</li>
+<li>Frequency: 200/3 Hz change + 100/3 Hz scope = <b>100 Hz</b> per phase; triad 3×100 = 300 Hz.</li>
+<li>Kimberling: 29,965 + <b>26 landings</b> = 29,991. Landings are not non-hits; surjectivity remains open.</li>
+<li>arctan(4/3) = <b>53.130102°</b> (recomputed in <code>braided_core.py</code>).</li>
+<li>Patent applications: <b>8</b> — 63/988,462 · 63/989,327 · 63/989,336 · 64/041,875 ·
+19/658,750 · 64/150,688 · 64/169,264 · 64/170,360. Pending is not granted.</li>
+</ul>
+
+<h2>Income / release doors — status only, no outcome claimed</h2>
+<p class="sub">Countdowns are computed live from your clock to the recorded date.
+A door is a date and a status, never a promise. Tap a door for its exact standing.</p>
+<div id="doors"></div>
+
+<h2>Refused — recorded, not hidden</h2>
+<ul id="refused"></ul>
+</main>
+<footer>Verify every figure: <code>python3 braided_core.py</code> — recomputes each identity,
+tests the gate, hashes these files, writes <code>verification.json</code>.
+The system is a lens for undistortion of data. Figures carry exact measured values;
+interpretive framing is labelled as framing.</footer>
+
+<script>
+"use strict";
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let W,H,DPR;function size(){DPR=Math.min(devicePixelRatio||1,2);
+ const r=cv.getBoundingClientRect();W=cv.width=r.width*DPR;H=cv.height=r.height*DPR;}
+addEventListener('resize',size);size();
+
+// 7 strands braiding around a shared centre; 48 nodes on the ring (measured 48).
+const STRANDS=7,NODES=48;
+const hues=[45,190,265,330,120,20,210];
+let t=0,running=true,perturb=0,px=0,py=0,dragging=false;
+// Counters are counted in-page, never estimated.
+let frames=0,interactions=0,admitted=0,refused=0,breaths=0,lastBreath=0;
+const EPS=0.06; // gate epsilon on normalised leftover
+
+function strandPoint(s,u,time){
+  // u in [0,1] along strand; braid = phase-offset arcs around centre.
+  const ang=u*Math.PI*2 + time*0.25 + s*(Math.PI*2/STRANDS);
+  const braid=Math.sin(u*Math.PI*2*3 + time*1.4 + s*2.1)*0.16;
+  const breath=1+Math.sin(time*0.9)*0.045;           // one beat = one breath
+  const R=(0.30+braid)*Math.min(W,H)*breath;
+  let x=W/2+Math.cos(ang)*R, y=H/2+Math.sin(ang)*R*0.94;
+  if(perturb>0.001){const dx=x-px,dy=y-py,d=Math.hypot(dx,dy)+1;
+    const f=perturb*Math.exp(-d/(0.28*Math.min(W,H)))*0.35*Math.min(W,H);
+    x+=dx/d*f; y+=dy/d*f;}
+  return [x,y];
+}
+function draw(){
+  requestAnimationFrame(draw);
+  if(!running)return;
+  t+=1/60; frames++; perturb*=0.965;
+  const b=Math.floor(t*0.9/(Math.PI*2)); if(b!==lastBreath){breaths++;lastBreath=b;}
+  ctx.clearRect(0,0,W,H);
+  // 48-node ring
+  for(let i=0;i<NODES;i++){const a=i/NODES*Math.PI*2+t*0.05;
+    const R=0.465*Math.min(W,H);
+    ctx.beginPath();ctx.arc(W/2+Math.cos(a)*R,H/2+Math.sin(a)*R*0.94,2.2*DPR,0,7);
+    ctx.fillStyle=i%4?'#3a4060':'#d4af37';ctx.fill();}
+  // strands as arcs (sampled curves, no straight segments presented as data)
+  const pts=[];
+  for(let s=0;s<STRANDS;s++){pts.push([]);
+    ctx.beginPath();
+    for(let i=0;i<=180;i++){const p=strandPoint(s,i/180,t);pts[s].push(p);
+      i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}
+    ctx.closePath();
+    ctx.strokeStyle=`hsla(${hues[s]},75%,62%,.85)`;ctx.lineWidth=2.4*DPR;ctx.stroke();}
+  // ★ interactions: measure leftover where strands come closest, gate it.
+  let best=1e9,bp=null;
+  for(let s=0;s<STRANDS;s++)for(let q=s+1;q<STRANDS;q++)
+    for(let i=0;i<180;i+=6){const a=pts[s][i],c=pts[q][i];
+      const d=Math.hypot(a[0]-c[0],a[1]-c[1]);
+      if(d<best){best=d;bp=[(a[0]+c[0])/2,(a[1]+c[1])/2];}}
+  const leftover=best/Math.min(W,H);           // normalised measured residue
+  if(frames%20===0){interactions++;
+    if(leftover<=EPS)admitted++;else refused++;}
+  if(bp){ctx.beginPath();ctx.arc(bp[0],bp[1],(6+leftover*120)*DPR,0,7);
+    ctx.strokeStyle=leftover<=EPS?'#d4af37':'#8a4b4b';ctx.lineWidth=2*DPR;ctx.stroke();
+    ctx.fillStyle='#e8e4d8';ctx.font=`${13*DPR}px system-ui`;ctx.textAlign='center';
+    ctx.fillText('★ leftover '+leftover.toFixed(4),bp[0],bp[1]-14*DPR);}
+  // still eye at centre — zero as ignition
+  ctx.beginPath();ctx.arc(W/2,H/2,(7+Math.sin(t*0.9)*1.6)*DPR,0,7);
+  ctx.fillStyle='#d4af37';ctx.fill();
+  if(frames%15===0)renderLedger(leftover);
+}
+function renderLedger(leftover){
+  const cells=[[frames,'frames rendered (counted)'],[breaths,'breaths (counted)'],
+    [interactions,'★ interactions measured'],[admitted,'admitted (leftover ≤ '+EPS+')'],
+    [refused,'refused + recorded'],[leftover.toFixed(4),'current ★ leftover']];
+  document.getElementById('ledger').innerHTML=
+    cells.map(c=>`<div class="cell"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+  document.getElementById('gateLine').textContent=
+    'Gate: admit only what fits inside the leftover; otherwise refuse and record. '+
+    'Admitted + refused = '+(admitted+refused)+' = interactions measured: '+(admitted+refused===interactions);
+}
+draw();
+
+function pos(e){const r=cv.getBoundingClientRect();
+  px=(e.clientX-r.left)*DPR;py=(e.clientY-r.top)*DPR;}
+cv.addEventListener('pointerdown',e=>{dragging=true;pos(e);perturb=1;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(dragging){pos(e);perturb=Math.min(1,perturb+0.25);}});
+cv.addEventListener('pointerup',()=>dragging=false);
+document.getElementById('pause').onclick=e=>{running=!running;
+  e.target.textContent=running?'Pause breath':'Resume breath';};
+document.getElementById('perturb').onclick=()=>{px=W/2+(Math.random()-.5)*W*.5;
+  py=H/2+(Math.random()-.5)*H*.5;perturb=1;};
+document.getElementById('reset').onclick=()=>{frames=interactions=admitted=refused=breaths=0;};
+
+// Income / release doors — recorded dates + status; countdown computed live.
+const DOORS=[
+ ["2027-01-05","DIU Part 2 selection","Part 1 passed, admitted to expert evaluation. Admission is not selection."],
+ ["2027-01-05","xTech|Search semifinalists","10 semifinalists to be named. Outcome not held."],
+ ["2027-01-11","NASA Data to Discovery — midpoint","Enrolled, nothing submitted. Clean-room only."],
+ ["2027-01-29","Grants workshop (Reed)","Rescheduled Dec 18 → Jan 29, 2027. Confirmation not in record."],
+ ["2027-02-23","NASA Data to Discovery — final","Taylor enters personally."],
+ ["2027-03-01","Marine Corps Wargaming S1 deadline","Staged, not submitted. Demo video is Taylor's to record."],
+ ["2026-12-31","Ferrari Cavallino Coherence — response-by","Filed Dec 1. No reply in record."],
+ ["2026-12-16","DOE Topic 08 pitch","SUBMITTED Dec 16, 2026. No budget/TABA field entered. Outcome not held."]];
+const doorsEl=document.getElementById('doors');
+function renderDoors(){
+  const now=Date.now();
+  doorsEl.innerHTML=DOORS.map(d=>{
+    const ms=new Date(d[0]+'T23:59:59')-now;
+    const cd=ms<0?'date passed — outcome as stated':Math.floor(ms/864e5)+'d '+
+      Math.floor(ms/36e5)%24+'h '+Math.floor(ms/6e4)%60+'m';
+    return `<div class="door" tabindex="0"><span class="cd">${cd}</span>
+      <span class="when">${d[0]}</span> · ${d[1]}<div class="st">${d[2]}</div></div>`;}).join('');
+  [...doorsEl.children].forEach((el,i)=>el.onclick=()=>{
+    el.querySelector('.st').textContent=DOORS[i][2]+
+      '  [Standing shown exactly as recorded; nothing beyond it is claimed.]';});
+}
+renderDoors();setInterval(renderDoors,30000);
+
+document.getElementById('refused').innerHTML=[
+ "Income promised or projected — refused. Doors carry dates and status only.",
+ "Selection or award claimed before a receipt — refused.",
+ "Future at 100% — refused. Has-happened ≠ will-happen.",
+ "Zero as absence or null — refused. Zero is ignition/origin.",
+ "Lens called zero-knowledge code — refused. It is a lens for undistortion.",
+ "26 landings called non-hits — refused. They are landings.",
+ "Any figure not recomputed or labelled HELD — refused."
+].map(x=>`<li>${x}</li>`).join('');
+</script></body></html>

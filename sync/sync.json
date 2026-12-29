@@ -1,0 +1,26 @@
+{
+  "generated": "2026-12-29T13:15:41.901712-06:00",
+  "nodes": {
+    "claude": {
+      "github_issue": "snowphamtom/overwatch-reflection#6",
+      "site": "https://sequesteredyeti.art/jett-link/",
+      "status": "LINK-OPEN-UNACKED"
+    },
+    "pc_obsidian": {
+      "note": "PC not paired; vault zip + PowerShell installer are sync vehicle",
+      "status": "VAULT-READY"
+    },
+    "quad": {
+      "note": "No Quad actor/page/data held; only Quad-Coupled Motion/Golden Quad/Supreme Quad terms found",
+      "status": "REFUSED-UNHELD"
+    },
+    "site": {
+      "jett_link_bytes": 3638,
+      "jett_link_sha256": "ee5d1a4f312b8ceebb220f7e58a9410a569b2de68ae9f3df8f5e6af4188a3d93",
+      "link_json_bytes": 1877,
+      "link_json_sha256": "242fb88179033ec24205e11161ce5fe9407708c17262c326847b4ad2e238036c",
+      "status": "LIVE"
+    }
+  },
+  "seat": "JETT"
+}
