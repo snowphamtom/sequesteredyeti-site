@@ -1,12 +1,13 @@
 {
- "at": "2026-12-29T22:40Z",
- "opened": 167,
+ "at": "2026-12-29T22:57Z",
+ "opened": 168,
  "heavy": [
   "/altyerr/",
   "/altyerr/chioni/",
   "/everything/hold-the-angle/",
   "/everything/perspective-studio/",
   "/everything/underplaster/",
+  "/games/cube48/",
   "/horizon/"
  ],
  "mend": [
@@ -391,7 +392,7 @@
   {
    "at": "/gluttony/",
    "title": "Gluttony — Universal Evidence Engine",
-   "about": "Public data in. Only what fits the leftover is admitted. Everything else is refused and recorded."
+   "about": "Sampled public records pass through an eight-axis non-compensating gate. Admission is measured checks passing, never claim true."
   },
   {
    "at": "/halloween/",
@@ -512,6 +513,11 @@
    "at": "/prime/",
    "title": "PRIME — Held",
    "about": ""
+  },
+  {
+   "at": "/progress/",
+   "title": "Progress — continuous constant reaction",
+   "about": "A cycle of progression: every reaction measured, the leftover carried forward, phase never returning to origin."
   },
   {
    "at": "/pure-arc/",
