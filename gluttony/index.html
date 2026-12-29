@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gluttony — Universal Evidence Engine</title>
+<meta name="description" content="Public data in. Only what fits the leftover is admitted. Everything else is refused and recorded.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#05070a;color:#e8e4d8;font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+main{max-width:44rem;margin:0 auto;padding:12vh 1.25rem 16vh}
+h1{font-size:clamp(2.4rem,9vw,4.2rem);line-height:1.02;margin:0 0 .4rem;font-weight:400;letter-spacing:.01em}
+.sub{color:#b7ad93;font-style:italic;margin:0 0 3rem}
+p{font-size:1.08rem}
+.flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:2.2rem 0;font-family:ui-monospace,Menlo,monospace;font-size:.82rem}
+.flow span{border:1px solid #3a3527;border-radius:999px;padding:.35rem .8rem;background:#0b0e13}
+.flow b{color:#d4af37;font-weight:400}
+.gate{border-left:2px solid #d4af37;padding:.2rem 0 .2rem 1.1rem;margin:2.2rem 0}
+.gate p{margin:.35rem 0}
+.run{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.75rem;margin:2.2rem 0}
+.run div{border:1px solid #2a2619;border-radius:.6rem;padding:.9rem;background:#0a0d11}
+.run strong{display:block;font-size:1.7rem;font-weight:400;color:#f2ead2}
+.run small{color:#9d9478}
+a{color:#d4af37}
+.links{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;line-height:2}
+.limits{color:#9d9478;font-size:.95rem;margin-top:3rem}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#f2ead2}
+</style>
+</head>
+<body>
+<main>
+<h1>Gluttony</h1>
+<p class="sub">It eats the public world. It keeps only what fits.</p>
+
+<p>Every record that arrives — geomagnetic telemetry, earthquakes, papers, code — meets the same gate. What is left over after the interaction decides: if the claim fits inside the leftover on every axis at once, it is admitted. If it fails on even one, no surplus anywhere else can buy it through. It is refused, and the refusal is recorded.</p>
+
+<div class="flow" aria-label="streams">
+<span>NOAA Kp</span><b>·</b><span>USGS quakes</span><b>·</b><span>arXiv</span><b>·</b><span>OpenAlex</span><b>·</b><span>GitHub</span><b>→</b><span>gate</span><b>→</b><span>admitted / refused</span>
+</div>
+
+<div class="gate">
+<p><code>residual = max(0, claimed − interior)</code>, per axis, eight axes.</p>
+<p>Admit exactly when every residual is zero — fault mask <code>0</code>. One failing axis sets its bit and the whole claim is refused.</p>
+<p>Every decision is chained: <code>h<sub>n</sub> = HMAC-SHA256(key, h<sub>n−1</sub> ‖ payload)</code>, append-only, re-verified each run.</p>
+</div>
+
+<p>First live run, 2026-12-29:</p>
+<div class="run">
+<div><strong>52</strong><small>records ingested</small></div>
+<div><strong>52</strong><small>admitted</small></div>
+<div><strong>0</strong><small>refused — all in range</small></div>
+<div><strong>24</strong><small>empirical passes</small></div>
+<div><strong>28</strong><small>structural passes</small></div>
+</div>
+
+<p>The refusal path is probe-verified: one axis failing refuses with mask <code>8</code>; all eight failing, mask <code>255</code>. Zero refusals in the live run means the fetched records were in range — not that the gate admits everything. Only empirical passes advance the verdict; structural passes prove the pipeline ran, nothing more.</p>
+
+<p class="links">
+<a href="report.json">report.json</a> — the run, exact<br>
+<a href="engine.py">engine.py</a> — run it yourself: <code>python3 engine.py</code><br>
+<a href="https://github.com/snowphamtom/muse-push-live/commit/ff15f12ceb33fae8ab227a0b82d3a5122478da8b">the Lean 4 kernel + master engine</a> — machine-checked gate, zero sorry
+</p>
+
+<p class="limits">Not yet wired: USPTO/WIPO/SEC/Common Crawl/IPFS ingestion and live IGRF-14 coefficients. The 2-of-3 production quorum is design, not code. Admission means measured fields in range and schema intact — never “claim true.”</p>
+</main>
+</body>
+</html>

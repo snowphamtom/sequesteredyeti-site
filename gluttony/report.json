@@ -1,0 +1,52 @@
+{
+  "run_utc": "2026-12-29T22:26:20.448219+00:00",
+  "streams": {
+    "NOAA_SWPC_KP": {
+      "records": 12,
+      "admitted": 12,
+      "refused": 0,
+      "seconds": 2.385
+    },
+    "USGS_QUAKES": {
+      "records": 12,
+      "admitted": 12,
+      "refused": 0,
+      "seconds": 2.464
+    },
+    "ARXIV": {
+      "records": 8,
+      "admitted": 8,
+      "refused": 0,
+      "seconds": 2.214
+    },
+    "OPENALEX": {
+      "records": 8,
+      "admitted": 8,
+      "refused": 0,
+      "seconds": 2.621
+    },
+    "GITHUB": {
+      "records": 12,
+      "admitted": 12,
+      "refused": 0,
+      "seconds": 3.279
+    }
+  },
+  "admitted": 52,
+  "refused": 0,
+  "empirical_pass": 24,
+  "structural_pass": 28,
+  "dec_nilpotency": {
+    "d1_d0": [
+      0,
+      0,
+      0
+    ],
+    "exact_zero": true
+  },
+  "ledger": {
+    "entries": 52,
+    "chain_valid": true,
+    "tip": "c6bb3de305bfbf0debe643ec36cd1e6cc65ff184d0b1a46cd0cd463bdeb17d17"
+  }
+}
