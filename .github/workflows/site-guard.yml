@@ -5,6 +5,8 @@ name: site-guard
 # honey-category term, or when a commit adds custody/family terms or secret patterns.
 # Honey-category terms elsewhere on the site are reported as warnings only (review zone).
 on:
+  schedule:
+    - cron: "17 8 * * *"  # 02:17 CT in winter; 03:17 CT in summer
   push:
     branches: [main]
   pull_request:
@@ -15,6 +17,7 @@ permissions:
 
 jobs:
   guard:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,3 +41,388 @@ jobs:
         run: python3 .github/scripts/honey_public_redact.py --scan-all . || true
       - name: Custody / secret fence on added lines (fails)
         run: python3 .github/scripts/site_guard.py --base "${{ steps.base.outputs.base }}" --head "${{ github.sha }}" --no-warn-scan
+
+  # Separate nightly job added to preserve the existing content-fence checks.
+  # This job fetches the live site directly and does not need a repository checkout.
+  nightly-links:
+    name: Nightly live page, link and asset check
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: site-guard-nightly-links
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check live pages, internal links and same-origin assets
+        id: check
+        run: |
+          cat > "$RUNNER_TEMP/site-guard.cjs" <<'SITE_GUARD_NODE'
+
+          const fs = require('fs');
+          const {spawn} = require('child_process');
+
+          const ORIGIN = 'https://sequesteredyeti.art';
+          const KEY_PAGES = [
+            '/', '/games/spades/', '/horizon/', '/altyerr/chioni/',
+            '/everything/', '/games/', '/games/cube48/', '/chameleon-pavilion/',
+            '/glass/', '/beyblade-tops/', '/racing/', '/wall-art/', '/film/',
+            '/gate/', '/vault/', '/data/', '/swarm/', '/matrixx/', '/srat20/',
+            '/rff1/', '/forge/', '/djinn/', '/organism/', '/record/', '/index/',
+            '/corpus/', '/stage/', '/seraphim/', '/value/', '/fidelity/',
+            '/kimberling/', '/crossings/', '/decoder/', '/census/', '/lattice/',
+            '/perspectives/', '/pass/'
+          ];
+
+          const cache = new Map();
+          const sources = new Map();
+          const failures = new Map();
+          const skipped = new Set();
+          const deadline = Date.now() + 20 * 60 * 1000;
+
+          function decode(s) {
+            return s.replace(/&(#x[0-9a-f]+|#\d+|amp|quot|apos|lt|gt);/gi, (m, e) => {
+              const k = e.toLowerCase();
+              const named = {amp:'&',quot:'"',apos:"'",lt:'<',gt:'>'};
+              if (named[k]) return named[k];
+              try {
+                return String.fromCodePoint(k[1] === 'x' ? parseInt(k.slice(2),16) : parseInt(k.slice(1),10));
+              } catch (_) { return m; }
+            });
+          }
+
+          function excluded(u) {
+            let p = u.pathname;
+            try { p = decodeURIComponent(p); } catch (_) {}
+            return u.origin === ORIGIN && (p === '/hall-looks/inferno' || p.startsWith('/hall-looks/inferno/'));
+          }
+
+          function normalize(raw, base) {
+            if (!raw) return null;
+            raw = decode(raw.trim());
+            if (!raw || raw.startsWith('#') || /^(data:|blob:|javascript:|mailto:|tel:|sms:)/i.test(raw)) return null;
+            if (raw.includes('{') || raw.includes('}')) return null;
+            try {
+              const u = new URL(raw, base);
+              if (u.origin !== ORIGIN) return null;
+              u.hash = '';
+              if (excluded(u)) { skipped.add(u.href); return null; }
+              return u.href;
+            } catch (_) { return null; }
+          }
+
+          function curl(url) {
+            return new Promise(resolve => {
+              const dir = fs.mkdtempSync('/tmp/site-guard-');
+              const file = dir + '/body';
+              const p = spawn('curl', [
+                '--silent','--show-error','--max-time','20','--output',file,
+                '--write-out','%{http_code}\n%{content_type}\n%{redirect_url}',url
+              ]);
+              let out = '', err = '';
+              p.stdout.on('data', d => out += d);
+              p.stderr.on('data', d => err += d);
+              let done = false;
+              const finish = code => {
+                if (done) return;
+                done = true;
+                const [status, type, redirect] = out.split('\n');
+                let body = '';
+                try {
+                  if (/text\/html|application\/xhtml\+xml|text\/css/i.test(type || '')) body = fs.readFileSync(file,'utf8');
+                } catch (_) {}
+                fs.rmSync(dir,{recursive:true,force:true});
+                resolve({
+                  url, finalUrl:url, status:Number(status)||0, type:type||'', redirect:redirect||'', body,
+                  ...(code ? {error:err.trim() || 'curl failed'} : {})
+                });
+              };
+              p.on('error', e => { err = e.message; finish(1); });
+              p.on('close', finish);
+            });
+          }
+
+          function check(url) {
+            if (!cache.has(url)) cache.set(url,(async()=>{
+              let current = url;
+              for (let i=0;i<=5;i++) {
+                if (Date.now()>deadline) return {url,status:0,error:'Checker time limit reached'};
+                const r = await curl(current);
+                if (r.status>=300 && r.status<400 && r.redirect) {
+                  const next = new URL(r.redirect,current);
+                  if (excluded(next)) { skipped.add(next.href); return {url,status:200,skipped:true,finalUrl:current,type:'',body:''}; }
+                  if (next.origin!==ORIGIN) return {url,status:r.status,externalRedirect:true,finalUrl:next.href,type:'',body:''};
+                  current=next.href;
+                  continue;
+                }
+                return {...r,url,finalUrl:current};
+              }
+              return {url,status:0,error:'Too many redirects'};
+            })());
+            return cache.get(url);
+          }
+
+          async function parallel(items,fn,limit=8) {
+            let i=0;
+            await Promise.all(Array.from({length:Math.min(limit,items.length)},async()=>{
+              while(i<items.length) await fn(items[i++]);
+            }));
+          }
+
+          function attributes(s) {
+            const a={};
+            for(const m of s.matchAll(/([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+)))?/g)) {
+              a[m[1].toLowerCase()]=m[2] ?? m[3] ?? m[4] ?? '';
+            }
+            return a;
+          }
+
+          function cssUrls(css) {
+            const out=[];
+            // Match complete quoted values, including embedded data URLs.
+            const re=/url\(\s*(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)'|([^)]*?))\s*\)/gi;
+            for(const m of css.matchAll(re)) {
+              const v=(m[1] ?? m[2] ?? m[3] ?? '').trim();
+              if(v) out.push(v);
+            }
+            for(const m of css.matchAll(/@import\s+(?:"([^"]+)"|'([^']+)')/gi)) out.push(m[1] ?? m[2]);
+            return out;
+          }
+
+          function srcset(s) {
+            if(!s || /^\s*data:/i.test(s)) return [];
+            return s.split(',').map(x=>x.trim().split(/\s+/)[0]).filter(Boolean);
+          }
+
+          function extract(r) {
+            const links=new Set(), assets=new Set(), nav=new Set();
+            let base=r.finalUrl;
+            const body=r.body||'';
+            const asset=v=>{const u=normalize(v,base);if(u)assets.add(u);};
+            if(/text\/css/i.test(r.type||'')) {
+              cssUrls(body).forEach(asset);
+              return {links,assets,nav};
+            }
+            if(!/text\/html|application\/xhtml\+xml/i.test(r.type||'')) return {links,assets,nav};
+
+            const html=body.replace(/<!--[\s\S]*?-->/g,'');
+            const markup=html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'')
+                             .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi,m=>m.startsWith('<style')?'':m);
+            const b=html.match(/<base\b([^>]*)>/i);
+            if(b) {
+              const a=attributes(b[1]);
+              if(a.href) { try { base=new URL(decode(a.href),base).href; } catch(_){} }
+            }
+
+            for(const t of markup.matchAll(/<([a-z][a-z0-9:-]*)\b((?:"[^"]*"|'[^']*'|[^'">])*)>/gi)) {
+              const tag=t[1].toLowerCase(), a=attributes(t[2]);
+              if(tag==='base') continue;
+              if(tag==='a'||tag==='area') {
+                const u=normalize(a.href,base); if(u) links.add(u);
+              } else if(tag==='link') {
+                const rel=(a.rel||'').toLowerCase().split(/\s+/);
+                if(rel.some(x=>['stylesheet','icon','apple-touch-icon','preload','modulepreload','manifest','mask-icon'].includes(x))) asset(a.href);
+                srcset(a.imagesrcset).forEach(asset);
+              } else if(a.href) asset(a.href);
+              asset(a['xlink:href']); asset(a.src); asset(a.poster);
+              srcset(a.srcset).forEach(asset);
+              if(a.style) cssUrls(a.style).forEach(asset);
+            }
+
+            for(const n of markup.matchAll(/<(nav|header)\b[^>]*>([\s\S]*?)<\/\1\s*>/gi)) {
+              for(const a of n[2].matchAll(/<a\b((?:"[^"]*"|'[^']*'|[^'">])*)>/gi)) {
+                const u=normalize(attributes(a[1]).href,base);
+                if(u) nav.add(u);
+              }
+            }
+            for(const s of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)) cssUrls(s[1]).forEach(asset);
+
+            // Include only explicit script loads; arbitrary filenames inside scripts may be data.
+            for(const s of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+              const js=s[2];
+              const patterns=[
+                /\b(?:fetch|import)\s*\(\s*["']([^"'+\s]+)["']\s*[,)]/g,
+                /\bimport\s+(?:[^;'"\n]*?\s+from\s*)?["']((?:\.{1,2}\/|\/|https?:\/\/)[^"']+)["']/g
+              ];
+              for(const re of patterns) for(const m of js.matchAll(re)) {
+                const embedded = html.includes('"' + m[1] + '": "data:') || html.includes('"' + m[1] + '":"data:');
+                if (!embedded) asset(m[1]);
+              }
+            }
+            // Dynamic assets loaded by the main interactive pages.
+            const dynamicAssets = {
+              '/horizon/': ['hz/castle.js','hz/coral.js','hz/door.js','hz/gate.js','hz/hatchling.js','hz/hatchling_skin.webp','hz/hatchling_form.webp','hz/stair.js','hz/stone.webp','hz/towers.js','hz/well.js'],
+              '/altyerr/chioni/': ['chioni_depth.png','chioni_skin.webp','sculpt_data.json']
+            };
+            for (const v of dynamicAssets[new URL(base).pathname] || []) asset(v);
+            return {links,assets,nav};
+          }
+
+          function remember(u,from,kind) {
+            if(!sources.has(u)) sources.set(u,{from,kind});
+          }
+          function record(u,r,expected) {
+            const success=expected===200 ? r.status===200 : ((r.status>=200&&r.status<300)||r.externalRedirect);
+            if(!success && !failures.has(u)) {
+              failures.set(u,{
+                url:u, kind:sources.get(u)?.kind||'page', from:sources.get(u)?.from||null,
+                result:r.error||('HTTP '+r.status), expected:expected===200?'HTTP 200':'HTTP 2xx'
+              });
+            }
+          }
+
+          async function main() {
+            const initial=KEY_PAGES.map(p=>ORIGIN+p);
+            initial.forEach(u=>remember(u,null,'key page'));
+            const key=new Set(initial);
+
+            await parallel(initial,async u=>{
+              const r=await check(u);
+              for(const n of extract(r).nav) {
+                const p=new URL(n).pathname;
+                if(/^\/[^/.]+\/?$/.test(p) && !key.has(n)) {
+                  key.add(n);
+                  sources.set(n,{from:u,kind:'key page'});
+                }
+              }
+            });
+
+            const scanned=new Set(), assets=new Set(), linked=new Set();
+            async function scan(u) {
+              if(scanned.has(u)) return;
+              scanned.add(u);
+              const ex=extract(await check(u));
+              for(const a of ex.assets){remember(a,u,'asset');assets.add(a);}
+              for(const l of ex.links){remember(l,u,'internal link');linked.add(l);}
+            }
+
+            await parallel([...key],async u=>record(u,await check(u),200));
+            for(const u of key) await scan(u);
+
+            // Crawl the internal links found on all key pages, one link level deep.
+            await parallel([...linked],async u=>{
+              const r=await check(u);
+              record(u,r,200);
+              if(r.status===200) await scan(u);
+            });
+
+            const checked=new Set();
+            while(true) {
+              const batch=[...assets].filter(u=>!checked.has(u));
+              if(!batch.length) break;
+              batch.forEach(u=>checked.add(u));
+              await parallel(batch,async u=>{
+                const r=await check(u);
+                record(u,r,null);
+                if(/text\/css/i.test(r.type||'')) {
+                  for(const a of extract(r).assets){remember(a,u,'asset');assets.add(a);}
+                }
+              });
+            }
+
+            const report={
+              checkedAt:new Date().toISOString(),
+              keyPages:key.size,pagesScanned:scanned.size,urlsChecked:cache.size,
+              skippedExcludedPaths:skipped.size,
+              failures:[...failures.values()].sort((a,b)=>a.url.localeCompare(b.url))
+            };
+            fs.writeFileSync(process.env.SITE_GUARD_REPORT||'/tmp/site-guard-report.json',JSON.stringify(report,null,2));
+            console.log(JSON.stringify({...report,failures:report.failures.length},null,2));
+            for(const f of report.failures) console.log(f.result+' '+f.kind+' '+f.url+(f.from?' (from '+f.from+')':''));
+            if(report.failures.length) process.exitCode=1;
+          }
+
+          main().catch(e=>{
+            fs.writeFileSync(process.env.SITE_GUARD_REPORT||'/tmp/site-guard-report.json',JSON.stringify({
+              checkedAt:new Date().toISOString(),
+              failures:[{url:ORIGIN+'/',kind:'checker',from:null,result:String(e.message||e),expected:'Checker completes'}]
+            },null,2));
+            console.error(e);
+            process.exitCode=1;
+          });
+          SITE_GUARD_NODE
+          SITE_GUARD_REPORT="$RUNNER_TEMP/site-guard-report.json" node "$RUNNER_TEMP/site-guard.cjs"
+
+      - name: Open, update or close the tracking issue
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          SITE_GUARD_OUTCOME: ${{ steps.check.outcome }}
+        with:
+          github-token: ${{ github.token }}
+          script: |
+
+            const fs = require('fs');
+            const path = require('path');
+            const {owner, repo} = context.repo;
+            const title = 'site-guard: nightly link/asset check failing';
+            const label = 'site-guard';
+            const ok = process.env.SITE_GUARD_OUTCOME === 'success';
+            const runUrl = context.serverUrl + '/' + owner + '/' + repo + '/actions/runs/' + context.runId;
+
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state:'open', per_page:100, sort:'created', direction:'asc'
+            });
+            const existing = issues.find(i => !i.pull_request && i.title === title);
+            if (ok && !existing) {
+              core.info('All checks passed; no open tracking issue.');
+              return;
+            }
+
+            try {
+              await github.rest.issues.getLabel({owner,repo,name:label});
+            } catch(e) {
+              if(e.status !== 404) throw e;
+              try {
+                await github.rest.issues.createLabel({
+                  owner,repo,name:label,color:'b60205',
+                  description:'Live site availability, internal links and assets'
+                });
+              } catch(createError) {
+                if(createError.status !== 422) throw createError;
+              }
+            }
+
+            if(existing) {
+              const labels=existing.labels.map(l=>typeof l==='string'?l:l.name);
+              if(!labels.includes(label)) {
+                await github.rest.issues.addLabels({owner,repo,issue_number:existing.number,labels:[label]});
+              }
+            }
+
+            if(ok) {
+              await github.rest.issues.createComment({
+                owner,repo,issue_number:existing.number,
+                body:'The live page, internal link and asset checks passed in [this run](' + runUrl + '). Closing this issue.'
+              });
+              await github.rest.issues.update({
+                owner,repo,issue_number:existing.number,state:'closed',state_reason:'completed'
+              });
+              return;
+            }
+
+            let report=null;
+            try {
+              report=JSON.parse(fs.readFileSync(path.join(process.env.RUNNER_TEMP,'site-guard-report.json'),'utf8'));
+            } catch(_) {}
+
+            const lines=['The live site check failed.','','[Workflow run](' + runUrl + ')',''];
+            if(report && report.failures && report.failures.length) {
+              lines.push('Failures: ' + report.failures.length,'');
+              const safe=s=>String(s == null ? '' : s).replace(/[\r\n]/g,' ').replace(/[<>@]/g,c=>'&#' + c.charCodeAt(0) + ';');
+              for(const f of report.failures.slice(0,100)) {
+                lines.push('- ' + safe(f.kind) + ': ' + safe(f.url) + ' — ' + safe(f.result) +
+                  ' (expected ' + safe(f.expected) + ')' + (f.from ? '; referenced by ' + safe(f.from) : ''));
+              }
+              if(report.failures.length>100) lines.push('','Additional failures are listed in the workflow log.');
+            } else {
+              lines.push('The checker did not produce a successful result. See the workflow log.');
+            }
+            const body=lines.join('\n');
+            if(existing) {
+              await github.rest.issues.update({owner,repo,issue_number:existing.number,body});
+            } else {
+              await github.rest.issues.create({owner,repo,title,body,labels:[label]});
+            }
