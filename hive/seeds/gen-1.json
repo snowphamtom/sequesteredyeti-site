@@ -1,0 +1,1324 @@
+{
+ "children": 129,
+ "count": 73,
+ "generation": 1,
+ "new_verified": 73,
+ "recheck": false,
+ "seeds": [
+  {
+   "generation": 1,
+   "id": "f5b72033cd6683dbe1144e5630aa9bc53ed41cb41b9c177f85960162528c4b01",
+   "lane": "data-intake",
+   "parent": "a2301e9d30602f15a80c4f25dea6e81e3152ef340ac5a0f4f5fed21a83e473e8",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "data-intake via /census/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/census/ (linked from https://sequesteredyeti.art/data/)"
+   },
+   "target": "https://sequesteredyeti.art/census/",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:07Z",
+    "content_sha256": "51caec9c834978d55d48d84ea266e6fe0ea1947ea9ea2179d22f0b7fd039ebc6",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "c6335428b6d24a5492307c0bc36ef4d38cc927b96d523b75836ba7889e8610ec",
+   "lane": "data-intake",
+   "parent": "a2301e9d30602f15a80c4f25dea6e81e3152ef340ac5a0f4f5fed21a83e473e8",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "data-intake via /crossings/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/crossings/ (linked from https://sequesteredyeti.art/data/)"
+   },
+   "target": "https://sequesteredyeti.art/crossings/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:38Z",
+    "content_sha256": "c3c772bb1767bfb343cfd932efe37fcaf1c907737007557faecadca9fe28596c",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "a61121ce638c130dbd838e57baaa303e3b1f5f2bd7b6fdd9733bde19ed1223ac",
+   "lane": "data-intake",
+   "parent": "a2301e9d30602f15a80c4f25dea6e81e3152ef340ac5a0f4f5fed21a83e473e8",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "data-intake via /data/kimberling/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/data/kimberling/ (linked from https://sequesteredyeti.art/data/)"
+   },
+   "target": "https://sequesteredyeti.art/data/kimberling/",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:05Z",
+    "content_sha256": "6e0714ada9eba4177e35c3c9ccd7f30343f1d8730d2220fb19fddc48b990d6ea",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "019a742c6956c744f833bc162f9e072ec9df54c9052e85e10bf9f952cefb76ed",
+   "lane": "data-intake",
+   "parent": "a2301e9d30602f15a80c4f25dea6e81e3152ef340ac5a0f4f5fed21a83e473e8",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "data-intake via /data/spectral/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/data/spectral/ (linked from https://sequesteredyeti.art/data/)"
+   },
+   "target": "https://sequesteredyeti.art/data/spectral/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:35Z",
+    "content_sha256": "ef7ac89ca5bb98333b6931485d77ed5dd62aa7ed6fb47a71990958e0c25da44b",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "8d606aa00811081226b6c9894fbbab02057f1be3e84a44faf14d6271d567da8a",
+   "lane": "data-intake",
+   "parent": "a2301e9d30602f15a80c4f25dea6e81e3152ef340ac5a0f4f5fed21a83e473e8",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "data-intake via /data/v4-sidon/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/data/v4-sidon/ (linked from https://sequesteredyeti.art/data/)"
+   },
+   "target": "https://sequesteredyeti.art/data/v4-sidon/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:37Z",
+    "content_sha256": "0d7ecd1f6f7bd99ac2222c7b68a82f9ec7e123b6f32534c1bfa82d4db5a8085d",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "8ecea2c6502be9420070ec0dadbcc158025e0913d7572d4eded80fc03660679c",
+   "lane": "data-intake",
+   "parent": "a2301e9d30602f15a80c4f25dea6e81e3152ef340ac5a0f4f5fed21a83e473e8",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "data-intake via /data/verify/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/data/verify/ (linked from https://sequesteredyeti.art/data/)"
+   },
+   "target": "https://sequesteredyeti.art/data/verify/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:42Z",
+    "content_sha256": "a045c8b58076ebb0017ee6c62f05bc1bd239c7344033693b696504a0445db1d9",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "d14e8ef070b5ab65fecd4003e888efd612a96f422efe9b98c84590a72856f1b5",
+   "lane": "data-intake",
+   "parent": "a2301e9d30602f15a80c4f25dea6e81e3152ef340ac5a0f4f5fed21a83e473e8",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "data-intake via /fidelity/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/fidelity/ (linked from https://sequesteredyeti.art/data/)"
+   },
+   "target": "https://sequesteredyeti.art/fidelity/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:43Z",
+    "content_sha256": "20e53aabe90c56b99901dd0145d485f9d27c586a522db7b2de09dd064ec52608",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "628dd7a4fd2a4399bc5a83fa8fdfa5222d5400e10dc3c28c7836b5e24fa60921",
+   "lane": "data-intake",
+   "parent": "a2301e9d30602f15a80c4f25dea6e81e3152ef340ac5a0f4f5fed21a83e473e8",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "data-intake via /kimberling/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/kimberling/ (linked from https://sequesteredyeti.art/data/)"
+   },
+   "target": "https://sequesteredyeti.art/kimberling/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:42Z",
+    "content_sha256": "dc2fa73cd504873324966e7a48474c15ae661423a4835094dd9c11ebb0e48009",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "f8866c20a7588219ed23827ac7a51ad34ff62a984614cb72bfccae9f055b18ff",
+   "lane": "data-intake",
+   "parent": "a2301e9d30602f15a80c4f25dea6e81e3152ef340ac5a0f4f5fed21a83e473e8",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "data-intake via /kimberling/walks/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/kimberling/walks/ (linked from https://sequesteredyeti.art/data/)"
+   },
+   "target": "https://sequesteredyeti.art/kimberling/walks/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:44Z",
+    "content_sha256": "f3b1a305865c2cf8ffcbd28555b38670fb062473c78df2ca02fc5e275876fde0",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "daa433d8899e1cd00e2e0dbee22bda9843f279680b818aa0d2c02ad7ee056ea4",
+   "lane": "data-intake",
+   "parent": "a2301e9d30602f15a80c4f25dea6e81e3152ef340ac5a0f4f5fed21a83e473e8",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "data-intake via /lattice/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/lattice/ (linked from https://sequesteredyeti.art/data/)"
+   },
+   "target": "https://sequesteredyeti.art/lattice/",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:06Z",
+    "content_sha256": "84f57aff638cbb4ad2fba12572c092d6ef01c4e747f4e35344ec62054378c810",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "1ea3c9e1ce36829154423d7eab34e6be5df52796f41ce1604c12d64b10a96c38",
+   "lane": "data-intake",
+   "parent": "a2301e9d30602f15a80c4f25dea6e81e3152ef340ac5a0f4f5fed21a83e473e8",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "data-intake via /seraphim/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/seraphim/ (linked from https://sequesteredyeti.art/data/)"
+   },
+   "target": "https://sequesteredyeti.art/seraphim/",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:03Z",
+    "content_sha256": "c0eed361f4b37ff7d1ccf2ac385f567373fbff612abeb5b48614f211557a0e31",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "f4194a3139a61165822731502c90cfbba1ca2df66bc1ad5cd2105dea3cc96cc3",
+   "lane": "data-intake",
+   "parent": "a2301e9d30602f15a80c4f25dea6e81e3152ef340ac5a0f4f5fed21a83e473e8",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "data-intake via /stage/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/stage/ (linked from https://sequesteredyeti.art/data/)"
+   },
+   "target": "https://sequesteredyeti.art/stage/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:44Z",
+    "content_sha256": "fa4b5e331bfa6fab1d8617f519c859098a3377219f70572cb7ef25f979f252a0",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "a98778b3fdf1def7b3b1de3682c7f52ecc30518435527c62e9723d6178e4dc90",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/DRAWING_ROOM",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/DRAWING_ROOM (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/DRAWING_ROOM",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:38Z",
+    "content_sha256": "dc5e8e0f2c74d87b3b08b0bf2184ea0ba50748f856abffd1da170331fb5d4070",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "9701d1e498fd736b52c095c0811d644cdee3080d39b2a446412a84abd657655a",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/GUNK",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/GUNK (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/GUNK",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:43Z",
+    "content_sha256": "bfb01dbbb99e64189c1459846a49a3c6ad8cff1eb1755d6b7ff2a5dd17e6418d",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "0708204c4ed310caeea6c16f574b62e7ba010308cc8694e8d9989a5f28b2f673",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/MAGPIE_VAULT_Y371",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/MAGPIE_VAULT_Y371 (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/MAGPIE_VAULT_Y371",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:36Z",
+    "content_sha256": "8e0a170b403f9ef3d4a996f35de181b091d859127f456225d843795f071e25fe",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "d16343b67ce8ed2cc8561ae6c798d05bb9729918cf89d696db6729085253efc7",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/OpenMontage",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/OpenMontage (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/OpenMontage",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:08Z",
+    "content_sha256": "7a0a0f36c5919780831c7a477b708098a8e88adae6da9581e1aa8b40eaf94056",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "a28a2ae2e0d217403b40d10e3c75b12deb6eb1cb50523c721acde13cbe5b4a58",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/ROR",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/ROR (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/ROR",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:43Z",
+    "content_sha256": "f7c7c0d6a897c25d3008be7f06957a4f479885be65372ade3b98c674792be777",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "a201333f1ebdb427d1d29d37e643e24018740422955855e819db6d59a788a73e",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/Snow-node",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/Snow-node (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/Snow-node",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:38Z",
+    "content_sha256": "7996e760b330b205cb44aeb18fe33b0b2024e15ddc0b35992ef2be152455744f",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "aedf66433f67ef9b8152d2d74329a956e90f5f4cfeedc56cf577ea3de406b382",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/Yeti-Meta",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/Yeti-Meta (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/Yeti-Meta",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:06Z",
+    "content_sha256": "f7c02889785ee55de92ca4b5a010419c012efaf1373149786f1ffb8e9182c6a6",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "ccec693bf09d44a5656123a680298011e78a0da31334edb3ea18de4d353edb5d",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/aesthetic-swarm",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/aesthetic-swarm (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/aesthetic-swarm",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:07Z",
+    "content_sha256": "3828aaacaa72d10bd56543dc805dbdd4eaddbd192da88ab7721bd6c9b13a3595",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "eb75262b1754ba1e33e6f422cfa64a02b7a7c46bfae5fa0d05fa35644bb97681",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/appforge",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/appforge (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/appforge",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:08Z",
+    "content_sha256": "3f71fcae881bc4ddce94eef8d762142f89ea50d50d78470adda637aa52797011",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "daaaf9e678f51354a70e2d5c0c5b4079dd360e54a179ab795fb9d2f5ae933c06",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/book",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/book (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/book",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:39Z",
+    "content_sha256": "f55d094cea6fcf1c79e245ce8f488640ab9b6b46dc4dbb701199381940fb11b4",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "21649e43315e0cc55778eb8d7122b61471c800a859357a06a2bef8db260a7133",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/cedar-park-desk",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/cedar-park-desk (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/cedar-park-desk",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:42Z",
+    "content_sha256": "26c9e0c7aaa5f82f92ab0379f2a5bb93fea2c50bf0b0b4b72a38a0a88acc78a7",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "8c9d677b9312aa5554328e97457569e9cdcbd7f880e7780bc5b59ae83147eab5",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/ceilinggate",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/ceilinggate (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/ceilinggate",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:06Z",
+    "content_sha256": "9921fd1b4ac98b75da8e7c35d7346e451968c6d9af81db747a0070141bf43c07",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "4b96777ab059185cd2779ac440dc7ae7fd9c481d96a4542868b186babba6b05f",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/docs",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/docs (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/docs",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:05Z",
+    "content_sha256": "0d8990227f4a6312f16c289bd59c62708c9ea58bf41a7cb4b8a600d8841300b7",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "79457bdcda081c49d008552723ac3ff9e65f2df7b05ddcafeb00c6692d0665a9",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/fleet-hud",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/fleet-hud (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/fleet-hud",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:43Z",
+    "content_sha256": "67cc25365164f738257e5fd6ba3a5233bfd47e937abaf2caf59d312cf8f497f0",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "180e85b47da4c9fe3dfc509130ef1fb4f19fdb7bb578f79f6cacfd082cafe670",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/grimm-ledger-hall",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/grimm-ledger-hall (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/grimm-ledger-hall",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:36Z",
+    "content_sha256": "e848f287a3a84a3c929c6c7fea588407ac2df8a7908014c8a35a266697963618",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "93ca29bf355655a9ad651501a6bbfc7cbbd64e7df100cae93660d74f86783ede",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/hall-looks",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/hall-looks (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/hall-looks",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:38Z",
+    "content_sha256": "9cf8ba1628f8f87a16df2ac1c3eb61ae21e5c8c33a9f35fca40671d5c6aed6ee",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "30bde08b67448ed3e0904f7a60cfe5524dcfedb22cdf63b464f050b2a365ac8f",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/heimdall",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/heimdall (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/heimdall",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:36Z",
+    "content_sha256": "7c4cd7ddd92ac02721b20e00a431ab78c32a7cf02aff22ad257d1ce4cad2a6bc",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "bc8a55f82d724725d5dda11b11f7ed3cca4248cbd5a78ed9da561a3a62b5a8a5",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/hive",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/hive (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/hive",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:44Z",
+    "content_sha256": "f47e8fbbf975d42675c1a57d780fdcbcae2966e23a100a393ff7c5bf7a82d9f6",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "c3397a2b02be954490389083917df29b7eb27760389303a9fa9bdb8511e31d56",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/hive-relay",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/hive-relay (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/hive-relay",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:07Z",
+    "content_sha256": "f4d082c3ad0441132c93eafd659ec62133e081dfef583c7c6d2cfbe7f3e9454d",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "428cd57070eeaf2787769114e1a5412ade56a0c6720b2ce3ee455bb0375c8e69",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/jungle-groove",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/jungle-groove (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/jungle-groove",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:05Z",
+    "content_sha256": "bee4a35f4327d1add3e55a58a00073408e38f11b666245ffeaa5ed6b6e4a0ec7",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "2e6e6d9afd7741c76f8766aa160f01c1653f9cf78e85b70844eeef09d41d87df",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/ll",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/ll (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/ll",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:04Z",
+    "content_sha256": "6c48874db47629b863488b6a808ea6d6543c6171d7e2d14beea94481de42494e",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "85e6a08a2330704d7424dc13c1f8ed7f2d9d4538e02afb74c5e2f282c7e5bce4",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/magpie",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/magpie (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/magpie",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:38Z",
+    "content_sha256": "3e00f4c4737db4fa6c811258a2982db050814bdddeb8922d739ff78bc6d14163",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "1f50b393ff6054bedc114497fa769cb97c0af3f3719b5fea5b9640e66139b610",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/members-gate",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/members-gate (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/members-gate",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:36Z",
+    "content_sha256": "fa8c20643bb97ae068110379a551319b583cb68313867d8f8fed68d905918354",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "0e522334c75a0cb898bbcf769921dfc466f196507c1ddae9e348ccb6d39cae49",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/muse-push-live",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/muse-push-live (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/muse-push-live",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:42Z",
+    "content_sha256": "412a59ec2fbda1a3ab7083495ff3acc572561c8d245899baecd3e2a1d5dd0e2a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "05cc5891efe41c9aefdf66adfeb6d1087df11befd6c76fd7c6dcfa45ef4c910f",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/refuse",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/refuse (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/refuse",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:05Z",
+    "content_sha256": "4e384973a4ab3b36e5f59a131a2fb8a1142c105d4611d9882302a855e023dd12",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "eb23a318f941d5447e376170c280de95dce114aa014774e92a7e84cccee1580e",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/residual-reflection",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/residual-reflection (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/residual-reflection",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:45Z",
+    "content_sha256": "acd4f84b45ba99dd778d2974021727ef50d0e5320eefc2d7cc33abfa567606f6",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "e92380ada760e3eff2c00499c570cfc7bc7f4f5e6d378eb8e623dbba99c6960f",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/resonant-barrier-probe-3d",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/resonant-barrier-probe-3d (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/resonant-barrier-probe-3d",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:07Z",
+    "content_sha256": "9ad85977cd703a67bd45e7879f6d3baaa6745a53cd1e735de676a69cfe8daaa4",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "dd3f4fdc0ac76493de1c7e54eb6aa8729aa11ab73a9c658a7fc1fd0802e61fc3",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/ring",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/ring (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/ring",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:45Z",
+    "content_sha256": "a3ca300210d271694701bd6c9dc23b2556e3633fdca859592a3dc81e04b55ac4",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "5643109269adcb479a046b93a20632a85a4ba2d39833b772e330694e2afade35",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/sbir-topic-08",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/sbir-topic-08 (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/sbir-topic-08",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:37Z",
+    "content_sha256": "7b3eca8c969d6389cc6f6cf35fd952fd605540dc6d4ce65785cb854b35b855e0",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "911b3186616040e982716af8ea1b48b505acde29b8df375226459e1dc098f6a5",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/sequestered-altyerr-engine",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/sequestered-altyerr-engine (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/sequestered-altyerr-engine",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:06Z",
+    "content_sha256": "236c965af20e290d75309d0ccb830ee51daa51f55c8162e17ac4ac6b1a66ab15",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "ab2b10e44b06148002a76bcdfddf2641c483def4a3e0f6a76980260cacbf9086",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/sequesteredyeti-site",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/sequesteredyeti-site (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/sequesteredyeti-site",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:44Z",
+    "content_sha256": "8c3fd6f592b41bbf3018499bbc23be615d3777dbe96e83f0f68faad270a7ca8e",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "8b379cfe0dd78885bb5b3130450385fe91ac1beda21548ba400bc80c3f96644b",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/seraphim-organizer",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/seraphim-organizer (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/seraphim-organizer",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:43Z",
+    "content_sha256": "fd7078e7329acd5e4c01097a689faa753bc340209777eca538081d97f5402aa9",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "3555f82e7fe7837e203810407f0f65c07a9c513f0f09ae30b49b98cb950d603b",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/spades-sovereign-table",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/spades-sovereign-table (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/spades-sovereign-table",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:41Z",
+    "content_sha256": "8a654b6b8af1a25eeed7fefdbff8ca037d00a780b25a844a27707318f8bb46f8",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "19f3335436a08f28b0e518e59771bb1a6c008bae46c60f5a6dc6c4ee9fb289be",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/swarm",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/swarm (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/swarm",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:42Z",
+    "content_sha256": "98c342b8b2c9359e22178e8892499a7e983ba5cc7c6cdc7d99e8ee2c467f5cf8",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "973e9bd79e4e920db460dc3973029da160ef4dbb2c4f7a5a659be65504740b2f",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/vr-gatekeeper",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/vr-gatekeeper (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/vr-gatekeeper",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:06Z",
+    "content_sha256": "8c798bf12a41d5c3384b44cec6e21c2f03ebe680f0f5ad4853bd8f3dea23c8ff",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "c1b91569b8576b48b02c3a9aca0afc1dde137eb6d160f2044d80af091eeb882a",
+   "lane": "distribution",
+   "parent": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom/yeti-eyes",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/yeti-eyes (linked from https://github.com/snowphamtom)"
+   },
+   "target": "https://github.com/snowphamtom/yeti-eyes",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:39Z",
+    "content_sha256": "5d412c80ce335dc1192a4249381f3e1d3569abe66db1b9d8d2a2c69d4694665e",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "c8c2049ed2cc641a178c4461c6c7d5642988d29730c90b2668009807d1aead06",
+   "lane": "drive",
+   "parent": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /census/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/census/ (linked from https://sequesteredyeti.art/corpus/)"
+   },
+   "target": "https://sequesteredyeti.art/census/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:43Z",
+    "content_sha256": "51caec9c834978d55d48d84ea266e6fe0ea1947ea9ea2179d22f0b7fd039ebc6",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "bf4892b86b5357ab724cdc4ca0101c68629b6bbed907c18bf01e2814bbb0081c",
+   "lane": "drive",
+   "parent": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /crossings/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/crossings/ (linked from https://sequesteredyeti.art/corpus/)"
+   },
+   "target": "https://sequesteredyeti.art/crossings/",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:06Z",
+    "content_sha256": "c3c772bb1767bfb343cfd932efe37fcaf1c907737007557faecadca9fe28596c",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "493406b71d89912cc9def8e94e9030ff7a8c0a6baf2a61ea07b5cafececc62a1",
+   "lane": "drive",
+   "parent": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /djinn/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/djinn/ (linked from https://sequesteredyeti.art/corpus/)"
+   },
+   "target": "https://sequesteredyeti.art/djinn/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:41Z",
+    "content_sha256": "cf572fd4613e1fc0a47d17ef4bd280f4f4a64dffb7dcd8a9e390dd59fd32a415",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "6b0dfe26a3ebf45ea9a990a0c9a52d35dcb987289fd3860ad8f66aa6763572b5",
+   "lane": "drive",
+   "parent": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /fidelity/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/fidelity/ (linked from https://sequesteredyeti.art/corpus/)"
+   },
+   "target": "https://sequesteredyeti.art/fidelity/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:37Z",
+    "content_sha256": "20e53aabe90c56b99901dd0145d485f9d27c586a522db7b2de09dd064ec52608",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "c1e47be0256d1fab3df40cb640821e4677751916f0280e3705c5ce733ebd073e",
+   "lane": "drive",
+   "parent": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /forge/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/forge/ (linked from https://sequesteredyeti.art/corpus/)"
+   },
+   "target": "https://sequesteredyeti.art/forge/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:44Z",
+    "content_sha256": "042b35cc9f353ce0a041e94e9473fab1eae1788d8d35e9eba0dde9e15edca5f2",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "67fd118f8043519c4063eeaf3f04137abf7080d5be88630e5145a11bda4fe632",
+   "lane": "drive",
+   "parent": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /index/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/index/ (linked from https://sequesteredyeti.art/corpus/)"
+   },
+   "target": "https://sequesteredyeti.art/index/",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:04Z",
+    "content_sha256": "f723c9ea19f2c696ec6031a01152c69168297773eb2d9c38e9f71248bfb41ee7",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "39db527cc352dd09c85d2a84111681e66e62537cac3f00cc29a7e2bc87966347",
+   "lane": "drive",
+   "parent": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /kimberling/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/kimberling/ (linked from https://sequesteredyeti.art/corpus/)"
+   },
+   "target": "https://sequesteredyeti.art/kimberling/",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:03Z",
+    "content_sha256": "dc2fa73cd504873324966e7a48474c15ae661423a4835094dd9c11ebb0e48009",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "cd82e569b6d888981a33192d18fd9fd2f80132677489636d06acc1abc020419f",
+   "lane": "drive",
+   "parent": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /kimberling/walks/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/kimberling/walks/ (linked from https://sequesteredyeti.art/corpus/)"
+   },
+   "target": "https://sequesteredyeti.art/kimberling/walks/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:38Z",
+    "content_sha256": "f3b1a305865c2cf8ffcbd28555b38670fb062473c78df2ca02fc5e275876fde0",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "f669bb76588b6f8bf07307ed9e911e072c2132c4c36d038bdaa916962829a75a",
+   "lane": "drive",
+   "parent": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /lattice/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/lattice/ (linked from https://sequesteredyeti.art/corpus/)"
+   },
+   "target": "https://sequesteredyeti.art/lattice/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:39Z",
+    "content_sha256": "84f57aff638cbb4ad2fba12572c092d6ef01c4e747f4e35344ec62054378c810",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "81b3e94ba0ea07f337360eec54e439698a50ac1441ae81aed9b220c981d62fd6",
+   "lane": "drive",
+   "parent": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /matrixx/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/matrixx/ (linked from https://sequesteredyeti.art/corpus/)"
+   },
+   "target": "https://sequesteredyeti.art/matrixx/",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:04Z",
+    "content_sha256": "019e2330a43aa2c8b368b9fd6c23f9edc21004d1ace7fea5df3671528c5d0c34",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "fe63c7d67ed9bdac7ab443f3e07cc8f205f64f0043fdacf6cea990ed0f7eb305",
+   "lane": "drive",
+   "parent": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /organism/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/organism/ (linked from https://sequesteredyeti.art/corpus/)"
+   },
+   "target": "https://sequesteredyeti.art/organism/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:39Z",
+    "content_sha256": "34c9dbe2acad9b0013003e81ca47765ce76cb6b5a5eb4d9e7482f1d3ba9259fa",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "fe3faa611e8611d65f68e180b07c0263d7b33fe3ee22829677939e6c75ab47a9",
+   "lane": "drive",
+   "parent": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /record/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/record/ (linked from https://sequesteredyeti.art/corpus/)"
+   },
+   "target": "https://sequesteredyeti.art/record/",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:08Z",
+    "content_sha256": "2a858ed9786087b324d1bd7a35da1af98adaa7607121aee017e26ac9a0bd8fd4",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "e9d61a85bec4a3b9c399c7792e236367bb93136ed1b3610b708507f259bc5795",
+   "lane": "drive",
+   "parent": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /seraphim/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/seraphim/ (linked from https://sequesteredyeti.art/corpus/)"
+   },
+   "target": "https://sequesteredyeti.art/seraphim/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:38Z",
+    "content_sha256": "c0eed361f4b37ff7d1ccf2ac385f567373fbff612abeb5b48614f211557a0e31",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "d65d41fd9fc40f9d62935cd4115ad63816e30e03567d3fb61a22f4f1d212c812",
+   "lane": "drive",
+   "parent": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /stage/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/stage/ (linked from https://sequesteredyeti.art/corpus/)"
+   },
+   "target": "https://sequesteredyeti.art/stage/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:44Z",
+    "content_sha256": "fa4b5e331bfa6fab1d8617f519c859098a3377219f70572cb7ef25f979f252a0",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "01f53fa151c9954071590c8238c159a32ee939bc6bc9ccdb64a47fa3f0c60749",
+   "lane": "drive",
+   "parent": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /swarm/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/swarm/ (linked from https://sequesteredyeti.art/corpus/)"
+   },
+   "target": "https://sequesteredyeti.art/swarm/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:40Z",
+    "content_sha256": "b677f141ab266a669ccb229b337d7f72613618ca51a88d73ab322ebdd3ee06f5",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "462c2a1a489dbb08c767e57a6b06e8a19329d95658a96f5fc572e20c688ee627",
+   "lane": "kernel",
+   "parent": "17298073da0e6896b264151d0bbee5e8289cecfc3d55698af91dfe94aceccd03",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "kernel via /",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/ (linked from https://sequesteredyeti.art/hive/)"
+   },
+   "target": "https://sequesteredyeti.art/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:36Z",
+    "content_sha256": "ab8a5569e1d2805f57e48589cb548ac2db751f6276692690a43e410e66234668",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "3ef8d3bb63e974d92cf65563f7d05663ea1fec57d92c0b767bfd5bd1e355c63f",
+   "lane": "kernel",
+   "parent": "17298073da0e6896b264151d0bbee5e8289cecfc3d55698af91dfe94aceccd03",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "kernel via /hive/board.json",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/hive/board.json (linked from https://sequesteredyeti.art/hive/)"
+   },
+   "target": "https://sequesteredyeti.art/hive/board.json",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:35Z",
+    "content_sha256": "f0ca1bb3baa22521fd8b5bcff852d4d0c5d050498060503abcf1891fa7655b86",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "40d98aa334c9e495728c7c0576c7f531faef3c9b2f1634e3b1c5d9f6c53c22c1",
+   "lane": "kernel",
+   "parent": "17298073da0e6896b264151d0bbee5e8289cecfc3d55698af91dfe94aceccd03",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "kernel via /index/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/index/ (linked from https://sequesteredyeti.art/hive/)"
+   },
+   "target": "https://sequesteredyeti.art/index/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:41Z",
+    "content_sha256": "f723c9ea19f2c696ec6031a01152c69168297773eb2d9c38e9f71248bfb41ee7",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "ecddff20eeb186b184195d5d32f5f257230bf5fab27c1a9dbb62d989dc885e4a",
+   "lane": "site",
+   "parent": "a5cc948dc608e43c41caff26925231028c908e3e309cd5fcbf559d453dd42658",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "site via /",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/ (linked from https://sequesteredyeti.art/hive/)"
+   },
+   "target": "https://sequesteredyeti.art/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:38Z",
+    "content_sha256": "ab8a5569e1d2805f57e48589cb548ac2db751f6276692690a43e410e66234668",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "b17db7e3ee8034ef5a7de23cdf713c43ba0bb14805268bd11159f68cc7c6006a",
+   "lane": "site",
+   "parent": "a5cc948dc608e43c41caff26925231028c908e3e309cd5fcbf559d453dd42658",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "site via /hive/board.json",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/hive/board.json (linked from https://sequesteredyeti.art/hive/)"
+   },
+   "target": "https://sequesteredyeti.art/hive/board.json",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:38Z",
+    "content_sha256": "f0ca1bb3baa22521fd8b5bcff852d4d0c5d050498060503abcf1891fa7655b86",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "d195e39a8d53d8801b57b8334d6962dc247e798a1ca450343c18aa0b49575023",
+   "lane": "site",
+   "parent": "a5cc948dc608e43c41caff26925231028c908e3e309cd5fcbf559d453dd42658",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "site via /index/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/index/ (linked from https://sequesteredyeti.art/hive/)"
+   },
+   "target": "https://sequesteredyeti.art/index/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:38Z",
+    "content_sha256": "f723c9ea19f2c696ec6031a01152c69168297773eb2d9c38e9f71248bfb41ee7",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "12037cbe906a844c5e41e3e6c79d60ac00e3ce80bd9bc8556fae324530612184",
+   "lane": "video",
+   "parent": "44a1827e7244c8985bfd014f434aeb7d23b520266b15b687be5d6834f1a512fb",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "video via /",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/ (linked from https://sequesteredyeti.art/film/)"
+   },
+   "target": "https://sequesteredyeti.art/",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:03Z",
+    "content_sha256": "ab8a5569e1d2805f57e48589cb548ac2db751f6276692690a43e410e66234668",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "4ec99dfc4d2e18e5fe35b00768fc335f8e44c3baad8b8c050261521dddba6942",
+   "lane": "video",
+   "parent": "44a1827e7244c8985bfd014f434aeb7d23b520266b15b687be5d6834f1a512fb",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "video via /games/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/games/ (linked from https://sequesteredyeti.art/film/)"
+   },
+   "target": "https://sequesteredyeti.art/games/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:36Z",
+    "content_sha256": "afe5df0c562758b90f5f31079b1ec56cdb27286ca3487f277ba3862fbed94271",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "50e9324fb2552b880b373bbdc162300f274f234c14d0664c033fdd1b9392109c",
+   "lane": "video",
+   "parent": "44a1827e7244c8985bfd014f434aeb7d23b520266b15b687be5d6834f1a512fb",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "video via /racing/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/racing/ (linked from https://sequesteredyeti.art/film/)"
+   },
+   "target": "https://sequesteredyeti.art/racing/",
+   "verified": {
+    "checked_at": "2026-12-29T09:21:41Z",
+    "content_sha256": "c845980ba30d4321ad07cdb62c8a3c0227597be8b27ad4631413ae40c5b007c9",
+    "status": 200
+   }
+  },
+  {
+   "generation": 1,
+   "id": "50f815927d3fc0d4618d3e8b1b099d92801041fb48739b645ef916be6449091c",
+   "lane": "visual",
+   "parent": "fc6c07dec474218fdea84497319435558b9a14af059f50d2c05d44df13e82af8",
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "visual via /",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/ (linked from https://sequesteredyeti.art/living/)"
+   },
+   "target": "https://sequesteredyeti.art/",
+   "verified": {
+    "checked_at": "2026-12-29T09:22:04Z",
+    "content_sha256": "ab8a5569e1d2805f57e48589cb548ac2db751f6276692690a43e410e66234668",
+    "status": 200
+   }
+  }
+ ],
+ "verified": 73
+}
