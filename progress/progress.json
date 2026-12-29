@@ -1,0 +1,162 @@
+{
+  "cadence": "regenerated every 60s reflection cycle locally; site copy is this recorded snapshot",
+  "claimed_changed": 0,
+  "cross_mirror": {
+    "braided_local_eq_live": true,
+    "sync_local_eq_live": true
+  },
+  "gate": "ADMITTED",
+  "gluttony_first_run": {
+    "admitted": 52,
+    "empirical_pass": 24,
+    "refused": 0,
+    "run_utc": "2026-12-29T22:26:20.448219+00:00",
+    "structural_pass": 28
+  },
+  "interior_measured": 7,
+  "last_reflected_utc": "2026-12-29T22:35:05.971337+00:00",
+  "ledger": {
+    "material_entries": 12,
+    "tip": "79ed803d6ff1f36837ce53870aad0e5b2efe66b0b3a3ac7605559df1c3f160f0"
+  },
+  "leftover_holding": 7,
+  "name": "CONTINUOUS CONSTANT REACTIONAL PROGRESS",
+  "phase": {
+    "first_hourly_realignment": "6 hours = 625 master cycles = 30000 beats",
+    "first_reflection_realignment": "72 polls = 125 master cycles = 4320 s",
+    "hourly_leftover_seconds": {
+      "decimal": 5.76,
+      "den": 25,
+      "num": 144
+    },
+    "hourly_phase_advance_cycles": {
+      "decimal": 0.16666666666666666,
+      "den": 6,
+      "num": 1
+    },
+    "master_cycle_seconds": {
+      "decimal": 34.56,
+      "den": 25,
+      "num": 864
+    },
+    "phase_at_recorded_cycle": {
+      "decimal": 0.7083333333333334,
+      "den": 24,
+      "num": 17
+    },
+    "reflection_leftover_seconds": {
+      "decimal": 25.44,
+      "den": 25,
+      "num": 636
+    },
+    "reflection_phase_advance_cycles": {
+      "decimal": 0.7361111111111112,
+      "den": 72,
+      "num": 53
+    },
+    "reflection_seconds": {
+      "decimal": 60.0,
+      "den": 1,
+      "num": 60
+    }
+  },
+  "reactions": {
+    "braided": {
+      "byte_delta": 0,
+      "changed_since_previous_progress_record": false,
+      "verdict": "HOLD"
+    },
+    "evolution_cron": {
+      "byte_delta": 0,
+      "changed_since_previous_progress_record": false,
+      "verdict": "HOLD"
+    },
+    "live_braided": {
+      "byte_delta": 0,
+      "changed_since_previous_progress_record": false,
+      "verdict": "HOLD"
+    },
+    "live_jett_link": {
+      "byte_delta": 0,
+      "changed_since_previous_progress_record": false,
+      "verdict": "HOLD"
+    },
+    "live_sync": {
+      "byte_delta": 0,
+      "changed_since_previous_progress_record": false,
+      "verdict": "HOLD"
+    },
+    "register": {
+      "byte_delta": 0,
+      "changed_since_previous_progress_record": false,
+      "verdict": "HOLD"
+    },
+    "sync_manifest": {
+      "byte_delta": 0,
+      "changed_since_previous_progress_record": false,
+      "verdict": "HOLD"
+    }
+  },
+  "recorded_utc": "2026-12-29T22:35:46.644778+00:00",
+  "reflection_cycle_at_record": 111,
+  "sources": {
+    "gluttony_report": {
+      "bytes": 945,
+      "sha256": "2cd753e37103797fb0eb2df69d4c187e8adc9ce5b3809c9da04e353421158f96"
+    },
+    "reflection_ledger": {
+      "bytes": 25472,
+      "sha256": "5a2c1cf1538f9fb93d30f78c239450f1385aee05146ceadd8a7d5be9841e3893"
+    },
+    "reflection_state": {
+      "bytes": 1680,
+      "sha256": "78abda4e2dd11fd1cf7eeb3fa5ecd9e4028d9741aa0a53cf883571cca96b94b5"
+    }
+  },
+  "strands": {
+    "braided": {
+      "bytes": 10780,
+      "checks_failed": 0,
+      "checks_passed": 16,
+      "sha256": "c1c5f2e997be2fbdc3313069c3fbb83bb452f27f21b8cb4c624918537bb343b3",
+      "status": "HELD"
+    },
+    "evolution_cron": {
+      "bytes": 739,
+      "sha256": "43ef0add9d3c9b5349281b0b9ada63d9576fb91c0dbf502f6b7749ecb08a53d9",
+      "status": "HELD"
+    },
+    "live_braided": {
+      "bytes": 10780,
+      "sha256": "c1c5f2e997be2fbdc3313069c3fbb83bb452f27f21b8cb4c624918537bb343b3",
+      "status": "HELD"
+    },
+    "live_jett_link": {
+      "bytes": 1877,
+      "sha256": "242fb88179033ec24205e11161ce5fe9407708c17262c326847b4ad2e238036c",
+      "status": "HELD"
+    },
+    "live_sync": {
+      "bytes": 1929,
+      "sha256": "0ceb720a862f0269347ec11db743622b28daebe0d86c8de7ef6bdb475817d3b3",
+      "status": "HELD"
+    },
+    "register": {
+      "bytes": 1169346,
+      "rows": 1104,
+      "sha256": "fc57239a7be848d93cfccc804ef6534764e5d3b96bc3555c403867a005cca489",
+      "status": "HELD",
+      "tip": "a81afd8e4b449cf599ffa662755ffe3b7ffd456c34530af60d0866d2cb87052f"
+    },
+    "sync_manifest": {
+      "bytes": 1929,
+      "sha256": "0ceb720a862f0269347ec11db743622b28daebe0d86c8de7ef6bdb475817d3b3",
+      "status": "HELD"
+    }
+  },
+  "unheld": [
+    "Quad actor/data REFUSED-UNHELD",
+    "Claude ACK pending on issue #6",
+    "PC Obsidian direct sync: vault zip is the vehicle"
+  ]
+}

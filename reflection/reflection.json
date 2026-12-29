@@ -2,15 +2,15 @@
   "cadence": "60s hook poll; hourly constant-evolution evolveCycle",
   "cross_mirror": {
     "braided_local_eq_live": true,
-    "sync_local_eq_live": false
+    "sync_local_eq_live": true
   },
-  "cycle_at_record": 50,
+  "cycle_at_record": 111,
   "gate": "ADMITTED",
-  "last_reflected_utc": "2026-12-29T21:37:15.013779+00:00",
+  "last_reflected_utc": "2026-12-29T22:35:05.971337+00:00",
   "law": "Mirror by hash. Cascade delta to leftover to gate. Same law every scale. Admit only what fits inside the leftover; refuse and record the rest.",
-  "ledger_tip": "a50e173e4566c654b31fac36bc293cc68257c6f3933be4be650ec2e6be9d08f3",
+  "ledger_tip": "79ed803d6ff1f36837ce53870aad0e5b2efe66b0b3a3ac7605559df1c3f160f0",
   "name": "CONSTANT REFLECTION \u2014 mirror cascade fractal swarms",
-  "recorded_utc": "2026-12-29T21:38:06.333905+00:00",
+  "recorded_utc": "2026-12-29T22:35:42.872606+00:00",
   "strands": {
     "braided": {
       "bytes": 10780,
@@ -35,8 +35,8 @@
       "status": "HELD"
     },
     "live_sync": {
-      "bytes": 1928,
-      "sha256": "7d39ec4e55103127d04c6bdd51af5201ddff4faa6ba620f92d45f20736a86a40",
+      "bytes": 1929,
+      "sha256": "0ceb720a862f0269347ec11db743622b28daebe0d86c8de7ef6bdb475817d3b3",
       "status": "HELD"
     },
     "register": {
@@ -48,7 +48,7 @@
     },
     "sync_manifest": {
       "bytes": 1929,
-      "sha256": "9a67e69734fa74bc222813715c5d7a6d66b8cd44adc1027e8976adfc0745c436",
+      "sha256": "0ceb720a862f0269347ec11db743622b28daebe0d86c8de7ef6bdb475817d3b3",
       "status": "HELD"
     }
   },

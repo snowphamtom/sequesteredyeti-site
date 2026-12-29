@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T21:38:06.333905+00:00",
+  "generated": "2026-12-29T22:35:42.872606+00:00",
   "nodes": {
     "braided": {
       "bytes": 10780,
@@ -22,8 +22,8 @@
     "pc_obsidian": {
       "note": "PC not paired; vault zip + PowerShell installer are sync vehicle",
       "status": "VAULT-READY",
-      "vault_zip_bytes": 1706430,
-      "vault_zip_sha256": "ae40db7d14d438ffab939bc2b95e753888642ce2e3263ef0e4ac66109daf8945"
+      "vault_zip_bytes": 1830143,
+      "vault_zip_sha256": "42b2c814834c9e9ce79a4cdff12f57819f1e3d3810450d12c96cd6030c6edaa6"
     },
     "quad": {
       "note": "No Quad actor/page/data held; only Quad-Coupled Motion/Golden Quad/Supreme Quad terms found",
@@ -31,12 +31,12 @@
     },
     "reflection": {
       "cadence": "60s hook poll; hourly evolveCycle",
-      "cycle_at_record": 50,
-      "ledger_tip": "a50e173e4566c654b31fac36bc293cc68257c6f3933be4be650ec2e6be9d08f3",
+      "cycle_at_record": 111,
+      "ledger_tip": "79ed803d6ff1f36837ce53870aad0e5b2efe66b0b3a3ac7605559df1c3f160f0",
       "manifest_bytes": 2054,
-      "manifest_sha256": "41b9e308f287d8dd17e09a465eec5db074a2ec6592dcc0961c2811444b3f7e58",
+      "manifest_sha256": "91f93f08533df3f385c555b8562664d435e097892029d61150bac6251ce2bbd6",
       "page_bytes": 3216,
-      "page_sha256": "0fe223ff219653db4d6ec839b3c0499f3175c64f2d950539ac14923b03f168d5",
+      "page_sha256": "11cb858ff418427d75df99d6c6cbf58fa2be34ab37b6fc696f5c21b3a08db4bc",
       "site": "https://sequesteredyeti.art/reflection/",
       "status": "LIVE"
     },

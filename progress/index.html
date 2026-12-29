@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progress — continuous constant reaction</title>
+<meta name="description" content="A cycle of progression: every reaction measured, the leftover carried forward, phase never returning to origin.">
+<style>html,body{margin:0;height:100%;background:#05070a;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh}
+a{position:fixed;right:14px;bottom:12px;color:#9d9478;font:12px ui-monospace,monospace;text-decoration:none}
+a:hover{color:#d4af37}</style></head><body>
+<canvas id="c" aria-label="Continuous reactional progress: 48 arcs advancing by the carried leftover"></canvas>
+<a href="progress.json">progress.json</a>
+<script>
+// Exact phase arithmetic, advanced continuously: master 34.56 s,
+// reflection 60 s leaves 25.44 s = 53/72 cycle carried forward.
+const MASTER=34.56, ADVANCE=53/72;
+const c=document.getElementById('c'),x=c.getContext('2d');
+let recordedPhase=0, recordedAt=performance.now(), strands=7, changed=0;
+fetch('progress.json').then(r=>r.json()).then(d=>{
+  recordedPhase=d.phase.phase_at_recorded_cycle.decimal;
+  strands=d.interior_measured; changed=d.claimed_changed;
+}).catch(()=>{});
+function resize(){const d=Math.min(devicePixelRatio||1,2);
+  c.width=innerWidth*d;c.height=innerHeight*d;}
+addEventListener('resize',resize);resize();
+function draw(now){
+  const t=(now-recordedAt)/1000;
+  const phase=(recordedPhase + t/MASTER + Math.floor(t/60)*ADVANCE)%1;
+  const W=c.width,H=c.height,cx=W/2,cy=H/2,R=Math.min(W,H)*0.42;
+  x.fillStyle='rgba(5,7,10,0.18)';x.fillRect(0,0,W,H);
+  for(let ring=0;ring<3;ring++){
+    const r=R*(0.45+ring*0.27), dir=ring%2?-1:1;
+    for(let i=0;i<48;i++){
+      const a=(i/48+phase*dir)*Math.PI*2;
+      const px=cx+Math.cos(a)*r, py=cy+Math.sin(a)*r;
+      const qx=cx+Math.cos(a+Math.PI)*r, qy=cy+Math.sin(a+Math.PI)*r;
+      const lit=(i%Math.max(strands,1))<Math.max(changed,1);
+      x.strokeStyle=lit?'rgba(212,175,55,0.20)':'rgba(159,193,255,0.10)';
+      x.beginPath();x.moveTo(px,py);x.lineTo(qx,qy);x.stroke();
+      x.fillStyle=lit?'#d4af37':'#9fc1ff';
+      x.beginPath();x.arc(px,py,Math.min(W,H)*0.004+1,0,7);x.fill();
+    }
+  }
+  // center: the leftover, carried
+  x.fillStyle='#f2ead2';x.beginPath();
+  x.arc(cx,cy,Math.min(W,H)*0.008*(1+phase),0,7);x.fill();
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script></body></html>
