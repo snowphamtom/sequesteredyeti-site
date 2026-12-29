@@ -191,6 +191,17 @@ body.state-fail .plaque .subval{color:#ff8f9b}
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;
 }
+
+.embed-bar{width:100%;background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:10px 13px;backdrop-filter:blur(8px);display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:inset 0 1px 0 rgba(255,244,202,.15),0 8px 22px rgba(0,0,0,.35)}
+.embed-bar .badge{flex:0 0 auto;display:block}
+.embed-bar .badge img{display:block;width:212px;height:28px}
+.embed-snip{flex:1 1 260px;display:flex;gap:7px;align-items:stretch;min-width:0}
+.embed-snip code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--teal);background:rgba(8,4,20,.6);border:1px solid rgba(242,198,101,.25);border-radius:7px;padding:6px 8px}
+.embed-snip button{font:600 10px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#1a0f02;background:linear-gradient(180deg,#ffe7a3,#e0a93c);border:0;border-radius:7px;padding:0 12px;cursor:pointer}
+.embed-snip button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.embed-offer{width:100%;text-align:center;font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em}
+.embed-offer a{color:var(--gold0);text-decoration:none;border-bottom:1px solid rgba(242,198,101,.45)}
+.embed-offer a:hover{color:#fff;border-color:var(--teal)}
 .fold-ctl{display:flex;align-items:center;gap:8px;flex:1 1 220px}
 .fold-ctl label{letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .fold-ctl input[type=range]{
@@ -335,6 +346,12 @@ body.state-fail .fold-read span{color:#ff8f9b}
         <span class="hint">Drag to tilt · Scroll to pull Z-time · Tap link to expand</span>
       </div>
       <div class="strip" id="strip" role="list"></div>
+    </div>
+
+    <div class="embed-bar" aria-label="Embed this seal">
+      <a class="badge" href="https://sequesteredyeti.art/status/kernel/"><img src="badge.svg" alt="Nightly seal status badge" width="212" height="28"></a>
+      <div class="embed-snip"><code id="embedCode">&lt;a href="https://sequesteredyeti.art/status/kernel/"&gt;&lt;img src="https://sequesteredyeti.art/status/kernel/badge.svg" alt="Nightly seal status" width="212" height="28"&gt;&lt;/a&gt;</code><button type="button" id="embedCopy">Copy</button></div>
+      <div class="embed-offer"><a href="/shop/">Hosted monitoring for your own project</a></div>
     </div>
 
     <div class="foot">Weightless fractal expansion &middot; 3D folded time matrix &middot; Results only</div>
@@ -1041,6 +1058,9 @@ async function boot(){
 }
 boot();
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('embedCopy'),c=document.getElementById('embedCode');if(!b||!c)return;b.addEventListener('click',function(){var s=c.textContent;(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).catch(function(){var r=document.createRange();r.selectNodeContents(c);var g=getSelection();g.removeAllRanges();g.addRange(r);document.execCommand('copy');}).finally(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)})})})();
 </script>
 </body>
 </html>
