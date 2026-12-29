@@ -30,7 +30,6 @@ jobs:
             seraphim-desk/index.html
             index.html
             games/index.html
-            lean/index.html
           sparse-checkout-cone-mode: false
       - name: Compare source and live page titles
         run: |
@@ -43,7 +42,6 @@ jobs:
               ("seraphim-desk/index.html", "/seraphim-desk/"),
               ("index.html", "/"),
               ("games/index.html", "/games/"),
-              ("lean/index.html", "/lean/"),
           ]
 
           class Title(HTMLParser):

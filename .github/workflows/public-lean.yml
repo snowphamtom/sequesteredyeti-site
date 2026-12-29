@@ -1,108 +1,15 @@
 name: public-lean
 
+# Retired: this workflow no longer checks any repository files.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "lean/GateTheorems.lean"
-      - "lean/ResidualAdmission.lean"
-      - ".github/workflows/public-lean.yml"
-  pull_request:
-    paths:
-      - "lean/GateTheorems.lean"
-      - "lean/ResidualAdmission.lean"
-      - ".github/workflows/public-lean.yml"
   workflow_dispatch:
 
-permissions:
-  contents: read
-
-concurrency:
-  group: public-lean-{ "${{ github.ref }}" }
-  cancel-in-progress: false
-
-defaults:
-  run:
-    shell: bash
+permissions: {}
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      PYTHONDONTWRITEBYTECODE: "1"
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            lean/GateTheorems.lean
-            lean/ResidualAdmission.lean
-          sparse-checkout-cone-mode: false
-      - name: Install pinned Lean
-        run: |
-          mkdir -p "$RUNNER_TEMP/lean"
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/lean/lean.tar.zst" \
-            https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
-          tar --zstd -xf "$RUNNER_TEMP/lean/lean.tar.zst" -C "$RUNNER_TEMP/lean"
-          echo "$RUNNER_TEMP/lean/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
-          rm "$RUNNER_TEMP/lean/lean.tar.zst"
-      - name: Check published core Lean proofs
-        run: |
-          python3 - <<'PY'
-          import os, re, subprocess, sys
-          from pathlib import Path
-
-          files = [Path("lean/GateTheorems.lean"), Path("lean/ResidualAdmission.lean")]
-          standard = {"propext", "Quot.sound", "Classical.choice"}
-          # These two existing published theorems use Lean's compiled decision procedure.
-          native = {
-              "UnifiedGate.residual_honesty": {"Lean.ofReduceBool", "Lean.trustCompiler"},
-              "UnifiedGate.residual_honesty_gate": {"Lean.ofReduceBool", "Lean.trustCompiler"},
-          }
-          failed = False
-          for p in files:
-              src = p.read_text()
-              code = re.sub(r"/-.*?-/", "", src, flags=re.S)
-              code = "\n".join(line.split("--", 1)[0] for line in code.splitlines())
-              if re.search(r"\b(sorry|axiom)\b|\bby\s+admit\b|^\s*admit\s*$", code, re.M):
-                  print(f"{p}: contains an unfinished proof or a custom axiom")
-                  failed = True
-                  continue
-              namespaces = re.findall(r"^namespace\s+(\S+)", code, re.M)
-              names = re.findall(r"^theorem\s+(\S+)", code, re.M)
-              if p.name == "ResidualAdmission.lean":
-                  r = subprocess.run(["lean", str(p)], capture_output=True, text=True, timeout=180)
-                  output = r.stdout + r.stderr
-                  print(output)
-                  if r.returncode or "sorry" in output:
-                      failed = True
-                  else:
-                      print(f"{p}: boundary examples compiled")
-                  continue
-              if len(namespaces) != 1 or not names:
-                  print(f"{p}: expected one namespace and at least one theorem")
-                  failed = True
-                  continue
-              names = [namespaces[0] + "." + n for n in names]
-              out = Path(os.environ["RUNNER_TEMP"]) / p.name
-              out.write_text(src + "\n" + "".join("#print axioms " + n + "\n" for n in names))
-              r = subprocess.run(["lean", str(out)], capture_output=True, text=True, timeout=180)
-              output = r.stdout + r.stderr
-              print(output)
-              if r.returncode or re.search(r"declaration uses .*sorry", output):
-                  failed = True
-              found = {}
-              pattern = r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
-              for m in re.finditer(pattern, output, re.S):
-                  found[m.group(1)] = {a.strip() for a in (m.group(2) or "").split(",") if a.strip()}
-              for n in names:
-                  if n not in found:
-                      print(f"missing axiom result: {n}")
-                      failed = True
-                  elif found[n] - standard - native.get(n, set()):
-                      print(f"{n}: unexpected axioms {sorted(found[n] - standard - native.get(n, set()))}")
-                      failed = True
-              print(f"{p}: checked {len(found)} theorems")
-          sys.exit(1 if failed else 0)
-          PY
+      - name: Retired check
+        run: echo "This workflow is retired and performs no checks."

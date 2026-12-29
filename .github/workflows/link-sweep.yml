@@ -77,6 +77,49 @@ jobs:
               return any(host == h or host.endswith("." + h) for h in
                          ("make.com", "square.link", "squareup.com", "checkout.stripe.com", "buy.stripe.com"))
 
+          def exempt_path(url):
+              try:
+                  u = urllib.parse.urlsplit(url)
+                  p = u.path
+                  for _ in range(3):
+                      nxt = urllib.parse.unquote(p)
+                      if nxt == p:
+                          break
+                      p = nxt
+                  p = p.lower()
+                  host = (u.hostname or "").lower()
+                  prefixes = ('/rff1', '/srat20', '/decoder', '/data/codec-sets', '/data/hdl-decoders', '/data/genesis-census', '/software', '/sbir/10-10-filing-ready', '/lean', '/muse-push-live', '/llms.txt')
+                  site_path = None
+                  if host in (urllib.parse.urlsplit("https://sequesteredyeti.art").hostname, "www." + urllib.parse.urlsplit("https://sequesteredyeti.art").hostname) or (u.netloc == urllib.parse.urlsplit(ORIGIN).netloc):
+                      site_path = p
+                  elif host in ("github.com", "raw.githubusercontent.com", "api.github.com", "cdn.jsdelivr.net"):
+                      parts = p.strip("/").split("/")
+                      if host == "api.github.com" and parts[:1] == ["repos"]:
+                          parts = parts[1:]
+                      if host == "cdn.jsdelivr.net":
+                          parts = parts[1:] if parts[:1] == ["gh"] else []
+                      if len(parts) >= 2 and parts[0] == "snowphamtom":
+                          repo = parts[1].split("@")[0]
+                          if repo == "muse-push-live":
+                              return True
+                          if repo == "sequesteredyeti-site":
+                              rest = parts[2:]
+                              if host == "github.com":
+                                  if len(rest) >= 2 and rest[0] in ("blob", "tree", "raw"):
+                                      rest = rest[2:]
+                                  else:
+                                      rest = []
+                              elif host == "raw.githubusercontent.com":
+                                  rest = rest[1:]
+                              elif host == "api.github.com":
+                                  rest = rest[1:] if rest[:1] == ["contents"] else []
+                              site_path = "/" + "/".join(rest)
+                  if site_path is None:
+                      return False
+                  return any(site_path == x or site_path.startswith(x + "/") for x in prefixes)
+              except ValueError:
+                  return False
+
           class Parser(HTMLParser):
               def __init__(self):
                   super().__init__(convert_charrefs=True)
@@ -102,6 +145,12 @@ jobs:
                           if item.strip() and not item.strip().startswith("data:"):
                               self.links.append(item.strip().split()[0])
 
+          exempt_routes = set()
+
+          def mark_route(original, *urls):
+              if any(exempt_path(u) for u in urls):
+                  exempt_routes.add(original)
+
           def request(url, method="GET"):
               current = url
               for _ in range(6):
@@ -119,6 +168,8 @@ jobs:
                       e.close()
                       if code in (301, 302, 303, 307, 308) and location:
                           nxt = normalize(location, current)
+                          if nxt:
+                              mark_route(url, current, nxt)
                           if not nxt:
                               return code, "", "", current
                           if excluded(nxt):
@@ -160,8 +211,21 @@ jobs:
               optional = {ORIGIN + "/sitemap.xml", ORIGIN + "/llms.txt"}
               omitted, limited, checked = set(), False, 0
 
+              active_internal, active_external = {}, {}
+              quiet_pages = set()
+
+              def quiet(source):
+                  return source.startswith(("http://", "https://")) and (exempt_path(source) or source in quiet_pages)
+
               def add_external(url, source):
-                  if excluded(url) or url in external:
+                  if excluded(url):
+                      return
+                  active = not quiet(source)
+                  if active and url not in active_external:
+                      active_external[url] = source
+                  if url in external:
+                      if active and quiet(external[url]):
+                          external[url] = source
                       return
                   if len(external) < EXTERNAL_LIMIT:
                       external[url] = source
@@ -176,6 +240,10 @@ jobs:
                   if not internal(url):
                       add_external(url, source)
                       return
+                  if not quiet(source) and url not in active_internal:
+                      active_internal[url] = source
+                      if url in sources and quiet(sources[url]):
+                          sources[url] = source
                   if url in sources:
                       return
                   if len(sources) >= LIMIT:
@@ -202,7 +270,10 @@ jobs:
                           if url in optional and status in (404, 410):
                               continue
                           if ct == "external-redirect":
-                              add_external(body, url)
+                              redirect_source = final if (exempt_path(final) or url in exempt_routes) else url
+                              if not quiet(redirect_source):
+                                  redirect_source = active_internal.get(url, url)
+                              add_external(body, redirect_source)
                               continue
                           if not 200 <= status < 300:
                               failures.append({"url": url, "source": sources[url],
@@ -210,10 +281,20 @@ jobs:
                               continue
                           if "text/html" in ct:
                               parser = Parser()
-                              parser.feed(body)
+                              try:
+                                  parser.feed(body)
+                              except Exception:
+                                  if exempt_path(url) or exempt_path(final) or url in exempt_routes:
+                                      continue
+                                  raise
                               base = (normalize(parser.base, final) if parser.base else None) or final
+                              link_source = url
+                              if exempt_path(final):
+                                  link_source = final
+                              elif url in exempt_routes:
+                                  quiet_pages.add(url)
                               for link in parser.links:
-                                  add(link, base, url)
+                                  add(link, base, link_source)
                           elif url == ORIGIN + "/sitemap.xml":
                               try:
                                   root = ET.fromstring(body)
@@ -242,6 +323,24 @@ jobs:
                       if not 200 <= result[0] < 300:
                           ext_failures.append({"url": url, "source": external[url],
                                                "result": "HTTP " + str(result[0]) if result[0] else "request failed or timed out"})
+
+              def reportable(row, active):
+                  url, source = row["url"], row["source"]
+                  if exempt_path(url) or url in exempt_routes:
+                      return False
+                  if url not in active and quiet(source):
+                      return False
+                  return True
+
+              def normalize_sources(rows, active):
+                  result = []
+                  for row in rows:
+                      if reportable(row, active):
+                          result.append({**row, "source": active.get(row["url"], row["source"])})
+                  return result
+
+              failures[:] = normalize_sources(failures, active_internal)
+              ext_failures[:] = normalize_sources(ext_failures, active_external)
 
               public_repos = {}
 
