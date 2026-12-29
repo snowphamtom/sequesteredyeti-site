@@ -1,8 +1,9 @@
 {
- "at": "2026-12-29T18:50Z",
+ "at": "2026-12-29T19:21Z",
  "opened": 163,
  "heavy": [
   "/altyerr/",
+  "/altyerr/chioni/",
   "/horizon/"
  ],
  "mend": [
@@ -13,7 +14,7 @@
    ]
   },
   {
-   "at": "/djinn/",
+   "at": "/crimson-dragon/",
    "down": true,
    "wrong": [
     "answers 503"
@@ -137,11 +138,6 @@
    "about": ""
   },
   {
-   "at": "/crimson-dragon/",
-   "title": "Crimson Dragon",
-   "about": ""
-  },
-  {
    "at": "/cube48/measured-forms/teardrop/",
    "title": "Cube 48 · Measured Forms — Form 6 · Teardrop",
    "about": "Teardrop, Form 6 of 8: r = 0.55·sin(πv)·(1 − 0.35h), exact volume 0.9655462505, measured in the 110,592-cell Cube 48."
@@ -189,6 +185,11 @@
   {
    "at": "/derivatives/",
    "title": "React Artifact",
+   "about": ""
+  },
+  {
+   "at": "/djinn/",
+   "title": "THE DJINN — the organism's AI, live on the site",
    "about": ""
   },
   {
