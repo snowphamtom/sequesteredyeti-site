@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E8 — deletion curve, invariants verified</title>
+<meta name="description" content="240 E8 roots in five tight 48-root sectors. Exact deletion retention: average, worst found, balanced found. 39/47 corrected to 5/6 unweighted, 40/47 reweighted.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#05070a;color:#e8e4d8;font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+main{max-width:56rem;margin:0 auto;padding:8vh 1.25rem 14vh}
+h1{font-size:clamp(2.2rem,8vw,3.8rem);line-height:1.02;margin:0 0 .4rem;font-weight:400}
+.sub{color:#b7ad93;font-style:italic;margin:0 0 2.4rem}
+canvas{width:100%;height:auto;display:block;background:#0a0d11;border:1px solid #2a2619;border-radius:.6rem}
+.controls{display:flex;gap:1rem;align-items:center;margin:1rem 0 2rem;font-family:ui-monospace,Menlo,monospace;font-size:.85rem;flex-wrap:wrap}
+input[type=range]{flex:1;min-width:10rem;accent-color:#d4af37}
+.legend{display:flex;gap:1.2rem;flex-wrap:wrap;font-family:ui-monospace,Menlo,monospace;font-size:.8rem;margin:.7rem 0 0}
+.legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.35rem}
+table{border-collapse:collapse;width:100%;margin:2rem 0;font-size:.98rem}
+td,th{border-bottom:1px solid #2a2619;padding:.55rem .4rem;text-align:left;vertical-align:top}
+th{color:#b7ad93;font-weight:400}
+a{color:#d4af37}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:#f2ead2}
+.note{color:#9d9478;font-size:.95rem}
+.readout{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;color:#f2ead2}
+</style>
+</head>
+<body>
+<main>
+<h1>E<sub>8</sub> deletion curve</h1>
+<p class="sub">240 roots. Five sectors of 48, each a tight frame: Σ r r<sup>T</sup> = 12 I<sub>8</sub>. Delete k roots from one sector — how much stiffness remains?</p>
+
+<canvas id="chart" width="1000" height="560" aria-label="Retention versus deletions chart"></canvas>
+<div class="legend">
+<span><i style="background:#d4af37"></i>operator average, exact (48−k)/48</span>
+<span><i style="background:#c0392b"></i>worst subset found</span>
+<span><i style="background:#2e8b6e"></i>balanced subset found</span>
+<span><i style="background:#e8e4d8"></i>claimed 39/47 at k=1</span>
+</div>
+<div class="controls">
+<label for="k">deletions k</label>
+<input id="k" type="range" min="0" max="48" step="1" value="1">
+<span class="readout" id="readout"></span>
+</div>
+
+<canvas id="roots" width="1000" height="620" aria-label="E8 roots projected, colored by sector"></canvas>
+<p class="note">All 240 roots projected onto two orthonormal directions, colored by sector; point size carries the third coordinate. The slider marks the worst-found deleted set for its sector in white.</p>
+
+<table>
+<tr><th>Claim</th><th>Verdict, exact</th></tr>
+<tr><td>Single deletion retention 39/47</td><td>Arithmetic exact for 12I − (48/47)rr<sup>T</sup>, but that operator is neither deletion model. Unweighted deletion: <code>λ<sub>min</sub>=10</code>, retention <code>5/6</code>. Reweighted remaining frame (48/47)(12I−rr<sup>T</sup>): <code>λ<sub>min</sub>=480/47</code>, retention <code>40/47</code>.</td></tr>
+<tr><td>Five 48-root sectors, each 12I<sub>8</sub></td><td>True, with certificate: the assignment of all 240 roots is published beside this page and re-verified in integer arithmetic.</td></tr>
+<tr><td>Positive-definiteness break</td><td>Worst deletion: singular by <code>k=18</code> — 30 roots of one sector lie in a single hyperplane, deleting the other 18 leaves a singular frame. Balanced deletion: positive through <code>k=40</code> (8 retained roots, λ<sub>min</sub>=2), singular at <code>k=41</code> necessarily. Operator average reaches zero only at <code>k=48</code>.</td></tr>
+<tr><td>F<sub>257</sub> mask isomorphism</td><td>Refuted. Mask group (Z/2)<sup>8</sup> has exponent 2; the order-8 subgroup of F<sub>257</sub><sup>×</sup> is cyclic, and F<sub>257</sub><sup>×</sup> itself is cyclic of order 256. Shared invariant is only the count 8. The quotient identity at z=218 is a definition of t(z), true for every possible left-hand side.</td></tr>
+<tr><td>21-bit widening, mod 658750</td><td>Exact. Max sum 1,317,498 exceeds 2<sup>20</sup>−1 and fits 2<sup>21</sup>−1; complement pairs sum to exactly 658,750.</td></tr>
+<tr><td>Disjoint candidate intervals</td><td>Disjointness exact; uniqueness does not follow from it. The parent map still has to be proved injective.</td></tr>
+<tr><td>Non-compensation hyper-corner</td><td>Exact. Admissible set is the intersection of 8 half-spaces; surplus on one axis never moves another boundary.</td></tr>
+</table>
+
+<p class="note">Worst-found values are achievable subsets, hence upper bounds on true worst retention; balanced-found are lower bounds on true best retention. k=0, 1, 2 and the balanced break are exact. Data and verifier:
+<a href="data.json">data.json</a> ·
+<a href="verify_invariants.py">verify_invariants.py</a> ·
+<a href="sector_assignment.txt">sector_assignment.txt</a></p>
+</main>
+<script>
+const sectorColors=['#d4af37','#c0392b','#2e8b6e','#4a7fb5','#9b6bb5'];
+let D=null;
+function drawChart(k){
+  const c=document.getElementById('chart'),x=c.getContext('2d');
+  const W=c.width,H=c.height,L=70,Rr=30,T=30,B=60;
+  x.clearRect(0,0,W,H);
+  const px=k=>L+(W-L-Rr)*k/48, py=v=>T+(H-T-B)*(1-v);
+  x.strokeStyle='#2a2619';x.fillStyle='#9d9478';x.font='20px ui-monospace,monospace';
+  for(let v=0;v<=1.0001;v+=0.25){x.beginPath();x.moveTo(L,py(v));x.lineTo(W-Rr,py(v));x.stroke();x.fillText(v.toFixed(2),8,py(v)+6);}
+  for(let kk=0;kk<=48;kk+=8){x.fillText(kk,px(kk)-8,H-24);}
+  function line(vals,color,width){
+    x.strokeStyle=color;x.lineWidth=width;x.beginPath();
+    vals.forEach((v,i)=>{const X=px(i),Y=py(Math.max(0,v));i?x.lineTo(X,Y):x.moveTo(X,Y);});
+    x.stroke();x.lineWidth=1;
+  }
+  line(D.average_retention,'#d4af37',3);
+  line(D.worst_found.map(d=>d.retention),'#c0392b',3);
+  line(D.balanced_found.map(d=>d.retention),'#2e8b6e',3);
+  // claimed point
+  x.fillStyle='#e8e4d8';x.beginPath();x.arc(px(1),py(39/47),7,0,7);x.fill();
+  x.fillText('39/47',px(1)+12,py(39/47)-10);
+  // slider marker
+  x.strokeStyle='#e8e4d8';x.beginPath();x.moveTo(px(k),T);x.lineTo(px(k),H-B);x.stroke();
+  for(const [vals,color] of [[D.average_retention,'#d4af37'],[D.worst_found.map(d=>d.retention),'#c0392b'],[D.balanced_found.map(d=>d.retention),'#2e8b6e']]){
+    x.fillStyle=color;x.beginPath();x.arc(px(k),py(Math.max(0,vals[k])),6,0,7);x.fill();
+  }
+}
+function drawRoots(k){
+  const c=document.getElementById('roots'),x=c.getContext('2d');
+  const W=c.width,H=c.height,cx=W/2,cy=H/2,scale=210;
+  x.clearRect(0,0,W,H);
+  const deleted=new Set(D.worst_found[k].deleted);
+  const pts=D.roots_projection.map((p,i)=>({...p,i})).sort((a,b)=>a.z-b.z);
+  for(const p of pts){
+    const X=cx+p.x*scale,Y=cy-p.y*scale,r=3+Math.max(0,p.z)*4;
+    x.fillStyle=deleted.has(p.i)?'#ffffff':sectorColors[p.sector];
+    x.globalAlpha=deleted.has(p.i)?1:0.82;
+    x.beginPath();x.arc(X,Y,deleted.has(p.i)?r+2:r,0,7);x.fill();
+  }
+  x.globalAlpha=1;
+}
+function update(){
+  const k=+document.getElementById('k').value;
+  drawChart(k);drawRoots(k);
+  document.getElementById('readout').textContent=
+    `k=${k}  average=${D.average_retention[k].toFixed(4)}  worst found=${D.worst_found[k].retention.toFixed(4)} (sector ${D.worst_found[k].sector})  balanced found=${D.balanced_found[k].retention.toFixed(4)} (sector ${D.balanced_found[k].sector})`;
+}
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;update();document.getElementById('k').addEventListener('input',update);});
+</script>
+</body>
+</html>
