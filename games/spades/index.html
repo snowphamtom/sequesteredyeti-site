@@ -4091,6 +4091,7 @@ function act(a){
     if (!vid){ toast("That recovery code didn't read. Check it and try again."); }
     else {
       P.vaultId = vid; P.vaultPending = null; saveProfile();
+      vaultRenderBadge();
       vaultSync(false).then(function(res){
         renderLobby();
         if (!res.ok) toast("Vault syncing: try again when online.");
@@ -4983,9 +4984,104 @@ function vaultFetchLedger(){
     return j.paid;
   });
 }
+/* Pending credits live in their own localStorage key so another open tab saving its
+   profile cannot overwrite them. Only SHA-256 hashes are stored. */
+var VAULT_PENDING_KEY = "sovereignTable.vaultPending.v1";
+var VAULT_PENDING_MS = 24 * 3600 * 1000;
+var _vaultPendingMemory = {};
+var _vaultPendingInMemory = false;
+var _vaultInterval = null, _vaultInFlight = null, _vaultCheckoutUntil = 0;
+
+function vaultReadPending(){
+  var d = _vaultPendingMemory;
+  if (!_vaultPendingInMemory){
+    try{ d = JSON.parse(localStorage.getItem(VAULT_PENDING_KEY) || "{}"); }catch(e){ d = _vaultPendingMemory; }
+  }
+  if (!d || typeof d !== "object" || Array.isArray(d)) d = {};
+  return d;
+}
+function vaultWritePending(d){
+  _vaultPendingMemory = d;
+  try{
+    localStorage.setItem(VAULT_PENDING_KEY, JSON.stringify(d));
+    _vaultPendingInMemory = false;
+  }catch(e){ _vaultPendingInMemory = true; }
+}
+function vaultPendingActive(){
+  var d = vaultReadPending(), now = Date.now(), changed = false, out = {};
+  Object.keys(d).forEach(function(h){
+    var e = d[h];
+    if (!e || !/^[0-9a-f]{64}$/.test(h) || typeof e.t !== "number" || now - e.t >= VAULT_PENDING_MS){
+      delete d[h]; changed = true;
+    } else if (e.vault === P.vaultId) out[h] = e;
+  });
+  if (changed) vaultWritePending(d);
+  return out;
+}
+function vaultRenderBadge(){
+  var active = Object.keys(vaultPendingActive()).length > 0;
+  var el = document.getElementById("vaultPendingBadge");
+  if (active){
+    if (!el){
+      el = document.createElement("div");
+      el.id = "vaultPendingBadge";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      el.style.cssText = "position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;max-width:calc(100vw - 24px);box-sizing:border-box;padding:8px 12px;border:1px solid #c9a45c;border-radius:12px;background:rgba(7,8,13,.94);color:#f0dfb8;font:500 13px/1.35 system-ui,sans-serif;pointer-events:none;";
+      el.textContent = "Payment confirming… coins arrive automatically";
+      document.body.appendChild(el);
+    }
+  } else if (el) el.remove();
+  var watch = active || _vaultCheckoutUntil > Date.now() || Object.keys(vaultReadPending()).length > 0;
+  if (watch && !_vaultInterval){
+    _vaultInterval = setInterval(function(){
+      if (Object.keys(vaultReadPending()).length || _vaultCheckoutUntil > Date.now()) vaultSync(true);
+      vaultRenderBadge();
+    }, 30000);
+  } else if (!watch && _vaultInterval){
+    clearInterval(_vaultInterval); _vaultInterval = null;
+  }
+}
+
+/* Bring purchases credited by another tab of this browser into this tab before crediting. */
+function vaultMergeOtherTab(){
+  var saved = null;
+  try{
+    if (P.username) saved = accounts()[P.username.toLowerCase()] || null;
+    else saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+  }catch(e){}
+  if (!saved || !saved.vaultCredited || saved.vaultId !== P.vaultId) return 0;
+  if (!P.vaultCredited) P.vaultCredited = {};
+  var merged = 0;
+  Object.keys(saved.vaultCredited).forEach(function(h){
+    if (P.vaultCredited[h]) return;
+    var rec = saved.vaultPurchases && saved.vaultPurchases[h];
+    var legacy = P.vaultCredited;
+    if (!rec || !VAULT_PACK_COINS[rec.pack]) return;
+    P.coins += VAULT_PACK_COINS[rec.pack];
+    legacy[h] = saved.vaultCredited[h];
+    if (!P.vaultPurchases) P.vaultPurchases = {};
+    P.vaultPurchases[h] = rec;
+    var pk = COIN_PACKS.filter(function(x){ return x.id === rec.pack; })[0];
+    ledger("coins", VAULT_PACK_COINS[rec.pack], "Stripe Checkout · " + (pk ? pk.name : rec.pack) + " (vault verified)");
+    merged++;
+  });
+  return merged;
+}
+function vaultClearCreditedPending(){
+  var d = vaultReadPending(), changed = false;
+  Object.keys(d).forEach(function(h){
+    if (d[h] && d[h].vault === P.vaultId && P.vaultCredited && P.vaultCredited[h]){
+      delete d[h]; changed = true;
+    }
+  });
+  if (changed) vaultWritePending(d);
+}
 function vaultCreditEntries(paid, announce){
   var vault = ensureVault();
   if (!P.vaultCredited) P.vaultCredited = {};
+  if (!P.vaultPurchases) P.vaultPurchases = {};
+  var merged = vaultMergeOtherTab();
   var gained = 0, n = 0;
   paid.forEach(function(e){
     if (!e || e.vault !== vault || !(e.pack in VAULT_PACK_COINS)) return;
@@ -4993,14 +5089,22 @@ function vaultCreditEntries(paid, announce){
     if (P.vaultCredited[e.h]) return;
     var coins = VAULT_PACK_COINS[e.pack];
     P.vaultCredited[e.h] = Date.now();
+    P.vaultPurchases[e.h] = {pack:e.pack};
     P.coins += coins;
     var pk = COIN_PACKS.filter(function(x){ return x.id === e.pack; })[0];
     ledger("coins", coins, "Stripe Checkout · " + (pk ? pk.name : e.pack) + " (vault verified)");
     gained += coins; n++;
   });
-  if (n){
-    saveProfile(); renderWallet();
+  if (n || merged){
+    saveProfile();
+    renderWallet();
+  }
+  vaultClearCreditedPending();
+  vaultRenderBadge();
+  if (n || merged){
     if (document.body.classList.contains("lobby-open")) renderLobby();
+  }
+  if (n){
     if (announce !== false){
       ensureAudio(); coinClink(6); triggerCoinRain(26);
       if (typeof spawnAtmoBurst === "function") spawnAtmoBurst("gold");
@@ -5010,34 +5114,36 @@ function vaultCreditEntries(paid, announce){
   return n;
 }
 function vaultSync(announce){
-  return vaultFetchLedger().then(function(paid){ return {ok:true, n:vaultCreditEntries(paid, announce), paid:paid}; },
-                                 function(){ return {ok:false, n:0, paid:null}; });
+  var profileAtStart = P;
+  var apply = function(paid){
+    // The player switched characters while the ledger was loading; that character syncs later.
+    if (P !== profileAtStart) return {ok:true, n:0, paid:paid};
+    return {ok:true, n:vaultCreditEntries(paid, announce), paid:paid};
+  };
+  var job = vaultFetchLedger().then(function(paid){
+    if (navigator.locks && navigator.locks.request){
+      return navigator.locks.request("sovereignTable.coinVault", function(){ return apply(paid); });
+    }
+    return apply(paid);
+  }).catch(function(){ vaultRenderBadge(); return {ok:false, n:0, paid:null}; });
+  _vaultInFlight = job;
+  return job;
 }
 function vaultWatchPending(packId){
-  P.vaultPending = {pack:packId, h:null, t:Date.now()}; saveProfile();
+  // Opening checkout is not a payment. Watch quietly until Stripe returns a session id.
+  _vaultCheckoutUntil = Date.now() + 60 * 60 * 1000;
+  vaultRenderBadge();
 }
-function vaultPoll(hash, tries){
-  if (_vaultPolling) return;
-  _vaultPolling = true;
-  var left = tries == null ? 36 : tries;
-  toast("Payment confirming…");
-  (function tick(){
-    vaultSync(true).then(function(res){
-      var done = res.ok && hash && P.vaultCredited && P.vaultCredited[hash];
-      if (done){
-        _vaultPolling = false; P.vaultPending = null; saveProfile();
-        return;
-      }
-      if (--left <= 0){
-        _vaultPolling = false;
-        if (!res.ok) toast("Vault syncing: your coins will appear once the vault is reachable.");
-        else toast("Payment not confirmed yet. Coins appear automatically once it is confirmed.");
-        return;
-      }
-      _vaultPollTimer = setTimeout(tick, 5000);
-    });
-  })();
+function vaultCheckIfPending(){
+  if (Object.keys(vaultReadPending()).length || _vaultCheckoutUntil > Date.now()){
+    var merged = vaultMergeOtherTab();
+    if (merged){ saveProfile(); renderWallet(); }
+    vaultClearCreditedPending();
+    if (Object.keys(vaultReadPending()).length || _vaultCheckoutUntil > Date.now()) vaultSync(true);
+  }
+  vaultRenderBadge();
 }
+
 function handleCoinPackReturn(){
   ensureVault();
   var qs, sessionId = null;
@@ -5050,17 +5156,57 @@ function handleCoinPackReturn(){
       history.replaceState(null, "", clean);
     }
   }catch(e){}
+
+  // Migrate a pending return recorded by spades-v9.
+  if (P.vaultPending){
+    var old = P.vaultPending;
+    if (old.h && /^[0-9a-f]{64}$/.test(old.h) && !(P.vaultCredited && P.vaultCredited[old.h])){
+      var m = vaultReadPending();
+      if (!m[old.h]) m[old.h] = {h:old.h, vault:P.vaultId, pack:old.pack || null, t:Number(old.t) || Date.now()};
+      vaultWritePending(m);
+    }
+    P.vaultPending = null; saveProfile();
+  }
+
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "visible") vaultCheckIfPending();
+  });
+  window.addEventListener("storage", function(ev){
+    if (ev.key === VAULT_PENDING_KEY || ev.key === LS_KEY){
+      var merged = vaultMergeOtherTab();
+      if (merged){ saveProfile(); renderWallet(); }
+      vaultClearCreditedPending();
+      vaultRenderBadge();
+    }
+  });
+
   if (sessionId && /^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId)){
+    var returningProfile = P;
     vaultSha256Hex(sessionId).then(function(h){
-      if (P.vaultCredited && P.vaultCredited[h]){ vaultSync(false); return; }
-      P.vaultPending = {pack:(P.vaultPending && P.vaultPending.pack) || null, h:h, t:Date.now()}; saveProfile();
-      vaultPoll(h);
+      var vault = returningProfile.vaultId;
+      vaultMergeOtherTab();
+      var credited = returningProfile.vaultCredited && returningProfile.vaultCredited[h];
+      if (!credited){
+        var d = vaultReadPending();
+        if (!d[h]){
+          var keys = Object.keys(d);
+          if (keys.length >= 50){
+            keys.sort(function(a,b){ return d[a].t - d[b].t; });
+            delete d[keys[0]];
+          }
+          d[h] = {h:h, vault:vault, pack:null, t:Date.now()};
+          vaultWritePending(d);
+        }
+      }
+      vaultRenderBadge();
+      vaultSync(true);
     }, function(){ toast("Vault syncing: this browser can't verify the payment."); });
     return;
   }
-  vaultSync(false).then(function(res){
-    if (res.n) toast("Vault synced: purchased coins credited.");
-    else if (P.vaultPending && Date.now() - P.vaultPending.t < 24 * 3600 * 1000) vaultPoll(P.vaultPending.h, 12);
+  vaultRenderBadge();
+  var hadPending = Object.keys(vaultPendingActive()).length > 0;
+  vaultSync(hadPending).then(function(res){
+    if (res.n && !hadPending) toast("Vault synced: purchased coins credited.");
   });
 }
 function vaultProfileHTML(){
