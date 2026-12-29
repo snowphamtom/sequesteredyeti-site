@@ -39,7 +39,11 @@
     for (const lane of d.lanes) {
       requireValue(isObject(lane) && LANES.includes(lane.lane) && !seen.has(lane.lane));
       seen.add(lane.lane);
-      if ("counts" in lane) requireValue(validCounts(lane.counts));
+      if ("counts" in lane) {
+        const c = lane.counts;
+        requireValue(isObject(c) && Object.keys(c).length > 0 &&
+          Object.entries(c).every(([k, v]) => ["EXISTS", "ABSENT"].includes(k) && Number.isSafeInteger(v) && v >= 0));
+      }
       if ("waves" in lane) requireValue(Array.isArray(lane.waves) && lane.waves.every(validWave));
       if ("commits" in lane) {
         requireValue(Array.isArray(lane.commits));
@@ -56,7 +60,7 @@
     const dl = el("dl", undefined, cls);
     for (const [key, color] of [["EXISTS", "exists"], ["ABSENT", "absent"]]) {
       const box = el("div");
-      box.append(el("dt", key, color), el("dd", counts[key]));
+      box.append(el("dt", key, color), el("dd", key in counts ? counts[key] : "Not recorded"));
       dl.append(box);
     }
     return dl;
