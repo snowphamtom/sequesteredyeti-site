@@ -1,12 +1,12 @@
 {
   "schema": "snow.brain/v1",
   "brain": "public",
-  "generated_at": "2026-12-29T09:15:26Z",
+  "generated_at": "2026-12-29T09:31:42Z",
   "stats": {
-    "passages": 424,
+    "passages": 425,
     "sources": {
       "site_html_pages": 154,
-      "llms_txt_entries": 35,
+      "llms_txt_entries": 36,
       "hive_entries": 15,
       "living_layer_entries": 4,
       "public_repos": 34,
@@ -14,7 +14,7 @@
     },
     "skipped": {
       "excluded_html": 9,
-      "deny_filtered": 121,
+      "deny_filtered": 140,
       "private_repos": 32
     }
   },
@@ -1088,7 +1088,7 @@
       "title": "Sequestered Altyerr · Games, living worlds and wall art by Monsters Ink",
       "url": "/",
       "source": "site",
-      "text": "FRONT DOOR RECONNECTED · 2026-12-23 · NO CHAMBER TOUCHED FILED LEDGER · 17 LIVE · 08 RECORDED · 23 OPEN · 02 ACCESS · 24 SOURCE · 74 FILED · 09 GENERATED PLATES 17 + 08 + 23 + 02 + 24 = 74 FILED · 23 OPEN = 12 WALK + 11 FRONTIER Games Work Proof Walk Frontier Access Atlas Everything Games Live The games Play any of them now, in your browser. Two are yours to own for $5 each. /games/ →"
+      "text": "FRONT DOOR RECONNECTED · 2026-12-23 · NO CHAMBER TOUCHED FILED LEDGER · 17 LIVE · 08 RECORDED · 23 OPEN · 02 ACCESS · 24 SOURCE · 74 FILED · 09 GENERATED PLATES 17 + 08 + 23 + 02 + 24 = 74 FILED · 23 OPEN = 12 WALK + 11 FRONTIER Games Work Proof Walk Frontier Access Atlas Everything Shop Games Live The games Play any of them now, in your browser. Two are yours to own for $5 each. /games/ →"
     },
     {
       "id": "p0154",
@@ -1466,7 +1466,7 @@
       "title": "Cycle of Progress · Nightly Seal",
       "url": "/status/kernel/",
       "source": "site",
-      "text": "Cycle 1 · Folded Time Matrix Cycle 1 · Depth 3 Reset Seal D1 1.00× · D2 1.62× · D3 2.62× Fold 58% · γ 1.94× · Drag or scroll Z Cycle Chain Drag to tilt · Scroll to pull Z-time · Tap link to expand Weightless fractal expansion · 3D folded time matrix · Results only"
+      "text": "Hosted monitoring for your own project Weightless fractal expansion · 3D folded time matrix · Results only"
     },
     {
       "id": "p0208",
@@ -2184,804 +2184,811 @@
     },
     {
       "id": "p0310",
+      "title": "Shop — Made here",
+      "url": "/shop/",
+      "source": "llms.txt",
+      "text": "Shop (Made here): Hive renders, Spades cosmetics and a public data snapshot, plus the Spades coin packs."
+    },
+    {
+      "id": "p0311",
       "title": "The Vault — Chambers",
       "url": "/vault/",
       "source": "llms.txt",
       "text": "The Vault (Chambers): The dossier."
     },
     {
-      "id": "p0311",
+      "id": "p0312",
       "title": "Open Data — Chambers",
       "url": "/data/",
       "source": "llms.txt",
       "text": "Open Data (Chambers): The public proof."
     },
     {
-      "id": "p0312",
+      "id": "p0313",
       "title": "The Floor — Chambers",
       "url": "/swarm/",
       "source": "llms.txt",
       "text": "The Floor (Chambers): The workshop."
     },
     {
-      "id": "p0313",
+      "id": "p0314",
       "title": "Matrixx — Chambers",
       "url": "/matrixx/",
       "source": "llms.txt",
       "text": "Matrixx (Chambers): The counted matrix."
     },
     {
-      "id": "p0314",
+      "id": "p0315",
       "title": "The Forge — Chambers",
       "url": "/forge/",
       "source": "llms.txt",
       "text": "The Forge (Chambers): Held work."
     },
     {
-      "id": "p0315",
+      "id": "p0316",
       "title": "The Djinn — Chambers",
       "url": "/djinn/",
       "source": "llms.txt",
       "text": "The Djinn (Chambers): The site's AI."
     },
     {
-      "id": "p0316",
+      "id": "p0317",
       "title": "The Record — Chambers",
       "url": "/record/",
       "source": "llms.txt",
       "text": "The Record (Chambers): The register, mirrored."
     },
     {
-      "id": "p0317",
+      "id": "p0318",
       "title": "The Total Index — Chambers",
       "url": "/index/",
       "source": "llms.txt",
       "text": "The Total Index (Chambers): Everything held, findable."
     },
     {
-      "id": "p0318",
+      "id": "p0319",
       "title": "The Corpus — Chambers",
       "url": "/corpus/",
       "source": "llms.txt",
       "text": "The Corpus (Chambers): The curated record."
     },
     {
-      "id": "p0319",
+      "id": "p0320",
       "title": "The Demo Stage — Chambers",
       "url": "/stage/",
       "source": "llms.txt",
       "text": "The Demo Stage (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
     },
     {
-      "id": "p0320",
+      "id": "p0321",
       "title": "Seraphim — Chambers",
       "url": "/seraphim/",
       "source": "llms.txt",
       "text": "Seraphim (Chambers): The full map."
     },
     {
-      "id": "p0321",
+      "id": "p0322",
       "title": "Value, Measured — Chambers",
       "url": "/value/",
       "source": "llms.txt",
       "text": "Value, Measured (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
     },
     {
-      "id": "p0322",
+      "id": "p0323",
       "title": "The Measured Mind — Chambers",
       "url": "/fidelity/",
       "source": "llms.txt",
       "text": "The Measured Mind (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
     },
     {
-      "id": "p0323",
+      "id": "p0324",
       "title": "The Kimberling Observatory — Chambers",
       "url": "/kimberling/",
       "source": "llms.txt",
       "text": "The Kimberling Observatory (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
     },
     {
-      "id": "p0324",
+      "id": "p0325",
       "title": "Every Walk — Chambers",
       "url": "/kimberling/walks/",
       "source": "llms.txt",
       "text": "Every Walk (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
     },
     {
-      "id": "p0325",
+      "id": "p0326",
       "title": "The Crossings — Chambers",
       "url": "/crossings/",
       "source": "llms.txt",
       "text": "The Crossings (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
     },
     {
-      "id": "p0326",
+      "id": "p0327",
       "title": "The Decoder Bench — Chambers",
       "url": "/decoder/",
       "source": "llms.txt",
       "text": "The Decoder Bench (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
     },
     {
-      "id": "p0327",
+      "id": "p0328",
       "title": "The GENESIS Census — Chambers",
       "url": "/census/",
       "source": "llms.txt",
       "text": "The GENESIS Census (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
     },
     {
-      "id": "p0328",
+      "id": "p0329",
       "title": "My Lattice on Earth — Chambers",
       "url": "/lattice/",
       "source": "llms.txt",
       "text": "My Lattice on Earth (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
     },
     {
-      "id": "p0329",
+      "id": "p0330",
       "title": "Hive board — Hive",
       "url": "/hive/",
       "source": "llms.txt",
       "text": "Hive board (Hive): Public lanes, wave status, result counts and public commits."
     },
     {
-      "id": "p0330",
+      "id": "p0331",
       "title": "Hive board data — Hive",
       "url": "/hive/board.json",
       "source": "llms.txt",
       "text": "Hive board data (Hive): Public board data as JSON."
     },
     {
-      "id": "p0331",
+      "id": "p0332",
       "title": "Hive lanes — Hive",
       "url": "/hive/lanes/",
       "source": "llms.txt",
       "text": "Hive lanes (Hive): Public data for each lane."
     },
     {
-      "id": "p0332",
+      "id": "p0333",
       "title": "Hive lane kernel — Hive",
       "url": "/hive/lanes/kernel.json",
       "source": "llms.txt",
       "text": "Hive lane kernel in Hive."
     },
     {
-      "id": "p0333",
+      "id": "p0334",
       "title": "Hive lane site — Hive",
       "url": "/hive/lanes/site.json",
       "source": "llms.txt",
       "text": "Hive lane site in Hive."
     },
     {
-      "id": "p0334",
+      "id": "p0335",
       "title": "Hive lane data-intake — Hive",
       "url": "/hive/lanes/data-intake.json",
       "source": "llms.txt",
       "text": "Hive lane data-intake in Hive."
     },
     {
-      "id": "p0335",
+      "id": "p0336",
       "title": "Hive lane visual — Hive",
       "url": "/hive/lanes/visual.json",
       "source": "llms.txt",
       "text": "Hive lane visual in Hive."
     },
     {
-      "id": "p0336",
+      "id": "p0337",
       "title": "Hive lane distribution — Hive",
       "url": "/hive/lanes/distribution.json",
       "source": "llms.txt",
       "text": "Hive lane distribution in Hive."
     },
     {
-      "id": "p0337",
+      "id": "p0338",
       "title": "Hive lane video — Hive",
       "url": "/hive/lanes/video.json",
       "source": "llms.txt",
       "text": "Hive lane video in Hive."
     },
     {
-      "id": "p0338",
+      "id": "p0339",
       "title": "Hive lane drive — Hive",
       "url": "/hive/lanes/drive.json",
       "source": "llms.txt",
       "text": "Hive lane drive in Hive."
     },
     {
-      "id": "p0339",
+      "id": "p0340",
       "title": "Hive issues — Hive",
       "url": "https://github.com/snowphamtom/sequesteredyeti-site/issues?q=label%3Ahive%3A",
       "source": "llms.txt",
       "text": "Hive issues (Hive): Issues carrying a hive:<lane> label."
     },
     {
-      "id": "p0340",
+      "id": "p0341",
       "title": "The Hive — Public Workspace Board",
       "url": "/hive/",
       "source": "hive",
       "text": "The Hive public workspace board tracks 7 lanes (kernel, site, data-intake, visual, distribution, video, drive). Recorded totals: 12 EXISTS, 2 ABSENT. Waves: W1:merged, W2:planned, W3:planned, W4:planned. Updated 2026-12-29T03:12:27-06:00."
     },
     {
-      "id": "p0341",
+      "id": "p0342",
       "title": "Hive Lane: kernel",
       "url": "/hive/",
       "source": "hive",
       "text": "Hive lane 'kernel' spans waves W1. Recorded results: 8 EXISTS, 1 ABSENT."
     },
     {
-      "id": "p0342",
+      "id": "p0343",
       "title": "Hive Lane: site",
       "url": "/hive/",
       "source": "hive",
       "text": "Hive lane 'site' spans waves W1, W2, W3. Recorded results: 3 EXISTS, 0 ABSENT. Public commits recorded: 3."
     },
     {
-      "id": "p0343",
+      "id": "p0344",
       "title": "Hive Lane: data-intake",
       "url": "/hive/",
       "source": "hive",
       "text": "Hive lane 'data-intake' spans waves W1."
     },
     {
-      "id": "p0344",
+      "id": "p0345",
       "title": "Hive Lane: visual",
       "url": "/hive/",
       "source": "hive",
       "text": "Hive lane 'visual' spans waves active. Public commits recorded: 2."
     },
     {
-      "id": "p0345",
+      "id": "p0346",
       "title": "Hive Lane: distribution",
       "url": "/hive/",
       "source": "hive",
       "text": "Hive lane 'distribution' spans waves W4."
     },
     {
-      "id": "p0346",
+      "id": "p0347",
       "title": "Hive Lane: video",
       "url": "/hive/",
       "source": "hive",
       "text": "Hive lane 'video' spans waves W4."
     },
     {
-      "id": "p0347",
+      "id": "p0348",
       "title": "Hive Lane: drive",
       "url": "/hive/",
       "source": "hive",
       "text": "Hive lane 'drive' spans waves W1. Recorded results: 1 EXISTS, 0 ABSENT."
     },
     {
-      "id": "p0348",
+      "id": "p0349",
       "title": "Hive Lane Spec: data-intake",
       "url": "/hive/",
       "source": "hive-lanes",
       "text": "Hive lane data-intake: None. Purpose: None. Finish line: None. EXISTS: None, ABSENT: None."
     },
     {
-      "id": "p0349",
+      "id": "p0350",
       "title": "Hive Lane Spec: distribution",
       "url": "/hive/",
       "source": "hive-lanes",
       "text": "Hive lane distribution: None. Purpose: None. Finish line: None. EXISTS: None, ABSENT: None."
     },
     {
-      "id": "p0350",
+      "id": "p0351",
       "title": "Hive Lane Spec: drive",
       "url": "/hive/",
       "source": "hive-lanes",
       "text": "Hive lane drive: None. Purpose: None. Finish line: None. EXISTS: 1, ABSENT: 0."
     },
     {
-      "id": "p0351",
+      "id": "p0352",
       "title": "Hive Lane Spec: kernel",
       "url": "/hive/",
       "source": "hive-lanes",
       "text": "Hive lane kernel: None. Purpose: None. Finish line: None. EXISTS: 8, ABSENT: 1."
     },
     {
-      "id": "p0352",
+      "id": "p0353",
       "title": "Hive Lane Spec: site",
       "url": "/hive/",
       "source": "hive-lanes",
       "text": "Hive lane site: None. Purpose: None. Finish line: None. EXISTS: 3, ABSENT: 0."
     },
     {
-      "id": "p0353",
+      "id": "p0354",
       "title": "Hive Lane Spec: video",
       "url": "/hive/",
       "source": "hive-lanes",
       "text": "Hive lane video: None. Purpose: None. Finish line: None. EXISTS: None, ABSENT: None."
     },
     {
-      "id": "p0354",
+      "id": "p0355",
       "title": "Hive Lane Spec: visual",
       "url": "/hive/",
       "source": "hive-lanes",
       "text": "Hive lane visual: None. Purpose: None. Finish line: None. EXISTS: None, ABSENT: None."
     },
     {
-      "id": "p0355",
+      "id": "p0356",
       "title": "Living Layer — Certainty Pointers",
       "url": "/living/",
       "source": "living",
       "text": "Living Certainty (E6 / E3): E3 inside E6; nested repo/page shares the same light and certainty pointers, deeper in the fold. Key pointers: pairs=1128 (COMPUTED); doors=7140 (COMPUTED); sidon=69184 (COMPUTED); register=1096 (MEASURED); elements=118 (MEASURED); sigmaZ=7021 (COMPUTED); howardCommaHz=803.888690917597 (COMPUTED); lynchpinDeg=53.13010235415598 (COMPUTED); swarm=168 (COMPUTED); proof=42 (MEASURED)."
     },
     {
-      "id": "p0356",
+      "id": "p0357",
       "title": "Living Layer — 48-Beat Master Cycles",
       "url": "/living/",
       "source": "living",
       "text": "Living Cycles: beat 720ms, master 48 beats (34560ms), 110592 cells, ratio 1:48. Every cycle publishes its exact state into this one shared site register and reads every other cycle from it. Beat cycles divide 48 and complete together every 34,560 ms; presence carries its exact 1,200,000 ms threshold in the same register. Same-origin tabs stay mutual via BroadcastChannel and storage events; the register persists across reloads. Cycles include: caret (720ms), origin (720ms), wa"
     },
     {
-      "id": "p0357",
+      "id": "p0358",
       "title": "Living Fold — Shared Visual Light",
       "url": "/living/fold/",
       "source": "living",
       "text": "Fold Light source: color #fff3d6, position (0.62, 0.3), intensity 1.0, fall 4.5. source of the visual light displayed on the site; living and fold pages fetch this file and apply it, with an embedded fallback identical to this file"
     },
     {
-      "id": "p0358",
+      "id": "p0359",
       "title": "Heimdall Live — Living Entities",
       "url": "/heimdall-live/",
       "source": "living",
       "text": "Heimdall Live living data at generation 479, tracking 48 entities including: theorem (energy 74247, docs 4015), fun (energy 58517, docs 4117), simp (energy 47651, docs 4173), set (energy 36150, docs 2671), pdf (energy 35606, docs 311), mathlib (energy 33652, docs 5688), lean (energy 33589, docs 1369), exact (energy 31309, docs 4001)."
     },
     {
-      "id": "p0359",
+      "id": "p0360",
       "title": "Public Repo: snowphamtom/sequesteredyeti-site",
       "url": "https://github.com/snowphamtom/sequesteredyeti-site",
       "source": "public-repo",
       "text": "User site. The Gate Face — one gate (the Cave), one tool shelf (the Record)."
     },
     {
-      "id": "p0360",
+      "id": "p0361",
       "title": "Public Repo: snowphamtom/hive-relay",
       "url": "https://github.com/snowphamtom/hive-relay",
       "source": "public-repo",
       "text": "Every repository must be public and not archived. The latest commit on its default branch must have no failing commit statuses or check runs. Pending checks are not treated as failures."
     },
     {
-      "id": "p0361",
+      "id": "p0362",
       "title": "Public Repo: snowphamtom/muse-push-live",
       "url": "https://github.com/snowphamtom/muse-push-live",
       "source": "public-repo",
       "text": "Closed: Lean residual kernel (now with automated grind/rfl zero-sorry version in residual/ResidualKernel_automated.lean), F₆₄ refusal, GF(2⁷) closed set, Kimberling injectivity."
     },
     {
-      "id": "p0362",
+      "id": "p0363",
       "title": "Public Repo: snowphamtom/DRAWING_ROOM",
       "url": "https://github.com/snowphamtom/DRAWING_ROOM",
       "source": "public-repo",
       "text": "DRAWING_ROOM — design-concept shelf on a webpage. Not MAGPIE. Not CeilingGate. A webpage shelf for design concepts. Not MAGPIE** (19/658,750 stays that filing). Not CeilingGate** (All Gas ship stays that repo). Not Seraphim Organizer.** This room only holds plates: a title, a short glance, an optional link, an optional image. Current Status (2026-11-08) — Residual-Honest"
     },
     {
-      "id": "p0363",
+      "id": "p0364",
       "title": "Public Repo: snowphamtom/swarm",
       "url": "https://github.com/snowphamtom/swarm",
       "source": "public-repo",
       "text": "Refusal swarm: verifier genomes, adversarial fuzzing, unanimous-pass judge, hash-chained ledger, swarm-lead and flow-overseer bots Refusal swarm: verifier genomes, adversarial fuzzing, unanimous-pass judge, hash-chained ledger — plus the two bots that run it. Current Status (2026-11-08) — Residual-Honest | Surface | Measured Status | |---------|-----------------|"
     },
     {
-      "id": "p0364",
+      "id": "p0365",
       "title": "Public Repo: snowphamtom/swarm",
       "url": "https://github.com/snowphamtom/swarm",
       "source": "public-repo",
       "text": "| CI (swarm-ci) | Pins exact measured signatures on every push/PR | | Nightly | Full swarm run + report filing |"
     },
     {
-      "id": "p0365",
+      "id": "p0366",
       "title": "Public Repo: snowphamtom/ceilinggate",
       "url": "https://github.com/snowphamtom/ceilinggate",
       "source": "public-repo",
       "text": "CeilingGate: email a money claim with a public receipt; each line is checked against the receipt page and returns GRANT or REFUSE. Email a money claim with a public receipt. CeilingGate checks each line against the receipt page and returns **GRANT**, or **REFUSE** with the over line in plain English. Not a chat app. Not a developer SDK. Not the AgentMail sample inbox assistant."
     },
     {
-      "id": "p0366",
+      "id": "p0367",
       "title": "Public Repo: snowphamtom/ring",
       "url": "https://github.com/snowphamtom/ring",
       "source": "public-repo",
       "text": "Live system map of a five-agent Drive fleet Five agents. One persistent workspace. A live system map of Drive handoffs and the human gate. Drag the ring. Edge-on collapses the agents. Dispatch a Drive job. Watch the handoff. Approve or refuse at the gate. Nothing irreversible moves alone. See docs/LESSON_CARD.md. Checks in this public copy"
     },
     {
-      "id": "p0367",
+      "id": "p0368",
       "title": "Public Repo: snowphamtom/residual-reflection",
       "url": "https://github.com/snowphamtom/residual-reflection",
       "source": "public-repo",
       "text": "Certainty reflection, geometric invariants, and scope analysis"
     },
     {
-      "id": "p0368",
+      "id": "p0369",
       "title": "Public Repo: snowphamtom/spades-sovereign-table",
       "url": "https://github.com/snowphamtom/spades-sovereign-table",
       "source": "public-repo",
       "text": "Spades Sovereign Table — a browser-based partnership Spades card game"
     },
     {
-      "id": "p0369",
+      "id": "p0370",
       "title": "Public Repo: snowphamtom/yeti-eyes",
       "url": "https://github.com/snowphamtom/yeti-eyes",
       "source": "public-repo",
       "text": "Public GitHub repository snowphamtom/yeti-eyes."
     },
     {
-      "id": "p0370",
+      "id": "p0371",
       "title": "Public Repo: snowphamtom/hive",
       "url": "https://github.com/snowphamtom/hive",
       "source": "public-repo",
       "text": "HIVE: 14 swarms, each with one unique objective, sharing one append-only hash-chained store. HIVE — Entire Hive Ecosystem Every swarm has ONE unique perspective objective. No two swarms do the same job. When one learns, all learn — shared store `hive_store.jsonl` (append-only, hash-chained). | Swarm | Unique Objective | Improves By |"
     },
     {
-      "id": "p0371",
+      "id": "p0372",
       "title": "Public Repo: snowphamtom/hive",
       "url": "https://github.com/snowphamtom/hive",
       "source": "public-repo",
       "text": "| GRAIL | Prove TAU / T / closure never drift | Tighten tolerance 1e-6 to 1e-9 | | CORE | Keep 11-square packing closed, 14 contacts | Hunt 1 new contact, keep closure 0 |"
     },
     {
-      "id": "p0372",
+      "id": "p0373",
       "title": "Public Repo: snowphamtom/fleet-hud",
       "url": "https://github.com/snowphamtom/fleet-hud",
       "source": "public-repo",
       "text": "Phone-first Fleet HUD sorting machine PWA (C≤S → GRANT/REFUSE) Fleet HUD — Klaus Drive PROCESS Dark forensic PWA showing the Klaus Drive ring process: MARA** (inventory) → **COLE** (PROPOSE) → **RINA** (plates) → **VINCE** (`approve[id]` holds) → **EXECUTE** (moves). Live: Convex `process:getLive` on `fleet-gerbil-682` (continuous subscribe)."
     },
     {
-      "id": "p0373",
+      "id": "p0374",
       "title": "Public Repo: snowphamtom/fleet-hud",
       "url": "https://github.com/snowphamtom/fleet-hud",
       "source": "public-repo",
       "text": "Fallback: embedded `src/data/processSnapshot.json` when offline / loading. Sync state → Convex: `/workspace/allgas-convex/scripts/syncProcessRing.mjs` (Heavy will add @every 15m weekday)."
     },
     {
-      "id": "p0374",
+      "id": "p0375",
       "title": "Public Repo: snowphamtom/appforge",
       "url": "https://github.com/snowphamtom/appforge",
       "source": "public-repo",
       "text": "AppForge — prompt → live web app remix studio LLM a world you can build perfectly** — prompt → one self-contained HTML app (inline CSS + JS) you can remix, download, and own. Local `npm run dev` can call an LLM via `POST /api/generate` (API key stays on the server). Without a key — or on static GitHub Pages — the client falls back to keyword templates."
     },
     {
-      "id": "p0375",
+      "id": "p0376",
       "title": "Public Repo: snowphamtom/appforge",
       "url": "https://github.com/snowphamtom/appforge",
       "source": "public-repo",
       "text": "Open the printed local URL (default `http://localhost:5173`). Keys in `.env` / `.env.local` are re-read on each `/api/generate` request (via `loadEnv`) — no restart needed when those files appear or change. Restart only if you rely on shell-exported `process.env` vars set before `npm run dev`. LLM generation (local / dev) 1. Copy `.env.example` → `.env` (or `.env.local`)."
     },
     {
-      "id": "p0376",
+      "id": "p0377",
       "title": "Public Repo: snowphamtom/seraphim-organizer",
       "url": "https://github.com/snowphamtom/seraphim-organizer",
       "source": "public-repo",
       "text": "Offline Pages build: `docs/index.html` (≡ `standalone.html`)."
     },
     {
-      "id": "p0377",
+      "id": "p0378",
       "title": "Public Repo: snowphamtom/vr-gatekeeper",
       "url": "https://github.com/snowphamtom/vr-gatekeeper",
       "source": "public-repo",
       "text": "VR GATEKEEPER — The Spatial Decision Firewall. Hands-first WebXR AI workspace with 3D refusal visualization. Meta VR Start Developer Competition 2026. The Spatial Decision Firewall** — Meta VR Start Developer Competition 2026, Productivity track."
     },
     {
-      "id": "p0378",
+      "id": "p0379",
       "title": "Public Repo: snowphamtom/vr-gatekeeper",
       "url": "https://github.com/snowphamtom/vr-gatekeeper",
       "source": "public-repo",
       "text": "A hands-first WebXR experience: run preset queries through a Headroom admission-control gate visualized in 3D space, entirely through hand gestures (no controllers). Admitted queries bloom into green verdict panels. Refused queries — jailbreaks, prompt injections — visibly shatter into red fragments with the refusal reason displayed. Current Status (2026-11-08) — Residual-Honest"
     },
     {
-      "id": "p0379",
+      "id": "p0380",
       "title": "Public Repo: snowphamtom/resonant-barrier-probe-3d",
       "url": "https://github.com/snowphamtom/resonant-barrier-probe-3d",
       "source": "public-repo",
       "text": "iPhone-viewable 3D concept model of Resonant Barrier Probe (Class C mock, residual-honest, not a medical device) Resonant Barrier Probe · 3D concept model An iPhone-viewable 3D concept model of the Resonant Barrier Probe, in one HTML file. It is a **Class C mock**: a shape study you can turn and zoom. It is **not a medical device**, does not measure anything, and makes no clinical claim."
     },
     {
-      "id": "p0380",
+      "id": "p0381",
       "title": "Public Repo: snowphamtom/resonant-barrier-probe-3d",
       "url": "https://github.com/snowphamtom/resonant-barrier-probe-3d",
       "source": "public-repo",
       "text": "The page shows the probe's outer form (body, cap, dome and indicator panel) so it can be looked at from any angle on a phone. Nothing in the scene stands for a measured value. There is no hosted copy yet. To view it: 1. Download `index.html` (or clone the repo). 2. Serve the folder locally, for example `python3 -m http.server 8000`, then open `http://localhost:8000/`."
     },
     {
-      "id": "p0381",
+      "id": "p0382",
       "title": "Public Repo: snowphamtom/refuse",
       "url": "https://github.com/snowphamtom/refuse",
       "source": "public-repo",
       "text": "REFUSE — the API that makes AI honest. Drop-in admission-control safety layer for AI applications. REFUSE — The API That Makes AI Honest A drop-in safety layer for AI applications. Wrap any LLM call; REFUSE admits only what fits inside validated headroom and refuses the rest — with every refusal logged. \"Every AI ships confident. Ours ships honest.\"*"
     },
     {
-      "id": "p0382",
+      "id": "p0383",
       "title": "Public Repo: snowphamtom/refuse",
       "url": "https://github.com/snowphamtom/refuse",
       "source": "public-repo",
       "text": "Built for the Amazon \"Build, Ship, Shape\" Developer Hackathon (2026). Current Status (2026-11-08) — Residual-Honest | Surface | Measured Status |"
     },
     {
-      "id": "p0383",
+      "id": "p0384",
       "title": "Public Repo: snowphamtom/MAGPIE_VAULT_Y371",
       "url": "https://github.com/snowphamtom/MAGPIE_VAULT_Y371",
       "source": "public-repo",
       "text": "Live mirror G* 50.5 - chain 7c5a88dd3564bb2f -> c9f5 - Vault Y371 Public mirror of the Magpie Vault Y371 materials, served as a static GitHub Pages site at . `index.html` — the Pages face: a full-screen animated canvas page titled \"vault\"."
     },
     {
-      "id": "p0384",
+      "id": "p0385",
       "title": "Public Repo: snowphamtom/MAGPIE_VAULT_Y371",
       "url": "https://github.com/snowphamtom/MAGPIE_VAULT_Y371",
       "source": "public-repo",
       "text": "`MAGPIE_MIRROR_v7_G50.5_LIVE.html`, `MAGPIE Y371 ULTIMATE LIVE PUSH.html`, `index (1).html` — HTML snapshots of earlier live mirror and push pages (kept as uploaded). `docs/DOI_INDEX.md` — provenance links (Zenodo DOIs) for the vault and license materials. `LICENSE.md` — the license posture for the vault materials."
     },
     {
-      "id": "p0385",
+      "id": "p0386",
       "title": "Public Repo: snowphamtom/ROR",
       "url": "https://github.com/snowphamtom/ROR",
       "source": "public-repo",
       "text": "`.github/workflows/ror.yml` — a manually triggered workflow (`workflow_dispatch`) that runs `bridge.py` and uploads `bridge-manifest.json` and `ROR.md` as an artifact. `bridge.py` is not in this repo yet, so the workflow had nothing to run and failed. The workflow is disabled until `bridge.py` is added. Re-enable it with `gh workflow enable ror`."
     },
     {
-      "id": "p0386",
+      "id": "p0387",
       "title": "Public Repo: snowphamtom/GUNK",
       "url": "https://github.com/snowphamtom/GUNK",
       "source": "public-repo",
       "text": "Public GitHub repository snowphamtom/GUNK."
     },
     {
-      "id": "p0387",
+      "id": "p0388",
       "title": "Public Repo: snowphamtom/aesthetic-swarm",
       "url": "https://github.com/snowphamtom/aesthetic-swarm",
       "source": "public-repo",
       "text": "Public GitHub repository snowphamtom/aesthetic-swarm."
     },
     {
-      "id": "p0388",
+      "id": "p0389",
       "title": "Public Repo: snowphamtom/heimdall",
       "url": "https://github.com/snowphamtom/heimdall",
       "source": "public-repo",
       "text": "HEIMDALL upload pack: a phone-friendly page that checks coil_11.json live. Repo: https://github.com/snowphamtom/heimdall — branch: master Upload page: https://github.com/snowphamtom/heimdall/upload/master Upload these 3 files, all at once, to the ROOT of the repo (no subfolder) 1. index.html — the HEIMDALL page. Opens on phone, checks coil_11.json live."
     },
     {
-      "id": "p0389",
+      "id": "p0390",
       "title": "Public Repo: snowphamtom/heimdall",
       "url": "https://github.com/snowphamtom/heimdall",
       "source": "public-repo",
       "text": "2. coil_11.json — the measured coil. n=11, r0=0.35, k=0.1421385680931161, golden=137.50776 3. README.md — this file."
     },
     {
-      "id": "p0390",
+      "id": "p0391",
       "title": "Public Repo: snowphamtom/sbir-topic-08",
       "url": "https://github.com/snowphamtom/sbir-topic-08",
       "source": "public-repo",
       "text": "Times confirmed; written-requirements asks closed Gate theorems kernel-checked in Lean 4.36.0"
     },
     {
-      "id": "p0391",
+      "id": "p0392",
       "title": "Public Repo: snowphamtom/Yeti-Meta",
       "url": "https://github.com/snowphamtom/Yeti-Meta",
       "source": "public-repo",
       "text": "Public GitHub repository snowphamtom/Yeti-Meta."
     },
     {
-      "id": "p0392",
+      "id": "p0393",
       "title": "Public Repo: snowphamtom/jungle-groove",
       "url": "https://github.com/snowphamtom/jungle-groove",
       "source": "public-repo",
       "text": "Jungle Groove — Toca Boca dress-up × Lego Marvel free-roam × Madagascar/Zootopia jungle animal dance party. iPad-first play prototype. Living jungle dance party** with **7 full-body sprite characters** (not emoji). Style: Toca Boca / friendly Lego / simple Roblox — chunky, rounded, consistent proportions."
     },
     {
-      "id": "p0393",
+      "id": "p0394",
       "title": "Public Repo: snowphamtom/jungle-groove",
       "url": "https://github.com/snowphamtom/jungle-groove",
       "source": "public-repo",
       "text": "Each has full body (head, torso, arms, legs, tail), zone actions (dance / drink / sit / chat / rest), and costume layers. https://cdn.jsdelivr.net/gh/snowphamtom/jungle-groove@main/index.html WATCH = scenario runs alone. INTERACT = drag to Dance Floor, Refreshments, or Lounge. Music + lighting change the environment; characters keep living without you."
     },
     {
-      "id": "p0394",
+      "id": "p0395",
       "title": "Public Repo: snowphamtom/members-gate",
       "url": "https://github.com/snowphamtom/members-gate",
       "source": "public-repo",
       "text": "Members Gate cabinet. A job can total out and still be short. Play while you wait. A cabinet screen. Each kind is checked alone. A spare does not cover a missing kind. A job can total out and still be short. Play while you wait. Current Status (2026-11-08) — Residual-Honest | Live screen | `index.html` (closed-case runner) | | Results view | `results.html` |"
     },
     {
-      "id": "p0395",
+      "id": "p0396",
       "title": "Public Repo: snowphamtom/members-gate",
       "url": "https://github.com/snowphamtom/members-gate",
       "source": "public-repo",
       "text": "| Scope | Demonstration of the per-kind headroom check. Not a grant. No price printed. |"
     },
     {
-      "id": "p0396",
+      "id": "p0397",
       "title": "Public Repo: snowphamtom/ll",
       "url": "https://github.com/snowphamtom/ll",
       "source": "public-repo",
       "text": "A hinge between a signed-in Gemini Notebook and a public GitHub shelf. The notebook stays closed from this side. GitHub stays the face that can be imported. Forward. A file on `main` in this public repo has a raw URL. Gemini Notebook imports that URL as a web source. It takes the text of the page. It does not take images, and it does not follow links into other files. Each file is its own source."
     },
     {
-      "id": "p0397",
+      "id": "p0398",
       "title": "Public Repo: snowphamtom/ll",
       "url": "https://github.com/snowphamtom/ll",
       "source": "public-repo",
       "text": "Return. Notes leave the notebook only when they are pasted or exported. They land in `return/` and are committed. This repo cannot pull notebook `911dd39c-9e99-4d12-94f9-9e6ae130f88a`. Paste these into the notebook Add source, then Web URL, one at a time:"
     },
     {
-      "id": "p0398",
+      "id": "p0399",
       "title": "Public Repo: snowphamtom/hall-looks",
       "url": "https://github.com/snowphamtom/hall-looks",
       "source": "public-repo",
       "text": "Heavy is the crown hall looks static site"
     },
     {
-      "id": "p0399",
+      "id": "p0400",
       "title": "Public Repo: snowphamtom/OpenMontage",
       "url": "https://github.com/snowphamtom/OpenMontage",
       "source": "public-repo",
       "text": "World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio. Monty the Clapper — the official mascot of OpenMontage The first open-source, agentic video production system. Paste A Video · Quick Start ·"
     },
     {
-      "id": "p0400",
+      "id": "p0401",
       "title": "Public Repo: snowphamtom/OpenMontage",
       "url": "https://github.com/snowphamtom/OpenMontage",
       "source": "public-repo",
       "text": "Try These Prompts · Pipelines ·"
     },
     {
-      "id": "p0401",
+      "id": "p0402",
       "title": "Public Repo: snowphamtom/Snow-node",
       "url": "https://github.com/snowphamtom/Snow-node",
       "source": "public-repo",
       "text": "Process documentation for the Nine Circles artwork series: conventions, provenance and verifiable file trail. Nine Circles — process documentation Original nine-movement artwork series after Dante's *Inferno* (Limbo, Lust, Gluttony, Greed, Wrath, Heresy, Violence, Fraud, Treachery), entered in the ASUS UGen AI League, Stage I, Creator AI theme, by Taylor Heller / Monsters Ink LLC."
     },
     {
-      "id": "p0402",
+      "id": "p0403",
       "title": "Public Repo: snowphamtom/Snow-node",
       "url": "https://github.com/snowphamtom/Snow-node",
       "source": "public-repo",
       "text": "This repository holds the **process documentation** for the entry: how the series was authored, under what locked conventions, and with what verifiable file trail."
     },
     {
-      "id": "p0403",
+      "id": "p0404",
       "title": "Public Repo: snowphamtom/book",
       "url": "https://github.com/snowphamtom/book",
       "source": "public-repo",
       "text": "Book project — raw data intake and analysis. Linked to Netlify. Raw data intake. Public ledger is in `public/ledger/`. Meta adds under `public/meta/`. Live hub: https://bucolic-valkyrie-e562ee.netlify.app"
     },
     {
-      "id": "p0404",
+      "id": "p0405",
       "title": "Public Repo: snowphamtom/cedar-park-desk",
       "url": "https://github.com/snowphamtom/cedar-park-desk",
       "source": "public-repo",
       "text": "Planning workbook example. Not an official NFM site."
     },
     {
-      "id": "p0405",
+      "id": "p0406",
       "title": "Public Repo: snowphamtom/magpie",
       "url": "https://github.com/snowphamtom/magpie",
       "source": "public-repo",
       "text": "Live SKU posture: $1,000 1:1 T&E brief — no invented awards/SAM readiness"
     },
     {
-      "id": "p0406",
+      "id": "p0407",
       "title": "Public Repo: snowphamtom/docs",
       "url": "https://github.com/snowphamtom/docs",
       "source": "public-repo",
       "text": "Mintlify Documentation Repo View at docs.arcprize.org"
     },
     {
-      "id": "p0407",
+      "id": "p0408",
       "title": "Notebook Silhouette: Cyber-Physical Systems and Cryptographic Architectures",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Cyber-Physical Systems and Cryptographic Architectures. Focus: kernel-truth."
     },
     {
-      "id": "p0408",
+      "id": "p0409",
       "title": "Notebook Silhouette: Topological Quantum Chronicles Synthesis Report",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Topological Quantum Chronicles Synthesis Report. Focus: kernel-truth."
     },
     {
-      "id": "p0409",
+      "id": "p0410",
       "title": "Notebook Silhouette: Residual-to-Kernel Mapping and Geometric Decompositions",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Residual-to-Kernel Mapping and Geometric Decompositions. Focus: kernel-truth."
     },
     {
-      "id": "p0410",
+      "id": "p0411",
       "title": "Notebook Silhouette: Autonomous Engineering Agent Harness for Kaggle",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Autonomous Engineering Agent Harness for Kaggle. Focus: fleet-health."
     },
     {
-      "id": "p0411",
+      "id": "p0412",
       "title": "Notebook Silhouette: Oceanic Horizon and Solvency Verification Engine",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Oceanic Horizon and Solvency Verification Engine. Focus: site-face."
     },
     {
-      "id": "p0412",
+      "id": "p0413",
       "title": "Notebook Silhouette: Omniversal Creativity and Sovereign Codices",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Omniversal Creativity and Sovereign Codices. Focus: kernel-truth."
     },
     {
-      "id": "p0413",
+      "id": "p0414",
       "title": "Notebook Silhouette: Topological Quantum Chronicles",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Topological Quantum Chronicles. Focus: kernel-truth."
     },
     {
-      "id": "p0414",
+      "id": "p0415",
       "title": "Notebook Silhouette: Perspective Observational Measurement and Mathematical Reflection Studio",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Perspective Observational Measurement and Mathematical Reflection Studio. Focus: kernel-truth."
     },
     {
-      "id": "p0415",
+      "id": "p0416",
       "title": "Notebook Silhouette: Universal Architectural and Mathematical Codex",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Universal Architectural and Mathematical Codex. Focus: kernel-truth."
     },
     {
-      "id": "p0416",
+      "id": "p0417",
       "title": "Notebook Silhouette: Colored Frequency Visualization",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Colored Frequency Visualization. Focus: site-face."
     },
     {
-      "id": "p0417",
+      "id": "p0418",
       "title": "Notebook Silhouette: Walk Zeta Fixed-Set Proof Verification",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Walk Zeta Fixed-Set Proof Verification. Focus: kernel-truth."
     },
     {
-      "id": "p0418",
+      "id": "p0419",
       "title": "Notebook Silhouette: Snow Ecosystem Engine Architecture",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Snow Ecosystem Engine Architecture. Focus: site-face."
     },
     {
-      "id": "p0419",
+      "id": "p0420",
       "title": "Notebook Silhouette: Unified Cyber-Physical System Architecture Engine",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Unified Cyber-Physical System Architecture Engine. Focus: broad research silhouette."
     },
     {
-      "id": "p0420",
+      "id": "p0421",
       "title": "Notebook Silhouette: Free Lie Algebras and Splitting Methods",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Free Lie Algebras and Splitting Methods. Focus: kernel-truth."
     },
     {
-      "id": "p0421",
+      "id": "p0422",
       "title": "Notebook Silhouette: Apex Operational Summary and Wing Impact Analysis",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Apex Operational Summary and Wing Impact Analysis. Focus: gov-capture."
     },
     {
-      "id": "p0422",
+      "id": "p0423",
       "title": "Notebook Silhouette: Topological Quantum Matter and Lie-Algebraic Control Atlas",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Topological Quantum Matter and Lie-Algebraic Control Atlas. Focus: kernel-truth."
     },
     {
-      "id": "p0423",
+      "id": "p0424",
       "title": "Notebook Silhouette: Engineering Autonomous Agents for Physical Design",
       "url": "/hive/",
       "source": "notebook-silhouette",
       "text": "Research notebook silhouette: Engineering Autonomous Agents for Physical Design. Focus: fleet-health."
     },
     {
-      "id": "p0424",
+      "id": "p0425",
       "title": "Notebook Silhouette: Omega Scratchpad CLI Engine",
       "url": "/hive/",
       "source": "notebook-silhouette",
