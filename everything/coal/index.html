@@ -157,4 +157,5 @@ async function open(){if(!build())return;const [a,b,c]=await Promise.all([pictur
 if(gl){const go=()=>open().catch(e=>console.error(e));cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ready=false;texP=null;cv.classList.remove("live")});cv.addEventListener("webglcontextrestored",()=>{go();requestAnimationFrame(t=>last=t)});go()}
 window.hatchling={set(o){ready=false;if(o.lean)lean.x=o.lean;if(o.turn)turn.x=o.turn;if(o.gaze)gaze.x=o.gaze;if(o.pupil)pupil.x[0]=o.pupil;if(o.zoom){zoom=zoomTo=o.zoom;mid=midTo=o.mid}now=100;blinkLen=1;blinkAt=100-(o.blink||9);draw();gl.finish();return cv.toDataURL("image/jpeg",.92)}};
 }
-</script></body></html>
+</script><script src="/snow/launcher.js" defer></script>
+</body></html>

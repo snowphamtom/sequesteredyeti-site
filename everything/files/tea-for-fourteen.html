@@ -176,4 +176,5 @@ cv.addEventListener("pointerdown",async e=>{const x=e.clientX,y=e.clientY; let b
 cv.addEventListener("pointermove",e=>{if(drag&&e.buttons)hem(e.clientX,e.clientY)}); addEventListener("pointerup",()=>drag=false);
 // a silent rehearsal, used only to check the mix
 window.rehearse=async(from=0,to=END)=>{const o=new OfflineAudioContext(2,Math.ceil((to-from)*22050),22050), p=band(o,o.destination); for(const e of ev)if(e.t>=from&&e.t<to)p(e,e.t-from); return o.startRendering()};
-</script></body></html>
+</script><script src="/snow/launcher.js" defer></script>
+</body></html>

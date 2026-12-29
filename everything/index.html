@@ -144,5 +144,6 @@ const url=new URL(b.dataset.u,location.origin).href,say=t=>{b.textContent=t;clea
 if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:b.dataset.t,url})}catch{}return}
 try{await navigator.clipboard.writeText(url);say('Link copied')}catch{prompt('Copy this link',url)}});
 </script>
+<script src="/snow/launcher.js" defer></script>
 </body>
 </html>

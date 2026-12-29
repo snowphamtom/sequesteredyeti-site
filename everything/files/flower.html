@@ -101,4 +101,5 @@ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();location.reload()}
 const tick=t=>{requestAnimationFrame(tick);if(document.hidden)return;const dt=Math.min(.1,(t-last)/1e3);last=t;if(dt>.036){if(++slow>20&&Q.n>.12){Q.n*=.8;if(Q.n<.3&&Q.dpr>1)Q.dpr=1;slow=0}}else slow=Math.max(0,slow-1);
  if(!still.matches)g+=dt/LOOP/2.5;if(!on.size){view.yaw+=vy;view.pitch+=vp}view.zoom+=vz;const q=Math.exp(-dt*3);vy*=q;vp*=q;vz*=q;ptr.s+=(ptr.to-ptr.s)*(1-Math.exp(-dt*5));draw(g)};requestAnimationFrame(tick);
 })();
-</script></body></html>
+</script><script src="/snow/launcher.js" defer></script>
+</body></html>

@@ -136,5 +136,6 @@ function run(){if(!PX)return;const N=W*H,R=rnd(48),S=[],L=[];
 $("copy").onclick=()=>navigator.clipboard.writeText($("glsl").textContent).then(()=>{$("copy").textContent="Copied";setTimeout(()=>$("copy").textContent="Copy GLSL",1500);});
 $("save").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(window.__pal,null,1)],{type:"application/json"}));a.download="biome_palette.json";a.click();};
 </script>
+<script src="/snow/launcher.js" defer></script>
 </body>
 </html>

@@ -34,4 +34,5 @@ function frame(now){ t += Math.min(.05, (now - then)/1000 || 0); then = now; x.s
 const near = e => { let k = -1, d = 30; B.forEach((b, i) => { const m = Math.hypot(e.clientX - b.x, e.clientY - b.y) - b.q; if (m < d) { d = m; k = i; } }); if (k !== hot) { hot = k; say(); if (still.matches) frame(0); } };
 addEventListener("pointermove", near); addEventListener("pointerdown", near); addEventListener("resize", () => { lay(); if (still.matches) frame(0); });
 lay(); say(); requestAnimationFrame(frame); document.fonts.load("300 16px Fraunces").then(() => { lay(); if (still.matches) frame(0); });
-</script></body></html>
+</script><script src="/snow/launcher.js" defer></script>
+</body></html>

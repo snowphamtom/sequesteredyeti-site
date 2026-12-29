@@ -84,5 +84,6 @@ document.querySelector("form").addEventListener("submit",e=>{ e.preventDefault()
 addEventListener("gamepadconnected",()=>{ if(!box.value)look(); });
 fetch("state.json",{cache:"no-cache"}).then(r=>{ if(!r.ok)throw 0; return r.json(); }).then(s=>{ state=s; doors=[...s.doors,{at:"/room/rig/",title:"Rig check",about:"Reads a steering wheel, pedals, screen and graphics card, and tells you what works."}]; try{ box.value=decodeURIComponent(location.hash.slice(1)); }catch{} look(); }).catch(()=>{ why.textContent="The room could not read its list of doors. Reload the page, or go back to the front door."; });
 </script>
+<script src="/snow/launcher.js" defer></script>
 </body>
 </html>

@@ -1062,5 +1062,6 @@ boot();
 <script>
 (function(){var b=document.getElementById('embedCopy'),c=document.getElementById('embedCode');if(!b||!c)return;b.addEventListener('click',function(){var s=c.textContent;(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).catch(function(){var r=document.createRange();r.selectNodeContents(c);var g=getSelection();g.removeAllRanges();g.addRange(r);document.execCommand('copy');}).finally(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)})})})();
 </script>
+<script src="/snow/launcher.js" defer></script>
 </body>
 </html>
