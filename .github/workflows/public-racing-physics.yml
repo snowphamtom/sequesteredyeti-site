@@ -1,0 +1,88 @@
+name: public-racing-physics
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "racing/engine/**"
+      - ".github/workflows/public-racing-physics.yml"
+  pull_request:
+    paths:
+      - "racing/engine/**"
+      - ".github/workflows/public-racing-physics.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-racing-physics-{ "${{ github.ref }}" }
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            racing/engine/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check published car, clock and road physics
+        run: |
+          cat > "$RUNNER_TEMP/check.mjs" <<'CHECK_EOF'
+          import assert from 'node:assert/strict';
+          import { pathToFileURL } from 'node:url';
+          import { resolve } from 'node:path';
+          const load = name => import(pathToFileURL(resolve('racing/engine', name)).href);
+          const { halfTick, workFor, TICK, BEAT } = await load('tick.js');
+          const { CAR, axleForce, carRate } = await load('car.js');
+          const { grain } = await load('road.js');
+
+          const R = 53.3, w = 120 / 3.6 / R;
+          const s = Float64Array.of(R, 0), work = workFor(2);
+          const n = Math.round(2 * Math.PI / w / TICK);
+          for (let i = 0; i < n; i++) {
+            halfTick(s, (p, o) => { o[0] = -w * p[1]; o[1] = w * p[0]; }, work);
+          }
+          const angle = w * n * TICK;
+          assert.ok(1000 * Math.hypot(s[0] - R * Math.cos(angle), s[1] - R * Math.sin(angle)) < 0.1);
+          assert.ok(Math.abs(BEAT * TICK - 0.42) < 1e-12);
+
+          function drive(steer) {
+            const state = Float64Array.of(0, 0, 0, 50, 0, 0), tmp = workFor(6);
+            const rate = carRate({ steer, push: 0 });
+            for (let i = 0; i < 3000; i++) halfTick(state, rate, tmp);
+            assert.ok([...state].every(Number.isFinite));
+            return [...state];
+          }
+          const left = drive(0.04), right = drive(-0.04), straight = drive(0);
+          assert.deepEqual(left, drive(0.04));
+          assert.ok(Math.abs(left[1] + right[1]) < 1e-6);
+          assert.equal(straight[1], 0);
+          assert.ok(straight[3] > 0 && straight[3] < 50);
+          for (const load of [1000, 4000, 8000]) {
+            for (const slip of [-1, -0.2, 0, 0.2, 1]) {
+              assert.ok(Math.abs(axleForce(slip, load)) <= load * CAR.grip + 1e-8);
+            }
+          }
+          for (let i = 0; i < 200; i++) {
+            const g = grain(i * 1.37, i * 0.7);
+            assert.ok(g.every(Number.isFinite));
+            assert.deepEqual(g, grain(i * 1.37, i * 0.7));
+          }
+          assert.ok(CAR.mass > 0);
+          console.log('Published racing physics checks passed.');
+          CHECK_EOF
+          node "$RUNNER_TEMP/check.mjs"
