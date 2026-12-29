@@ -1,0 +1,173 @@
+name: expand
+
+# Weightless fractal expansion: deterministic, zero-AI. Each run expands one
+# generation of hive/seeds; collect commits only on diff and fires
+# repository_dispatch hive-expand for the next generation until a generation
+# yields no new verified seed. See hive/seeds/README.md.
+
+on:
+  schedule:
+    - cron: "43 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [hive-expand]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: hive-expand
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+      generation: ${{ steps.plan.outputs.generation }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Plan the frontier
+        id: plan
+        run: |
+          mkdir -p "$RUNNER_TEMP/expand-work"
+          python3 tools/expand.py plan --out "$RUNNER_TEMP/expand-work" --sha "$GITHUB_SHA"
+          cp -r "$RUNNER_TEMP/expand-work" expand-work
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expand-plan
+          path: expand-work/
+          retention-days: 2
+
+  expand:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: expand-plan
+          path: expand-work
+      - name: Expand shard ${{ matrix.shard }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p expand-results
+          python3 tools/expand.py expand --shard "expand-work/shard-${{ matrix.shard }}.json" --out "expand-results/r-${{ matrix.shard }}.json" --sha "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expand-result-${{ matrix.shard }}
+          path: expand-results/
+          retention-days: 2
+
+  collect:
+    needs: [plan, expand]
+    if: always() && needs.plan.result == 'success' && (needs.expand.result == 'success' || needs.expand.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      continue: ${{ steps.merge.outputs.continue }}
+      generation: ${{ steps.merge.outputs.generation }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: expand-*
+          path: artifacts
+          merge-multiple: true
+      - name: Merge shard results
+        id: merge
+        run: |
+          mkdir -p expand-work expand-results
+          cp artifacts/plan.json artifacts/shard-*.json expand-work/ 2>/dev/null || cp artifacts/plan.json expand-work/
+          cp artifacts/r-*.json expand-results/ 2>/dev/null || true
+          python3 tools/expand.py collect --indir expand-work --results expand-results --summary expand-work/summary.json
+          python3 - <<'PY'
+          import json, os
+          s = json.load(open("expand-work/summary.json"))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("continue=%s\n" % ("true" if s["continue"] else "false"))
+              f.write("generation=%d\n" % s["generation"])
+          PY
+      - name: Deny-scan seeds (fail closed)
+        run: python3 tools/expand.py scan
+      - name: Commit seeds only on diff
+        id: commit
+        run: |
+          git add hive/seeds
+          if git diff --cached --quiet; then
+            echo "no diff; nothing to commit"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git -c user.name=SNOW -c user.email=snowphamtom@users.noreply.github.com commit -q \
+            -m "hive seeds: generation ${{ steps.merge.outputs.generation }}" \
+            -m "Purpose: fleet-health" -m "Moves: hive/seeds/index.json"
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              git log -1 --format=%H
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "push failed after retries"
+          exit 1
+      - name: Open one deduped hive:site issue for site errors or kernel-truth seeds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          s = json.load(open("expand-work/summary.json"))
+          errs = s.get("errors") or []
+          kt = s.get("kernel_truth_new") or []
+          if not errs and not kt:
+              print("no site errors, no kernel-truth seeds: no issue")
+              raise SystemExit(0)
+          marker = "hive-expand findings"
+          found = subprocess.run(["gh", "issue", "list", "-R", "snowphamtom/sequesteredyeti-site", "--state", "open",
+                                  "--search", marker + " in:title", "--json", "number,title"],
+                                 capture_output=True, text=True)
+          existing = [i for i in json.loads(found.stdout or "[]") if marker in i["title"]]
+          lines = ["<!-- hive-expand -->", "Generation %d of the weightless fractal expansion found items for the site receipt." % s["generation"], ""]
+          for e in errs:
+              lines.append("- HTTP %s on %s (lane %s)" % (e["status"], e["target"], e["lane"]))
+          for k in kt:
+              lines.append("- novel kernel-truth seed %s" % k)
+          body = "\n".join(lines)
+          if existing:
+              n = str(existing[0]["number"])
+              subprocess.run(["gh", "issue", "comment", n, "-R", "snowphamtom/sequesteredyeti-site", "--body", body], check=True)
+              print("updated existing issue", n)
+          else:
+              subprocess.run(["gh", "issue", "create", "-R", "snowphamtom/sequesteredyeti-site", "--label", "hive:site",
+                              "--title", marker, "--body", body], check=True)
+              print("opened issue")
+          PY
+      - name: Dispatch the next generation
+        if: steps.merge.outputs.continue == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/snowphamtom/sequesteredyeti-site/dispatches" -f event_type=hive-expand
+          echo "dispatched hive-expand for generation $(( ${{ steps.merge.outputs.generation }} + 1 ))"
