@@ -1,0 +1,114 @@
+name: public-world-render
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "games/cube48/**"
+      - "altyerr/chioni/**"
+      - ".github/workflows/public-world-render.yml"
+  pull_request:
+    paths:
+      - "games/cube48/**"
+      - "altyerr/chioni/**"
+      - ".github/workflows/public-world-render.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: public-world-render-{ "${{ github.ref }}" }
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.47.2
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+      - name: Check live 3D pages and six character views
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          cat > "$RUNNER_TEMP/browser.cjs" <<'CHECK_EOF'
+          const { createRequire } = require('node:module');
+          const req = createRequire(process.env.NODE_PATH + '/');
+          const { chromium } = req('playwright');
+          const errors = [];
+          let browser;
+
+          async function openPage(path) {
+            const page = await browser.newPage({ viewport: { width: 640, height: 400 }, serviceWorkers: 'block' });
+            page.on('pageerror', e => errors.push(path + ': script error: ' + e.message));
+            page.on('response', r => {
+              if (r.status() >= 400 && new URL(r.url()).pathname !== '/favicon.ico')
+                errors.push(path + ': HTTP ' + r.status() + ' ' + new URL(r.url()).pathname);
+            });
+            const response = await page.goto('https://sequesteredyeti.art' + path, { waitUntil: 'load', timeout: 120000 });
+            if (!response || response.status() !== 200) throw new Error(path + ': page did not return HTTP 200');
+            return page;
+          }
+
+          async function detail(page) {
+            const shot = await page.screenshot({type:'png',timeout:120000});
+            return await page.evaluate(async data => {
+              const img = new Image(); img.src = 'data:image/png;base64,' + data; await img.decode();
+              const c = document.createElement('canvas'); c.width=96; c.height=54;
+              const g=c.getContext('2d'); g.drawImage(img,0,0,96,54);
+              const d=g.getImageData(0,0,96,54).data, colors=new Set();
+              let sum=0;
+              for(let i=0;i<d.length;i+=4) {
+                colors.add((d[i]>>3)+','+(d[i+1]>>3)+','+(d[i+2]>>3));
+                sum+=(d[i]+d[i+1]+d[i+2])/765;
+              }
+              return {colors:colors.size,mean:sum/(d.length/4)};
+            },shot.toString('base64'));
+          }
+
+          (async () => {
+          try {
+          browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+
+          const home=await openPage('/games/cube48/?cap=1&scale=0.5');
+          await home.waitForTimeout(9000);
+          if((await detail(home)).colors<8)throw new Error('Cube 48 appears blank');
+          await home.close();
+
+          const page=await openPage('/altyerr/chioni/?cap=1&scale=0.5');
+          await page.waitForFunction(()=>typeof cam!=='undefined' && typeof SZ!=='undefined',null,{timeout:120000});
+          await page.waitForTimeout(9000);
+          for(const [name,az,el] of [['front',0,.14],['left',.6,.14],['right',-.6,.14],['side',1.57,.14],['back',3.14,.14],['above',0,.9]]) {
+           const message=await page.evaluate(([az,el])=>{
+             cam.az=Math.PI+az;cam.el=el;cam.d=.105*SZ;
+             return (document.getElementById('err')||{}).textContent||'';
+           },[az,el]);
+           if(message.trim())throw new Error('Chioni displays an error: '+message.slice(0,300));
+           await page.waitForTimeout(1500);
+           const result=await detail(page);
+           console.log(name+': '+result.colors+' sampled colors');
+           if(result.colors<8)throw new Error('Chioni appears blank from '+name);
+          }
+          const err=await page.evaluate(()=>(document.getElementById('err')||{}).textContent||'');
+          if(err.trim())throw new Error('Chioni displays an error: '+err.slice(0,300));
+
+          if (errors.length) throw new Error([...new Set(errors)].slice(0, 30).join('\n'));
+          } catch (e) {
+            console.error(e.message);
+            process.exitCode = 1;
+          } finally {
+            if (browser) await browser.close();
+          }
+          })();
+          CHECK_EOF
+          node "$RUNNER_TEMP/browser.cjs"
