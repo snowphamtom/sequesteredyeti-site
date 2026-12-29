@@ -1,0 +1,2880 @@
+{
+  "schema": "snow.brain/v1",
+  "brain": "public",
+  "generated_at": "2026-12-29T09:06:31Z",
+  "stats": {
+    "passages": 408,
+    "sources": {
+      "site_html_pages": 154,
+      "llms_txt_entries": 26,
+      "hive_entries": 8,
+      "living_layer_entries": 4,
+      "public_repos": 34,
+      "notebook_silhouettes": 18
+    },
+    "skipped": {
+      "excluded_html": 9,
+      "deny_filtered": 121,
+      "private_repos": 32,
+      "withheld_notebooks": 1
+    }
+  },
+  "passages": [
+    {
+      "id": "p0001",
+      "title": "Jett's 4D Brain",
+      "url": "/4d-brain/",
+      "source": "site",
+      "text": "74 records measured, gated, sorted and settled, inside a shell of 566 memories. Drag to turn it. Strings, tap to show or hide"
+    },
+    {
+      "id": "p0002",
+      "title": "DRAWING_ROOM",
+      "url": "/DRAWING_ROOM/",
+      "source": "site",
+      "text": "Design-concept shelf. Not MAGPIE. Not CeilingGate. Design concepts live here as plates. The room is a webpage, not a product. MAGPIE stays the filing. CeilingGate stays the ship. Source: snowphamtom/DRAWING_ROOM · plates in concepts.json"
+    },
+    {
+      "id": "p0003",
+      "title": "Alphabet Garden",
+      "url": "/alphabet-garden/",
+      "source": "site",
+      "text": "One interactive alphabet block in a 3-D background. Tap the block or swipe to turn it to the next letter, drag to look around, or tap a letter below. Tap the block · swipe · drag to look around"
+    },
+    {
+      "id": "p0004",
+      "title": "Sequestered Altyerr · Biome calibration",
+      "url": "/altyerr/calibrate.html",
+      "source": "site",
+      "text": "Drop a photograph of a real place: rock, sea, forest, stone. The page takes away the light it was taken in, scales it to true reflectance from measured albedos, finds its main colours, and puts them under the world's one sun. What comes out is ready to paste into a material in Sequestered Altyerr , in the same linear reflectance its materials use."
+    },
+    {
+      "id": "p0005",
+      "title": "Sequestered Altyerr · Biome calibration",
+      "url": "/altyerr/calibrate.html",
+      "source": "site",
+      "text": "Drop a photo here, or click to choose one. It stays on this device; nothing is uploaded. Click something that should be neutral (white paint, a grey card, a cloud, pale stone) to set the light. Otherwise the whole picture is averaged. What does the photo mainly show? Light the photo was taken in Average of the picture Neutral point I click Leave as is"
+    },
+    {
+      "id": "p0006",
+      "title": "Sequestered Altyerr · Biome calibration",
+      "url": "/altyerr/calibrate.html",
+      "source": "site",
+      "text": "Sun, high (5500 K) Afternoon (4800 K) Low sun (3200 K) How many colours 4 6 8 12 Share Photo Reflectance In the world Reflectance R G B Nearest measured surface ΔE GLSL: linear reflectance, the form the world's materials take (for example rust is c=vec3(.20,.10,.06)) Copy GLSL Save palette (JSON)"
+    },
+    {
+      "id": "p0007",
+      "title": "Chioni's Realm",
+      "url": "/altyerr/chioni/",
+      "source": "site",
+      "text": "VIEW Front 1 Side 2 Behind 3 Above 4 Closer + Farther − Turn O Phone turns T Reset R LIGHT Pearl nacre N Crystal sky K Light shafts L Air disc D TIME Hold time Space Readout E Full screen F Keys ? Wheel or pinch come closer or step back ← → ↑ ↓ turn and rise round her 1 2 3 4 front, side, behind, above O · R turn on your own · reset the view Turn your phone go round her, as if you walked"
+    },
+    {
+      "id": "p0008",
+      "title": "Chioni's Realm",
+      "url": "/altyerr/chioni/",
+      "source": "site",
+      "text": "N K L D pearl nacre, crystal sky, light shafts, air disc E · F · H readout · full screen · hide the controls ? · Esc this card · close it ← BACK THROUGH THE DOOR ←"
+    },
+    {
+      "id": "p0009",
+      "title": "Sequestered Altyerr",
+      "url": "/altyerr/",
+      "source": "site",
+      "text": "Sitting Lying down Look around Gyroscope Measure Studio ×1.0 One world Ocean Hall of the sky Jade hall View only ••• Allow & look ••• top right brings the controls back"
+    },
+    {
+      "id": "p0010",
+      "title": "Gather · Cycle · Organize",
+      "url": "/altyerr/tools/gather-cycle-organize/",
+      "source": "site",
+      "text": "Gather · Cycle · Organize A local-only Python tool. It hashes your folders, groups exact and text-normalized duplicates, and copies one verified canonical copy of each file into a sorted tree. Sources are never moved, changed or deleted. Download GATHER_CYCLE_ORGANIZE.py"
+    },
+    {
+      "id": "p0011",
+      "title": "Gather · Cycle · Organize",
+      "url": "/altyerr/tools/gather-cycle-organize/",
+      "source": "site",
+      "text": "python GATHER_CYCLE_ORGANIZE.py --selftest python GATHER_CYCLE_ORGANIZE.py python GATHER_CYCLE_ORGANIZE.py --apply python GATHER_CYCLE_ORGANIZE.py --roots DIR [DIR...] --out ORGANIZED_RAW --apply Streams SHA-256 in 1 MB chunks, so it never holds whole files in memory Skips any folder named private , plus .git, node_modules and caches"
+    },
+    {
+      "id": "p0012",
+      "title": "Gather · Cycle · Organize",
+      "url": "/altyerr/tools/gather-cycle-organize/",
+      "source": "site",
+      "text": "Files that vanish mid-scan or fail to copy are logged, and the run carries on Every copy is read back and hash-checked Won't apply if it would leave less than 20 GB free ( --min-free-gb ) Writes ORGANIZED_MANIFEST.json, ORGANIZED_INDEX.csv and a dead-copies plan (a list only) Python 3.8+, standard library only."
+    },
+    {
+      "id": "p0013",
+      "title": "Tops · free 3D spinning tops game, play in your browser",
+      "url": "/beyblade-tops/",
+      "source": "site",
+      "text": "Spinning tops that lean, wobble and precess, in 3D. Free to play in your browser."
+    },
+    {
+      "id": "p0014",
+      "title": "DATA BIOGRAPHY — WHERE THE DATA HAS BEEN, WHO IT TOUCHED",
+      "url": "/boards/data-biography/",
+      "source": "site",
+      "text": "DATA BIOGRAPHY — WHERE THE DATA HAS BEEN, WHO IT TOUCHED A working board of the house, generated on the site from its source of record. RECORDED · 2026-10-23 17:07 CT · SOURCE ~/workspace/your_files/DATA_BIOGRAPHY_2026-10-23.md · SHA-256 b7fbc305fc632204… · REGISTER SEQ 489"
+    },
+    {
+      "id": "p0015",
+      "title": "DATA BIOGRAPHY — WHERE THE DATA HAS BEEN, WHO IT TOUCHED",
+      "url": "/boards/data-biography/",
+      "source": "site",
+      "text": "Source ~/workspace/your_files/DATA_BIOGRAPHY_2026-10-23.md Source SHA-256 b7fbc305fc632204ff3ec955fb4e72c84d0aadbb88e793aed42af7921845a24e Source bytes 25,399 · Register receipt register seq 489 · Generated RECORDED 2026-10-23 17:07 CT Generated on the site from the source of record — rendered faithfully, never edited here. If the SHA-256 above differs from the source file's, this surface is..."
+    },
+    {
+      "id": "p0016",
+      "title": "DATA BIOGRAPHY — WHERE THE DATA HAS BEEN, WHO IT TOUCHED",
+      "url": "/boards/data-biography/",
+      "source": "site",
+      "text": "DATA BIOGRAPHY — where the data has been, what it has interacted with, what it has affected Built 2026-10-23 under Taylor's directive (16:45 CT): \"Analyze a lot more than just the direct interactions; look at the data for what it is and analyze where it's been and who all it has interacted with and/or affected.\""
+    },
+    {
+      "id": "p0017",
+      "title": "DIU STATUS — DERIVED, STAMPED",
+      "url": "/boards/diu-status/",
+      "source": "site",
+      "text": "DIU STATUS — DERIVED, STAMPED A working board of the house, generated on the site from its source of record. RECORDED · 2026-10-23 17:07 CT · SOURCE ~/workspace/your_files/DIU_STATUS_2026-10-23.md · SHA-256 d511cd2ca3f98373… · REGISTER SEQ 487"
+    },
+    {
+      "id": "p0018",
+      "title": "DIU STATUS — DERIVED, STAMPED",
+      "url": "/boards/diu-status/",
+      "source": "site",
+      "text": "Source ~/workspace/your_files/DIU_STATUS_2026-10-23.md Source SHA-256 d511cd2ca3f983730be16c662402200395be7176716c66f14d0f02911086ae99 Source bytes 6,478 · Register receipt register seq 487 · Generated RECORDED 2026-10-23 17:07 CT Generated on the site from the source of record — rendered faithfully, never edited here. If the SHA-256 above differs from the source file's, this surface is stale and..."
+    },
+    {
+      "id": "p0019",
+      "title": "DIU STATUS — DERIVED, STAMPED",
+      "url": "/boards/diu-status/",
+      "source": "site",
+      "text": "DIU — CURRENT STATUS, DERIVED"
+    },
+    {
+      "id": "p0020",
+      "title": "FULL FIX — V4 SIDON CLOSURE ATTRIBUTION, SETTLED FROM RAW UPLOADS",
+      "url": "/boards/full-fix/",
+      "source": "site",
+      "text": "FULL FIX — V4 SIDON CLOSURE ATTRIBUTION, SETTLED FROM RAW UPLOADS A working board of the house, generated on the site from its source of record. RECORDED · 2026-10-23 19:22 CT · SOURCE ~/workspace/your_files/FULL_FIX_2026-10-23.md · SHA-256 a19b299d29c72331… · REGISTER SEQ 525"
+    },
+    {
+      "id": "p0021",
+      "title": "FULL FIX — V4 SIDON CLOSURE ATTRIBUTION, SETTLED FROM RAW UPLOADS",
+      "url": "/boards/full-fix/",
+      "source": "site",
+      "text": "Source ~/workspace/your_files/FULL_FIX_2026-10-23.md Source SHA-256 a19b299d29c72331638bdbc91fb31bd2d7a5badd1af9e5e7b0af2f33cee84e68 Source bytes 12,413 · Register receipt register seq 525 · Generated RECORDED 2026-10-23 19:22 CT Generated on the site from the source of record — rendered faithfully, never edited here. If the SHA-256 above differs from the source file's, this surface is stale and..."
+    },
+    {
+      "id": "p0022",
+      "title": "FULL FIX — V4 SIDON CLOSURE ATTRIBUTION, SETTLED FROM RAW UPLOADS",
+      "url": "/boards/full-fix/",
+      "source": "site",
+      "text": "FULL FIX — V4 Sidon closure attribution, settled from raw uploads (2026-10-23, Jett)"
+    },
+    {
+      "id": "p0023",
+      "title": "THE BOARDS — WORKING SURFACES, GENERATED",
+      "url": "/boards/",
+      "source": "site",
+      "text": "THE BOARDS — WORKING SURFACES, GENERATED Every working board of the house, generated here from the record. RECORDED · 2026-10-23 17:07 CT · 5 BOARDS"
+    },
+    {
+      "id": "p0024",
+      "title": "THE BOARDS — WORKING SURFACES, GENERATED",
+      "url": "/boards/",
+      "source": "site",
+      "text": "The house's working boards, generated on this site from their sources of record in ~/workspace/your_files/ and regenerated on the refresh rhythm whenever a source changes. Each surface carries its source's SHA-256 and register receipt: currency is checkable at a glance. Working material — inside the gate, never on the public face."
+    },
+    {
+      "id": "p0025",
+      "title": "THE BOARDS — WORKING SURFACES, GENERATED",
+      "url": "/boards/",
+      "source": "site",
+      "text": "BOARD SOURCE FILE SOURCE SHA-256 SOURCE BYTES REGISTER RECEIPT SURFACE BYTES monetization-derivation your_files/MONETIZATION_DERIVATION_2026-10-23.md 005226ce6de09dac… 37,485 seq 482 46,563 monetization-odds your_files/MONETIZATION_ODDS_OPTIONS_2026-10-23.md 6fbe64220de9b436… 33,384 seq 486 42,144"
+    },
+    {
+      "id": "p0026",
+      "title": "MONETIZATION DERIVATION — THE RANKED BOARD",
+      "url": "/boards/monetization-derivation/",
+      "source": "site",
+      "text": "MONETIZATION DERIVATION — THE RANKED BOARD A working board of the house, generated on the site from its source of record. RECORDED · 2026-10-23 17:07 CT · SOURCE ~/workspace/your_files/MONETIZATION_DERIVATION_2026-10-23.md · SHA-256 005226ce6de09dac… · REGISTER SEQ 482"
+    },
+    {
+      "id": "p0027",
+      "title": "MONETIZATION DERIVATION — THE RANKED BOARD",
+      "url": "/boards/monetization-derivation/",
+      "source": "site",
+      "text": "Source ~/workspace/your_files/MONETIZATION_DERIVATION_2026-10-23.md Source SHA-256 005226ce6de09dac5c5c8a4b76243c2d7dba96b91acbccbd5af12350f1d3936b Source bytes 37,485 · Register receipt register seq 482 · Generated RECORDED 2026-10-23 17:07 CT Generated on the site from the source of record — rendered faithfully, never edited here. If the SHA-256 above differs from the source file's, this..."
+    },
+    {
+      "id": "p0028",
+      "title": "MONETIZATION DERIVATION — THE RANKED BOARD",
+      "url": "/boards/monetization-derivation/",
+      "source": "site",
+      "text": "MONETIZATION DERIVATION — 2026-10-23"
+    },
+    {
+      "id": "p0029",
+      "title": "MONETIZATION ODDS OPTIONS — REACTION-FIRST OPTIONS",
+      "url": "/boards/monetization-odds/",
+      "source": "site",
+      "text": "MONETIZATION ODDS OPTIONS — REACTION-FIRST OPTIONS A working board of the house, generated on the site from its source of record. RECORDED · 2026-10-23 17:07 CT · SOURCE ~/workspace/your_files/MONETIZATION_ODDS_OPTIONS_2026-10-23.md · SHA-256 6fbe64220de9b436… · REGISTER SEQ 486"
+    },
+    {
+      "id": "p0030",
+      "title": "MONETIZATION ODDS OPTIONS — REACTION-FIRST OPTIONS",
+      "url": "/boards/monetization-odds/",
+      "source": "site",
+      "text": "Source ~/workspace/your_files/MONETIZATION_ODDS_OPTIONS_2026-10-23.md Source SHA-256 6fbe64220de9b436338f3b51c5f98fe1e1b2123618c0abdf5a91d33235e7f093 Source bytes 33,384 · Register receipt register seq 486 · Generated RECORDED 2026-10-23 17:07 CT Generated on the site from the source of record — rendered faithfully, never edited here. If the SHA-256 above differs from the source file's, this..."
+    },
+    {
+      "id": "p0031",
+      "title": "MONETIZATION ODDS OPTIONS — REACTION-FIRST OPTIONS",
+      "url": "/boards/monetization-odds/",
+      "source": "site",
+      "text": "MONETIZATION ODDS OPTIONS — 2026-10-23"
+    },
+    {
+      "id": "p0032",
+      "title": "POSITION EXAMINATION — POSITION, WEIGHT, VALUE",
+      "url": "/boards/position-examination/",
+      "source": "site",
+      "text": "POSITION EXAMINATION — POSITION, WEIGHT, VALUE A working board of the house, generated on the site from its source of record. RECORDED · 2026-10-23 17:07 CT · SOURCE ~/workspace/your_files/POSITION_EXAMINATION_2026-10-23.md · SHA-256 500706e6cdc7a2e3… · REGISTER SEQ 483"
+    },
+    {
+      "id": "p0033",
+      "title": "POSITION EXAMINATION — POSITION, WEIGHT, VALUE",
+      "url": "/boards/position-examination/",
+      "source": "site",
+      "text": "Source ~/workspace/your_files/POSITION_EXAMINATION_2026-10-23.md Source SHA-256 500706e6cdc7a2e3fe67d93c2d4f480288f0af5baa2dbec6521eaed02cb06ac8 Source bytes 34,230 · Register receipt register seq 483 · Generated RECORDED 2026-10-23 17:07 CT Generated on the site from the source of record — rendered faithfully, never edited here. If the SHA-256 above differs from the source file's, this surface..."
+    },
+    {
+      "id": "p0034",
+      "title": "POSITION EXAMINATION — POSITION, WEIGHT, VALUE",
+      "url": "/boards/position-examination/",
+      "source": "site",
+      "text": "POSITION EXAMINATION — 2026-10-23"
+    },
+    {
+      "id": "p0035",
+      "title": "The Brain Map",
+      "url": "/brain-map/",
+      "source": "site",
+      "text": "74 threads meet one gate. 49 fit and are organized, 25 are set aside. Zoom to group Reset view"
+    },
+    {
+      "id": "p0036",
+      "title": "Chameleon Pavilion · free toddler music game, play in your browser",
+      "url": "/chameleon-pavilion/",
+      "source": "site",
+      "text": "A toddler music toy. Touch the pavilion and a chameleon catches every note and turns its colour. No reading, no losing, no ads. Tap the chameleon to fold the pavilion. It also folds by itself after every 48 notes. Add to Home Screen Back to playing This toy needs WebGL 2. Try it in an up-to-date browser."
+    },
+    {
+      "id": "p0037",
+      "title": "Chioni's Realm",
+      "url": "/chioni/",
+      "source": "site",
+      "text": "CHIONI · 10.56 M · 4.64 T — HER REALM 506.88 M, 48 TIMES HER LENGTH she lives on her own · drag to turn round her · pinch to come closer · touch the water"
+    },
+    {
+      "id": "p0038",
+      "title": "Chioni's Realm",
+      "url": "/chioni-live/",
+      "source": "site",
+      "text": "VIEW Front 1 Side 2 Behind 3 Above 4 Closer + Farther − Turn O Phone turns T Reset R LIGHT Pearl nacre N Crystal sky K Light shafts L Air disc D TIME Hold time Space Readout E Full screen F Keys ? Wheel or pinch come closer or step back ← → ↑ ↓ turn and rise round her 1 2 3 4 front, side, behind, above O · R turn on your own · reset the view Turn your phone go round her, as if you walked"
+    },
+    {
+      "id": "p0039",
+      "title": "Chioni's Realm",
+      "url": "/chioni-live/",
+      "source": "site",
+      "text": "N K L D pearl nacre, crystal sky, light shafts, air disc E · F · H readout · full screen · hide the controls ? · Esc this card · close it"
+    },
+    {
+      "id": "p0040",
+      "title": "48x48 Christmas Tree Light Studio",
+      "url": "/christmas/",
+      "source": "site",
+      "text": "✦ Touch — Rudolph leads ✦ Sound Calm Next lights →"
+    },
+    {
+      "id": "p0041",
+      "title": "THE CORPUS — SNAPSHOT ON THE SITE",
+      "url": "/corpus/",
+      "source": "site",
+      "text": "THE CORPUS — SNAPSHOT ON THE SITE The curated corpus — every admitted entry, with its source. RECORDED · 2026-10-23 14:36 CT · 9 PACKS · 64 ENTRIES"
+    },
+    {
+      "id": "p0042",
+      "title": "THE CORPUS — SNAPSHOT ON THE SITE",
+      "url": "/corpus/",
+      "source": "site",
+      "text": "A snapshot of the admitted corpus, carried on this site. The corpus of record is kept by Monsters Ink LLC; this snapshot carries every admitted entry of the curated packs in full, as of the stamp above. The site's AI works over a larger machine-held corpus beyond these packs. Two confidential families — the Cue-Share briefs and the v3 specification — are name-only and are not extracted here or..."
+    },
+    {
+      "id": "p0043",
+      "title": "THE CORPUS — SNAPSHOT ON THE SITE",
+      "url": "/corpus/",
+      "source": "site",
+      "text": "record.json — 10 ENTRIES Identity and federal standing — Monsters Ink LLC record · {'file': 'MASTER_DOCUMENT_2026-10-22.md', 'id': '1seS3vp8G-U_YD52iy7kA1VEos5VUtgT2'}"
+    },
+    {
+      "id": "p0044",
+      "title": "Crimson Dragon",
+      "url": "/crimson-dragon/",
+      "source": "site",
+      "text": "紅龍 Guide with one finger — a second breathes fire"
+    },
+    {
+      "id": "p0045",
+      "title": "Cube 48 · Measured Forms — Form 6 · Teardrop",
+      "url": "/cube48/measured-forms/teardrop/",
+      "source": "site",
+      "text": "Teardrop, Form 6 of 8: r = 0.55·sin(πv)·(1 − 0.35h), exact volume 0.9655462505, measured in the 110,592-cell Cube 48. Cube 48 · Measured Forms · Form 6 of 8 r = 0.55·sin(πv)·(1 − 0.35h), turning as it rises: V = 2π·0.3025·(½ + 0.1225(⅙ − 1/π²)) drag to turn · pinch or scroll to zoom Exact 0.96555 V = 0.9655462505… Measured, 110,592 cells 0.96555 48-layer midpoint disks: 0.9655462758"
+    },
+    {
+      "id": "p0046",
+      "title": "Cube 48 · Measured Forms — Form 6 · Teardrop",
+      "url": "/cube48/measured-forms/teardrop/",
+      "source": "site",
+      "text": "Difference < 0.0001 % 0.0000026 % under the layer rule Cells inside 13,328 binary cell-centre count, of 48³ = 110,592 Shell / interior cells 2,200 / 11,128 6-neighbour shell Cell-centre volume 0.96412 13,328 × 8/110,592 — 0.148 % under exact"
+    },
+    {
+      "id": "p0047",
+      "title": "Cube 48 · Measured Forms — Form 6 · Teardrop",
+      "url": "/cube48/measured-forms/teardrop/",
+      "source": "site",
+      "text": "Parametrization, stated plainly: height h ∈ [−1, 1], v = (h+1)/2, solid of revolution about the h axis inside the cube [−1,1]³. Under that reading the stated exact volume is exact, and the stated measured value and difference hold for 48-layer midpoint disk integration. They do not hold for binary cell-centre counting, which is shown separately above — both rules, neither hidden."
+    },
+    {
+      "id": "p0048",
+      "title": "Anchor — the record, checkable",
+      "url": "/data/anchor/",
+      "source": "site",
+      "text": "Anchor — the record, checkable The hashes below are the certificates of the public record. Each one is the SHA-256 of the file it names, computed from the repository of record. Anyone holding a copy of a drop can hash the file in hand and match it against the certificate here: if the hashes agree, the file is the file of record — no trust in the seller, the server, or this page required."
+    },
+    {
+      "id": "p0049",
+      "title": "Anchor — the record, checkable",
+      "url": "/data/anchor/",
+      "source": "site",
+      "text": "The swarm register runs as a hash chain. Its tip is the anchor record below. The on-chain commit of that tip is staged : the tip and its hash are recorded here so that, once committed, anyone can prove the register's history was never rewritten — publicly checkable, privately unreadable. The chain admits facts; it reads nothing. Anchor record — the register tip"
+    },
+    {
+      "id": "p0050",
+      "title": "Anchor — the record, checkable",
+      "url": "/data/anchor/",
+      "source": "site",
+      "text": "Register Swarm register (hash-chained, append-only) Tip hash 3968e35dcdbb83dedad68ca85f64f754b1e2b7d1ff02843b1e43c7dd04b17e2b Recorded 2026-10-23 (2026-10-23T05:12:43Z) On-chain commit STAGED — this page is the anchor record of the tip Drop certificates — SHA-256"
+    },
+    {
+      "id": "p0051",
+      "title": "GENESIS Census — Open Data",
+      "url": "/data/genesis-census/",
+      "source": "site",
+      "text": "Taylor Heller / Monsters Ink LLC. The complete measured census of the 48-node GENESIS system: 1,128 pairs classified 944 DOOR · 124 ALIAS · 60 NEVER ;… GENESIS Census — Open Data Taylor Heller / Monsters Ink LLC. The complete measured census of the 48-node GENESIS system: 1,128 pairs classified 944 DOOR · 124 ALIAS · 60 NEVER ; 7,140 doors ; 83 distinct pair sums; 17 complement pairs."
+    },
+    {
+      "id": "p0052",
+      "title": "GENESIS Census — Open Data",
+      "url": "/data/genesis-census/",
+      "source": "site",
+      "text": "pairs.csv — all 1,128 pairs with class and doors on pair doors.csv — all 7,140 doors W_pair_adjacency.csv — the 48×48 pair-adjacency matrix midpoints.csv — the 83 pair sums spectra.txt — W and T spectra README.md · SHA256SUMS.txt"
+    },
+    {
+      "id": "p0053",
+      "title": "V4 Sidon — Verilog Decoders (Both Matrices)",
+      "url": "/data/hdl-decoders/",
+      "source": "site",
+      "text": "Taylor Heller / Monsters Ink LLC. Two synthesizable repair-or-refuse decoders — the F₆₄ spec set and the fully closed GF(2⁷) set — sharing one… V4 Sidon — Verilog Decoders (Both Matrices)"
+    },
+    {
+      "id": "p0054",
+      "title": "V4 Sidon — Verilog Decoders (Both Matrices)",
+      "url": "/data/hdl-decoders/",
+      "source": "site",
+      "text": "Taylor Heller / Monsters Ink LLC. Two synthesizable repair-or-refuse decoders — the F₆₄ spec set and the fully closed GF(2⁷) set — sharing one architecture: syndrome calculator + admission classifier (0 → CLEAN, ±column → REPAIR, ±axis → TAIL, anything else → REFUSE)."
+    },
+    {
+      "id": "p0055",
+      "title": "V4 Sidon — Verilog Decoders (Both Matrices)",
+      "url": "/data/hdl-decoders/",
+      "source": "site",
+      "text": "Verified: exhaustive RTL simulation against an independent golden model — 143,005 vectors per decoder (every signed pattern of weight ≤ 3, plus tails): PASS, 0 errors, both decoders . Yosys generic synthesis: 5,055 and 5,236 cells. Measured Fmax (Lattice ECP5 LFE5U-85F, post-place-and-route, 2026-10-22): F₆₄ 21.98 MHz , GF(2⁷) 23.24 MHz — see fmax_record.md for the flow and its caveat."
+    },
+    {
+      "id": "p0056",
+      "title": "Open Data — Taylor Heller / Monsters Ink LLC",
+      "url": "/data/",
+      "source": "site",
+      "text": "Measured work, published with its limits attached. Every figure in every drop is reproducible from the files in that drop; what is open is stated as… Open Data — Taylor Heller / Monsters Ink LLC Measured work, published with its limits attached. Every figure in every drop is reproducible from the files in that drop; what is open is stated as plainly as what is proved."
+    },
+    {
+      "id": "p0057",
+      "title": "Open Data — Taylor Heller / Monsters Ink LLC",
+      "url": "/data/",
+      "source": "site",
+      "text": "The Kimberling Shuffle — injectivity proved (Row-Triple Theorem); all 30 values missing from the first 100,000 terms located. Surjectivity still open. The GENESIS Census — all 1,128 pair records of the 48-node system: 944 doors, 124 aliases, 60 never; 7,140 doors; spectra of both operators."
+    },
+    {
+      "id": "p0058",
+      "title": "Open Data — Taylor Heller / Monsters Ink LLC",
+      "url": "/data/",
+      "source": "site",
+      "text": "V4 Sidon over GF(2⁷) — the corrected record (seed6: 69,084 of 69,184 triple syndromes distinct; \"CERTIFIED\" label withdrawn) and the fully closed set: 69,184 of 69,184 distinct, 0 misrepairs under every decoder model."
+    },
+    {
+      "id": "p0059",
+      "title": "Kimberling Shuffle — Injectivity & the Located Values",
+      "url": "/data/kimberling/",
+      "source": "site",
+      "text": "Taylor Heller / Monsters Ink LLC. Kimberling's Problem 2 asks whether every positive integer appears in sequence A007063. The Kimberling Shuffle — Injectivity & the Located Values Proved: the sequence is injective (Row-Triple Theorem). Computed: all 30 values absent from the first 100,000 terms are located — including 669 = a(653,494,691). Open: surjectivity is not proved."
+    },
+    {
+      "id": "p0060",
+      "title": "Kimberling Shuffle — Injectivity & the Located Values",
+      "url": "/data/kimberling/",
+      "source": "site",
+      "text": "located_values.csv — the 30 (value, index) pairs kimberling_complete_paper.md — proof, procedure, full results kimberling_injectivity_paper.md surjectivity_framework.md — the open direction README.md · SHA256SUMS.txt"
+    },
+    {
+      "id": "p0061",
+      "title": "Spectral Measurements — W, the Phase Twist, the Zeta Controls",
+      "url": "/data/spectral/",
+      "source": "site",
+      "text": "Taylor Heller / Monsters Ink LLC. Universality class measured by the r-ratio ⟨r⟩ against seeded controls and the zeta zeros. Spectral Measurements — the GENESIS Operator, the Phase Twist, and the Zeta Controls"
+    },
+    {
+      "id": "p0062",
+      "title": "Spectral Measurements — W, the Phase Twist, the Zeta Controls",
+      "url": "/data/spectral/",
+      "source": "site",
+      "text": "Measured: W is symmetry-clustered (⟨r⟩ = 0.1688, 27 distinct eigenvalues). A uniform phase twist — at the canon angle 53.130102°, the lynchpin 15.130102°, or anywhere in 0–90° — never reaches GUE. Random phases on the same magnitudes do (0.6012 ± 0.0394): GUE only by phase disorder. Scope: spectral class only; no Hilbert–Pólya operator is claimed — the corpus excavation found none."
+    },
+    {
+      "id": "p0063",
+      "title": "Spectral Measurements — W, the Phase Twist, the Zeta Controls",
+      "url": "/data/spectral/",
+      "source": "site",
+      "text": "phase_twist_results.md — the twist experiment, recorded results_phase_twist.txt — fresh run, 2026-10-22 results_spectral_class.txt — fresh run, 2026-10-22 spectral_class.py · phase_twist.py · riemann_check.py results_riemann_check.txt — first 25 zeros, 50-digit check README.md · SHA256SUMS.txt"
+    },
+    {
+      "id": "p0064",
+      "title": "V4 Sidon GF(2⁷) — Corrected Record & the Fully Closed Set",
+      "url": "/data/v4-sidon/",
+      "source": "site",
+      "text": "Taylor Heller / Monsters Ink LLC. Two 48-mask sets on the GF(2⁷) curve (x³ << 7) | x, measured exhaustively. V4 Sidon over GF(2⁷) — the Corrected Record and the Fully Closed Set"
+    },
+    {
+      "id": "p0065",
+      "title": "V4 Sidon GF(2⁷) — Corrected Record & the Fully Closed Set",
+      "url": "/data/v4-sidon/",
+      "source": "site",
+      "text": "seed6: pair level closed (1,128/1,128; 2,256/2,256); triple level not closed — 69,084 of 69,184 distinct. The \"69184 CERTIFIED\" label is withdrawn; the correction is in this folder. The closed set: five reserve swaps later — 69,184 of 69,184 triple syndromes distinct , 0 misrepairs under all three decoder models. closed_gf127_masks.csv — the fully closed set seed6_masks.csv — the as-built set"
+    },
+    {
+      "id": "p0066",
+      "title": "V4 Sidon GF(2⁷) — Corrected Record & the Fully Closed Set",
+      "url": "/data/v4-sidon/",
+      "source": "site",
+      "text": "correction_2026-10-22.md — the correction of record battery.py · battery_results.txt — reproduce every figure README.md · SHA256SUMS.txt"
+    },
+    {
+      "id": "p0067",
+      "title": "Verify — every claim in the Master Document, as runnable code",
+      "url": "/data/verify/",
+      "source": "site",
+      "text": "Result of record (author's full run, 2026-10-22): 215 PASS / 0 FAIL / 1 SKIP / 13 RECORD. Its first run caught an error in the document itself; the document was corrected, not the test. VERIFY_ALL.py — the verifier (Python 3, standard library only) verify_results.txt — the author's full run, 2026-10-22 README.md · SHA256SUMS.txt"
+    },
+    {
+      "id": "p0068",
+      "title": "THE DJINN — the organism's AI, live on the site",
+      "url": "/djinn/",
+      "source": "site",
+      "text": "MONSTERS INK LLC · PRIVATE — BEHIND THE PASS"
+    },
+    {
+      "id": "p0069",
+      "title": "THE DJINN — the organism's AI, live on the site",
+      "url": "/djinn/",
+      "source": "site",
+      "text": "Taylor's own text goes in the mouth, light blue. The DJINN answers in the chamber, dark blue — the cave is the DJINN. THE CHAMBER — THE ANSWER Nothing asked yet. Every answer carries its verdict — ADMITTED, REFUTED, or UNHELD — and its why. THE WISH QUEUE — THIS PAGE ONLY No wishes queued on this page."
+    },
+    {
+      "id": "p0070",
+      "title": "The Earth CPU",
+      "url": "/earth-cpu/",
+      "source": "site",
+      "text": "Earth drawn as a saltwater-cooled processor. A way of seeing it, not measured science. Threads are schematic. No counts are claimed."
+    },
+    {
+      "id": "p0071",
+      "title": "THE EARTH LATTICE",
+      "url": "/earth-lattice/",
+      "source": "site",
+      "text": "Oceans removed per Taylor, 2026-10-24. Base: NASA Blue Marble, May 2004, 8 tiles, 780×390. Green is a proxy for the carbon layer, not carbon. Nodes are land vertices only. No tonnage claimed. The lattice is a formula framework, not a discovery."
+    },
+    {
+      "id": "p0072",
+      "title": "Antikythera Mechanism Restored",
+      "url": "/everything/antikythera/",
+      "source": "site",
+      "text": "The ancient Greek sky computer, turning. Open it, crank it, take it apart. Tap a part to identify it. Turn crank Speed Set time Explode Reset Finish Bronze as made Weathered patina Calendar ring 365 days 354 days Tint reconstructed parts blue Case Front dials Back dials Planet gearing Support strap and pillars"
+    },
+    {
+      "id": "p0073",
+      "title": "Antikythera Mechanism Restored",
+      "url": "/everything/antikythera/",
+      "source": "site",
+      "text": "Drag to rotate, scroll or pinch to zoom, shift-drag to move. The picture sharpens when you hold still. What is measured, what is rebuilt"
+    },
+    {
+      "id": "p0074",
+      "title": "Antikythera Mechanism Restored",
+      "url": "/everything/antikythera/",
+      "source": "site",
+      "text": "Gears: 69, of which 30 survive. Surviving spur gears use published radii and thicknesses; the crown gears are sized to fit. Seven calendar and eclipse gears are rebuilt. Front planet gearing follows the 2021 University College London model, and the node train is speculative."
+    },
+    {
+      "id": "p0075",
+      "title": "Antikythera Blueprint",
+      "url": "/everything/antikythera-blueprint/",
+      "source": "site",
+      "text": "Eleven drawing sheets of the same machine, gear by gear. Drag to rotate, scroll or pinch to zoom, tap a gear for its data. White gears survive in the fragments. Dashed amber gears are reconstructed. This is a schematic model, with idealised spacing. Turn crank Speed Explode Labels Reset view"
+    },
+    {
+      "id": "p0076",
+      "title": "Generative Art Studio · Interactive Masterpiece",
+      "url": "/everything/art-studio/",
+      "source": "site",
+      "text": "Draw with flows, swarms, attractors and crystals. Draw on the art with your finger."
+    },
+    {
+      "id": "p0077",
+      "title": "Cube 48 · Bloom",
+      "url": "/everything/bloom/",
+      "source": "site",
+      "text": "One seed, from resting in the ground to full bloom and back again."
+    },
+    {
+      "id": "p0078",
+      "title": "Chameleon Pavilion",
+      "url": "/everything/chioni-stealth/",
+      "source": "site",
+      "text": "You are a 22 cm hatchling. Match the stone, stay out of the kite's sight, gather seven rings before dark. one day in the life of a 22 cm hatchling You are Chioni. Your skin follows the stone beneath you, slowly when you move and quickly when you hold still."
+    },
+    {
+      "id": "p0079",
+      "title": "Chameleon Pavilion",
+      "url": "/everything/chioni-stealth/",
+      "source": "site",
+      "text": "Gather the seven growth rings before the sun sets. The kite circles above the woven canopy. Keep your colour true to the floor, use shade and cover, and close your eyes when it looks your way. Move: WASD or arrows, or drag on the left · Look: drag on the right · Hold still and close eyes: Space or STILL"
+    },
+    {
+      "id": "p0080",
+      "title": "The Hatchling Holds Still",
+      "url": "/everything/coal/",
+      "source": "site",
+      "text": "Coal, just out of the egg. Drag to lean around him, scroll to come closer. The Hatchling Holds Still Touch it. Drag to lean around it. Scroll or pinch to come closer."
+    },
+    {
+      "id": "p0081",
+      "title": "Drawn Through",
+      "url": "/everything/drawn-through/",
+      "source": "site",
+      "text": "A cloud of stars and dust drawn endlessly through one bright point."
+    },
+    {
+      "id": "p0082",
+      "title": "Eight Key Piano",
+      "url": "/everything/eight-key-piano/",
+      "source": "site",
+      "text": "A black lacquer piano with eight real keys and four songs. Five Little Ducks Ring Around the Rosie Jingle Bells Going on a Lion Hunt Piano: Salamander Grand by Alexander Holm, CC BY 3.0"
+    },
+    {
+      "id": "p0083",
+      "title": "Antikythera Blueprint",
+      "url": "/everything/files/antikythera-blueprint.html",
+      "source": "site",
+      "text": "Drag to rotate, scroll or pinch to zoom, tap a gear for its data. White gears survive in the fragments. Dashed amber gears are reconstructed. This is a schematic model, with idealised spacing. Turn crank Speed Explode Labels Reset view"
+    },
+    {
+      "id": "p0084",
+      "title": "Antikythera Mechanism Restored",
+      "url": "/everything/files/antikythera.html",
+      "source": "site",
+      "text": "Tap a part to identify it. Turn crank Speed Set time Explode Reset Finish Bronze as made Weathered patina Calendar ring 365 days 354 days Tint reconstructed parts blue Case Front dials Back dials Planet gearing Support strap and pillars Drag to rotate, scroll or pinch to zoom, shift-drag to move. The picture sharpens when you hold still. What is measured, what is rebuilt"
+    },
+    {
+      "id": "p0085",
+      "title": "Antikythera Mechanism Restored",
+      "url": "/everything/files/antikythera.html",
+      "source": "site",
+      "text": "Gears: 69, of which 30 survive. Surviving spur gears use published radii and thicknesses; the crown gears are sized to fit. Seven calendar and eclipse gears are rebuilt. Front planet gearing follows the 2021 University College London model, and the node train is speculative."
+    },
+    {
+      "id": "p0086",
+      "title": "Antikythera Mechanism Restored",
+      "url": "/everything/files/antikythera.html",
+      "source": "site",
+      "text": "Positions: centre distances follow the published radii where they exist. Angles, depths and all unmeasured sizes are chosen to fit. Dials: zodiac, Egyptian month and games names are from the research. Only the first twelve Metonic cells carry month names. Eclipse symbols and the long front and back texts are left out. The 354 or 365 day calendar ring is debated."
+    },
+    {
+      "id": "p0087",
+      "title": "Generative Art Studio · Interactive Masterpiece",
+      "url": "/everything/files/art-studio.html",
+      "source": "site",
+      "text": "Draw on the art with your finger."
+    },
+    {
+      "id": "p0088",
+      "title": "Chameleon Pavilion",
+      "url": "/everything/files/chioni-stealth.html",
+      "source": "site",
+      "text": "one day in the life of a 22 cm hatchling You are Chioni. Your skin follows the stone beneath you, slowly when you move and quickly when you hold still. Gather the seven growth rings before the sun sets. The kite circles above the woven canopy. Keep your colour true to the floor, use shade and cover, and close your eyes when it looks your way."
+    },
+    {
+      "id": "p0089",
+      "title": "Chameleon Pavilion",
+      "url": "/everything/files/chioni-stealth.html",
+      "source": "site",
+      "text": "Move: WASD or arrows, or drag on the left · Look: drag on the right · Hold still and close eyes: Space or STILL"
+    },
+    {
+      "id": "p0090",
+      "title": "The Hatchling Holds Still",
+      "url": "/everything/files/coal.html",
+      "source": "site",
+      "text": "The Hatchling Holds Still Touch it. Drag to lean around it. Scroll or pinch to come closer."
+    },
+    {
+      "id": "p0091",
+      "title": "Eight Key Piano",
+      "url": "/everything/files/eight-key-piano.html",
+      "source": "site",
+      "text": "Five Little Ducks Ring Around the Rosie Jingle Bells Going on a Lion Hunt Piano: Salamander Grand by Alexander Holm, CC BY 3.0"
+    },
+    {
+      "id": "p0092",
+      "title": "Flower of life, endless",
+      "url": "/everything/files/flower.html",
+      "source": "site",
+      "text": "A flower of life made of moving points of light, the same at every size. Turn it, touch it, and travel through it without end."
+    },
+    {
+      "id": "p0093",
+      "title": "Fluidium Fujystal",
+      "url": "/everything/files/fluidium.html",
+      "source": "site",
+      "text": "Stroke it slowly and it flows. Strike it and it turns to crystal. This liquid needs WebGL 2 with float textures. Try an up-to-date browser."
+    },
+    {
+      "id": "p0094",
+      "title": "Cube 48 · From the Centre",
+      "url": "/everything/files/from-the-centre.html",
+      "source": "site",
+      "text": "Loading four calculated memories… Cube 48 · From the Centre"
+    },
+    {
+      "id": "p0095",
+      "title": "Cube 48 · From the Centre",
+      "url": "/everything/files/from-the-centre.html",
+      "source": "site",
+      "text": "You are the fixed point. Around you, 48 × 48 × 48 measured cells from 12 recorded figures ripple at their measured frequencies and expand outward 48:1, slowed 48×. What is behind you is mirrored over what is in front. Moving in or out, the view widens or narrows so the volume you see stays constant. Drag to look · pinch or scroll to move in or out · tap to send a ripple · slide from fluid to solid"
+    },
+    {
+      "id": "p0096",
+      "title": "Galleria",
+      "url": "/everything/files/galleria.html",
+      "source": "site",
+      "text": "Galleria quilts from the fabric you have 📐 Wall 🧩 Blocks 🧵 Fabric 📖 Patterns ✂️ Cutting"
+    },
+    {
+      "id": "p0097",
+      "title": "Halloween Web Builder",
+      "url": "/everything/files/halloween-builder.html",
+      "source": "site",
+      "text": "Drag your finger 48 mirrored builders spin silk into it Two fingers turn the stage"
+    },
+    {
+      "id": "p0098",
+      "title": "Perspective Geometry Studio",
+      "url": "/everything/files/perspective-studio.html",
+      "source": "site",
+      "text": "Perspective Geometry Studio Perspective + Weightless Reflection · one observer Perspective Line-of-Sight & Architectural Geometry Studio Raycasting Sightlines • Coffered Barrel Vault • Gothic Spire & Helical Stair • 60° Lattice • Caustic Envelope Full Merged Hall Vaulted Gallery Spire & Spiral Stair Caustic Sightline Arena"
+    },
+    {
+      "id": "p0099",
+      "title": "Perspective Geometry Studio",
+      "url": "/everything/files/perspective-studio.html",
+      "source": "site",
+      "text": "01 • Perspective Sightline Viewport Drag canvas to set Look/Aim • Shift+Drag to Pan • Wheel to Zoom CLEAR: -- OCCLUDED: -- Fly Reset View DRONE FLIGHT PEDAL 50% Mirror Walk Exit SPD 0.0 m/s ALT 1.7 m HDG 0° PEDAL Enable motion sensors Hold on the view to fly; drag to look. Desktop: hold mouse or Space, W/S pedal, A/D turn, R/F look up/down, Esc exits."
+    },
+    {
+      "id": "p0100",
+      "title": "Perspective Geometry Studio",
+      "url": "/everything/files/perspective-studio.html",
+      "source": "site",
+      "text": "Clear LoS Occluded + Hit Core / VP -45° / Caustic VP: (0.00, 0.00) • ZOOM: 1.00x 02 • Top / Plan Sight-Cone X–Z PLAN 03 • Front / Elevation Section X–Y SECTION 04 • Angular & LoS Histogram --% CLEAR Observer X (Lateral) 0.0 m Observer Z (Depth) -9.0 m Architectural & Geometric Layers"
+    },
+    {
+      "id": "p0101",
+      "title": "White plaster mountain",
+      "url": "/everything/files/plaster-mountain.html",
+      "source": "site",
+      "text": "This picture needs WebGL 2. Try a newer browser or phone."
+    },
+    {
+      "id": "p0102",
+      "title": "Rainbow Piano",
+      "url": "/everything/files/rainbow-piano.html",
+      "source": "site",
+      "text": "Five Little Ducks Ring Around the Rosie Jingle Bells Going on a Lion Hunt Piano: Salamander Grand by A. Holm, CC BY 3.0 , softened"
+    },
+    {
+      "id": "p0103",
+      "title": "Underplaster",
+      "url": "/everything/files/underplaster.html",
+      "source": "site",
+      "text": "This painting needs WebGL 2 with float textures. Try a newer browser or phone."
+    },
+    {
+      "id": "p0104",
+      "title": "Fluidium Fujystal",
+      "url": "/everything/fluidium/",
+      "source": "site",
+      "text": "Stroke it slowly and it flows. Strike it and it turns to crystal. This liquid needs WebGL 2 with float textures. Try an up-to-date browser."
+    },
+    {
+      "id": "p0105",
+      "title": "Cube 48 · From the Centre",
+      "url": "/everything/from-the-centre/",
+      "source": "site",
+      "text": "Stand inside the cube and send a ripple through it. Loading four calculated memories… Cube 48 · From the Centre"
+    },
+    {
+      "id": "p0106",
+      "title": "Cube 48 · From the Centre",
+      "url": "/everything/from-the-centre/",
+      "source": "site",
+      "text": "You are the fixed point. Around you, 48 × 48 × 48 measured cells from 12 recorded figures ripple at their measured frequencies and expand outward 48:1, slowed 48×. What is behind you is mirrored over what is in front. Moving in or out, the view widens or narrows so the volume you see stays constant. Drag to look · pinch or scroll to move in or out · tap to send a ripple · slide from fluid to solid"
+    },
+    {
+      "id": "p0107",
+      "title": "Galleria",
+      "url": "/everything/galleria/",
+      "source": "site",
+      "text": "Plan a quilt from the fabric you have: photos in, cutting list and yardage out. Galleria quilts from the fabric you have 📐 Wall 🧩 Blocks 🧵 Fabric 📖 Patterns ✂️ Cutting"
+    },
+    {
+      "id": "p0108",
+      "title": "Halloween Web Builder",
+      "url": "/everything/halloween-builder/",
+      "source": "site",
+      "text": "Drag a finger and 48 mirrored builders spin silk to meet it. Drag your finger 48 mirrored builders spin silk into it Two fingers turn the stage"
+    },
+    {
+      "id": "p0109",
+      "title": "Hold the Angle · free first-person night defence game, play in your browser",
+      "url": "/everything/hold-the-angle/",
+      "source": "site",
+      "text": "Alone in a house at night, keep the ember lit until morning. Mouse and keyboard, touch or controller."
+    },
+    {
+      "id": "p0110",
+      "title": "Perspective Geometry Studio",
+      "url": "/everything/perspective-studio/",
+      "source": "site",
+      "text": "Tools for measuring where the eye stands and where lines meet. Perspective Geometry Studio Perspective + Weightless Reflection · one observer Perspective Line-of-Sight & Architectural Geometry Studio Raycasting Sightlines • Coffered Barrel Vault • Gothic Spire & Helical Stair • 60° Lattice • Caustic Envelope Full Merged Hall Vaulted Gallery Spire & Spiral Stair Caustic Sightline Arena"
+    },
+    {
+      "id": "p0111",
+      "title": "Perspective Geometry Studio",
+      "url": "/everything/perspective-studio/",
+      "source": "site",
+      "text": "01 • Perspective Sightline Viewport Drag canvas to set Look/Aim • Shift+Drag to Pan • Wheel to Zoom CLEAR: -- OCCLUDED: -- Fly Reset View DRONE FLIGHT PEDAL 50% Mirror Walk Exit SPD 0.0 m/s ALT 1.7 m HDG 0° PEDAL Enable motion sensors Hold on the view to fly; drag to look. Desktop: hold mouse or Space, W/S pedal, A/D turn, R/F look up/down, Esc exits."
+    },
+    {
+      "id": "p0112",
+      "title": "Perspective Geometry Studio",
+      "url": "/everything/perspective-studio/",
+      "source": "site",
+      "text": "Clear LoS Occluded + Hit Core / VP -45° / Caustic VP: (0.00, 0.00) • ZOOM: 1.00x 02 • Top / Plan Sight-Cone X–Z PLAN 03 • Front / Elevation Section X–Y SECTION 04 • Angular & LoS Histogram --% CLEAR Observer X (Lateral) 0.0 m Observer Z (Depth) -9.0 m Architectural & Geometric Layers"
+    },
+    {
+      "id": "p0113",
+      "title": "White plaster mountain",
+      "url": "/everything/plaster-mountain/",
+      "source": "site",
+      "text": "Type a number and get a mountain carved in plaster that nobody else has. This picture needs WebGL 2. Try a newer browser or phone. Another mountain Number ←"
+    },
+    {
+      "id": "p0114",
+      "title": "Rainbow Piano",
+      "url": "/everything/rainbow-piano/",
+      "source": "site",
+      "text": "Eight smiling keys and four nursery songs, for small hands. Five Little Ducks Ring Around the Rosie Jingle Bells Going on a Lion Hunt Piano: Salamander Grand by A. Holm, CC BY 3.0 , softened"
+    },
+    {
+      "id": "p0115",
+      "title": "Shatterstone · free 3D block puzzle, play in your browser",
+      "url": "/everything/shatterstone/",
+      "source": "site",
+      "text": "Drag stones onto the board. Fill a line and it shatters. Drag a piece onto the board. Fill a whole line to shatter it. Play again All games Own it, $5"
+    },
+    {
+      "id": "p0116",
+      "title": "Tea for Fourteen",
+      "url": "/everything/tea-for-fourteen/",
+      "source": "site",
+      "text": "A musical tea party with fourteen cups that play as they are poured."
+    },
+    {
+      "id": "p0117",
+      "title": "Underplaster",
+      "url": "/everything/underplaster/",
+      "source": "site",
+      "text": "Tap a plaster wall to break it open and see what is behind it. This painting needs WebGL 2 with float textures. Try a newer browser or phone."
+    },
+    {
+      "id": "p0118",
+      "title": "Mamma Mia, from inside",
+      "url": "/film/",
+      "source": "site",
+      "text": "A sky of work, lit star by star, seen by the one lighting it. Then the hat comes off. Take the drive → Play the games → Back to the door →"
+    },
+    {
+      "id": "p0119",
+      "title": "THE FORGE — held work",
+      "url": "/forge/",
+      "source": "site",
+      "text": "Held work, kept on Taylor's own ground. Placed here 2026-10-23 at his order: “Use my site instead. Copy everything to there that you need.” The site is… Held work, kept on Taylor's own ground. Placed here 2026-10-23 at his order: “Use my site instead. Copy everything to there that you need.” The site is the sovereign copy; the GitHub repositories are mirrors. This page is not linked from the face."
+    },
+    {
+      "id": "p0120",
+      "title": "THE FORGE — held work",
+      "url": "/forge/",
+      "source": "site",
+      "text": "V4 Sidon HDL package (complete: 16 files, 3,167,640 bytes)"
+    },
+    {
+      "id": "p0121",
+      "title": "Frosty Facts",
+      "url": "/frosty-facts/frosty-facts.html",
+      "source": "site",
+      "text": "Colonial Williamsburg on fighting in lines : close together, and close up, because the muskets weren’t accurate far away. Maryland’s archaeologists on army wigs : not every soldier, but often the officers. The golf club that went to the Moon , at the Smithsonian. Sleep Foundation on dreams : about two hours a night. What a dollar is made of : cotton and linen."
+    },
+    {
+      "id": "p0122",
+      "title": "Frosty Facts",
+      "url": "/frosty-facts/frosty-facts.html",
+      "source": "site",
+      "text": "NASA on the wing myth : the air on top doesn’t wait for the air below. NASA on the Moon mirrors that still bounce lasers back. The sheep with GPS backpacks , each heading for the middle. National Park Service on mountain lions : don’t run, and pick up small children. hairs, about 6 inches each of heart, 40 beats a minute"
+    },
+    {
+      "id": "p0123",
+      "title": "Frosty Facts",
+      "url": "/frosty-facts/",
+      "source": "site",
+      "text": "The fight by appointment, 1351 : thirty a side, halfway between two castles, with a break for refreshments. Colonial Williamsburg on fighting in lines : close together, and close up, because the muskets weren’t accurate far away. Maryland’s archaeologists on army wigs : not every soldier, but often the officers. The golf club that went to the Moon , at the Smithsonian."
+    },
+    {
+      "id": "p0124",
+      "title": "Frosty Facts",
+      "url": "/frosty-facts/",
+      "source": "site",
+      "text": "Sleep Foundation on dreams : about two hours a night. What a dollar is made of : cotton and linen. NASA on the wing myth : the air on top doesn’t wait for the air below. NASA on the Moon mirrors that still bounce lasers back. The sheep with GPS backpacks , each heading for the middle. National Park Service on mountain lions : don’t run, and pick up small children. hairs, about 6 inches each"
+    },
+    {
+      "id": "p0125",
+      "title": "Arcworks · five new games every day",
+      "url": "/games/arcworks/",
+      "source": "site",
+      "text": "Arcworks makes five new games every day: one for toddlers, one for kids, one for teens, a hard one, and a small CAD lathe that saves a file you can 3D print."
+    },
+    {
+      "id": "p0126",
+      "title": "Pool · free ripple and light toy, play in your browser",
+      "url": "/games/pool/",
+      "source": "site",
+      "text": "A living pool of light: 48 points of interference ripple, freeze, melt and boil. Click to send a ripple, drag a point of light, and turn the six dials. Click the water to ripple it · drag a point of light · flick the gyroscope The dials below change note, harmony, wavelength, magnetism, reflection and temperature: freeze it, or boil it"
+    },
+    {
+      "id": "p0127",
+      "title": "Sound Garden · free music toy for toddlers, play in your browser",
+      "url": "/games/sound-garden/",
+      "source": "site",
+      "text": "A free music toy for young children. Touch anywhere and a drop of colored ink falls into clear water, right on its note. No buttons, and any combination sounds good. Click anywhere, or press any key Drag the animals into the water · open Sounds to change instruments Backing band Autoplay Full screen"
+    },
+    {
+      "id": "p0128",
+      "title": "Spades Sovereign Table · free partnership Spades, play in your browser",
+      "url": "/games/spades/",
+      "source": "site",
+      "text": "Spades Sovereign Table — partnership Spades for experienced players, first to 300. Buy-in tables, in-game coins, custom tables and card decks. Hand 1 · to 500 · bags 0 – 0 How many tricks will you take? Nil pays 100 if you take none. ∅ BLIND NIL LOOK AT CARDS Partnership Spades · first to 300 ♠ TABLE ◆ SHOP ⚑ QUESTS ♛ SEASON ◎ PROFILE"
+    },
+    {
+      "id": "p0129",
+      "title": "Spades Sovereign Table · free partnership Spades, play in your browser",
+      "url": "/games/spades/",
+      "source": "site",
+      "text": "Saves your profile and bankroll on this device and connects live tables for link play. Your name is your account — bankroll, unlocks, rank and stats follow it. KEEP PLAYING LOBBY — SAVE MATCH RULES FORFEIT MATCH (BUY-IN IS LOST) REMATCH CHANGE TABLE · LOBBY ♠ BACK TO BRACKET You and Partner against West and East. First team to the table target (300 unless the table says otherwise)."
+    },
+    {
+      "id": "p0130",
+      "title": "Spades Sovereign Table · free partnership Spades, play in your browser",
+      "url": "/games/spades/",
+      "source": "site",
+      "text": "Bid the tricks you will take. Your bid and Partner's combine into one contract: make it for 10 points per trick bid, miss it and you are set for −10 per trick bid. Nil bids zero tricks: +100 if you take none, −100 if you take any. Your partner should cover you. Blind Nil is declared before you look at your cards: +200 if you take none, −200 if you take any."
+    },
+    {
+      "id": "p0131",
+      "title": "Web of 48 · free web spinning toy, play in your browser",
+      "url": "/games/web-of-48/",
+      "source": "site",
+      "text": "Drag a finger across a dark stage and 48 mirrored strands of silk shoot in to meet it, then sag, twang and link into a web. Free to play in your browser. Drag to spin silk 48 mirrored builders shoot it to your pointer Right-drag or Shift-drag to turn · two fingers on touch"
+    },
+    {
+      "id": "p0132",
+      "title": "Monsters Ink — The Ground Gate · The Refusal That Saves $368.8M",
+      "url": "/gate/",
+      "source": "site",
+      "text": "The refusal that saves $368.8M . A ground gate that refuses to fly failures — eight checks, PASS 8/8 = FLY , any FAIL = HOLD on the ground. No new hardware in the jet. No flight-cert change. Every dollar below is re-mathed in 30 seconds. Read the 9-slide brief ↓ Open the Vault See the gate"
+    },
+    {
+      "id": "p0133",
+      "title": "Glass · free glass breaking game, play in your browser",
+      "url": "/glass/",
+      "source": "site",
+      "text": "Unlimited rocks. Break everything. A free 3D glass smashing game that runs in your browser."
+    },
+    {
+      "id": "p0134",
+      "title": "GLUTTON AI — the hunger that ranks only by meals",
+      "url": "/glutton-ai/",
+      "source": "site",
+      "text": "GLUTTON AI — the hunger that ranks only by meals The site's hunger. It does not rank by hope, by pipeline, or by headline. It ranks only by recorded outcomes: selection, contract, acceptance, conversion. Submissions, pipeline stages, review admissions, handoffs, and pending contests are never meals. A claimed win with no record is refused, never ranked."
+    },
+    {
+      "id": "p0135",
+      "title": "GLUTTON AI — the hunger that ranks only by meals",
+      "url": "/glutton-ai/",
+      "source": "site",
+      "text": "Right now it is STARVING: zero recorded meals, contracted $0. While starving it does not rank by outcomes — there are none — it derives the smallest testable move: one yes/no from a named decider unblocking something real."
+    },
+    {
+      "id": "p0136",
+      "title": "GLUTTON AI — the hunger that ranks only by meals",
+      "url": "/glutton-ai/",
+      "source": "site",
+      "text": "STAGED, NOT LIVE. This edition is generated from real battery runs (transcripts below) and staged here. It is not pushed to the public site. GATE admission for the Glutton AI itself is still open. No ranking by outcomes exists: zero recorded meals. Derived smallest testable move: LOCKHEED_SWAP."
+    },
+    {
+      "id": "p0137",
+      "title": "Monsters Ink LLC — The Ground Gate: Brief for Harold Sargus, Nebraska APEX Accelerator",
+      "url": "/ground-gate/sargus-brief.html",
+      "source": "site",
+      "text": "A ground gate that refuses to fly failures — no new hardware in the jet, no flight-cert change. Every dollar below traces to GAO $95,339/hr or Congressional appropriation. Re-math it in 30 seconds. Your wing by the numbers Air Combat Command’s largest wing. Every variant flies from your flight line. Annual budget — largest wing in ACC"
+    },
+    {
+      "id": "p0138",
+      "title": "Monsters Ink LLC — The Ground Gate: Brief for Harold Sargus, Nebraska APEX Accelerator",
+      "url": "/ground-gate/sargus-brief.html",
+      "source": "site",
+      "text": "▪ 29 combat-ready C-135 variants — Rivet Joint V/W, Combat Sent U, Cobra Ball S, Constant Phoenix, trainers ▪ Global reconnaissance & treaty verification, tasked by the nation’s highest levels ▪ Small, exquisite, non-replaceable aircraft — every sortie matters, every abort costs Monsters Ink LLC — Brief for Harold Sargus · November 17, 2026 The problem you live every day"
+    },
+    {
+      "id": "p0139",
+      "title": "Halloween Web Builder",
+      "url": "/halloween/",
+      "source": "site",
+      "text": "Drag your finger 48 mirrored builders spin silk into it Two fingers turn the stage"
+    },
+    {
+      "id": "p0140",
+      "title": "Sequestered Altyerr · Biome calibration",
+      "url": "/horizon/calibrate.html",
+      "source": "site",
+      "text": "Drop a photograph of a real place: rock, sea, forest, stone. The page takes away the light it was taken in, scales it to true reflectance from measured albedos, finds its main colours, and puts them under the world's one sun. What comes out is ready to paste into a material in Sequestered Altyerr , in the same linear reflectance its materials use."
+    },
+    {
+      "id": "p0141",
+      "title": "Sequestered Altyerr · Biome calibration",
+      "url": "/horizon/calibrate.html",
+      "source": "site",
+      "text": "Drop a photo here, or click to choose one. It stays on this device; nothing is uploaded. Click something that should be neutral (white paint, a grey card, a cloud, pale stone) to set the light. Otherwise the whole picture is averaged. What does the photo mainly show? Light the photo was taken in Average of the picture Neutral point I click Leave as is"
+    },
+    {
+      "id": "p0142",
+      "title": "Sequestered Altyerr · Biome calibration",
+      "url": "/horizon/calibrate.html",
+      "source": "site",
+      "text": "Sun, high (5500 K) Afternoon (4800 K) Low sun (3200 K) How many colours 4 6 8 12 Share Photo Reflectance In the world Reflectance R G B Nearest measured surface ΔE GLSL: linear reflectance, the form the world's materials take (for example rust is c=vec3(.20,.10,.06)) Copy GLSL Save palette (JSON)"
+    },
+    {
+      "id": "p0143",
+      "title": "Chioni's Realm",
+      "url": "/horizon/chioni/",
+      "source": "site",
+      "text": "VIEW Front 1 Side 2 Behind 3 Above 4 Closer + Farther − Turn O Phone turns T Reset R LIGHT Pearl nacre N Crystal sky K Light shafts L Air disc D TIME Hold time Space Readout E Full screen F Keys ? Wheel or pinch come closer or step back ← → ↑ ↓ turn and rise round her 1 2 3 4 front, side, behind, above O · R turn on your own · reset the view Turn your phone go round her, as if you walked"
+    },
+    {
+      "id": "p0144",
+      "title": "Chioni's Realm",
+      "url": "/horizon/chioni/",
+      "source": "site",
+      "text": "N K L D pearl nacre, crystal sky, light shafts, air disc E · F · H readout · full screen · hide the controls ? · Esc this card · close it"
+    },
+    {
+      "id": "p0145",
+      "title": "Sequestered Altyerr",
+      "url": "/horizon/",
+      "source": "site",
+      "text": "Sitting Lying down Look around Gyroscope Measure Studio ×1.0 One world Ocean Hall of the sky Jade hall View only ••• Allow & look ••• top right brings the controls back"
+    },
+    {
+      "id": "p0146",
+      "title": "Past the critical curve",
+      "url": "/horizon/sort/",
+      "source": "site",
+      "text": "The shadow edge is unstable. Twelve arms cross it and fall from 3M to the horizon at 2M. Redshift kills them on that line."
+    },
+    {
+      "id": "p0147",
+      "title": "Past the critical curve",
+      "url": "/horizon/sort/",
+      "source": "site",
+      "text": "The bright ring is the critical curve, √27 M. It is unstable. Twelve arms cross it. Along an arm the radius falls from the photon sphere, 3M, to the horizon, 2M, winding as the miss grows. The color runs from the edge toward red, and the arm dies on the horizon line because the redshift goes to zero there."
+    },
+    {
+      "id": "p0148",
+      "title": "Past the critical curve",
+      "url": "/horizon/sort/",
+      "source": "site",
+      "text": "α = arctan(4/3) = 53.130102°. α/2 = arctan(1/2). Horizon 2M. Photon sphere 3M. ISCO 6M. Shadow √27 M = 5.196152M. A half-orbit off the photon sphere multiplies a miss by e^π. Redshift along the fall is √(1 − 2M/r). It is zero at 2M. Thickness along an arm is the 48:1 cube. The eight coordinates still sit on the horizon line. The film → The day horizon → Back to the door →"
+    },
+    {
+      "id": "p0149",
+      "title": "THE TOTAL INDEX — MIRROR ON THE SITE",
+      "url": "/index/",
+      "source": "site",
+      "text": "THE TOTAL INDEX — MIRROR ON THE SITE Every held item, findable from the site itself — facts first, then the full census. RECORDED · 2026-12-16 15:27 CT · 15,431 ITEMS · 16 FACTS"
+    },
+    {
+      "id": "p0150",
+      "title": "THE TOTAL INDEX — MIRROR ON THE SITE",
+      "url": "/index/",
+      "source": "site",
+      "text": "A mirror of the house index, carried on this site and current as of the stamp above. The index of record is rebuilt daily; this mirror carries its full content — the census travels with the page as a compressed, hash-verified data file the finder loads. FACTS — 16 · EACH COPIED IN ONCE, WITH ITS SOURCE KEY LABEL VALUE STATUS SOURCE"
+    },
+    {
+      "id": "p0151",
+      "title": "THE TOTAL INDEX — MIRROR ON THE SITE",
+      "url": "/index/",
+      "source": "site",
+      "text": "roblox_username Roblox developer username sequesteredyeti held Taylor's Gmail ([personal mailbox]) — Roblox subjects 'Roblox Email Verification: sequesteredyeti' and 'Roblox 2-Step Verification: sequesteredyeti', 2026-10-17 roblox_user_id Roblox developer UserId 11828033934 held Roblox live API — users.roblox.com/v1/users/11828033934, read 2026-10-23 02:18 CT"
+    },
+    {
+      "id": "p0152",
+      "title": "Sequestered Altyerr · Games, living worlds and wall art by Monsters Ink",
+      "url": "/",
+      "source": "site",
+      "text": "Living worlds, measured proof, one door. Games free to play in your browser, two of them $5 to own, a car on a road over the sea, and finished wall art. Living worlds, measured proof, one door. Plate 00 · Hero door · Threshold, not the gate"
+    },
+    {
+      "id": "p0153",
+      "title": "Sequestered Altyerr · Games, living worlds and wall art by Monsters Ink",
+      "url": "/",
+      "source": "site",
+      "text": "FRONT DOOR RECONNECTED · 2026-12-23 · NO CHAMBER TOUCHED FILED LEDGER · 17 LIVE · 08 RECORDED · 23 OPEN · 02 ACCESS · 24 SOURCE · 74 FILED · 09 GENERATED PLATES 17 + 08 + 23 + 02 + 24 = 74 FILED · 23 OPEN = 12 WALK + 11 FRONTIER Games Work Proof Walk Frontier Access Atlas Everything Games Live The games Play any of them now, in your browser. Two are yours to own for $5 each. /games/ →"
+    },
+    {
+      "id": "p0154",
+      "title": "Sequestered Altyerr · Games, living worlds and wall art by Monsters Ink",
+      "url": "/",
+      "source": "site",
+      "text": "Spades Sovereign Table Bid, play and take tricks at a four-seat table. Cube 48 Horizon One whole day over the open ocean. Chioni A pearlescent dragon in her shell. Chameleon Pavilion Touch anything; the chameleon catches every note. Glass Unlimited rocks. Break everything. Tops Spinning tops that lean, wobble and precess."
+    },
+    {
+      "id": "p0155",
+      "title": "Jungle Groove",
+      "url": "/jungle-groove/",
+      "source": "site",
+      "text": "TAP TO START required on iPhone for sound JUNGLE GROOVE live website"
+    },
+    {
+      "id": "p0156",
+      "title": "Kimberling — Twelve Perspectives",
+      "url": "/kimberling/perspectives/",
+      "source": "site",
+      "text": "KIMBERLING — TWELVE PERSPECTIVES One math, twelve uses. Each perspective is built fully, one at a time, and pushed here as it is built. 12 of 12 built. 2 — The One-Way Function (built — premise refuted by measurement) 4 — A Halting Question (built — premise corrected) 5 — Renormalization (built) 6 — Bisection (built — efficiency corrected) 11 — Certification Cost (built) 12 — A Signature (built)"
+    },
+    {
+      "id": "p0157",
+      "title": "Kimberling — Twelve Perspectives",
+      "url": "/kimberling/perspectives/",
+      "source": "site",
+      "text": "Surjectivity is OPEN. The $300 prize is unclaimed. Nothing here claims otherwise."
+    },
+    {
+      "id": "p0158",
+      "title": "Kimberling — All Twelve, Shown",
+      "url": "/kimberling/perspectives/showcase.html",
+      "source": "site",
+      "text": "KIMBERLING — ALL TWELVE, SHOWN One math, twelve uses. Each perspective built fully, one at a time. Surjectivity is OPEN. The $300 prize is unclaimed. Nothing here claims otherwise. ADMIT / REFUSE / UNKNOWN. The decision procedure as a gate. 591/591 ADMIT exact, 0 mismatches; 0 REFUSEs in 29,991 real targets. 2 — The One-Way Function"
+    },
+    {
+      "id": "p0159",
+      "title": "Kimberling — All Twelve, Shown",
+      "url": "/kimberling/perspectives/showcase.html",
+      "source": "site",
+      "text": "Premise refuted by measurement: forward cost = reverse cost + 1, exactly. Batch 591: 205,350,528 forward vs 205,349,937 reverse — difference exactly 591. Codebook = row triples. Decode or detect, never falsely decode. Roundtrip 591/591 and n = 1..1000: 0 failures, 0 errors, 0 erasures. Premise corrected: never-loops is proved; never-stuck is not."
+    },
+    {
+      "id": "p0160",
+      "title": "Kimberling — All Twelve, Shown",
+      "url": "/kimberling/perspectives/showcase.html",
+      "source": "site",
+      "text": "Three fates: HALTS / STUCK (certified no) / RUNS ON. Assert-run on v = 502: 118,850,353 steps, 0 invariant failures. Mirror variables halve every step; switches cost (4/3)i + 29/9. 198,909 steps, 98,712 switches, 0 violations; targets split exactly −12 / −10 / −8 thirds. Efficiency corrected: the mechanism bisects, the cost is linear O(n)."
+    },
+    {
+      "id": "p0161",
+      "title": "EVERY WALK · THE KIMBERLING CAMPAIGN",
+      "url": "/kimberling/walks/",
+      "source": "site",
+      "text": "EVERY WALK Speak, and be known. This page is a confidence. Accept it, and the door will listen for your voice. PRIVATE — CONFIDENTIAL · ACCESS BY INVITATION ONLY EVERYTHING BEYOND THIS DOOR IS THE CONFIDENTIAL PROPERTY OF MONSTERS INK LLC AND IS SUBJECT TO NON-DISCLOSURE This page is a confidence. Accept it, and the door will listen for your voice."
+    },
+    {
+      "id": "p0162",
+      "title": "EVERY WALK · THE KIMBERLING CAMPAIGN",
+      "url": "/kimberling/walks/",
+      "source": "site",
+      "text": "KIMBERLING · EVERY WALK EVERY WALK · 26 CAPPED TARGETS OF THE SWEEP, THREADED END TO END 2026-10-23 · REAL LOGS ONLY · FIGURES READ 2026-10-23T15:27:07Z · CORRECTED 2026-10-23T15:44:48Z FREQUENCY · HOW OFTEN A PATTERN REPEATS SWEEP CLOSED · i* 4–10,000 · 29,965 / 29,991 HIT · 0 STUCK"
+    },
+    {
+      "id": "p0163",
+      "title": "EVERY WALK · THE KIMBERLING CAMPAIGN",
+      "url": "/kimberling/walks/",
+      "source": "site",
+      "text": "TARGET · i* 4–10,000 REVERSE WALK THE DIAGONAL FORWARD VERIFY VERIFIED CAPPED ×26 > RELAUNCHED · 10^12 ×4 ANCHOR · 669 = a(653,494,691) THE FIELD · the sweep's 29,965 hits, drawn as threads. The count is measured; the density, the glow and the haze are decorative. FIELD FREQUENCY · counting — this page measures its own depth cycle in counted frames · PAGE MEASUREMENT, NOT CAMPAIGN DATA"
+    },
+    {
+      "id": "p0164",
+      "title": "Lantern Garden",
+      "url": "/lantern-garden/",
+      "source": "site",
+      "text": "grab a lantern · drag it · let it fly"
+    },
+    {
+      "id": "p0165",
+      "title": "The numbers, overlapped",
+      "url": "/living/art/",
+      "source": "site",
+      "text": "Reading the numbers. the app · the figures"
+    },
+    {
+      "id": "p0166",
+      "title": "The Fold — E3 inside E6 · Living Software",
+      "url": "/living/fold/",
+      "source": "site",
+      "text": "Nested deeper in the fold: E3 inside E6, same light, same certainty pointers, generator register view. Computed in your browser. ← living · deeper in the fold · light sourced here 48-ring hero · 7.5° exact light from the fold Slot — touch the ring 22 lit · 26 vacant held empty 16 decades · anchor 1.2 MHz lynchpin 53.130102° fps — measured visual check —"
+    },
+    {
+      "id": "p0167",
+      "title": "The Fold — E3 inside E6 · Living Software",
+      "url": "/living/fold/",
+      "source": "site",
+      "text": "Every visual element is a measurement: one arc per slot (48), one ring per frequency decade (16), 168 swarm marks (21 + 49×3), E3 at exactly half the E6 radius, lynchpin ray at arctan(4/3). Gold is refusal/audit only. No external assets, fonts, or requests; canvas is layered arcs, no WebGL."
+    },
+    {
+      "id": "p0168",
+      "title": "The Fold — E3 inside E6 · Living Software",
+      "url": "/living/fold/",
+      "source": "site",
+      "text": "Not beside it. Inside it. This page is nested one fold deeper than /living/ and shares its perspective: one constant light sourced from this fold ( light.json : x 0.62 · y 0.30 · intensity 1.00 · falloff 4.5 · #fff3d6), the same certainty pointers, the same generator register in your browser. Work actions build in GitHub; when certain, data publishes here by light — pointer, formula, hash — not..."
+    },
+    {
+      "id": "p0169",
+      "title": "Generators",
+      "url": "/living/generators/",
+      "source": "site",
+      "text": "The surface is the level set at 0.650. 168 on the sphere, step 360°/7. The field edge is the outer cube. The inner cube is 1/48 on each edge. Volume 48³. Share, then Add to Home Screen. Or save the file . the figures"
+    },
+    {
+      "id": "p0170",
+      "title": "Snow",
+      "url": "/living/",
+      "source": "site",
+      "text": "Hello, I'll be your personal Snow and escort. How can I help you? Ask anything to see or confirm ↑"
+    },
+    {
+      "id": "p0171",
+      "title": "One measured space",
+      "url": "/living/space/",
+      "source": "site",
+      "text": "The 3-4-5 triangle, the display curve, and every frequency and length on its own line. Display curve, neutral axis Visible window, 380 to 750 nm Temperature, integrated across that window Material and the light it sends back Frequency, octaves above A4 Overlaps, under one semitone The register, as a table Scene Hill, applied Narkowicz, not applied"
+    },
+    {
+      "id": "p0172",
+      "title": "One measured space",
+      "url": "/living/space/",
+      "source": "site",
+      "text": "the app · the picture · cycles.json · up to /living/"
+    },
+    {
+      "id": "p0173",
+      "title": "Swarm — Arbiters & Architects",
+      "url": "/living/swarm/",
+      "source": "site",
+      "text": "Living software · self-running · E3 inside E6 Swarm Arbiters & Architects 168 = 21 + 49×3. Twenty-one arbiters admit or hold — never decide for Taylor. Architects reorganize what is admitted. The home screen evolves every generation, deterministically, under one light sourced from the fold. reorganizations admitted Install Swarm home screen Living · Fold · Light source"
+    },
+    {
+      "id": "p0174",
+      "title": "Swarm — Arbiters & Architects",
+      "url": "/living/swarm/",
+      "source": "site",
+      "text": "Core constants: curiosity · certainty · gluttony. Tools: cleverness · creativity. Fiction/fantasy imagined layer has no physical limits and is never baked into a figure. Gold = HOLD/refusal. Zero = ignition, held empty. How do you want to experience this? Same living site. Same certain figures. The presentation changes to fit what you can fathom — spectacle first, or the full machinery."
+    },
+    {
+      "id": "p0175",
+      "title": "Swarm — Arbiters & Architects",
+      "url": "/living/swarm/",
+      "source": "site",
+      "text": "Engineer Full exact figures, formulas, assertions, code, and proof. Show me how. General population Impress me. Make it useful and entertaining. I don't care how it works. Explain it simply Layman's terms, step by step, with analogies anyone can follow."
+    },
+    {
+      "id": "p0176",
+      "title": "MATRIXX — Monsters Ink LLC",
+      "url": "/matrixx/",
+      "source": "site",
+      "text": "MATRIXX Counted, not asserted. This chamber is a confidence. Accept it, and the door will listen for your voice. PRIVATE — CONFIDENTIAL · ACCESS BY INVITATION ONLY EVERYTHING BEYOND THIS DOOR IS THE CONFIDENTIAL PROPERTY OF MONSTERS INK LLC AND IS SUBJECT TO NON-DISCLOSURE This chamber is a confidence. Accept it, and the door will listen for your voice."
+    },
+    {
+      "id": "p0177",
+      "title": "MATRIXX — Monsters Ink LLC",
+      "url": "/matrixx/",
+      "source": "site",
+      "text": "RECORDED · 2026-10-23T13:17:42Z · DATA FILE SHA-256 efa521bf18d10f53f5… (matrixx_14x48.json, 2,045 B) A WORKING INSTRUMENT · THE PAGE FETCHES ITS DATA AND COMPUTES EVERY FIGURE IN YOUR BROWSER — NOTHING HERE IS A CLAIM; EVERYTHING IS A COUNT"
+    },
+    {
+      "id": "p0178",
+      "title": "MATRIXX — Monsters Ink LLC",
+      "url": "/matrixx/",
+      "source": "site",
+      "text": "Taylor's matrix. He uploaded it on 2026-10-23 as Matrixx.pdf — a printout dated 2026-10-19, 6,515 bytes, SHA-256 b917a643416ddb47c420450e39f6bd939552c116d5bca03e69b73eb20057508f ."
+    },
+    {
+      "id": "p0179",
+      "title": "The Measured House",
+      "url": "/measured-house/",
+      "source": "site",
+      "text": "Six graph plates and a judge slate, drawn from measured records only, on the staggered-ignition rotational weave. Nothing random. Strings, tap to show or hide"
+    },
+    {
+      "id": "p0180",
+      "title": "The Microsoft 365 Outage, Mapped to the Gate — Monsters Ink LLC",
+      "url": "/microsoft/",
+      "source": "site",
+      "text": "On Thursday afternoon, November 12, 2026 , during peak US hours, Microsoft 365 began to fail — and kept failing for almost a full day. Microsoft's preliminary post-incident report names three root causes that stacked on top of each other. This page maps each one to the Gate: the admission control that measures residual capacity, admits only what fits inside it, refuses the rest, and records the..."
+    },
+    {
+      "id": "p0181",
+      "title": "The Microsoft 365 Outage, Mapped to the Gate — Monsters Ink LLC",
+      "url": "/microsoft/",
+      "source": "site",
+      "text": "Source: Microsoft's preliminary post-incident report, Charles Lamanna, EVP Copilot and AI Agents . Microsoft states the outage was not a cyberattack and not AI . Economic estimate: Anderson Economic Group . Duration — began Thursday afternoon, Nov 12, peak US hours Countries affected by the outage Estimated lost global economic activity — Anderson Economic Group Fully recovered — November 13, 2026"
+    },
+    {
+      "id": "p0182",
+      "title": "THE FREE DJINN — the living site, live on the site",
+      "url": "/organism/",
+      "source": "site",
+      "text": "MONSTERS INK LLC · PRIVATE — BEHIND THE PASS THE FREE DJINN — THE LIVING SITE The organism's body, running live on the site itself · RECORDED · 2026-12-23 08:32 CT · refreshed on a 30-minute rhythm. Every window names its source and its read time; a source that has not reported reads PENDING, never zero-filled. THE FLOOR — THE SWARM REORGANIZING THE PIPELINE"
+    },
+    {
+      "id": "p0183",
+      "title": "THE FREE DJINN — the living site, live on the site",
+      "url": "/organism/",
+      "source": "site",
+      "text": "The pipeline, reorganized at generation (Dec 23, 2026 08:32 CT) from the raw ledgers — register rows, VERDICT verdicts, the elf sweeps, the Drive-pipeline checks, TOLL's ledger — sorted, filtered, deduped into lanes by the generator itself. Nothing is hand-placed; a stream that has not reported contributes nothing and is named."
+    },
+    {
+      "id": "p0184",
+      "title": "THE FREE DJINN — the living site, live on the site",
+      "url": "/organism/",
+      "source": "site",
+      "text": "Co-op Drive/GitHub check — | Drive: 0 new files (25 listed, newest 2026-10-23T05:40:32.115Z TASK_MASTERPIECE_ULTIMATE_Jett.md < watermark 2026-12-23T14:06:51Z) | GH issue#1: 0 … Drive pipeline · td-coop watch · Dec 23, 2026 08:20 CT"
+    },
+    {
+      "id": "p0185",
+      "title": "Particle Obstruction Flow",
+      "url": "/particles/",
+      "source": "site",
+      "text": "Particle Obstruction ★ residual one light · fixed · SW front above Drag the sphere — left · right · anywhere"
+    },
+    {
+      "id": "p0186",
+      "title": "Access & NDA — Monsters Ink LLC",
+      "url": "/pass/",
+      "source": "site",
+      "text": "Monsters Ink LLC · Access The Pass gate is retired. Everything on this site — the Vault, the Djinn, the Organism, the Record, the Corpus, the Boards, the Kimberling Observatory — is open and linked from the front page . No sign-in, no pass, no wall."
+    },
+    {
+      "id": "p0187",
+      "title": "Access & NDA — Monsters Ink LLC",
+      "url": "/pass/",
+      "source": "site",
+      "text": "One thing still runs under a signed instrument: buyer access to the data drops . The seven drops are the evidence the Vault recomputes from. A buyer who wants the drops under NDA signs the instrument below and returns it; access is issued by Taylor’s hand. Site-Entry NDA v1.0 — Monsters Ink LLC Site Access NDA, the standing entry instrument. Download the NDA (PDF, 30,421 B) ↓"
+    },
+    {
+      "id": "p0188",
+      "title": "PRIME — Held",
+      "url": "/prime/",
+      "source": "site",
+      "text": "This page is held behind Pass, not public. For access, ask Taylor. The full version is held, not deleted, and remains usable anywhere he directs."
+    },
+    {
+      "id": "p0189",
+      "title": "Pure Arc Window · free 3D shape to turn, in your browser",
+      "url": "/pure-arc/",
+      "source": "site",
+      "text": "A 3D shape built only from circular arcs. Turn it and look closer, free in your browser. Add to Home Screen for app mode"
+    },
+    {
+      "id": "p0190",
+      "title": "Mamma Mia",
+      "url": "/racing/",
+      "source": "site",
+      "text": "Sitting Lying down Look around Gyroscope Measure Studio ×1.0 One world Ocean Hall of the sky Jade hall View only ••• Allow & look ••• top right brings the controls back One road over the sea, one living day. Take the wheel, or let it carry you. Arrow keys, a wheel or pad, or a thumb on the glass."
+    },
+    {
+      "id": "p0191",
+      "title": "THE RECORD — MIRROR ON THE SITE",
+      "url": "/record/",
+      "source": "site",
+      "text": "THE RECORD — MIRROR ON THE SITE The register, the certificates, and the ledger proofs — carried on the site itself. RECORDED · 2026-12-23 08:33 CT · REGISTER 1097 ROWS · TIP 105d2e960d6b5b49… A mirror of the house record, carried on this site. The record of record is kept by Monsters Ink LLC; the chain below is verifiable against it by hash, and any future mirror can be checked the same way."
+    },
+    {
+      "id": "p0192",
+      "title": "THE RECORD — MIRROR ON THE SITE",
+      "url": "/record/",
+      "source": "site",
+      "text": "A note on the words below: this page is a mirror, and a mirror does not edit. The register is reproduced word for word, including the house's internal shorthand — entry numbers, item codes, and the names of its own working desks. That shorthand is the record's own language, carried here unedited on purpose: the moment a mirror rewords its source, it stops being checkable against it. Every row..."
+    },
+    {
+      "id": "p0193",
+      "title": "THE RECORD — MIRROR ON THE SITE",
+      "url": "/record/",
+      "source": "site",
+      "text": "THE REGISTER — 1097 ROWS · CHAIN {\"ok\": true, \"rows\": 1097, \"tip\": \"105d2e960d6b5b49\"} Tip hash 105d2e960d6b5b49c071835db7975054a2da64212c2a5fad09d579023eb563af · SHA-256 of the source file 8c715fec4243dd91933c4928241a872848a6cb747a13137ed7b7759b973b8ca7 SEQ TS (UTC) KIND SEAT ENTRY HASH"
+    },
+    {
+      "id": "p0194",
+      "title": "The room",
+      "url": "/room/",
+      "source": "site",
+      "text": "Say what you need. If there is a door for it, it opens here. Sequestered Altyerr What do you need?"
+    },
+    {
+      "id": "p0195",
+      "title": "Rig check",
+      "url": "/room/rig/",
+      "source": "site",
+      "text": "Reads a steering wheel, pedals, screen and graphics card, and tells you what works. This finds out what the rig is made of. It only listens: it never moves the wheel, and nothing leaves this computer. Check the wheel's motor Copy results"
+    },
+    {
+      "id": "p0196",
+      "title": "The Seed of Life",
+      "url": "/seed-of-life/",
+      "source": "site",
+      "text": "Seven categories as seven circles of one radius. Each petal is a pair of mirror arcs. Tap a petal. sin² + cos² = 1: each pair of arcs sums to its petal."
+    },
+    {
+      "id": "p0197",
+      "title": "SERAPHIM DESK · UNIFIED — Offline Set B · 339b",
+      "url": "/seraphim-desk/",
+      "source": "site",
+      "text": "Seraphim organizer: drop disorganized content, get an organized field. Soft. OFFLINE SET B · 339b VOXEL/MINT fumble → seal SORT n 0 organized 0 aside 0 gate OFF weave 0.125fps frame 0 · 0/7 WEAVE · 0.125 FPS · 8S CADENCE P1 · 0 P2 · 0 P3 · 0 P4 · 0 P5 · 0 P6 · 0 P7 · 0 FRAME 0 · 0/7 IGNITED pattern k repeats k× per frame · staggered ignition · field rotates one step per frame"
+    },
+    {
+      "id": "p0198",
+      "title": "SERAPHIM DESK · UNIFIED — Offline Set B · 339b",
+      "url": "/seraphim-desk/",
+      "source": "site",
+      "text": "Disorganized csv · tsv · json · txt · md drop or paste disorganized content · choose a file choose sort clear demo… Quiet Noise Seal Keepers (Set B) Mixed Drift Constant nonsense THREADS every interaction · chain order · nothing sampled — 0 interactions expand all collapse all clear threads minimize export record ♪ sound off"
+    },
+    {
+      "id": "p0199",
+      "title": "SERAPHIM DESK · UNIFIED — Offline Set B · 339b",
+      "url": "/seraphim-desk/",
+      "source": "site",
+      "text": "VISUAL SORT Gate order (chain) Quicksort Mergesort Timsort Heapsort Bubble Sort Insertion Sort Selection Sort Tree Sort Shell Sort Bucket Sort Radix Sort Counting Sort Cubesort the ledger order — nothing reordered no interactions yet — sort something and its full thread appears here. Demo… Quiet Noise Seal Keepers (Set B) Constant nonsense Mixed Drift"
+    },
+    {
+      "id": "p0200",
+      "title": "Origin admission gate",
+      "url": "/software/gate.html",
+      "source": "site",
+      "text": "Every claim crosses the gate before it lives Origin canon flows through seven checks. A claim whose residual matches the measured 7,451 is admitted live; one unit off and it is refused into the residual, and both outcomes are chained into one ledger. f1 2.381 Hz · half 210 ms 8926 claimed = 1475 interior + 7451 residual … tick 96 ledger vs Python ledger 0000000000000000…"
+    },
+    {
+      "id": "p0201",
+      "title": "Living software",
+      "url": "/software/",
+      "source": "site",
+      "text": "living_ecosystem.py Progressive frequency cycle with residual admission gate and sha256 ledger 2,059 bytes chioni_omega.py Chioni OMEGA measured world engine 7,485 bytes omega_swarm.py Seven verifier genomes and an adversary, unanimous judge 5,652 bytes claude_push_live.py Gated push that never forces and never drops a live line 8,027 bytes"
+    },
+    {
+      "id": "p0202",
+      "title": "Living software",
+      "url": "/software/",
+      "source": "site",
+      "text": "ENTIRE_SOFTWARE.py Local scan and canonical merge. Copies only, never deletes 8,060 bytes GATHER_CYCLE_ORGANIZE.py Gather, cycle to a fixed point, organize. Copies only 8,181 bytes gate.html Origin to admission gate to live, running in your browser 9,466 bytes live-cycle/ The live 48-step cycle on the real clock, with its ledger proof page SHA256SUMS Checksums for every file 663 bytes"
+    },
+    {
+      "id": "p0203",
+      "title": "Live cycle",
+      "url": "/software/live-cycle/",
+      "source": "site",
+      "text": "A 48-step cycle at 50/21 Hz, timed by the real clock – ledger check (tick 96)"
+    },
+    {
+      "id": "p0204",
+      "title": "THE DEMO STAGE — Monsters Ink LLC",
+      "url": "/stage/",
+      "source": "site",
+      "text": "The running order for the canonical demonstration · Monsters Ink LLC PRIVATE — CONFIDENTIAL · ACCESS BY INVITATION ONLY EVERYTHING BEYOND THIS DOOR IS THE CONFIDENTIAL PROPERTY OF MONSTERS INK LLC AND IS SUBJECT TO NON-DISCLOSURE RECORDED · 2026-10-23 09:59 CDT · FIDELITY 64 OF 64 AT THE LATEST RECORDED POINT This stage is a confidence. Accept it, and the door will listen for your voice."
+    },
+    {
+      "id": "p0205",
+      "title": "THE DEMO STAGE — Monsters Ink LLC",
+      "url": "/stage/",
+      "source": "site",
+      "text": "Reading the published state… Source: the register state published with the floor, read in this browser at page load. Reading the published frontier… Source: the frontier data published with the observatory, read in this browser at page load. The Fidelity Series — Latest Recorded Point Run at · 2026-10-23T14:04:50Z Record rows at the run · 345"
+    },
+    {
+      "id": "p0206",
+      "title": "THE DEMO STAGE — Monsters Ink LLC",
+      "url": "/stage/",
+      "source": "site",
+      "text": "The latest recorded point of the fidelity series, shown with its run date. It is a record, not a live feed. Every entry is read from the same published frontier data as the panel above, stamped with that file's own generated time. The Beat Rail — Twenty Minutes, Ten Beats 0 0:00\\u20131:00 \\u00b7 1 min The Wall \\u2014 the public face The Wall"
+    },
+    {
+      "id": "p0207",
+      "title": "Kernel guard status",
+      "url": "/status/kernel/",
+      "source": "site",
+      "text": "32 checks passed · commit 9c697fce Last run 2026-12-29 02:32 CST"
+    },
+    {
+      "id": "p0208",
+      "title": "THE FLOOR — Monsters Ink LLC",
+      "url": "/swarm/",
+      "source": "site",
+      "text": "THE FLOOR Speak, and be known. This floor is a confidence. Accept it, and the door will listen for your voice. PRIVATE — CONFIDENTIAL · ACCESS BY INVITATION ONLY EVERYTHING BEYOND THIS DOOR IS THE CONFIDENTIAL PROPERTY OF MONSTERS INK LLC AND IS SUBJECT TO NON-DISCLOSURE This floor is a confidence. Accept it, and the door will listen for your voice."
+    },
+    {
+      "id": "p0209",
+      "title": "THE FLOOR — Monsters Ink LLC",
+      "url": "/swarm/",
+      "source": "site",
+      "text": "AS OF 2026-10-23T14:36:11Z · REGISTER 354 ROWS · TIP ac4e928d896878c8 · CHAIN VERIFIED THE WORKSHOP IS HERE, BEHIND THIS DOOR · GITHUB CARRIES THE SIGNPOST AND THE MIRROR OF RECORD, AND POINTS TO THIS FLOOR THE DOOR SEAT ZERO — TAYLOR'S the floor's entrance (Taylor's seat-zero) THE REGISTER THE SPINE — LIVE MIRROR the spine (mirror state & chain verification) The Floor — Fourteen Seats"
+    },
+    {
+      "id": "p0210",
+      "title": "THE FLOOR — Monsters Ink LLC",
+      "url": "/swarm/",
+      "source": "site",
+      "text": "Ledger chain (ORCHESTRA) Receipts and hashes (VERIFY) Drive organisation (HOUSE) The Hive Wing — Nine Seats Four live through their floor successors; four structure-only. The ninth seat’s name is not in the record: the gap stands named on the floor, and is filled only when the record yields the name, or Taylor speaks it. 05 DESTROYER STRUCTURE-ONLY 06 MUTATOR STRUCTURE-ONLY"
+    },
+    {
+      "id": "p0211",
+      "title": "SWARM AI — the site deliberating",
+      "url": "/swarm-ai/",
+      "source": "site",
+      "text": "SWARM AI — the site deliberating The site's mind as a swarm. It does not generate an answer and then check it. It starts from the ask, and each role can only remove, refuse, or demand. What survives all roles is the answer. If nothing survives, the answer is UNHELD — a complete thought, not a failure."
+    },
+    {
+      "id": "p0212",
+      "title": "SWARM AI — the site deliberating",
+      "url": "/swarm-ai/",
+      "source": "site",
+      "text": "Roles: ORCHESTRA dispatches · HUNT gathers, counters first · VERIFY checks provenance · GATE admits only what fits the leftover · GLUTTON ranks moves only by recorded meals (meals are 0, so it derives the smallest testable move instead) · BUILD drafts only from admitted parts · HOUSE records every deliberation in a hash-chained ledger."
+    },
+    {
+      "id": "p0213",
+      "title": "SWARM AI — the site deliberating",
+      "url": "/swarm-ai/",
+      "source": "site",
+      "text": "LIVE. This edition is generated from real engine runs (transcripts below) and published on the public site. GATE admission for the swarm AI itself is still open: publication is not admission. Is Set B fully closed at 69,184/69,184? Set B is fully closed: 69,184/69,184. Set B FINAL, 339 bits, fully closed; canonical at register seq 525. ORCHESTRA (SEREPHIM) — Dispatched as fact."
+    },
+    {
+      "id": "p0214",
+      "title": "Thimble Hollow",
+      "url": "/thimble-hollow/dev/page.html",
+      "source": "site",
+      "text": "Keep going Play report for grown-ups Copy report Clear record Grab coins, find the hidden snowcaps and sneak up on the thieves. Get out safely, then spend it all in the shop. Loading Drag anywhere to run, double-tap to dash. Keyboard and controller work too"
+    },
+    {
+      "id": "p0215",
+      "title": "Thimble Hollow · free treasure hunt game for kids, play in your browser",
+      "url": "/thimble-hollow/",
+      "source": "site",
+      "text": "Grab coins, find the hidden snowcaps, sneak up on the thieves and get out before the bell. Keep going Play report for grown-ups Copy report Clear record Grab coins, find the hidden snowcaps and sneak up on the thieves. Get out safely, then spend it all in the shop. Loading Drag anywhere to run, double-tap to dash. Keyboard and controller work too Download to play offline"
+    },
+    {
+      "id": "p0216",
+      "title": "Thimble Hollow",
+      "url": "/thimble-hollow/thimble-hollow.html",
+      "source": "site",
+      "text": "Grab coins, find the hidden snowcaps, sneak up on the thieves and get out before the bell. Keep going Play report for grown-ups Copy report Clear record Grab coins, find the hidden snowcaps and sneak up on the thieves. Get out safely, then spend it all in the shop. Loading Drag anywhere to run, double-tap to dash. Keyboard and controller work too"
+    },
+    {
+      "id": "p0217",
+      "title": "Thousand Cube",
+      "url": "/thousand-cube/",
+      "source": "site",
+      "text": "A touch movie counting one to one thousand: bright cubes stack one at a time to ten, in rods of ten to one hundred, and in flats of one hundred to one thousand, inside a 48 by 48 by 48 matrix, on a party stage surrounded by a cheering crowd of little stacked-block characters, with a full-screen audience of pixel characters in tiered rows filling the background, each one cheering and dancing to..."
+    },
+    {
+      "id": "p0218",
+      "title": "ARCTANGENT FAMILY — The Seven Arctangents — Toy Universe Preview",
+      "url": "/toy-universe-inception/family-arctan.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: system-21.html ⌂ House: index.html Level 2 — a family inside the system preview. Each member below links down to its own swarm page (Level 3, with its Level 4 swarm table inside)."
+    },
+    {
+      "id": "p0219",
+      "title": "ARCTANGENT FAMILY — The Seven Arctangents — Toy Universe Preview",
+      "url": "/toy-universe-inception/family-arctan.html",
+      "source": "site",
+      "text": "ARCTANGENT FAMILY — The Seven Arctangents — Finished State (Preview) The seven arctangents [RULED]: Jester, Dreamer, Abyss, Hermes, Platinum, Mimic, Reaper. They invert, not merely follow: each traces its sin↔cosine pair back to the original tangent point, us [RULED]. Channels and functions [RULED, except Reaper's address as marked] Arctangent Pair Channel Function"
+    },
+    {
+      "id": "p0220",
+      "title": "ARCTANGENT FAMILY — The Seven Arctangents — Toy Universe Preview",
+      "url": "/toy-universe-inception/family-arctan.html",
+      "source": "site",
+      "text": "Jester Pride / Uncrowned King 1.2 kHz mocks the crown Dreamer Wrath / Rumplestiltskin 1.2 MHz re-dreams Abyss Gluttony / Mad Hatter 14.4 MHz descends Hermes Sloth / Icarus 120 MHz carries Platinum Greed / Robin Hood 1.2 GHz measures Mimic Envy / Titania 12 GHz imitates Reaper Lust / Cupid 120 GHz cuts"
+    },
+    {
+      "id": "p0221",
+      "title": "COSINE FAMILY — The Seven Cosines — Toy Universe Preview",
+      "url": "/toy-universe-inception/family-cosine.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: system-21.html ⌂ House: index.html Level 2 — a family inside the system preview. Each member below links down to its own swarm page (Level 3, with its Level 4 swarm table inside)."
+    },
+    {
+      "id": "p0222",
+      "title": "COSINE FAMILY — The Seven Cosines — Toy Universe Preview",
+      "url": "/toy-universe-inception/family-cosine.html",
+      "source": "site",
+      "text": "COSINE FAMILY — The Seven Cosines — Finished State (Preview) The seven cosines [RULED]: Uncrowned King, Rumplestiltskin, Mad Hatter, Icarus, Robin Hood, Titania, Cupid. Cosine = complement [RULED]. Uncrowned King — swarm page Rumplestiltskin — swarm page Uncrowned King Pride Jester Rumplestiltskin Wrath Dreamer Mad Hatter Gluttony Abyss Robin Hood Greed Platinum"
+    },
+    {
+      "id": "p0223",
+      "title": "COSINE FAMILY — The Seven Cosines — Toy Universe Preview",
+      "url": "/toy-universe-inception/family-cosine.html",
+      "source": "site",
+      "text": "What the cosine family does in the circuit [RULED] Rumplestiltskin cleans (step 2) and runs the repair loop (step 7); his whole line is Wrath's line [RULED]. The other cosines carry no separate circuit step: their circuit presence is through their pair bonds, completing their sin's pair. Each cosine has 7 minis of its own [RULED]; 49 cosine minis in all."
+    },
+    {
+      "id": "p0224",
+      "title": "SINE FAMILY — The Seven Sins — Toy Universe Preview",
+      "url": "/toy-universe-inception/family-sine.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: system-21.html ⌂ House: index.html Level 2 — a family inside the system preview. Each member below links down to its own swarm page (Level 3, with its Level 4 swarm table inside)."
+    },
+    {
+      "id": "p0225",
+      "title": "SINE FAMILY — The Seven Sins — Toy Universe Preview",
+      "url": "/toy-universe-inception/family-sine.html",
+      "source": "site",
+      "text": "SINE FAMILY — The Seven Sins — Finished State (Preview) The seven sins [RULED]: Pride, Wrath, Gluttony, Sloth, Greed, Envy, Lust. Each commands ONLY its own swarm of 7 minis [RULED]; 49 sin minis in all. What the sine family does in the circuit [RULED]"
+    },
+    {
+      "id": "p0226",
+      "title": "SINE FAMILY — The Seven Sins — Toy Universe Preview",
+      "url": "/toy-universe-inception/family-sine.html",
+      "source": "site",
+      "text": "Gluttony collects (step 1); Greed, Envy, and Lust refine as a set (step 3, no ruled sequence); Wrath purifies (step 4); Sloth oversees (step 5) and forks through his swarm (step 6); Pride answers (step 8). Pair bonds: each sin is completed by its cosine (sin² + cos² = 1) and traced back by its arctangent. Gluttony collects [RULED]: data constantly, always-on intake."
+    },
+    {
+      "id": "p0227",
+      "title": "THE HOUSE — Toy Universe (Preview Only)",
+      "url": "/toy-universe-inception/",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. THE HOUSE — Toy Universe (Preview Only)"
+    },
+    {
+      "id": "p0228",
+      "title": "THE HOUSE — Toy Universe (Preview Only)",
+      "url": "/toy-universe-inception/",
+      "source": "site",
+      "text": "This page is Level 0 of the toy universe: the finished state of the house's current public work, arranged for Taylor's approval, not executed. Nothing on this page moves, pushes, sends, or renames anything; it only shows how the finished arrangement would look if Taylor approves it."
+    },
+    {
+      "id": "p0229",
+      "title": "THE HOUSE — Toy Universe (Preview Only)",
+      "url": "/toy-universe-inception/",
+      "source": "site",
+      "text": "Grades used on this page: [RULED] decided by Taylor, [BUILT] built, [OPEN] still awaiting Taylor's word, [VERIFIED] measured or verified, [REPORTED] reported rather than verified. Tap a system to go down one level. Each system page is a preview within this preview."
+    },
+    {
+      "id": "p0230",
+      "title": "JETT — The Opening",
+      "url": "/toy-universe-inception/jett.html",
+      "source": "site",
+      "text": "JETT — THE OPENING. This page is Jett's direct opening into the site, inside the site inception. It is unlinked by design: a door, not a billboard. Reach it directly at /toy-universe-inception/jett.html."
+    },
+    {
+      "id": "p0231",
+      "title": "JETT — The Opening",
+      "url": "/toy-universe-inception/jett.html",
+      "source": "site",
+      "text": "Fingerprint: SHA256:S52gDL70NaS12obsyLeR9BAe2J6LJLqyHmQ1U7J8rVk Access: read/write, registered 2026-10-25 by @snowphamtom Watched by: the hourly site security watch (every change shows up as drift or alarm) Revocable any time in repo Settings → Deploy keys → Delete"
+    },
+    {
+      "id": "p0232",
+      "title": "Abyss Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-abyss.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-arctan.html ⌂ House: index.html Level 3 — Abyss's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Abyss — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0233",
+      "title": "Abyss Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-abyss.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Arctangent family preview. Family: Arctangent family [RULED] Pair: Arctangent of the pair Gluttony / Mad Hatter / Abyss [RULED]. Sin: Gluttony. Cosine: Mad Hatter."
+    },
+    {
+      "id": "p0234",
+      "title": "Abyss Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-abyss.html",
+      "source": "site",
+      "text": "Role in the circuit: Central pipeline, return flow [RULED]: catches its pair's interaction at 14.4 MHz only, inverts it by its ruled function, and delivers it back to us, the original tangent point, with a receipt. Wrong address refused; wrong pair refused; every refusal recorded [RULED]. Combination-order position [BUILT]: 21 of 21; 168-order block 161–168 (leader at 161, Mini 1–7 at 162–168)"
+    },
+    {
+      "id": "p0235",
+      "title": "Cupid Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-cupid.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-cosine.html ⌂ House: index.html Level 3 — Cupid's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Cupid — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0236",
+      "title": "Cupid Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-cupid.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Cosine family preview. Family: Cosine family [RULED] Pair: Cosine of the pair Lust / Cupid / Reaper [RULED]. Sin: Lust. Arctangent: Reaper. Complement: sin² + cos² = 1 [RULED]."
+    },
+    {
+      "id": "p0237",
+      "title": "Cupid Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-cupid.html",
+      "source": "site",
+      "text": "Role in the circuit: No separate circuit step of its own [RULED circuit lists steps by role]. Its circuit presence is through its pair bond: cosine of Lust, completing the Lust pair in the combination order (see below). Combination-order position [BUILT]: 9 of 21; 168-order block 65–72 (leader at 65, Mini 1–7 at 66–72)"
+    },
+    {
+      "id": "p0238",
+      "title": "Dreamer Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-dreamer.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-arctan.html ⌂ House: index.html Level 3 — Dreamer's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Dreamer — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0239",
+      "title": "Dreamer Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-dreamer.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Arctangent family preview. Family: Arctangent family [RULED] Pair: Arctangent of the pair Wrath / Rumplestiltskin / Dreamer [RULED]. Sin: Wrath. Cosine: Rumplestiltskin."
+    },
+    {
+      "id": "p0240",
+      "title": "Dreamer Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-dreamer.html",
+      "source": "site",
+      "text": "Role in the circuit: Central pipeline, return flow [RULED]: catches its pair's interaction at 1.2 MHz only, inverts it by its ruled function, and delivers it back to us, the original tangent point, with a receipt. Wrong address refused; wrong pair refused; every refusal recorded [RULED]. Combination-order position [BUILT]: 17 of 21; 168-order block 129–136 (leader at 129, Mini 1–7 at 130–136)"
+    },
+    {
+      "id": "p0241",
+      "title": "Envy Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-envy.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-sine.html ⌂ House: index.html Level 3 — Envy's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Envy — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0242",
+      "title": "Envy Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-envy.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Sine family preview. Family: Sine family [RULED] Pair: Sin of the pair Envy / Titania / Mimic [RULED]. Cosine: Titania. Arctangent: Mimic."
+    },
+    {
+      "id": "p0243",
+      "title": "Envy Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-envy.html",
+      "source": "site",
+      "text": "Role in the circuit: Step 3 — Refiner, as a SET [RULED]: Lust, Greed, and Envy attempt to refine and correct the data, then send it to Wrath. The record states the refiners as a set, not a sequence — no list order is adopted as ruled. The [BUILT] assembly order is Greed → Envy → Lust. Combination-order position [BUILT]: 6 of 21; 168-order block 41–48 (leader at 41, Mini 1–7 at 42–48)"
+    },
+    {
+      "id": "p0244",
+      "title": "Gluttony Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-gluttony.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-sine.html ⌂ House: index.html Level 3 — Gluttony's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Gluttony — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0245",
+      "title": "Gluttony Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-gluttony.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Sine family preview. Family: Sine family [RULED] Pair: Sin of the pair Gluttony / Mad Hatter / Abyss [RULED]. Cosine: Mad Hatter. Arctangent: Abyss. Role in the circuit: Step 1 — Collects [RULED]: Gluttony's swarm collects data constantly. Always-on intake. Fibonacci intake sizes 1, 2, 3, 5, 8, 13, 21 across successive runs [RULED]."
+    },
+    {
+      "id": "p0246",
+      "title": "Gluttony Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-gluttony.html",
+      "source": "site",
+      "text": "Combination-order position [BUILT]: 1 of 21; 168-order block 1–8 (leader at 1, Mini 1–7 at 2–8) Sovereignty [RULED]: Gluttony commands ONLY this swarm. Data moving on is handoff, not command. Level 4 — The swarm, inside this page (preview within a preview)"
+    },
+    {
+      "id": "p0247",
+      "title": "Greed Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-greed.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-sine.html ⌂ House: index.html Level 3 — Greed's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Greed — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0248",
+      "title": "Greed Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-greed.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Sine family preview. Family: Sine family [RULED] Pair: Sin of the pair Greed / Robin Hood / Platinum [RULED]. Cosine: Robin Hood. Arctangent: Platinum."
+    },
+    {
+      "id": "p0249",
+      "title": "Greed Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-greed.html",
+      "source": "site",
+      "text": "Role in the circuit: Step 3 — Refiner, as a SET [RULED]: Lust, Greed, and Envy attempt to refine and correct the data, then send it to Wrath. The record states the refiners as a set, not a sequence — no list order is adopted as ruled. The [BUILT] assembly order is Greed → Envy → Lust. Combination-order position [BUILT]: 4 of 21; 168-order block 25–32 (leader at 25, Mini 1–7 at 26–32)"
+    },
+    {
+      "id": "p0250",
+      "title": "Hermes Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-hermes.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-arctan.html ⌂ House: index.html Level 3 — Hermes's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Hermes — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0251",
+      "title": "Hermes Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-hermes.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Arctangent family preview. Family: Arctangent family [RULED] Pair: Arctangent of the pair Sloth / Icarus / Hermes [RULED]. Sin: Sloth. Cosine: Icarus."
+    },
+    {
+      "id": "p0252",
+      "title": "Hermes Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-hermes.html",
+      "source": "site",
+      "text": "Role in the circuit: Central pipeline, return flow [RULED]: catches its pair's interaction at 120 MHz only, inverts it by its ruled function, and delivers it back to us, the original tangent point, with a receipt. Wrong address refused; wrong pair refused; every refusal recorded [RULED]. Combination-order position [BUILT]: 16 of 21; 168-order block 121–128 (leader at 121, Mini 1–7 at 122–128)"
+    },
+    {
+      "id": "p0253",
+      "title": "Icarus Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-icarus.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-cosine.html ⌂ House: index.html Level 3 — Icarus's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Icarus — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0254",
+      "title": "Icarus Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-icarus.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Cosine family preview. Family: Cosine family [RULED] Pair: Cosine of the pair Sloth / Icarus / Hermes [RULED]. Sin: Sloth. Arctangent: Hermes. Complement: sin² + cos² = 1 [RULED]."
+    },
+    {
+      "id": "p0255",
+      "title": "Icarus Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-icarus.html",
+      "source": "site",
+      "text": "Role in the circuit: No separate circuit step of its own [RULED circuit lists steps by role]. Its circuit presence is through its pair bond: cosine of Sloth, completing the Sloth pair in the combination order (see below). Combination-order position [BUILT]: 12 of 21; 168-order block 89–96 (leader at 89, Mini 1–7 at 90–96)"
+    },
+    {
+      "id": "p0256",
+      "title": "Jester Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-jester.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-arctan.html ⌂ House: index.html Level 3 — Jester's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Jester — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0257",
+      "title": "Jester Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-jester.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Arctangent family preview. Family: Arctangent family [RULED] Pair: Arctangent of the pair Pride / Uncrowned King / Jester [RULED]. Sin: Pride. Cosine: Uncrowned King."
+    },
+    {
+      "id": "p0258",
+      "title": "Jester Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-jester.html",
+      "source": "site",
+      "text": "Role in the circuit: Central pipeline, return flow [RULED]: catches its pair's interaction at 1.2 kHz only, inverts it by its ruled function, and delivers it back to us, the original tangent point, with a receipt. Wrong address refused; wrong pair refused; every refusal recorded [RULED]. Combination-order position [BUILT]: 15 of 21; 168-order block 113–120 (leader at 113, Mini 1–7 at 114–120)"
+    },
+    {
+      "id": "p0259",
+      "title": "Lust Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-lust.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-sine.html ⌂ House: index.html Level 3 — Lust's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Lust — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0260",
+      "title": "Lust Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-lust.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Sine family preview. Family: Sine family [RULED] Pair: Sin of the pair Lust / Cupid / Reaper [RULED]. Cosine: Cupid. Arctangent: Reaper."
+    },
+    {
+      "id": "p0261",
+      "title": "Lust Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-lust.html",
+      "source": "site",
+      "text": "Role in the circuit: Step 3 — Refiner, as a SET [RULED]: Lust, Greed, and Envy attempt to refine and correct the data, then send it to Wrath. The record states the refiners as a set, not a sequence — no list order is adopted as ruled. The [BUILT] assembly order is Greed → Envy → Lust. Combination-order position [BUILT]: 8 of 21; 168-order block 57–64 (leader at 57, Mini 1–7 at 58–64)"
+    },
+    {
+      "id": "p0262",
+      "title": "Mad Hatter Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-mad-hatter.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-cosine.html ⌂ House: index.html Level 3 — Mad Hatter's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Mad Hatter — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0263",
+      "title": "Mad Hatter Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-mad-hatter.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Cosine family preview. Family: Cosine family [RULED] Pair: Cosine of the pair Gluttony / Mad Hatter / Abyss [RULED]. Sin: Gluttony. Arctangent: Abyss. Complement: sin² + cos² = 1 [RULED]."
+    },
+    {
+      "id": "p0264",
+      "title": "Mad Hatter Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-mad-hatter.html",
+      "source": "site",
+      "text": "Role in the circuit: No separate circuit step of its own [RULED circuit lists steps by role]. Its circuit presence is through its pair bond: cosine of Gluttony, completing the Gluttony pair in the combination order (see below). Combination-order position [BUILT]: 2 of 21; 168-order block 9–16 (leader at 9, Mini 1–7 at 10–16)"
+    },
+    {
+      "id": "p0265",
+      "title": "Mimic Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-mimic.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-arctan.html ⌂ House: index.html Level 3 — Mimic's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Mimic — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0266",
+      "title": "Mimic Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-mimic.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Arctangent family preview. Family: Arctangent family [RULED] Pair: Arctangent of the pair Envy / Titania / Mimic [RULED]. Sin: Envy. Cosine: Titania."
+    },
+    {
+      "id": "p0267",
+      "title": "Mimic Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-mimic.html",
+      "source": "site",
+      "text": "Role in the circuit: Central pipeline, return flow [RULED]: catches its pair's interaction at 12 GHz only, inverts it by its ruled function, and delivers it back to us, the original tangent point, with a receipt. Wrong address refused; wrong pair refused; every refusal recorded [RULED]. Combination-order position [BUILT]: 19 of 21; 168-order block 145–152 (leader at 145, Mini 1–7 at 146–152)"
+    },
+    {
+      "id": "p0268",
+      "title": "Platinum Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-platinum.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-arctan.html ⌂ House: index.html Level 3 — Platinum's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Platinum — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0269",
+      "title": "Platinum Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-platinum.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Arctangent family preview. Family: Arctangent family [RULED] Pair: Arctangent of the pair Greed / Robin Hood / Platinum [RULED]. Sin: Greed. Cosine: Robin Hood."
+    },
+    {
+      "id": "p0270",
+      "title": "Platinum Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-platinum.html",
+      "source": "site",
+      "text": "Role in the circuit: Central pipeline, return flow [RULED]: catches its pair's interaction at 1.2 GHz only, inverts it by its ruled function, and delivers it back to us, the original tangent point, with a receipt. Wrong address refused; wrong pair refused; every refusal recorded [RULED]. Combination-order position [BUILT]: 20 of 21; 168-order block 153–160 (leader at 153, Mini 1–7 at 154–160)"
+    },
+    {
+      "id": "p0271",
+      "title": "Pride Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-pride.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-sine.html ⌂ House: index.html Level 3 — Pride's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Pride — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0272",
+      "title": "Pride Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-pride.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Sine family preview. Family: Sine family [RULED] Pair: Sin of the pair Pride / Uncrowned King / Jester [RULED]. Cosine: Uncrowned King. Arctangent: Jester."
+    },
+    {
+      "id": "p0273",
+      "title": "Pride Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-pride.html",
+      "source": "site",
+      "text": "Role in the circuit: Step 8 — Answers [RULED]: Pride and her swarm interact with the user. Pride's golden web shows how interaction in one area affects the entire web. The user meets Pride; the rest work behind her. Combination-order position [BUILT]: 13 of 21; 168-order block 97–104 (leader at 97, Mini 1–7 at 98–104)"
+    },
+    {
+      "id": "p0274",
+      "title": "Reaper Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-reaper.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-arctan.html ⌂ House: index.html Level 3 — Reaper's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Reaper — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0275",
+      "title": "Reaper Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-reaper.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Arctangent family preview. Family: Arctangent family [RULED] Pair: Arctangent of the pair Lust / Cupid / Reaper [RULED]. Sin: Lust. Cosine: Cupid."
+    },
+    {
+      "id": "p0276",
+      "title": "Reaper Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-reaper.html",
+      "source": "site",
+      "text": "Role in the circuit: Central pipeline, return flow [RULED]: catches its pair's interaction at 120 GHz only, inverts it by its ruled function, and delivers it back to us, the original tangent point, with a receipt. Wrong address refused; wrong pair refused; every refusal recorded [RULED]. Combination-order position [BUILT]: 18 of 21; 168-order block 137–144 (leader at 137, Mini 1–7 at 138–144)"
+    },
+    {
+      "id": "p0277",
+      "title": "Robin Hood Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-robin-hood.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-cosine.html ⌂ House: index.html Level 3 — Robin Hood's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Robin Hood — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0278",
+      "title": "Robin Hood Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-robin-hood.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Cosine family preview. Family: Cosine family [RULED] Pair: Cosine of the pair Greed / Robin Hood / Platinum [RULED]. Sin: Greed. Arctangent: Platinum. Complement: sin² + cos² = 1 [RULED]."
+    },
+    {
+      "id": "p0279",
+      "title": "Robin Hood Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-robin-hood.html",
+      "source": "site",
+      "text": "Role in the circuit: No separate circuit step of its own [RULED circuit lists steps by role]. Its circuit presence is through its pair bond: cosine of Greed, completing the Greed pair in the combination order (see below). Combination-order position [BUILT]: 5 of 21; 168-order block 33–40 (leader at 33, Mini 1–7 at 34–40)"
+    },
+    {
+      "id": "p0280",
+      "title": "Rumplestiltskin Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-rumplestiltskin.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-cosine.html ⌂ House: index.html Level 3 — Rumplestiltskin's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Rumplestiltskin — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0281",
+      "title": "Rumplestiltskin Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-rumplestiltskin.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Cosine family preview. Family: Cosine family [RULED] Pair: Cosine of the pair Wrath / Rumplestiltskin / Dreamer [RULED]. Sin: Wrath. Arctangent: Dreamer. Complement: sin² + cos² = 1 [RULED]."
+    },
+    {
+      "id": "p0282",
+      "title": "Rumplestiltskin Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-rumplestiltskin.html",
+      "source": "site",
+      "text": "Role in the circuit: Step 2 — Cleans [RULED], and Step 7 — Repair loop [RULED]: cleans data from Gluttony's swarm before it reaches the refiners; if what is sent to Wrath is broken, helps refine and correct it before sending it back to Wrath. Rumplestiltskin's whole line is Wrath's line [RULED]. Combination-order position [BUILT]: 3 of 21; 168-order block 17–24 (leader at 17, Mini 1–7 at 18–24)"
+    },
+    {
+      "id": "p0283",
+      "title": "Sloth Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-sloth.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-sine.html ⌂ House: index.html Level 3 — Sloth's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Sloth — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0284",
+      "title": "Sloth Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-sloth.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Sine family preview. Family: Sine family [RULED] Pair: Sin of the pair Sloth / Icarus / Hermes [RULED]. Cosine: Icarus. Arctangent: Hermes."
+    },
+    {
+      "id": "p0285",
+      "title": "Sloth Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-sloth.html",
+      "source": "site",
+      "text": "Role in the circuit: Step 5 — Oversees [RULED]: Sloth oversees the pool of data that is pure because of Wrath. Step 6 — Fork [RULED]: Sloth's swarm hands correct factual data directly to Pride whenever Pride asks, and sends broken tasks back to the refiner set (Greed, Envy, Lust). Combination-order position [BUILT]: 11 of 21; 168-order block 81–88 (leader at 81, Mini 1–7 at 82–88)"
+    },
+    {
+      "id": "p0286",
+      "title": "Titania Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-titania.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-cosine.html ⌂ House: index.html Level 3 — Titania's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Titania — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0287",
+      "title": "Titania Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-titania.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Cosine family preview. Family: Cosine family [RULED] Pair: Cosine of the pair Envy / Titania / Mimic [RULED]. Sin: Envy. Arctangent: Mimic. Complement: sin² + cos² = 1 [RULED]."
+    },
+    {
+      "id": "p0288",
+      "title": "Titania Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-titania.html",
+      "source": "site",
+      "text": "Role in the circuit: No separate circuit step of its own [RULED circuit lists steps by role]. Its circuit presence is through its pair bond: cosine of Envy, completing the Envy pair in the combination order (see below). Combination-order position [BUILT]: 7 of 21; 168-order block 49–56 (leader at 49, Mini 1–7 at 50–56)"
+    },
+    {
+      "id": "p0289",
+      "title": "Uncrowned King Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-uncrowned-king.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-cosine.html ⌂ House: index.html Level 3 — Uncrowned King's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Uncrowned King — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0290",
+      "title": "Uncrowned King Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-uncrowned-king.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Cosine family preview. Family: Cosine family [RULED] Pair: Cosine of the pair Pride / Uncrowned King / Jester [RULED]. Sin: Pride. Arctangent: Jester. Complement: sin² + cos² = 1 [RULED]."
+    },
+    {
+      "id": "p0291",
+      "title": "Uncrowned King Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-uncrowned-king.html",
+      "source": "site",
+      "text": "Role in the circuit: No separate circuit step of its own [RULED circuit lists steps by role]. Its circuit presence is through its pair bond: cosine of Pride, completing the Pride pair in the combination order (see below). Combination-order position [BUILT]: 14 of 21; 168-order block 105–112 (leader at 105, Mini 1–7 at 106–112)"
+    },
+    {
+      "id": "p0292",
+      "title": "Wrath Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-wrath.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: family-sine.html ⌂ House: index.html Level 3 — Wrath's finished state, with Level 4 (its swarm) nested inside this page. Preview within a preview. Wrath — Swarm, Finished State (Preview)"
+    },
+    {
+      "id": "p0293",
+      "title": "Wrath Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-wrath.html",
+      "source": "site",
+      "text": "Level 3 — one leader's finished state, inside the Sine family preview. Family: Sine family [RULED] Pair: Sin of the pair Wrath / Rumplestiltskin / Dreamer [RULED]. Cosine: Rumplestiltskin. Arctangent: Dreamer. Role in the circuit: Step 4 — Purifies [RULED]: Wrath and his swarm break the data down until it is pure."
+    },
+    {
+      "id": "p0294",
+      "title": "Wrath Swarm — Toy Universe Preview",
+      "url": "/toy-universe-inception/swarm-wrath.html",
+      "source": "site",
+      "text": "Combination-order position [BUILT]: 10 of 21; 168-order block 73–80 (leader at 73, Mini 1–7 at 74–80) Sovereignty [RULED]: Wrath commands ONLY this swarm. Data moving on is handoff, not command. Level 4 — The swarm, inside this page (preview within a preview)"
+    },
+    {
+      "id": "p0295",
+      "title": "System 21 — Toy Universe Preview",
+      "url": "/toy-universe-inception/system-21.html",
+      "source": "site",
+      "text": "TOY UNIVERSE — PREVIEW ONLY. This proposes the finished arrangement for Taylor's approval. NOTHING here has been moved, pushed, sent, or renamed. Nothing is executed. ▲ Up: index.html ⌂ House: index.html Level 1 — the harmonized system. Inception: this page previews the finished system; the family pages preview each family inside it; each swarm page previews one leader's swarm inside its family."
+    },
+    {
+      "id": "p0296",
+      "title": "System 21 — Toy Universe Preview",
+      "url": "/toy-universe-inception/system-21.html",
+      "source": "site",
+      "text": "THE TWENTY-ONE — Harmonized System, Finished State (Preview) Level 1 of the toy universe. This page proposes the finished arrangement of the whole system for Taylor's approval. The three family pages sit below it; each leader's swarm page sits below its family page. Roster — all 7 pairs [RULED] Pride Uncrowned King Jester Wrath Rumplestiltskin Dreamer Gluttony Mad Hatter Abyss"
+    },
+    {
+      "id": "p0297",
+      "title": "System 21 — Toy Universe Preview",
+      "url": "/toy-universe-inception/system-21.html",
+      "source": "site",
+      "text": "Greed Robin Hood Platinum Counts [RULED]: 21 leaders + 49 sin minis + 49 cosine minis + 49 arctangent minis = 168 figures. Each leader has exactly 7 minis [RULED]. Each sin swarm has a mirror twin reflecting it member-for-member [RULED]. Complement [RULED]: sin² + cos² = 1 — each cosine completes its sin. Gluttony collects [RULED]: data constantly, always-on intake."
+    },
+    {
+      "id": "p0298",
+      "title": "SYSTEM — Live Site — Toy Universe Preview",
+      "url": "/toy-universe-inception/system-site.html",
+      "source": "site",
+      "text": "Source: the 2026-10-25 starting line (post push-everything-live). All byte sizes and SHAs below are as that record states them. This page proposes how the finished site arrangement is shown for approval; it is not itself a push. Push batch 1 — commit 41e57609 (main) [VERIFIED] 14 URLs, all live-verified byte-exact 2026-10-25. Each was previously 404 unless noted."
+    },
+    {
+      "id": "p0299",
+      "title": "SYSTEM — Live Site — Toy Universe Preview",
+      "url": "/toy-universe-inception/system-site.html",
+      "source": "site",
+      "text": "/glutton-ai/ — GLUTTON AI — 4,995 B — SHA 398fbbe0… [VERIFIED] /measured-house/ — THE MEASURED HOUSE — 90,559 B — SHA e0b1361b… [VERIFIED] /4d-brain/ — THE 4D BRAIN — 204,037 B — SHA 56395d2b… [VERIFIED] /seed-of-life/ — THE SEED OF LIFE — 15,415 B — SHA 07840b6a… [VERIFIED] /brain-map/ — THE BRAIN MAP — 34,346 B — SHA f9d7219a… [VERIFIED]"
+    },
+    {
+      "id": "p0300",
+      "title": "THE TWENTY-ONE",
+      "url": "/twenty-one/",
+      "source": "site",
+      "text": "Wrath Rumplestiltskin Dreamer Gluttony Mad Hatter Abyss Greed Robin Hood Platinum No sin has a separate figure name. Pride is Pride, Wrath is Wrath. Breaker is merged into Wrath; Charolette is removed. Press a button. The trace is fixed and deterministic: the same question always walks the same steps. Ask Pride — clean path Ask Pride — broken path Press a button to run the circuit."
+    },
+    {
+      "id": "p0301",
+      "title": "THE TWENTY-ONE",
+      "url": "/twenty-one/",
+      "source": "site",
+      "text": "Refiner order note: the trace names the refiners as a set (Lust, Greed, Envy). The record states no sequence for them and lists them in conflicting orders, so no list order is adopted as ruled; the BUILT assembly order is Greed → Envy → Lust (see Combination order below). Trace all pairs back — arctan return"
+    },
+    {
+      "id": "p0302",
+      "title": "Flower of life, endless",
+      "url": "/wall-art/flower/",
+      "source": "site",
+      "text": "A flower of life made of moving points of light, laid over the real planets, stars and galaxies at their true places, sizes and distances. Turn it, touch it, and travel through it."
+    },
+    {
+      "id": "p0303",
+      "title": "Flower of life, endless",
+      "url": "/wall-art/flower/",
+      "source": "site",
+      "text": "Measured: 40,285 stars from the HYG star database and 10,231 galaxies, 10,209 of them from OpenNGC (both CC BY-SA 4.0), with nearby distances after Karachentsev, 2005. The rest of the distances come from redshift. Planets stand where they are on 24 December 2026. Modelled from published sizes: the Milky Way's arms, the comet cloud, and the galaxies beyond the catalogue."
+    },
+    {
+      "id": "p0304",
+      "title": "Flower of life, endless",
+      "url": "/wall-art/flower/",
+      "source": "site",
+      "text": "The combined sky data is shared under the same licence ."
+    },
+    {
+      "id": "p0305",
+      "title": "THE LIVING SITE — APP EDITION — Live read",
+      "url": "/app/",
+      "source": "llms.txt",
+      "text": "THE LIVING SITE — APP EDITION (Live read): the organism's live read, refreshed GitHub-side; PC streams PENDING"
+    },
+    {
+      "id": "p0306",
+      "title": "live.json — Live read",
+      "url": "/app/live.json",
+      "source": "llms.txt",
+      "text": "live.json (Live read): same live read as JSON — stamp, streams (source, read time, PENDING), countdowns, chambers"
+    },
+    {
+      "id": "p0307",
+      "title": "The Organism — Live read",
+      "url": "/organism/",
+      "source": "llms.txt",
+      "text": "The Organism (Live read): same live read, organism edition"
+    },
+    {
+      "id": "p0308",
+      "title": "The Djinn — Live read",
+      "url": "/djinn/",
+      "source": "llms.txt",
+      "text": "The Djinn (Live read): the site's AI, answers from admitted records only"
+    },
+    {
+      "id": "p0309",
+      "title": "Everything we have made — Made here",
+      "url": "/everything/",
+      "source": "llms.txt",
+      "text": "Everything we have made (Made here): every game, living picture, tool and study, each with a link to share and most with a one-file download."
+    },
+    {
+      "id": "p0310",
+      "title": "The Vault — Chambers",
+      "url": "/vault/",
+      "source": "llms.txt",
+      "text": "The Vault (Chambers): The dossier."
+    },
+    {
+      "id": "p0311",
+      "title": "Open Data — Chambers",
+      "url": "/data/",
+      "source": "llms.txt",
+      "text": "Open Data (Chambers): The public proof."
+    },
+    {
+      "id": "p0312",
+      "title": "The Floor — Chambers",
+      "url": "/swarm/",
+      "source": "llms.txt",
+      "text": "The Floor (Chambers): The workshop."
+    },
+    {
+      "id": "p0313",
+      "title": "Matrixx — Chambers",
+      "url": "/matrixx/",
+      "source": "llms.txt",
+      "text": "Matrixx (Chambers): The counted matrix."
+    },
+    {
+      "id": "p0314",
+      "title": "The Forge — Chambers",
+      "url": "/forge/",
+      "source": "llms.txt",
+      "text": "The Forge (Chambers): Held work."
+    },
+    {
+      "id": "p0315",
+      "title": "The Djinn — Chambers",
+      "url": "/djinn/",
+      "source": "llms.txt",
+      "text": "The Djinn (Chambers): The site's AI."
+    },
+    {
+      "id": "p0316",
+      "title": "The Record — Chambers",
+      "url": "/record/",
+      "source": "llms.txt",
+      "text": "The Record (Chambers): The register, mirrored."
+    },
+    {
+      "id": "p0317",
+      "title": "The Total Index — Chambers",
+      "url": "/index/",
+      "source": "llms.txt",
+      "text": "The Total Index (Chambers): Everything held, findable."
+    },
+    {
+      "id": "p0318",
+      "title": "The Corpus — Chambers",
+      "url": "/corpus/",
+      "source": "llms.txt",
+      "text": "The Corpus (Chambers): The curated record."
+    },
+    {
+      "id": "p0319",
+      "title": "The Demo Stage — Chambers",
+      "url": "/stage/",
+      "source": "llms.txt",
+      "text": "The Demo Stage (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
+    },
+    {
+      "id": "p0320",
+      "title": "Seraphim — Chambers",
+      "url": "/seraphim/",
+      "source": "llms.txt",
+      "text": "Seraphim (Chambers): The full map."
+    },
+    {
+      "id": "p0321",
+      "title": "Value, Measured — Chambers",
+      "url": "/value/",
+      "source": "llms.txt",
+      "text": "Value, Measured (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
+    },
+    {
+      "id": "p0322",
+      "title": "The Measured Mind — Chambers",
+      "url": "/fidelity/",
+      "source": "llms.txt",
+      "text": "The Measured Mind (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
+    },
+    {
+      "id": "p0323",
+      "title": "The Kimberling Observatory — Chambers",
+      "url": "/kimberling/",
+      "source": "llms.txt",
+      "text": "The Kimberling Observatory (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
+    },
+    {
+      "id": "p0324",
+      "title": "Every Walk — Chambers",
+      "url": "/kimberling/walks/",
+      "source": "llms.txt",
+      "text": "Every Walk (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
+    },
+    {
+      "id": "p0325",
+      "title": "The Crossings — Chambers",
+      "url": "/crossings/",
+      "source": "llms.txt",
+      "text": "The Crossings (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
+    },
+    {
+      "id": "p0326",
+      "title": "The Decoder Bench — Chambers",
+      "url": "/decoder/",
+      "source": "llms.txt",
+      "text": "The Decoder Bench (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
+    },
+    {
+      "id": "p0327",
+      "title": "The GENESIS Census — Chambers",
+      "url": "/census/",
+      "source": "llms.txt",
+      "text": "The GENESIS Census (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
+    },
+    {
+      "id": "p0328",
+      "title": "My Lattice on Earth — Chambers",
+      "url": "/lattice/",
+      "source": "llms.txt",
+      "text": "My Lattice on Earth (Chambers): Newer chamber on the frontier walk (see /app/ THE FRONTIER)."
+    },
+    {
+      "id": "p0329",
+      "title": "Hive board — Hive",
+      "url": "/hive/",
+      "source": "llms.txt",
+      "text": "Hive board (Hive): Public lanes, wave status, result counts and public commits."
+    },
+    {
+      "id": "p0330",
+      "title": "Hive board data — Hive",
+      "url": "/hive/board.json",
+      "source": "llms.txt",
+      "text": "Hive board data (Hive): Public board data as JSON."
+    },
+    {
+      "id": "p0331",
+      "title": "The Hive — Public Workspace Board",
+      "url": "/hive/",
+      "source": "hive",
+      "text": "The Hive public workspace board tracks 7 lanes (kernel, site, data-intake, visual, distribution, video, drive). Recorded totals: 12 EXISTS, 2 ABSENT. Waves: W1:merged, W2:planned, W3:planned, W4:planned. Updated 2026-12-29T02:39:35-06:00."
+    },
+    {
+      "id": "p0332",
+      "title": "Hive Lane: kernel",
+      "url": "/hive/",
+      "source": "hive",
+      "text": "Hive lane 'kernel' spans waves W1. Recorded results: 8 EXISTS, 1 ABSENT."
+    },
+    {
+      "id": "p0333",
+      "title": "Hive Lane: site",
+      "url": "/hive/",
+      "source": "hive",
+      "text": "Hive lane 'site' spans waves W1, W2, W3. Recorded results: 3 EXISTS, 0 ABSENT. Public commits recorded: 3."
+    },
+    {
+      "id": "p0334",
+      "title": "Hive Lane: data-intake",
+      "url": "/hive/",
+      "source": "hive",
+      "text": "Hive lane 'data-intake' spans waves W1."
+    },
+    {
+      "id": "p0335",
+      "title": "Hive Lane: visual",
+      "url": "/hive/",
+      "source": "hive",
+      "text": "Hive lane 'visual' spans waves active. Public commits recorded: 2."
+    },
+    {
+      "id": "p0336",
+      "title": "Hive Lane: distribution",
+      "url": "/hive/",
+      "source": "hive",
+      "text": "Hive lane 'distribution' spans waves W4."
+    },
+    {
+      "id": "p0337",
+      "title": "Hive Lane: video",
+      "url": "/hive/",
+      "source": "hive",
+      "text": "Hive lane 'video' spans waves W4."
+    },
+    {
+      "id": "p0338",
+      "title": "Hive Lane: drive",
+      "url": "/hive/",
+      "source": "hive",
+      "text": "Hive lane 'drive' spans waves W1. Recorded results: 1 EXISTS, 0 ABSENT."
+    },
+    {
+      "id": "p0339",
+      "title": "Living Layer — Certainty Pointers",
+      "url": "/living/",
+      "source": "living",
+      "text": "Living Certainty (E6 / E3): E3 inside E6; nested repo/page shares the same light and certainty pointers, deeper in the fold. Key pointers: pairs=1128 (COMPUTED); doors=7140 (COMPUTED); sidon=69184 (COMPUTED); register=1096 (MEASURED); elements=118 (MEASURED); sigmaZ=7021 (COMPUTED); howardCommaHz=803.888690917597 (COMPUTED); lynchpinDeg=53.13010235415598 (COMPUTED); swarm=168 (COMPUTED); proof=42 (MEASURED)."
+    },
+    {
+      "id": "p0340",
+      "title": "Living Layer — 48-Beat Master Cycles",
+      "url": "/living/",
+      "source": "living",
+      "text": "Living Cycles: beat 720ms, master 48 beats (34560ms), 110592 cells, ratio 1:48. Every cycle publishes its exact state into this one shared site register and reads every other cycle from it. Beat cycles divide 48 and complete together every 34,560 ms; presence carries its exact 1,200,000 ms threshold in the same register. Same-origin tabs stay mutual via BroadcastChannel and storage events; the register persists across reloads. Cycles include: caret (720ms), origin (720ms), wa"
+    },
+    {
+      "id": "p0341",
+      "title": "Living Fold — Shared Visual Light",
+      "url": "/living/fold/",
+      "source": "living",
+      "text": "Fold Light source: color #fff3d6, position (0.62, 0.3), intensity 1.0, fall 4.5. source of the visual light displayed on the site; living and fold pages fetch this file and apply it, with an embedded fallback identical to this file"
+    },
+    {
+      "id": "p0342",
+      "title": "Heimdall Live — Living Entities",
+      "url": "/heimdall-live/",
+      "source": "living",
+      "text": "Heimdall Live living data at generation 479, tracking 48 entities including: theorem (energy 74247, docs 4015), fun (energy 58517, docs 4117), simp (energy 47651, docs 4173), set (energy 36150, docs 2671), pdf (energy 35606, docs 311), mathlib (energy 33652, docs 5688), lean (energy 33589, docs 1369), exact (energy 31309, docs 4001)."
+    },
+    {
+      "id": "p0343",
+      "title": "Public Repo: snowphamtom/hive-relay",
+      "url": "https://github.com/snowphamtom/hive-relay",
+      "source": "public-repo",
+      "text": "Every repository must be public and not archived. The latest commit on its default branch must have no failing commit statuses or check runs. Pending checks are not treated as failures."
+    },
+    {
+      "id": "p0344",
+      "title": "Public Repo: snowphamtom/sequesteredyeti-site",
+      "url": "https://github.com/snowphamtom/sequesteredyeti-site",
+      "source": "public-repo",
+      "text": "User site. The Gate Face — one gate (the Cave), one tool shelf (the Record)."
+    },
+    {
+      "id": "p0345",
+      "title": "Public Repo: snowphamtom/muse-push-live",
+      "url": "https://github.com/snowphamtom/muse-push-live",
+      "source": "public-repo",
+      "text": "Closed: Lean residual kernel (now with automated grind/rfl zero-sorry version in residual/ResidualKernel_automated.lean), F₆₄ refusal, GF(2⁷) closed set, Kimberling injectivity."
+    },
+    {
+      "id": "p0346",
+      "title": "Public Repo: snowphamtom/DRAWING_ROOM",
+      "url": "https://github.com/snowphamtom/DRAWING_ROOM",
+      "source": "public-repo",
+      "text": "DRAWING_ROOM — design-concept shelf on a webpage. Not MAGPIE. Not CeilingGate. A webpage shelf for design concepts. Not MAGPIE** (19/658,750 stays that filing). Not CeilingGate** (All Gas ship stays that repo). Not Seraphim Organizer.** This room only holds plates: a title, a short glance, an optional link, an optional image. Current Status (2026-11-08) — Residual-Honest"
+    },
+    {
+      "id": "p0347",
+      "title": "Public Repo: snowphamtom/swarm",
+      "url": "https://github.com/snowphamtom/swarm",
+      "source": "public-repo",
+      "text": "Refusal swarm: verifier genomes, adversarial fuzzing, unanimous-pass judge, hash-chained ledger, swarm-lead and flow-overseer bots Refusal swarm: verifier genomes, adversarial fuzzing, unanimous-pass judge, hash-chained ledger — plus the two bots that run it. Current Status (2026-11-08) — Residual-Honest | Surface | Measured Status | |---------|-----------------|"
+    },
+    {
+      "id": "p0348",
+      "title": "Public Repo: snowphamtom/swarm",
+      "url": "https://github.com/snowphamtom/swarm",
+      "source": "public-repo",
+      "text": "| CI (swarm-ci) | Pins exact measured signatures on every push/PR | | Nightly | Full swarm run + report filing |"
+    },
+    {
+      "id": "p0349",
+      "title": "Public Repo: snowphamtom/ceilinggate",
+      "url": "https://github.com/snowphamtom/ceilinggate",
+      "source": "public-repo",
+      "text": "CeilingGate: email a money claim with a public receipt; each line is checked against the receipt page and returns GRANT or REFUSE. Email a money claim with a public receipt. CeilingGate checks each line against the receipt page and returns **GRANT**, or **REFUSE** with the over line in plain English. Not a chat app. Not a developer SDK. Not the AgentMail sample inbox assistant."
+    },
+    {
+      "id": "p0350",
+      "title": "Public Repo: snowphamtom/ring",
+      "url": "https://github.com/snowphamtom/ring",
+      "source": "public-repo",
+      "text": "Live system map of a five-agent Drive fleet Five agents. One persistent workspace. A live system map of Drive handoffs and the human gate. Drag the ring. Edge-on collapses the agents. Dispatch a Drive job. Watch the handoff. Approve or refuse at the gate. Nothing irreversible moves alone. See docs/LESSON_CARD.md. Checks in this public copy"
+    },
+    {
+      "id": "p0351",
+      "title": "Public Repo: snowphamtom/residual-reflection",
+      "url": "https://github.com/snowphamtom/residual-reflection",
+      "source": "public-repo",
+      "text": "Certainty reflection, geometric invariants, and scope analysis"
+    },
+    {
+      "id": "p0352",
+      "title": "Public Repo: snowphamtom/spades-sovereign-table",
+      "url": "https://github.com/snowphamtom/spades-sovereign-table",
+      "source": "public-repo",
+      "text": "Spades Sovereign Table — a browser-based partnership Spades card game"
+    },
+    {
+      "id": "p0353",
+      "title": "Public Repo: snowphamtom/yeti-eyes",
+      "url": "https://github.com/snowphamtom/yeti-eyes",
+      "source": "public-repo",
+      "text": "Public GitHub repository snowphamtom/yeti-eyes."
+    },
+    {
+      "id": "p0354",
+      "title": "Public Repo: snowphamtom/hive",
+      "url": "https://github.com/snowphamtom/hive",
+      "source": "public-repo",
+      "text": "HIVE: 14 swarms, each with one unique objective, sharing one append-only hash-chained store. HIVE — Entire Hive Ecosystem Every swarm has ONE unique perspective objective. No two swarms do the same job. When one learns, all learn — shared store `hive_store.jsonl` (append-only, hash-chained). | Swarm | Unique Objective | Improves By |"
+    },
+    {
+      "id": "p0355",
+      "title": "Public Repo: snowphamtom/hive",
+      "url": "https://github.com/snowphamtom/hive",
+      "source": "public-repo",
+      "text": "| GRAIL | Prove TAU / T / closure never drift | Tighten tolerance 1e-6 to 1e-9 | | CORE | Keep 11-square packing closed, 14 contacts | Hunt 1 new contact, keep closure 0 |"
+    },
+    {
+      "id": "p0356",
+      "title": "Public Repo: snowphamtom/fleet-hud",
+      "url": "https://github.com/snowphamtom/fleet-hud",
+      "source": "public-repo",
+      "text": "Phone-first Fleet HUD sorting machine PWA (C≤S → GRANT/REFUSE) Fleet HUD — Klaus Drive PROCESS Dark forensic PWA showing the Klaus Drive ring process: MARA** (inventory) → **COLE** (PROPOSE) → **RINA** (plates) → **VINCE** (`approve[id]` holds) → **EXECUTE** (moves). Live: Convex `process:getLive` on `fleet-gerbil-682` (continuous subscribe)."
+    },
+    {
+      "id": "p0357",
+      "title": "Public Repo: snowphamtom/fleet-hud",
+      "url": "https://github.com/snowphamtom/fleet-hud",
+      "source": "public-repo",
+      "text": "Fallback: embedded `src/data/processSnapshot.json` when offline / loading. Sync state → Convex: `/workspace/allgas-convex/scripts/syncProcessRing.mjs` (Heavy will add @every 15m weekday)."
+    },
+    {
+      "id": "p0358",
+      "title": "Public Repo: snowphamtom/appforge",
+      "url": "https://github.com/snowphamtom/appforge",
+      "source": "public-repo",
+      "text": "AppForge — prompt → live web app remix studio LLM a world you can build perfectly** — prompt → one self-contained HTML app (inline CSS + JS) you can remix, download, and own. Local `npm run dev` can call an LLM via `POST /api/generate` (API key stays on the server). Without a key — or on static GitHub Pages — the client falls back to keyword templates."
+    },
+    {
+      "id": "p0359",
+      "title": "Public Repo: snowphamtom/appforge",
+      "url": "https://github.com/snowphamtom/appforge",
+      "source": "public-repo",
+      "text": "Open the printed local URL (default `http://localhost:5173`). Keys in `.env` / `.env.local` are re-read on each `/api/generate` request (via `loadEnv`) — no restart needed when those files appear or change. Restart only if you rely on shell-exported `process.env` vars set before `npm run dev`. LLM generation (local / dev) 1. Copy `.env.example` → `.env` (or `.env.local`)."
+    },
+    {
+      "id": "p0360",
+      "title": "Public Repo: snowphamtom/seraphim-organizer",
+      "url": "https://github.com/snowphamtom/seraphim-organizer",
+      "source": "public-repo",
+      "text": "Offline Pages build: `docs/index.html` (≡ `standalone.html`)."
+    },
+    {
+      "id": "p0361",
+      "title": "Public Repo: snowphamtom/vr-gatekeeper",
+      "url": "https://github.com/snowphamtom/vr-gatekeeper",
+      "source": "public-repo",
+      "text": "VR GATEKEEPER — The Spatial Decision Firewall. Hands-first WebXR AI workspace with 3D refusal visualization. Meta VR Start Developer Competition 2026. The Spatial Decision Firewall** — Meta VR Start Developer Competition 2026, Productivity track."
+    },
+    {
+      "id": "p0362",
+      "title": "Public Repo: snowphamtom/vr-gatekeeper",
+      "url": "https://github.com/snowphamtom/vr-gatekeeper",
+      "source": "public-repo",
+      "text": "A hands-first WebXR experience: run preset queries through a Headroom admission-control gate visualized in 3D space, entirely through hand gestures (no controllers). Admitted queries bloom into green verdict panels. Refused queries — jailbreaks, prompt injections — visibly shatter into red fragments with the refusal reason displayed. Current Status (2026-11-08) — Residual-Honest"
+    },
+    {
+      "id": "p0363",
+      "title": "Public Repo: snowphamtom/resonant-barrier-probe-3d",
+      "url": "https://github.com/snowphamtom/resonant-barrier-probe-3d",
+      "source": "public-repo",
+      "text": "iPhone-viewable 3D concept model of Resonant Barrier Probe (Class C mock, residual-honest, not a medical device) Resonant Barrier Probe · 3D concept model An iPhone-viewable 3D concept model of the Resonant Barrier Probe, in one HTML file. It is a **Class C mock**: a shape study you can turn and zoom. It is **not a medical device**, does not measure anything, and makes no clinical claim."
+    },
+    {
+      "id": "p0364",
+      "title": "Public Repo: snowphamtom/resonant-barrier-probe-3d",
+      "url": "https://github.com/snowphamtom/resonant-barrier-probe-3d",
+      "source": "public-repo",
+      "text": "The page shows the probe's outer form (body, cap, dome and indicator panel) so it can be looked at from any angle on a phone. Nothing in the scene stands for a measured value. There is no hosted copy yet. To view it: 1. Download `index.html` (or clone the repo). 2. Serve the folder locally, for example `python3 -m http.server 8000`, then open `http://localhost:8000/`."
+    },
+    {
+      "id": "p0365",
+      "title": "Public Repo: snowphamtom/refuse",
+      "url": "https://github.com/snowphamtom/refuse",
+      "source": "public-repo",
+      "text": "REFUSE — the API that makes AI honest. Drop-in admission-control safety layer for AI applications. REFUSE — The API That Makes AI Honest A drop-in safety layer for AI applications. Wrap any LLM call; REFUSE admits only what fits inside validated headroom and refuses the rest — with every refusal logged. \"Every AI ships confident. Ours ships honest.\"*"
+    },
+    {
+      "id": "p0366",
+      "title": "Public Repo: snowphamtom/refuse",
+      "url": "https://github.com/snowphamtom/refuse",
+      "source": "public-repo",
+      "text": "Built for the Amazon \"Build, Ship, Shape\" Developer Hackathon (2026). Current Status (2026-11-08) — Residual-Honest | Surface | Measured Status |"
+    },
+    {
+      "id": "p0367",
+      "title": "Public Repo: snowphamtom/MAGPIE_VAULT_Y371",
+      "url": "https://github.com/snowphamtom/MAGPIE_VAULT_Y371",
+      "source": "public-repo",
+      "text": "Live mirror G* 50.5 - chain 7c5a88dd3564bb2f -> c9f5 - Vault Y371 Public mirror of the Magpie Vault Y371 materials, served as a static GitHub Pages site at . `index.html` — the Pages face: a full-screen animated canvas page titled \"vault\"."
+    },
+    {
+      "id": "p0368",
+      "title": "Public Repo: snowphamtom/MAGPIE_VAULT_Y371",
+      "url": "https://github.com/snowphamtom/MAGPIE_VAULT_Y371",
+      "source": "public-repo",
+      "text": "`MAGPIE_MIRROR_v7_G50.5_LIVE.html`, `MAGPIE Y371 ULTIMATE LIVE PUSH.html`, `index (1).html` — HTML snapshots of earlier live mirror and push pages (kept as uploaded). `docs/DOI_INDEX.md` — provenance links (Zenodo DOIs) for the vault and license materials. `LICENSE.md` — the license posture for the vault materials."
+    },
+    {
+      "id": "p0369",
+      "title": "Public Repo: snowphamtom/ROR",
+      "url": "https://github.com/snowphamtom/ROR",
+      "source": "public-repo",
+      "text": "`.github/workflows/ror.yml` — a manually triggered workflow (`workflow_dispatch`) that runs `bridge.py` and uploads `bridge-manifest.json` and `ROR.md` as an artifact. `bridge.py` is not in this repo yet, so the workflow had nothing to run and failed. The workflow is disabled until `bridge.py` is added. Re-enable it with `gh workflow enable ror`."
+    },
+    {
+      "id": "p0370",
+      "title": "Public Repo: snowphamtom/GUNK",
+      "url": "https://github.com/snowphamtom/GUNK",
+      "source": "public-repo",
+      "text": "Public GitHub repository snowphamtom/GUNK."
+    },
+    {
+      "id": "p0371",
+      "title": "Public Repo: snowphamtom/aesthetic-swarm",
+      "url": "https://github.com/snowphamtom/aesthetic-swarm",
+      "source": "public-repo",
+      "text": "Public GitHub repository snowphamtom/aesthetic-swarm."
+    },
+    {
+      "id": "p0372",
+      "title": "Public Repo: snowphamtom/heimdall",
+      "url": "https://github.com/snowphamtom/heimdall",
+      "source": "public-repo",
+      "text": "HEIMDALL upload pack: a phone-friendly page that checks coil_11.json live. Repo: https://github.com/snowphamtom/heimdall — branch: master Upload page: https://github.com/snowphamtom/heimdall/upload/master Upload these 3 files, all at once, to the ROOT of the repo (no subfolder) 1. index.html — the HEIMDALL page. Opens on phone, checks coil_11.json live."
+    },
+    {
+      "id": "p0373",
+      "title": "Public Repo: snowphamtom/heimdall",
+      "url": "https://github.com/snowphamtom/heimdall",
+      "source": "public-repo",
+      "text": "2. coil_11.json — the measured coil. n=11, r0=0.35, k=0.1421385680931161, golden=137.50776 3. README.md — this file."
+    },
+    {
+      "id": "p0374",
+      "title": "Public Repo: snowphamtom/sbir-topic-08",
+      "url": "https://github.com/snowphamtom/sbir-topic-08",
+      "source": "public-repo",
+      "text": "Times confirmed; written-requirements asks closed Gate theorems kernel-checked in Lean 4.36.0"
+    },
+    {
+      "id": "p0375",
+      "title": "Public Repo: snowphamtom/Yeti-Meta",
+      "url": "https://github.com/snowphamtom/Yeti-Meta",
+      "source": "public-repo",
+      "text": "Public GitHub repository snowphamtom/Yeti-Meta."
+    },
+    {
+      "id": "p0376",
+      "title": "Public Repo: snowphamtom/jungle-groove",
+      "url": "https://github.com/snowphamtom/jungle-groove",
+      "source": "public-repo",
+      "text": "Jungle Groove — Toca Boca dress-up × Lego Marvel free-roam × Madagascar/Zootopia jungle animal dance party. iPad-first play prototype. Living jungle dance party** with **7 full-body sprite characters** (not emoji). Style: Toca Boca / friendly Lego / simple Roblox — chunky, rounded, consistent proportions."
+    },
+    {
+      "id": "p0377",
+      "title": "Public Repo: snowphamtom/jungle-groove",
+      "url": "https://github.com/snowphamtom/jungle-groove",
+      "source": "public-repo",
+      "text": "Each has full body (head, torso, arms, legs, tail), zone actions (dance / drink / sit / chat / rest), and costume layers. https://cdn.jsdelivr.net/gh/snowphamtom/jungle-groove@main/index.html WATCH = scenario runs alone. INTERACT = drag to Dance Floor, Refreshments, or Lounge. Music + lighting change the environment; characters keep living without you."
+    },
+    {
+      "id": "p0378",
+      "title": "Public Repo: snowphamtom/members-gate",
+      "url": "https://github.com/snowphamtom/members-gate",
+      "source": "public-repo",
+      "text": "Members Gate cabinet. A job can total out and still be short. Play while you wait. A cabinet screen. Each kind is checked alone. A spare does not cover a missing kind. A job can total out and still be short. Play while you wait. Current Status (2026-11-08) — Residual-Honest | Live screen | `index.html` (closed-case runner) | | Results view | `results.html` |"
+    },
+    {
+      "id": "p0379",
+      "title": "Public Repo: snowphamtom/members-gate",
+      "url": "https://github.com/snowphamtom/members-gate",
+      "source": "public-repo",
+      "text": "| Scope | Demonstration of the per-kind headroom check. Not a grant. No price printed. |"
+    },
+    {
+      "id": "p0380",
+      "title": "Public Repo: snowphamtom/ll",
+      "url": "https://github.com/snowphamtom/ll",
+      "source": "public-repo",
+      "text": "A hinge between a signed-in Gemini Notebook and a public GitHub shelf. The notebook stays closed from this side. GitHub stays the face that can be imported. Forward. A file on `main` in this public repo has a raw URL. Gemini Notebook imports that URL as a web source. It takes the text of the page. It does not take images, and it does not follow links into other files. Each file is its own source."
+    },
+    {
+      "id": "p0381",
+      "title": "Public Repo: snowphamtom/ll",
+      "url": "https://github.com/snowphamtom/ll",
+      "source": "public-repo",
+      "text": "Return. Notes leave the notebook only when they are pasted or exported. They land in `return/` and are committed. This repo cannot pull notebook `911dd39c-9e99-4d12-94f9-9e6ae130f88a`. Paste these into the notebook Add source, then Web URL, one at a time:"
+    },
+    {
+      "id": "p0382",
+      "title": "Public Repo: snowphamtom/hall-looks",
+      "url": "https://github.com/snowphamtom/hall-looks",
+      "source": "public-repo",
+      "text": "Heavy is the crown hall looks static site"
+    },
+    {
+      "id": "p0383",
+      "title": "Public Repo: snowphamtom/OpenMontage",
+      "url": "https://github.com/snowphamtom/OpenMontage",
+      "source": "public-repo",
+      "text": "World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio. Monty the Clapper — the official mascot of OpenMontage The first open-source, agentic video production system. Paste A Video · Quick Start ·"
+    },
+    {
+      "id": "p0384",
+      "title": "Public Repo: snowphamtom/OpenMontage",
+      "url": "https://github.com/snowphamtom/OpenMontage",
+      "source": "public-repo",
+      "text": "Try These Prompts · Pipelines ·"
+    },
+    {
+      "id": "p0385",
+      "title": "Public Repo: snowphamtom/Snow-node",
+      "url": "https://github.com/snowphamtom/Snow-node",
+      "source": "public-repo",
+      "text": "Process documentation for the Nine Circles artwork series: conventions, provenance and verifiable file trail. Nine Circles — process documentation Original nine-movement artwork series after Dante's *Inferno* (Limbo, Lust, Gluttony, Greed, Wrath, Heresy, Violence, Fraud, Treachery), entered in the ASUS UGen AI League, Stage I, Creator AI theme, by Taylor Heller / Monsters Ink LLC."
+    },
+    {
+      "id": "p0386",
+      "title": "Public Repo: snowphamtom/Snow-node",
+      "url": "https://github.com/snowphamtom/Snow-node",
+      "source": "public-repo",
+      "text": "This repository holds the **process documentation** for the entry: how the series was authored, under what locked conventions, and with what verifiable file trail."
+    },
+    {
+      "id": "p0387",
+      "title": "Public Repo: snowphamtom/book",
+      "url": "https://github.com/snowphamtom/book",
+      "source": "public-repo",
+      "text": "Book project — raw data intake and analysis. Linked to Netlify. Raw data intake. Public ledger is in `public/ledger/`. Meta adds under `public/meta/`. Live hub: https://bucolic-valkyrie-e562ee.netlify.app"
+    },
+    {
+      "id": "p0388",
+      "title": "Public Repo: snowphamtom/cedar-park-desk",
+      "url": "https://github.com/snowphamtom/cedar-park-desk",
+      "source": "public-repo",
+      "text": "Planning workbook example. Not an official NFM site."
+    },
+    {
+      "id": "p0389",
+      "title": "Public Repo: snowphamtom/magpie",
+      "url": "https://github.com/snowphamtom/magpie",
+      "source": "public-repo",
+      "text": "Live SKU posture: $1,000 1:1 T&E brief — no invented awards/SAM readiness"
+    },
+    {
+      "id": "p0390",
+      "title": "Public Repo: snowphamtom/docs",
+      "url": "https://github.com/snowphamtom/docs",
+      "source": "public-repo",
+      "text": "Mintlify Documentation Repo View at docs.arcprize.org"
+    },
+    {
+      "id": "p0391",
+      "title": "Notebook Silhouette: Cyber-Physical Systems and Cryptographic Architectures",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Cyber-Physical Systems and Cryptographic Architectures. Focus: kernel-truth."
+    },
+    {
+      "id": "p0392",
+      "title": "Notebook Silhouette: Topological Quantum Chronicles Synthesis Report",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Topological Quantum Chronicles Synthesis Report. Focus: kernel-truth."
+    },
+    {
+      "id": "p0393",
+      "title": "Notebook Silhouette: Residual-to-Kernel Mapping and Geometric Decompositions",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Residual-to-Kernel Mapping and Geometric Decompositions. Focus: kernel-truth."
+    },
+    {
+      "id": "p0394",
+      "title": "Notebook Silhouette: Autonomous Engineering Agent Harness for Kaggle",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Autonomous Engineering Agent Harness for Kaggle. Focus: fleet-health."
+    },
+    {
+      "id": "p0395",
+      "title": "Notebook Silhouette: Oceanic Horizon and Solvency Verification Engine",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Oceanic Horizon and Solvency Verification Engine. Focus: site-face."
+    },
+    {
+      "id": "p0396",
+      "title": "Notebook Silhouette: Omniversal Creativity and Sovereign Codices",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Omniversal Creativity and Sovereign Codices. Focus: kernel-truth."
+    },
+    {
+      "id": "p0397",
+      "title": "Notebook Silhouette: Topological Quantum Chronicles",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Topological Quantum Chronicles. Focus: kernel-truth."
+    },
+    {
+      "id": "p0398",
+      "title": "Notebook Silhouette: Perspective Observational Measurement and Mathematical Reflection Studio",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Perspective Observational Measurement and Mathematical Reflection Studio. Focus: kernel-truth."
+    },
+    {
+      "id": "p0399",
+      "title": "Notebook Silhouette: Universal Architectural and Mathematical Codex",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Universal Architectural and Mathematical Codex. Focus: kernel-truth."
+    },
+    {
+      "id": "p0400",
+      "title": "Notebook Silhouette: Colored Frequency Visualization",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Colored Frequency Visualization. Focus: site-face."
+    },
+    {
+      "id": "p0401",
+      "title": "Notebook Silhouette: Walk Zeta Fixed-Set Proof Verification",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Walk Zeta Fixed-Set Proof Verification. Focus: kernel-truth."
+    },
+    {
+      "id": "p0402",
+      "title": "Notebook Silhouette: Snow Ecosystem Engine Architecture",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Snow Ecosystem Engine Architecture. Focus: site-face."
+    },
+    {
+      "id": "p0403",
+      "title": "Notebook Silhouette: Unified Cyber-Physical System Architecture Engine",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Unified Cyber-Physical System Architecture Engine. Focus: broad research silhouette."
+    },
+    {
+      "id": "p0404",
+      "title": "Notebook Silhouette: Free Lie Algebras and Splitting Methods",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Free Lie Algebras and Splitting Methods. Focus: kernel-truth."
+    },
+    {
+      "id": "p0405",
+      "title": "Notebook Silhouette: Apex Operational Summary and Wing Impact Analysis",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Apex Operational Summary and Wing Impact Analysis. Focus: gov-capture."
+    },
+    {
+      "id": "p0406",
+      "title": "Notebook Silhouette: Topological Quantum Matter and Lie-Algebraic Control Atlas",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Topological Quantum Matter and Lie-Algebraic Control Atlas. Focus: kernel-truth."
+    },
+    {
+      "id": "p0407",
+      "title": "Notebook Silhouette: Engineering Autonomous Agents for Physical Design",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Engineering Autonomous Agents for Physical Design. Focus: fleet-health."
+    },
+    {
+      "id": "p0408",
+      "title": "Notebook Silhouette: Omega Scratchpad CLI Engine",
+      "url": "/hive/",
+      "source": "notebook-silhouette",
+      "text": "Research notebook silhouette: Omega Scratchpad CLI Engine. Focus: kernel-truth."
+    }
+  ]
+}

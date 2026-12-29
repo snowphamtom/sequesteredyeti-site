@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html data-look="dark" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SNOW · Living Site AI · Sequestered Yeti</title>
+<meta name="description" content="SNOW runs entirely in your browser over public site text, live Hive and living-layer JSON, and optional device-local brain imports.">
+<meta name="theme-color" content="#07080d">
+<link rel="canonical" href="https://sequesteredyeti.art/snow/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/look.css">
+<link rel="stylesheet" href="/snow/snow.css">
+<script type="module" src="/snow/snow.js"></script>
+</head>
+<body>
+<iframe id="snow-body-frame" class="snow-body" src="/living/" title="Drive Snow living organism backdrop" aria-hidden="true" tabindex="-1"></iframe>
+<div class="snow-veil" aria-hidden="true"></div>
+<div class="snow-shell">
+  <div class="snow-top">
+    <nav class="snow-nav" aria-label="Site">
+      <a href="/">← Sequestered Yeti</a>
+      <a href="/hive/">Hive</a>
+      <a href="/living/">Living</a>
+      <a href="/living/generators/">Generators</a>
+    </nav>
+    <span id="brain-badge" class="snow-badge" aria-live="polite">public · loading</span>
+  </div>
+
+  <header class="snow-head">
+    <h1>SNOW</h1>
+    <p>Living site guide running 100% in your browser. Answers only from public site text, live site JSON, and any brain file you import locally on this device.</p>
+    <div class="snow-tools">
+      <button id="import-brain-btn" type="button" class="snow-btn">Import brain</button>
+      <input id="import-brain-file" type="file" accept=".json,application/json" hidden>
+      <button id="remove-brain-btn" type="button" class="snow-btn danger" hidden>Remove imported brain</button>
+      <button id="toggle-body-btn" type="button" class="snow-btn">Dim living body</button>
+    </div>
+    <p id="snow-status" class="snow-status" role="status">Loading public brain…</p>
+  </header>
+
+  <div class="snow-chips" aria-label="Sample questions">
+    <button type="button" class="snow-chip" data-sample-q="What is on the Hive board?">Hive board status</button>
+    <button type="button" class="snow-chip" data-sample-q="How do the living 48-beat cycles work?">Living cycles</button>
+    <button type="button" class="snow-chip" data-sample-q="What games can I play in the browser?">Browser games</button>
+    <button type="button" class="snow-chip" data-sample-q="What is Heimdall Live tracking?">Heimdall Live</button>
+  </div>
+
+  <form id="snow-form" class="snow-form" role="search">
+    <label for="snow-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask SNOW</label>
+    <input id="snow-input" type="search" placeholder="Ask SNOW about this site…" autocomplete="off" required>
+    <button type="submit">Ask</button>
+  </form>
+
+  <main id="snow-thread" class="snow-thread" aria-live="polite"></main>
+
+  <footer class="snow-foot">
+    <span>Runs locally in-browser · zero API calls · zero tracking</span>
+    <span><a href="/snow/corpus.json">Public corpus JSON</a> · <a href="/organism/">Organism</a></span>
+  </footer>
+</div>
+</body>
+</html>
