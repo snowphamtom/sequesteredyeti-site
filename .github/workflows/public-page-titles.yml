@@ -1,0 +1,97 @@
+name: public-page-titles
+
+on:
+  schedule:
+    - cron: "35 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-page-titles-{ "${{ github.ref }}" }
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            seraphim-desk/index.html
+            index.html
+            games/index.html
+            lean/index.html
+          sparse-checkout-cone-mode: false
+      - name: Compare source and live page titles
+        run: |
+          python3 - <<'PY'
+          import sys, time, urllib.request
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          pages = [
+              ("seraphim-desk/index.html", "/seraphim-desk/"),
+              ("index.html", "/"),
+              ("games/index.html", "/games/"),
+              ("lean/index.html", "/lean/"),
+          ]
+
+          class Title(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.active = False
+                  self.parts = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "title":
+                      self.active = True
+              def handle_endtag(self, tag):
+                  if tag == "title":
+                      self.active = False
+              def handle_data(self, data):
+                  if self.active:
+                      self.parts.append(data)
+
+          def title(text):
+              p = Title()
+              p.feed(text)
+              return " ".join("".join(p.parts).split())
+
+          failed = []
+          for source, path in pages:
+              expected = title(Path(source).read_text())
+              if not expected:
+                  print(path + ": source has no title")
+                  failed.append(path)
+                  continue
+              ok = False
+              detail = ""
+              for attempt in range(3):
+                  try:
+                      req = urllib.request.Request(
+                          "https://sequesteredyeti.art" + path,
+                          headers={"User-Agent": "public-page-titles", "Cache-Control": "no-cache"})
+                      with urllib.request.urlopen(req, timeout=30) as response:
+                          actual = title(response.read().decode("utf-8", "replace"))
+                          ok = response.status == 200 and actual == expected
+                          detail = "titles match" if ok else "titles differ or response was not HTTP 200"
+                  except Exception as exc:
+                      detail = "request failed (" + type(exc).__name__ + ")"
+                  if ok:
+                      break
+                  if attempt < 2:
+                      time.sleep(30)
+              print(path + ": " + detail)
+              if not ok:
+                  failed.append(path)
+          sys.exit(1 if failed else 0)
+          PY
