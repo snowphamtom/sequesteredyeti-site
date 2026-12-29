@@ -1,0 +1,131 @@
+{
+  "page": "studio-run",
+  "date": "2026-12-29",
+  "verified_cst": "2026-12-29 17:06 CST",
+  "verified_utc": "2026-12-29T23:06:58Z",
+  "studio": {
+    "inventoried": 53,
+    "viewable_absorbed": 29,
+    "viewable_absorbed_derivation": "53-24=29",
+    "download_only_unheld": 24,
+    "unheld_kind": "download-only code files",
+    "unheld_contents": "UNHELD \u2014 not read, not run, not described",
+    "downloads_landed_as_of": "2026-12-29 17:06 CST: no",
+    "unheld_item_names": "not supplied to site lane; no names invented on page"
+  },
+  "live_surfaces_verified": [
+    {
+      "path": "/gluttony/",
+      "url": "https://sequesteredyeti.art/gluttony/",
+      "http": 200,
+      "bytes": 5050,
+      "sha256": "fab0af7ce5a7cc69be2dbad8a71d655be6dd1f3be6d143bfb522a5645e9068e4"
+    },
+    {
+      "path": "/gluttony/report.json",
+      "url": "https://sequesteredyeti.art/gluttony/report.json",
+      "http": 200,
+      "bytes": 945,
+      "sha256": "2cd753e37103797fb0eb2df69d4c187e8adc9ce5b3809c9da04e353421158f96"
+    },
+    {
+      "path": "/gluttony/engine.py",
+      "url": "https://sequesteredyeti.art/gluttony/engine.py",
+      "http": 200,
+      "bytes": 10414,
+      "sha256": "e1edd8b49b80719f3d78346600f58abc9f48dde2fd0279ba5baaee4bc240b128"
+    },
+    {
+      "path": "/e8/",
+      "url": "https://sequesteredyeti.art/e8/",
+      "http": 200,
+      "bytes": 7731,
+      "sha256": "9bbc67b716c49696e648ea39d56cd2bbef93080196824e9dc8ed141f6313a233"
+    },
+    {
+      "path": "/progress/",
+      "url": "https://sequesteredyeti.art/progress/",
+      "http": 200,
+      "bytes": 2463,
+      "sha256": "728c7c48ddf9d32479022d9ec4c827990508f3fb6187fe7fcf65cb51180f9f01"
+    },
+    {
+      "path": "/progress/progress.json",
+      "url": "https://sequesteredyeti.art/progress/progress.json",
+      "http": 200,
+      "bytes": 4469,
+      "sha256": "a79b6251c7d8092bd55fdda0132afc2bf077af27f01fdcf4c88ea83eefdaa6b2"
+    },
+    {
+      "path": "/reflection/",
+      "url": "https://sequesteredyeti.art/reflection/",
+      "http": 200,
+      "bytes": 3216,
+      "sha256": "11cb858ff418427d75df99d6c6cbf58fa2be34ab37b6fc696f5c21b3a08db4bc"
+    },
+    {
+      "path": "/sync/sync.json",
+      "url": "https://sequesteredyeti.art/sync/sync.json",
+      "http": 200,
+      "bytes": 1930,
+      "sha256": "c730dafea5f5c98d32949bb0f7b6859323abd177be14306ffeea64996be6a741"
+    }
+  ],
+  "links_on_page": "only the 8 live-verified surfaces above",
+  "gluttony_first_run_from_live_report": {
+    "admitted": 52,
+    "refused": 0,
+    "empirical_pass": 24,
+    "structural_pass": 28,
+    "ledger_entries": 52,
+    "chain_valid": true,
+    "run_utc": "2026-12-29T22:26:20.448219+00:00"
+  },
+  "progress_snapshot_from_live_json": {
+    "gate": "ADMITTED",
+    "reflection_cycle_at_record": 111,
+    "recorded_utc": "2026-12-29T22:35:46.644778+00:00"
+  },
+  "pushed": false,
+  "note": "Studio downloads not landed; 24 download-only contents UNHELD, not run.",
+  "code_run": {
+    "window_cst": "2026-12-29 17:06-17:08",
+    "solvency": "GRANT 0x00 REFUSE 0x08 tests 9/9",
+    "e8": "ALL EXACT CHECKS PASS",
+    "gluttony_rerun": {
+      "admitted": 44,
+      "refused": 1,
+      "refusal": "OpenAlex HTTP 429",
+      "ledger_entries": 97,
+      "chain_valid": true,
+      "tip_prefix": "fd9e8aec"
+    },
+    "lean": {
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "files": [
+        "ResidualComplete.lean",
+        "ResidualKernel_automated.lean"
+      ],
+      "exit": 0,
+      "theorems_axiom_audited": 29,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorryAx": false
+    }
+  },
+  "github_verified": {
+    "muse-push-live": [
+      "ff15f12ceb33fae8ab227a0b82d3a5122478da8b",
+      "d45d29dd6b514b027eb23f82841aef73e2a6398b"
+    ],
+    "sequesteredyeti-site": [
+      "440b305dfb7f",
+      "2b4d699bb8c0",
+      "d48b80b7a5d1",
+      "7796133428d6"
+    ]
+  }
+}
