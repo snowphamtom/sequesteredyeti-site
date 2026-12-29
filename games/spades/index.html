@@ -4723,10 +4723,10 @@ function profileSyncHTML(){
 /* ======================= ECONOMY SPEC · POT · COIN PACKS · BACKGROUNDS ======================= */
 var BASE_XP = 100;
 var SQUARE_COIN_PACK_LINKS = {
-  "cp-7500":   "",   // $2.99 — 7,500 Coins (paste live Square Checkout URL when ready)
-  "cp-20000":  "",   // $7.99 — 20,000 Coins
-  "cp-60000":  "",   // $19.99 — 60,000 Coins
-  "cp-175000": ""    // $49.99 — 175,000 Coins
+  "cp-7500":   "https://buy.stripe.com/6oU5kveTR1JObSW2H248000",   // $2.99 — 7,500 Coins (live Stripe Checkout URL)
+  "cp-20000":  "https://buy.stripe.com/6oU14fdPNgEI3mq3L648002",   // $7.99 — 20,000 Coins
+  "cp-60000":  "https://buy.stripe.com/fZubIT2751JO4qu0yU48001",   // $19.99 — 60,000 Coins
+  "cp-175000": "https://buy.stripe.com/7sY7sD8vtdsw1ei6Xi48003"    // $49.99 — 175,000 Coins
 };
 var SQUARE_LINKS = SQUARE_COIN_PACK_LINKS;
 var COIN_PACKS = [
@@ -4833,14 +4833,14 @@ function refreshSummaryRaise(){
   var box = $("summaryRaise"); if (box && box.style.display !== "none"){ box.innerHTML = raiseControlsHTML(); bindRaise(box); }
 }
 
-/* coin packs + Square checkout plumbing & preview modal */
+/* coin packs + Stripe checkout plumbing & preview modal */
 function coinPacksHTML(){
-  return '<div class="hero"><h2>COIN VAULT · SQUARE CHECKOUT</h2><p>Top up your bankroll for high-stakes tables, pot raises, and unlockable Spades game modes. Powered by Monsters Ink LLC.</p></div>' +
+  return '<div class="hero"><h2>COIN VAULT · STRIPE CHECKOUT</h2><p>Top up your bankroll for high-stakes tables, pot raises, and unlockable Spades game modes. Powered by Monsters Ink LLC.</p></div>' +
     '<div class="shopgrid">' + COIN_PACKS.map(function(pk){
       var live = !!(SQUARE_COIN_PACK_LINKS[pk.id]);
       return '<div class="item"><div class="pv" style="background:radial-gradient(circle at 50% 30%, rgba(236,210,143,.32), rgba(18,6,11,.94))"><span style="font-size:30px;color:var(--gold-bright)">' + (pk.icon || "🪙") + '</span></div>' +
         (pk.tag ? '<span class="rar" style="color:var(--gold-bright)">' + pk.tag + '</span>' : '<span class="rar">COIN PACK</span>') +
-        '<b>' + fmt(pk.coins) + ' COINS</b><small>' + esc(pk.name || "Coin Pack") + ' · ' + (live ? "Square Checkout" : "Preview Checkout") + '</small>' +
+        '<b>' + fmt(pk.coins) + ' COINS</b><small>' + esc(pk.name || "Coin Pack") + ' · ' + (live ? "Stripe Checkout" : "Preview Checkout") + '</small>' +
         '<div class="acts"><button class="btn small primary" data-coinpack="' + pk.id + '">BUY · $' + pk.price + '</button></div></div>';
     }).join("") + '</div>';
 }
@@ -4872,7 +4872,7 @@ function creditCoinPack(packId, orderId, isPreview){
   }
   P.claimedOrders[oid] = Date.now();
   P.coins += pk.coins;
-  ledger("coins", pk.coins, (isPreview ? "Preview Checkout · " : "Square Checkout · ") + pk.name + " ($" + pk.price + ")");
+  ledger("coins", pk.coins, (isPreview ? "Preview Checkout · " : "Stripe Checkout · ") + pk.name + " ($" + pk.price + ")");
   saveProfile();
   renderWallet();
   if (document.body.classList.contains("lobby-open")) renderLobby();
