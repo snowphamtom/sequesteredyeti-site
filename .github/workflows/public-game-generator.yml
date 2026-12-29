@@ -1,0 +1,64 @@
+name: public-game-generator
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "games/arcworks/**"
+      - ".github/workflows/public-game-generator.yml"
+  pull_request:
+    paths:
+      - "games/arcworks/**"
+      - ".github/workflows/public-game-generator.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-game-generator-{ "${{ github.ref }}" }
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            games/arcworks/make.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check 60 days of generated games
+        run: |
+          cat > "$RUNNER_TEMP/check.mjs" <<'CHECK_EOF'
+          // JUDGE for the game maker: make many days' worth of games and check every one again from the outside.
+          //   node judge.mjs [days] [first-day]
+          import { pathToFileURL } from 'node:url';
+          import { resolve } from 'node:path';
+          await import(pathToFileURL(resolve('games/arcworks/make.js')).href);
+          const A = globalThis.Arcworks, days = +process.argv[2] || 60, first = new Date((process.argv[3] || new Date().toISOString().slice(0, 10)) + 'T00:00Z'), t0 = Date.now(), bad = [], tries = {}, say = (w, k, ok) => { if (!ok) bad.push(`${w} ${k}`); };
+          for (let n = 0; n < days; n++) { const w = new Date(+first + n * 864e5).toISOString().slice(0, 10), made = {};
+            for (const k of ['pond', 'maze', 'orbit', 'picture', 'lathe']) { try { made[k] = A[k](w); tries[k] = Math.max(tries[k] || 0, made[k].tries); } catch (e) { say(w, e.message, false); } }
+            const { pond, maze, orbit, picture, lathe } = made;
+            if (pond) say(w, 'pond', A.pondOK(pond) && new Set(pond.all.map(c => c.note)).size === pond.all.length);
+            if (maze) { const p = A.mazePath(maze, maze.start, [0, 0]); say(w, 'maze', p && p.every((c, i) => !i || maze.open.has(A.wall(A.id(...p[i - 1]), A.id(...c))))); }
+            if (orbit) say(w, 'orbit', A.fly(orbit, ...orbit.check.aim) === 'home');
+            if (picture) { const s = A.reason(picture.rows, picture.cols); say(w, 'picture', s.done && JSON.stringify(s.g) === JSON.stringify(picture.art)); }
+            if (lathe) { say(w, 'lathe goal', Math.abs(A.holds(lathe.goal) - lathe.ml) / lathe.ml < .05);
+              const e = new Map(); let vol = 0; const key = p => p.map(x => x.toFixed(5)).join(','); for (const t of A.solid(lathe.goal, 48)) { for (let i = 0; i < 3; i++) { const k = key(t[i]) + '>' + key(t[(i + 1) % 3]); e.set(k, (e.get(k) || 0) + 1); } const [a, b, c] = t; vol += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6; }
+              say(w, 'lathe closed', [...e].every(([k, n]) => n === 1 && e.get(k.split('>').reverse().join('>')) === 1)); say(w, 'lathe volume', Math.abs(vol / 1000 / A.plastic(lathe.goal) - 1) < .01); } }
+          console.log(`${bad.length ? 'REFUSE' : 'ADMIT '} ${days} days, ${days * 5} games, ${((Date.now() - t0) / 1000).toFixed(1)} s, most tries ${JSON.stringify(tries)}`); for (const b of bad.slice(0, 20)) console.log('  ', b);
+          process.exit(bad.length ? 1 : 0);
+          CHECK_EOF
+          node "$RUNNER_TEMP/check.mjs"
