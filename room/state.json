@@ -1,11 +1,13 @@
 {
- "at": "2026-12-29T22:20Z",
- "opened": 166,
+ "at": "2026-12-29T22:40Z",
+ "opened": 167,
  "heavy": [
   "/altyerr/",
-  "/horizon/",
-  "/thousand-cube/",
-  "/watch/"
+  "/altyerr/chioni/",
+  "/everything/hold-the-angle/",
+  "/everything/perspective-studio/",
+  "/everything/underplaster/",
+  "/horizon/"
  ],
  "mend": [
   {
@@ -13,10 +15,6 @@
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
    ]
-  },
-  {
-   "at": "/vault/",
-   "wide": 570
   }
  ],
  "doors": [
@@ -389,6 +387,11 @@
    "at": "/glutton-ai/",
    "title": "GLUTTON AI — the hunger that ranks only by meals",
    "about": ""
+  },
+  {
+   "at": "/gluttony/",
+   "title": "Gluttony — Universal Evidence Engine",
+   "about": "Public data in. Only what fits the leftover is admitted. Everything else is refused and recorded."
   },
   {
    "at": "/halloween/",
