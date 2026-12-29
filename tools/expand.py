@@ -310,6 +310,51 @@ def github_stable(url, html_res):
     return {"status": 200, "final": url, "body": json.dumps(stable, sort_keys=True).encode(),
             "ctype": "application/json"}
 
+
+# Fetch cache (actions/cache, keyed on the hive/seeds/index.json hash): a target
+# fetched once under the same index is not fetched again by a retry or rerun.
+CACHE_DIR = os.environ.get("EXPAND_CACHE", "")
+CACHE_MAX_AGE = 6 * 3600
+
+
+def _cache_path(url):
+    return os.path.join(CACHE_DIR, hashlib.sha256(url.encode()).hexdigest() + ".json")
+
+
+def cached_get(url):
+    if CACHE_DIR:
+        try:
+            with open(_cache_path(url), encoding="utf-8") as f:
+                c = json.load(f)
+            if time.time() - c["t"] < CACHE_MAX_AGE:
+                c["body"] = c["body"].encode("utf-8")
+                if "stable_body" in c:
+                    c["stable_body"] = c["stable_body"].encode("utf-8")
+                return c
+        except (OSError, ValueError, KeyError):
+            pass
+    res = http_get(url)
+    if res["status"] == 0:
+        time.sleep(2)
+        res = http_get(url)
+    return res
+
+
+def cache_put(url, res):
+    if not CACHE_DIR or res.get("status") != 200:
+        return
+    try:
+        os.makedirs(CACHE_DIR, exist_ok=True)
+        c = dict(res)
+        c["body"] = res["body"].decode("utf-8", "replace")
+        if "stable_body" in res:
+            c["stable_body"] = res["stable_body"].decode("utf-8", "replace")
+        c["t"] = time.time()
+        with open(_cache_path(url), "w", encoding="utf-8") as f:
+            json.dump(c, f)
+    except OSError:
+        pass
+
 class _Links(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -494,10 +539,7 @@ def verify_one(seed, known_ids, known_targets, parent_sha, generation):
     s["purpose"] = dict(seed["purpose"])
     s["verified"] = dict(seed["verified"])
     target = s["target"]
-    res = http_get(target)
-    if res["status"] == 0:
-        time.sleep(2)
-        res = http_get(target)
+    res = cached_get(target)
     link_res = res
     if urllib.parse.urlsplit(target).hostname == "github.com" and res["status"] == 200:
         st = github_stable(target, res)
@@ -550,6 +592,8 @@ def verify_one(seed, known_ids, known_targets, parent_sha, generation):
             errors.append({"target": target, "status": status, "lane": s["lane"], "id": s["id"]})
         if res.get("error"):
             s["verified"]["error"] = res["error"]
+    if status == 200 and not binary and "t" not in res:
+        cache_put(target, res)
     new = status == 200 and not binary and s["verified"]["content_sha256"] != old_hash
     return s, children, errors, bool(new)
 
