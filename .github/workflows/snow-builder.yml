@@ -1,0 +1,184 @@
+name: snow-builder
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [snow-build]
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: snow-builder
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Plan SNOW builder changes
+    if: >-
+      (github.event_name == 'schedule' ||
+       github.event_name == 'workflow_dispatch' ||
+       github.event_name == 'repository_dispatch' ||
+       (github.event_name == 'issues' &&
+        github.actor != 'github-actions[bot]' &&
+        contains(join(github.event.issue.labels.*.name, ','), 'hive:')))
+    runs-on: ubuntu-latest
+    outputs:
+      kinds: ${{ steps.plan.outputs.kinds }}
+      has_work: ${{ steps.plan.outputs.has_work }}
+      living_hash: ${{ steps.plan.outputs.living_hash }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Restore SNOW mind index cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .snow-cache
+            ~/.npm
+          key: snow-mind-${{ hashFiles('snow/corpus.json', 'living/*.json', 'living/fold/light.json', 'heimdall-live/living_data.json', 'hive/board.json', 'hive/lanes/*.json') }}
+          restore-keys: |
+            snow-mind-
+
+      - name: Run SNOW planner
+        id: plan
+        env:
+          SNOW_EVENT_NAME: ${{ github.event_name }}
+          SNOW_GITHUB_ACTOR: ${{ github.actor }}
+          SNOW_ISSUE_NUMBER: ${{ github.event.issue.number }}
+          SNOW_ISSUE_AUTHOR_ASSOC: ${{ github.event.issue.author_association }}
+          SNOW_ISSUE_LABELS: ${{ toJson(github.event.issue.labels) }}
+        run: |
+          node tools/snow_builder/builder.mjs --plan --cache-dir .snow-cache
+
+  build:
+    name: Build patch (${{ matrix.kind }})
+    needs: plan
+    if: needs.plan.outputs.has_work == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        kind: ${{ fromJson(needs.plan.outputs.kinds) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Restore SNOW mind index cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .snow-cache
+            ~/.npm
+          key: snow-mind-${{ hashFiles('snow/corpus.json', 'living/*.json', 'living/fold/light.json', 'heimdall-live/living_data.json', 'hive/board.json', 'hive/lanes/*.json') }}
+          restore-keys: |
+            snow-mind-
+
+      - name: Emit guarded patch artifact
+        env:
+          SNOW_EVENT_NAME: ${{ github.event_name }}
+          SNOW_GITHUB_ACTOR: ${{ github.actor }}
+          SNOW_ISSUE_NUMBER: ${{ github.event.issue.number }}
+          SNOW_ISSUE_AUTHOR_ASSOC: ${{ github.event.issue.author_association }}
+          SNOW_ISSUE_LABELS: ${{ toJson(github.event.issue.labels) }}
+          SNOW_KIND: ${{ matrix.kind }}
+        run: |
+          node tools/snow_builder/builder.mjs \
+            --kind "$SNOW_KIND" \
+            --emit-patch ".snow-patches/${SNOW_KIND}.patch" \
+            --meta-out ".snow-patches/${SNOW_KIND}.json" \
+            --cache-dir .snow-cache
+
+      - name: Upload patch artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: snow-patch-${{ matrix.kind }}
+          path: .snow-patches/
+          if-no-files-found: ignore
+          retention-days: 1
+
+  commit:
+    name: Guard and commit patches serially
+    needs: [plan, build]
+    if: always() && needs.plan.outputs.has_work == 'true' && (needs.build.result == 'success' || needs.build.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Download patch artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: snow-patch-*
+          merge-multiple: true
+          path: .snow-patches
+
+      - name: Apply patches serially with per-change guard
+        id: apply
+        run: |
+          START_SHA="$(git rev-parse HEAD)"
+          echo "start_sha=$START_SHA" >> "$GITHUB_OUTPUT"
+          node tools/snow_builder/builder.mjs --apply-patches .snow-patches
+          END_SHA="$(git rev-parse HEAD)"
+          echo "end_sha=$END_SHA" >> "$GITHUB_OUTPUT"
+          if [ "$START_SHA" != "$END_SHA" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Defense-in-depth fence check before push
+        if: steps.apply.outputs.changed == 'true'
+        run: |
+          CHANGED_FILES="$(git diff --name-only "${{ steps.apply.outputs.start_sha }}..${{ steps.apply.outputs.end_sha }}")"
+          echo "$CHANGED_FILES"
+          if echo "$CHANGED_FILES" | grep -Eq '^(\.github/|coin-vault/|.*paid\.json$|altyerr/chioni/|value/|vault/|inferno/|hall-looks/inferno/|cathedral/|rff1/|srat20/|decoder/|data/cod[e]c-sets/|data/hdl-decoders/|data/genesis-census/|software/|sbir/10-10-filing-ready/|lean/|muse-push-live|hive/state\.json$|hive/queen\.py$|hive/dress\.py$|hive/look\.cjs$)'; then
+            echo "Fenced path detected before push; aborting." >&2
+            exit 1
+          fi
+
+      - name: Push with single rebase retry
+        if: steps.apply.outputs.changed == 'true'
+        run: |
+          if ! git push origin HEAD:main; then
+            echo "Non-fast-forward on first push; rebasing once and retrying..."
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Signal snow-corpus refresh via repository_dispatch (best-effort)
+        if: steps.apply.outputs.changed == 'true'
+        env:
+          GH_API_AUTH: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Note: GitHub intentionally blocks default workflow credentials from triggering
+          # recursive workflow runs, so snow-corpus.yml should also keep its own schedule trigger.
+          curl -fsSL -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_API_AUTH}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GH_REPO}/dispatches" \
+            -d '{"event_type":"snow-corpus"}' || echo "repository_dispatch skipped or blocked (expected for default workflow credentials)"
