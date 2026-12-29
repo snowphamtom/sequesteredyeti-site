@@ -112,6 +112,24 @@ def load_lane(path):
     return d, waves
 
 
+SITE_COUNT_KEYS = ("verified_kernel_lemmas", "worlds_live", "spades_coin_packs", "notebooks_absorbed")
+
+
+def load_site_counts():
+    path = ROOT / "hive" / "counts.json"
+    if not path.exists() and not path.is_symlink():
+        return None
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Count input must be a regular file")
+    d = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(d, dict) or set(d) != set(SITE_COUNT_KEYS):
+        raise ValueError("Invalid site count fields")
+    for value in d.values():
+        if value is not None and (type(value) is not int or value < 0 or value > 2**53 - 1):
+            raise ValueError("Site counts must be non-negative integers or null")
+    return {key: d[key] for key in SITE_COUNT_KEYS}
+
+
 def build(lanes_dir=None):
     lanes_dir = Path(lanes_dir) if lanes_dir is not None else ROOT / "hive" / "lanes"
     if lanes_dir.is_symlink() or not lanes_dir.is_dir():
@@ -149,12 +167,16 @@ def build(lanes_dir=None):
     commits = [url for url in RECORDED_ORDER if url in collected]
     for url in collected:
         add_unique(commits, url)
-    return {
+    result = {
         "lanes": lanes,
         "waves": [dict(w) for w in WAVES],
         "counts": totals,
         "commits": commits,
     }
+    site_counts = load_site_counts()
+    if site_counts is not None:
+        result["site_counts"] = site_counts
+    return result
 
 
 def write_if_changed(output, data):

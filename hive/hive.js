@@ -2,6 +2,12 @@
   "use strict";
   const LANES = ["kernel", "site", "data-intake", "visual", "distribution", "video", "drive"];
   const $ = (id) => document.getElementById(id);
+  const SITE_COUNTS = [
+    ["verified_kernel_lemmas", "Verified kernel lemmas"],
+    ["worlds_live", "Worlds live"],
+    ["spades_coin_packs", "Spades coin packs"],
+    ["notebooks_absorbed", "Notebooks absorbed"]
+  ];
 
   function el(tag, text, cls) {
     const node = document.createElement(tag);
@@ -54,6 +60,13 @@
       requireValue(isObject(w) && validWave(w.wave) && typeof w.wave_status === "string" && w.wave_status.trim() !== "");
     }
     d.commits.forEach(parseCommit);
+    if ("site_counts" in d) {
+      requireValue(isObject(d.site_counts));
+      for (const [key] of SITE_COUNTS) {
+        const v = d.site_counts[key];
+        requireValue(v === null || (Number.isSafeInteger(v) && v >= 0));
+      }
+    }
     return d;
   }
   function countList(counts, cls) {
@@ -120,6 +133,17 @@
     $("updated").replaceChildren(document.createTextNode("Last updated: "), time);
     $("waves").replaceChildren(waves);
     $("totals").replaceWith(countList(d.counts, "totals"));
+    const siteList = el("dl", undefined, "counts");
+    if ("site_counts" in d) {
+      for (const [key, label] of SITE_COUNTS) {
+        const box = el("div");
+        const v = d.site_counts[key];
+        box.append(el("dt", label), el("dd", v === null ? "PENDING" : v));
+        siteList.append(box);
+      }
+    }
+    $("site-counts").replaceChildren(siteList);
+    $("site-counts").hidden = !("site_counts" in d);
     $("lanes").replaceChildren(lanes);
     $("commits").replaceChildren(commits);
     $("updated").hidden = false;
