@@ -1,13 +1,11 @@
 {
- "at": "2026-12-29T20:10Z",
+ "at": "2026-12-29T20:32Z",
  "opened": 165,
  "heavy": [
   "/altyerr/",
   "/altyerr/chioni/",
-  "/everything/drawn-through/",
-  "/horizon/",
-  "/horizon/chioni/",
-  "/watch/"
+  "/everything/hold-the-angle/",
+  "/horizon/"
  ],
  "mend": [
   {
@@ -15,16 +13,6 @@
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
    ]
-  },
-  {
-   "at": "/everything/coal/",
-   "wrong": [
-    "503 /everything/coal/stone.jpg"
-   ]
-  },
-  {
-   "at": "/vault/",
-   "wide": 570
   }
  ],
  "doors": [
