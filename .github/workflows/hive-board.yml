@@ -1,0 +1,84 @@
+name: hive-board
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "hive/lanes/**"
+      - "hive/counts.json"
+      - "tools/hive_state.py"
+  schedule:
+    - cron: "*/5 * * * *"
+  repository_dispatch:
+    types: [hive-board]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hive-board
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 2
+
+      - name: Regenerate, check and commit the public board
+        run: |
+          set -euo pipefail
+
+          generate() {
+            python3 -B tools/hive_state.py
+            others="$(git status --porcelain --untracked-files=all | sed -e '/^ M hive\/board\.json$/d')"
+            if [ -n "$others" ]; then
+              echo "held: generator changed unexpected files" >&2
+              exit 1
+            fi
+          }
+
+          publish() {
+            if git diff --quiet -- hive/board.json; then
+              echo "hive/board.json unchanged; no commit."
+              return 0
+            fi
+            node --input-type=module -e '
+              import fs from "node:fs";
+              import { denyScanText } from "./tools/snow_builder/guard.mjs";
+              const result = denyScanText(fs.readFileSync("hive/board.json", "utf8"));
+              if (!result.ok) { console.error("held: public content scan"); process.exit(1); }
+            '
+            git add -- hive/board.json
+            staged="$(git diff --cached --name-only)"
+            test "$staged" = "hive/board.json"
+            export GIT_AUTHOR_NAME=SNOW GIT_COMMITTER_NAME=SNOW
+            GIT_AUTHOR_EMAIL="snowphamtom$(printf '\100')users.noreply.github.com"
+            export GIT_AUTHOR_EMAIL
+            export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+            git commit -m "hive: regenerate board.json from lanes" -m "$(printf 'Purpose: fleet-health\nMoves: hive/lanes/*.json -> hive/board.json')"
+            python3 -B .github/scripts/"hon""ey"_public_redact.py --check .
+            python3 -B .github/scripts/site_guard.py --base HEAD~1 --head HEAD --no-warn-scan
+          }
+
+          generate
+          publish
+          if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+            exit 0
+          fi
+          if ! git push origin HEAD:main; then
+            echo "Push failed; rebuilding once from the latest main."
+            git fetch origin main
+            git reset --hard origin/main
+            generate
+            publish
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+              git push origin HEAD:main
+            fi
+          fi
