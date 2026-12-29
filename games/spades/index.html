@@ -1194,6 +1194,9 @@
     .plate .name{ white-space:normal; overflow:visible; text-overflow:clip; letter-spacing:.1em; line-height:1.25; overflow-wrap:normal; word-break:keep-all; }
   }
 
+  /* Issue #13: lift resting hand cards so every card's bottom edge stays inside the viewport */
+  .handcard{ bottom:calc(24px + var(--safe-b)); }
+
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spades"><meta name="theme-color" content="#1a070d"><!--buy--><link rel="canonical" href="https://sequesteredyeti.art/games/spades/"><!--/buy--></head>
 <body>
