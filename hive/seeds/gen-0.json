@@ -1,0 +1,136 @@
+{
+ "children": 73,
+ "count": 7,
+ "generation": 0,
+ "new_verified": 7,
+ "recheck": false,
+ "seeds": [
+  {
+   "generation": 0,
+   "id": "a2301e9d30602f15a80c4f25dea6e81e3152ef340ac5a0f4f5fed21a83e473e8",
+   "lane": "data-intake",
+   "parent": null,
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "data-intake via /data/",
+   "purpose": {
+    "goal": "fleet-health",
+    "moves": "verify https://sequesteredyeti.art/data/"
+   },
+   "target": "https://sequesteredyeti.art/data/",
+   "verified": {
+    "checked_at": "2026-12-29T09:19:54Z",
+    "content_sha256": "b2d2f9b0ec6da760990b2b9e86a743aeabe16a9093abd1d33d16a6079bb4efae",
+    "status": 200
+   }
+  },
+  {
+   "generation": 0,
+   "id": "b247a81eb2e23b78de5199e3eb158e04669d94863ba758b92d3d62e941c9fb80",
+   "lane": "distribution",
+   "parent": null,
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "distribution via github.com/snowphamtom",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom"
+   },
+   "target": "https://github.com/snowphamtom",
+   "verified": {
+    "checked_at": "2026-12-29T09:19:55Z",
+    "content_sha256": "52ccdb74514273d1c50d3faaa0cbef65755351cbf43c2a0a2857335ed759219d",
+    "status": 200
+   }
+  },
+  {
+   "generation": 0,
+   "id": "dd6f1248461515b42a8dfbb113d9cc795774aa6f7ed44a7f3e542765b4916025",
+   "lane": "drive",
+   "parent": null,
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "drive via /corpus/",
+   "purpose": {
+    "goal": "fleet-health",
+    "moves": "verify https://sequesteredyeti.art/corpus/"
+   },
+   "target": "https://sequesteredyeti.art/corpus/",
+   "verified": {
+    "checked_at": "2026-12-29T09:19:55Z",
+    "content_sha256": "7bb0003aab41818c6b93a6d8a0b946a8816e0468cb23b7fab79b82f78f902793",
+    "status": 200
+   }
+  },
+  {
+   "generation": 0,
+   "id": "17298073da0e6896b264151d0bbee5e8289cecfc3d55698af91dfe94aceccd03",
+   "lane": "kernel",
+   "parent": null,
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "kernel via /hive/",
+   "purpose": {
+    "goal": "fleet-health",
+    "moves": "verify https://sequesteredyeti.art/hive/"
+   },
+   "target": "https://sequesteredyeti.art/hive/",
+   "verified": {
+    "checked_at": "2026-12-29T09:19:54Z",
+    "content_sha256": "9ca70d17d6eeb2e6f5962594562c219e7e9c3be207930df6ce869ec5b2992865",
+    "status": 200
+   }
+  },
+  {
+   "generation": 0,
+   "id": "a5cc948dc608e43c41caff26925231028c908e3e309cd5fcbf559d453dd42658",
+   "lane": "site",
+   "parent": null,
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "site via /hive/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/hive/; lane commits on record: 3"
+   },
+   "target": "https://sequesteredyeti.art/hive/",
+   "verified": {
+    "checked_at": "2026-12-29T09:19:54Z",
+    "content_sha256": "9ca70d17d6eeb2e6f5962594562c219e7e9c3be207930df6ce869ec5b2992865",
+    "status": 200
+   }
+  },
+  {
+   "generation": 0,
+   "id": "44a1827e7244c8985bfd014f434aeb7d23b520266b15b687be5d6834f1a512fb",
+   "lane": "video",
+   "parent": null,
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "video via /film/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/film/"
+   },
+   "target": "https://sequesteredyeti.art/film/",
+   "verified": {
+    "checked_at": "2026-12-29T09:19:54Z",
+    "content_sha256": "d46b45358f5d0bfbf29fe05264a57bb0cf5a30cb9122fad9cb84f6b5c3291f0f",
+    "status": 200
+   }
+  },
+  {
+   "generation": 0,
+   "id": "fc6c07dec474218fdea84497319435558b9a14af059f50d2c05d44df13e82af8",
+   "lane": "visual",
+   "parent": null,
+   "parent_sha": "0e563ac12b95fd16e8c5c7e6b202fb39359a22ce",
+   "perspective": "visual via /living/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/living/; lane commits on record: 2"
+   },
+   "target": "https://sequesteredyeti.art/living/",
+   "verified": {
+    "checked_at": "2026-12-29T09:19:55Z",
+    "content_sha256": "3fb0d051fd30e057f19749e5752003c042b6386ead99d29a23d0ffa31a79ecaf",
+    "status": 200
+   }
+  }
+ ],
+ "verified": 7
+}
