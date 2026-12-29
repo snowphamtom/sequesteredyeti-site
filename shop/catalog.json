@@ -1,0 +1,222 @@
+{
+  "schema": "sequesteredyeti-shop/catalog/v1",
+  "items": [
+    {
+      "id": "hive-christmas-wallpaper",
+      "title": "Christmas tree of light (wallpaper)",
+      "kind": "hive-render-wallpaper",
+      "preview": "/hive/cards/christmas.jpg",
+      "price_link": "",
+      "og": "/shop/item/hive-christmas-wallpaper.html",
+      "description": "A tall tree built from green and red points of light, crowned with a gold star, gifts at its foot.",
+      "source": "hive/cards/christmas.jpg",
+      "preview_only": true,
+      "note": "Preview only: the share picture is 1200 × 630 and no higher-resolution source exists on the site.",
+      "group": "Hive renders"
+    },
+    {
+      "id": "hive-christmas-print",
+      "title": "Christmas tree of light (print)",
+      "kind": "hive-render-print",
+      "preview": "/hive/cards/christmas.jpg",
+      "price_link": "",
+      "og": "/shop/item/hive-christmas-print.html",
+      "description": "A tall tree built from green and red points of light, crowned with a gold star, gifts at its foot.",
+      "source": "hive/cards/christmas.jpg",
+      "preview_only": true,
+      "note": "Preview only: the share picture is 1200 × 630 and no higher-resolution source exists on the site.",
+      "group": "Hive renders"
+    },
+    {
+      "id": "hive-crimson-dragon-wallpaper",
+      "title": "Crimson dragon under the moon (wallpaper)",
+      "kind": "hive-render-wallpaper",
+      "preview": "/hive/cards/crimson-dragon.jpg",
+      "price_link": "",
+      "og": "/shop/item/hive-crimson-dragon-wallpaper.html",
+      "description": "A long red dragon glides over a moonlit lake, a small boat below.",
+      "source": "hive/cards/crimson-dragon.jpg",
+      "preview_only": true,
+      "note": "Preview only: the share picture is 1200 × 630 and no higher-resolution source exists on the site.",
+      "group": "Hive renders"
+    },
+    {
+      "id": "hive-crimson-dragon-print",
+      "title": "Crimson dragon under the moon (print)",
+      "kind": "hive-render-print",
+      "preview": "/hive/cards/crimson-dragon.jpg",
+      "price_link": "",
+      "og": "/shop/item/hive-crimson-dragon-print.html",
+      "description": "A long red dragon glides over a moonlit lake, a small boat below.",
+      "source": "hive/cards/crimson-dragon.jpg",
+      "preview_only": true,
+      "note": "Preview only: the share picture is 1200 × 630 and no higher-resolution source exists on the site.",
+      "group": "Hive renders"
+    },
+    {
+      "id": "hive-seed-of-life-wallpaper",
+      "title": "The Seed of Life (wallpaper)",
+      "kind": "hive-render-wallpaper",
+      "preview": "/hive/cards/seed-of-life.jpg",
+      "price_link": "",
+      "og": "/shop/item/hive-seed-of-life-wallpaper.html",
+      "description": "Seven circles of one radius drawn as a flower of arcs on black.",
+      "source": "hive/cards/seed-of-life.jpg",
+      "preview_only": true,
+      "note": "Preview only: the share picture is 1200 × 630 and no higher-resolution source exists on the site.",
+      "group": "Hive renders"
+    },
+    {
+      "id": "hive-seed-of-life-print",
+      "title": "The Seed of Life (print)",
+      "kind": "hive-render-print",
+      "preview": "/hive/cards/seed-of-life.jpg",
+      "price_link": "",
+      "og": "/shop/item/hive-seed-of-life-print.html",
+      "description": "Seven circles of one radius drawn as a flower of arcs on black.",
+      "source": "hive/cards/seed-of-life.jpg",
+      "preview_only": true,
+      "note": "Preview only: the share picture is 1200 × 630 and no higher-resolution source exists on the site.",
+      "group": "Hive renders"
+    },
+    {
+      "id": "hive-cube48-measured-forms-teardrop-wallpaper",
+      "title": "Teardrop (wallpaper)",
+      "kind": "hive-render-wallpaper",
+      "preview": "/hive/cards/cube48-measured-forms-teardrop.jpg",
+      "price_link": "",
+      "og": "/shop/item/hive-cube48-measured-forms-teardrop-wallpaper.html",
+      "description": "A rainbow teardrop of measured forms on a deep violet field.",
+      "source": "hive/cards/cube48-measured-forms-teardrop.jpg",
+      "preview_only": true,
+      "note": "Preview only: the share picture is 1200 × 630 and no higher-resolution source exists on the site.",
+      "group": "Hive renders"
+    },
+    {
+      "id": "hive-cube48-measured-forms-teardrop-print",
+      "title": "Teardrop (print)",
+      "kind": "hive-render-print",
+      "preview": "/hive/cards/cube48-measured-forms-teardrop.jpg",
+      "price_link": "",
+      "og": "/shop/item/hive-cube48-measured-forms-teardrop-print.html",
+      "description": "A rainbow teardrop of measured forms on a deep violet field.",
+      "source": "hive/cards/cube48-measured-forms-teardrop.jpg",
+      "preview_only": true,
+      "note": "Preview only: the share picture is 1200 × 630 and no higher-resolution source exists on the site.",
+      "group": "Hive renders"
+    },
+    {
+      "id": "hive-lantern-garden-wallpaper",
+      "title": "Lantern garden (wallpaper)",
+      "kind": "hive-render-wallpaper",
+      "preview": "/hive/cards/lantern-garden.jpg",
+      "price_link": "",
+      "og": "/shop/item/hive-lantern-garden-wallpaper.html",
+      "description": "Glowing paper lanterns in violet, gold and rose floating over a dark garden.",
+      "source": "hive/cards/lantern-garden.jpg",
+      "preview_only": true,
+      "note": "Preview only: the share picture is 1200 × 630 and no higher-resolution source exists on the site.",
+      "group": "Hive renders"
+    },
+    {
+      "id": "hive-lantern-garden-print",
+      "title": "Lantern garden (print)",
+      "kind": "hive-render-print",
+      "preview": "/hive/cards/lantern-garden.jpg",
+      "price_link": "",
+      "og": "/shop/item/hive-lantern-garden-print.html",
+      "description": "Glowing paper lanterns in violet, gold and rose floating over a dark garden.",
+      "source": "hive/cards/lantern-garden.jpg",
+      "preview_only": true,
+      "note": "Preview only: the share picture is 1200 × 630 and no higher-resolution source exists on the site.",
+      "group": "Hive renders"
+    },
+    {
+      "id": "spades-card-backs",
+      "title": "Spades card backs",
+      "kind": "spades-cosmetic-pack",
+      "preview": "/games/spades/assets/back-astral-mythic.webp",
+      "price_link": "",
+      "og": "/shop/item/spades-card-backs.html",
+      "description": "Four gothic card backs from the Spades Sovereign Table: Bloodmoon Coven, Velvet Vampire Crest, Midnight Grimoire and Crimson Sovereign.",
+      "source": "games/spades/assets/back-coven.webp, back-vampire.webp, back-grimoire.webp, back-astral-mythic.webp",
+      "preview_only": true,
+      "note": "Preview only, cosmetics only: the art is already shown in the game, and no higher-resolution source exists on the site.",
+      "group": "Spades cosmetics"
+    },
+    {
+      "id": "spades-avatars-pets",
+      "title": "Spades avatars and familiars",
+      "kind": "spades-cosmetic-pack",
+      "preview": "/games/spades/assets/avatar-countess.webp",
+      "price_link": "",
+      "og": "/shop/item/spades-avatars-pets.html",
+      "description": "Four table avatars and six familiars from the Spades Sovereign Table, from the Moonlit Witch to the Crimson Astral Phoenix.",
+      "source": "games/spades/assets/avatar-*.webp, games/spades/assets/pet-*.webp",
+      "preview_only": true,
+      "note": "Preview only, cosmetics only: the art is already shown in the game, and no higher-resolution source exists on the site.",
+      "group": "Spades cosmetics"
+    },
+    {
+      "id": "spades-table-scenes",
+      "title": "Spades table scenes",
+      "kind": "spades-cosmetic-pack",
+      "preview": "/games/spades/assets/bg-bloodmoon.webp",
+      "price_link": "",
+      "og": "/shop/item/spades-table-scenes.html",
+      "description": "Four gothic backgrounds from the Spades Sovereign Table: Crimson Chateau, Witch's Apothecary, Velvet Parlor and Bloodmoon Sky.",
+      "source": "games/spades/assets/bg-chateau.webp, bg-apothecary.webp, bg-parlor.webp, bg-bloodmoon.webp",
+      "preview_only": true,
+      "note": "Preview only, cosmetics only: the art is already shown in the game, and no higher-resolution source exists on the site.",
+      "group": "Spades cosmetics"
+    },
+    {
+      "id": "data-kimberling-snapshot",
+      "title": "The Kimberling Shuffle snapshot",
+      "kind": "dataset-snapshot",
+      "preview": "/hive/cards/data-kimberling.jpg",
+      "price_link": "",
+      "og": "/shop/item/data-kimberling-snapshot.html",
+      "description": "The published Kimberling Shuffle record: the injectivity proof, the 30 located values and the surjectivity notes, with its checksums.",
+      "source": "data/kimberling/",
+      "preview_only": true,
+      "note": "Preview only: this snapshot is already published openly at /data/kimberling/.",
+      "group": "Public data snapshots"
+    }
+  ],
+  "coin_packs": [
+    {
+      "id": "cp-7500",
+      "title": "Crimson Pouch",
+      "coins": 7500,
+      "price_usd": "2.99",
+      "link": "https://buy.stripe.com/6oU5kveTR1JObSW2H248000"
+    },
+    {
+      "id": "cp-20000",
+      "title": "Hunter's Coffer",
+      "coins": 20000,
+      "price_usd": "7.99",
+      "link": "https://buy.stripe.com/6oU14fdPNgEI3mq3L648002"
+    },
+    {
+      "id": "cp-60000",
+      "title": "Baron's Treasury",
+      "coins": 60000,
+      "price_usd": "19.99",
+      "link": "https://buy.stripe.com/fZubIT2751JO4qu0yU48001"
+    },
+    {
+      "id": "cp-175000",
+      "title": "Sovereign Vault",
+      "coins": 175000,
+      "price_usd": "49.99",
+      "link": "https://buy.stripe.com/7sY7sD8vtdsw1ei6Xi48003"
+    }
+  ],
+  "coin_packs_note": "Spades coin packs are bought and credited inside the Spades Sovereign Table. These links are copied unchanged from games/spades/index.html.",
+  "delivery": {
+    "ledger": "/shop/paid.json",
+    "return": "/shop/?session_id={CHECKOUT_SESSION_ID}"
+  }
+}
