@@ -1,9 +1,11 @@
 {
- "at": "2026-12-29T22:11Z",
+ "at": "2026-12-29T22:20Z",
  "opened": 166,
  "heavy": [
   "/altyerr/",
-  "/horizon/"
+  "/horizon/",
+  "/thousand-cube/",
+  "/watch/"
  ],
  "mend": [
   {
@@ -11,6 +13,10 @@
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
    ]
+  },
+  {
+   "at": "/vault/",
+   "wide": 570
   }
  ],
  "doors": [
