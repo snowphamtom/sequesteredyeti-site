@@ -1197,6 +1197,11 @@
   /* Issue #13: lift resting hand cards so every card's bottom edge stays inside the viewport */
   .handcard{ bottom:calc(24px + var(--safe-b)); }
 
+  /* Issue #16: wrap the mobile status line and keep it below the partner's cards */
+  @media (max-width: 520px) and (orientation: portrait){
+    #status{ top:calc(max(env(safe-area-inset-top,0px),8px) + 176px); width:max-content; max-width:calc(100% - 32px); white-space:normal; overflow-wrap:anywhere; text-wrap:balance; line-height:1.2; }
+  }
+
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spades"><meta name="theme-color" content="#1a070d"><!--buy--><link rel="canonical" href="https://sequesteredyeti.art/games/spades/"><!--/buy--></head>
 <body>
