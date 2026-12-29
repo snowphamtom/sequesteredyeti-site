@@ -1,0 +1,60 @@
+{
+  "cadence": "60s hook poll; hourly constant-evolution evolveCycle",
+  "cross_mirror": {
+    "braided_local_eq_live": true,
+    "sync_local_eq_live": true
+  },
+  "cycle_at_record": 5,
+  "gate": "ADMITTED",
+  "last_reflected_utc": "2026-12-29T20:59:51.445923+00:00",
+  "law": "Mirror by hash. Cascade delta to leftover to gate. Same law every scale. Admit only what fits inside the leftover; refuse and record the rest.",
+  "ledger_tip": "76dc1c15128f3ca6f7dfb379c6c76d9faedbb3aa3275e57a3108366f6eb1db10",
+  "name": "CONSTANT REFLECTION \u2014 mirror cascade fractal swarms",
+  "recorded_utc": "2026-12-29T21:00:29.560741+00:00",
+  "strands": {
+    "braided": {
+      "bytes": 10780,
+      "checks_failed": 0,
+      "checks_passed": 16,
+      "sha256": "c1c5f2e997be2fbdc3313069c3fbb83bb452f27f21b8cb4c624918537bb343b3",
+      "status": "HELD"
+    },
+    "evolution_cron": {
+      "bytes": 739,
+      "sha256": "43ef0add9d3c9b5349281b0b9ada63d9576fb91c0dbf502f6b7749ecb08a53d9",
+      "status": "HELD"
+    },
+    "live_braided": {
+      "bytes": 10780,
+      "sha256": "c1c5f2e997be2fbdc3313069c3fbb83bb452f27f21b8cb4c624918537bb343b3",
+      "status": "HELD"
+    },
+    "live_jett_link": {
+      "bytes": 1877,
+      "sha256": "242fb88179033ec24205e11161ce5fe9407708c17262c326847b4ad2e238036c",
+      "status": "HELD"
+    },
+    "live_sync": {
+      "bytes": 1413,
+      "sha256": "122929cf0b509758e8dd9b304c0d733ea06fc53a8aa3d1d0815cf9949f7d583c",
+      "status": "HELD"
+    },
+    "register": {
+      "bytes": 1164994,
+      "rows": 1100,
+      "sha256": "23909aca31c3097c4fda91bf01dd3528ba7a442b6af6a2c074954c9b68d87707",
+      "status": "HELD",
+      "tip": "6799c7fa1b7214eeee653d2221f134a62010bf7da9a467889a08b6e32c864c49"
+    },
+    "sync_manifest": {
+      "bytes": 1413,
+      "sha256": "122929cf0b509758e8dd9b304c0d733ea06fc53a8aa3d1d0815cf9949f7d583c",
+      "status": "HELD"
+    }
+  },
+  "unheld": [
+    "Quad actor/data REFUSED-UNHELD",
+    "Claude ACK pending on issue #6",
+    "PC Obsidian direct sync: vault zip is the vehicle"
+  ]
+}

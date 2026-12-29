@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T14:53:23.984840-06:00",
+  "generated": "2026-12-29T21:00:29.560741+00:00",
   "nodes": {
     "braided": {
       "bytes": 10780,
@@ -28,6 +28,17 @@
     "quad": {
       "note": "No Quad actor/page/data held; only Quad-Coupled Motion/Golden Quad/Supreme Quad terms found",
       "status": "REFUSED-UNHELD"
+    },
+    "reflection": {
+      "cadence": "60s hook poll; hourly evolveCycle",
+      "cycle_at_record": 5,
+      "ledger_tip": "76dc1c15128f3ca6f7dfb379c6c76d9faedbb3aa3275e57a3108366f6eb1db10",
+      "manifest_bytes": 2052,
+      "manifest_sha256": "34ef619357e7238cbbe9962e34b5e58f0808f2fe1b2953a4479c0ba0acedded8",
+      "page_bytes": 3214,
+      "page_sha256": "4466b0d78e2dad26ed34827b92f7853daf7ac2df325bb8695628a117d89b4ef7",
+      "site": "https://sequesteredyeti.art/reflection/",
+      "status": "LIVE"
     },
     "site": {
       "jett_link_bytes": 3638,
