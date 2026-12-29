@@ -47,7 +47,7 @@ DENY_REGEXES = [
     ("SRAT-20", re.compile(r"\bSRAT[-_]?20\b", re.I)),
     ("KRINO", re.compile(r"\bKRI" + r"NO\b", re.I)),
     ("0x48A7", re.compile(r"0x48" + r"A7", re.I)),
-    ("residual-kernel", re.compile(r"residual[-_]" + r"kernel", re.I)),
+    ("private-kernel", re.compile(r"residual[-_]" + r"kernel", re.I)),
     ("fam-ref-2", re.compile(r"\bcus" + r"tody\b", re.I)),
     ("honey", re.compile(r"\bho" + r"ney\b", re.I)),
     ("fam-ref-1", re.compile(r"\boak" + r"ley\b", re.I)),
