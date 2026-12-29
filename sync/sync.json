@@ -1,14 +1,29 @@
 {
-  "generated": "2026-12-29T13:15:41.901712-06:00",
+  "generated": "2026-12-29T14:53:23.984840-06:00",
   "nodes": {
+    "braided": {
+      "bytes": 10780,
+      "checks": "16/16 PASS",
+      "sha256": "c1c5f2e997be2fbdc3313069c3fbb83bb452f27f21b8cb4c624918537bb343b3",
+      "site": "https://sequesteredyeti.art/braided/",
+      "status": "LIVE"
+    },
     "claude": {
       "github_issue": "snowphamtom/overwatch-reflection#6",
       "site": "https://sequesteredyeti.art/jett-link/",
       "status": "LINK-OPEN-UNACKED"
     },
+    "evolution": {
+      "artifact": "constant-evolution",
+      "automation": "constant-evolution-hourly",
+      "schedule": "hourly America/Chicago",
+      "status": "AUTOMATED"
+    },
     "pc_obsidian": {
       "note": "PC not paired; vault zip + PowerShell installer are sync vehicle",
-      "status": "VAULT-READY"
+      "status": "VAULT-READY",
+      "vault_zip_bytes": 1706430,
+      "vault_zip_sha256": "ae40db7d14d438ffab939bc2b95e753888642ce2e3263ef0e4ac66109daf8945"
     },
     "quad": {
       "note": "No Quad actor/page/data held; only Quad-Coupled Motion/Golden Quad/Supreme Quad terms found",
