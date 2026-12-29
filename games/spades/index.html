@@ -1181,6 +1181,13 @@
     #bidpanel{ bottom:calc(var(--hand-h) + var(--safe-b) + 52px); }
   }
 
+  /* Issue #11: keep the Table menu button inside the right edge on mobile portrait */
+  @media (max-width: 520px) and (orientation: portrait){
+    #topbar{ padding-left:6px; padding-right:8px; column-gap:3px; }
+    .topleft, .topright{ gap:4px; }
+    #topbar .iconbtn{ width:32px; height:32px; min-height:32px; }
+  }
+
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spades"><meta name="theme-color" content="#1a070d"><!--buy--><link rel="canonical" href="https://sequesteredyeti.art/games/spades/"><!--/buy--></head>
 <body>
