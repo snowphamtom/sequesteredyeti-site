@@ -220,7 +220,7 @@
   /* ---------- bidding ---------- */
   #bidpanel{
     position:absolute; left:50%; transform:translate(-50%, 16px); z-index:26;
-    bottom:calc(var(--hand-h) + var(--safe-b) + 42px); width:min(94vw,540px);
+    bottom:calc(var(--hand-h) + var(--safe-b) + 28px); width:min(94vw,540px);
     padding:14px 16px 16px; border-radius:20px; text-align:center;
     border:1px solid var(--gold-dim); background:rgba(20,6,12,.92); backdrop-filter:blur(8px);
     box-shadow:0 18px 44px rgba(0,0,0,.55), inset 0 1px 0 rgba(236,210,143,.2);
@@ -1202,6 +1202,53 @@
     #status{ top:calc(max(env(safe-area-inset-top,0px),8px) + 176px); width:max-content; max-width:calc(100% - 32px); white-space:normal; overflow-wrap:anywhere; text-wrap:balance; line-height:1.2; }
   }
 
+
+  /* Issue #17: separate the status line, bidding panel and seats in short landscape */
+  @media (orientation: landscape) and (max-height: 520px){
+    #scorepill{ display:flex; align-items:center; gap:8px; padding:4px 10px; }
+    #scorepill .main{ font-size:12px; line-height:22px; }
+    #scorepill .main b{ font-size:16px; }
+    #scorepill .sub{ margin:0; font-size:11px; line-height:14px; }
+
+    .plate{ display:flex; align-items:center; justify-content:center; gap:7px; padding:3px 10px; min-width:0; }
+    .plate .name{ font-size:10px; letter-spacing:.04em; line-height:18px; white-space:nowrap; }
+    .plate .bidline{ font-size:12px; line-height:18px; min-height:18px; white-space:nowrap; }
+    .dealer{ top:-7px; right:-7px; }
+
+    #seat2{ top:calc(max(env(safe-area-inset-top,0px),4px) + 46px); gap:30px; }
+    #seat1{ top:calc(max(env(safe-area-inset-top,0px),4px) + 48px); transform:none; flex-direction:row-reverse; align-items:center; gap:4px; }
+    #seat3{ top:calc(max(env(safe-area-inset-top,0px),4px) + 48px); transform:none; flex-direction:row; align-items:center; gap:12px; }
+    #seat1 .plate, #seat3 .plate{ flex-direction:column; gap:0; padding:2px 8px; }
+    #backs1, #backs3{ flex:none; height:48px; }
+
+    #status{
+      top:calc(max(env(safe-area-inset-top,0px),4px) + 104px);
+      width:max-content; max-width:calc(100% - 32px); white-space:normal;
+      overflow-wrap:anywhere; font-size:13px; line-height:16px; text-wrap:balance;
+    }
+
+    #yourplate{ top:-42px !important; }
+    #bidpanel{
+      top:auto; bottom:calc(var(--hand-h) + var(--safe-b) + 50px);
+      width:min(760px, calc(100% - 24px));
+      padding:6px 10px 8px; border-radius:16px;
+      max-height:none; overflow:visible;
+    }
+    #bidpanel h2{ font-size:13px; line-height:18px; letter-spacing:.14em; margin:0 8px 0 0; display:inline-block; vertical-align:middle; }
+    #bidpanel p{ display:inline; font-size:13px; line-height:18px; margin:0; vertical-align:middle; white-space:normal; }
+    #bidgrid{ display:flex; flex-wrap:nowrap; margin-top:6px; gap:5px; }
+    #bidgrid .bidbtn{ flex:1 1 0; min-width:0; height:36px; min-height:36px; padding:0 2px; font-size:16px; border-radius:10px; }
+    #bidgrid .bidbtn.nil{ flex:1.6 1 0; letter-spacing:.04em; font-size:14px; }
+
+    #stakeTag{
+      top:auto; bottom:calc(var(--hand-h) + var(--safe-b) + 28px);
+      left:23%; margin-top:0; max-width:36vw;
+    }
+    #potTag{
+      top:auto; bottom:calc(var(--hand-h) + var(--safe-b) + 28px);
+      left:70%; margin-top:0;
+    }
+  }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spades"><meta name="theme-color" content="#1a070d"><!--buy--><link rel="canonical" href="https://sequesteredyeti.art/games/spades/"><!--/buy--></head>
 <body>
