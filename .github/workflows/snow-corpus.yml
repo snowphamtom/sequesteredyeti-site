@@ -1,0 +1,70 @@
+name: snow-corpus
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.html"
+      - "llms.txt"
+      - "hive/board.json"
+      - "hive/lanes/*.json"
+      - "living/certainty.json"
+      - "living/cycles.json"
+      - "living/fold/light.json"
+      - "heimdall-live/living_data.json"
+      - "tools/snow_corpus.py"
+    paths-ignore:
+      - "snow/corpus.json"
+  schedule:
+    - cron: "23 */6 * * *"
+  repository_dispatch:
+    types: [snow-corpus]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snow-corpus-build
+  cancel-in-progress: false
+
+jobs:
+  rebuild-corpus:
+    if: "github.event_name != 'push' || (!contains(github.event.head_commit.message, '[skip ci]') && !contains(github.event.head_commit.message, '[snow-corpus]'))"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Check whether only snow/corpus.json changed
+        id: diffcheck
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            CHANGED=$(git diff --name-only HEAD~1 HEAD || true)
+            if [ "$CHANGED" = "snow/corpus.json" ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild and deny-scan snow/corpus.json
+        if: steps.diffcheck.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 tools/snow_corpus.py --out snow/corpus.json
+
+      - name: Commit only on diff
+        if: steps.diffcheck.outputs.skip != 'true'
+        run: |
+          if git diff --quiet -- snow/corpus.json; then
+            echo "No corpus diff; nothing to commit."
+            exit 0
+          fi
+          git config user.name "Overwatch"
+          git config user.email "snowphamtom@users.noreply.github.com"
+          git add snow/corpus.json
+          git commit -m "SNOW: rebuild corpus.json [skip ci]"
+          git push
