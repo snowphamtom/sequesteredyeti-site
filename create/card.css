@@ -1,4 +1,4 @@
-/* HEAVY IS THE CROWN — shared character card ("Gallery full-art"). See CARD-DESIGN.md.
+/* shared character card ("Gallery full-art"). See CARD-DESIGN.md.
    One component for every character card: home looks, Locker roster and vault, Create ancestry, Colosseum fighters.
    The picture is full-bleed; the frame, name plate and rank emblem sit on top of it. Only .hc-card--prism gets foil. */
 .hc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--hc-min, 200px), 1fr)); gap: clamp(14px, 2vw, 24px); }
