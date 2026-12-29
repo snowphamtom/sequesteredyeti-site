@@ -1,25 +1,18 @@
 {
- "at": "2026-12-28T21:20Z",
+ "at": "2026-12-29T04:32Z",
  "pages_looked_at": 144,
  "pages_each_judge_would_change": {
-  "Hand": 8,
-  "Door": 26,
+  "Door": 23,
   "Frame": 1,
-  "Ink": 7
+  "Ink": 7,
+  "Hand": 7
  },
  "pages": {
   "/": {
    "looked": "2026-12-27T02:06Z"
   },
   "/4d-brain/": {
-   "looked": "2026-12-24T13:19Z",
-   "wrong": {
-    "Hand": {
-     "198×4px: INPUT": [
-      "phone"
-     ]
-    }
-   }
+   "looked": "2026-12-29T04:32Z"
   },
   "/DRAWING_ROOM/": {
    "looked": "2026-12-28T08:57Z",
@@ -65,7 +58,7 @@
    "looked": "2026-12-28T21:20Z"
   },
   "/beyblade-tops/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-29T04:32Z"
   },
   "/boards/": {
    "looked": "2026-12-28T08:57Z"
@@ -96,7 +89,7 @@
    "looked": "2026-12-25T23:38Z"
   },
   "/brain-map/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-29T04:32Z"
   },
   "/buy/": {
    "looked": "2026-12-28T08:57Z"
@@ -133,7 +126,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/contact/": {
-   "looked": "2026-12-25T23:38Z"
+   "looked": "2026-12-29T04:32Z"
   },
   "/corpus/": {
    "looked": "2026-12-28T08:57Z"
@@ -157,7 +150,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/data/genesis-census/": {
-   "looked": "2026-12-25T23:38Z"
+   "looked": "2026-12-29T04:32Z"
   },
   "/data/hdl-decoders/": {
    "looked": "2026-12-28T08:57Z"
@@ -215,7 +208,7 @@
    }
   },
   "/djinn/": {
-   "looked": "2026-12-25T23:38Z"
+   "looked": "2026-12-29T04:32Z"
   },
   "/earth-cpu/": {
    "looked": "2026-12-28T08:57Z"
@@ -287,15 +280,7 @@
    }
   },
   "/everything/bloom/": {
-   "looked": "2026-12-25T23:38Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-29T04:32Z"
   },
   "/everything/chioni-stealth/": {
    "looked": "2026-12-28T08:57Z"
@@ -337,15 +322,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/everything/halloween-builder/": {
-   "looked": "2026-12-25T23:38Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-29T04:32Z"
   },
   "/everything/hold-the-angle/": {
    "looked": "2026-12-28T08:57Z"
@@ -379,15 +356,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/everything/yeti-anatomy/": {
-   "looked": "2026-12-25T23:38Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-29T04:32Z"
   },
   "/examine/": {
    "looked": "2026-12-28T08:57Z"
@@ -411,7 +380,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/games/arcworks/": {
-   "looked": "2026-12-25T23:38Z"
+   "looked": "2026-12-29T04:32Z"
   },
   "/games/cube48/": {
    "looked": "2026-12-28T08:57Z"
@@ -467,7 +436,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/gate/": {
-   "looked": "2026-12-25T23:38Z"
+   "looked": "2026-12-29T04:32Z"
   },
   "/glass/": {
    "looked": "2026-12-28T08:57Z"
@@ -506,7 +475,7 @@
    }
   },
   "/index/": {
-   "looked": "2026-12-27T18:41Z"
+   "looked": "2026-12-29T04:32Z"
   },
   "/jungle-groove/": {
    "looked": "2026-12-28T08:57Z",
@@ -554,7 +523,7 @@
    "looked": "2026-12-27T23:27Z"
   },
   "/lean/": {
-   "looked": "2026-12-26T16:50Z"
+   "looked": "2026-12-29T04:32Z"
   },
   "/living/": {
    "looked": "2026-12-27T18:41Z"
@@ -572,7 +541,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/measured-house/": {
-   "looked": "2026-12-26T07:55Z"
+   "looked": "2026-12-29T04:32Z"
   },
   "/microsoft/": {
    "looked": "2026-12-27T11:34Z"
@@ -610,7 +579,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/pure-arc/": {
-   "looked": "2026-12-26T07:55Z"
+   "looked": "2026-12-29T04:32Z"
   },
   "/racing/": {
    "looked": "2026-12-27T11:34Z",
@@ -648,7 +617,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/seraphim-desk/": {
-   "looked": "2026-12-26T07:55Z",
+   "looked": "2026-12-29T04:32Z",
    "wrong": {
     "Ink": {
      "6.72px words: SERAPHIM DESK · UNIFIED": [
@@ -738,7 +707,7 @@
    }
   },
   "/swarm/": {
-   "looked": "2026-12-26T07:55Z"
+   "looked": "2026-12-29T04:32Z"
   },
   "/thimble-hollow/": {
    "looked": "2026-12-27T11:34Z"
@@ -770,7 +739,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/wall-art/": {
-   "looked": "2026-12-26T07:55Z",
+   "looked": "2026-12-29T04:32Z",
    "wrong": {
     "Door": {
      "#falls goes nowhere": [
@@ -811,7 +780,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/work/glass/": {
-   "looked": "2026-12-26T07:55Z"
+   "looked": "2026-12-29T04:32Z"
   },
   "/work/lit-wall/": {
    "looked": "2026-12-27T11:34Z"
@@ -835,7 +804,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/working-copy/": {
-   "looked": "2026-12-26T07:55Z"
+   "looked": "2026-12-29T04:32Z"
   },
   "/yeti/": {
    "looked": "2026-12-27T11:34Z",
