@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T09:34Z",
+ "at": "2026-12-29T09:44Z",
  "opened": 161,
  "heavy": [
   "/altyerr/",
@@ -128,11 +128,6 @@
    "at": "/corpus/",
    "title": "THE CORPUS — SNAPSHOT ON THE SITE",
    "about": ""
-  },
-  {
-   "at": "/create/",
-   "title": "Create your character",
-   "about": "Two figures on a canvas: start from one of four looks or the blank figure, change armor, weapon and body, save to the site locker, or save a picture."
   },
   {
    "at": "/crimson-dragon/",
@@ -542,7 +537,12 @@
   {
    "at": "/shop/",
    "title": "Shop · Sequestered Yeti",
-   "about": "Hive renders, Spades cosmetics and a public data snapshot from sequesteredyeti.art, plus the Spades coin packs."
+   "about": "Full-resolution wall-art files, hive renders, Spades cosmetics and a public data snapshot from sequesteredyeti.art, plus the Spades coin packs."
+  },
+  {
+   "at": "/snow/",
+   "title": "SNOW · Living Site AI · Sequestered Yeti",
+   "about": "SNOW runs entirely in your browser over public site text, live Hive and living-layer JSON, and optional device-local brain imports."
   },
   {
    "at": "/sound-garden/",
