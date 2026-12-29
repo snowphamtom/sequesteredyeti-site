@@ -1,0 +1,66 @@
+{
+  "plates": [
+    {
+      "file": "01_gate_refuses.png",
+      "bytes": 67420,
+      "sha256": "ccff2c3fa00bf277eeca54de29eea97405175d4f878d513161d75b88fda5dfef"
+    },
+    {
+      "file": "02_e8_240_roots.png",
+      "bytes": 226830,
+      "sha256": "b4b9d3e17db2e928e939e70004d58900b7f97c6db7109902e601da9d0fefe5b7"
+    },
+    {
+      "file": "03_cycle_leftover.png",
+      "bytes": 139385,
+      "sha256": "559c0d0ae3c055953302414163ece6e9985f4a95e5aeb22e5cc6345249d2c8ef"
+    },
+    {
+      "file": "04_f257_byte.png",
+      "bytes": 87601,
+      "sha256": "d521552f9a5f1de9048fee22ee5439cb49be5ae5da67c1d06fe32f2233490028"
+    },
+    {
+      "file": "05_sturmian_headroom.png",
+      "bytes": 93936,
+      "sha256": "d807a1b095deb5bfd657880cca73027b45176f994ee22416f527850222da83ae"
+    },
+    {
+      "file": "06_lattice_48.png",
+      "bytes": 80773,
+      "sha256": "1b0726a3fbfbbcf6b8e3cc96d56a04f9ec28b51d22527ce7a90d5eddb82a8f39"
+    }
+  ],
+  "exact": {
+    "gate_mask": 8,
+    "delta": [
+      0,
+      0,
+      150,
+      -5,
+      8,
+      10,
+      0,
+      0
+    ],
+    "e8_roots": 240,
+    "frame": "60I8",
+    "sector_retention": "5/6",
+    "cycle_ms": 34560,
+    "reflection_leftover": "53/72",
+    "hourly_leftover": "1/6",
+    "H": [
+      1,
+      64,
+      241,
+      4,
+      256,
+      193,
+      16,
+      253
+    ],
+    "den": 658750,
+    "max_sum": 1317498,
+    "cells": 110592
+  }
+}
