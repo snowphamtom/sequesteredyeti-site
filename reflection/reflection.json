@@ -2,15 +2,15 @@
   "cadence": "60s hook poll; hourly constant-evolution evolveCycle",
   "cross_mirror": {
     "braided_local_eq_live": true,
-    "sync_local_eq_live": true
+    "sync_local_eq_live": false
   },
-  "cycle_at_record": 5,
+  "cycle_at_record": 50,
   "gate": "ADMITTED",
-  "last_reflected_utc": "2026-12-29T20:59:51.445923+00:00",
+  "last_reflected_utc": "2026-12-29T21:37:15.013779+00:00",
   "law": "Mirror by hash. Cascade delta to leftover to gate. Same law every scale. Admit only what fits inside the leftover; refuse and record the rest.",
-  "ledger_tip": "76dc1c15128f3ca6f7dfb379c6c76d9faedbb3aa3275e57a3108366f6eb1db10",
+  "ledger_tip": "a50e173e4566c654b31fac36bc293cc68257c6f3933be4be650ec2e6be9d08f3",
   "name": "CONSTANT REFLECTION \u2014 mirror cascade fractal swarms",
-  "recorded_utc": "2026-12-29T21:00:29.560741+00:00",
+  "recorded_utc": "2026-12-29T21:38:06.333905+00:00",
   "strands": {
     "braided": {
       "bytes": 10780,
@@ -35,20 +35,20 @@
       "status": "HELD"
     },
     "live_sync": {
-      "bytes": 1413,
-      "sha256": "122929cf0b509758e8dd9b304c0d733ea06fc53a8aa3d1d0815cf9949f7d583c",
+      "bytes": 1928,
+      "sha256": "7d39ec4e55103127d04c6bdd51af5201ddff4faa6ba620f92d45f20736a86a40",
       "status": "HELD"
     },
     "register": {
-      "bytes": 1164994,
-      "rows": 1100,
-      "sha256": "23909aca31c3097c4fda91bf01dd3528ba7a442b6af6a2c074954c9b68d87707",
+      "bytes": 1169346,
+      "rows": 1104,
+      "sha256": "fc57239a7be848d93cfccc804ef6534764e5d3b96bc3555c403867a005cca489",
       "status": "HELD",
-      "tip": "6799c7fa1b7214eeee653d2221f134a62010bf7da9a467889a08b6e32c864c49"
+      "tip": "a81afd8e4b449cf599ffa662755ffe3b7ffd456c34530af60d0866d2cb87052f"
     },
     "sync_manifest": {
-      "bytes": 1413,
-      "sha256": "122929cf0b509758e8dd9b304c0d733ea06fc53a8aa3d1d0815cf9949f7d583c",
+      "bytes": 1929,
+      "sha256": "9a67e69734fa74bc222813715c5d7a6d66b8cd44adc1027e8976adfc0745c436",
       "status": "HELD"
     }
   },

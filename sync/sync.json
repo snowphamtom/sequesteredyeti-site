@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T21:00:29.560741+00:00",
+  "generated": "2026-12-29T21:38:06.333905+00:00",
   "nodes": {
     "braided": {
       "bytes": 10780,
@@ -31,12 +31,12 @@
     },
     "reflection": {
       "cadence": "60s hook poll; hourly evolveCycle",
-      "cycle_at_record": 5,
-      "ledger_tip": "76dc1c15128f3ca6f7dfb379c6c76d9faedbb3aa3275e57a3108366f6eb1db10",
-      "manifest_bytes": 2052,
-      "manifest_sha256": "34ef619357e7238cbbe9962e34b5e58f0808f2fe1b2953a4479c0ba0acedded8",
-      "page_bytes": 3214,
-      "page_sha256": "4466b0d78e2dad26ed34827b92f7853daf7ac2df325bb8695628a117d89b4ef7",
+      "cycle_at_record": 50,
+      "ledger_tip": "a50e173e4566c654b31fac36bc293cc68257c6f3933be4be650ec2e6be9d08f3",
+      "manifest_bytes": 2054,
+      "manifest_sha256": "41b9e308f287d8dd17e09a465eec5db074a2ec6592dcc0961c2811444b3f7e58",
+      "page_bytes": 3216,
+      "page_sha256": "0fe223ff219653db4d6ec839b3c0499f3175c64f2d950539ac14923b03f168d5",
       "site": "https://sequesteredyeti.art/reflection/",
       "status": "LIVE"
     },
