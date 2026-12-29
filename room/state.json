@@ -1,6 +1,6 @@
 {
- "at": "2026-12-29T18:39Z",
- "opened": 162,
+ "at": "2026-12-29T18:50Z",
+ "opened": 163,
  "heavy": [
   "/altyerr/",
   "/horizon/"
@@ -13,8 +13,11 @@
    ]
   },
   {
-   "at": "/vault/",
-   "wide": 570
+   "at": "/djinn/",
+   "down": true,
+   "wrong": [
+    "answers 503"
+   ]
   }
  ],
  "doors": [
@@ -186,11 +189,6 @@
   {
    "at": "/derivatives/",
    "title": "React Artifact",
-   "about": ""
-  },
-  {
-   "at": "/djinn/",
-   "title": "THE DJINN — the organism's AI, live on the site",
    "about": ""
   },
   {
@@ -412,6 +410,11 @@
    "at": "/jade-skeleton/",
    "title": "Jade skeleton lattice — existing plates",
    "about": ""
+  },
+  {
+   "at": "/jett-link/",
+   "title": "JETT ↔ CLAUDE — DIRECT LINK",
+   "about": "Jett's direct link to Claude: GitHub issue channel, handshake, protocol. Built 2026-12-29 on Taylor Heller's direction."
   },
   {
    "at": "/jungle-groove/",
