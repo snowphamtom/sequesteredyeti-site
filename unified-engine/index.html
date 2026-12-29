@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><link rel="icon" href="data:,">
+<title>Unified Engine v6–v8 Codex Architecture Monograph</title>
+<style>
+:root{--bg:#0b1020;--card:#121933;--card2:#0e1530;--border:#26304d;--accent:#6fe3c1;--amber:#ffb454;--pink:#ff2d95;--cyan:#38d6e8;--purple:#9b6bff;--orange:#ff7a3c;--red:#ff4d4d;--green:#3ddc84;--text:#f2ede2;--muted:#a9b0c3;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--accent)}button,input,select{font:inherit;min-height:40px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 64px}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;gap:6px;align-items:center;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.08em;padding:10px 12px;border:1px solid transparent;border-radius:999px;white-space:nowrap}
+nav a:hover{color:var(--text);border-color:var(--border)}
+.lock{color:var(--accent);font-family:var(--mono);font-size:12px;letter-spacing:.18em;margin:36px 0 10px}
+h1{font-family:var(--serif);font-size:clamp(32px,6vw,56px);line-height:1.08;margin:0 0 10px;font-weight:700}
+.sub{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:clamp(16px,2.6vw,20px);margin:0 0 24px}
+.hero{display:grid;grid-template-columns:1.35fr .85fr;gap:28px;align-items:start;border-bottom:2px solid var(--text);padding-bottom:28px}
+.receipt{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:16px;font-family:var(--mono);font-size:12.5px;word-break:break-all}
+.receipt b{color:var(--amber);font-weight:600}.receipt div{margin:6px 0}.receipt .k{color:var(--muted)}
+.tri{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center}
+.tri figcaption{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:6px}
+h2{font-family:var(--serif);font-size:clamp(24px,4vw,34px);margin:48px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.lede{color:var(--muted);max-width:72ch;margin:10px 0 20px}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.layer{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.layer .n{font-family:var(--mono);color:var(--accent);font-size:12px;letter-spacing:.15em}
+.layer h3{margin:8px 0 6px;font-size:17px}.layer p{margin:0;color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card2);border:1px solid var(--border)}
+th{background:#0a0f22;text-align:left;padding:12px;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+td{padding:12px;border-top:1px solid var(--border);vertical-align:top}
+td.mono,.mono{font-family:var(--mono);font-size:13px}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:3px 9px;border-radius:999px;border:1px solid}
+.ok{color:var(--green);border-color:var(--green)}.flag{color:var(--amber);border-color:var(--amber)}.unheld{color:var(--pink);border-color:var(--pink)}
+.note{background:var(--card2);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:0 12px 12px 0;padding:14px 18px;color:var(--muted);font-size:14.5px;margin:16px 0}
+.note b{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:var(--accent)}
+.val{font-family:var(--mono);font-size:26px;color:var(--amber);margin:6px 0 2px}
+.card .s{color:var(--muted);font-size:13.5px}
+.bar{width:100%;height:7px;background:#1e2747;border-radius:4px;overflow:hidden;margin-top:12px}
+.fill{height:100%;transition:width .5s ease}
+.btn{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:999px;padding:8px 18px;cursor:pointer;font-family:var(--mono);font-size:13px}
+.btn:hover{border-color:var(--amber)}.btn.primary{border-color:var(--accent);color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.status{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.lab{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.lab h3{margin:0 0 4px;font-size:18px}.lab p{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.field{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0;font-family:var(--mono);font-size:13px}
+.field input{width:110px;background:#0a0f22;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 10px;font-family:var(--mono)}
+.out{font-family:var(--mono);font-size:13px;background:#0a0f22;border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:14px;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+.tab{background:var(--card2);border:1px solid var(--border);color:var(--muted);border-radius:10px 10px 0 0;padding:10px 14px;cursor:pointer;font-family:var(--mono);font-size:12.5px}
+.tab[aria-selected=true]{color:var(--accent);border-bottom-color:var(--card2);background:var(--card)}
+.codewrap{background:var(--card);border:1px solid var(--border);border-radius:0 14px 14px 14px;padding:16px}
+.codewrap pre{margin:0;overflow:auto;font-family:var(--mono);font-size:12.8px;line-height:1.6;max-height:560px}
+.endmark{font-family:var(--mono);font-size:12px;color:var(--amber);border-top:1px dashed var(--border);padding-top:10px;margin-top:12px}
+footer{border-top:1px solid var(--border);margin-top:56px;padding-top:16px;font-family:var(--mono);font-size:12px;color:var(--pink);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer .r{color:var(--muted)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-top:1px solid var(--border);padding:8px 0}td{border:0;padding:5px 12px}td::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<nav><div class="wrap">
+<a href="#analysis">1 · ANALYSIS</a><a href="#register">2 · REGISTER</a><a href="#seraphim">SERAPHIM v2.4</a><a href="#labs">LIVE LABS</a><a href="#source">3 · SOURCE</a>
+</div></nav>
+<div class="wrap">
+<header>
+<p class="lock">LOCK 0X48A7 · IMMUTABLE MATH CORE &amp; GOVERNANCE SPECIFICATION</p>
+<div class="hero"><div>
+<h1>Unified Engine v6–v8 &amp; Codex Package</h1>
+<p class="sub">Architectural Analysis, Master Verification Register, and Complete Executable Source Code</p>
+<div class="receipt" aria-label="Source receipt">
+<div><span class="k">SOURCE&nbsp;&nbsp;</span><b>Unified_Engine_v6-v8___Codex_Architecture_Monograph.pdf</b></div>
+<div><span class="k">PAGES&nbsp;&nbsp;&nbsp;</span>7 · A4 · 357,348 bytes · PDF 1.4 · created 2026-12-27 04:42 UTC</div>
+<div><span class="k">SHA-256&nbsp;</span>26158fb1e9cada5bd0e0a292138e922a3ca0ee0ea8feb04ad4751ad038c94bed</div>
+<div><span class="k">ABSORBED</span> exact text, all 7 pages · figures recomputed live below: 2 verified exact, 2 flagged, 1 unheld (no data printed), 1 testable</div>
+</div></div>
+<figure class="tri" style="margin:0">
+<svg viewBox="0 0 300 240" width="100%" role="img" aria-label="3-4-5 triangle, lynchpin angle 53.1301 degrees">
+<polygon points="60,205 192,205 192,29" fill="none" stroke="#6fe3c1" stroke-width="2"/>
+<path d="M 115 205 A 55 55 0 0 0 93 161" fill="none" stroke="#ffb454" stroke-width="2"/>
+<text x="126" y="227" fill="#a9b0c3" font-family="monospace" font-size="14" text-anchor="middle">3</text>
+<text x="204" y="122" fill="#a9b0c3" font-family="monospace" font-size="14">4</text>
+<text x="108" y="104" fill="#a9b0c3" font-family="monospace" font-size="14">5</text>
+<text x="104" y="193" fill="#ffb454" font-family="monospace" font-size="13">α</text>
+</svg>
+<figcaption>tan(α) = 4/3 · α = 53.1301° · nesting 1/48</figcaption></figure>
+</div></header>
+
+<section id="analysis"><h2>1. Architectural Analysis</h2>
+<p class="lede">Across the provided materials, five distinct layers converge into a single computational and governance architecture:</p>
+<div class="layers">
+<article class="layer"><div class="n">LAYER 1</div><h3>Ω Scratchpad CLI Ledger</h3><p>Local, append-only JSONL storage with SHA-256 hash chaining and solvency tracking enforcing <span class="mono">claimed ≤ interior</span>.</p></article>
+<article class="layer"><div class="n">LAYER 2</div><h3>SERAPHIM v2.4 UI Telemetry</h3><p>A front-end status panel displaying categorical bars and lock states (cyan low → purple/pink mid → orange/red high; green = locked).</p></article>
+<article class="layer"><div class="n">LAYER 3</div><h3>Engine v6–v8 Unified Blueprint</h3><p>A four-stage stack spanning a Silicon Complex Manifold (v6), Topological Data Analysis (v6/v7), Non-Abelian Gauge Field (v8), and Zero-Knowledge Hash Ledger (v8).</p></article>
+<article class="layer"><div class="n">LAYER 4</div><h3>Epistemic Governance &amp; ADMISSION Control</h3><p>Anchored to invariant <span class="mono">0x48A7</span> (tan(α) = 4/3, 53.1301°, nesting scale 1/48) and enforcing zero unamortized epistemic debt (ΔC<sub>amort</sub> = 0) across gates G0–G6, where requested actions A must match baseline G (L = A − G = 0) independently on every axis.</p></article>
+<article class="layer"><div class="n">LAYER 5</div><h3>Resonant Coherence Theory (Y371)</h3><p>Extends the Lorentzian Ott-Antonsen reduction to time-varying coupling K(t) for active coherence control.</p></article>
+</div>
+<div class="note"><b>Package Contents (unified_engine_v6_v8_codex):</b> All modules are designed to run standalone using standard Python 3 libraries and browser-native standards with zero external dependencies. Run each verification check with <span class="mono">python3 -m src.&lt;module&gt;</span>.</div>
+</section>
+
+<section id="register"><h2>2. Master Verification &amp; Audit Register</h2>
+<p class="lede">As printed on page 1 — with each figure recomputed from raw constants, labels stripped. Two printed figures mismatch on recomputation and one cannot be recomputed from the PDF at all; all three are flagged in place, none hidden.</p>
+<table><thead><tr><th>Subject / Module</th><th>Calculated Metric / Condition (printed)</th><th>Epistemic Status</th><th>Class</th><th>Recomputed here</th></tr></thead><tbody>
+<tr><td data-l="SUBJECT">Lynchpin Alignment</td><td data-l="PRINTED" class="mono">tan(α) = 4/3 = 1.333333 (53.1301°)</td><td data-l="STATUS">SOLVENT</td><td data-l="CLASS">Class A Axiom</td><td data-l="RECOMPUTED" class="mono" id="r-lynch">…</td></tr>
+<tr><td data-l="SUBJECT">Vortex Cancellation</td><td data-l="PRINTED" class="mono">∑ v = (0.0000, 0.0000)</td><td data-l="STATUS">SOLVENT</td><td data-l="CLASS">Class B Theorem</td><td data-l="RECOMPUTED"><span class="pill unheld">UNHELD</span> <span class="mono">no vectors v in the PDF — nothing to sum</span></td></tr>
+<tr><td data-l="SUBJECT">48-Mask Resonance</td><td data-l="PRINTED" class="mono">C<sub>φ</sub> ≥ 0.60 (28 Admitted / 20 Refused)</td><td data-l="STATUS">SOLVENT</td><td data-l="CLASS">Class C Certificate</td><td data-l="RECOMPUTED" class="mono" id="r-mask">…</td></tr>
+<tr><td data-l="SUBJECT">Voltage &amp; Energy Gate (D8–D9)</td><td data-l="PRINTED" class="mono">126 / 300 = 0.42 = 42 / 100</td><td data-l="STATUS">SOLVENT</td><td data-l="CLASS">Class A Axiom</td><td data-l="RECOMPUTED" class="mono" id="r-volt">…</td></tr>
+<tr><td data-l="SUBJECT">Optical Constant (D10)</td><td data-l="PRINTED" class="mono">λ = 556 nm → E = 3.572704 × 10<sup>−19</sup> J</td><td data-l="STATUS">SOLVENT</td><td data-l="CLASS">Class A Axiom</td><td data-l="RECOMPUTED" class="mono" id="r-opt">…</td></tr>
+<tr><td data-l="SUBJECT">ADMISSION Gate</td><td data-l="PRINTED" class="mono">L = A − G = 0 (Non-compensating, G0–G6)</td><td data-l="STATUS">SOLVENT</td><td data-l="CLASS">Class B Theorem</td><td data-l="RECOMPUTED"><span class="pill ok">TESTABLE</span> <span class="mono">run it in the lab below</span></td></tr>
+</tbody></table>
+<div class="note" id="flag-note"><b>Receipt on the two flags.</b> <span id="flag-text">Computing…</span></div>
+</section>
+
+<section id="seraphim"><h2>SERAPHIM v2.4 · Codex Cards</h2>
+<p class="lede">The dashboard from §3.6, running: D7–D10, lynchpin, epistemic debt. Bars follow the printed scale — cyan low → purple/pink mid → orange/red high · green = locked.</p>
+<div class="row"><button class="btn primary" id="run-checks" type="button">Run Verification</button><span class="status" id="check-status">Not run yet this session.</span></div>
+<div class="grid" id="cards"></div>
+</section>
+
+<section id="labs"><h2>Live Labs</h2>
+<p class="lede">The three mechanisms the monograph specifies, executable here with the same rules as the printed source. Nothing is stored; closing the page clears the ledger.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<article class="lab"><h3>ADMISSION Gate · L = A − G</h3>
+<p>Non-compensating: every axis must match baseline G exactly. A surplus on one axis cannot pay for a deficit on another. Edit action A, then evaluate.</p>
+<div class="field"><span>voltage_gate · G = 0.42</span><input id="a-volt" type="number" step="any" value="0.42" aria-label="Action voltage gate"></div>
+<div class="field"><span>nesting_scale · G = 1/48</span><input id="a-nest" type="number" step="any" value="0.020833333333333332" aria-label="Action nesting scale"></div>
+<div class="field"><span>epistemic_debt · G = 0</span><input id="a-debt" type="number" step="any" value="0" aria-label="Action epistemic debt"></div>
+<div class="row"><button class="btn primary" id="adm-run" type="button">Evaluate A against G</button></div>
+<div class="out" id="adm-out">Gates G0–G6: Typing &amp; Codomain · Logical Derivation · Reproducible Computation · Calibrated Measurement · Out-of-Sample Generalization · Engineering FMEA · Independent Replication.</div></article>
+
+<article class="lab"><h3>Ω Scratchpad Ledger</h3>
+<p>Append-only, SHA-256 hash-chained. An entry with <span class="mono">claimed &gt; interior</span> is refused and recorded as refused — never written.</p>
+<div class="field"><span>claimed</span><input id="l-claimed" type="number" step="any" value="0.42" aria-label="Claimed"></div>
+<div class="field"><span>interior</span><input id="l-interior" type="number" step="any" value="1" aria-label="Interior"></div>
+<div class="row"><button class="btn primary" id="led-append" type="button">Append entry</button><button class="btn" id="led-verify" type="button">Verify chain</button></div>
+<div class="out" id="led-out">Ledger empty. Genesis prev_hash = 0×64.</div></article>
+
+<article class="lab"><h3>Engine v6–v8 Transforms</h3>
+<p>v6 rotation by α on the complex manifold · v6/v7 β<sub>0</sub> connected components · v8 SU(2) commutator [aσ<sub>x</sub>, bσ<sub>y</sub>] = 2iab·σ<sub>z</sub>.</p>
+<div class="field"><span>z = x + iy · x</span><input id="e-x" type="number" step="any" value="1" aria-label="z real"></div>
+<div class="field"><span>z = x + iy · y</span><input id="e-y" type="number" step="any" value="0" aria-label="z imaginary"></div>
+<div class="field"><span>SU(2) a, b</span><span><input id="e-a" type="number" step="any" value="1" style="width:64px" aria-label="SU2 a"> <input id="e-b" type="number" step="any" value="1" style="width:64px" aria-label="SU2 b"></span></div>
+<div class="row"><button class="btn primary" id="eng-run" type="button">Run transforms</button></div>
+<div class="out" id="eng-out">β₀ demo points: (0,0) (0.2,0) (3,3) (3.2,3) (9,0), ε = 0.5.</div></article>
+</div></section>
+
+<section id="source"><h2>3. Complete Source Code Listing</h2>
+<p class="lede">Exact text as printed, pages 2–7. Each listing in the PDF ends mid-file at its page break — the end mark under each tab shows precisely where the printed excerpt stops. Nothing past that point is invented.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="codewrap">
+<div class="row" style="margin-top:0"><button class="btn" id="copy-btn" type="button">Copy exact excerpt</button><button class="btn" id="dl-btn" type="button">Download file</button><span class="status" id="code-status"></span></div>
+<pre id="code-pre" tabindex="0"></pre>
+<div class="endmark" id="code-end"></div>
+</div></section>
+
+<footer><span>Printed §3.6 footer, verbatim: “SERAPHIM v2.4 · REAL SORT · NO SIMULATED COUNTERS · CHIMERA 48 VERIFIED”</span><span class="r">Unified Engine v6–v8 &amp; Codex Package · Lock 0x48A7 · 7 pages absorbed</span></footer>
+</div>
+<script>
+var CODE={"readme": "# Unified Engine v6–v8 & Codex Package\n\nComplete, executable implementation of the modules referenced in the uploaded architecture\nblueprints and excerpts:\n\n- `src/invariants.py`: Immutable Math Core (`0x48A7`, `53.1301°`, `1/48` nesting, `D7–D10`\nconstants).\n- `src/admission.py`: Pre-execution ADMISSION non-compensating barrier (`L = A - G = 0`) &\nKRINO gates `G0–G6`.\n- `src/scratchpad_ledger.py`: Ω Scratchpad append-only SHA-256 hash-chained local ledger\nenforcing `claimed <= interior`.\n- `src/engine_v8.py`: Unified simulator covering v6 Silicon Complex Manifold, v6/v7 TDA\n(`beta_0`), v8 SU(2) gauge commutator, and v8 ZK commitment.\n- `web/index.html`: Interactive SERAPHIM v2.4 / Codex card dashboard.\n\n## Run\npython3 -m src.invariants\npython3 -m src.admission\npython3 -m src.scratchpad_ledger\npython3 -m src.engine_v8", "invariants": "#!/usr/bin/env python3\n# coding: utf-8\n\"\"\"\nImmutable Math Core & System Invariant 0x48A7\nImplements the geometric, topological, and optical constants from the Codex.\n\"\"\"\nfrom __future__ import annotations\nimport math\nfrom dataclasses import dataclass\nfrom typing import Dict, Any\n\n# Physical constants (SI exact 2019 redefinition)\nH_PLANCK = 6.62607015e-34 # J*s\nC_LIGHT = 299792458.0      # m/s\n\n@dataclass(frozen=True)\nclass SystemInvariants:\n    \"\"\"Immutable constants anchored to Lock 0x48A7.\"\"\"\n    lock_hex: str = \"0x48A7\"\n    lynchpin_angle_deg: float = math.degrees(math.atan(4.0 / 3.0)) # 53.130102354...\n    tan_alpha: float = 4.0 / 3.0\n    nesting_scale: float = 1.0 / 48.0\n    phi: float = (1.0 + math.sqrt(5.0)) / 2.0\n    sqrt2: float = math.sqrt(2.0)\n    sqrt3: float = math.sqrt(3.0)\n    pi: float = math.pi\n    golden_angle_deg: float = 360.0 * (1.0 - 1.0 / ((1.0 + math.sqrt(5.0)) / 2.0))\n    divisor_d8: int = 300\n    numerator_d8: int = 126\n    voltage_gate_d9: float = 126.0 / 300.0 # 0.42\n    wavelength_d10_nm: float = 556.0\n    color_count_d7: int = 7\n\n     @property\n     def photon_energy_d10_j(self) -> float:\n         \"\"\"Calculate E = h * c / lambda for lambda = 556 nm.\"\"\"\n         return (H_PLANCK * C_LIGHT) / (self.wavelength_d10_nm * 1e-9)\n\n     def next_scale(self, r_n: float) -> float:\n         \"\"\"Nested geometric scaling: r_{n+1} = r_n / 48.\"\"\"\n         return r_n * self.nesting_scale\n\n    def verify_all(self) -> Dict[str, Any]:\n        \"\"\"Verify mathematical invariants against expected bounds.\"\"\"\n        return {\n            \"lock_hex\": self.lock_hex,\n            \"lynchpin_angle_deg\": round(self.lynchpin_angle_deg, 4),\n            \"tan_alpha_exact\": abs(math.tan(math.radians(self.lynchpin_angle_deg)) - 4.0 /\n3.0) < 1e-12,\n            \"phi_identity\": abs((self.phi ** 2) - (self.phi + 1.0)) < 1e-12,\n            \"vesica_ratio_sqrt3\": round(self.sqrt3, 8),\n            \"voltage_gate_d9\": self.voltage_gate_d9,\n            \"photon_energy_d10_j\": self.photon_energy_d10_j,\n            \"nesting_ratio\": self.nesting_scale,\n            \"status\": \"LOCKED_VERIFIED\",\n        }\n\nif __name__ == \"__main__\":\n    inv = SystemInvariants()", "admission": "#!/usr/bin/env python3\n# coding: utf-8\n\"\"\"\nADMISSION Engine & KRINO Epistemic Verification Gates (G0-G6)\nEnforces non-compensation: L = A - G must equal exactly 0 on every axis independently.\n\"\"\"\nfrom __future__ import annotations\nfrom dataclasses import dataclass, field\nfrom typing import Dict, List\n\nEPISTEMIC_GATES = {\n    \"G0\": \"Typing & Codomain Syntax Audit\",\n    \"G1\": \"Logical Derivation Verification\",\n    \"G2\": \"Reproducible Computation\",\n    \"G3\": \"Calibrated Measurement\",\n    \"G4\": \"Out-of-Sample Generalization\",\n    \"G5\": \"Engineering FMEA Testing\",\n    \"G6\": \"Independent Third-Party Replication\",\n}\n\n@dataclass\nclass AdmissionResult:\n    admitted: bool\n    residuals: Dict[str, float]\n    failed_axes: List[str]\n    epistemic_debt: float\n    gate_status: Dict[str, bool] = field(default_factory=dict)\n\nclass AdmissionEngine:\n    \"\"\"Pre-execution verification barrier implementing strict non-compensation.\"\"\"\n\n     def __init__(self, baseline_G: Dict[str, float], tolerance: float = 0.0):\n         self.baseline_G = dict(baseline_G)\n         self.tolerance = tolerance\n\n     def evaluate(\n         self,\n         action_A: Dict[str, float],\n         gates_passed: Dict[str, bool] | None = None,\n     ) -> AdmissionResult:\n         all_axes = set(self.baseline_G.keys()) | set(action_A.keys())\n         residuals: Dict[str, float] = {}\n         failed_axes: List[str] = []\n\n          for axis in sorted(all_axes):\n              if axis not in self.baseline_G or axis not in action_A:\n                  residuals[axis] = float(\"inf\")\n                  failed_axes.append(axis)\n                  continue\n              diff = action_A[axis] - self.baseline_G[axis]\n              residuals[axis] = diff\n              if abs(diff) > self.tolerance:\n                  failed_axes.append(axis)\n\n          gate_status = {g: True for g in EPISTEMIC_GATES}\n          if gates_passed:\n              for g in EPISTEMIC_GATES:\n                  gate_status[g] = bool(gates_passed.get(g, False))", "ledger": "#!/usr/bin/env python3\n# coding: utf-8\n\"\"\"\nΩ SCRATCHPAD — Standard Python CLI Edition\nClaimed <= interior · Local storage · Hash ledger · Solvency tracking\n\"\"\"\nfrom __future__ import annotations\nimport datetime\nimport hashlib\nimport json\nimport os\nimport uuid\nfrom typing import Any, Dict, List, Optional\n\nDEFAULT_LEDGER_PATH = os.path.join(\".\", \"omega_ledger.jsonl\")\n\ndef _utc_now_iso() -> str:\n    return datetime.datetime.now(datetime.timezone.utc).isoformat()\n\ndef _canonical_hash(payload: Dict[str, Any]) -> str:\n    encoded = json.dumps(payload, sort_keys=True, separators=(\",\", \":\")).encode(\"utf-8\")\n    return hashlib.sha256(encoded).hexdigest()\n\nclass OmegaScratchpadLedger:\n    \"\"\"Append-only SHA-256 hash-chained local ledger with solvency tracking.\"\"\"\n\n     def __init__(self, path: str = DEFAULT_LEDGER_PATH):\n         self.path = path\n         self.entries: List[Dict[str, Any]] = []\n         if os.path.exists(self.path):\n             self._load()\n\n     def _load(self) -> None:\n         self.entries.clear()\n         with open(self.path, \"r\", encoding=\"utf-8\") as f:\n             for line in f:\n                 line = line.strip()\n                 if line:\n                     self.entries.append(json.loads(line))\n\n     @property\n     def last_hash(self) -> str:\n         return self.entries[-1][\"hash\"] if self.entries else \"0\" * 64\n\n    def append(self, event_type: str, claimed: float, interior: float, meta:\nOptional[Dict[str, Any]] = None) -> Dict[str, Any]:\n        \"\"\"Record an entry enforcing claimed <= interior solvency invariant.\"\"\"\n        if claimed > interior:\n            raise ValueError(f\"Solvency violation: claimed ({claimed}) > interior\n({interior})\")\n        body = {\n            \"id\": str(uuid.uuid4()),\n            \"timestamp\": _utc_now_iso(),\n            \"prev_hash\": self.last_hash,\n            \"event_type\": event_type,\n            \"claimed\": claimed,\n            \"interior\": interior,\n            \"epistemic_debt\": round(max(0.0, claimed - interior), 8),\n            \"meta\": meta or {},", "engine": "#!/usr/bin/env python3\n# coding: utf-8\n\"\"\"\nEngine v6-v8: Unified Architecture Blueprint\nIntegrates Silicon Complex Manifold (v6), Topological Data Analysis (v6/v7),\nNon-Abelian Gauge Field (v8), and Zero-Knowledge Hash Ledger (v8).\n\"\"\"\nfrom __future__ import annotations\nimport cmath\nimport hashlib\nimport math\nfrom typing import Dict, List, Tuple\nfrom src.invariants import SystemInvariants\nfrom src.admission import AdmissionEngine\nfrom src.scratchpad_ledger import OmegaScratchpadLedger\n\nclass EngineV8:\n    def __init__(self, ledger_path: str = \"engine_v8_ledger.jsonl\"):\n        self.invariants = SystemInvariants()\n        self.admission = AdmissionEngine(\n            baseline_G={\n                \"voltage_gate\": self.invariants.voltage_gate_d9,\n                \"nesting_scale\": self.invariants.nesting_scale,\n                \"epistemic_debt\": 0.0,\n            }\n        )\n        self.ledger = OmegaScratchpadLedger(ledger_path)\n\n     def complex_manifold_transform(self, z: complex) -> complex:\n         \"\"\"v6: Silicon Complex Manifold rotation by lynchpin angle 53.1301 deg.\"\"\"\n         theta = math.radians(self.invariants.lynchpin_angle_deg)\n         return z * cmath.exp(1j * theta)\n\n    def tda_betti_summary(self, points: List[Tuple[float, float]], eps: float = 0.5) ->\nDict[str, int]:\n        \"\"\"v6/v7: Lightweight connected components (beta_0) calculation via union-find.\"\"\"\n        n = len(points)\n        parent = list(range(n))\n\n          def find(i: int) -> int:\n              while parent[i] != i:\n                  parent[i] = parent[parent[i]]\n                  i = parent[i]\n              return i\n\n          for i in range(n):\n              for j in range(i + 1, n):\n                  d = math.hypot(points[i][0] - points[j][0], points[i][1] - points[j][1])\n                  if d <= eps:\n                      ri, rj = find(i), find(j)\n                      if ri != rj:\n                          parent[ri] = rj\n\n          beta_0 = len({find(i) for i in range(n)})\n          return {\"points\": n, \"epsilon\": eps, \"beta_0\": beta_0}\n\n     def gauge_commutator_su2(self, a: float, b: float) -> Dict[str, float]:\n         \"\"\"\n         v8: Non-Abelian SU(2) gauge field commutator check.", "web": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>SERAPHIM v2.4 · Unified Codex & Engine v8</title>\n  <style>\n    :root {\n       --bg: #0b1020; --card: #121933; --border: #26304d;\n       --accent: #6fe3c1; --amber: #ffb454; --pink: #ff2d95;\n       --text: #f2ede2; --muted: #a9b0c3;\n    }\n    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }\n    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }\n    header, footer { display: flex; justify-content: space-between; align-items: center;\npadding: 10px 0; border-bottom: 1px solid var(--border); }\n    footer { border-bottom: none; border-top: 1px solid var(--border); margin-top: 20px;\nfont-size: 11px; color: var(--pink); }\n    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:\n14px; margin-top: 16px; }\n    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px;\npadding: 14px; }\n    .tag { font-family: monospace; font-size: 11px; letter-spacing: 0.15em; color: var(--\naccent); }\n    .val { font-family: monospace; font-size: 20px; color: var(--amber); margin: 6px 0; }\n    .bar-shell { width: 100%; height: 6px; background: #1e2747; border-radius: 4px;\noverflow: hidden; margin-top: 6px; }\n    .bar-fill { height: 100%; background: var(--pink); transition: width 0.3s ease; }\n    button { background: transparent; border: 1px solid var(--border); color: var(--text);\nborder-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 11px; }\n    button:hover { border-color: var(--amber); }\n  </style>\n</head>\n<body>\n  <header>\n    <div><strong>Engine v6–v8: Unified Architecture Blueprint</strong> · Lock\n<code>0x48A7</code></div>\n    <button onclick=\"runChecks()\">Run Verification</button>\n  </header>\n  <main class=\"grid\" id=\"cards\"></main>\n  <footer>\n    <span>Printed §3.6 footer, verbatim: “SERAPHIM v2.4 · REAL SORT · NO SIMULATED COUNTERS · CHIMERA 48 VERIFIED”</span>\n    <span id=\"status\">Colors: cyan low → purple/pink mid → orange/red high · green =\nlocked</span>\n  </footer>\n  <script>\n    const cards = [\n       { id: \"D7\", title: \"Color\", val: \"7\", sub: \"7 colors · Palette\", pct: 35 },\n       { id: \"D8\", title: \"Divisor\", val: \"300\", sub: \"126 / 300 = 0.42 · Voltage gate\", pct:\n42 },\n       { id: \"D9\", title: \"Voltage\", val: \"0.42\", sub: \"0.42 = 42 / 100 · Energy gate\", pct:\n42 },\n       { id: \"D10\", title: \"Light\", val: \"556 nm\", sub: \"E = 3.572704 × 10⁻¹⁹ J\", pct: 56 },\n       { id: \"SYS\", title: \"Lynchpin Angle\", val: \"53.1301°\", sub: \"tan(α) = 4/3 · Scale\n1/48\", pct: 53 },\n       { id: \"ADM\", title: \"Epistemic Debt\", val: \"0.0000\", sub: \"ΔC_amort = 0 · G0–G6\", pct:\n100 }\n    ];\n    function render() {"};
+var FILES=[
+ {id:'readme',label:'3.1 README.md',file:'README.md',end:'§3.1 ends complete on page 2 — the only listing that finishes inside the PDF.'},
+ {id:'invariants',label:'3.2 src/invariants.py',file:'invariants.py',end:'END OF PRINTED EXCERPT · page 3 stops at: inv = SystemInvariants() — the __main__ body is not in the PDF.'},
+ {id:'admission',label:'3.3 src/admission.py',file:'admission.py',end:'END OF PRINTED EXCERPT · page 4 stops inside evaluate(), after gate_status is built — return and __main__ are not in the PDF.'},
+ {id:'ledger',label:'3.4 src/scratchpad_ledger.py',file:'scratchpad_ledger.py',end:'END OF PRINTED EXCERPT · page 5 stops inside append(), at "meta": meta or {}, — hashing, write, and __main__ are not in the PDF.'},
+ {id:'engine',label:'3.5 src/engine_v8.py',file:'engine_v8.py',end:'END OF PRINTED EXCERPT · page 6 stops inside the gauge_commutator_su2 docstring — its body and the ZK commitment are not in the PDF.'},
+ {id:'web',label:'3.6 web/index.html',file:'index.html',end:'END OF PRINTED EXCERPT · page 7 stops at: function render() { — render body, runChecks, and closing tags are not in the PDF. The cards above run from the printed data.'}
+];
+var current='readme';
+function fmt(n,d){return n.toFixed(d)}
+function recompute(){
+ var alpha=Math.atan(4/3)*180/Math.PI;
+ var E=6.62607015e-34*299792458/(556e-9);
+ document.getElementById('r-lynch').innerHTML='<span class="pill ok">VERIFIED</span> atan(4/3) = '+fmt(alpha,4)+'° · tan = '+fmt(4/3,6);
+ document.getElementById('r-mask').innerHTML='<span class="pill flag">FLAGGED</span> 28/48 = '+fmt(28/48,4)+' &lt; 0.60 if Cφ is the admitted share';
+ document.getElementById('r-volt').innerHTML='<span class="pill ok">VERIFIED</span> 126/300 = '+fmt(126/300,2)+' exact';
+ document.getElementById('r-opt').innerHTML='<span class="pill flag">FLAGGED</span> hc/λ = '+E.toExponential(6).replace('e-19',' × 10⁻¹⁹')+' J';
+ document.getElementById('flag-text').textContent='Optical: printed E = 3.572704 × 10⁻¹⁹ J; hc/λ with the exact SI constants printed in §3.2 gives 3.572744 × 10⁻¹⁹ J — a difference of 4.0 × 10⁻²⁴ J in the fifth significant figure. 48-Mask: 28 admitted of 48 is 0.5833, below the printed Cφ ≥ 0.60 threshold, so either Cφ is not the admitted share (its definition is not in the PDF) or the threshold is unmet. Vortex: no vectors are printed, so ∑ v cannot be recomputed from this document. Everything else in the register recomputes exact.';
+ return {alpha:alpha,E:E};
+}
+var CARDS=[
+ {id:'D7',title:'Color',val:'7',sub:'7 colors · Palette',pct:35},
+ {id:'D8',title:'Divisor',val:'300',sub:'126 / 300 = 0.42 · Voltage gate',pct:42},
+ {id:'D9',title:'Voltage',val:'0.42',sub:'0.42 = 42 / 100 · Energy gate',pct:42},
+ {id:'D10',title:'Light',val:'556 nm',sub:'E = 3.572704 × 10⁻¹⁹ J (printed)',pct:56},
+ {id:'SYS',title:'Lynchpin Angle',val:'53.1301°',sub:'tan(α) = 4/3 · Scale 1/48',pct:53},
+ {id:'ADM',title:'Epistemic Debt',val:'0.0000',sub:'ΔC_amort = 0 · G0–G6',pct:100,locked:true}
+];
+function barColor(c){if(c.locked)return 'var(--green)';if(c.pct<40)return 'var(--cyan)';if(c.pct<60)return 'var(--pink)';if(c.pct<85)return 'var(--orange)';return 'var(--red)'}
+function renderCards(){
+ document.getElementById('cards').innerHTML=CARDS.map(function(c){
+  return '<article class="card"><div class="tag">'+c.id+' · '+c.title.toUpperCase()+'</div><div class="val">'+c.val+'</div><div class="s">'+c.sub+'</div><div class="bar"><div class="fill" style="width:'+c.pct+'%;background:'+barColor(c)+'"></div></div></article>';
+ }).join('');
+}
+document.getElementById('run-checks').addEventListener('click',function(){
+ var r=recompute();renderCards();
+ var phi=(1+Math.sqrt(5))/2;
+ document.getElementById('check-status').textContent='LOCKED_VERIFIED · α = '+fmt(r.alpha,6)+'° · φ²−(φ+1) = '+(phi*phi-(phi+1)).toExponential(2)+' · 1/48 = '+fmt(1/48,8)+' · 2 register flags stand (see §2).';
+});
+document.getElementById('adm-run').addEventListener('click',function(){
+ var G={voltage_gate:0.42,nesting_scale:1/48,epistemic_debt:0};
+ var A={voltage_gate:parseFloat(document.getElementById('a-volt').value),nesting_scale:parseFloat(document.getElementById('a-nest').value),epistemic_debt:parseFloat(document.getElementById('a-debt').value)};
+ var lines=[],failed=[];
+ Object.keys(G).forEach(function(k){var L=A[k]-G[k];lines.push(k+': A='+A[k]+'  G='+G[k]+'  L='+(isNaN(L)?'NaN':L));if(!(Math.abs(L)===0))failed.push(k)});
+ lines.push(failed.length?('REFUSED · non-compensating · failed axes: '+failed.join(', ')):'ADMITTED · L = 0 on every axis · ΔC_amort = 0');
+ document.getElementById('adm-out').textContent=lines.join('\n');
+});
+var ledger=[];
+function sha256(str){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)).then(function(buf){return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')})}
+document.getElementById('led-append').addEventListener('click',function(){
+ var claimed=parseFloat(document.getElementById('l-claimed').value),interior=parseFloat(document.getElementById('l-interior').value);
+ var out=document.getElementById('led-out');
+ if(isNaN(claimed)||isNaN(interior)){out.textContent='REFUSED · claimed and interior must be numbers.';return}
+ if(claimed>interior){out.textContent='REFUSED · solvency violation: claimed ('+claimed+') > interior ('+interior+'). Entry not written. Ledger holds '+ledger.length+' entr'+(ledger.length===1?'y':'ies')+'.';return}
+ var prev=ledger.length?ledger[ledger.length-1].hash:'0'.repeat(64);
+ var body={index:ledger.length,timestamp:new Date().toISOString(),prev_hash:prev,event_type:'append',claimed:claimed,interior:interior,epistemic_debt:Math.max(0,claimed-interior)};
+ sha256(JSON.stringify(body)).then(function(hash){body.hash=hash;ledger.push(body);
+  out.textContent=ledger.map(function(e){return '#'+e.index+' claimed='+e.claimed+' interior='+e.interior+' debt='+e.epistemic_debt+'\n  prev '+e.prev_hash.slice(0,16)+'…\n  hash '+e.hash}).join('\n');
+ });
+});
+document.getElementById('led-verify').addEventListener('click',function(){
+ var out=document.getElementById('led-out');
+ if(!ledger.length){out.textContent='Ledger empty — nothing to verify. Genesis prev_hash = 0×64.';return}
+ var chain=Promise.resolve(true);
+ ledger.forEach(function(e,i){chain=chain.then(function(ok){
+  var prev=i===0?'0'.repeat(64):ledger[i-1].hash;
+  if(e.prev_hash!==prev)return false;
+  var copy={};Object.keys(e).forEach(function(k){if(k!=='hash')copy[k]=e[k]});
+  return sha256(JSON.stringify(copy)).then(function(h){return ok&&h===e.hash});
+ })});
+ chain.then(function(ok){out.textContent=(ok?'CHAIN VERIFIED · ':'CHAIN BROKEN · ')+ledger.length+' entries · head '+ledger[ledger.length-1].hash;});
+});
+document.getElementById('eng-run').addEventListener('click',function(){
+ var x=parseFloat(document.getElementById('e-x').value),y=parseFloat(document.getElementById('e-y').value);
+ var a=parseFloat(document.getElementById('e-a').value),b=parseFloat(document.getElementById('e-b').value);
+ var th=Math.atan(4/3),rx=x*Math.cos(th)-y*Math.sin(th),ry=x*Math.sin(th)+y*Math.cos(th);
+ var pts=[[0,0],[0.2,0],[3,3],[3.2,3],[9,0]],parent=pts.map(function(_,i){return i});
+ function find(i){while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i}
+ for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){if(Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1])<=0.5){var ri=find(i),rj=find(j);if(ri!==rj)parent[ri]=rj}}
+ var beta0=new Set(pts.map(function(_,i){return find(i)})).size;
+ document.getElementById('eng-out').textContent=
+  'v6 manifold: ('+x+' + '+y+'i) · e^(i·53.1301°) = '+fmt(rx,6)+' + '+fmt(ry,6)+'i · |z| preserved: '+fmt(Math.hypot(x,y),6)+' → '+fmt(Math.hypot(rx,ry),6)+'\n'+
+  'v6/v7 TDA: points=5, ε=0.5, β₀ = '+beta0+' connected components\n'+
+  'v8 SU(2): [aσx, bσy] = 2iab·σz = '+(2*a*b)+'i·σz  (non-abelian: order matters, commutator ≠ 0 when ab ≠ 0)\n'+
+  'v8 ZK hash ledger: exercised live in the Ω Scratchpad lab — SHA-256 commitment per entry.';
+});
+function showFile(id){
+ current=id;
+ var f=FILES.filter(function(x){return x.id===id})[0];
+ document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.id===id?'true':'false')});
+ document.getElementById('code-pre').textContent=CODE[id];
+ document.getElementById('code-end').textContent=f.end;
+ document.getElementById('code-status').textContent=f.file+' · '+CODE[id].length+' chars as printed';
+}
+document.getElementById('tabs').innerHTML=FILES.map(function(f){return '<button class="tab" role="tab" data-id="'+f.id+'" aria-selected="false" type="button">'+f.label+'</button>'}).join('');
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){showFile(t.dataset.id)})});
+document.getElementById('copy-btn').addEventListener('click',function(){
+ var done=function(){document.getElementById('code-status').textContent='Copied exact excerpt.'};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(CODE[current]).then(done,function(){document.getElementById('code-status').textContent='Copy blocked here — select the text manually.'})}
+ else{document.getElementById('code-status').textContent='Copy unavailable here — select the text manually.'}
+});
+document.getElementById('dl-btn').addEventListener('click',function(){
+ var f=FILES.filter(function(x){return x.id===current})[0];
+ var blob=new Blob([CODE[current]+'\n'],{type:'text/plain'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.file;a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+});
+recompute();renderCards();showFile('readme');
+</script></body></html>
