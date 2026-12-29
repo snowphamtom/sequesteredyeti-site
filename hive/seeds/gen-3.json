@@ -1,0 +1,3574 @@
+{
+ "children": 24,
+ "count": 198,
+ "generation": 3,
+ "new_verified": 198,
+ "recheck": false,
+ "seeds": [
+  {
+   "generation": 3,
+   "id": "46508ce4319edb659dd9b6ca07cc227f508fba1d893f386daf830ccf96ca88e3",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /altyerr/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/altyerr/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/altyerr/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:11Z",
+    "content_sha256": "e85fa0d8c30bfd0e5f74a70a45def6cd7dc5d58728f6a0ab4d1aaeb6302b2fd4",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "ffbf254bf841d6c1d5b1efc1dd15bbfe62a7c85b3d33fac05d29f628a4d1c77c",
+   "lane": "kernel",
+   "parent": "73c9aa06b21c0bd1b9d4fde6687775bbbac297f81eb98d92f870ac4774f72a68",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /app/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/app/ (linked from https://sequesteredyeti.art/work/colosseum/)"
+   },
+   "target": "https://sequesteredyeti.art/app/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "f986b5c55b734a13e250d2c58a1ab22eba55812b9a454af12c28b9058824b6ed",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "1c4ba7c7d79a5c684a882ddaa737872828043850226ae4f4f6a979708b95cc52",
+   "lane": "kernel",
+   "parent": "3825bd7f94ef7faaef7f7383bd39a7d2335993c2d59addcb18361072ae5d0333",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /boards/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/boards/ (linked from https://sequesteredyeti.art/gate/)"
+   },
+   "target": "https://sequesteredyeti.art/boards/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "2a8ddf92d24c7c72ffd061432f8109799d598ac42df0be507851cdf1a9b9c1a2",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "de66f159faba38e87c851552983c3d30894dd77e9fe821ad160200f5c56dc6e6",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /cube48/measured-forms/teardrop/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/cube48/measured-forms/teardrop/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/cube48/measured-forms/teardrop/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "25cd6bfb3e3883ea42d0eca8ee873dc7f2acf3539d7d98f812853e77ba652a24",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "9789809f841c9a2f80426023303b2df354fa7ce39ef4430e80b86c4bf7d84fe2",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/antikythera-blueprint/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/antikythera-blueprint/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/antikythera-blueprint/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "84a9685c9fbc0d17fff2b5bbb66968fe886fc30cd25ad4697009a09252fabf22",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "ee72bee870c126e2de87320575a739bd8a51b5864007420affa477cf6764ce18",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/antikythera/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/antikythera/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/antikythera/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:26Z",
+    "content_sha256": "54eec0248a6945fe86874ed0dfaa23a91f829d3377117709253349f0cdd2e01b",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "50d8c253fe3d10a96885f74494d4331ee83d79d2685de42502b8b3b373660e52",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/art-studio/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/art-studio/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/art-studio/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "bbd244ba407123def3419995bf8b997a3929be1f87cbe7bfe1b87fe4c4b3f597",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "8f983e85088b3f6b2ae63dc308a48ee205ca1b051dc6d1663afa77f77b26539b",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/bloom/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/bloom/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/bloom/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "b2451b1ed97d8ebb70a11ce9614b205155f66bd6f156a7b9a9999d1e65fedd33",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "f1965e69e932d77a09f1bb53508f26116cf4ffdb922b2185a7dc18ddf456acbd",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/chioni-stealth/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/chioni-stealth/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/chioni-stealth/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "0df08ae07922fcca6040c481b19d28c2bba4a0e95b32e63151d759135cd9b6b1",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "ba06ed64e6f52ff75c9e9235275dd3ed993c0415e57922a8460aa338c8106687",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/coal/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/coal/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/coal/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:26Z",
+    "content_sha256": "551c0f6d100fea6ee36007a20a41523c3245c828c034a4ae3e5cc4384c2d0a68",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "57698c07fcfa12428aaa8c1e7b9b6a6a4412bb75309841b6ea1188ac13315045",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/drawn-through/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/drawn-through/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/drawn-through/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "f65d661855c2a103c30c68416f358ba05cc65286b5434d378f3ee1ec9afca61f",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "237fc85cf89c40034b962e40271096696ccb76e05199add9f437d334b2fd5e03",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/eight-key-piano/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/eight-key-piano/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/eight-key-piano/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:02Z",
+    "content_sha256": "c2ea8007e6ec2fac22f22554aa1fd75c66bf9f9b3606bbe21639e3f0200ee0a7",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "6f2a80eca7a985392901d6c72366cba14c916cd8758a45727642d6413bef5241",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/antikythera-blueprint.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/antikythera-blueprint.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/antikythera-blueprint.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "6124cfbba25233205a3d4b77886e1f808e9538a20482f08a2a840f8e2c22482d",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "3350da8773f3b8775778214fc81e80cafaed0860b59e3eba2fb30b3287fa2236",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/antikythera.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/antikythera.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/antikythera.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "90abe1a8541196d85a1127813eb23ccab150e98635b1311679266e75e833fe72",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "79fc1ec9ee9806ac2704518c99f34892117a0189c8ead5631e431254330f9592",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/art-studio.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/art-studio.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/art-studio.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:11Z",
+    "content_sha256": "38a6c8fefbf996a78d26c715a1721d3cfdb3ef9e4a8597a9fbf9f097a75f4b67",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "6a4049cf5d0aaed21d0ad731c765d336de780caabd675baea1b5c833f9a12e36",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/bloom.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/bloom.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/bloom.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "d2bb2766cfdde7959d989af266dfbc70d82807ad53000f5d72340a958521862f",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "b3d833457ccae05ce7cf9821dd31757b39a2786bc544259fed92a32b27cf8d94",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/chioni-stealth.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/chioni-stealth.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/chioni-stealth.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "511051d0a53ff5c45d2cd0333503e2e3da6ccf88020db350bd4c2222e61afc47",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "ff7c32ff8afced3c91dbc1c60c9ef1d11be9627b44dd8a24eaeb066299360a46",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/coal.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/coal.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/coal.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:05Z",
+    "content_sha256": "96796ddfa62376510e055f8d3a02350844615dcb890a5b8c8126f868786ec232",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "6b3bcf3e8c2b3bc5b796bd81e31aaea23238764e9b5c4fd349e5fb56889a1362",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/drawn-through.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/drawn-through.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/drawn-through.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:11Z",
+    "content_sha256": "d41babe21aae56d62c6018653837eec271220955eafeecf8fda2684910b09596",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "b145a329dc15fcb8c6f2d6cacc21a711debc07405e3597c3d8c07033fd57735e",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/eight-key-piano.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/eight-key-piano.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/eight-key-piano.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "ae848bc3ca435053f875362903df2ddbe615395dc8a8024e4ce7929fe8112ccd",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "59d1fc1277f64b1e8862c825dd97fd589e0b1c2ba25e1f574e55b2faff4e0778",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/flower.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/flower.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/flower.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "55f5ad9409c683a750aac9a3c6b7f484a1f20a43b18172abce9c65d08dac912e",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "03239a88872958176f291bda81c3d8cd08466fb536e7294cb67d28bdc575e3bf",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/fluidium.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/fluidium.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/fluidium.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:02Z",
+    "content_sha256": "beb6aa7416eb821070994eedeecd94476676f93932bd91aa2b1a7c378c3b3b3a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "bb138f42126f5db5f1367a6b945cb38a866df23921467c7ddcec72defec743d4",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/from-the-centre.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/from-the-centre.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/from-the-centre.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "c20c9768ae47e7946ecbf5d9a5dc9d9d545c5bbca598fa5f789964a913050a5a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "500749291815a93c4caac3b45de4a81d4ef701e313c877357e0be74ea0c3a2e6",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/galleria.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/galleria.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/galleria.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "fd04870d607600611b3798634fe992b45db6ad15a1f10900307813d45d26d3b8",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "5d4b3180b77df0ed875323c869de727914172c68aa2789046a93d1d39066863d",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/halloween-builder.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/halloween-builder.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/halloween-builder.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "db74655f6249b0cf536d83dfabc54917fc168aa0a0991b85cae109b3d56efa28",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "2833d484eb639914f13137f630149dd8b0c9ca5a749c0488fcc71cca29cf8e8c",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/perspective-studio.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/perspective-studio.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/perspective-studio.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "8fc0295e37c59886ce790af5fd0c09195dac4519e9ab2ec39791aeca28c06ae7",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "27170cbb2672530d5082c692735314868359e0039a5ea50872828000df4ab968",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/plaster-mountain.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/plaster-mountain.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/plaster-mountain.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "e14d43a97d9d25c94b5111f1030ffd6dfc28fb137c032b92d92287f691301332",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "a55f70fa52099a59dd62c3951fcd0ed489b8d798d0da21234681ed23062f19b6",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/rainbow-piano.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/rainbow-piano.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/rainbow-piano.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:05Z",
+    "content_sha256": "c3aee538999e0467f3f9333867732990cbfb5d279b27b92c316a4fbb2c10f272",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "0f1e02b7318f055a9959da6ca2a6c3b8aa435a780cba609621e8a0da7895b6f1",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/tea-for-fourteen.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/tea-for-fourteen.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/tea-for-fourteen.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "8387563e73cf667270f374eb26c198dc26c793a036af1724f0fe77506d359758",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "546372c8e83b184549fe95cff6839196298b65585b2e672506e3cfec609ba65d",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/underplaster.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/underplaster.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/underplaster.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:11Z",
+    "content_sha256": "59d8e2bd4f3c5b371ed3468d26c8933c8ad6f1d5a5a7a32f0906f510a23ac196",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "c3b8f5a800a785ad1d7c0ea21df948d1aa9f292546119d23fca81cc7ef93ca4f",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/files/yeti-anatomy.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/yeti-anatomy.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/yeti-anatomy.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:26Z",
+    "content_sha256": "b51bf56881cd6ee2382eabd7260436592833b4b3ea41463d2d3586cf05073c6f",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "e2a85ecd405add281d60f199779b3559b945d4b27750cd77d27feab9230e20e8",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/fluidium/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/fluidium/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/fluidium/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:14Z",
+    "content_sha256": "202b83b03db20248afeefb840b78aa7a6fb86fd1ae189583cd48d651f840d39a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "c335a1b0f9ec1ea2a4e818b8e1fe78a42fcf05424e2b37c0bd8e51924200975a",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/from-the-centre/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/from-the-centre/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/from-the-centre/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:12Z",
+    "content_sha256": "2f657fab052520d7c9d6e9f687950c500fce8c904c63b53c650a813b035b566c",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "82df2a039935047795cade38ff897585694c6586d7876311788cb478442afcc4",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/galleria/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/galleria/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/galleria/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "7868358c616b67b1ca454f0ceb4944314d168c196ded3441275bfe89b6fe3f73",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "b9c0c92cfabe8d29f7bf4d1b85ad72bc69dc91b890d12b8b4027bf7da18ffd05",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/halloween-builder/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/halloween-builder/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/halloween-builder/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:12Z",
+    "content_sha256": "0498044d960a9a0113c84c3bd24a1f4453ea3535c1c5c677bbbed1fdfcf4ccd2",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "9087d0c62a2e0d9d304fa151b295cc43794b1cc487bfe83e0d90a7e52ea70bcb",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/perspective-studio/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/perspective-studio/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/perspective-studio/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "9050081d549559f82992ded1c95e8844878ec426cf71a0c03206826a45acba6a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "e90b1859f3f9dc06c9ba21f3704ed9aeec2b11ce9517ad81c01ef664619d8761",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/plaster-mountain/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/plaster-mountain/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/plaster-mountain/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "d5a685398816d950c7c91f0b09771fe6444e742d99aee5a525e41ba8a1248136",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "34db308b055327da83e92ddbc68c992bd1a96af0325df90807655f24d35fcbb5",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/rainbow-piano/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/rainbow-piano/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/rainbow-piano/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "3a5cb2258ef441a53a17d6638396f059646c4327dc18171e6b10f9f412b1e59a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "682db7f758414e7cd50b8f30908ff0bed8bcc8135dccdc6ea2ae96eba67b3529",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/tea-for-fourteen/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/tea-for-fourteen/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/tea-for-fourteen/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "ee02c98f79a130cb943a2ebb8bd466e58eb9cccf765b333f5117b21ca4ab9e8a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "1818bc0fea576e8fe08874f01b3d073c1336d28a287099e068264538f39f3c97",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/underplaster/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/underplaster/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/underplaster/",
+   "verified": {
+    "checked_at": "2026-12-29T09:31:59Z",
+    "content_sha256": "4169fd309f704c19e04c81dff74819ba69a6b40a587cdb973f8799046445b6f5",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "475babc32bbe59691f7776ad907bda3296531a58390f40eb145e3b67ff85706a",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /everything/yeti-anatomy/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/yeti-anatomy/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/yeti-anatomy/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "37f48d17af117c27c3f2f81e4b8c2117ba6986a3ceec5e1b7dad412034be00d1",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "e6cd4a45c18c9e6858bc69ec1efd580a43a0dc7bc1f90c14e26dc887f4745d7d",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /frosty-facts/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/frosty-facts/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/frosty-facts/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "41dccae73d0232f9c1e09a862ab4494ddcd5c476dcf6db2cbf57f3afca5f7f67",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "752077429a0e99ef3e407ad8954abce83d24945f66160eb30127abe00a966b2d",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /frosty-facts/frosty-facts.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/frosty-facts/frosty-facts.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/frosty-facts/frosty-facts.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "f55f809bf33550de3cc672120bdbf8d5cd8d2c636a01013ad7c915ee765e3114",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "ee4fd3a7096e719cf51c3adc323a7c5fb666b39ba15c8b8cce42d5e6935d91d0",
+   "lane": "kernel",
+   "parent": "3825bd7f94ef7faaef7f7383bd39a7d2335993c2d59addcb18361072ae5d0333",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /ground-gate/sargus-brief.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/ground-gate/sargus-brief.html (linked from https://sequesteredyeti.art/gate/)"
+   },
+   "target": "https://sequesteredyeti.art/ground-gate/sargus-brief.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:12Z",
+    "content_sha256": "c68c281aa69b5de28a894e23c71edfbe983b75c2ddf9e855983b575b4b0dcb3a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "c834402573fa2d15d5582771a3674a7b0b11388148273bbdc04bea31c99cd7ac",
+   "lane": "kernel",
+   "parent": "fc5f9845b32d70eaac05b47578acc0c45bd335b48cd93d5aac97824a9aae94a0",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /sound-garden/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/sound-garden/ (linked from https://sequesteredyeti.art/work/sound-garden/)"
+   },
+   "target": "https://sequesteredyeti.art/sound-garden/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "9f1bd06f4fb5d9904e68182b7b3fadddc90ea8ff7a234cd5451b0e1b04d00bb3",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "87e7bfebd920779e8febe89d8d819bee79efc766e10e9a21e5b4353beaa22667",
+   "lane": "kernel",
+   "parent": "2c5f1fcbf4598cc938c29a82516e53947328be7c12aae3a08fe6a42641a560cd",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /wall-art/flower/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/wall-art/flower/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/wall-art/flower/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "cfba9e7b9e8bba5931500b61b01a3680969241ec3ab9ecbab143ef8040f5deab",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "4563b65b7b1d07238adcfde23d2712a01e2482d2536d26d788f566523d6617c8",
+   "lane": "kernel",
+   "parent": "73c9aa06b21c0bd1b9d4fde6687775bbbac297f81eb98d92f870ac4774f72a68",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /work/the-network/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/work/the-network/ (linked from https://sequesteredyeti.art/work/colosseum/)"
+   },
+   "target": "https://sequesteredyeti.art/work/the-network/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "3ca6537174bddd86f9b257293c85e34d9ab3fa458db2ba870b768fb77acab5d4",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "575042c1b3d10340e9acee8d308607b4ee61d3c592c67e00a92203e753529602",
+   "lane": "kernel",
+   "parent": "73c9aa06b21c0bd1b9d4fde6687775bbbac297f81eb98d92f870ac4774f72a68",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /work/the-walker/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/work/the-walker/ (linked from https://sequesteredyeti.art/work/colosseum/)"
+   },
+   "target": "https://sequesteredyeti.art/work/the-walker/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "eea72e14633ba7f206690ec6d2858eefd884198cb327925c13531d00b3edab16",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "7a99b2f56098034448ff0f3cd4be347192a8db7428680074fbeea3fa5a8fed8c",
+   "lane": "kernel",
+   "parent": "3825bd7f94ef7faaef7f7383bd39a7d2335993c2d59addcb18361072ae5d0333",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "kernel via /yeti/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/yeti/ (linked from https://sequesteredyeti.art/gate/)"
+   },
+   "target": "https://sequesteredyeti.art/yeti/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "de2862f7ffa10286e7c985f7f3590c286f8d89b2faa6a3611d76b693e2f6b328",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "0d90bbb86bf7dfb78d35d97fea349ca2c295656e4adb56417fe9fb352c97bfa3",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /altyerr/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/altyerr/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/altyerr/",
+   "verified": {
+    "checked_at": "2026-12-29T09:31:59Z",
+    "content_sha256": "e85fa0d8c30bfd0e5f74a70a45def6cd7dc5d58728f6a0ab4d1aaeb6302b2fd4",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "d8f656853a6d53611cd45d62723211754bb723f8601ecc4e50e32962362c9c3a",
+   "lane": "site",
+   "parent": "a97ba46212d9caf7ba3b0763de7a2a7772d2448f78208dddd8b8ed2c615547fe",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /app/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/app/ (linked from https://sequesteredyeti.art/work/specimen/)"
+   },
+   "target": "https://sequesteredyeti.art/app/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "f986b5c55b734a13e250d2c58a1ab22eba55812b9a454af12c28b9058824b6ed",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "f68a0f5ee2de6375a898a1300de7b90cdd066a5a56b30aff3c63ceb9a45723cf",
+   "lane": "site",
+   "parent": "c0a9c8d767598355ebc082a661e84eea121c977add8cd078ec11e0e287e6262a",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /boards/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/boards/ (linked from https://sequesteredyeti.art/gate/)"
+   },
+   "target": "https://sequesteredyeti.art/boards/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:26Z",
+    "content_sha256": "2a8ddf92d24c7c72ffd061432f8109799d598ac42df0be507851cdf1a9b9c1a2",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "e655a27dd49acf131674ec9567f05209b6a891c4aecfe670ceebe81466d4a35d",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /cube48/measured-forms/teardrop/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/cube48/measured-forms/teardrop/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/cube48/measured-forms/teardrop/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:26Z",
+    "content_sha256": "25cd6bfb3e3883ea42d0eca8ee873dc7f2acf3539d7d98f812853e77ba652a24",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "6846b8014d8d478d4f3d55564ad0be1f560f47851b3e464be23b3e0851b3ef1d",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/antikythera-blueprint/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/antikythera-blueprint/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/antikythera-blueprint/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "84a9685c9fbc0d17fff2b5bbb66968fe886fc30cd25ad4697009a09252fabf22",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "831e3e0b7959d27a93084d8fe36cb557ecd5976e5469c4b116489420a6cd9b2e",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/antikythera/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/antikythera/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/antikythera/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:12Z",
+    "content_sha256": "54eec0248a6945fe86874ed0dfaa23a91f829d3377117709253349f0cdd2e01b",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "34e2ac52f40bb6a78f97c3c5009c466c538ecb1e8f2861f4172e8df790903f82",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/art-studio/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/art-studio/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/art-studio/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:11Z",
+    "content_sha256": "bbd244ba407123def3419995bf8b997a3929be1f87cbe7bfe1b87fe4c4b3f597",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "ee1e4d302f16a6a970256ebf3f46cd1ef52acc1ab89c0f8045deccb4b94215ed",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/bloom/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/bloom/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/bloom/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:10Z",
+    "content_sha256": "b2451b1ed97d8ebb70a11ce9614b205155f66bd6f156a7b9a9999d1e65fedd33",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "32e037d961a4699b254241951377e23848af2f93567320887eb74d7e14d6c7b6",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/chioni-stealth/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/chioni-stealth/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/chioni-stealth/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:24Z",
+    "content_sha256": "0df08ae07922fcca6040c481b19d28c2bba4a0e95b32e63151d759135cd9b6b1",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "cc09106c1f946fe69daed0ba39835bbb35d436ecd4408772e8813e3abcfff8bf",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/coal/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/coal/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/coal/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:14Z",
+    "content_sha256": "551c0f6d100fea6ee36007a20a41523c3245c828c034a4ae3e5cc4384c2d0a68",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "b6cce5c32ebf2bfbd635279e90189b9f20cf16c4f9a247ded63a8aa38a80fd26",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/drawn-through/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/drawn-through/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/drawn-through/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "f65d661855c2a103c30c68416f358ba05cc65286b5434d378f3ee1ec9afca61f",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "ab7c95f297d10ad3804ca286f9f8551b467bbb62925481a0071112f5aabfaff5",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/eight-key-piano/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/eight-key-piano/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/eight-key-piano/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "c2ea8007e6ec2fac22f22554aa1fd75c66bf9f9b3606bbe21639e3f0200ee0a7",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "1a5dd894e08cb08eafbc8db42af06e1152bace37550032761e7a13703135ef28",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/antikythera-blueprint.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/antikythera-blueprint.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/antikythera-blueprint.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "6124cfbba25233205a3d4b77886e1f808e9538a20482f08a2a840f8e2c22482d",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "fff1503a98f46b3e36aa6d1e185ab3c31eb61872072404c973510ff77e4ded75",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/antikythera.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/antikythera.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/antikythera.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "90abe1a8541196d85a1127813eb23ccab150e98635b1311679266e75e833fe72",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "04c12b0f416233ff186861bf2609c852d59447e09aaf24cd4a8abac37a9c0091",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/art-studio.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/art-studio.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/art-studio.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "38a6c8fefbf996a78d26c715a1721d3cfdb3ef9e4a8597a9fbf9f097a75f4b67",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "3a3676987fa757ec9b1ec3ea06e7128e1c2fd693985bc758c1ad0274c680713e",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/bloom.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/bloom.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/bloom.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "d2bb2766cfdde7959d989af266dfbc70d82807ad53000f5d72340a958521862f",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "8ed82f66a500497f4a1157794c09ec9e504ea9d100adfe9f47a190a68d1d439d",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/chioni-stealth.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/chioni-stealth.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/chioni-stealth.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "511051d0a53ff5c45d2cd0333503e2e3da6ccf88020db350bd4c2222e61afc47",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "ca068274ee2b1493b7aeb51e14c211dd5510caeb93ba39940bc226eae8015615",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/coal.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/coal.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/coal.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "96796ddfa62376510e055f8d3a02350844615dcb890a5b8c8126f868786ec232",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "b44708c6ca92f7f3d19727c938f0d7b9ae526d196edccf35969e845ea569952f",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/drawn-through.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/drawn-through.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/drawn-through.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "d41babe21aae56d62c6018653837eec271220955eafeecf8fda2684910b09596",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "f37825d00fce6d6079d358b3c593c4b978089da069d740daec5c7463bef441ea",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/eight-key-piano.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/eight-key-piano.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/eight-key-piano.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "ae848bc3ca435053f875362903df2ddbe615395dc8a8024e4ce7929fe8112ccd",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "2bf7febc4b95dca27e266cbb12a498053b0acf8bbe1bde51ce947d74a4e86c2e",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/flower.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/flower.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/flower.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "55f5ad9409c683a750aac9a3c6b7f484a1f20a43b18172abce9c65d08dac912e",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "f3a7e48afb85fa8d89c009dba8845ce95d8050697da5e7c443e7efd66b4e98b2",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/fluidium.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/fluidium.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/fluidium.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "beb6aa7416eb821070994eedeecd94476676f93932bd91aa2b1a7c378c3b3b3a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "29c9b40ccf9e1e1dc5d6845bc65152967dc8c1ca6b02909bf3936354504cc270",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/from-the-centre.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/from-the-centre.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/from-the-centre.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:11Z",
+    "content_sha256": "c20c9768ae47e7946ecbf5d9a5dc9d9d545c5bbca598fa5f789964a913050a5a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "99e110260c8256ca202902dc6107a9402fdd99e42e1ab8f31f301994fa98de7a",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/galleria.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/galleria.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/galleria.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "fd04870d607600611b3798634fe992b45db6ad15a1f10900307813d45d26d3b8",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "0dadae8dde20ed0326cc5b8cd305526a045dd08372be0aa7d5c3272cdc7a0be8",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/halloween-builder.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/halloween-builder.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/halloween-builder.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "db74655f6249b0cf536d83dfabc54917fc168aa0a0991b85cae109b3d56efa28",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "f020ff6df718a0204f8eb0be6d243492b8e90033981bb1fc94937ed35ac5d593",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/perspective-studio.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/perspective-studio.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/perspective-studio.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "8fc0295e37c59886ce790af5fd0c09195dac4519e9ab2ec39791aeca28c06ae7",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "5a8743188ed6d35e20ba163704e2a8b703400f3e9ba10c8c626dc3323e060e6e",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/plaster-mountain.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/plaster-mountain.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/plaster-mountain.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "e14d43a97d9d25c94b5111f1030ffd6dfc28fb137c032b92d92287f691301332",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "d42c5e9defe5e95d56b198c332a47adc1873e868a19eb00f9a4998386030172d",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/rainbow-piano.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/rainbow-piano.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/rainbow-piano.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:26Z",
+    "content_sha256": "c3aee538999e0467f3f9333867732990cbfb5d279b27b92c316a4fbb2c10f272",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "e50f935f74eeee343a1bf80f590024cb72028d91438d4f19e2df8d6fb843c177",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/tea-for-fourteen.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/tea-for-fourteen.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/tea-for-fourteen.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:12Z",
+    "content_sha256": "8387563e73cf667270f374eb26c198dc26c793a036af1724f0fe77506d359758",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "6f31d8bc2b92446e373fe49d333a2acf7f10b027b8521000dcd2f985990c6eb7",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/underplaster.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/underplaster.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/underplaster.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "59d8e2bd4f3c5b371ed3468d26c8933c8ad6f1d5a5a7a32f0906f510a23ac196",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "6211c4a40bcbde103cd5e3cde19c0c1c3ed381cb1bfecd046ebdcc9ce230f558",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/files/yeti-anatomy.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/yeti-anatomy.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/yeti-anatomy.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "b51bf56881cd6ee2382eabd7260436592833b4b3ea41463d2d3586cf05073c6f",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "2b8a0285c6e5337d7e12cf36b66783e1ee6aa6bef72bb59d4bee67d00a47efa9",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/fluidium/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/fluidium/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/fluidium/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "202b83b03db20248afeefb840b78aa7a6fb86fd1ae189583cd48d651f840d39a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "5da58e42e12f536df486b460edaa94341711cf9a33133f290b65d4554b0135c4",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/from-the-centre/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/from-the-centre/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/from-the-centre/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "2f657fab052520d7c9d6e9f687950c500fce8c904c63b53c650a813b035b566c",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "721d5655191b821035b5f5a8b68d029994b800c9d9688e3d370a3f5662bc61f9",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/galleria/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/galleria/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/galleria/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:12Z",
+    "content_sha256": "7868358c616b67b1ca454f0ceb4944314d168c196ded3441275bfe89b6fe3f73",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "bcd5f169f6cd69b84a592aaede60ed6f036b61f8e1ee83e84faf5f9e325728e3",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/halloween-builder/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/halloween-builder/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/halloween-builder/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "0498044d960a9a0113c84c3bd24a1f4453ea3535c1c5c677bbbed1fdfcf4ccd2",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "0b78315f66aa64e66a2935d2bf2c4999d9659c1c5312f7e51944771dfca28b45",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/perspective-studio/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/perspective-studio/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/perspective-studio/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "9050081d549559f82992ded1c95e8844878ec426cf71a0c03206826a45acba6a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "a3eb1b57302f6aabe50992d8a0171704062547d398825a286b203d7e93791f26",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/plaster-mountain/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/plaster-mountain/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/plaster-mountain/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "d5a685398816d950c7c91f0b09771fe6444e742d99aee5a525e41ba8a1248136",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "54c3c5ea46ab9d66665c5990b59c73362986cb4da04df44b300f03ab56aaedb4",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/rainbow-piano/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/rainbow-piano/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/rainbow-piano/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "3a5cb2258ef441a53a17d6638396f059646c4327dc18171e6b10f9f412b1e59a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "71ca4b877f1a17706cbabf94c4e234399234114e620a7287bd1f694f79e871c0",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/tea-for-fourteen/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/tea-for-fourteen/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/tea-for-fourteen/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "ee02c98f79a130cb943a2ebb8bd466e58eb9cccf765b333f5117b21ca4ab9e8a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "a7a657fb1fe6f0cbe8086919393e9b96e6a0560dba79a0fa14f77f1d0de28b6e",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/underplaster/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/underplaster/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/underplaster/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "4169fd309f704c19e04c81dff74819ba69a6b40a587cdb973f8799046445b6f5",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "6b5b5fc1f23e87e098c955ca9c871937a7e21269449e387fdfb3fa8655c1a4bd",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /everything/yeti-anatomy/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/yeti-anatomy/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/yeti-anatomy/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "37f48d17af117c27c3f2f81e4b8c2117ba6986a3ceec5e1b7dad412034be00d1",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "bd68a47223f9df37d2683d5ea4615a9afd34cfbd7ade12df6e0a0a82ce221011",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /frosty-facts/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/frosty-facts/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/frosty-facts/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "41dccae73d0232f9c1e09a862ab4494ddcd5c476dcf6db2cbf57f3afca5f7f67",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "115223e0bcf75a5839bba9f6457fd66dbaf65039f94ddc5f60610010263df615",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /frosty-facts/frosty-facts.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/frosty-facts/frosty-facts.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/frosty-facts/frosty-facts.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "f55f809bf33550de3cc672120bdbf8d5cd8d2c636a01013ad7c915ee765e3114",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "b830e67676ace048904035ad2378974101928bdd3445467e78119a9a6a32f02d",
+   "lane": "site",
+   "parent": "c0a9c8d767598355ebc082a661e84eea121c977add8cd078ec11e0e287e6262a",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /ground-gate/sargus-brief.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/ground-gate/sargus-brief.html (linked from https://sequesteredyeti.art/gate/)"
+   },
+   "target": "https://sequesteredyeti.art/ground-gate/sargus-brief.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "c68c281aa69b5de28a894e23c71edfbe983b75c2ddf9e855983b575b4b0dcb3a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "375300a433c014b1009c9fd9a911150e30f78df9ef93e52caffed05878e32bd7",
+   "lane": "site",
+   "parent": "5b53460ed916b46d18abe3965e3207fa7194b857b8954760d4af5a49b0c3c76d",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /sound-garden/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/sound-garden/ (linked from https://sequesteredyeti.art/work/sound-garden/)"
+   },
+   "target": "https://sequesteredyeti.art/sound-garden/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "9f1bd06f4fb5d9904e68182b7b3fadddc90ea8ff7a234cd5451b0e1b04d00bb3",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "dd216cc1622d20a03f252a93762c56418969e1bb9af4a8e5ab4df3b48d468913",
+   "lane": "site",
+   "parent": "ef6b438ce96d0a902e1c28b51f0df1f9d47c139f98d8436d9da8a2f8df1b6ace",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /wall-art/flower/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/wall-art/flower/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/wall-art/flower/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:12Z",
+    "content_sha256": "cfba9e7b9e8bba5931500b61b01a3680969241ec3ab9ecbab143ef8040f5deab",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "d197bded11ebf069d2e8313c2547c9878f45ced1aec45d20d7411293ad1c02e5",
+   "lane": "site",
+   "parent": "a97ba46212d9caf7ba3b0763de7a2a7772d2448f78208dddd8b8ed2c615547fe",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /work/the-network/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/work/the-network/ (linked from https://sequesteredyeti.art/work/specimen/)"
+   },
+   "target": "https://sequesteredyeti.art/work/the-network/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:12Z",
+    "content_sha256": "3ca6537174bddd86f9b257293c85e34d9ab3fa458db2ba870b768fb77acab5d4",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "d0a59e06211bc29fd8a9d4fd3bf891438d80ffe07624e6fb49d8c02a23dacd50",
+   "lane": "site",
+   "parent": "a97ba46212d9caf7ba3b0763de7a2a7772d2448f78208dddd8b8ed2c615547fe",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /work/the-walker/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/work/the-walker/ (linked from https://sequesteredyeti.art/work/specimen/)"
+   },
+   "target": "https://sequesteredyeti.art/work/the-walker/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "eea72e14633ba7f206690ec6d2858eefd884198cb327925c13531d00b3edab16",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "876aaf76057be94501faeb6ea63aacc7f5bd7f12396ab00ab2b2f5c5c1b28041",
+   "lane": "site",
+   "parent": "c0a9c8d767598355ebc082a661e84eea121c977add8cd078ec11e0e287e6262a",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "site via /yeti/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/yeti/ (linked from https://sequesteredyeti.art/gate/)"
+   },
+   "target": "https://sequesteredyeti.art/yeti/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "de2862f7ffa10286e7c985f7f3590c286f8d89b2faa6a3611d76b693e2f6b328",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "e9a08f683b3ff780d557514f72b3899cf5d40a65a1ac475c9be8a9367b5ec118",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /altyerr/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/altyerr/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/altyerr/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "e85fa0d8c30bfd0e5f74a70a45def6cd7dc5d58728f6a0ab4d1aaeb6302b2fd4",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "7ef52b1f3e4386273ba9810f2efc41d1031d38bac76df093949aa719bafc50a4",
+   "lane": "video",
+   "parent": "d6de8cb74cdd92cd43daede0785d4bc8eb6e0f26657394a50c727e1557dcea2b",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /app/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/app/ (linked from https://sequesteredyeti.art/work/colosseum/)"
+   },
+   "target": "https://sequesteredyeti.art/app/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "f986b5c55b734a13e250d2c58a1ab22eba55812b9a454af12c28b9058824b6ed",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "20adc92d703cf97938f95f26609bb5445e52ab59aa8a1e6c7c300acbc13e1763",
+   "lane": "video",
+   "parent": "2a82ecf7393f42aab86f23548e46e4f9f6db9acd4700310d6f1192e1067dc564",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /boards/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/boards/ (linked from https://sequesteredyeti.art/gate/)"
+   },
+   "target": "https://sequesteredyeti.art/boards/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "2a8ddf92d24c7c72ffd061432f8109799d598ac42df0be507851cdf1a9b9c1a2",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "95eefea01135e367ffa79243c4d1ec9a09bb9b9b2f17c68f2e3af5c3e123c44d",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /cube48/measured-forms/teardrop/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/cube48/measured-forms/teardrop/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/cube48/measured-forms/teardrop/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "25cd6bfb3e3883ea42d0eca8ee873dc7f2acf3539d7d98f812853e77ba652a24",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "9ddf1ff9e70675cfc57e3106667acdda6d82384e2ce4e866ffaa9f57fefef13a",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/antikythera-blueprint/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/antikythera-blueprint/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/antikythera-blueprint/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:12Z",
+    "content_sha256": "84a9685c9fbc0d17fff2b5bbb66968fe886fc30cd25ad4697009a09252fabf22",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "8096f492f8a7985d03ba114d2f98485be8e934ff7edf70ad1f93e1f16c3a487f",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/antikythera/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/antikythera/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/antikythera/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "54eec0248a6945fe86874ed0dfaa23a91f829d3377117709253349f0cdd2e01b",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "667d7929609fcbd130059d801fc483cb5e94edd33362483dfa0e206607880fa1",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/art-studio/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/art-studio/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/art-studio/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "bbd244ba407123def3419995bf8b997a3929be1f87cbe7bfe1b87fe4c4b3f597",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "d52b7fc1848974ec736d6970a59719f60143ca3ab241c0b63f9115b6cb43b97e",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/bloom/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/bloom/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/bloom/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "b2451b1ed97d8ebb70a11ce9614b205155f66bd6f156a7b9a9999d1e65fedd33",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "910c9a853d5100b96b5041ac28bf0d1b4a58bf4b721ceec97ffe947ea2431f62",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/chioni-stealth/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/chioni-stealth/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/chioni-stealth/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "0df08ae07922fcca6040c481b19d28c2bba4a0e95b32e63151d759135cd9b6b1",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "c4661cdae678f3d53074e1242480a9d78cf9925ca756b24851f755830820b283",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/coal/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/coal/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/coal/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "551c0f6d100fea6ee36007a20a41523c3245c828c034a4ae3e5cc4384c2d0a68",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "426e713137b1ed120737b05ba953157872cf194e59071915d91efbc1b4843624",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/drawn-through/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/drawn-through/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/drawn-through/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "f65d661855c2a103c30c68416f358ba05cc65286b5434d378f3ee1ec9afca61f",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "00d93024e00b195bc3d564be7205f76fa08d8de518359668c11bccd40ce16599",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/eight-key-piano/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/eight-key-piano/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/eight-key-piano/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "c2ea8007e6ec2fac22f22554aa1fd75c66bf9f9b3606bbe21639e3f0200ee0a7",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "c1d6b66726feebaf7db7fde9d0f1393287ae6099fbf268eb2ce3e209d8f994a3",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/antikythera-blueprint.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/antikythera-blueprint.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/antikythera-blueprint.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:14Z",
+    "content_sha256": "6124cfbba25233205a3d4b77886e1f808e9538a20482f08a2a840f8e2c22482d",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "06a9650b93ebdbc124c6abfd682609c166fe404465e3cd8394d9aebbbc91b4b3",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/antikythera.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/antikythera.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/antikythera.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "90abe1a8541196d85a1127813eb23ccab150e98635b1311679266e75e833fe72",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "829fb8e2030d0b26aee148c026e717c5e64fec8ccb207125432139a08c9ee8f0",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/art-studio.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/art-studio.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/art-studio.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "38a6c8fefbf996a78d26c715a1721d3cfdb3ef9e4a8597a9fbf9f097a75f4b67",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "baa2bb20538a5b1ad0af039f0bbd7ed5156996753307972fe484eb586a03834d",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/bloom.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/bloom.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/bloom.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "d2bb2766cfdde7959d989af266dfbc70d82807ad53000f5d72340a958521862f",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "754b2f4f0f45251aedc6cc624d4461f431f10a9c3def10fe8ff2ca9fdbb6a97a",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/chioni-stealth.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/chioni-stealth.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/chioni-stealth.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "511051d0a53ff5c45d2cd0333503e2e3da6ccf88020db350bd4c2222e61afc47",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "909bbcd1d920f66de025df4402cdd6e0d286997ca5d75c6dce43c22f90ccadc5",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/coal.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/coal.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/coal.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:12Z",
+    "content_sha256": "96796ddfa62376510e055f8d3a02350844615dcb890a5b8c8126f868786ec232",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "a4c0336a7ac83fbbfb6b9afb8e278d87cff895d0c7fc5c166d4cdecafd32fcf7",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/drawn-through.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/drawn-through.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/drawn-through.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "d41babe21aae56d62c6018653837eec271220955eafeecf8fda2684910b09596",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "059a046ee36de66f7a03d3a5c7bb5587573a711331cd9cdb0f0e58163c234f78",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/eight-key-piano.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/eight-key-piano.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/eight-key-piano.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "ae848bc3ca435053f875362903df2ddbe615395dc8a8024e4ce7929fe8112ccd",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "68a3268dee259f2ee0f428f5a8fe0725379cb4efced8a4f7958c7e493fe2f169",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/flower.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/flower.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/flower.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "55f5ad9409c683a750aac9a3c6b7f484a1f20a43b18172abce9c65d08dac912e",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "3983d37145f4a192bb77e865fe497dcac722e62b3916a0b48d12320f4b78d46c",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/fluidium.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/fluidium.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/fluidium.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:31:59Z",
+    "content_sha256": "beb6aa7416eb821070994eedeecd94476676f93932bd91aa2b1a7c378c3b3b3a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "7978b28b4e3244a450ca5d72153de2bb8ffab2a78597b0de5ceb44a2db91f7f2",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/from-the-centre.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/from-the-centre.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/from-the-centre.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "c20c9768ae47e7946ecbf5d9a5dc9d9d545c5bbca598fa5f789964a913050a5a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "2517b22e8ff5a6367e5b66a43a03259cdfe702490262435c833fc4a784b14980",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/galleria.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/galleria.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/galleria.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:31:59Z",
+    "content_sha256": "fd04870d607600611b3798634fe992b45db6ad15a1f10900307813d45d26d3b8",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "0560dc0f6fe8782dbcaaf1d1fbf391b8deb403d26ec0902af09912d45f14ff3d",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/halloween-builder.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/halloween-builder.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/halloween-builder.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:24Z",
+    "content_sha256": "db74655f6249b0cf536d83dfabc54917fc168aa0a0991b85cae109b3d56efa28",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "88736593089f3b44f5882772e81f5b66a4911c76c2436baf53f4c56434470488",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/perspective-studio.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/perspective-studio.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/perspective-studio.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "8fc0295e37c59886ce790af5fd0c09195dac4519e9ab2ec39791aeca28c06ae7",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "b1a2ffa26c272b9faf16dfa0c0b85ad2ce8f84c6eff3d5bcea15b4698f8d7d8d",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/plaster-mountain.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/plaster-mountain.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/plaster-mountain.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "e14d43a97d9d25c94b5111f1030ffd6dfc28fb137c032b92d92287f691301332",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "4556784916a194a78c5b4e8e7d04d33fa7597d7e64cfe640c5abbf5c9a8146b9",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/rainbow-piano.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/rainbow-piano.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/rainbow-piano.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "c3aee538999e0467f3f9333867732990cbfb5d279b27b92c316a4fbb2c10f272",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "1370f81330b37dafa290e9e0f4237f3448c8eae3e461c0f967cddc1d44526224",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/tea-for-fourteen.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/tea-for-fourteen.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/tea-for-fourteen.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:11Z",
+    "content_sha256": "8387563e73cf667270f374eb26c198dc26c793a036af1724f0fe77506d359758",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "ea18ba11083cb47fab120b0a2efbe812a10b97e2e480176e728ef8b246277391",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/underplaster.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/underplaster.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/underplaster.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "59d8e2bd4f3c5b371ed3468d26c8933c8ad6f1d5a5a7a32f0906f510a23ac196",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "08522e651eb6fe3be14129dd8971dc92570f4f4e6efa131bd502b2d2ee3279e5",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/files/yeti-anatomy.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/yeti-anatomy.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/yeti-anatomy.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:12Z",
+    "content_sha256": "b51bf56881cd6ee2382eabd7260436592833b4b3ea41463d2d3586cf05073c6f",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "6e7021b0f187bdf9da3ab57095ab257a5d7547d7057e2ff706cb126b5b5b9cfc",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/fluidium/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/fluidium/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/fluidium/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "202b83b03db20248afeefb840b78aa7a6fb86fd1ae189583cd48d651f840d39a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "6484ff8ccb262728f08641cb1988f568263966c0778b82006717f3d4750fc54c",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/from-the-centre/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/from-the-centre/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/from-the-centre/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "2f657fab052520d7c9d6e9f687950c500fce8c904c63b53c650a813b035b566c",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "27979ee9d2afaf2d03779fb5250bdf4224c4d35aa5f7a43295b840b50c289683",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/galleria/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/galleria/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/galleria/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "7868358c616b67b1ca454f0ceb4944314d168c196ded3441275bfe89b6fe3f73",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "f89b3b1f63768d5d6c7387cd9e4e1a435421b9e0bec37bc5816664054f076467",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/halloween-builder/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/halloween-builder/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/halloween-builder/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "0498044d960a9a0113c84c3bd24a1f4453ea3535c1c5c677bbbed1fdfcf4ccd2",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "d866b714326e6150918d959915428039f2cbad526c116451c4089ae463975386",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/perspective-studio/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/perspective-studio/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/perspective-studio/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "9050081d549559f82992ded1c95e8844878ec426cf71a0c03206826a45acba6a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "5538256222e2aafc4f31fd2614ba96da4f93dff073c2679fcb998f49ce8317e8",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/plaster-mountain/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/plaster-mountain/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/plaster-mountain/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "d5a685398816d950c7c91f0b09771fe6444e742d99aee5a525e41ba8a1248136",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "4041c845d00368eceb348d0ec632e82c6e8e7ca7dbe642ec27f2f1ea4460908a",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/rainbow-piano/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/rainbow-piano/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/rainbow-piano/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "3a5cb2258ef441a53a17d6638396f059646c4327dc18171e6b10f9f412b1e59a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "4523ad3d04d3de3a3785aeab38bdb9b78f87749269b701e492f5942e2fc49ac8",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/tea-for-fourteen/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/tea-for-fourteen/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/tea-for-fourteen/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:24Z",
+    "content_sha256": "ee02c98f79a130cb943a2ebb8bd466e58eb9cccf765b333f5117b21ca4ab9e8a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "631635b37bd934b0293beb54bc03faa6214dfc40d0e3fc517373a53c5d740d73",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/underplaster/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/underplaster/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/underplaster/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "4169fd309f704c19e04c81dff74819ba69a6b40a587cdb973f8799046445b6f5",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "5940f2408f56dad8b1bb3d190e152f878d489a0b6479682535fe282bb4ef824d",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /everything/yeti-anatomy/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/yeti-anatomy/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/yeti-anatomy/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "37f48d17af117c27c3f2f81e4b8c2117ba6986a3ceec5e1b7dad412034be00d1",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "d800c24ea339e645c8b10bdc29604e9c7a6997205bbd659bc7cbd2f2f16ad88f",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /frosty-facts/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/frosty-facts/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/frosty-facts/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "41dccae73d0232f9c1e09a862ab4494ddcd5c476dcf6db2cbf57f3afca5f7f67",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "5e5d5401d1fda41f2a7c6e487a403bae6b470ea389076bc4f489709e3529232c",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /frosty-facts/frosty-facts.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/frosty-facts/frosty-facts.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/frosty-facts/frosty-facts.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "f55f809bf33550de3cc672120bdbf8d5cd8d2c636a01013ad7c915ee765e3114",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "c2a82477d615f33055c00f2c9f481df20057bd735837939a168839bab35963e2",
+   "lane": "video",
+   "parent": "2a82ecf7393f42aab86f23548e46e4f9f6db9acd4700310d6f1192e1067dc564",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /ground-gate/sargus-brief.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/ground-gate/sargus-brief.html (linked from https://sequesteredyeti.art/gate/)"
+   },
+   "target": "https://sequesteredyeti.art/ground-gate/sargus-brief.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "c68c281aa69b5de28a894e23c71edfbe983b75c2ddf9e855983b575b4b0dcb3a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "1573b5f48db334dc9c45d5a8d08e7355120995e636b9e3de34fd25a731383e4b",
+   "lane": "video",
+   "parent": "c565de1a14396ca527a16d809de3cb85381491d8c9801bc985da472dfe50c045",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /pure-arc/manifest.json",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/pure-arc/manifest.json (linked from https://sequesteredyeti.art/pure-arc/)"
+   },
+   "target": "https://sequesteredyeti.art/pure-arc/manifest.json",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "fe338ee8cca9707a4f3d64436697f9223c1b07c6d9412f8375b0fec17ddc2e4e",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "1f36c9e79d449f593c6115414642e8f2972362f4e1594d73503066bd0e684809",
+   "lane": "video",
+   "parent": "ec16f108e4a133854198da10947fcb40a7c9f0901ce0b2e08fa0e8ced8142527",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /sound-garden/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/sound-garden/ (linked from https://sequesteredyeti.art/work/sound-garden/)"
+   },
+   "target": "https://sequesteredyeti.art/sound-garden/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:11Z",
+    "content_sha256": "9f1bd06f4fb5d9904e68182b7b3fadddc90ea8ff7a234cd5451b0e1b04d00bb3",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "4b5a06a6c6ee5bb547c36a946d2fc4357c35f65795861291f4c5ccab7b65e4c0",
+   "lane": "video",
+   "parent": "1bc3bc58d195aca5153d0b175a6d731bf80e7b13d06d99f878be51dab9af924c",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /thimble-hollow/thimble-hollow.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/thimble-hollow/thimble-hollow.html (linked from https://sequesteredyeti.art/thimble-hollow/)"
+   },
+   "target": "https://sequesteredyeti.art/thimble-hollow/thimble-hollow.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "503d2c05f053ce4b7631f6e85cd678f72063f5452f23d3a352257ac42bca6867",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "55bfd4985170acb57c5d0de791d6aa170e1c00447d418586eedbc4ea4b78dfcb",
+   "lane": "video",
+   "parent": "97c55c565bedabb405ad7bc5d384b70f62ff6e486c594f1eb7c7b0d0376bdbbb",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /wall-art/flower/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/wall-art/flower/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/wall-art/flower/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "cfba9e7b9e8bba5931500b61b01a3680969241ec3ab9ecbab143ef8040f5deab",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "db756c36f10d5416344f4cca2810ef8905251602508911fc159a61aa1100947a",
+   "lane": "video",
+   "parent": "d6de8cb74cdd92cd43daede0785d4bc8eb6e0f26657394a50c727e1557dcea2b",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /work/the-network/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/work/the-network/ (linked from https://sequesteredyeti.art/work/colosseum/)"
+   },
+   "target": "https://sequesteredyeti.art/work/the-network/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "3ca6537174bddd86f9b257293c85e34d9ab3fa458db2ba870b768fb77acab5d4",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "e0864259f0cb844c21bac5eecbe8a963cf287f0b4273214453ef14e7185d142c",
+   "lane": "video",
+   "parent": "d6de8cb74cdd92cd43daede0785d4bc8eb6e0f26657394a50c727e1557dcea2b",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /work/the-walker/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/work/the-walker/ (linked from https://sequesteredyeti.art/work/colosseum/)"
+   },
+   "target": "https://sequesteredyeti.art/work/the-walker/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "eea72e14633ba7f206690ec6d2858eefd884198cb327925c13531d00b3edab16",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "2e8be4a14e598dfa400f7ea0c49019c76da8e9ff2cfe847566e91fce919edd10",
+   "lane": "video",
+   "parent": "2a82ecf7393f42aab86f23548e46e4f9f6db9acd4700310d6f1192e1067dc564",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "video via /yeti/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/yeti/ (linked from https://sequesteredyeti.art/gate/)"
+   },
+   "target": "https://sequesteredyeti.art/yeti/",
+   "verified": {
+    "checked_at": "2026-12-29T09:31:59Z",
+    "content_sha256": "de2862f7ffa10286e7c985f7f3590c286f8d89b2faa6a3611d76b693e2f6b328",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "ad75705df9cf616f52fbdecbd9b25989a8fc94dca295dd990fa93a2ecb8188bc",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /altyerr/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/altyerr/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/altyerr/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:12Z",
+    "content_sha256": "e85fa0d8c30bfd0e5f74a70a45def6cd7dc5d58728f6a0ab4d1aaeb6302b2fd4",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "6bf0d57a29963a2ae9740502b00905391139c2e995655f13c2c0ebc223087942",
+   "lane": "visual",
+   "parent": "2eaf2ec2e8484e54a20d44c4c15beed85bcc74ae45aaede7122557dc2c8eb5dc",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /app/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/app/ (linked from https://sequesteredyeti.art/work/the-king/)"
+   },
+   "target": "https://sequesteredyeti.art/app/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "f986b5c55b734a13e250d2c58a1ab22eba55812b9a454af12c28b9058824b6ed",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "1f25ab48d9a9723f15666f95f82574481b0c1066a271d0da9f5a837f15936146",
+   "lane": "visual",
+   "parent": "42c9fcee85c918c88614c604c1afc4f2e22f106c70d16bce1bb7395a08fc7e76",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /boards/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/boards/ (linked from https://sequesteredyeti.art/gate/)"
+   },
+   "target": "https://sequesteredyeti.art/boards/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "2a8ddf92d24c7c72ffd061432f8109799d598ac42df0be507851cdf1a9b9c1a2",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "2f3fab1d11ba5df6fd0b001676d473bb61f3f2380397d3991361f31ae350c794",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /cube48/measured-forms/teardrop/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/cube48/measured-forms/teardrop/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/cube48/measured-forms/teardrop/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "25cd6bfb3e3883ea42d0eca8ee873dc7f2acf3539d7d98f812853e77ba652a24",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "7bea518437452efe2e8d64bae91fc3b14e0db2c578d2a7ed72b968adaa0776d9",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/antikythera-blueprint/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/antikythera-blueprint/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/antikythera-blueprint/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "84a9685c9fbc0d17fff2b5bbb66968fe886fc30cd25ad4697009a09252fabf22",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "f39d39814b3675672c1a62726ee5c2ca8eccb4bd92302e58e613375fd84da536",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/antikythera/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/antikythera/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/antikythera/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:14Z",
+    "content_sha256": "54eec0248a6945fe86874ed0dfaa23a91f829d3377117709253349f0cdd2e01b",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "124864718a10ea8b528cdf019aab685582170d5824486754941c7178cc550e9d",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/art-studio/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/art-studio/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/art-studio/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "bbd244ba407123def3419995bf8b997a3929be1f87cbe7bfe1b87fe4c4b3f597",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "465f597509b784fd47b5ca5458d92aa42c2f3a8901dfd8fb04dd5faa65a57b80",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/bloom/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/bloom/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/bloom/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "b2451b1ed97d8ebb70a11ce9614b205155f66bd6f156a7b9a9999d1e65fedd33",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "28a2b787c5e68b48ada0febc3fef4d6c29eeb932aa0713ed02f4af4dafd396d2",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/chioni-stealth/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/chioni-stealth/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/chioni-stealth/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "0df08ae07922fcca6040c481b19d28c2bba4a0e95b32e63151d759135cd9b6b1",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "a00cd6e6c0f9235d8bb8e60703db23a87c6b2d77febd0b99a330a68202c1a38e",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/coal/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/coal/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/coal/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:26Z",
+    "content_sha256": "551c0f6d100fea6ee36007a20a41523c3245c828c034a4ae3e5cc4384c2d0a68",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "13bd42c3419d9bfb7eaca1a5937c1aaf0838f2e85769f61af62366008cfd26ce",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/drawn-through/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/drawn-through/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/drawn-through/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "f65d661855c2a103c30c68416f358ba05cc65286b5434d378f3ee1ec9afca61f",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "19429a233099a9a2ac44af44a7bb2b49f23cd53ed4d95c31f220f6a447de7b75",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/eight-key-piano/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/eight-key-piano/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/eight-key-piano/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "c2ea8007e6ec2fac22f22554aa1fd75c66bf9f9b3606bbe21639e3f0200ee0a7",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "6ac37b2a5b24a5a640558cc194e164104de2cc7f4efc63499b138441c0a4bc7d",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/antikythera-blueprint.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/antikythera-blueprint.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/antikythera-blueprint.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "6124cfbba25233205a3d4b77886e1f808e9538a20482f08a2a840f8e2c22482d",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "72d346638dd1110f942f99cbb5677e5ac4db59e6f8ecbfcb3d6f879568509caf",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/antikythera.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/antikythera.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/antikythera.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "90abe1a8541196d85a1127813eb23ccab150e98635b1311679266e75e833fe72",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "440ee3d4e47b142b8cd62545157169c1a6cde60a9c14696498546a64392cf1eb",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/art-studio.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/art-studio.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/art-studio.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "38a6c8fefbf996a78d26c715a1721d3cfdb3ef9e4a8597a9fbf9f097a75f4b67",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "eab546f6c8c1e4cdaea05770e4154cd1bbc08246751f7c0690cadfa9950cef52",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/bloom.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/bloom.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/bloom.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "d2bb2766cfdde7959d989af266dfbc70d82807ad53000f5d72340a958521862f",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "04a2629e1e6118b4d253eaf7afbcde8f6c255a051aa1f0d18f8f54c2bcfd9013",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/chioni-stealth.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/chioni-stealth.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/chioni-stealth.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:31:59Z",
+    "content_sha256": "511051d0a53ff5c45d2cd0333503e2e3da6ccf88020db350bd4c2222e61afc47",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "6bcf89bb11a8713014bf41bb6b018074ec251def6cf780f1df3126487db54736",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/coal.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/coal.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/coal.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "96796ddfa62376510e055f8d3a02350844615dcb890a5b8c8126f868786ec232",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "59764043ed8b164861342c8df588d89612f3ed1d7780aeeecf5c3e9b8d724e78",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/drawn-through.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/drawn-through.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/drawn-through.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:11Z",
+    "content_sha256": "d41babe21aae56d62c6018653837eec271220955eafeecf8fda2684910b09596",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "74555a1d7f39f94896666c7320e827b59cf8e550935c31f6a31f6e957a0fd1d4",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/eight-key-piano.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/eight-key-piano.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/eight-key-piano.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "ae848bc3ca435053f875362903df2ddbe615395dc8a8024e4ce7929fe8112ccd",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "4a2e71d61578692bb694f7c9ae751a17eb4189764b52c8f6b1c88600634cc955",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/flower.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/flower.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/flower.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "55f5ad9409c683a750aac9a3c6b7f484a1f20a43b18172abce9c65d08dac912e",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "77e545465e4496361777154125ebf426a56f92d9cefb7f5f3ec45720deb46952",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/fluidium.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/fluidium.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/fluidium.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "beb6aa7416eb821070994eedeecd94476676f93932bd91aa2b1a7c378c3b3b3a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "f65754ca3c542f8f922e8983f32e31a960a4dd79a50e8dc7a87d1796680a87ac",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/from-the-centre.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/from-the-centre.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/from-the-centre.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:12Z",
+    "content_sha256": "c20c9768ae47e7946ecbf5d9a5dc9d9d545c5bbca598fa5f789964a913050a5a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "3c8b338bb6b1a5936480aa62f5a628d941b6566251401d5499cd8c14eb92c589",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/galleria.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/galleria.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/galleria.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:24Z",
+    "content_sha256": "fd04870d607600611b3798634fe992b45db6ad15a1f10900307813d45d26d3b8",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "59449847acc3fcca660a19e3125e23feabbf8cbf675c59bce93ed62f171bc720",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/halloween-builder.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/halloween-builder.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/halloween-builder.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "db74655f6249b0cf536d83dfabc54917fc168aa0a0991b85cae109b3d56efa28",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "dac9045976bf82e1080ebdd5f557c9415fea7fca808181ef01c0f8f09946c750",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/perspective-studio.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/perspective-studio.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/perspective-studio.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "8fc0295e37c59886ce790af5fd0c09195dac4519e9ab2ec39791aeca28c06ae7",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "0c0a7eaa841cb976dd0c9aab42e607dce338878e3c889da6476187669da7ef13",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/plaster-mountain.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/plaster-mountain.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/plaster-mountain.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "e14d43a97d9d25c94b5111f1030ffd6dfc28fb137c032b92d92287f691301332",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "8d4b4c3e105389d6bce482d65d8d5f442e3560a62f26eea0b336af9846e75d83",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/rainbow-piano.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/rainbow-piano.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/rainbow-piano.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:05Z",
+    "content_sha256": "c3aee538999e0467f3f9333867732990cbfb5d279b27b92c316a4fbb2c10f272",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "dd94ea6809e2fbd0ac03a3ed6a9b8e13f95cf3c5ee7a7a7d0b5b85c7651be258",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/tea-for-fourteen.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/tea-for-fourteen.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/tea-for-fourteen.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:26Z",
+    "content_sha256": "8387563e73cf667270f374eb26c198dc26c793a036af1724f0fe77506d359758",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "75dd0859ba05da21891fc6e4ac32eac9eeccb261ea8792bfd02949fe35470882",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/underplaster.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/underplaster.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/underplaster.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "59d8e2bd4f3c5b371ed3468d26c8933c8ad6f1d5a5a7a32f0906f510a23ac196",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "df2f6d73bfbd6cb48a74e38e188c2e01b3b28970320ac7ffc2986f9962e61b68",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/files/yeti-anatomy.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/files/yeti-anatomy.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/files/yeti-anatomy.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:05Z",
+    "content_sha256": "b51bf56881cd6ee2382eabd7260436592833b4b3ea41463d2d3586cf05073c6f",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "643da8de2db4571a0b714ac22dc89be4df755737a55375b4e52c68bce9777c2c",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/fluidium/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/fluidium/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/fluidium/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:12Z",
+    "content_sha256": "202b83b03db20248afeefb840b78aa7a6fb86fd1ae189583cd48d651f840d39a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "81b4b03a000be985091ccc99f64191fb0665b953507b83fa784e8dbab3d897b4",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/from-the-centre/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/from-the-centre/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/from-the-centre/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "2f657fab052520d7c9d6e9f687950c500fce8c904c63b53c650a813b035b566c",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "f285ded1c0600ce5b0c7ce9539e701022527b3182334ef00f25e4356458df258",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/galleria/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/galleria/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/galleria/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:05Z",
+    "content_sha256": "7868358c616b67b1ca454f0ceb4944314d168c196ded3441275bfe89b6fe3f73",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "9ae98fd698c8ab2f7cea1f264d093eee3ed1879c26e6c0c2744d9b39bbc8f5c7",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/halloween-builder/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/halloween-builder/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/halloween-builder/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "0498044d960a9a0113c84c3bd24a1f4453ea3535c1c5c677bbbed1fdfcf4ccd2",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "434163f297b9762b567ad6f2b39b4fbe62c01f2387b99389b21b860af9a80a86",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/perspective-studio/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/perspective-studio/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/perspective-studio/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "9050081d549559f82992ded1c95e8844878ec426cf71a0c03206826a45acba6a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "a614c15161d340ec9ff2668d8ef4ffe80c1eeac3cf9ecfab5f4fe610d6ea408d",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/plaster-mountain/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/plaster-mountain/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/plaster-mountain/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "d5a685398816d950c7c91f0b09771fe6444e742d99aee5a525e41ba8a1248136",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "9bac05709aa084c9cb93a65d45261ad217334c0af05cdccc9eefaf6850b1d94e",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/rainbow-piano/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/rainbow-piano/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/rainbow-piano/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "3a5cb2258ef441a53a17d6638396f059646c4327dc18171e6b10f9f412b1e59a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "48ccc4e83fa6ff9f45899e6eabbcfb1ed97887045c2ba499d0178c40e0e8e36f",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/tea-for-fourteen/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/tea-for-fourteen/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/tea-for-fourteen/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "ee02c98f79a130cb943a2ebb8bd466e58eb9cccf765b333f5117b21ca4ab9e8a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "b84a831096ff450f61944ff0d56707af741b575566e111f6407dc24e0d94fe13",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/underplaster/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/underplaster/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/underplaster/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:09Z",
+    "content_sha256": "4169fd309f704c19e04c81dff74819ba69a6b40a587cdb973f8799046445b6f5",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "e3e796b28f02e7c691da73c9378dd674b6fc57f2451e564a3e410ccef082560c",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /everything/yeti-anatomy/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/everything/yeti-anatomy/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/everything/yeti-anatomy/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:10Z",
+    "content_sha256": "37f48d17af117c27c3f2f81e4b8c2117ba6986a3ceec5e1b7dad412034be00d1",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "37843378606f2ddf0e43190d59318fba33dca99fc033bb3e5e77ac4a7e3b15be",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /frosty-facts/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/frosty-facts/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/frosty-facts/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:03Z",
+    "content_sha256": "41dccae73d0232f9c1e09a862ab4494ddcd5c476dcf6db2cbf57f3afca5f7f67",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "9a4b837ee233a2e7720cabaf361316a356aac40faa9693f840f2ef55ad467aef",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /frosty-facts/frosty-facts.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/frosty-facts/frosty-facts.html (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/frosty-facts/frosty-facts.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:25Z",
+    "content_sha256": "f55f809bf33550de3cc672120bdbf8d5cd8d2c636a01013ad7c915ee765e3114",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "fa7750fb940eb4a106a622f173d0c737136e5adca9d6576e80d3226f21259f71",
+   "lane": "visual",
+   "parent": "42c9fcee85c918c88614c604c1afc4f2e22f106c70d16bce1bb7395a08fc7e76",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /ground-gate/sargus-brief.html",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/ground-gate/sargus-brief.html (linked from https://sequesteredyeti.art/gate/)"
+   },
+   "target": "https://sequesteredyeti.art/ground-gate/sargus-brief.html",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:01Z",
+    "content_sha256": "c68c281aa69b5de28a894e23c71edfbe983b75c2ddf9e855983b575b4b0dcb3a",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "421ee03affa0220e5356cb70f66a5af3bb21f4d5f869bcbd14868d069223acf9",
+   "lane": "visual",
+   "parent": "2cafe0277916209b54695d94e789f448dded6f0c4593782e0e988ddd9fa871b5",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /sound-garden/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/sound-garden/ (linked from https://sequesteredyeti.art/work/sound-garden/)"
+   },
+   "target": "https://sequesteredyeti.art/sound-garden/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:11Z",
+    "content_sha256": "9f1bd06f4fb5d9904e68182b7b3fadddc90ea8ff7a234cd5451b0e1b04d00bb3",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "3e37047f105ddde7a4ec71c780a04e018920d6f0ad6750b1e8510f937ab51ddd",
+   "lane": "visual",
+   "parent": "64b5deb9fd5b00d9761ca848aa811ab1340216811e3bcc1d275edf79ba6b411f",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /wall-art/flower/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/wall-art/flower/ (linked from https://sequesteredyeti.art/everything/)"
+   },
+   "target": "https://sequesteredyeti.art/wall-art/flower/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:13Z",
+    "content_sha256": "cfba9e7b9e8bba5931500b61b01a3680969241ec3ab9ecbab143ef8040f5deab",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "dede0fffb356f48b4655c6b90844b2395ce8364ddbbcb0f213dbb0c4147b542b",
+   "lane": "visual",
+   "parent": "2eaf2ec2e8484e54a20d44c4c15beed85bcc74ae45aaede7122557dc2c8eb5dc",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /work/the-network/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/work/the-network/ (linked from https://sequesteredyeti.art/work/the-king/)"
+   },
+   "target": "https://sequesteredyeti.art/work/the-network/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "3ca6537174bddd86f9b257293c85e34d9ab3fa458db2ba870b768fb77acab5d4",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "440fd15fc304d9e87acd7d1a50219822fb80c26d323a2e96c53556c89f724beb",
+   "lane": "visual",
+   "parent": "2eaf2ec2e8484e54a20d44c4c15beed85bcc74ae45aaede7122557dc2c8eb5dc",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /work/the-walker/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/work/the-walker/ (linked from https://sequesteredyeti.art/work/the-king/)"
+   },
+   "target": "https://sequesteredyeti.art/work/the-walker/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:04Z",
+    "content_sha256": "eea72e14633ba7f206690ec6d2858eefd884198cb327925c13531d00b3edab16",
+    "status": 200
+   }
+  },
+  {
+   "generation": 3,
+   "id": "c6df60e83f4c8546504533feee6a23f87e43ed293e438f297fa4f1c22c4410d0",
+   "lane": "visual",
+   "parent": "42c9fcee85c918c88614c604c1afc4f2e22f106c70d16bce1bb7395a08fc7e76",
+   "parent_sha": "571578b4cc2c5f0b2fd67cb37c2e69d0f7007c58",
+   "perspective": "visual via /yeti/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/yeti/ (linked from https://sequesteredyeti.art/gate/)"
+   },
+   "target": "https://sequesteredyeti.art/yeti/",
+   "verified": {
+    "checked_at": "2026-12-29T09:32:00Z",
+    "content_sha256": "de2862f7ffa10286e7c985f7f3590c286f8d89b2faa6a3611d76b693e2f6b328",
+    "status": 200
+   }
+  }
+ ],
+ "verified": 198
+}
