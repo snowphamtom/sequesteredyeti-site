@@ -1,0 +1,82 @@
+{
+ "children": 148,
+ "count": 4,
+ "generation": 6,
+ "new_verified": 4,
+ "recheck": false,
+ "seeds": [
+  {
+   "generation": 6,
+   "id": "5b95981701ebf7cb55d405dad03422f83191bf577a9983459ffdaf94ba28169d",
+   "lane": "kernel",
+   "parent": "462c2a1a489dbb08c767e57a6b06e8a19329d95658a96f5fc572e20c688ee627",
+   "parent_sha": "c5bfe78795686fd8c8902ca535258275c4e1d132",
+   "perspective": "kernel via /shop/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/shop/ (linked from https://sequesteredyeti.art/)"
+   },
+   "target": "https://sequesteredyeti.art/shop/",
+   "verified": {
+    "checked_at": "2026-12-29T17:33:18Z",
+    "content_sha256": "46a98a8c352dacdfa4e27f12618a7e6270ec5e124e5d6f2dadb85f7fcd772541",
+    "status": 200
+   }
+  },
+  {
+   "generation": 6,
+   "id": "c9cd398f30ffa9ee98d5eabde9ca61c60c95edcd27e3ca7f1f0d5430e6987545",
+   "lane": "site",
+   "parent": "ecddff20eeb186b184195d5d32f5f257230bf5fab27c1a9dbb62d989dc885e4a",
+   "parent_sha": "c5bfe78795686fd8c8902ca535258275c4e1d132",
+   "perspective": "site via /shop/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/shop/ (linked from https://sequesteredyeti.art/)"
+   },
+   "target": "https://sequesteredyeti.art/shop/",
+   "verified": {
+    "checked_at": "2026-12-29T17:33:18Z",
+    "content_sha256": "46a98a8c352dacdfa4e27f12618a7e6270ec5e124e5d6f2dadb85f7fcd772541",
+    "status": 200
+   }
+  },
+  {
+   "generation": 6,
+   "id": "6d8bd964e83cedf7c66fe76d1f02ee1c1a5365c103f51878ae3ab1dc9c7238bb",
+   "lane": "video",
+   "parent": "12037cbe906a844c5e41e3e6c79d60ac00e3ce80bd9bc8556fae324530612184",
+   "parent_sha": "c5bfe78795686fd8c8902ca535258275c4e1d132",
+   "perspective": "video via /shop/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/shop/ (linked from https://sequesteredyeti.art/)"
+   },
+   "target": "https://sequesteredyeti.art/shop/",
+   "verified": {
+    "checked_at": "2026-12-29T17:33:18Z",
+    "content_sha256": "46a98a8c352dacdfa4e27f12618a7e6270ec5e124e5d6f2dadb85f7fcd772541",
+    "status": 200
+   }
+  },
+  {
+   "generation": 6,
+   "id": "fed3b4c182237b7db4edc3d13098bf35a2b2e6086cc4892049f5bfeacccf3175",
+   "lane": "visual",
+   "parent": "50f815927d3fc0d4618d3e8b1b099d92801041fb48739b645ef916be6449091c",
+   "parent_sha": "c5bfe78795686fd8c8902ca535258275c4e1d132",
+   "perspective": "visual via /shop/",
+   "purpose": {
+    "goal": "site-face",
+    "moves": "verify https://sequesteredyeti.art/shop/ (linked from https://sequesteredyeti.art/)"
+   },
+   "target": "https://sequesteredyeti.art/shop/",
+   "verified": {
+    "checked_at": "2026-12-29T17:33:18Z",
+    "content_sha256": "46a98a8c352dacdfa4e27f12618a7e6270ec5e124e5d6f2dadb85f7fcd772541",
+    "status": 200
+   }
+  }
+ ],
+ "verified": 4
+}
