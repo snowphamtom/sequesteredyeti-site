@@ -1175,6 +1175,12 @@
   .modecard .macts{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; }
   .bidbtn.locked{ opacity:.28; pointer-events:none; filter:grayscale(.7); }
 
+  /* Issue #10: keep the bidding panel clear of the player's nameplate (plate sits 46px above the hand) */
+  #bidpanel{ bottom:calc(var(--hand-h) + var(--safe-b) + 56px); }
+  @media (max-width: 520px) and (orientation: portrait){
+    #bidpanel{ bottom:calc(var(--hand-h) + var(--safe-b) + 52px); }
+  }
+
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spades"><meta name="theme-color" content="#1a070d"><!--buy--><link rel="canonical" href="https://sequesteredyeti.art/games/spades/"><!--/buy--></head>
 <body>
