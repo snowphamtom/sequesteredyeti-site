@@ -1,8 +1,9 @@
 {
- "at": "2026-12-29T21:18Z",
+ "at": "2026-12-29T21:42Z",
  "opened": 166,
  "heavy": [
   "/altyerr/",
+  "/altyerr/chioni/",
   "/horizon/"
  ],
  "mend": [
@@ -11,10 +12,6 @@
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
    ]
-  },
-  {
-   "at": "/vault/",
-   "wide": 570
   }
  ],
  "doors": [
