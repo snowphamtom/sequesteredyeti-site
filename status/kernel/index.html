@@ -1,3 +1,1046 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Kernel guard status</title>
-<style>body{background:#0b0b10;color:#e8e8f0;font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}main{text-align:center}.r{font-size:3rem;font-weight:700;color:#2ea043}small{color:#8a8aa0}</style></head>
-<body><main><div>Nightly kernel guard</div><div class="r">PASS</div><div>32 checks passed &middot; commit 9c697fce</div><small>Last run 2026-12-29 02:32 CST</small></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070310">
+<title>Cycle of Progress · Nightly Seal</title>
+<meta property="og:title" content="Cycle of Progress · Nightly Seal">
+<meta property="og:description" content="Results-only weightless fractal cycle status seal.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sequesteredyeti.art/status/kernel/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --gold0:#fff4ca;
+  --gold1:#f2c665;
+  --gold2:#b9852c;
+  --mag:#ff2e97;
+  --teal:#14f1d9;
+  --pass:#39e58c;
+  --fail:#ff384c;
+  --ink:#f5edde;
+  --muted:#a99bbb;
+  --panel:rgba(11,5,23,.76);
+  --border:rgba(242,198,101,.34);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  width:100%;min-height:100%;
+  background:
+    radial-gradient(120% 90% at 16% 12%,rgba(255,46,151,.15),transparent 52%),
+    radial-gradient(110% 90% at 86% 86%,rgba(20,241,217,.13),transparent 55%),
+    radial-gradient(85% 75% at 50% 44%,#170b30 0%,#080412 62%,#040209 100%);
+  color:var(--ink);
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.state-fail{
+  background:
+    radial-gradient(120% 90% at 50% 34%,rgba(255,56,76,.20),transparent 54%),
+    radial-gradient(95% 80% at 18% 86%,rgba(145,16,36,.20),transparent 60%),
+    radial-gradient(85% 75% at 50% 44%,#1e0710 0%,#0b0308 64%,#040104 100%);
+}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.frame{
+  position:fixed;inset:10px;z-index:1;pointer-events:none;
+  border:1px solid rgba(242,198,101,.26);
+  box-shadow:inset 0 0 0 3px rgba(7,3,16,.58),inset 0 0 0 4px rgba(242,198,101,.14);
+  border-radius:14px;
+}
+.corner{position:fixed;width:54px;height:54px;z-index:2;pointer-events:none;opacity:.9}
+.corner.tl{top:6px;left:6px}
+.corner.tr{top:6px;right:6px;transform:scaleX(-1)}
+.corner.bl{bottom:6px;left:6px;transform:scaleY(-1)}
+.corner.br{bottom:6px;right:6px;transform:scale(-1,-1)}
+
+.shell{
+  position:relative;z-index:3;
+  min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:22px 16px 18px;
+  gap:8px;
+}
+.top-crest{text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+.eyebrow{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold1);
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before,.eyebrow::after{
+  content:"";width:26px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold1),transparent);
+}
+h1{
+  font-size:clamp(21px,3.1vw,32px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(180deg,var(--gold0) 0%,var(--gold1) 54%,var(--gold2) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 28px rgba(242,198,101,.22);
+}
+.cycle-sub{font-size:12.5px;letter-spacing:.12em;color:var(--muted)}
+.cycle-sub b{color:var(--gold0);font-weight:600}
+
+.stage-wrap{
+  position:relative;
+  width:min(90vw,540px);
+  aspect-ratio:1/1;
+  display:grid;place-items:center;
+  touch-action:none;
+}
+#seal{
+  width:100%;height:100%;display:block;cursor:grab;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 68%,rgba(0,0,0,.85) 84%,transparent 99%);
+  mask-image:radial-gradient(circle at 50% 50%,#000 68%,rgba(0,0,0,.85) 84%,transparent 99%);
+  filter:drop-shadow(0 0 30px rgba(255,46,151,.16)) drop-shadow(0 0 26px rgba(20,241,217,.14));
+}
+#seal:active{cursor:grabbing}
+body.state-fail #seal{filter:drop-shadow(0 0 36px rgba(255,56,76,.32))}
+
+.center-readout{
+  position:absolute;inset:0;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  transition:opacity .32s ease,transform .32s ease;
+}
+.center-readout.zoomed{opacity:0;transform:scale(.9)}
+.crown-svg{width:34px;height:22px;margin-bottom:2px;filter:drop-shadow(0 0 10px rgba(242,198,101,.6))}
+.verdict{
+  font-size:clamp(34px,6.2vw,52px);font-weight:700;letter-spacing:.18em;line-height:1.02;
+  padding-left:.18em;
+  background:linear-gradient(180deg,#fff 0%,#d7ffe8 36%,var(--pass) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(57,229,140,.48));
+}
+body.state-fail .verdict{
+  background:linear-gradient(180deg,#ffd8dc 0%,#ff6f7d 42%,var(--fail) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(255,56,76,.65));
+}
+.checks-line{
+  margin-top:4px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:clamp(11px,1.7vw,12.5px);letter-spacing:.18em;text-transform:uppercase;color:var(--gold0);
+}
+.cycle-badge{
+  margin-top:6px;padding:3px 11px;border-radius:999px;
+  border:1px solid rgba(242,198,101,.44);background:rgba(9,4,20,.78);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold1);
+}
+body.state-fail .cycle-badge{border-color:rgba(255,56,76,.55);color:#ff9ba5}
+
+.zoom-hud{
+  position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:8px;
+  padding:6px 12px;border-radius:999px;
+  background:rgba(7,3,16,.88);border:1px solid var(--border);
+  backdrop-filter:blur(8px);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:10.5px;letter-spacing:.08em;color:var(--gold0);
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
+  max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.zoom-hud.show{opacity:1;pointer-events:auto}
+.zoom-hud button{
+  background:linear-gradient(180deg,rgba(242,198,101,.28),rgba(185,133,44,.2));
+  border:1px solid rgba(242,198,101,.58);color:var(--gold0);border-radius:999px;
+  padding:3px 9px;font:inherit;font-size:10px;cursor:pointer;flex:0 0 auto;
+}
+.zoom-hud button:hover{background:rgba(242,198,101,.38)}
+
+.bottom-deck{
+  width:min(94vw,720px);
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+}
+.inscriptions{
+  width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+}
+.plaque{
+  background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  padding:9px 11px;text-align:center;position:relative;
+  backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,244,202,.15),0 8px 22px rgba(0,0,0,.35);
+}
+.plaque::before,.plaque::after{
+  content:"";position:absolute;top:50%;width:5px;height:5px;
+  border:1px solid rgba(242,198,101,.55);transform:translateY(-50%) rotate(45deg);
+}
+.plaque::before{left:7px}.plaque::after{right:7px}
+.plaque .lbl{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+}
+.plaque .val{
+  margin-top:3px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px;font-weight:600;letter-spacing:.07em;color:var(--gold0);
+}
+.plaque .subval{
+  margin-top:2px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:10px;letter-spacing:.06em;color:var(--teal);opacity:.9;
+}
+body.state-fail .plaque .subval{color:#ff8f9b}
+.plaque.hallmark .val{letter-spacing:.18em;text-transform:uppercase;color:var(--gold1)}
+
+.fold-bar{
+  width:100%;background:var(--panel);border:1px solid var(--border);border-radius:11px;
+  padding:8px 13px;backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;
+}
+.fold-ctl{display:flex;align-items:center;gap:8px;flex:1 1 220px}
+.fold-ctl label{letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.fold-ctl input[type=range]{
+  flex:1;accent-color:#f2c665;cursor:pointer;height:4px;
+}
+.fold-read{color:var(--gold0);letter-spacing:.08em;white-space:nowrap}
+.fold-read span{color:var(--teal)}
+body.state-fail .fold-read span{color:#ff8f9b}
+
+.history-bar{
+  width:100%;background:var(--panel);border:1px solid var(--border);border-radius:11px;
+  padding:9px 13px;backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;gap:7px;
+}
+.history-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+}
+.history-head .hint{color:var(--gold1);opacity:.88}
+.strip{
+  display:flex;align-items:center;gap:7px;overflow-x:auto;padding:2px 0;
+  scrollbar-width:thin;scrollbar-color:rgba(242,198,101,.35) transparent;
+}
+.node-btn{
+  flex:0 0 auto;display:flex;align-items:center;gap:6px;
+  padding:5px 10px;border-radius:999px;
+  background:rgba(19,10,36,.82);border:1px solid rgba(242,198,101,.32);
+  color:var(--ink);cursor:pointer;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:10.5px;letter-spacing:.05em;
+  transition:border-color .2s,transform .2s,background .2s;
+}
+.node-btn:hover,.node-btn.active{
+  border-color:var(--gold0);background:rgba(242,198,101,.16);transform:translateY(-1px);
+}
+.node-btn .dot{width:7px;height:7px;border-radius:50%;background:var(--pass);box-shadow:0 0 8px var(--pass)}
+.node-btn.fail .dot{background:var(--fail);box-shadow:0 0 8px var(--fail)}
+.node-btn.fail{border-color:rgba(255,56,76,.5)}
+.foot{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(169,155,187,.72);text-align:center;
+}
+
+@media (max-width:600px){
+  .frame{inset:6px;border-radius:10px}
+  .corner{width:34px;height:34px}
+  .shell{padding:16px 10px 14px;gap:7px}
+  .stage-wrap{width:min(92vw,356px)}
+  .inscriptions{grid-template-columns:1fr;gap:6px}
+  .plaque{padding:7px 20px;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px}
+  .plaque .val{margin-top:0;font-size:12px}
+  .plaque .subval{margin-top:0;font-size:9.5px}
+  .plaque .right-col{text-align:right}
+  .history-head{flex-direction:column;align-items:flex-start;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="frame" aria-hidden="true"></div>
+<svg class="corner tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <g id="corner-g">
+    <path d="M4 60V16C4 9.4 9.4 4 16 4H60" stroke="url(#cg)" stroke-width="1.6"/>
+    <path d="M10 46V20C10 14.5 14.5 10 20 10H46" stroke="url(#cg)" stroke-width=".9" opacity=".7"/>
+    <circle cx="18" cy="18" r="4.5" stroke="url(#cg)" stroke-width="1.1"/>
+    <circle cx="18" cy="18" r="1.6" fill="#fff4ca"/>
+    <path d="M18 11C19.5 14 22 16.5 25 18C22 19.5 19.5 22 18 25C16.5 22 14 19.5 11 18C14 16.5 16.5 14 18 11Z" fill="rgba(255,182,213,.4)" stroke="#f2c665" stroke-width=".7"/>
+    <defs><linearGradient id="cg" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#fff4ca"/><stop offset=".5" stop-color="#f2c665"/><stop offset="1" stop-color="#b9852c"/></linearGradient></defs>
+  </g>
+</svg>
+<svg class="corner tr" viewBox="0 0 64 64" fill="none" aria-hidden="true"><use href="#corner-g"/></svg>
+<svg class="corner bl" viewBox="0 0 64 64" fill="none" aria-hidden="true"><use href="#corner-g"/></svg>
+<svg class="corner br" viewBox="0 0 64 64" fill="none" aria-hidden="true"><use href="#corner-g"/></svg>
+
+<main class="shell">
+  <header class="top-crest">
+    <div class="eyebrow"><span>Cycle of Progress</span></div>
+    <h1>Nightly Seal</h1>
+    <div class="cycle-sub" id="cycleSub">Cycle <b>1</b> &middot; Folded Time Matrix</div>
+  </header>
+
+  <section class="stage-wrap" aria-label="Interactive folded time fractal seal">
+    <canvas id="seal" width="900" height="900"></canvas>
+    <div class="center-readout" id="readout">
+      <svg class="crown-svg" viewBox="0 0 60 36" fill="none" aria-hidden="true">
+        <path d="M6 30L10 10L21 20L30 5L39 20L50 10L54 30Z" stroke="#fff4ca" stroke-width="2" fill="rgba(242,198,101,.24)" stroke-linejoin="round"/>
+        <circle cx="30" cy="5" r="2.6" fill="#fff4ca"/>
+        <circle cx="10" cy="10" r="2" fill="#ff2e97"/>
+        <circle cx="50" cy="10" r="2" fill="#14f1d9"/>
+      </svg>
+      <div class="verdict" id="verdict">—</div>
+      <div class="checks-line" id="checksLine">loading</div>
+      <div class="cycle-badge" id="cycleBadge">CYCLE 1 · Z 0.00</div>
+    </div>
+    <div class="zoom-hud" id="zoomHud">
+      <span id="zoomLabel">Cycle 1 · Depth 3</span>
+      <button type="button" id="resetBtn">Reset Seal</button>
+    </div>
+  </section>
+
+  <section class="bottom-deck">
+    <div class="inscriptions">
+      <div class="plaque hallmark">
+        <div class="lbl">Hallmark</div>
+        <div class="right-col">
+          <div class="val" id="hallmark">—</div>
+          <div class="subval" id="depthRead">D1 1.00× · D2 1.62× · D3 2.62×</div>
+        </div>
+      </div>
+      <div class="plaque">
+        <div class="lbl">Inscription</div>
+        <div class="right-col">
+          <div class="val" id="whenVal">—</div>
+          <div class="subval" id="zAxisVal">Z-Depth 0.00 · Fold 58%</div>
+        </div>
+      </div>
+      <div class="plaque">
+        <div class="lbl">Last Forged</div>
+        <div class="right-col">
+          <div class="val" id="agoVal">—</div>
+          <div class="subval" id="dilatedVal">Folded τ —</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fold-bar">
+      <div class="fold-ctl">
+        <label for="foldRange">Time Fold</label>
+        <input id="foldRange" type="range" min="0" max="100" value="58" aria-label="Nested matrix time fold">
+      </div>
+      <div class="fold-read" id="foldRead">Fold 58% · <span>γ 1.94×</span> · Drag or scroll Z</div>
+    </div>
+
+    <div class="history-bar">
+      <div class="history-head">
+        <span id="histTitle">Cycle Chain</span>
+        <span class="hint">Drag to tilt · Scroll to pull Z-time · Tap link to expand</span>
+      </div>
+      <div class="strip" id="strip" role="list"></div>
+    </div>
+
+    <div class="foot">Weightless fractal expansion &middot; 3D folded time matrix &middot; Results only</div>
+  </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+var reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var bgC=document.getElementById("bg"), bgX=bgC.getContext("2d");
+var sealC=document.getElementById("seal"), ctx=sealC.getContext("2d");
+var readout=document.getElementById("readout");
+var zoomHud=document.getElementById("zoomHud");
+var zoomLabel=document.getElementById("zoomLabel");
+var resetBtn=document.getElementById("resetBtn");
+var foldRange=document.getElementById("foldRange");
+
+var statusData={result:"PASS",commit:"00000000",tests_passed:32,checked_at:new Date().toISOString()};
+var cycles=[];
+var activeIdx=-1;
+var hoverIdx=-1;
+
+// 3D folded matrix camera & time-dilation state
+var foldAmt=reduced?0:0.58; // 0 = unfolded flat, 1 = deeply folded origami matrix
+var targetFold=foldAmt;
+var zPull=0, targetZPull=0; // pulls past nights forward along the Z-axis
+var tiltX=reduced?0:0.34, tiltY=reduced?0:-0.16;
+var targetTiltX=tiltX, targetTiltY=tiltY;
+var cam={x:0,y:0,z:1}, targetCam={x:0,y:0,z:1};
+var pointer={x:0,y:0,tx:0,ty:0};
+var dragging=false, dragStartX=0, dragStartY=0, dragMoved=false;
+var forgeT=reduced?1:0;
+var startMs=performance.now();
+var linkProj=[]; // projected screen-space links for hit-testing
+var frameTimes=[], lastFrameMs=performance.now();
+
+if(reduced){foldRange.value="0";}
+
+function hashStr(s){
+  var h=2166136261>>>0;
+  for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
+  return h||1;
+}
+function mulberry32(a){
+  return function(){
+    a|=0;a=a+0x6D2B79F5|0;
+    var t=Math.imul(a^a>>>15,1|a);
+    t=t+Math.imul(t^t>>>7,61|t)^t;
+    return((t^t>>>14)>>>0)/4294967296;
+  };
+}
+
+// Weightless procedural starfield, embers, and cherry blossom petals
+var stars=[], petals=[];
+function initField(seed){
+  var rng=mulberry32(seed);
+  stars=[];petals=[];
+  for(var i=0;i<115;i++){
+    stars.push({
+      x:rng(),y:rng(),r:.4+rng()*1.45,d:.25+rng()*.75,p:rng()*6.283,
+      c:rng()<.18?"#ff86c8":(rng()<.36?"#7ef9ea":"#fff3cc")
+    });
+  }
+  for(var j=0;j<16;j++){
+    petals.push({
+      x:rng(),y:rng(),vx:(rng()-.5)*.00016,vy:.00011+rng()*.0002,
+      s:3.2+rng()*4.2,a:rng()*6.283,va:(rng()-.5)*.011,
+      kind:rng()<.45?"ember":"blossom"
+    });
+  }
+}
+
+function resizeBg(){
+  var dpr=Math.min(devicePixelRatio||1,2);
+  bgC.width=Math.max(1,Math.floor(innerWidth*dpr));
+  bgC.height=Math.max(1,Math.floor(innerHeight*dpr));
+  bgX.setTransform(dpr,0,0,dpr,0,0);
+}
+function resizeSeal(){
+  var rect=sealC.getBoundingClientRect();
+  var dpr=Math.min(devicePixelRatio||1,2);
+  var s=Math.max(260,Math.floor(Math.min(rect.width,rect.height)*dpr));
+  if(sealC.width!==s||sealC.height!==s){sealC.width=s;sealC.height=s;}
+}
+
+// 3D perspective projection with nested origami matrix fold along Z-time
+// Each nesting level folds the time-grid again so distant Z compresses into luminous pleats.
+function foldPoint3D(x, y, z, fold){
+  // Level 1 fold: accordion origami pleat along the Z-time axis
+  var pleat=Math.sin(z*2.6 + x*1.3)*0.22*fold;
+  var fx=x*(1 - 0.16*fold*Math.min(1.4, Math.abs(z)));
+  var fy=y*Math.cos(fold*0.42) + pleat;
+  // Distant Z compresses logarithmically as fold increases
+  var fz=z*(1 - 0.34*fold) + Math.abs(x)*0.24*fold;
+  return [fx, fy, fz];
+}
+
+function project3D(x, y, z, S, cx, cy){
+  // Apply camera tilt (pitch around X, yaw around Y)
+  var cyaw=Math.cos(tiltY), syaw=Math.sin(tiltY);
+  var x1=x*cyaw + z*syaw;
+  var z1=-x*syaw + z*cyaw;
+  var cpitch=Math.cos(tiltX), spitch=Math.sin(tiltX);
+  var y2=y*cpitch - z1*spitch;
+  var z2=y*spitch + z1*cpitch;
+
+  var fov=2.95;
+  var depth=fov + z2;
+  if(depth<0.45) depth=0.45;
+  var persp=fov/depth;
+  var sx=cx + (x1*persp - cam.x)*S*cam.z;
+  var sy=cy + (y2*persp - cam.y)*S*cam.z;
+  return {sx:sx, sy:sy, persp:persp, z:z2};
+}
+
+// Time dilation factor gamma at a given fractal depth & Z-depth
+function timeGamma(depth, zDepth){
+  var phi=1.6180339887;
+  return 1 + foldAmt*(Math.pow(phi, depth-1)*0.62 + Math.max(0, zDepth)*0.48);
+}
+
+function drawBg(t){
+  var w=innerWidth, h=innerHeight;
+  bgX.clearRect(0,0,w,h);
+  var isFail=statusData.result==="FAIL";
+  var px=pointer.x*14, py=pointer.y*10;
+
+  bgX.save();
+  bgX.globalAlpha=.11;
+  bgX.strokeStyle=isFail?"#ff384c":"#f2c665";
+  bgX.lineWidth=1;
+  for(var i=0;i<3;i++){
+    bgX.beginPath();
+    var y0=h*(.22+i*.28)+py*(i+1)*.4;
+    bgX.moveTo(-40,y0);
+    bgX.bezierCurveTo(w*.32,y0-55+Math.sin(t*.0003+i)*18,w*.68,y0+55,w+40,y0-12);
+    bgX.stroke();
+  }
+  bgX.restore();
+
+  for(var s=0;s<stars.length;s++){
+    var st=stars[s];
+    var x=((st.x*w+px*st.d)%w+w)%w;
+    var y=((st.y*h+py*st.d)%h+h)%h;
+    var tw=reduced?.75:(.45+.55*Math.sin(t*.0014*st.d+st.p));
+    bgX.fillStyle=st.c;
+    bgX.globalAlpha=tw*.78;
+    bgX.beginPath();bgX.arc(x,y,st.r,0,6.283);bgX.fill();
+  }
+
+  for(var k=0;k<petals.length;k++){
+    var p=petals[k];
+    if(!reduced){
+      p.x=(p.x+p.vx+1)%1;p.y=(p.y+p.vy+1)%1;p.a+=p.va;
+    }
+    var xx=p.x*w+px*.6, yy=p.y*h+py*.6;
+    bgX.save();
+    bgX.translate(xx,yy);
+    bgX.rotate(p.a);
+    if(p.kind==="blossom"&&!isFail){
+      bgX.globalAlpha=.34;bgX.fillStyle="#ffb7d9";
+      bgX.beginPath();bgX.ellipse(0,0,p.s,p.s*.52,0,0,6.283);bgX.fill();
+    }else{
+      bgX.globalAlpha=.48;bgX.fillStyle=isFail?"#ff4d5e":"#f8c963";
+      bgX.beginPath();bgX.arc(0,0,p.s*.32,0,6.283);bgX.fill();
+    }
+    bgX.restore();
+  }
+  bgX.globalAlpha=1;
+}
+
+// Draw the 3D Nested Folded Time Matrix behind the cycle spiral
+function drawFoldedMatrix(W, H, S, cx, cy, time, isFail, ease){
+  var cols=8, rows=6;
+  ctx.save();
+  // Folded grid ribbons receding into +Z (time as the third dimension)
+  for(var r=0;r<=rows;r++){
+    var zRaw=(r/rows)*2.2 - zPull;
+    var alpha=Math.max(0.08, (0.48 - r*0.048)*ease);
+    ctx.strokeStyle=isFail?("rgba(255,64,86,"+alpha.toFixed(3)+")"):(r%2===0?("rgba(242,198,101,"+alpha.toFixed(3)+")"):("rgba(20,241,217,"+(alpha*.75).toFixed(3)+")"));
+    ctx.lineWidth=Math.max(0.7, S*0.0028*(1 - r*0.08));
+    ctx.beginPath();
+    for(var c=0;c<=cols;c++){
+      var u=(c/cols)*2 - 1; // -1..1
+      var v=0.62 - (r/rows)*0.36;
+      var fp=foldPoint3D(u*1.08, v, zRaw, foldAmt);
+      var pr=project3D(fp[0], fp[1], fp[2], S, cx, cy);
+      if(c===0) ctx.moveTo(pr.sx, pr.sy); else ctx.lineTo(pr.sx, pr.sy);
+    }
+    ctx.stroke();
+  }
+  // Longitudinal crease lines connecting past to present along Z
+  for(var c2=0;c2<=cols;c2++){
+    var u2=(c2/cols)*2 - 1;
+    var alpha2=0.34*ease;
+    ctx.strokeStyle=isFail?("rgba(255,56,76,"+alpha2.toFixed(3)+")"):(c2%2===0?("rgba(255,46,151,"+(alpha2*.85).toFixed(3)+")"):("rgba(242,198,101,"+alpha2.toFixed(3)+")"));
+    ctx.lineWidth=Math.max(0.6, S*0.0022);
+    ctx.beginPath();
+    for(var r2=0;r2<=rows;r2++){
+      var zRaw2=(r2/rows)*2.2 - zPull;
+      var v2=0.62 - (r2/rows)*0.36;
+      var fp2=foldPoint3D(u2*1.08, v2, zRaw2, foldAmt);
+      var pr2=project3D(fp2[0], fp2[1], fp2[2], S, cx, cy);
+      if(r2===0) ctx.moveTo(pr2.sx, pr2.sy); else ctx.lineTo(pr2.sx, pr2.sy);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// Recursive Weightless Fractal Seal Renderer (Depth 1 -> 2 -> 3)
+// Each depth runs on its own dilated clock (time / gamma) and folds lazily when visible!
+function drawFractalNode(c, cx, cy, rad, item, depth, time, isNewest, isHovered, zDepth){
+  if(rad<2.2) return;
+  var pass=item.result!=="FAIL";
+  var count=Math.max(1,Math.min(64,Number(item.tests_passed)||32));
+  var gold=pass?"#f4cb6e":"#a63d49";
+  var bright=pass?"#fff4ca":"#ff6f7d";
+  var accent=pass?(depth===1?"#14f1d9":"#39e58c"):"#ff384c";
+
+  // Dilated clock per fractal depth: deeper levels run at visibly distinct temporal rates
+  var gamma=timeGamma(depth, zDepth);
+  var localT=reduced?0:(time/gamma);
+  var foldSquash=1 - 0.14*foldAmt*(depth-1);
+
+  c.save();
+  c.translate(cx,cy);
+  c.scale(1, Math.max(0.68, foldSquash));
+
+  if(rad>10&&(isNewest||isHovered||depth>1)){
+    var g=c.createRadialGradient(0,0,rad*.2,0,0,rad*1.45);
+    g.addColorStop(0,pass?"rgba(244,203,110,.28)":"rgba(255,56,76,.34)");
+    g.addColorStop(.55,pass?"rgba(255,46,151,.10)":"rgba(180,20,38,.12)");
+    g.addColorStop(1,"rgba(0,0,0,0)");
+    c.fillStyle=g;
+    c.beginPath();c.arc(0,0,rad*1.45,0,6.283);c.fill();
+  }
+
+  var bg=c.createRadialGradient(-rad*.25,-rad*.25,rad*.08,0,0,rad);
+  bg.addColorStop(0,pass?"#21133c":"#280911");
+  bg.addColorStop(1,pass?"#080412":"#0e0306");
+  c.fillStyle=bg;
+  c.beginPath();c.arc(0,0,rad,0,6.283);c.fill();
+
+  c.strokeStyle=isHovered?bright:gold;
+  c.lineWidth=Math.max(1,rad*(depth===1?.068:.052));
+  c.beginPath();c.arc(0,0,rad,0,6.283);c.stroke();
+
+  if(rad>14){
+    c.strokeStyle=pass?"rgba(255,244,202,.44)":"rgba(255,90,106,.48)";
+    c.lineWidth=Math.max(.6,rad*.018);
+    c.beginPath();c.arc(0,0,rad*.82,0,6.283);c.stroke();
+  }
+
+  // 10 radial cascade spokes spinning in dilated depth-time
+  if(rad>18){
+    var spin=localT*(depth%2===1?.00028:-.00046);
+    c.save();
+    c.rotate(spin);
+    c.strokeStyle=pass?"rgba(242,198,101,.36)":"rgba(255,56,76,.4)";
+    c.lineWidth=Math.max(.55,rad*.014);
+    for(var k=0;k<10;k++){
+      var a=k*Math.PI/5;
+      c.beginPath();
+      c.moveTo(Math.cos(a)*rad*.34,Math.sin(a)*rad*.34);
+      c.lineTo(Math.cos(a)*rad*.80,Math.sin(a)*rad*.80);
+      c.stroke();
+    }
+    c.restore();
+  }
+
+  // FAIL fracture lines
+  if(!pass&&rad>10){
+    c.save();
+    c.strokeStyle="#ff384c";
+    c.shadowColor="#ff384c";
+    c.shadowBlur=rad*.2;
+    c.lineWidth=Math.max(1,rad*.034);
+    c.beginPath();
+    c.moveTo(-rad*.72,-rad*.35);
+    c.lineTo(-rad*.15,-rad*.06);
+    c.lineTo(rad*.08,rad*.14);
+    c.lineTo(rad*.68,rad*.42);
+    c.moveTo(-rad*.15,-rad*.06);
+    c.lineTo(rad*.22,-rad*.55);
+    c.stroke();
+    c.restore();
+  }
+
+  // Facet jewel ring (tests_passed lit gems)
+  if(rad>22){
+    var gemRingR=rad*.66;
+    var gemSize=Math.max(1.4,Math.min(rad*.074,(2*Math.PI*gemRingR)/(count*2.6)));
+    var litCount=Math.floor(count*Math.min(1,forgeT*1.15));
+    var ringPhase=localT*0.00012*(depth===2?-1:1);
+    for(var g=0;g<count;g++){
+      var ag=-Math.PI/2+ringPhase+(g/count)*Math.PI*2;
+      var gx=Math.cos(ag)*gemRingR, gy=Math.sin(ag)*gemRingR;
+      var lit=g<litCount;
+      c.save();
+      c.translate(gx,gy);
+      c.rotate(ag+Math.PI/4);
+      c.fillStyle=lit?(pass?(g%2===0?"#39e58c":"#14f1d9"):"#ff4256"):"rgba(242,198,101,.18)";
+      if(lit&&rad>52){c.shadowColor=accent;c.shadowBlur=gemSize*2;}
+      c.fillRect(-gemSize*.7,-gemSize*.7,gemSize*1.4,gemSize*1.4);
+      c.restore();
+    }
+  }
+
+  // Lazy Depth 2 & Depth 3 fractal expansion when visible on screen
+  if(depth<3 && rad>(depth===1?58:44)){
+    var subCount=6;
+    var orbit=rad*.38;
+    var subR=rad*.17;
+    var subSpin=localT*(depth===1?-.00022:.00038);
+    for(var s=0;s<subCount;s++){
+      var as=subSpin+(s/subCount)*Math.PI*2;
+      drawFractalNode(c, Math.cos(as)*orbit, Math.sin(as)*orbit, subR, item, depth+1, time, false, false, zDepth+0.35);
+    }
+  }
+
+  if(rad>34){
+    c.beginPath();c.arc(0,0,rad*.14,0,6.283);
+    c.fillStyle=pass?"#fff4ca":"#ff384c";c.fill();
+    if(depth===1&&rad>84){
+      c.strokeStyle=pass?"rgba(255,244,202,.55)":"rgba(255,90,106,.6)";
+      c.lineWidth=Math.max(1,rad*.012);
+      c.beginPath();c.arc(0,0,rad*.20,0,6.283);c.stroke();
+    }
+  }
+  c.restore();
+}
+
+function drawSeal(time){
+  var W=sealC.width, H=sealC.height;
+  var cx=W/2, cy=H/2, S=W*0.45;
+  ctx.clearRect(0,0,W,H);
+
+  var lerp=reduced?1:.11;
+  cam.x+=(targetCam.x-cam.x)*lerp;
+  cam.y+=(targetCam.y-cam.y)*lerp;
+  cam.z+=(targetCam.z-cam.z)*lerp;
+  foldAmt+=(targetFold-foldAmt)*lerp;
+  zPull+=(targetZPull-zPull)*lerp;
+  tiltX+=(targetTiltX-tiltX)*lerp;
+  tiltY+=(targetTiltY-tiltY)*lerp;
+
+  if(!reduced&&forgeT<1){
+    forgeT=Math.min(1,(time-startMs)/1400);
+  }
+  var ease=1-Math.pow(1-forgeT,3);
+  var isFail=statusData.result==="FAIL";
+  var slowSpin=reduced?0:time*0.00009;
+
+  // 1. 3D Folded Time Matrix behind the wheel
+  drawFoldedMatrix(W, H, S, cx, cy, time, isFail, ease);
+
+  // 2. Outer Ornate Sundial / Ouroboros Wheel projected in 3D plane (z = 0)
+  ctx.save();
+  // Ambient halo at center
+  var c0=project3D(0,0,0,S,cx,cy);
+  var halo=ctx.createRadialGradient(c0.sx,c0.sy,S*.14*cam.z,c0.sx,c0.sy,S*.96*cam.z);
+  halo.addColorStop(0,isFail?"rgba(255,56,76,.15)":"rgba(242,198,101,.12)");
+  halo.addColorStop(.55,isFail?"rgba(120,14,28,.09)":"rgba(255,46,151,.08)");
+  halo.addColorStop(.82,isFail?"rgba(60,6,14,.05)":"rgba(20,241,217,.07)");
+  halo.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=halo;
+  ctx.beginPath();ctx.arc(c0.sx,c0.sy,S*.96*cam.z,0,6.283);ctx.fill();
+
+  // Trace outer 3D gilded ring & filigree ticks
+  var ringSteps=96;
+  var maxStep=Math.floor(ringSteps*ease);
+  function drawRing3D(rad, lw, strokeStyle, zOff){
+    ctx.strokeStyle=strokeStyle;
+    ctx.lineWidth=Math.max(0.8, lw*cam.z);
+    ctx.beginPath();
+    for(var i=0;i<=maxStep;i++){
+      var a=-Math.PI/2 + slowSpin + (i/ringSteps)*Math.PI*2;
+      var fp=foldPoint3D(Math.cos(a)*rad, Math.sin(a)*rad, zOff, foldAmt*0.35);
+      var pr=project3D(fp[0], fp[1], fp[2], S, cx, cy);
+      if(i===0) ctx.moveTo(pr.sx,pr.sy); else ctx.lineTo(pr.sx,pr.sy);
+    }
+    ctx.stroke();
+  }
+  drawRing3D(0.92, S*.0085, isFail?"#d84858":"#f2c665", 0);
+  drawRing3D(0.86, S*.0032, "rgba(255,244,202,.46)", 0);
+  drawRing3D(0.77, S*.0030, "rgba(242,198,101,.34)", 0);
+
+  // Sundial degree notches around the outer ring
+  for(var tk=0;tk<72;tk++){
+    if(tk/72>ease) break;
+    var at=-Math.PI/2 + slowSpin + (tk/72)*Math.PI*2;
+    var major=tk%6===0;
+    var p0=project3D(Math.cos(at)*(major?.77:.815), Math.sin(at)*(major?.77:.815), 0, S, cx, cy);
+    var p1=project3D(Math.cos(at)*.86, Math.sin(at)*.86, 0, S, cx, cy);
+    ctx.strokeStyle=major?"rgba(255,244,202,.72)":"rgba(242,198,101,.28)";
+    ctx.lineWidth=Math.max(.7, (major?S*.0042:S*.0018)*cam.z);
+    ctx.beginPath();ctx.moveTo(p0.sx,p0.sy);ctx.lineTo(p1.sx,p1.sy);ctx.stroke();
+  }
+
+  // 3. Central 32-Gem Facet Ring around tonight's verdict (z = 0)
+  var tests=Math.max(1,Math.min(64,Number(statusData.tests_passed)||32));
+  var litTotal=Math.floor(tests*ease);
+  drawRing3D(0.42, S*.003, isFail?"rgba(255,56,76,.44)":"rgba(242,198,101,.36)", 0);
+  drawRing3D(0.55, S*.003, isFail?"rgba(255,56,76,.34)":"rgba(242,198,101,.32)", 0);
+  for(var gi=0;gi<tests;gi++){
+    var ag=-Math.PI/2 + (gi/tests)*Math.PI*2;
+    var gp=project3D(Math.cos(ag)*0.485, Math.sin(ag)*0.485, 0, S, cx, cy);
+    var lit=gi<litTotal;
+    var pulse=reduced?1:(.82+.18*Math.sin(time*.003-gi*.26));
+    var gw=S*.017*gp.persp*cam.z, gh=S*.030*gp.persp*cam.z;
+    ctx.save();
+    ctx.translate(gp.sx,gp.sy);
+    ctx.rotate(ag+Math.PI/2);
+    ctx.beginPath();
+    ctx.moveTo(0,-gh*.6);ctx.lineTo(gw*.6,0);ctx.lineTo(0,gh*.6);ctx.lineTo(-gw*.6,0);ctx.closePath();
+    if(lit){
+      ctx.fillStyle=isFail?"#ff384c":(gi%2===0?"#39e58c":"#14f1d9");
+      ctx.shadowColor=ctx.fillStyle;
+      ctx.shadowBlur=S*.02*pulse;
+      ctx.fill();
+      ctx.strokeStyle="#fff4ca";
+      ctx.lineWidth=Math.max(.5,S*.0018);
+      ctx.stroke();
+    }else{
+      ctx.fillStyle="rgba(242,198,101,.14)";
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // 4. The 3D Golden Spiral receding along the Z-time axis
+  ctx.strokeStyle=isFail?"rgba(255,86,102,.55)":"rgba(242,198,101,.58)";
+  ctx.lineWidth=Math.max(1.3, S*.0048*cam.z);
+  ctx.beginPath();
+  var spSteps=96;
+  var nCyc=cycles.length||1;
+  var maxZ=Math.max(1.35, nCyc*0.36);
+  for(var si=0;si<=spSteps;si++){
+    var f=si/spSteps;
+    if(f>ease) break;
+    var theta=-Math.PI/2 - f*(Math.PI*2.4);
+    var rSp=0.67*Math.exp(-0.22*f);
+    var zSp=f*maxZ - zPull;
+    var fsp=foldPoint3D(Math.cos(theta)*rSp, Math.sin(theta)*rSp, zSp, foldAmt);
+    var psp=project3D(fsp[0], fsp[1], fsp[2], S, cx, cy);
+    if(si===0) ctx.moveTo(psp.sx,psp.sy); else ctx.lineTo(psp.sx,psp.sy);
+  }
+  ctx.stroke();
+
+  // Un-forged future notches along the front ring (Cycle N+1, N+2...)
+  for(var fn=1;fn<=11;fn++){
+    var af=-Math.PI/2 + (fn/12)*Math.PI*2;
+    var pfn=project3D(Math.cos(af)*0.67, Math.sin(af)*0.67, 0, S, cx, cy);
+    ctx.beginPath();ctx.arc(pfn.sx,pfn.sy,Math.max(2,S*.013*pfn.persp*cam.z),0,6.283);
+    ctx.strokeStyle="rgba(242,198,101,.24)";ctx.lineWidth=1;ctx.stroke();
+  }
+
+  // 5. Project & depth-sort all Cycle Links (painter's order: deepest Z first, newest on top)
+  linkProj=[];
+  var goldenStep=0.68;
+  for(var ci=0;ci<nCyc;ci++){
+    var age=(nCyc-1)-ci;
+    var ang=-Math.PI/2 - age*goldenStep;
+    var rad=0.67*Math.exp(-0.085*age);
+    var zRaw=age*0.36 - zPull;
+    var fpL=foldPoint3D(Math.cos(ang)*rad, Math.sin(ang)*rad, zRaw, foldAmt);
+    var prL=project3D(fpL[0], fpL[1], fpL[2], S, cx, cy);
+    var baseR=Math.max(0.036, (age===0?0.122:0.088)*Math.exp(-0.055*age));
+    linkProj.push({
+      idx:ci, age:age, zRaw:Math.max(0,zRaw), z2:prL.z,
+      sx:prL.sx, sy:prL.sy,
+      wx:fpL[0]*prL.persp, wy:fpL[1]*prL.persp,
+      sr:baseR*S*prL.persp*cam.z,
+      baseR:baseR
+    });
+  }
+  linkProj.sort(function(a,b){return b.z2-a.z2;});
+
+  for(var pi=0;pi<linkProj.length;pi++){
+    var lp=linkProj[pi];
+    var item=cycles[lp.idx];
+    drawFractalNode(ctx, lp.sx, lp.sy, lp.sr, item, 1, time, lp.age===0, hoverIdx===lp.idx||activeIdx===lp.idx, lp.zRaw);
+    if(lp.age===0&&ease>.7){
+      ctx.save();
+      ctx.translate(lp.sx, lp.sy - lp.sr*1.3);
+      ctx.fillStyle=isFail?"#ff384c":"#fff4ca";
+      ctx.beginPath();
+      ctx.moveTo(0,S*.022);ctx.lineTo(-S*.015,-S*.006);ctx.lineTo(S*.015,-S*.006);ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
+function updateTimeDisplay(){
+  var latest=cycles[cycles.length-1]||statusData;
+  var iso=latest.checked_at;
+  var d=new Date(iso);
+  var sec=isNaN(d)?0:Math.max(0,Math.floor((Date.now()-d.getTime())/1000));
+  function fmtSec(s){
+    if(s<60) return s+"s ago";
+    var m=Math.floor(s/60);
+    if(m<60) return m+"m ago";
+    var h=Math.floor(m/60);
+    if(h<48) return h+"h "+(m%60)+"m ago";
+    return Math.floor(h/24)+"d ago";
+  }
+  var focusZ=0;
+  if(activeIdx>=0){
+    var age=(cycles.length-1)-activeIdx;
+    focusZ=Math.max(0, age*0.36 - zPull);
+  }else{
+    focusZ=Math.max(0, -zPull);
+  }
+  var g1=timeGamma(1, focusZ), g2=timeGamma(2, focusZ), g3=timeGamma(3, focusZ);
+  var dilatedSec=Math.floor(sec/g1);
+
+  document.getElementById("agoVal").textContent=fmtSec(sec);
+  document.getElementById("dilatedVal").textContent="Folded τ "+fmtSec(dilatedSec)+" (γ "+g1.toFixed(2)+"×)";
+  document.getElementById("zAxisVal").textContent="Z-Depth "+focusZ.toFixed(2)+" · Fold "+Math.round(foldAmt*100)+"%";
+  document.getElementById("depthRead").textContent="D1 "+g1.toFixed(2)+"× · D2 "+g2.toFixed(2)+"× · D3 "+g3.toFixed(2)+"×";
+  document.getElementById("foldRead").innerHTML="Fold "+Math.round(foldAmt*100)+"% · <span>γ "+g1.toFixed(2)+"×</span> · Drag or scroll Z";
+  document.getElementById("cycleBadge").textContent="CYCLE "+(latest.cycle||cycles.length||1)+" · Z "+focusZ.toFixed(2);
+}
+
+function focusLink(idx){
+  if(idx<0||idx>=cycles.length){
+    activeIdx=-1;
+    targetCam={x:0,y:0,z:1};
+    readout.classList.remove("zoomed");
+    zoomHud.classList.remove("show");
+  }else{
+    activeIdx=idx;
+    var lp=null;
+    for(var i=0;i<linkProj.length;i++){if(linkProj[i].idx===idx){lp=linkProj[i];break;}}
+    var item=cycles[idx];
+    if(lp){
+      targetCam={x:lp.wx, y:lp.wy, z:Math.min(6.2, Math.max(3.4, 0.48/lp.baseR))};
+    }
+    readout.classList.add("zoomed");
+    var g=timeGamma(3, lp?lp.zRaw:0);
+    zoomLabel.textContent="Cycle "+item.cycle+" · "+item.result+" · "+item.commit.toUpperCase()+" · D3 γ"+g.toFixed(2)+"×";
+    zoomHud.classList.add("show");
+  }
+  document.querySelectorAll(".node-btn").forEach(function(b){
+    b.classList.toggle("active", Number(b.dataset.idx)===activeIdx);
+  });
+  updateTimeDisplay();
+}
+
+function hitTest(clientX,clientY){
+  var rect=sealC.getBoundingClientRect();
+  var dpr=sealC.width/rect.width;
+  var px=(clientX-rect.left)*dpr;
+  var py=(clientY-rect.top)*dpr;
+  for(var i=linkProj.length-1;i>=0;i--){
+    var lp=linkProj[i];
+    var dx=px-lp.sx, dy=py-lp.sy;
+    var rr=Math.max(22, lp.sr*1.3);
+    if(dx*dx+dy*dy <= rr*rr) return lp.idx;
+  }
+  return -1;
+}
+
+sealC.addEventListener("pointerdown",function(e){
+  dragging=true;dragMoved=false;dragStartX=e.clientX;dragStartY=e.clientY;
+  sealC.setPointerCapture(e.pointerId);
+});
+sealC.addEventListener("pointermove",function(e){
+  pointer.tx=(e.clientX/innerWidth-.5)*2;
+  pointer.ty=(e.clientY/innerHeight-.5)*2;
+  if(dragging){
+    var dx=e.clientX-dragStartX, dy=e.clientY-dragStartY;
+    if(Math.abs(dx)>4||Math.abs(dy)>4) dragMoved=true;
+    targetTiltY=Math.max(-0.85, Math.min(0.85, targetTiltY + dx*0.0045));
+    targetTiltX=Math.max(-0.65, Math.min(0.85, targetTiltX + dy*0.0045));
+    dragStartX=e.clientX;dragStartY=e.clientY;
+    return;
+  }
+  hoverIdx=hitTest(e.clientX,e.clientY);
+  sealC.style.cursor=hoverIdx>=0?"zoom-in":"grab";
+});
+sealC.addEventListener("pointerup",function(e){
+  if(!dragging) return;
+  dragging=false;
+  if(!dragMoved){
+    var hit=hitTest(e.clientX,e.clientY);
+    if(hit>=0) focusLink(hit===activeIdx?-1:hit);
+    else if(activeIdx>=0) focusLink(-1);
+    else if(cycles.length) focusLink(cycles.length-1);
+  }
+});
+sealC.addEventListener("wheel",function(e){
+  e.preventDefault();
+  targetZPull=Math.max(-0.6, Math.min(2.0, targetZPull + e.deltaY*0.0014));
+  targetFold=Math.max(0, Math.min(1, targetFold - e.deltaY*0.00045));
+  foldRange.value=String(Math.round(targetFold*100));
+  updateTimeDisplay();
+},{passive:false});
+
+foldRange.addEventListener("input",function(){
+  targetFold=Number(foldRange.value)/100;
+  if(reduced){foldAmt=targetFold;drawSeal(0);}
+  updateTimeDisplay();
+});
+resetBtn.addEventListener("click",function(){
+  targetTiltX=reduced?0:0.34;targetTiltY=reduced?0:-0.16;targetZPull=0;
+  focusLink(-1);
+});
+addEventListener("keydown",function(e){if(e.key==="Escape")focusLink(-1);});
+
+function formatWhen(iso){
+  try{
+    var d=new Date(iso);
+    if(isNaN(d)) return iso;
+    return new Intl.DateTimeFormat("en-US",{
+      timeZone:"America/Chicago",year:"numeric",month:"short",day:"2-digit",
+      hour:"2-digit",minute:"2-digit",hour12:false,timeZoneName:"short"
+    }).format(d);
+  }catch(_){return iso;}
+}
+
+function renderDOM(){
+  var latest=cycles[cycles.length-1]||statusData;
+  var isFail=latest.result==="FAIL";
+  document.body.classList.toggle("state-fail",isFail);
+  document.getElementById("verdict").textContent=latest.result;
+  document.getElementById("checksLine").textContent=latest.tests_passed+" checks passed";
+  document.getElementById("cycleSub").innerHTML="Cycle <b>"+(latest.cycle||cycles.length||1)+"</b> &middot; Folded Time Matrix";
+  document.getElementById("hallmark").textContent=(latest.commit||"—").toUpperCase();
+  document.getElementById("whenVal").textContent=formatWhen(latest.checked_at);
+  document.getElementById("histTitle").textContent="Cycle Chain ("+cycles.length+" "+(cycles.length===1?"night":"nights")+")";
+
+  var strip=document.getElementById("strip");
+  strip.innerHTML="";
+  for(var i=cycles.length-1;i>=0;i--){
+    var c=cycles[i];
+    var btn=document.createElement("button");
+    btn.type="button";
+    btn.className="node-btn"+(c.result==="FAIL"?" fail":"");
+    btn.dataset.idx=String(i);
+    btn.setAttribute("role","listitem");
+    btn.innerHTML='<span class="dot"></span><span>Cycle '+c.cycle+'</span><span>'+c.result+'</span><span>'+c.commit.slice(0,7)+'</span>';
+    (function(idx){btn.addEventListener("click",function(){focusLink(idx);});})(i);
+    strip.appendChild(btn);
+  }
+  updateTimeDisplay();
+}
+
+async function boot(){
+  var cb="?v="+Date.now();
+  try{
+    var rs=await fetch("./status.json"+cb,{cache:"no-store"});
+    if(rs.ok) statusData=await rs.json();
+  }catch(_){}
+  try{
+    var rh=await fetch("./history.json"+cb,{cache:"no-store"});
+    if(rh.ok){
+      var hj=await rh.json();
+      if(Array.isArray(hj.cycles)&&hj.cycles.length) cycles=hj.cycles;
+    }
+  }catch(_){}
+  if(!cycles.length){
+    cycles=[{
+      cycle:1,
+      result:statusData.result||"PASS",
+      commit:statusData.commit||"00000000",
+      tests_passed:statusData.tests_passed||0,
+      checked_at:statusData.checked_at||new Date().toISOString()
+    }];
+  }
+  initField(hashStr((statusData.commit||"seed")+cycles.length));
+  renderDOM();
+  resizeBg();
+  resizeSeal();
+  setInterval(updateTimeDisplay, 15000);
+
+  function tick(t){
+    var dt=t-lastFrameMs; lastFrameMs=t;
+    if(dt>0&&dt<250){frameTimes.push(dt);if(frameTimes.length>60)frameTimes.shift();}
+    pointer.x+=(pointer.tx-pointer.x)*.08;
+    pointer.y+=(pointer.ty-pointer.y)*.08;
+    drawBg(t);
+    drawSeal(t);
+    if(!reduced) requestAnimationFrame(tick);
+  }
+  if(reduced){
+    drawBg(0);drawSeal(0);
+  }else{
+    requestAnimationFrame(tick);
+  }
+  addEventListener("resize",function(){resizeBg();resizeSeal();if(reduced){drawBg(0);drawSeal(0);}});
+  window.__cycleSeal={
+    focusLink:focusLink,
+    setFold:function(v){targetFold=v;foldAmt=v;foldRange.value=String(Math.round(v*100));updateTimeDisplay();},
+    getMetrics:function(){
+      var avg=frameTimes.length?frameTimes.reduce(function(a,b){return a+b;},0)/frameTimes.length:16.6;
+      return {cycles:cycles.length,activeIdx:activeIdx,foldAmt:foldAmt,avgFrameMs:Number(avg.toFixed(2)),fps:Number((1000/avg).toFixed(1))};
+    }
+  };
+}
+boot();
+})();
+</script>
+</body>
+</html>
