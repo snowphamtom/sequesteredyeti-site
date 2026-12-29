@@ -1,9 +1,8 @@
 {
- "at": "2026-12-29T19:21Z",
+ "at": "2026-12-29T19:30Z",
  "opened": 163,
  "heavy": [
   "/altyerr/",
-  "/altyerr/chioni/",
   "/horizon/"
  ],
  "mend": [
@@ -14,11 +13,8 @@
    ]
   },
   {
-   "at": "/crimson-dragon/",
-   "down": true,
-   "wrong": [
-    "answers 503"
-   ]
+   "at": "/vault/",
+   "wide": 570
   }
  ],
  "doors": [
@@ -135,6 +131,11 @@
   {
    "at": "/corpus/",
    "title": "THE CORPUS — SNAPSHOT ON THE SITE",
+   "about": ""
+  },
+  {
+   "at": "/crimson-dragon/",
+   "title": "Crimson Dragon",
    "about": ""
   },
   {
