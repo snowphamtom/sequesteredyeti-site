@@ -1,6 +1,6 @@
 {
- "at": "2026-12-29T21:08Z",
- "opened": 165,
+ "at": "2026-12-29T21:18Z",
+ "opened": 166,
  "heavy": [
   "/altyerr/",
   "/horizon/"
@@ -11,6 +11,10 @@
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
    ]
+  },
+  {
+   "at": "/vault/",
+   "wide": 570
   }
  ],
  "doors": [
@@ -517,6 +521,11 @@
   {
    "at": "/record/",
    "title": "THE RECORD — MIRROR ON THE SITE",
+   "about": ""
+  },
+  {
+   "at": "/reflection/",
+   "title": "Constant Reflection — Mirror Cascade Fractal Swarms",
    "about": ""
   },
   {
