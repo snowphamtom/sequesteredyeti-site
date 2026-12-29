@@ -64,9 +64,17 @@
    "new_verified": 148,
    "recheck": false,
    "verified": 148
+  },
+  "8": {
+   "checked": 583,
+   "children": 0,
+   "errors": 0,
+   "new_verified": 1,
+   "recheck": true,
+   "verified": 583
   }
  },
- "next_generation": 8,
+ "next_generation": 9,
  "schema": "hive-seeds/1",
  "seeds": [
   {
@@ -964,8 +972,8 @@
    },
    "target": "https://github.com/snowphamtom/sequesteredyeti-site",
    "verified": {
-    "checked_at": "2026-12-29T17:31:34Z",
-    "content_sha256": "54ec6eb22d062b35ef7ae50837d1736890907674aa1666149e71c3db893adad7",
+    "checked_at": "2026-12-29T18:05:17Z",
+    "content_sha256": "963178df01daaed1386f6b864be47753f0e5b789f2981add742bf9cff5941055",
     "status": 200
    }
   },
