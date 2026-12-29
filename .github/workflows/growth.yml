@@ -1,0 +1,124 @@
+name: growth
+
+on:
+  schedule:
+    - cron: "17 10 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - shop/catalog.json
+      - shop/links.json
+      - shop/RECEIPT_OK
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: growth
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  market:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Pillow when marketing is released
+        run: |
+          if [ -f shop/RECEIPT_OK ] && [ -f shop/catalog.json ]; then
+            if ! python3 -c 'import PIL' 2>/dev/null; then
+              python3 -m venv "$RUNNER_TEMP/shop-market-venv"
+              "$RUNNER_TEMP/shop-market-venv/bin/pip" install --disable-pip-version-check Pillow
+              echo "$RUNNER_TEMP/shop-market-venv/bin" >> "$GITHUB_PATH"
+            fi
+          fi
+      - name: Generate and commit marketing files and release notes
+        id: publish
+        run: |
+          set -euo pipefail
+          git config user.name SNOW
+          git config user.email snowphamtom@users.noreply.github.com
+          changes="$RUNNER_TEMP/shop-market-changes.json"
+          rm -f "$changes"
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard FETCH_HEAD
+            git clean -q -fd -- shop/_gen shop/sitemap.xml shop/llms.txt
+            if [ ! -f shop/RECEIPT_OK ]; then
+              echo "held: no PULSE receipt"
+              rm -f "$changes"
+            elif [ ! -f shop/catalog.json ]; then
+              echo "held: no catalog"
+              rm -f "$changes"
+            else
+              python3 tools/shop_market.py --changes "$changes"
+            fi
+            python3 tools/shop_market.py --releases
+            for path in shop/_gen shop/sitemap.xml shop/llms.txt hive/releases.json; do
+              if [ -e "$path" ] || git ls-files --error-unmatch "$path" >/dev/null 2>&1; then
+                git add -A -- "$path"
+              fi
+            done
+            if git diff --cached --quiet; then
+              echo "no diff; nothing to commit"
+            else
+              git commit -q -m "growth: refresh shop marketing and release notes" \
+                -m "$(printf 'Purpose: revenue\nMoves: shop/sitemap.xml')"
+              if ! git push -q origin HEAD:main; then
+                sleep 5
+                continue
+              fi
+              git log -1 --format=%H
+            fi
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          done
+          echo "push failed after retries"
+          exit 1
+      - name: Notify IndexNow of changed pages
+        if: steps.publish.outputs.published == 'true'
+        run: python3 tools/shop_market.py --notify "$RUNNER_TEMP/shop-market-changes.json"
+
+  grow:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: .github/workflows
+      - name: Dispatch hive expansion
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=hive-expand
+      - name: Dispatch existing SNOW corpus workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          found=false
+          for file in .github/workflows/*; do
+            [ -f "$file" ] || continue
+            name=$(basename "$file")
+            case "$name" in
+              *snow*corpus*|*snow*builder*)
+                gh workflow run "$name" --repo "$GITHUB_REPOSITORY" --ref main
+                found=true
+                ;;
+            esac
+          done
+          if [ "$found" = false ]; then
+            echo "no SNOW corpus workflow found; skipped"
+          fi
