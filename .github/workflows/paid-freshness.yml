@@ -1,12 +1,10 @@
 name: paid-freshness
 
 # Read-only check of the live payment ledger. Never writes repository content.
-# Freshness source: the file's updated_at or updated field when it is non-null.
-# The initial empty ledger has updated: null. In that case use the latest commit
-# on coin-vault/paid.json (more specific than Last-Modified, which GitHub Pages
-# changes on unrelated deployments), then Last-Modified if the API is unavailable.
-# Stale after 48 hours. The ledger changes only when a new payment is recorded,
-# so a quiet period longer than 48 hours will also raise this issue.
+# The 48-hour age threshold applies only when updated_at or updated is non-null.
+# The ledger changes only when a new payment is recorded. With no timestamp,
+# check HTTP 200 and valid JSON, and compare with coin-vault/paid.json on main.
+# Age from the latest commit or Last-Modified is then informational only.
 # Never print the file contents or parser errors.
 
 on:
@@ -44,6 +42,8 @@ jobs:
             let age = null;
             let source = 'unavailable';
             let count = null;
+            let comparison = null;
+            let comparisonUnavailable = false;
 
             function parseTime(value) {
               if (typeof value !== 'string' || !value.trim()) return NaN;
@@ -119,24 +119,97 @@ jobs:
                   timestamp = Date.parse(lastModified);
                   if (Number.isFinite(timestamp)) source = 'Last-Modified header';
                 }
-                if (!Number.isFinite(timestamp)) problems.push('no usable freshness timestamp');
+                // Missing age information alone is not a failure.
+                const crypto = require('crypto');
+                const canonical = value => {
+                  if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']';
+                  if (value !== null && typeof value === 'object') {
+                    return '{' + Object.keys(value).sort()
+                      .map(k => JSON.stringify(k) + ':' + canonical(value[k])).join(',') + '}';
+                  }
+                  return JSON.stringify(value);
+                };
+                const digest = value => crypto.createHash('sha256').update(canonical(value)).digest('hex');
+
+                let differs = false;
+                comparisonUnavailable = true;
+                for (let attempt = 0; attempt < 2; attempt++) {
+                  try {
+                    const { data: mainText } = await github.rest.repos.getContent({
+                      owner, repo, path: 'coin-vault/paid.json', ref: 'main',
+                      mediaType: { format: 'raw' }
+                    });
+                    if (typeof mainText !== 'string') throw new Error('unexpected response');
+                    const mainData = JSON.parse(mainText);
+                    const mainCount = mainData && Array.isArray(mainData.paid) ? mainData.paid.length : null;
+                    differs = digest(data) !== digest(mainData) || count !== mainCount;
+                    comparisonUnavailable = false;
+                    comparison = differs
+                      ? 'DIFFERS from main' + (mainCount === null ? '' : ' (main entries: ' + mainCount + ')')
+                      : 'matches main';
+                    if (!differs) break;
+                  } catch {
+                    comparisonUnavailable = true;
+                    comparison = 'could not read or parse the main copy';
+                  }
+
+                  if (attempt === 0) {
+                    await new Promise(resolve => setTimeout(resolve, 5000));
+                    try {
+                      const again = await fetch(baseUrl + '?freshness=' + Date.now(), {
+                        method: 'GET',
+                        redirect: 'follow',
+                        signal: AbortSignal.timeout(20000),
+                        headers: { 'User-Agent': 'paid-freshness', 'Cache-Control': 'no-cache' }
+                      });
+                      if (again.status === 200) {
+                        const againData = JSON.parse(await again.text());
+                        const againObject = againData !== null && typeof againData === 'object' && !Array.isArray(againData);
+                        const hasTime = againObject && (againData.updated_at != null || againData.updated != null);
+                        if (!hasTime) {
+                          data = againData;
+                          count = againObject && Array.isArray(againData.paid) ? againData.paid.length : null;
+                        }
+                      } else if (again.body) {
+                        await again.body.cancel().catch(() => {});
+                      }
+                    } catch {
+                      // Keep the original read for the second comparison.
+                    }
+                  }
+                }
+                if (comparisonUnavailable) {
+                  problems.push('could not compare live file with coin-vault/paid.json on main');
+                } else if (differs) {
+                  problems.push('deploy drift: live file differs from coin-vault/paid.json on main');
+                }
               }
 
               if (Number.isFinite(timestamp)) {
                 age = (Date.now() - timestamp) / 3600000;
-                if (age > maxAgeHours) problems.push('stale: older than ' + maxAgeHours + ' hours');
-                if (age < -5 / 60) problems.push('timestamp is in the future');
+                if (field !== null && age > maxAgeHours) problems.push('stale: older than ' + maxAgeHours + ' hours');
+                if (field !== null && age < -5 / 60) problems.push('timestamp is in the future');
               }
             }
 
             const ageText = age === null ? 'unknown' : age.toFixed(1) + ' hours';
             const report = [
               '- Status: ' + status,
-              '- Age: ' + ageText + ' (source: ' + source + '; threshold: ' + maxAgeHours + ' hours)',
+              (comparison !== null
+                ? '- Age: ' + ageText + ' (source: ' + source + '; informational only)'
+                : '- Age: ' + ageText + ' (source: ' + source + '; threshold: ' + maxAgeHours + ' hours)'),
+              ...(comparison !== null ? ['- Deployment: ' + comparison] : []),
               ...(count === null ? [] : ['- Entries: ' + count]),
               '- Result: ' + (problems.length ? problems.join('; ') : 'healthy')
             ].join('\n');
             console.log(report);
+            if (typeof core !== 'undefined' && core.summary) {
+              try {
+                await core.summary.addHeading('paid-freshness', 2).addRaw(report + '\n').write();
+              } catch {
+                console.log('Could not write the job summary.');
+              }
+            }
 
             const title = 'paid-freshness: coin-vault/paid.json stale or unreachable';
             const labelName = 'paid-freshness';
