@@ -1,9 +1,10 @@
 {
- "at": "2026-12-29T20:43Z",
+ "at": "2026-12-29T21:01Z",
  "opened": 165,
  "heavy": [
   "/altyerr/",
-  "/horizon/"
+  "/horizon/",
+  "/watch/"
  ],
  "mend": [
   {
@@ -11,10 +12,6 @@
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
    ]
-  },
-  {
-   "at": "/vault/",
-   "wide": 570
   }
  ],
  "doors": [
@@ -570,7 +567,7 @@
   },
   {
    "at": "/sync/",
-   "title": "Sync — Quad PC Obsidian Claude",
+   "title": "Sync — Braided Evolution Quad PC Obsidian Claude",
    "about": ""
   },
   {
