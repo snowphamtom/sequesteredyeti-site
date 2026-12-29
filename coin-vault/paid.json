@@ -1,0 +1,6 @@
+{
+  "schema": "spades-coin-vault/paid/v1",
+  "hash": "sha256-hex(utf8(checkout_session_id))",
+  "updated": null,
+  "paid": []
+}

@@ -3643,6 +3643,7 @@ function viewProfile(){
 
   h += factionPickerHTML();
   h += profileSyncHTML();
+  h += vaultProfileHTML();
   h += '<div class="sect"><h3>LOCKER</h3><span class="hint">equip what you own</span></div>';
   var lt = [["tables","TABLES"],["backs","CARD DECKS"],["backgrounds","BACKGROUNDS"],["avatars","AVATARS"],["pets","PETS"],["frames","FRAMES"],["banners","BANNERS"],["emotes","EMOTES"],["titles","TITLES"]];
   h += '<div class="seg" style="margin-bottom:10px">' + lt.map(function(t){ return '<button data-locker="' + t[0] + '" class="' + (lockerTab===t[0]?'on':'') + '">' + t[1] + '</button>'; }).join("") + '</div>';
@@ -4078,6 +4079,24 @@ function act(a){
     var ok = function(){ toast("Profile code copied."); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(ok, function(){ modal("PROFILE CODE", "Copy this code:", '<textarea readonly style="width:100%;height:120px">' + esc(code) + '</textarea>'); });
     else modal("PROFILE CODE", "Copy this code:", '<textarea readonly style="width:100%;height:120px">' + esc(code) + '</textarea>');
+  }
+  else if (a === "copyVaultCode"){
+    var vc = vaultRecoveryCode(ensureVault());
+    var okv = function(){ toast("Vault recovery code copied."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(vc).then(okv, function(){ modal("VAULT RECOVERY CODE", "Copy this code:", '<textarea readonly style="width:100%;height:60px">' + esc(vc) + '</textarea>'); });
+    else modal("VAULT RECOVERY CODE", "Copy this code:", '<textarea readonly style="width:100%;height:60px">' + esc(vc) + '</textarea>');
+  }
+  else if (a === "restoreVault"){
+    var vid = vaultIdFromRecovery(($("vaultRestore") || {}).value);
+    if (!vid){ toast("That recovery code didn't read. Check it and try again."); }
+    else {
+      P.vaultId = vid; P.vaultPending = null; saveProfile();
+      vaultSync(false).then(function(res){
+        renderLobby();
+        if (!res.ok) toast("Vault syncing: try again when online.");
+        else toast(res.n ? "Vault restored: purchased coins credited." : "Vault restored.");
+      });
+    }
   }
   else if (a === "showRestore"){ var rr = $("restoreRow"); rr.style.display = rr.style.display === "none" ? "" : "none"; }
   else if (a === "restoreCode"){ if (restoreProfile($("restoreCode").value)){ renderLobby(); toast("Profile restored: " + P.username + "."); } }
@@ -4888,7 +4907,11 @@ function buyCoinPack(id){
   var pk = COIN_PACKS.filter(function(x){ return x.id === id; })[0]; if (!pk) return;
   var url = SQUARE_COIN_PACK_LINKS[id];
   if (url){
-    window.open(url, "_blank", "noopener");
+    // Coin vault: tag the Checkout Session with this profile's vault id and the pack id.
+    var vaultId = ensureVault();
+    var sep = url.indexOf("?") >= 0 ? "&" : "?";
+    window.open(url + sep + "client_reference_id=" + encodeURIComponent(vaultId + "__" + pk.id), "_blank", "noopener");
+    vaultWatchPending(pk.id);
     return;
   }
   var body = '<div class="sq-checkout">' +
@@ -4905,18 +4928,149 @@ function buyCoinPack(id){
     {label:"CANCEL"}
   ]);
 }
+/* ======================= COIN VAULT : STATIC PAID LEDGER =======================
+   Real-money coin packs are credited only when SHA-256(session_id) appears in
+   /coin-vault/paid.json for this profile's vault. The return URL alone never credits.
+   Legacy ?coin_pack=&order= returns are ignored. Gameplay coins stay local. */
+var VAULT_LEDGER_URL = "/coin-vault/paid.json";
+var VAULT_PACK_COINS = {"cp-7500":7500, "cp-20000":20000, "cp-60000":60000, "cp-175000":175000};
+var VAULT_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+var VAULT_B32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+var _vaultPollTimer = null, _vaultPolling = false;
+
+function vaultNewId(){
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  var b = new Uint8Array(16); crypto.getRandomValues(b);
+  b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+  var h = Array.prototype.map.call(b, function(x){ return ("0" + x.toString(16)).slice(-2); }).join("");
+  return h.slice(0,8) + "-" + h.slice(8,12) + "-" + h.slice(12,16) + "-" + h.slice(16,20) + "-" + h.slice(20);
+}
+function ensureVault(){
+  if (!P.vaultId || !VAULT_UUID_RE.test(P.vaultId)){ P.vaultId = vaultNewId(); saveProfile(); }
+  return P.vaultId;
+}
+/* Recovery code = Crockford base32 of the 128-bit vault id (26 characters). */
+function vaultRecoveryCode(id){
+  var hex = String(id || "").replace(/-/g, "");
+  if (hex.length !== 32) return "";
+  var bits = "", out = "";
+  for (var i = 0; i < 32; i++) bits += ("0000" + parseInt(hex[i], 16).toString(2)).slice(-4);
+  bits += "00";
+  for (var j = 0; j < bits.length; j += 5) out += VAULT_B32[parseInt(bits.slice(j, j + 5), 2)];
+  return out.slice(0,5) + "-" + out.slice(5,10) + "-" + out.slice(10,15) + "-" + out.slice(15,20) + "-" + out.slice(20,26);
+}
+function vaultIdFromRecovery(code){
+  var c = String(code || "").toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+  if (c.length !== 26) return null;
+  var bits = "";
+  for (var i = 0; i < c.length; i++){ var v = VAULT_B32.indexOf(c[i]); if (v < 0) return null; bits += ("00000" + v.toString(2)).slice(-5); }
+  var hex = "";
+  for (var j = 0; j + 4 <= 128; j += 4) hex += parseInt(bits.slice(j, j + 4), 2).toString(16);
+  return hex.slice(0,8) + "-" + hex.slice(8,12) + "-" + hex.slice(12,16) + "-" + hex.slice(16,20) + "-" + hex.slice(20);
+}
+function vaultSha256Hex(text){
+  if (!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.reject(new Error("no crypto"));
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf), function(x){ return ("0" + x.toString(16)).slice(-2); }).join("");
+  });
+}
+function vaultFetchLedger(){
+  return fetch(VAULT_LEDGER_URL + "?t=" + Date.now(), {cache:"no-store"}).then(function(r){
+    if (!r.ok) throw new Error("ledger " + r.status);
+    return r.json();
+  }).then(function(j){
+    if (!j || !Array.isArray(j.paid)) throw new Error("ledger shape");
+    return j.paid;
+  });
+}
+function vaultCreditEntries(paid, announce){
+  var vault = ensureVault();
+  if (!P.vaultCredited) P.vaultCredited = {};
+  var gained = 0, n = 0;
+  paid.forEach(function(e){
+    if (!e || e.vault !== vault || !(e.pack in VAULT_PACK_COINS)) return;
+    if (!/^[0-9a-f]{64}$/.test(String(e.h || ""))) return;
+    if (P.vaultCredited[e.h]) return;
+    var coins = VAULT_PACK_COINS[e.pack];
+    P.vaultCredited[e.h] = Date.now();
+    P.coins += coins;
+    var pk = COIN_PACKS.filter(function(x){ return x.id === e.pack; })[0];
+    ledger("coins", coins, "Stripe Checkout · " + (pk ? pk.name : e.pack) + " (vault verified)");
+    gained += coins; n++;
+  });
+  if (n){
+    saveProfile(); renderWallet();
+    if (document.body.classList.contains("lobby-open")) renderLobby();
+    if (announce !== false){
+      ensureAudio(); coinClink(6); triggerCoinRain(26);
+      if (typeof spawnAtmoBurst === "function") spawnAtmoBurst("gold");
+      toast("Payment confirmed: +" + fmt(gained) + " Coins credited!");
+    }
+  }
+  return n;
+}
+function vaultSync(announce){
+  return vaultFetchLedger().then(function(paid){ return {ok:true, n:vaultCreditEntries(paid, announce), paid:paid}; },
+                                 function(){ return {ok:false, n:0, paid:null}; });
+}
+function vaultWatchPending(packId){
+  P.vaultPending = {pack:packId, h:null, t:Date.now()}; saveProfile();
+}
+function vaultPoll(hash, tries){
+  if (_vaultPolling) return;
+  _vaultPolling = true;
+  var left = tries == null ? 36 : tries;
+  toast("Payment confirming…");
+  (function tick(){
+    vaultSync(true).then(function(res){
+      var done = res.ok && hash && P.vaultCredited && P.vaultCredited[hash];
+      if (done){
+        _vaultPolling = false; P.vaultPending = null; saveProfile();
+        return;
+      }
+      if (--left <= 0){
+        _vaultPolling = false;
+        if (!res.ok) toast("Vault syncing: your coins will appear once the vault is reachable.");
+        else toast("Payment not confirmed yet. Coins appear automatically once it is confirmed.");
+        return;
+      }
+      _vaultPollTimer = setTimeout(tick, 5000);
+    });
+  })();
+}
 function handleCoinPackReturn(){
+  ensureVault();
+  var qs, sessionId = null;
   try{
-    var qs = new URLSearchParams(location.search);
-    var packId = qs.get("coin_pack");
-    var orderId = qs.get("order");
-    if (packId && orderId){
-      creditCoinPack(packId, orderId, false);
-      qs.delete("coin_pack"); qs.delete("order");
+    qs = new URLSearchParams(location.search);
+    sessionId = qs.get("session_id");
+    if (sessionId || qs.get("coin_pack") || qs.get("order")){
+      ["session_id", "coin_pack", "order"].forEach(function(k){ qs.delete(k); });
       var clean = location.pathname + (qs.toString() ? "?" + qs.toString() : "") + location.hash;
       history.replaceState(null, "", clean);
     }
   }catch(e){}
+  if (sessionId && /^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId)){
+    vaultSha256Hex(sessionId).then(function(h){
+      if (P.vaultCredited && P.vaultCredited[h]){ vaultSync(false); return; }
+      P.vaultPending = {pack:(P.vaultPending && P.vaultPending.pack) || null, h:h, t:Date.now()}; saveProfile();
+      vaultPoll(h);
+    }, function(){ toast("Vault syncing: this browser can't verify the payment."); });
+    return;
+  }
+  vaultSync(false).then(function(res){
+    if (res.n) toast("Vault synced: purchased coins credited.");
+    else if (P.vaultPending && Date.now() - P.vaultPending.t < 24 * 3600 * 1000) vaultPoll(P.vaultPending.h, 12);
+  });
+}
+function vaultProfileHTML(){
+  var id = ensureVault();
+  return '<div class="sect"><h3>COIN VAULT</h3><span class="hint">restores purchased coins on another device</span></div><div class="cardbox">' +
+    '<div class="muted">Recovery code</div><div class="row"><code id="vaultCode" style="letter-spacing:.08em;user-select:all">' + esc(vaultRecoveryCode(id)) + '</code>' +
+    '<button class="btn small" data-act="copyVaultCode">COPY</button></div>' +
+    '<p class="muted">Save this code. Anyone with it can restore this vault\'s purchased coins, so keep it private.</p>' +
+    '<div class="row" style="margin-top:8px"><input type="text" id="vaultRestore" maxlength="40" placeholder="Enter recovery code" autocomplete="off"><button class="btn small primary" data-act="restoreVault">RESTORE VAULT</button></div>' +
+    '<div class="muted" id="vaultStatus" style="margin-top:6px"></div></div>';
 }
 
 
