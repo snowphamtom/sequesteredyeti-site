@@ -1,6 +1,6 @@
 {
- "at": "2026-12-29T08:44Z",
- "opened": 157,
+ "at": "2026-12-29T09:05Z",
+ "opened": 159,
  "heavy": [
   "/altyerr/",
   "/horizon/"
@@ -388,6 +388,11 @@
    "at": "/heimdall-live/",
    "title": "HEIMDALL LIVE",
    "about": ""
+  },
+  {
+   "at": "/hive/",
+   "title": "The Hive — Sequestered Yeti",
+   "about": "The public Hive board: lanes, waves, recorded results and public commits."
   },
   {
    "at": "/horizon/sort/",
