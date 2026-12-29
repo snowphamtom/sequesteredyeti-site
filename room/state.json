@@ -1,15 +1,25 @@
 {
- "at": "2026-12-29T19:30Z",
- "opened": 163,
+ "at": "2026-12-29T20:10Z",
+ "opened": 165,
  "heavy": [
   "/altyerr/",
-  "/horizon/"
+  "/altyerr/chioni/",
+  "/everything/drawn-through/",
+  "/horizon/",
+  "/horizon/chioni/",
+  "/watch/"
  ],
  "mend": [
   {
    "at": "/chioni-live/",
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
+   ]
+  },
+  {
+   "at": "/everything/coal/",
+   "wrong": [
+    "503 /everything/coal/stone.jpg"
    ]
   },
   {
@@ -91,6 +101,11 @@
   {
    "at": "/boards/position-examination/",
    "title": "POSITION EXAMINATION — POSITION, WEIGHT, VALUE",
+   "about": ""
+  },
+  {
+   "at": "/braided/",
+   "title": "Braided Living Core — Monsters Ink LLC",
    "about": ""
   },
   {
@@ -561,6 +576,11 @@
   {
    "at": "/swarm-ai/",
    "title": "SWARM AI — the site deliberating",
+   "about": ""
+  },
+  {
+   "at": "/sync/",
+   "title": "Sync — Quad PC Obsidian Claude",
    "about": ""
   },
   {
