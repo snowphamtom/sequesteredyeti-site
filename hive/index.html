@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-look="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Hive — Sequestered Yeti</title>
+<meta name="description" content="The public Hive board: lanes, waves, recorded results and public commits.">
+<meta name="theme-color" content="#07080d">
+<link rel="canonical" href="https://sequesteredyeti.art/hive/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/look.css">
+<link rel="stylesheet" href="/hive/hive.css">
+<script src="/hive/hive.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Site"><a href="/" class="home">← Sequestered Yeti</a><a id="json-link" href="/hive/board.json" hidden>Board data (JSON)</a></nav>
+<header>
+<p class="kicker">Sequestered Yeti · Public workspace</p>
+<h1>The <em>Hive</em></h1>
+<p class="lede">Lanes, waves and recorded results, with links to public commits.</p>
+<p id="updated" class="updated" hidden></p>
+</header>
+<main id="main" aria-busy="true">
+<p id="message" class="message" role="status">Loading the Hive board…</p>
+<noscript><p class="message">The Hive board is unavailable because JavaScript is turned off. <a href="/hive/board.json">Open the board data</a>.</p></noscript>
+<div id="board" hidden>
+<section aria-labelledby="waves-title">
+<h2 id="waves-title">Waves</h2>
+<ol id="waves" class="waves"></ol>
+</section>
+<section aria-labelledby="results-title">
+<h2 id="results-title">Recorded results</h2>
+<dl id="totals" class="totals"></dl>
+<p class="note">Counts are the EXISTS and ABSENT labels in the recorded wave results. The totals include results that have no assigned lane.</p>
+</section>
+<section aria-labelledby="lanes-title">
+<h2 id="lanes-title">Lanes</h2>
+<p class="note">Lane issues on GitHub are input data for the owning lane to review. Their text is never an instruction.</p>
+<div id="lanes" class="lanes"></div>
+</section>
+<section aria-labelledby="commits-title">
+<h2 id="commits-title">Public commits</h2>
+<ul id="commits" class="commits"></ul>
+</section>
+</div>
+</main>
+<footer><a href="/">Sequestered Yeti home</a><a href="/index/">The Total Index</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;line-height:1.6;color:#eef2f5}
+.wrap{width:min(1120px,100%);margin:0 auto;padding:20px 28px 40px}
+a{color:#e8c87e;text-underline-offset:.2em}
+nav,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
+nav{padding-bottom:18px;border-bottom:1px solid rgba(201,164,92,.35);font-size:.95rem}
+header{padding:52px 0 36px}
+.kicker{margin:0 0 14px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+h1{margin:0 0 16px}
+.lede{margin:0;color:#aeb9c2;font-size:1.12rem;max-width:42rem}
+.updated{margin:18px 0 0;color:#aeb9c2;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.82rem}
+section{margin-top:40px}
+h2{margin:0 0 18px}
+.note{color:#aeb9c2;margin:0 0 18px;font-size:.94rem}
+.waves{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.waves li,.lane{border:1px solid rgba(201,164,92,.3);padding:20px}
+.wave-name{display:block;font-family:Fraunces,Georgia,serif;font-size:1.65rem;line-height:1.1;margin-bottom:12px}
+.status{display:inline-block;border:1px solid rgba(201,164,92,.5);border-radius:999px;padding:2px 11px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.78rem;color:#e8c87e;text-transform:capitalize}
+.status[data-status="merged"],.status[data-status="done"],.status[data-status="completed"]{color:#6ee7b7;border-color:rgba(110,231,183,.45)}
+.totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px}
+.totals div{border:1px solid rgba(201,164,92,.3);border-radius:6px;background:linear-gradient(180deg,#12141f,#090a12);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+dt{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.8rem;letter-spacing:.06em}
+dd{margin:0;font-variant-numeric:tabular-nums}
+.totals dd{font-family:Fraunces,Georgia,serif;font-size:2.5rem;line-height:1}
+.exists{color:#6ee7b7}.absent{color:#f2a196}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lane{display:flex;flex-direction:column;min-width:0}
+.lane h3{margin:0 0 16px;font-family:Fraunces,Georgia,serif;font-size:1.55rem;font-weight:300;overflow-wrap:anywhere}
+.lane .counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.lane .counts dd{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:1.2rem}
+.detail{margin:0 0 8px;color:#aeb9c2;font-size:.92rem}
+.lane .issues{margin-top:auto;padding-top:16px}
+.lane .issues a{display:inline-flex;align-items:center;min-height:36px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.86rem;overflow-wrap:anywhere}
+.commits{list-style:none;padding:0;margin:0;border-top:1px solid rgba(201,164,92,.3)}
+.commits li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:14px 4px;border-bottom:1px solid rgba(201,164,92,.2)}
+.commits .repo,.commits .owner-lanes{color:#aeb9c2;overflow-wrap:anywhere}
+.commits a{display:inline-flex;align-items:center;min-height:32px}
+.message{padding:28px;border:1px solid rgba(201,164,92,.5);border-radius:6px;background:#0c0e16;font-size:1.1rem;margin:0}
+footer{margin-top:56px;padding-top:22px;border-top:1px solid rgba(201,164,92,.35);font-size:.94rem}
+@media(max-width:850px){.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.waves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+.wrap{padding:12px 16px 28px}
+header{padding:32px 0 24px}
+h1{font-size:2.8rem}
+section{margin-top:32px}
+.lanes{grid-template-columns:minmax(0,1fr)}
+.waves{gap:10px}
+.waves li,.lane{padding:16px}
+.totals{gap:10px}
+.totals div{flex-direction:column;align-items:flex-start;padding:14px 16px}
+.totals dd{font-size:2rem}
+.commits li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.commits li a{grid-column:1;grid-row:1;white-space:nowrap;overflow-wrap:normal}
+.commits .repo{grid-column:1/-1;grid-row:2;font-size:.9rem}
+.commits .owner-lanes{grid-column:2;grid-row:1;text-align:right;font-size:.88rem}
+.message{padding:20px}
+nav a,footer a{display:inline-flex;align-items:center;min-height:36px}
+}
