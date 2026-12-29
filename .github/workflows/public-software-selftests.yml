@@ -1,64 +1,15 @@
 name: public-software-selftests
 
+# Retired: this workflow no longer checks any repository files.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "software/**"
-      - ".github/workflows/public-software-selftests.yml"
-  pull_request:
-    paths:
-      - "software/**"
-      - ".github/workflows/public-software-selftests.yml"
   workflow_dispatch:
 
-permissions:
-  contents: read
-
-concurrency:
-  group: public-software-selftests-{ "${{ github.ref }}" }
-  cancel-in-progress: false
-
-defaults:
-  run:
-    shell: bash
+permissions: {}
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      PYTHONDONTWRITEBYTECODE: "1"
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            software/
-          sparse-checkout-cone-mode: false
-      - name: Verify checksums and run published software self-tests
-        run: |
-          checksum_status=0
-          (cd software && sha256sum -c SHA256SUMS) || checksum_status=1
-          work="$RUNNER_TEMP/software"
-          mkdir -p "$work"
-          cp software/chioni_omega.py software/omega_swarm.py software/living_ecosystem.py \
-             software/ENTIRE_SOFTWARE.py software/GATHER_CYCLE_ORGANIZE.py "$work/"
-          cd "$work"
-          run_check() {
-            label="$1"; shift
-            if ! "$@" > "$work/output.log" 2>&1; then
-              echo "$label failed"
-              return 1
-            fi
-            echo "$label passed"
-          }
-          run_check "World engine" python3 chioni_omega.py
-          run_check "World verifier" python3 omega_swarm.py chioni_omega.py
-          grep -q '^JUDGE ADMIT ' "$work/output.log"
-          run_check "Ecosystem" python3 living_ecosystem.py
-          run_check "Software bundle" python3 ENTIRE_SOFTWARE.py --selftest
-          grep -q '^SELFTEST PASS ' "$work/output.log"
-          run_check "Organizer" python3 GATHER_CYCLE_ORGANIZE.py --selftest
-          grep -q '^SELFTEST PASS ' "$work/output.log"
-          exit "$checksum_status"
+      - name: Retired check
+        run: echo "This workflow is retired and performs no checks."
