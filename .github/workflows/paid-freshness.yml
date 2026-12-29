@@ -1,0 +1,197 @@
+name: paid-freshness
+
+# Read-only check of the live payment ledger. Never writes repository content.
+# Freshness source: the file's updated_at or updated field when it is non-null.
+# The initial empty ledger has updated: null. In that case use the latest commit
+# on coin-vault/paid.json (more specific than Last-Modified, which GitHub Pages
+# changes on unrelated deployments), then Last-Modified if the API is unavailable.
+# Stale after 48 hours. The ledger changes only when a new payment is recorded,
+# so a quiet period longer than 48 hours will also raise this issue.
+# Never print the file contents or parser errors.
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: paid-freshness
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/github-script@v7
+        name: Check live ledger freshness
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const baseUrl = 'https://sequesteredyeti.art/coin-vault/paid.json';
+            const maxAgeHours = 48;
+            const problems = [];
+            let status = 'unavailable';
+            let lastModified = null;
+            let data = null;
+            let parsed = false;
+            let age = null;
+            let source = 'unavailable';
+            let count = null;
+
+            function parseTime(value) {
+              if (typeof value !== 'string' || !value.trim()) return NaN;
+              const iso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/;
+              return iso.test(value) ? Date.parse(value) : NaN;
+            }
+
+            for (let attempt = 0; attempt < 2; attempt++) {
+              let retryable = true;
+              try {
+                const response = await fetch(baseUrl + '?freshness=' + Date.now(), {
+                  method: 'GET',
+                  redirect: 'follow',
+                  signal: AbortSignal.timeout(20000),
+                  headers: { 'User-Agent': 'paid-freshness', 'Cache-Control': 'no-cache' }
+                });
+                status = 'HTTP ' + response.status;
+                lastModified = response.headers.get('last-modified');
+                if (response.status === 200) {
+                  const text = await response.text();
+                  try {
+                    data = JSON.parse(text);
+                    parsed = true;
+                    status += ', valid JSON';
+                  } catch {
+                    status += ', invalid JSON';
+                    problems.push('invalid JSON');
+                  }
+                  break;
+                }
+                if (response.body) await response.body.cancel().catch(() => {});
+                retryable = response.status === 429 || response.status >= 500;
+              } catch {
+                status = 'request failed or timed out';
+              }
+              if (!retryable || attempt === 1) {
+                problems.push('live file unreachable or did not return HTTP 200');
+                break;
+              }
+              await new Promise(resolve => setTimeout(resolve, 1500));
+            }
+
+            if (parsed) {
+              const isObject = data !== null && typeof data === 'object' && !Array.isArray(data);
+              if (isObject && Array.isArray(data.paid)) count = data.paid.length;
+
+              let field = null;
+              if (isObject) {
+                for (const key of ['updated_at', 'updated']) {
+                  if (Object.prototype.hasOwnProperty.call(data, key) && data[key] !== null) {
+                    field = key;
+                    break;
+                  }
+                }
+              }
+
+              let timestamp = NaN;
+              if (field !== null) {
+                timestamp = parseTime(data[field]);
+                source = 'JSON ' + field + ' field';
+                if (!Number.isFinite(timestamp)) problems.push('invalid timestamp in ' + field);
+              } else {
+                try {
+                  const { data: commits } = await github.rest.repos.listCommits({
+                    owner, repo, path: 'coin-vault/paid.json', per_page: 1
+                  });
+                  if (commits.length) timestamp = parseTime(commits[0].commit.committer.date);
+                  if (Number.isFinite(timestamp)) source = 'latest commit on coin-vault/paid.json';
+                } catch {
+                  // Fall through to the HTTP header.
+                }
+                if (!Number.isFinite(timestamp) && lastModified) {
+                  timestamp = Date.parse(lastModified);
+                  if (Number.isFinite(timestamp)) source = 'Last-Modified header';
+                }
+                if (!Number.isFinite(timestamp)) problems.push('no usable freshness timestamp');
+              }
+
+              if (Number.isFinite(timestamp)) {
+                age = (Date.now() - timestamp) / 3600000;
+                if (age > maxAgeHours) problems.push('stale: older than ' + maxAgeHours + ' hours');
+                if (age < -5 / 60) problems.push('timestamp is in the future');
+              }
+            }
+
+            const ageText = age === null ? 'unknown' : age.toFixed(1) + ' hours';
+            const report = [
+              '- Status: ' + status,
+              '- Age: ' + ageText + ' (source: ' + source + '; threshold: ' + maxAgeHours + ' hours)',
+              ...(count === null ? [] : ['- Entries: ' + count]),
+              '- Result: ' + (problems.length ? problems.join('; ') : 'healthy')
+            ].join('\n');
+            console.log(report);
+
+            const title = 'paid-freshness: coin-vault/paid.json stale or unreachable';
+            const labelName = 'paid-freshness';
+            const runUrl = context.serverUrl + '/' + owner + '/' + repo + '/actions/runs/' + context.runId;
+            const checked = new Date().toISOString();
+            const names = issue => (issue.labels || []).map(l => typeof l === 'string' ? l : l.name);
+            const open = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: 'open', per_page: 100
+            });
+            const matches = open
+              .filter(issue => !issue.pull_request && (issue.title === title || names(issue).includes(labelName)))
+              .sort((a, b) => a.number - b.number);
+
+            if (problems.length) {
+              try {
+                await github.rest.issues.getLabel({ owner, repo, name: labelName });
+              } catch (error) {
+                if (error.status !== 404) throw error;
+                try {
+                  await github.rest.issues.createLabel({
+                    owner, repo, name: labelName, color: 'd73a4a',
+                    description: 'Live payment ledger is stale or unreachable'
+                  });
+                } catch (createError) {
+                  if (createError.status !== 422) throw createError;
+                  await github.rest.issues.getLabel({ owner, repo, name: labelName });
+                }
+              }
+              const body = 'Checked: ' + checked + '\n\n' + report + '\n\n[Workflow run](' + runUrl + ')';
+              if (!matches.length) {
+                const { data: created } = await github.rest.issues.create({
+                  owner, repo, title, body, labels: [labelName]
+                });
+                console.log('Opened issue #' + created.number);
+              } else {
+                const primary = matches[0];
+                const labels = names(primary);
+                if (!labels.includes(labelName)) labels.push(labelName);
+                await github.rest.issues.update({
+                  owner, repo, issue_number: primary.number, title, body, labels
+                });
+                console.log('Updated issue #' + primary.number);
+                for (const duplicate of matches.slice(1)) {
+                  await github.rest.issues.update({
+                    owner, repo, issue_number: duplicate.number, state: 'closed', state_reason: 'not_planned'
+                  });
+                }
+              }
+            } else {
+              for (const issue of matches) {
+                await github.rest.issues.update({
+                  owner, repo, issue_number: issue.number, state: 'closed', state_reason: 'completed',
+                  body: (issue.body || '') + '\n\nRecovered: ' + checked + '\n\n' + report +
+                    '\n\n[Workflow run](' + runUrl + ')'
+                });
+                console.log('Closed issue #' + issue.number);
+              }
+            }
