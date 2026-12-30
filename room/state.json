@@ -1,8 +1,9 @@
 {
- "at": "2026-12-30T01:50Z",
+ "at": "2026-12-30T02:01Z",
  "opened": 175,
  "heavy": [
   "/altyerr/",
+  "/everything/hold-the-angle/",
   "/horizon/"
  ],
  "mend": [
@@ -11,10 +12,6 @@
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
    ]
-  },
-  {
-   "at": "/vault/",
-   "wide": 570
   }
  ],
  "doors": [
