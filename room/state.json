@@ -1,9 +1,13 @@
 {
- "at": "2026-12-30T00:31Z",
- "opened": 172,
+ "at": "2026-12-30T01:00Z",
+ "opened": 174,
  "heavy": [
   "/altyerr/",
-  "/horizon/"
+  "/altyerr/chioni/",
+  "/everything/drawn-through/",
+  "/everything/shatterstone/",
+  "/horizon/",
+  "/horizon/chioni/"
  ],
  "mend": [
   {
@@ -11,6 +15,10 @@
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
    ]
+  },
+  {
+   "at": "/vault/",
+   "wide": 570
   }
  ],
  "doors": [
@@ -450,6 +458,16 @@
    "about": ""
   },
   {
+   "at": "/license/",
+   "title": "Play It. Measure It. License It. — Monsters Ink LLC",
+   "about": "Play living games free, commission a custom living world or character, or license the admission/refusal gate from Monsters Ink LLC."
+  },
+  {
+   "at": "/living-forest/",
+   "title": "Living Forest",
+   "about": ""
+  },
+  {
    "at": "/living/",
    "title": "Snow",
    "about": "Hello, I'll be your personal Snow and escort. How can I help you?"
@@ -581,7 +599,7 @@
   },
   {
    "at": "/spooky-forest/",
-   "title": "Spooky Forest",
+   "title": "Living Forest",
    "about": ""
   },
   {
