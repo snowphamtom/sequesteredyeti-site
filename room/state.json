@@ -1,13 +1,10 @@
 {
- "at": "2026-12-30T01:00Z",
- "opened": 174,
+ "at": "2026-12-30T01:20Z",
+ "opened": 175,
  "heavy": [
   "/altyerr/",
   "/altyerr/chioni/",
-  "/everything/drawn-through/",
-  "/everything/shatterstone/",
-  "/horizon/",
-  "/horizon/chioni/"
+  "/horizon/"
  ],
  "mend": [
   {
@@ -461,6 +458,11 @@
    "at": "/license/",
    "title": "Play It. Measure It. License It. — Monsters Ink LLC",
    "about": "Play living games free, commission a custom living world or character, or license the admission/refusal gate from Monsters Ink LLC."
+  },
+  {
+   "at": "/living-cycle/",
+   "title": "Living Cycle",
+   "about": ""
   },
   {
    "at": "/living-forest/",
