@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T06:53Z",
+ "at": "2026-12-30T06:59Z",
  "opened": 175,
  "heavy": [
   "/altyerr/",
@@ -12,6 +12,12 @@
    "at": "/chioni-live/",
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
+   ]
+  },
+  {
+   "at": "/everything/rainbow-piano/",
+   "wrong": [
+    "503 /everything/rainbow-piano/fonts/fonts.css"
    ]
   }
  ],
