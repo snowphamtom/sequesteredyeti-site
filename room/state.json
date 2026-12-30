@@ -1,10 +1,9 @@
 {
- "at": "2026-12-30T06:59Z",
+ "at": "2026-12-30T07:17Z",
  "opened": 175,
  "heavy": [
   "/altyerr/",
   "/altyerr/chioni/",
-  "/everything/hold-the-angle/",
   "/horizon/"
  ],
  "mend": [
@@ -12,12 +11,6 @@
    "at": "/chioni-live/",
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
-   ]
-  },
-  {
-   "at": "/everything/rainbow-piano/",
-   "wrong": [
-    "503 /everything/rainbow-piano/fonts/fonts.css"
    ]
   }
  ],
