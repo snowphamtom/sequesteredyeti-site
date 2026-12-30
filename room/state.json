@@ -1,9 +1,12 @@
 {
- "at": "2026-12-30T02:47Z",
+ "at": "2026-12-30T03:02Z",
  "opened": 175,
  "heavy": [
   "/altyerr/",
-  "/horizon/"
+  "/everything/hold-the-angle/",
+  "/everything/shatterstone/",
+  "/horizon/",
+  "/watch/"
  ],
  "mend": [
   {
@@ -11,10 +14,6 @@
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
    ]
-  },
-  {
-   "at": "/vault/",
-   "wide": 570
   }
  ],
  "doors": [
