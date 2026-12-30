@@ -1,14 +1,11 @@
 {
- "at": "2026-12-30T08:02Z",
+ "at": "2026-12-30T08:21Z",
  "opened": 175,
  "heavy": [
   "/altyerr/",
   "/altyerr/chioni/",
-  "/everything/hold-the-angle/",
-  "/everything/perspective-studio/",
-  "/everything/shatterstone/",
   "/horizon/",
-  "/horizon/chioni/"
+  "/watch/"
  ],
  "mend": [
   {
@@ -16,6 +13,10 @@
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
    ]
+  },
+  {
+   "at": "/vault/",
+   "wide": 570
   }
  ],
  "doors": [
