@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T01:44Z",
+ "at": "2026-12-30T01:50Z",
  "opened": 175,
  "heavy": [
   "/altyerr/",
@@ -11,6 +11,10 @@
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
    ]
+  },
+  {
+   "at": "/vault/",
+   "wide": 570
   }
  ],
  "doors": [
