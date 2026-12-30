@@ -1,11 +1,11 @@
 {
- "at": "2026-12-30T03:11Z",
- "pages_looked_at": 155,
+ "at": "2026-12-30T12:28Z",
+ "pages_looked_at": 157,
  "pages_each_judge_would_change": {
   "Door": 17,
   "Frame": 2,
   "Ink": 9,
-  "Hand": 9
+  "Hand": 10
  },
  "pages": {
   "/": {
@@ -37,8 +37,8 @@
    }
   },
   "/altyerr/": {
-   "looked": "2026-12-29T13:15Z",
-   "heavy": "too heavy to judge here"
+   "looked": "2026-12-30T12:28Z",
+   "heavy": "page.screenshot: Timeout 30000ms exceeded."
   },
   "/altyerr/chioni/": {
    "looked": "2026-12-26T16:50Z",
@@ -60,7 +60,7 @@
    "looked": "2026-12-26T07:55Z"
   },
   "/boards/diu-status/": {
-   "looked": "2026-12-29T13:15Z"
+   "looked": "2026-12-30T12:28Z"
   },
   "/boards/full-fix/": {
    "looked": "2026-12-24T13:19Z",
@@ -99,7 +99,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/cave/": {
-   "looked": "2026-12-26T07:55Z",
+   "looked": "2026-12-30T12:28Z",
    "wrong": {
     "Ink": {
      "9px words: sequesteredyeti.art • OWN CAVE V1 • AUTO": [
@@ -125,7 +125,7 @@
    "looked": "2026-12-29T04:32Z"
   },
   "/corpus/": {
-   "looked": "2026-12-28T08:57Z"
+   "looked": "2026-12-30T12:28Z"
   },
   "/crimson-dragon/": {
    "looked": "2026-12-29T13:15Z"
@@ -149,7 +149,7 @@
    "looked": "2026-12-29T04:32Z"
   },
   "/data/hdl-decoders/": {
-   "looked": "2026-12-28T08:57Z"
+   "looked": "2026-12-30T12:28Z"
   },
   "/data/kimberling/": {
    "looked": "2026-12-29T13:15Z"
@@ -205,6 +205,16 @@
   },
   "/djinn/": {
    "looked": "2026-12-29T04:32Z"
+  },
+  "/e8/": {
+   "looked": "2026-12-30T12:28Z",
+   "wrong": {
+    "Hand": {
+     "240×16px: INPUT": [
+      "phone"
+     ]
+    }
+   }
   },
   "/earth-cpu/": {
    "looked": "2026-12-28T08:57Z"
@@ -274,7 +284,7 @@
    }
   },
   "/everything/bloom/": {
-   "looked": "2026-12-29T04:32Z"
+   "looked": "2026-12-30T12:28Z"
   },
   "/everything/chioni-stealth/": {
    "looked": "2026-12-28T08:57Z"
@@ -314,7 +324,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/everything/halloween-builder/": {
-   "looked": "2026-12-29T04:32Z"
+   "looked": "2026-12-30T12:28Z"
   },
   "/everything/hold-the-angle/": {
    "looked": "2026-12-28T08:57Z"
@@ -364,7 +374,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/everything/yeti-anatomy/": {
-   "looked": "2026-12-29T04:32Z"
+   "looked": "2026-12-30T12:28Z"
   },
   "/examine/": {
    "looked": "2026-12-28T08:57Z"
@@ -389,7 +399,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/games/arcworks/": {
-   "looked": "2026-12-29T04:32Z"
+   "looked": "2026-12-30T12:28Z"
   },
   "/games/cube48/": {
    "looked": "2026-12-28T08:57Z"
@@ -445,7 +455,8 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/gate/": {
-   "looked": "2026-12-29T04:32Z"
+   "looked": "2026-12-30T12:28Z",
+   "heavy": "too heavy to judge here"
   },
   "/glass/": {
    "looked": "2026-12-28T08:57Z"
@@ -474,6 +485,9 @@
      ]
     }
    }
+  },
+  "/horizon/sort/": {
+   "looked": "2026-12-30T12:28Z"
   },
   "/index/": {
    "looked": "2026-12-29T04:32Z"
@@ -511,8 +525,7 @@
    "looked": "2026-12-26T07:55Z"
   },
   "/lantern-garden/": {
-   "looked": "2026-12-28T21:20Z",
-   "heavy": "page.goto: Timeout 30000ms exceeded."
+   "looked": "2026-12-30T12:28Z"
   },
   "/lattice/": {
    "looked": "2026-12-27T23:27Z"
@@ -538,7 +551,7 @@
    "looked": "2026-12-29T21:02Z"
   },
   "/living/fold/": {
-   "looked": "2026-12-25T23:38Z"
+   "looked": "2026-12-30T12:28Z"
   },
   "/living/swarm/": {
    "looked": "2026-12-28T21:20Z"
@@ -568,8 +581,7 @@
    }
   },
   "/organism/": {
-   "looked": "2026-12-26T16:50Z",
-   "heavy": "page.screenshot: Timeout 30000ms exceeded."
+   "looked": "2026-12-30T12:28Z"
   },
   "/particles/": {
    "looked": "2026-12-27T18:41Z"
@@ -595,7 +607,7 @@
    "heavy": "page.goto: Timeout 30000ms exceeded."
   },
   "/record/": {
-   "looked": "2026-12-29T21:02Z"
+   "looked": "2026-12-30T12:28Z"
   },
   "/relay/": {
    "looked": "2026-12-26T16:50Z"
@@ -697,7 +709,7 @@
    }
   },
   "/seraphim/": {
-   "looked": "2026-12-27T11:34Z"
+   "looked": "2026-12-30T12:28Z"
   },
   "/shop/": {
    "looked": "2026-12-29T21:02Z"
@@ -723,7 +735,7 @@
    "looked": "2026-12-25T23:38Z"
   },
   "/stage/": {
-   "looked": "2026-12-28T21:20Z"
+   "looked": "2026-12-30T12:28Z"
   },
   "/swarm-ai/": {
    "looked": "2026-12-29T21:02Z"
@@ -741,7 +753,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/time/": {
-   "looked": "2026-12-26T16:50Z"
+   "looked": "2026-12-30T12:28Z"
   },
   "/toy-universe-inception/": {
    "looked": "2026-12-27T18:41Z"
@@ -811,7 +823,7 @@
    }
   },
   "/wall-art/flower/": {
-   "looked": "2026-12-27T11:34Z"
+   "looked": "2026-12-30T12:28Z"
   },
   "/wall-art/yours/": {
    "looked": "2026-12-28T08:57Z"
@@ -844,7 +856,7 @@
    "looked": "2026-12-29T04:32Z"
   },
   "/work/lit-wall/": {
-   "looked": "2026-12-27T11:34Z"
+   "looked": "2026-12-30T12:28Z"
   },
   "/work/roster/": {
    "looked": "2026-12-28T08:57Z"
@@ -868,7 +880,7 @@
    "looked": "2026-12-29T04:32Z"
   },
   "/yeti/": {
-   "looked": "2026-12-27T11:34Z",
+   "looked": "2026-12-30T12:28Z",
    "wrong": {
     "Ink": {
      "9.5px words: PACKS v1.0 · REFINEMENT CYCLE 4": [
