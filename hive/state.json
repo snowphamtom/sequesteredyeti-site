@@ -1,18 +1,18 @@
 {
- "at": "2026-12-29T21:02Z",
- "pages_looked_at": 148,
+ "at": "2026-12-30T03:11Z",
+ "pages_looked_at": 155,
  "pages_each_judge_would_change": {
-  "Door": 16,
-  "Frame": 1,
-  "Ink": 7,
-  "Hand": 7
+  "Door": 17,
+  "Frame": 2,
+  "Ink": 9,
+  "Hand": 9
  },
  "pages": {
   "/": {
    "looked": "2026-12-27T02:06Z"
   },
   "/4d-brain/": {
-   "looked": "2026-12-29T04:32Z"
+   "looked": "2026-12-30T03:11Z"
   },
   "/DRAWING_ROOM/": {
    "looked": "2026-12-28T08:57Z",
@@ -51,7 +51,7 @@
    "looked": "2026-12-28T21:20Z"
   },
   "/beyblade-tops/": {
-   "looked": "2026-12-29T04:32Z"
+   "looked": "2026-12-30T03:11Z"
   },
   "/boards/": {
    "looked": "2026-12-28T08:57Z"
@@ -81,6 +81,17 @@
   "/boards/position-examination/": {
    "looked": "2026-12-25T23:38Z"
   },
+  "/braided/": {
+   "looked": "2026-12-30T03:11Z",
+   "wrong": {
+    "Door": {
+     "no way out": [
+      "phone",
+      "computer"
+     ]
+    }
+   }
+  },
   "/brain-map/": {
    "looked": "2026-12-29T04:32Z"
   },
@@ -108,7 +119,7 @@
    "looked": "2026-12-28T21:20Z"
   },
   "/christmas/": {
-   "looked": "2026-12-27T18:41Z"
+   "looked": "2026-12-30T03:11Z"
   },
   "/contact/": {
    "looked": "2026-12-29T04:32Z"
@@ -129,7 +140,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/data/anchor/": {
-   "looked": "2026-12-28T21:20Z"
+   "looked": "2026-12-30T03:11Z"
   },
   "/data/codec-sets/": {
    "looked": "2026-12-27T18:41Z"
@@ -153,7 +164,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/decoder/": {
-   "looked": "2026-12-28T21:20Z"
+   "looked": "2026-12-30T03:11Z"
   },
   "/derivatives/": {
    "looked": "2026-12-27T18:41Z",
@@ -206,6 +217,25 @@
   },
   "/everything/": {
    "looked": "2026-12-27T11:34Z"
+  },
+  "/everything/antikythera-blueprint/": {
+   "looked": "2026-12-30T03:11Z",
+   "wrong": {
+    "Hand": {
+     "54×19px: INPUT": [
+      "phone"
+     ],
+     "61×19px: INPUT": [
+      "phone"
+     ],
+     "97×19px: INPUT": [
+      "phone"
+     ],
+     "126×19px: INPUT": [
+      "phone"
+     ]
+    }
+   }
   },
   "/everything/antikythera/": {
    "looked": "2026-12-28T21:20Z",
@@ -266,6 +296,9 @@
     }
    }
   },
+  "/everything/fluidium/": {
+   "looked": "2026-12-30T03:11Z"
+  },
   "/everything/from-the-centre/": {
    "looked": "2026-12-28T21:20Z",
    "heavy": "page.screenshot: Timeout 30000ms exceeded.",
@@ -320,6 +353,10 @@
     }
    }
   },
+  "/everything/shatterstone/": {
+   "looked": "2026-12-30T03:11Z",
+   "heavy": "page.goto: Timeout 30000ms exceeded."
+  },
   "/everything/tea-for-fourteen/": {
    "looked": "2026-12-28T21:20Z"
   },
@@ -343,7 +380,7 @@
    "looked": "2026-12-27T11:34Z"
   },
   "/forge/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2026-12-30T03:11Z"
   },
   "/frosty-facts/": {
    "looked": "2026-12-28T21:20Z"
@@ -391,7 +428,7 @@
    }
   },
   "/games/spades/": {
-   "looked": "2026-12-24T17:34Z",
+   "looked": "2026-12-30T03:11Z",
    "wrong": {
     "Hand": {
      "332×16px: Custom target score": [
@@ -420,7 +457,7 @@
    "looked": "2026-12-29T21:02Z"
   },
   "/heimdall-live/": {
-   "looked": "2026-12-27T11:34Z"
+   "looked": "2026-12-30T03:11Z"
   },
   "/horizon/": {
    "looked": "2026-12-24T17:34Z",
@@ -465,7 +502,7 @@
    }
   },
   "/kimberling/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2026-12-30T03:11Z"
   },
   "/kimberling/perspectives/": {
    "looked": "2026-12-24T13:19Z"
@@ -483,6 +520,17 @@
   "/lean/": {
    "looked": "2026-12-29T04:32Z"
   },
+  "/living-forest/": {
+   "looked": "2026-12-30T03:11Z",
+   "wrong": {
+    "Door": {
+     "no way out": [
+      "phone",
+      "computer"
+     ]
+    }
+   }
+  },
   "/living/": {
    "looked": "2026-12-27T18:41Z"
   },
@@ -499,7 +547,7 @@
    "looked": "2026-12-24T13:19Z"
   },
   "/measured-house/": {
-   "looked": "2026-12-29T04:32Z"
+   "looked": "2026-12-30T03:11Z"
   },
   "/microsoft/": {
    "looked": "2026-12-27T11:34Z"
@@ -536,6 +584,9 @@
   "/prime/": {
    "looked": "2026-12-24T13:19Z"
   },
+  "/progress/": {
+   "looked": "2026-12-30T03:11Z"
+  },
   "/pure-arc/": {
    "looked": "2026-12-29T04:32Z"
   },
@@ -568,8 +619,34 @@
    }
   },
   "/sbir/10-10-filing-ready/": {
-   "looked": "2026-12-28T21:20Z",
-   "heavy": "page.goto: Timeout 30000ms exceeded."
+   "looked": "2026-12-30T03:11Z",
+   "wrong": {
+    "Ink": {
+     "contrast 3.9 needs 4.5: 17/17": [
+      "phone"
+     ],
+     "contrast 3.0 needs 4.5: Cover + abstract filed content only C+R≤": [
+      "phone",
+      "computer"
+     ],
+     "contrast 3.0 needs 4.5: TOC": [
+      "phone",
+      "computer"
+     ],
+     "contrast 3.0 needs 4.5: Problem": [
+      "phone",
+      "computer"
+     ],
+     "contrast 3.0 needs 4.5: Solution FIG1 product order": [
+      "computer"
+     ]
+    },
+    "Hand": {
+     "24×18px: COPY": [
+      "phone"
+     ]
+    }
+   }
   },
   "/seed-of-life/": {
    "looked": "2026-12-24T13:19Z"
@@ -640,15 +717,7 @@
    }
   },
   "/sound-garden/": {
-   "looked": "2026-12-27T18:41Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-30T03:11Z"
   },
   "/srat20/": {
    "looked": "2026-12-25T23:38Z"
@@ -661,6 +730,9 @@
   },
   "/swarm/": {
    "looked": "2026-12-29T04:32Z"
+  },
+  "/sync/": {
+   "looked": "2026-12-30T03:11Z"
   },
   "/thimble-hollow/": {
    "looked": "2026-12-27T11:34Z"
@@ -700,7 +772,32 @@
    "looked": "2026-12-28T21:20Z"
   },
   "/vault/": {
-   "looked": "2026-12-29T13:15Z"
+   "looked": "2026-12-30T03:11Z",
+   "wrong": {
+    "Frame": {
+     "149px too wide": [
+      "phone"
+     ]
+    },
+    "Ink": {
+     "contrast 3.6 needs 4.5: / 1,128": [
+      "phone",
+      "computer"
+     ],
+     "contrast 3.6 needs 4.5: · record 944 / 124 / 60": [
+      "phone",
+      "computer"
+     ],
+     "contrast 3.6 needs 4.5: / 7,140": [
+      "phone",
+      "computer"
+     ],
+     "contrast 3.6 needs 4.5: · record 244 / 340 / 245 / 98 / 17": [
+      "phone",
+      "computer"
+     ]
+    }
+   }
   },
   "/wall-art/": {
    "looked": "2026-12-29T04:32Z",
@@ -738,7 +835,7 @@
    "looked": "2026-12-29T21:02Z"
   },
   "/work/colosseum/": {
-   "looked": "2026-12-28T21:20Z"
+   "looked": "2026-12-30T03:11Z"
   },
   "/work/fontenelle-gyro-window/": {
    "looked": "2026-12-29T13:15Z"
@@ -762,7 +859,7 @@
    "looked": "2026-12-29T21:02Z"
   },
   "/work/the-network/": {
-   "looked": "2026-12-28T21:20Z"
+   "looked": "2026-12-30T03:11Z"
   },
   "/work/the-walker/": {
    "looked": "2026-12-29T13:15Z"
