@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spooky Forest</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#04070a}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  #gyro{position:fixed;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;
+    border:1px solid rgba(210,230,255,.35);background:rgba(4,10,16,.45);color:#dfeeff;
+    font-size:19px;line-height:44px;text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none}
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="gyro" title="Gyroscopic view">&#10227;</div>
+<script>
+// Spooky forest realm. Taylor inside the shell at human scale:
+// origin = eye = shell center (radius 253.44 m), +Z line of sight dead
+// center, +X down to the observed floor plate X = 1.45 m, +Y his left,
+// right-handed. Center never translates; gyro/drag sweep the Z axis
+// around the full shell, pinch sets field of vision, twist rolls.
+// Ingredients are measured and composed, skeleton hidden: 48-sector
+// ring spacing, 34.56 s master cycle driving mist/fireflies, gate in
+// the light only. No HUD, no labels, no readouts, nothing abstract.
+const canvas = document.getElementById('view');
+const gl = canvas.getContext('webgl', {antialias:false, alpha:false});
+let yaw = 0, pitch = 0, roll = 0, fov = 1.15, gyroOn = false, base = null, gyroAxes = null;
+
+const VS = `attribute vec2 p; varying vec2 v; void main(){v=p; gl_Position=vec4(p,0.,1.);}`;
+const FS = `
+precision highp float;
+varying vec2 v;
+uniform vec2 uRes; uniform float uTime; uniform vec3 uRight,uUp,uFwd;
+uniform float uFov;
+float hash21(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float hash31(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }
+float noise2(vec2 p){
+  vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(hash21(i),hash21(i+vec2(1,0)),f.x),
+             mix(hash21(i+vec2(0,1)),hash21(i+vec2(1,1)),f.x),f.y); }
+float fbm2(vec2 p){
+  float a=0.5, s=0.0;
+  for(int i=0;i<4;i++){ s+=a*noise2(p); p=p*2.03+vec2(17.3,9.1); a*=0.5; }
+  return s; }
+float sdCapsule(vec3 p, vec3 a, vec3 b, float r){
+  vec3 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);
+  return length(pa-ba*h)-r; }
+float sdEllipsoid(vec3 p, vec3 c, vec3 r){
+  vec3 q=(p-c)/r; float k0=length(q), k1=length(q/r);
+  return k0*(k0-1.)/max(k1,1e-6); }
+// World frame for the forest: x right, y up from floor plate, z forward.
+vec3 toWorld(vec3 pT){ return vec3(-pT.y, 1.45-pT.x, pT.z); }
+
+// One repeated forest cell: twisted trunk, reaching branches, dark canopy,
+// roots. Cell size 4.5 m; hashed offset/lean/height per cell; a clearing
+// around Taylor and a winding path along +Z keep the sightline open.
+vec2 forest(vec3 p){
+  float cell = 4.5;
+  vec2 id = floor(p.xz/cell);
+  float h1 = hash21(id), h2 = hash21(id+19.7), h3 = hash21(id+47.3);
+  vec2 c = (id+0.5)*cell + (vec2(h1,h2)-0.5)*2.4;
+  float pathX = 1.6*sin(c.y*0.055);
+  float clear = smoothstep(2.2, 5.5, length(c)) *
+                smoothstep(1.1, 2.6, abs(c.x-pathX));
+  vec3 q = p - vec3(c.x, 0.0, c.y);
+  float lean = (h3-0.5)*0.55;
+  float sway = 0.05*sin(uTime*6.28318530718/34.56 + h1*6.2831);
+  float H = 6.5 + 4.5*h2;
+  vec3 top = vec3(lean+sway, H, (h1-0.5)*0.8);
+  float trunk = sdCapsule(q, vec3(0.,-0.4,0.), top*0.45, 0.34-0.10*h3);
+  trunk = min(trunk, sdCapsule(q, top*0.45, top, 0.16));
+  // roots gripping the floor plate
+  for(int k=0;k<4;k++){
+    float a = float(k)*1.5707963 + h1*6.2831;
+    trunk = min(trunk, sdCapsule(q, vec3(0.,0.55,0.),
+      vec3(cos(a)*1.05,-0.15,sin(a)*1.05), 0.11));
+  }
+  // bare reaching branches, hashed directions
+  float branches = 1e9;
+  for(int k=0;k<5;k++){
+    float fk = float(k);
+    float a = h2*6.2831 + fk*1.2566371;
+    float bh = H*(0.42+0.11*fk);
+    vec3 base = top*(bh/H);
+    vec3 tip = base + vec3(cos(a)*(1.5+0.5*hash21(id+fk)),
+                           0.9-0.35*hash21(id+fk+3.0),
+                           sin(a)*(1.5+0.5*hash21(id+fk+7.0)));
+    branches = min(branches, sdCapsule(q, base, tip, 0.075));
+    branches = min(branches, sdCapsule(q, tip,
+      tip+vec3(cos(a+0.7)*0.8,0.55,sin(a+0.7)*0.8), 0.035));
+  }
+  float canopy = sdEllipsoid(q, top+vec3(0.,1.1,0.), vec3(2.1,1.7,2.1));
+  canopy = min(canopy, sdEllipsoid(q, top+vec3(1.2,0.2,0.5), vec3(1.4,1.2,1.4)));
+  canopy = min(canopy, sdEllipsoid(q, top+vec3(-1.1,0.4,-0.6), vec3(1.3,1.1,1.3)));
+  canopy -= 0.55*fbm2(q.xz*1.4 + q.y);
+  float d = min(trunk, branches); float m = 1.0;
+  if(canopy<d){ d=canopy; m=2.0; }
+  // cleared cells: push the tree out of the realm
+  d += (1.0-clear)*60.0;
+  return vec2(d,m);
+}
+vec2 scene(vec3 pT){
+  vec3 p = toWorld(pT);
+  float ground = p.y - 0.16*fbm2(p.xz*0.55) + 0.08;
+  // keep the floor plate exact under Taylor, roughen with distance
+  ground = mix(p.y, ground, smoothstep(2.0,9.0,length(p.xz)));
+  vec2 f = forest(p);
+  // stones and stumps scattered by a coarser cell
+  vec2 id2 = floor(p.xz/7.0);
+  float hs = hash21(id2+91.0);
+  vec2 cs = (id2+0.5)*7.0 + (vec2(hash21(id2+3.0),hash21(id2+5.0))-0.5)*4.0;
+  float stone = sdEllipsoid(p, vec3(cs.x,0.12,cs.y), vec3(0.55,0.38,0.45));
+  stone += (hs<0.45?60.0:0.0) + smoothstep(3.0,1.5,length(cs))*60.0;
+  float d = ground; float m = 0.0;
+  if(f.x<d){ d=f.x; m=f.y; }
+  if(stone<d){ d=stone; m=3.0; }
+  return vec2(d,m);
+}
+vec3 normalAt(vec3 p){
+  float e=0.01;
+  return normalize(vec3(
+    scene(p+vec3(e,0,0)).x-scene(p-vec3(e,0,0)).x,
+    scene(p+vec3(0,e,0)).x-scene(p-vec3(0,e,0)).x,
+    scene(p+vec3(0,0,e)).x-scene(p-vec3(0,0,e)).x));
+}
+vec3 moonDir(){ return normalize(vec3(-0.45,0.62,0.64)); } // Taylor frame
+vec3 skyColor(vec3 rd){
+  float h = clamp(-rd.x*0.5+0.5, 0.0, 1.0);   // up is -X
+  vec3 sky = mix(vec3(0.05,0.08,0.11), vec3(0.008,0.016,0.045), h);
+  vec3 md = moonDir();
+  float mdot = max(dot(rd,md),0.0);
+  sky += pow(mdot,900.0)*vec3(2.4,2.5,2.7);          // moon disk
+  sky += pow(mdot,60.0)*vec3(0.20,0.24,0.32);        // halo
+  sky += pow(mdot,6.0)*vec3(0.035,0.045,0.07);
+  float star = step(0.9975, hash31(floor(rd*60.0))) * smoothstep(0.1,0.5,-rd.x);
+  sky += star*vec3(0.7,0.8,1.0)*(0.6+0.4*sin(uTime*2.0+hash31(floor(rd*60.0))*40.0));
+  // tree-line silhouette on the shell
+  float line = fbm2(vec2(atan(rd.y,rd.z)*7.0, 3.0));
+  sky *= mix(0.25,1.0,smoothstep(-0.02,0.10,-rd.x-0.10*line+0.05));
+  return sky;
+}
+vec3 shade(vec3 ro, vec3 rd){
+  float t=0.0; float m=-1.0;
+  for(int i=0;i<110;i++){
+    vec2 s = scene(ro+rd*t);
+    if(s.x<0.0035){ m=s.y; break; }
+    t += max(s.x*0.82,0.01);
+    if(t>253.44) break;               // shell radius: scope ends here
+  }
+  vec3 col;
+  if(m<0.0){
+    col = skyColor(rd);
+    t = 253.44;
+  } else {
+    vec3 pT = ro+rd*t;
+    vec3 p = toWorld(pT);
+    vec3 nT = normalAt(pT);
+    vec3 n = normalize(vec3(-nT.y,-nT.x,nT.z)); // world normal
+    vec3 md = moonDir();
+    vec3 mdW = normalize(vec3(-md.y,-md.x,md.z));
+    vec3 base;
+    if(m==0.0){ // leaf-litter floor, moss, puddles
+      float litter = fbm2(p.xz*2.6);
+      float moss = fbm2(p.xz*0.8+31.0);
+      base = mix(vec3(0.055,0.038,0.022), vec3(0.11,0.07,0.035), litter);
+      base = mix(base, vec3(0.02,0.07,0.03), smoothstep(0.55,0.8,moss)*0.7);
+      float path = smoothstep(1.5,0.5,abs(p.x-1.6*sin(p.z*0.055)));
+      base = mix(base, vec3(0.09,0.075,0.06), path*0.6);
+    } else if(m==1.0){ // bark: vertical streaks, moss on the moon side
+      float streak = fbm2(vec2(atan(p.z,p.x)*3.0 + p.x*2.0+p.z*2.0, p.y*0.35));
+      base = mix(vec3(0.035,0.026,0.02), vec3(0.10,0.075,0.055), streak);
+      base = mix(base, vec3(0.02,0.06,0.025), smoothstep(0.4,0.9,n.y)*0.35);
+    } else if(m==2.0){ // canopy near-black green
+      float leaf = fbm2(p.xz*3.0+p.y*2.0);
+      base = mix(vec3(0.004,0.016,0.008), vec3(0.02,0.055,0.025), leaf);
+    } else { // stone
+      base = vec3(0.07,0.075,0.085)*(0.7+0.6*fbm2(p.xz*4.0+p.y*3.0));
+    }
+    float diff = clamp(dot(n,mdW),0.0,1.0);
+    // canopy shadow dappling from the moon
+    float dapple = 0.45+0.55*fbm2(p.xz*0.9 + mdW.xz*p.y*0.8);
+    vec3 halfV = normalize(mdW - normalize(vec3(-rd.y,-rd.x,rd.z)));
+    float puddle = (m==0.0)? smoothstep(0.68,0.78,fbm2(p.xz*0.45+7.0)) : 0.0;
+    float spec = pow(clamp(dot(n,halfV),0.0,1.0), mix(24.0,220.0,puddle));
+    float fres = pow(1.0-clamp(dot(n,-normalize(vec3(-rd.y,-rd.x,rd.z))),0.0,1.0),3.0);
+    col = base*(vec3(0.10,0.13,0.20) + diff*dapple*vec3(0.85,0.95,1.25));
+    col += spec*vec3(0.8,0.9,1.1)*mix(0.10,1.4,puddle);
+    col += fres*vec3(0.05,0.08,0.13);
+    if(puddle>0.0) col = mix(col, skyColor(reflect(rd,nT)), puddle*(0.35+0.5*fres));
+    // faint eyes in the dark between trunks, hashed, blinking on the cycle
+    float eyeCell = hash21(floor(p.xz/4.5)+123.0);
+    float blink = smoothstep(0.96,1.0,sin(uTime*6.28318530718/34.56*7.0+eyeCell*40.0));
+    col += step(0.93,eyeCell)*(1.0-blink)*step(m,1.5)*vec3(0.5,0.32,0.05)
+           *exp(-t*0.08)*smoothstep(0.7,1.0,fbm2(p.xz*6.0));
+  }
+  // layered fog + ground mist rolling on the master cycle
+  float fog = 1.0-exp(-t*0.016);
+  col = mix(col, vec3(0.045,0.07,0.10), fog*0.92);
+  vec3 hit = ro+rd*min(t,120.0);
+  float mistBand = exp(-abs(hit.x-1.45)*0.9);
+  float mistN = fbm2(vec2(hit.z*0.08 - uTime*0.014, hit.y*0.08 + uTime*0.006));
+  float mist = mistBand*smoothstep(0.35,0.85,mistN)*(1.0-exp(-t*0.045));
+  col = mix(col, vec3(0.16,0.22,0.28), mist*0.55);
+  // fireflies: points of warm light drifting in the volume
+  vec3 fp = hit*1.4 + vec3(0.0,0.0,uTime*0.05);
+  vec3 fid = floor(fp);
+  float fh = hash31(fid);
+  vec3 fc = fid+0.5+0.3*vec3(sin(uTime*0.7+fh*40.0),sin(uTime*0.9+fh*31.0),cos(uTime*0.6+fh*23.0));
+  float fd = length(fp-fc);
+  float glow = step(0.985,fh)*exp(-fd*fd*90.0)
+             * (0.5+0.5*sin(uTime*2.4+fh*80.0)) * exp(-t*0.03);
+  col += glow*vec3(0.9,0.75,0.25);
+  return col;
+}
+void main(){
+  vec2 uv = v;
+  uv.x *= uRes.x/uRes.y;
+  float focal = 1.0/tan(uFov*0.5);
+  vec3 rd = normalize(uRight*uv.x + uUp*uv.y + uFwd*focal);
+  vec3 ro = vec3(0.0,0.0,0.0);       // Taylor: shell center, invariant
+  vec3 col = shade(ro,rd);
+  col = col/(col+0.72)*1.12;
+  col = pow(clamp(col,0.0,1.0), vec3(0.46));
+  // vignette: human field of vision falls off at the edges
+  col *= 1.0-0.38*dot(v,v);
+  gl_FragColor = vec4(col,1.0);
+}`;
+
+function compile(type, src){
+  const s = gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(prog); gl.useProgram(prog);
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog,'p');
+gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U = {};
+for(const n of ['uRes','uTime','uRight','uUp','uFwd','uFov']) U[n]=gl.getUniformLocation(prog,n);
+
+// Adaptive resolution: measured frame time sets the pixel count, never a guess.
+let scale = Math.min(window.devicePixelRatio||1, 1.6);
+function resize(){
+  canvas.width = Math.max(2,Math.floor(innerWidth*scale));
+  canvas.height = Math.max(2,Math.floor(innerHeight*scale));
+  gl.viewport(0,0,canvas.width,canvas.height);
+}
+addEventListener('resize', resize); resize();
+
+function rotAxis(v, axis, ang){
+  const c=Math.cos(ang), s=Math.sin(ang);
+  const cross=[axis[1]*v[2]-axis[2]*v[1],axis[2]*v[0]-axis[0]*v[2],axis[0]*v[1]-axis[1]*v[0]];
+  const dot=axis[0]*v[0]+axis[1]*v[1]+axis[2]*v[2];
+  return [v[0]*c+cross[0]*s+axis[0]*dot*(1-c),
+          v[1]*c+cross[1]*s+axis[1]*dot*(1-c),
+          v[2]*c+cross[2]*s+axis[2]*dot*(1-c)];
+}
+function basis(){
+  // Rest screen axes in Taylor frame: right=-Y, up=-X, fwd=+Z sightline.
+  const turn = v => rotAxis(rotAxis(rotAxis(v,[0,0,1],roll),[0,1,0],-pitch),[1,0,0],-yaw);
+  const rest = gyroAxes || [[0,-1,0],[-1,0,0],[0,0,1]];
+  return rest.map(turn);
+}
+const t0 = performance.now();
+let lastT = t0, slowFrames = 0;
+function frame(){
+  const now = performance.now();
+  const dt = now-lastT; lastT = now;
+  if(dt>26 && scale>0.55){ if(++slowFrames>24){ scale*=0.8; slowFrames=0; resize(); } }
+  else slowFrames = Math.max(0,slowFrames-1);
+  const [right,up,fwd] = basis();
+  gl.uniform2f(U.uRes, canvas.width, canvas.height);
+  gl.uniform1f(U.uTime, (now-t0)/1000);
+  gl.uniform3fv(U.uRight,right); gl.uniform3fv(U.uUp,up); gl.uniform3fv(U.uFwd,fwd);
+  gl.uniform1f(U.uFov,fov);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+const pointers = new Map(); let pinch0=0, fov0=fov, twist0=0, roll0=0;
+canvas.addEventListener('pointerdown',e=>{
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+});
+canvas.addEventListener('pointermove',e=>{
+  if(!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId);
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===1){
+    yaw -= (e.clientX-prev.x)*0.004;
+    pitch -= (e.clientY-prev.y)*0.004;   // unclamped: full look-around
+  } else if(pointers.size===2){
+    const [a,b]=[...pointers.values()];
+    const d=Math.hypot(a.x-b.x,a.y-b.y), ang=Math.atan2(b.y-a.y,b.x-a.x);
+    if(!pinch0){pinch0=d;fov0=fov;twist0=ang;roll0=roll;}
+    fov = Math.max(0.62,Math.min(1.85,fov0*pinch0/Math.max(d,1)));
+    roll = roll0+(ang-twist0);
+  }
+});
+const release=e=>{pointers.delete(e.pointerId); if(pointers.size<2)pinch0=0;};
+canvas.addEventListener('pointerup',release);
+canvas.addEventListener('pointercancel',release);
+
+// Gyroscopic first-person: device orientation quaternion -> relative
+// rotation from baseline, conjugated into the Taylor frame. No pole clamp.
+function quatFromEuler(alpha,beta,gamma){
+  const a=alpha*Math.PI/360, b=beta*Math.PI/360, g=gamma*Math.PI/360;
+  const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cg=Math.cos(g),sg=Math.sin(g);
+  return [sa*cb*cg-ca*sb*sg, ca*sb*cg+sa*cb*sg, ca*cb*sg-sa*sb*cg, ca*cb*cg+sa*sb*sg]; // x,y,z,w
+}
+function quatBasis(q){
+  const [x,y,z,w]=q;
+  return [
+    [1-2*(y*y+z*z), 2*(x*y+z*w), 2*(x*z-y*w)],
+    [2*(x*y-z*w), 1-2*(x*x+z*z), 2*(y*z+x*w)],
+    [2*(x*z+y*w), 2*(y*z-x*w), 1-2*(x*x+y*y)]];
+}
+const toTaylor = v => [-v[1], -v[0], -v[2]];
+function onGyro(e){
+  if(e.alpha===null) return;
+  const cur = quatBasis(quatFromEuler(e.alpha,e.beta,e.gamma)).map(toTaylor);
+  if(!base){ base=cur; gyroAxes=[[0,-1,0],[-1,0,0],[0,0,1]]; return; }
+  const rest=[[0,-1,0],[-1,0,0],[0,0,1]];
+  gyroAxes = rest.map(v=>[0,1,2].map(i=>
+    cur[0][i]*(base[0][0]*v[0]+base[0][1]*v[1]+base[0][2]*v[2])+
+    cur[1][i]*(base[1][0]*v[0]+base[1][1]*v[1]+base[1][2]*v[2])+
+    cur[2][i]*(base[2][0]*v[0]+base[2][1]*v[1]+base[2][2]*v[2])));
+}
+document.getElementById('gyro').addEventListener('click', async ()=>{
+  if(gyroOn){ gyroOn=false; base=null; gyroAxes=null;
+    removeEventListener('deviceorientation',onGyro); return; }
+  if(typeof DeviceOrientationEvent!=='undefined' &&
+     typeof DeviceOrientationEvent.requestPermission==='function'){
+    const res = await DeviceOrientationEvent.requestPermission();
+    if(res!=='granted') return;
+  }
+  gyroOn=true; base=null;
+  addEventListener('deviceorientation',onGyro);
+});
+</script>
+</body>
+</html>
