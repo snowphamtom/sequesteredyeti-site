@@ -1,19 +1,28 @@
 {
- "at": "2026-12-30T04:05Z",
+ "at": "2026-12-30T05:36Z",
  "opened": 175,
  "heavy": [
   "/altyerr/",
   "/altyerr/chioni/",
-  "/everything/hold-the-angle/",
-  "/horizon/",
-  "/horizon/chioni/"
+  "/horizon/"
  ],
  "mend": [
+  {
+   "at": "/census/",
+   "down": true,
+   "wrong": [
+    "503 /census/"
+   ]
+  },
   {
    "at": "/chioni-live/",
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
    ]
+  },
+  {
+   "at": "/vault/",
+   "wide": 570
   }
  ],
  "doors": [
