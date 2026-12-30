@@ -1,9 +1,12 @@
 {
- "at": "2026-12-30T09:01Z",
+ "at": "2026-12-30T12:24Z",
  "opened": 175,
  "heavy": [
   "/altyerr/",
-  "/horizon/"
+  "/altyerr/chioni/",
+  "/everything/hold-the-angle/",
+  "/horizon/",
+  "/horizon/chioni/"
  ],
  "mend": [
   {
