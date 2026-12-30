@@ -1,12 +1,9 @@
 {
- "at": "2026-12-30T08:52Z",
+ "at": "2026-12-30T09:01Z",
  "opened": 175,
  "heavy": [
   "/altyerr/",
-  "/everything/hold-the-angle/",
-  "/everything/perspective-studio/",
-  "/horizon/",
-  "/watch/"
+  "/horizon/"
  ],
  "mend": [
   {
@@ -14,10 +11,6 @@
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
    ]
-  },
-  {
-   "at": "/vault/",
-   "wide": 570
   }
  ],
  "doors": [
