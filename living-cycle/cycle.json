@@ -1,0 +1,132 @@
+{
+  "center": "Taylor, line of sight, invariant",
+  "cycle_arithmetic": {
+    "angle_step_degrees": "15/2",
+    "beat_hz": "25/18",
+    "beats_per_cycle": 48,
+    "beats_per_dimension": 6,
+    "beats_per_hour": "5000",
+    "cells": 110592,
+    "cells_per_dimension": 13824,
+    "center": "Taylor, line of sight, invariant",
+    "chioni_48_breaths_s": "504/25",
+    "chioni_breath_s": "21/50",
+    "evolution_leftover_phase": "1/6",
+    "evolution_period_s": "3600",
+    "evolution_realignment": {
+      "master_cycles": "625",
+      "periods": 6,
+      "seconds": "21600"
+    },
+    "form": "state(n+1) = reorganize(admit(leftover of state(n) interacting)); refused recorded, never discarded",
+    "master_beat_ms": 720,
+    "master_cycle_s": "864/25",
+    "master_hz": "25/864",
+    "reflection_leftover_phase": "53/72",
+    "reflection_poll_s": "60",
+    "reflection_realignment": {
+      "master_cycles": "125",
+      "periods": 72,
+      "seconds": "4320"
+    },
+    "slots": 2304
+  },
+  "doors": {
+    "gluttony": "/gluttony/",
+    "license": "/license/",
+    "progress": "/progress/",
+    "realm": "/living-forest/",
+    "reflection": "/reflection/"
+  },
+  "frame": {
+    "floor": "X plate, 1.45 m",
+    "shell_radius_m": "253.44",
+    "sight": "+Z dead center"
+  },
+  "generated_utc": "2026-12-30T01:09:39.674577+00:00",
+  "hd20": {
+    "hd": "1920x1080 @ 48 fps; 48 kHz = 1000 samples/frame exact",
+    "law": "offline foundry -> hash/license/scale gate -> weightless baked artifact; no external runtime ships",
+    "repos": 20,
+    "stages": {
+      "1-build": [
+        "ahujasid/mcp-for-blender",
+        "EL4CTEO/blender-skills",
+        "microsoft/TRELLIS.2",
+        "princeton-vl/infinigen",
+        "vvoovv/blosm"
+      ],
+      "2-real": [
+        "AcademySoftwareFoundation/openvdb",
+        "carson-katri/dream-textures",
+        "InteractiveComputerGraphics/SPlisHSPlasH",
+        "OpenMoonRay/openmoonray",
+        "Poly-Haven/polyhavenassets"
+      ],
+      "3-move": [
+        "bulletphysics/bullet3",
+        "Mesh2Motion/mesh2motion-app",
+        "nv-tlabs/kimodo",
+        "toyxyz/toyxyz_RGBMocap"
+      ],
+      "4-film-sound": [
+        "ACE-Music/ACE-Step-1.5",
+        "heygen-com/hyperframes",
+        "hkchengrex/MMAudio",
+        "NatronGitHub/Natron",
+        "OpenBMB/VoxCPM",
+        "OpenCut-app/OpenCut"
+      ]
+    },
+    "tiers": {
+      "bake_external": 11,
+      "run_here": 7,
+      "watch": 2
+    }
+  },
+  "merge": "reflection(60s) -> leftover -> gate -> cycle.json -> delta-only push when material; hourly evolution leftover 1/6; master 34.56 s; refused recorded",
+  "reflection": {
+    "cross_mirror": {
+      "braided_local_eq_live": true,
+      "sync_local_eq_live": true
+    },
+    "cycle": 268,
+    "gate": "ADMITTED",
+    "poll_s": 60,
+    "strands": [
+      "braided",
+      "evolution_cron",
+      "hd20_registry",
+      "live_braided",
+      "live_jett_link",
+      "live_license",
+      "live_sync",
+      "living_forest",
+      "register",
+      "sync_manifest"
+    ]
+  },
+  "surfaces": {
+    "hd20_code": {
+      "bytes": 4572,
+      "sha256": "4034f13206e5a32c2764c0bfd47d80341ebb9c1a961d1bcd2aa21d3ce66ebe43",
+      "status": "HELD"
+    },
+    "hd20_registry": {
+      "bytes": 52583,
+      "sha256": "cedc9daa2bd434ce27820586f186af56e3bb46051245d309bd9369210b8e2d9a",
+      "status": "HELD"
+    },
+    "license": {
+      "bytes": 9559,
+      "sha256": "9e821acf8195b4726f335e5a881cea21f7fe7d7abdadbd21605c3f07c84a4fb6",
+      "status": "HELD"
+    },
+    "living_forest": {
+      "bytes": 1941509,
+      "sha256": "bad765a5a6678a06403bc9a15dc8e2c3d4f0f249d0bd281776147772b2bbf703",
+      "status": "HELD"
+    }
+  },
+  "surfaces_held": "4/4"
+}

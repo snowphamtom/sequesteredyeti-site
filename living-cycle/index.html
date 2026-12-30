@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Living Cycle</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060a08;color:#e8f2e9;font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:40px;margin:0 0 8px;letter-spacing:-.02em}p{color:#a9bfae;margin:0 0 28px}
+a.door{display:block;padding:18px 20px;margin:10px 0;border:1px solid #23402c;border-radius:14px;color:#e8f2e9;text-decoration:none;background:#0b140e}
+a.door b{display:block;font-size:19px}a.door span{color:#93aa97;font-size:14px}
+a.door:active{border-color:#d4af37}
+#state{margin-top:28px;padding:16px 20px;border:1px solid #23402c;border-radius:14px;color:#a9bfae;font-size:14px;white-space:pre-wrap;word-break:break-word}
+</style></head><body><main>
+<h1>Living Cycle</h1>
+<p>One center. Every surface below is the same living software, composed — nothing remade, nothing unnecessary.</p>
+<a class="door" href="/living-forest/"><b>Enter the Living Forest</b><span>First-person realm · your line of sight is the center</span></a>
+<a class="door" href="/license/"><b>License the gate</b><span>Play it · Measure it · License it</span></a>
+<a class="door" href="/gluttony/"><b>Gluttony</b><span>Measured ingestion through the refusal gate</span></a>
+<a class="door" href="/progress/"><b>Progress</b><span>Continuous reactional progression, exact phase</span></a>
+<a class="door" href="/reflection/"><b>Reflection</b><span>The 60-second mirror</span></a>
+<div id="state">measuring…</div>
+</main><script>
+fetch('cycle.json').then(r=>r.json()).then(d=>{
+ const s=d.surfaces, held=Object.entries(s).map(([k,v])=>k+': '+v.status+(v.bytes?' · '+v.bytes+' B':'')).join('\n');
+ document.getElementById('state').textContent=
+  'reflection cycle '+d.reflection.cycle+' · gate '+d.reflection.gate+' · strands '+d.reflection.strands.length+'\n'+
+  'master cycle 34.56 s · reflection leftover 53/72 · hourly leftover 1/6\n'+
+  'HD foundry: '+d.hd20.repos+' repos · run here '+d.hd20.tiers.run_here+' · bake external '+d.hd20.tiers.bake_external+' · watch '+d.hd20.tiers.watch+'\n'+held;
+}).catch(()=>{document.getElementById('state').textContent='cycle state unavailable';});
+</script></body></html>
