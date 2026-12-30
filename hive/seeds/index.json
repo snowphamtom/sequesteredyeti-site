@@ -1,7 +1,5 @@
 {
- "frontier": [
-  "a6a865a2536ad1633f76f9947ca4d82daf0221c390101c38d053e23d95e18c73"
- ],
+ "frontier": [],
  "generations": {
   "0": {
    "checked": 7,
@@ -34,6 +32,14 @@
    "new_verified": 10,
    "recheck": true,
    "verified": 582
+  },
+  "12": {
+   "checked": 1,
+   "children": 0,
+   "errors": 0,
+   "new_verified": 1,
+   "recheck": false,
+   "verified": 1
   },
   "2": {
    "checked": 129,
@@ -100,7 +106,7 @@
    "verified": 583
   }
  },
- "next_generation": 12,
+ "next_generation": 13,
  "schema": "hive-seeds/1",
  "seeds": [
   {
@@ -10610,11 +10616,11 @@
    },
    "target": "https://github.com/snowphamtom/sovereign-mesh-visualization",
    "verified": {
-    "checked_at": null,
-    "content_sha256": null,
-    "status": null
+    "checked_at": "2026-12-30T12:17:24Z",
+    "content_sha256": "ae9a1164f102307d19377604585a747c347a68192a4ed6d1ac9e17bcec91b93c",
+    "status": 200
    }
   }
  ],
- "stopped": false
+ "stopped": true
 }

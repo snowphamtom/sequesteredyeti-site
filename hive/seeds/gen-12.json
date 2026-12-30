@@ -1,0 +1,28 @@
+{
+ "children": 0,
+ "count": 1,
+ "generation": 12,
+ "new_verified": 1,
+ "recheck": false,
+ "seeds": [
+  {
+   "generation": 12,
+   "id": "a6a865a2536ad1633f76f9947ca4d82daf0221c390101c38d053e23d95e18c73",
+   "lane": "distribution",
+   "parent": "c1b91569b8576b48b02c3a9aca0afc1dde137eb6d160f2044d80af091eeb882a",
+   "parent_sha": "829c5fb76fdee850ad69b091de93cc54128f86f9",
+   "perspective": "distribution via github.com/snowphamtom/sovereign-mesh-visualization",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/sovereign-mesh-visualization (linked from https://github.com/snowphamtom/yeti-eyes)"
+   },
+   "target": "https://github.com/snowphamtom/sovereign-mesh-visualization",
+   "verified": {
+    "checked_at": "2026-12-30T12:17:24Z",
+    "content_sha256": "ae9a1164f102307d19377604585a747c347a68192a4ed6d1ac9e17bcec91b93c",
+    "status": 200
+   }
+  }
+ ],
+ "verified": 1
+}
