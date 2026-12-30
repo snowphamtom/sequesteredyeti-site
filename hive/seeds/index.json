@@ -1,5 +1,7 @@
 {
- "frontier": [],
+ "frontier": [
+  "a6a865a2536ad1633f76f9947ca4d82daf0221c390101c38d053e23d95e18c73"
+ ],
  "generations": {
   "0": {
    "checked": 7,
@@ -24,6 +26,14 @@
    "new_verified": 9,
    "recheck": true,
    "verified": 583
+  },
+  "11": {
+   "checked": 583,
+   "children": 1,
+   "errors": 1,
+   "new_verified": 10,
+   "recheck": true,
+   "verified": 582
   },
   "2": {
    "checked": 129,
@@ -90,7 +100,7 @@
    "verified": 583
   }
  },
- "next_generation": 11,
+ "next_generation": 12,
  "schema": "hive-seeds/1",
  "seeds": [
   {
@@ -124,8 +134,8 @@
    },
    "target": "https://github.com/snowphamtom",
    "verified": {
-    "checked_at": "2026-12-29T09:19:55Z",
-    "content_sha256": "52ccdb74514273d1c50d3faaa0cbef65755351cbf43c2a0a2857335ed759219d",
+    "checked_at": "2026-12-30T12:15:34Z",
+    "content_sha256": "1a8834a77d4ef0c61b967a90bda4a4793e5755b8e77d1a045a32bceb674bc6a1",
     "status": 200
    }
   },
@@ -862,8 +872,8 @@
    },
    "target": "https://github.com/snowphamtom/muse-push-live",
    "verified": {
-    "checked_at": "2026-12-30T03:44:11Z",
-    "content_sha256": "50f5036937eb282e3e1b625a9f2218985bedd0063ff7fa30caec68364ad3f67f",
+    "checked_at": "2026-12-30T12:15:21Z",
+    "content_sha256": "a5942035a5dc7eaa4ec019afd0fd868c2bda558767644091ff1a577c4100f3fd",
     "status": 200
    }
   },
@@ -988,8 +998,8 @@
    },
    "target": "https://github.com/snowphamtom/sequesteredyeti-site",
    "verified": {
-    "checked_at": "2026-12-30T03:44:14Z",
-    "content_sha256": "677cd9fad4b74dd1879390038fdb1d6b6076373378c46fbec385412a82815d60",
+    "checked_at": "2026-12-30T12:15:09Z",
+    "content_sha256": "92233907cf7bae919029ffa658a3e7d2a249ad1b14458651b3141749632e428f",
     "status": 200
    }
   },
@@ -1132,8 +1142,8 @@
    },
    "target": "https://sequesteredyeti.art/djinn/",
    "verified": {
-    "checked_at": "2026-12-30T03:44:11Z",
-    "content_sha256": "fe49194aaa5b3322cf1aab21cf8a2a63648cd263ba64c30eb18c06ead436342d",
+    "checked_at": "2026-12-30T12:15:19Z",
+    "content_sha256": "4f46d0ea3d624c04bcace88c07c77bec02299744a93f6d85c442049d29be6709",
     "status": 200
    }
   },
@@ -1276,8 +1286,8 @@
    },
    "target": "https://sequesteredyeti.art/organism/",
    "verified": {
-    "checked_at": "2026-12-30T03:44:12Z",
-    "content_sha256": "c6de7923f7b9824e24d012f63adad0809c31e65cafc900d357f3e3adfd82bbe0",
+    "checked_at": "2026-12-30T12:15:09Z",
+    "content_sha256": "3aeea300d3ea96fab179fe9bcc564a3748969e82749e3e4f8a6d02fe1afbce40",
     "status": 200
    }
   },
@@ -1294,8 +1304,8 @@
    },
    "target": "https://sequesteredyeti.art/record/",
    "verified": {
-    "checked_at": "2026-12-30T03:44:12Z",
-    "content_sha256": "72dfc2d6e7bd77594e12d61f74b34e4d3b73b1a4827dad1800123085c059d06c",
+    "checked_at": "2026-12-30T12:15:33Z",
+    "content_sha256": "779d6ec713f622947385a25dcd654a1eb127a14557d722e86e7fe9a70bfc6c06",
     "status": 200
    }
   },
@@ -3886,8 +3896,8 @@
    },
    "target": "https://sequesteredyeti.art/app/",
    "verified": {
-    "checked_at": "2026-12-30T03:44:37Z",
-    "content_sha256": "358b5cf755eb878c06265c04760fc0c2697ceb8fa4e7d3f313907fe7e1db9802",
+    "checked_at": "2026-12-30T12:15:07Z",
+    "content_sha256": "dd2a7fe8c543a0fc510173204762251a1af6bb5c79604d3cad17f88b617b4f78",
     "status": 200
    }
   },
@@ -4768,8 +4778,8 @@
    },
    "target": "https://sequesteredyeti.art/app/",
    "verified": {
-    "checked_at": "2026-12-30T03:44:34Z",
-    "content_sha256": "358b5cf755eb878c06265c04760fc0c2697ceb8fa4e7d3f313907fe7e1db9802",
+    "checked_at": "2026-12-30T12:15:07Z",
+    "content_sha256": "dd2a7fe8c543a0fc510173204762251a1af6bb5c79604d3cad17f88b617b4f78",
     "status": 200
    }
   },
@@ -5506,9 +5516,9 @@
    },
    "target": "https://sequesteredyeti.art/frosty-facts/frosty-facts.html",
    "verified": {
-    "checked_at": "2026-12-29T09:32:13Z",
-    "content_sha256": "f55f809bf33550de3cc672120bdbf8d5cd8d2c636a01013ad7c915ee765e3114",
-    "status": 200
+    "checked_at": "2026-12-30T12:15:05Z",
+    "content_sha256": null,
+    "status": 503
    }
   },
   {
@@ -5650,8 +5660,8 @@
    },
    "target": "https://sequesteredyeti.art/app/",
    "verified": {
-    "checked_at": "2026-12-30T03:44:20Z",
-    "content_sha256": "358b5cf755eb878c06265c04760fc0c2697ceb8fa4e7d3f313907fe7e1db9802",
+    "checked_at": "2026-12-30T12:15:10Z",
+    "content_sha256": "dd2a7fe8c543a0fc510173204762251a1af6bb5c79604d3cad17f88b617b4f78",
     "status": 200
    }
   },
@@ -6568,8 +6578,8 @@
    },
    "target": "https://sequesteredyeti.art/app/",
    "verified": {
-    "checked_at": "2026-12-30T03:44:19Z",
-    "content_sha256": "358b5cf755eb878c06265c04760fc0c2697ceb8fa4e7d3f313907fe7e1db9802",
+    "checked_at": "2026-12-30T12:15:33Z",
+    "content_sha256": "dd2a7fe8c543a0fc510173204762251a1af6bb5c79604d3cad17f88b617b4f78",
     "status": 200
    }
   },
@@ -10586,7 +10596,25 @@
     "content_sha256": "5dad42f5c311b72854ea37f7da6147019054ae1a79af55e6bd07b4345f21f54b",
     "status": 200
    }
+  },
+  {
+   "generation": 12,
+   "id": "a6a865a2536ad1633f76f9947ca4d82daf0221c390101c38d053e23d95e18c73",
+   "lane": "distribution",
+   "parent": "c1b91569b8576b48b02c3a9aca0afc1dde137eb6d160f2044d80af091eeb882a",
+   "parent_sha": "829c5fb76fdee850ad69b091de93cc54128f86f9",
+   "perspective": "distribution via github.com/snowphamtom/sovereign-mesh-visualization",
+   "purpose": {
+    "goal": "network-reach",
+    "moves": "verify https://github.com/snowphamtom/sovereign-mesh-visualization (linked from https://github.com/snowphamtom/yeti-eyes)"
+   },
+   "target": "https://github.com/snowphamtom/sovereign-mesh-visualization",
+   "verified": {
+    "checked_at": null,
+    "content_sha256": null,
+    "status": null
+   }
   }
  ],
- "stopped": true
+ "stopped": false
 }
