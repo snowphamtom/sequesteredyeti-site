@@ -1,12 +1,8 @@
 {
- "at": "2026-12-30T03:37Z",
+ "at": "2026-12-30T03:51Z",
  "opened": 175,
  "heavy": [
   "/altyerr/",
-  "/altyerr/chioni/",
-  "/everything/perspective-studio/",
-  "/everything/underplaster/",
-  "/games/cube48/",
   "/horizon/"
  ],
  "mend": [
@@ -15,6 +11,10 @@
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
    ]
+  },
+  {
+   "at": "/vault/",
+   "wide": 570
   }
  ],
  "doors": [
