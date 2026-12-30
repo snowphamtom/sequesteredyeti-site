@@ -1,8 +1,12 @@
 {
- "at": "2026-12-30T20:00Z",
+ "at": "2026-12-30T20:39Z",
  "opened": 175,
  "heavy": [
   "/altyerr/",
+  "/altyerr/chioni/",
+  "/everything/hold-the-angle/",
+  "/everything/perspective-studio/",
+  "/everything/underplaster/",
   "/horizon/"
  ],
  "mend": [
@@ -10,12 +14,6 @@
    "at": "/chioni-live/",
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
-   ]
-  },
-  {
-   "at": "/status/kernel/",
-   "wrong": [
-    "503 /status/kernel/history.json"
    ]
   }
  ],
