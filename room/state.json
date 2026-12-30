@@ -1,17 +1,21 @@
 {
- "at": "2026-12-30T17:52Z",
+ "at": "2026-12-30T20:00Z",
  "opened": 175,
  "heavy": [
   "/altyerr/",
-  "/everything/drawn-through/",
-  "/horizon/",
-  "/horizon/chioni/"
+  "/horizon/"
  ],
  "mend": [
   {
    "at": "/chioni-live/",
    "wrong": [
     "script: Cannot read properties of null (reading 'style')"
+   ]
+  },
+  {
+   "at": "/status/kernel/",
+   "wrong": [
+    "503 /status/kernel/history.json"
    ]
   }
  ],
