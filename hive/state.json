@@ -1,8 +1,8 @@
 {
- "at": "2026-12-30T12:28Z",
- "pages_looked_at": 157,
+ "at": "2026-12-30T20:32Z",
+ "pages_looked_at": 161,
  "pages_each_judge_would_change": {
-  "Door": 17,
+  "Door": 15,
   "Frame": 2,
   "Ink": 9,
   "Hand": 10
@@ -45,7 +45,7 @@
    "heavy": "too heavy to judge here"
   },
   "/altyerr/tools/gather-cycle-organize/": {
-   "looked": "2026-12-29T21:02Z"
+   "looked": "2026-12-30T20:32Z"
   },
   "/app/": {
    "looked": "2026-12-28T21:20Z"
@@ -73,7 +73,7 @@
    }
   },
   "/boards/monetization-derivation/": {
-   "looked": "2026-12-29T21:02Z"
+   "looked": "2026-12-30T20:32Z"
   },
   "/boards/monetization-odds/": {
    "looked": "2026-12-28T21:20Z"
@@ -113,7 +113,7 @@
    "looked": "2026-12-29T13:15Z"
   },
   "/chameleon-pavilion/": {
-   "looked": "2026-12-29T21:02Z"
+   "looked": "2026-12-30T20:32Z"
   },
   "/chioni/": {
    "looked": "2026-12-28T21:20Z"
@@ -131,7 +131,7 @@
    "looked": "2026-12-29T13:15Z"
   },
   "/crossings/": {
-   "looked": "2026-12-29T21:02Z"
+   "looked": "2026-12-30T20:32Z"
   },
   "/cube48/measured-forms/teardrop/": {
    "looked": "2026-12-27T11:34Z"
@@ -155,7 +155,7 @@
    "looked": "2026-12-29T13:15Z"
   },
   "/data/spectral/": {
-   "looked": "2026-12-29T21:02Z"
+   "looked": "2026-12-30T20:32Z"
   },
   "/data/v4-sidon/": {
    "looked": "2026-12-27T11:34Z"
@@ -220,7 +220,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/earth-lattice/": {
-   "looked": "2026-12-29T13:15Z"
+   "looked": "2026-12-30T20:32Z"
   },
   "/enter/": {
    "looked": "2026-12-29T21:02Z"
@@ -290,7 +290,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/everything/coal/": {
-   "looked": "2026-12-29T13:15Z"
+   "looked": "2026-12-30T20:32Z"
   },
   "/everything/drawn-through/": {
    "looked": "2026-12-29T21:02Z"
@@ -330,8 +330,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/everything/perspective-studio/": {
-   "looked": "2026-12-29T13:15Z",
-   "heavy": "page.goto: Timeout 30000ms exceeded.",
+   "looked": "2026-12-30T20:32Z",
    "wrong": {
     "Hand": {
      "39×23px: Fly": [
@@ -380,8 +379,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/fidelity/": {
-   "looked": "2026-12-29T13:15Z",
-   "heavy": "too heavy to judge here"
+   "looked": "2026-12-30T20:32Z"
   },
   "/film/": {
    "looked": "2026-12-29T21:02Z"
@@ -405,7 +403,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/games/pool/": {
-   "looked": "2026-12-29T13:15Z",
+   "looked": "2026-12-30T20:32Z",
    "wrong": {
     "Hand": {
      "50×3px: Note": [
@@ -462,7 +460,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/glutton-ai/": {
-   "looked": "2026-12-29T13:15Z"
+   "looked": "2026-12-30T20:32Z"
   },
   "/halloween/": {
    "looked": "2026-12-29T21:02Z"
@@ -491,6 +489,9 @@
   },
   "/index/": {
    "looked": "2026-12-29T04:32Z"
+  },
+  "/jade-skeleton/": {
+   "looked": "2026-12-30T20:32Z"
   },
   "/jungle-groove/": {
    "looked": "2026-12-29T21:02Z",
@@ -531,7 +532,7 @@
    "looked": "2026-12-27T23:27Z"
   },
   "/lean/": {
-   "looked": "2026-12-29T04:32Z"
+   "looked": "2026-12-30T20:32Z"
   },
   "/living-forest/": {
    "looked": "2026-12-30T03:11Z",
@@ -552,6 +553,9 @@
   },
   "/living/fold/": {
    "looked": "2026-12-30T12:28Z"
+  },
+  "/living/space/": {
+   "looked": "2026-12-30T20:32Z"
   },
   "/living/swarm/": {
    "looked": "2026-12-28T21:20Z"
@@ -587,7 +591,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/pass/": {
-   "looked": "2026-12-25T23:38Z"
+   "looked": "2026-12-30T20:32Z"
   },
   "/perspectives/": {
    "looked": "2026-12-28T21:20Z",
@@ -610,7 +614,7 @@
    "looked": "2026-12-30T12:28Z"
   },
   "/relay/": {
-   "looked": "2026-12-26T16:50Z"
+   "looked": "2026-12-30T20:32Z"
   },
   "/rff1/": {
    "looked": "2026-12-27T18:41Z"
@@ -714,6 +718,9 @@
   "/shop/": {
    "looked": "2026-12-29T21:02Z"
   },
+  "/snow/": {
+   "looked": "2026-12-30T20:32Z"
+  },
   "/software/": {
    "looked": "2026-12-28T08:57Z"
   },
@@ -737,6 +744,9 @@
   "/stage/": {
    "looked": "2026-12-30T12:28Z"
   },
+  "/studio-run/": {
+   "looked": "2026-12-30T20:32Z"
+  },
   "/swarm-ai/": {
    "looked": "2026-12-29T21:02Z"
   },
@@ -759,15 +769,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/twenty-one/": {
-   "looked": "2026-12-25T23:38Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-30T20:32Z"
   },
   "/unified-engine/": {
    "looked": "2026-12-29T21:02Z",
@@ -829,16 +831,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/watch/": {
-   "looked": "2026-12-26T16:50Z",
-   "heavy": "page.screenshot: Timeout 30000ms exceeded.",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2026-12-30T20:32Z"
   },
   "/work/bloom/": {
    "looked": "2026-12-27T18:41Z"
@@ -862,7 +855,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/work/sound-garden/": {
-   "looked": "2026-12-26T16:50Z"
+   "looked": "2026-12-30T20:32Z"
   },
   "/work/specimen/": {
    "looked": "2026-12-27T18:41Z"
