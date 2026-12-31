@@ -1,9 +1,14 @@
 {
- "at": "2026-12-31T01:25Z",
+ "at": "2026-12-31T03:22Z",
  "opened": 175,
  "heavy": [
   "/altyerr/",
-  "/horizon/"
+  "/altyerr/chioni/",
+  "/everything/hold-the-angle/",
+  "/everything/perspective-studio/",
+  "/everything/shatterstone/",
+  "/horizon/",
+  "/horizon/chioni/"
  ],
  "mend": [
   {
