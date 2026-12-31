@@ -1,9 +1,15 @@
 {
- "at": "2026-12-31T07:22Z",
+ "at": "2026-12-31T08:42Z",
  "opened": 175,
  "heavy": [
   "/altyerr/",
-  "/horizon/"
+  "/altyerr/chioni/",
+  "/everything/perspective-studio/",
+  "/everything/underplaster/",
+  "/games/cube48/",
+  "/horizon/",
+  "/horizon/chioni/",
+  "/living-forest/"
  ],
  "mend": [
   {
