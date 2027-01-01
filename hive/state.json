@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T03:26Z",
+ "at": "2027-01-01T13:21Z",
  "pages_looked_at": 161,
  "pages_each_judge_would_change": {
   "Door": 14,
@@ -37,8 +37,8 @@
    }
   },
   "/altyerr/": {
-   "looked": "2026-12-31T12:51Z",
-   "heavy": "too heavy to judge here"
+   "looked": "2027-01-01T13:21Z",
+   "heavy": "page.goto: Timeout 30000ms exceeded."
   },
   "/altyerr/chioni/": {
    "looked": "2026-12-26T16:50Z",
@@ -60,7 +60,7 @@
    "looked": "2026-12-26T07:55Z"
   },
   "/boards/diu-status/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/boards/full-fix/": {
    "looked": "2026-12-24T13:19Z",
@@ -99,7 +99,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/cave/": {
-   "looked": "2026-12-31T12:51Z",
+   "looked": "2027-01-01T13:21Z",
    "wrong": {
     "Ink": {
      "9px words: sequesteredyeti.art • OWN CAVE V1 • AUTO": [
@@ -125,7 +125,7 @@
    "looked": "2026-12-29T04:32Z"
   },
   "/corpus/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/crimson-dragon/": {
    "looked": "2026-12-29T13:15Z"
@@ -149,7 +149,7 @@
    "looked": "2026-12-29T04:32Z"
   },
   "/data/hdl-decoders/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/data/kimberling/": {
    "looked": "2026-12-29T13:15Z"
@@ -207,7 +207,7 @@
    "looked": "2026-12-29T04:32Z"
   },
   "/e8/": {
-   "looked": "2026-12-31T12:51Z",
+   "looked": "2027-01-01T13:21Z",
    "wrong": {
     "Hand": {
      "240×16px: INPUT": [
@@ -284,7 +284,7 @@
    }
   },
   "/everything/bloom/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/everything/chioni-stealth/": {
    "looked": "2026-12-28T08:57Z"
@@ -324,8 +324,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/everything/halloween-builder/": {
-   "looked": "2026-12-31T12:51Z",
-   "heavy": "too heavy to judge here"
+   "looked": "2027-01-01T13:21Z"
   },
   "/everything/hold-the-angle/": {
    "looked": "2026-12-28T08:57Z"
@@ -373,7 +372,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/everything/yeti-anatomy/": {
-   "looked": "2026-12-31T12:51Z",
+   "looked": "2027-01-01T13:21Z",
    "heavy": "too heavy to judge here"
   },
   "/examine/": {
@@ -398,7 +397,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/games/arcworks/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/games/cube48/": {
    "looked": "2026-12-28T08:57Z"
@@ -454,7 +453,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/gate/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/glass/": {
    "looked": "2026-12-28T08:57Z"
@@ -485,7 +484,7 @@
    }
   },
   "/horizon/sort/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/index/": {
    "looked": "2026-12-29T04:32Z"
@@ -526,7 +525,7 @@
    "looked": "2026-12-26T07:55Z"
   },
   "/lantern-garden/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/lattice/": {
    "looked": "2026-12-27T23:27Z"
@@ -544,7 +543,7 @@
    "looked": "2026-12-29T21:02Z"
   },
   "/living/fold/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/living/space/": {
    "looked": "2026-12-31T20:48Z"
@@ -577,7 +576,7 @@
    }
   },
   "/organism/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/particles/": {
    "looked": "2026-12-27T18:41Z"
@@ -603,7 +602,7 @@
    "heavy": "page.goto: Timeout 30000ms exceeded."
   },
   "/record/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/relay/": {
    "looked": "2026-12-31T20:48Z"
@@ -705,7 +704,7 @@
    }
   },
   "/seraphim/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/shop/": {
    "looked": "2026-12-29T21:02Z"
@@ -734,7 +733,7 @@
    "looked": "2026-12-25T23:38Z"
   },
   "/stage/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/studio-run/": {
    "looked": "2026-12-31T20:48Z"
@@ -755,7 +754,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/time/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/toy-universe-inception/": {
    "looked": "2026-12-27T18:41Z"
@@ -792,7 +791,7 @@
    }
   },
   "/wall-art/flower/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/wall-art/yours/": {
    "looked": "2026-12-28T08:57Z"
@@ -817,7 +816,7 @@
    "looked": "2026-12-29T04:32Z"
   },
   "/work/lit-wall/": {
-   "looked": "2026-12-31T12:51Z"
+   "looked": "2027-01-01T13:21Z"
   },
   "/work/roster/": {
    "looked": "2026-12-28T08:57Z"
@@ -841,7 +840,7 @@
    "looked": "2026-12-29T04:32Z"
   },
   "/yeti/": {
-   "looked": "2026-12-31T12:51Z",
+   "looked": "2027-01-01T13:21Z",
    "wrong": {
     "Ink": {
      "9.5px words: PACKS v1.0 · REFINEMENT CYCLE 4": [
