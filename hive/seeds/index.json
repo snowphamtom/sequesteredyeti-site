@@ -113,6 +113,14 @@
    "recheck": true,
    "verified": 582
   },
+  "21": {
+   "checked": 582,
+   "children": 0,
+   "errors": 0,
+   "new_verified": 4,
+   "recheck": true,
+   "verified": 582
+  },
   "3": {
    "checked": 198,
    "children": 24,
@@ -170,7 +178,7 @@
    "verified": 583
   }
  },
- "next_generation": 21,
+ "next_generation": 22,
  "schema": "hive-seeds/1",
  "seeds": [
   {
@@ -762,8 +770,8 @@
    },
    "target": "https://github.com/snowphamtom/fleet-hud",
    "verified": {
-    "checked_at": "2026-12-29T09:21:43Z",
-    "content_sha256": "67cc25365164f738257e5fd6ba3a5233bfd47e937abaf2caf59d312cf8f497f0",
+    "checked_at": "2027-01-01T11:48:06Z",
+    "content_sha256": "383044ec1431a8da923de4d31989fa78e5dd7973d35e8d65fa8b34faffd19aa4",
     "status": 200
    }
   },
@@ -942,8 +950,8 @@
    },
    "target": "https://github.com/snowphamtom/muse-push-live",
    "verified": {
-    "checked_at": "2026-12-31T08:34:41Z",
-    "content_sha256": "36ecce05cc11cf06f6f8a99c449aa232c77b5b649a6733e1c8e038defe8fd095",
+    "checked_at": "2027-01-01T11:48:14Z",
+    "content_sha256": "3f313b9f9664f2af933ee84af73bfd3cb4ee0fdfde4441822b99c39fc9a03d46",
     "status": 200
    }
   },
@@ -960,8 +968,8 @@
    },
    "target": "https://github.com/snowphamtom/refuse",
    "verified": {
-    "checked_at": "2026-12-29T09:22:05Z",
-    "content_sha256": "4e384973a4ab3b36e5f59a131a2fb8a1142c105d4611d9882302a855e023dd12",
+    "checked_at": "2027-01-01T11:48:20Z",
+    "content_sha256": "dec68cf630e9a901737b06c3603d27ecf2a82ef663072a85b55ae540d3698184",
     "status": 200
    }
   },
@@ -1068,8 +1076,8 @@
    },
    "target": "https://github.com/snowphamtom/sequesteredyeti-site",
    "verified": {
-    "checked_at": "2027-01-01T03:12:15Z",
-    "content_sha256": "2e8829e8211b76c102905001411ea391c9301404b2d2dca3fecd4261255f298e",
+    "checked_at": "2027-01-01T11:48:38Z",
+    "content_sha256": "9538e199178d2c2a9fe92e0ba7a4f7f249b9570fd301dac5195d8538f0f52d1b",
     "status": 200
    }
   },
