@@ -1,8 +1,8 @@
 {
- "at": "2027-01-01T13:21Z",
- "pages_looked_at": 161,
+ "at": "2027-01-01T21:09Z",
+ "pages_looked_at": 165,
  "pages_each_judge_would_change": {
-  "Door": 14,
+  "Door": 13,
   "Frame": 1,
   "Ink": 8,
   "Hand": 10
@@ -48,7 +48,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/app/": {
-   "looked": "2026-12-28T21:20Z"
+   "looked": "2027-01-01T21:09Z"
   },
   "/beyblade-tops/": {
    "looked": "2027-01-01T03:26Z"
@@ -76,7 +76,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/boards/monetization-odds/": {
-   "looked": "2026-12-28T21:20Z"
+   "looked": "2027-01-01T21:09Z"
   },
   "/boards/position-examination/": {
    "looked": "2026-12-25T23:38Z"
@@ -115,6 +115,9 @@
   "/chameleon-pavilion/": {
    "looked": "2026-12-31T20:48Z"
   },
+  "/chioni-live/": {
+   "looked": "2027-01-01T21:09Z"
+  },
   "/chioni/": {
    "looked": "2026-12-28T21:20Z"
   },
@@ -134,7 +137,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/cube48/measured-forms/teardrop/": {
-   "looked": "2026-12-27T11:34Z"
+   "looked": "2027-01-01T21:09Z"
   },
   "/data/": {
    "looked": "2026-12-24T13:19Z"
@@ -158,7 +161,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/data/v4-sidon/": {
-   "looked": "2026-12-27T11:34Z"
+   "looked": "2027-01-01T21:09Z"
   },
   "/data/verify/": {
    "looked": "2026-12-24T13:19Z"
@@ -223,7 +226,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/enter/": {
-   "looked": "2026-12-29T21:02Z"
+   "looked": "2027-01-01T21:09Z"
   },
   "/everything/": {
    "looked": "2026-12-27T11:34Z"
@@ -293,7 +296,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/everything/drawn-through/": {
-   "looked": "2026-12-29T21:02Z"
+   "looked": "2027-01-01T21:09Z"
   },
   "/everything/eight-key-piano/": {
    "looked": "2026-12-27T11:34Z",
@@ -349,7 +352,7 @@
    }
   },
   "/everything/plaster-mountain/": {
-   "looked": "2026-12-29T21:02Z"
+   "looked": "2027-01-01T21:09Z"
   },
   "/everything/rainbow-piano/": {
    "looked": "2026-12-27T11:34Z",
@@ -382,7 +385,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/film/": {
-   "looked": "2026-12-29T21:02Z"
+   "looked": "2027-01-01T21:09Z"
   },
   "/forge-studio/": {
    "looked": "2026-12-27T11:34Z"
@@ -422,7 +425,7 @@
    }
   },
   "/games/seraphim-reckoning/": {
-   "looked": "2026-12-29T21:02Z"
+   "looked": "2027-01-01T21:09Z"
   },
   "/games/sound-garden/": {
    "looked": "2026-12-27T11:34Z",
@@ -461,6 +464,9 @@
   "/glutton-ai/": {
    "looked": "2026-12-31T20:48Z"
   },
+  "/gluttony/": {
+   "looked": "2027-01-01T21:09Z"
+  },
   "/halloween/": {
    "looked": "2026-12-29T21:02Z"
   },
@@ -491,6 +497,9 @@
   },
   "/jade-skeleton/": {
    "looked": "2026-12-31T20:48Z"
+  },
+  "/jett-link/": {
+   "looked": "2027-01-01T21:09Z"
   },
   "/jungle-groove/": {
    "looked": "2026-12-29T21:02Z",
@@ -533,6 +542,9 @@
   "/lean/": {
    "looked": "2026-12-31T20:48Z"
   },
+  "/license/": {
+   "looked": "2027-01-01T21:09Z"
+  },
   "/living-forest/": {
    "looked": "2027-01-01T03:26Z"
   },
@@ -549,7 +561,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/living/swarm/": {
-   "looked": "2026-12-28T21:20Z"
+   "looked": "2027-01-01T21:09Z"
   },
   "/matrixx/": {
    "looked": "2026-12-24T13:19Z"
@@ -585,8 +597,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/perspectives/": {
-   "looked": "2026-12-28T21:20Z",
-   "heavy": "page.screenshot: Timeout 30000ms exceeded."
+   "looked": "2027-01-01T21:09Z"
   },
   "/prime/": {
    "looked": "2026-12-24T13:19Z"
@@ -608,7 +619,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/rff1/": {
-   "looked": "2026-12-27T18:41Z"
+   "looked": "2027-01-01T21:09Z"
   },
   "/sbir/": {
    "looked": "2026-12-25T23:38Z",
@@ -713,7 +724,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/software/": {
-   "looked": "2026-12-28T08:57Z"
+   "looked": "2027-01-01T21:09Z"
   },
   "/software/live-cycle/": {
    "looked": "2026-12-26T16:50Z",
@@ -739,7 +750,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/swarm-ai/": {
-   "looked": "2026-12-29T21:02Z"
+   "looked": "2027-01-01T21:09Z"
   },
   "/swarm/": {
    "looked": "2026-12-29T04:32Z"
@@ -763,15 +774,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/unified-engine/": {
-   "looked": "2026-12-29T21:02Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2027-01-01T21:09Z"
   },
   "/value/": {
    "looked": "2026-12-28T21:20Z"
@@ -801,7 +804,7 @@
    "heavy": "page.screenshot: Timeout 30000ms exceeded."
   },
   "/work/bloom/": {
-   "looked": "2026-12-27T18:41Z"
+   "looked": "2027-01-01T21:09Z"
   },
   "/work/coil/": {
    "looked": "2026-12-29T21:02Z"
@@ -825,7 +828,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/work/specimen/": {
-   "looked": "2026-12-27T18:41Z"
+   "looked": "2027-01-01T21:09Z"
   },
   "/work/the-king/": {
    "looked": "2026-12-29T21:02Z"
