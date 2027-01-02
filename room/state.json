@@ -1,12 +1,10 @@
 {
- "at": "2027-01-02T07:08Z",
+ "at": "2027-01-02T08:34Z",
  "opened": 176,
  "heavy": [
   "/altyerr/",
   "/altyerr/chioni/",
-  "/everything/underplaster/",
-  "/horizon/",
-  "/horizon/chioni/"
+  "/horizon/"
  ],
  "mend": [
   {
