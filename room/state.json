@@ -1,13 +1,8 @@
 {
- "at": "2027-01-01T21:14Z",
- "opened": 175,
+ "at": "2027-01-02T00:27Z",
+ "opened": 176,
  "heavy": [
   "/altyerr/",
-  "/altyerr/chioni/",
-  "/everything/drawn-through/",
-  "/everything/perspective-studio/",
-  "/everything/shatterstone/",
-  "/everything/underplaster/",
   "/horizon/"
  ],
  "mend": [
@@ -597,6 +592,11 @@
   {
    "at": "/sound-garden/",
    "title": "Sound Garden 48×48",
+   "about": ""
+  },
+  {
+   "at": "/sovereign-mesh/",
+   "title": "Sovereign Mesh",
    "about": ""
   },
   {
