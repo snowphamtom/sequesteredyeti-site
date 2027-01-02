@@ -145,6 +145,14 @@
    "recheck": true,
    "verified": 582
   },
+  "25": {
+   "checked": 582,
+   "children": 0,
+   "errors": 0,
+   "new_verified": 2,
+   "recheck": true,
+   "verified": 582
+  },
   "3": {
    "checked": 198,
    "children": 24,
@@ -202,7 +210,7 @@
    "verified": 583
   }
  },
- "next_generation": 25,
+ "next_generation": 26,
  "schema": "hive-seeds/1",
  "seeds": [
   {
@@ -974,8 +982,8 @@
    },
    "target": "https://github.com/snowphamtom/muse-push-live",
    "verified": {
-    "checked_at": "2027-01-01T11:48:14Z",
-    "content_sha256": "3f313b9f9664f2af933ee84af73bfd3cb4ee0fdfde4441822b99c39fc9a03d46",
+    "checked_at": "2027-01-02T08:28:19Z",
+    "content_sha256": "d7f1df57c10cccdbc9230448672f0c621b32237a242d9142e0e2b9fda7354749",
     "status": 200
    }
   },
@@ -1100,8 +1108,8 @@
    },
    "target": "https://github.com/snowphamtom/sequesteredyeti-site",
    "verified": {
-    "checked_at": "2027-01-02T01:37:15Z",
-    "content_sha256": "78c2ae186066ffd7f9e35ebed4e367a346151c77226c36d65882f9c6d2d39619",
+    "checked_at": "2027-01-02T08:28:28Z",
+    "content_sha256": "f4014837ea4e73954de6887cc8dda561e84ff8ab338d804d486d3e0215cf55ea",
     "status": 200
    }
   },
