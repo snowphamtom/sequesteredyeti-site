@@ -1,11 +1,11 @@
 {
- "at": "2027-01-02T11:55Z",
- "pages_looked_at": 169,
+ "at": "2027-01-02T19:13Z",
+ "pages_looked_at": 170,
  "pages_each_judge_would_change": {
   "Door": 6,
   "Frame": 1,
-  "Ink": 8,
-  "Hand": 10
+  "Ink": 9,
+  "Hand": 11
  },
  "pages": {
   "/": {
@@ -37,7 +37,7 @@
    "heavy": "too heavy to judge here"
   },
   "/altyerr/tools/gather-cycle-organize/": {
-   "looked": "2026-12-31T20:48Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/app/": {
    "looked": "2027-01-01T21:09Z"
@@ -68,7 +68,7 @@
    }
   },
   "/boards/monetization-derivation/": {
-   "looked": "2026-12-31T20:48Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/boards/monetization-odds/": {
    "looked": "2027-01-01T21:09Z"
@@ -108,7 +108,7 @@
    "looked": "2026-12-29T13:15Z"
   },
   "/chameleon-pavilion/": {
-   "looked": "2026-12-31T20:48Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/chioni-live/": {
    "looked": "2027-01-01T21:09Z"
@@ -129,7 +129,7 @@
    "looked": "2026-12-29T13:15Z"
   },
   "/crossings/": {
-   "looked": "2026-12-31T20:48Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/cube48/measured-forms/teardrop/": {
    "looked": "2027-01-01T21:09Z"
@@ -153,7 +153,7 @@
    "looked": "2026-12-29T13:15Z"
   },
   "/data/spectral/": {
-   "looked": "2026-12-31T20:48Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/data/v4-sidon/": {
    "looked": "2027-01-01T21:09Z"
@@ -218,7 +218,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/earth-lattice/": {
-   "looked": "2026-12-31T20:48Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/enter/": {
    "looked": "2027-01-01T21:09Z"
@@ -280,7 +280,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/everything/coal/": {
-   "looked": "2026-12-31T20:48Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/everything/drawn-through/": {
    "looked": "2027-01-01T21:09Z"
@@ -312,7 +312,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/everything/perspective-studio/": {
-   "looked": "2026-12-31T20:48Z",
+   "looked": "2027-01-02T19:13Z",
    "wrong": {
     "Hand": {
      "39×23px: Fly": [
@@ -353,7 +353,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/fidelity/": {
-   "looked": "2026-12-31T20:48Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/film/": {
    "looked": "2027-01-01T21:09Z"
@@ -377,7 +377,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/games/pool/": {
-   "looked": "2026-12-31T20:48Z",
+   "looked": "2027-01-02T19:13Z",
    "wrong": {
     "Hand": {
      "50×3px: Note": [
@@ -425,7 +425,7 @@
    "looked": "2026-12-28T08:57Z"
   },
   "/glutton-ai/": {
-   "looked": "2026-12-31T20:48Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/gluttony/": {
    "looked": "2027-01-01T21:09Z"
@@ -451,7 +451,7 @@
    "looked": "2026-12-29T04:32Z"
   },
   "/jade-skeleton/": {
-   "looked": "2026-12-31T20:48Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/jett-link/": {
    "looked": "2027-01-01T21:09Z"
@@ -495,7 +495,7 @@
    "looked": "2026-12-27T23:27Z"
   },
   "/lean/": {
-   "looked": "2026-12-31T20:48Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/license/": {
    "looked": "2027-01-01T21:09Z"
@@ -517,7 +517,7 @@
    "looked": "2027-01-01T13:21Z"
   },
   "/living/space/": {
-   "looked": "2026-12-31T20:48Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/living/swarm/": {
    "looked": "2027-01-01T21:09Z"
@@ -553,7 +553,7 @@
    "looked": "2026-12-27T18:41Z"
   },
   "/pass/": {
-   "looked": "2026-12-31T20:48Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/perspectives/": {
    "looked": "2027-01-01T21:09Z"
@@ -574,7 +574,7 @@
    "looked": "2027-01-01T13:21Z"
   },
   "/relay/": {
-   "looked": "2026-12-31T20:48Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/rff1/": {
    "looked": "2027-01-01T21:09Z"
@@ -679,7 +679,7 @@
    "looked": "2026-12-29T21:02Z"
   },
   "/snow/": {
-   "looked": "2026-12-31T20:48Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/software/": {
    "looked": "2027-01-01T21:09Z"
@@ -698,6 +698,38 @@
   },
   "/stage/": {
    "looked": "2027-01-01T13:21Z"
+  },
+  "/status/kernel/": {
+   "looked": "2027-01-02T19:13Z",
+   "wrong": {
+    "Ink": {
+     "9px words: Hallmark": [
+      "phone",
+      "computer"
+     ],
+     "9.5px words: D1 1.36× · D2 1.58× · D3 1.94×": [
+      "phone"
+     ],
+     "9px words: Inscription": [
+      "phone",
+      "computer"
+     ],
+     "9.5px words: Z-Depth 0.00 · Fold 58%": [
+      "phone"
+     ],
+     "9px words: Last Forged": [
+      "computer"
+     ],
+     "9.5px words: Cycle Chain (1 night)": [
+      "computer"
+     ]
+    },
+    "Hand": {
+     "259×4px: Nested matrix time fold": [
+      "phone"
+     ]
+    }
+   }
   },
   "/studio-run/": {
    "looked": "2026-12-31T20:48Z"
@@ -721,7 +753,7 @@
    "looked": "2027-01-01T13:21Z"
   },
   "/toy-universe-inception/": {
-   "looked": "2026-12-27T18:41Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/twenty-one/": {
    "looked": "2026-12-31T20:48Z"
@@ -753,7 +785,7 @@
    "looked": "2027-01-01T13:21Z"
   },
   "/wall-art/yours/": {
-   "looked": "2026-12-28T08:57Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/watch/": {
    "looked": "2026-12-31T20:48Z",
@@ -778,7 +810,7 @@
    "looked": "2027-01-01T13:21Z"
   },
   "/work/roster/": {
-   "looked": "2026-12-28T08:57Z"
+   "looked": "2027-01-02T19:13Z"
   },
   "/work/sound-garden/": {
    "looked": "2026-12-31T20:48Z"
