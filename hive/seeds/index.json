@@ -153,6 +153,14 @@
    "recheck": true,
    "verified": 582
   },
+  "26": {
+   "checked": 582,
+   "children": 0,
+   "errors": 0,
+   "new_verified": 3,
+   "recheck": true,
+   "verified": 582
+  },
   "3": {
    "checked": 198,
    "children": 24,
@@ -210,7 +218,7 @@
    "verified": 583
   }
  },
- "next_generation": 26,
+ "next_generation": 27,
  "schema": "hive-seeds/1",
  "seeds": [
   {
@@ -568,8 +576,8 @@
    },
    "target": "https://github.com/snowphamtom/DRAWING_ROOM",
    "verified": {
-    "checked_at": "2027-01-02T01:36:56Z",
-    "content_sha256": "181285e33f4040133fb6d704165fc5715b90144bfc87410b7c60ab39a9e92c92",
+    "checked_at": "2027-01-02T15:48:40Z",
+    "content_sha256": "c45788ae9c12a9cb0034b5e7641f12ff6970d237e13169403486685979cc6f4e",
     "status": 200
    }
   },
@@ -1108,8 +1116,8 @@
    },
    "target": "https://github.com/snowphamtom/sequesteredyeti-site",
    "verified": {
-    "checked_at": "2027-01-02T08:28:28Z",
-    "content_sha256": "f4014837ea4e73954de6887cc8dda561e84ff8ab338d804d486d3e0215cf55ea",
+    "checked_at": "2027-01-02T15:48:38Z",
+    "content_sha256": "c14d4a9303e04b2f44aa6abf9859d9edaf8486e7558e56962a00770cb3a626e3",
     "status": 200
    }
   },
@@ -1162,8 +1170,8 @@
    },
    "target": "https://github.com/snowphamtom/swarm",
    "verified": {
-    "checked_at": "2027-01-01T18:15:08Z",
-    "content_sha256": "75646edd99dfd66205c0f41cc75df4ff73a41dadb5eb07532da7eaaeaa21b333",
+    "checked_at": "2027-01-02T15:48:59Z",
+    "content_sha256": "cac6fa16ce9b162e989a0ce8ccf24a4cff49baa2e27e74a1d13cd2fa14f37dd4",
     "status": 200
    }
   },
