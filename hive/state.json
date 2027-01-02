@@ -1,15 +1,15 @@
 {
- "at": "2027-01-01T21:09Z",
- "pages_looked_at": 165,
+ "at": "2027-01-02T03:01Z",
+ "pages_looked_at": 167,
  "pages_each_judge_would_change": {
-  "Door": 13,
+  "Door": 9,
   "Frame": 1,
   "Ink": 8,
   "Hand": 10
  },
  "pages": {
   "/": {
-   "looked": "2026-12-27T02:06Z"
+   "looked": "2027-01-02T03:01Z"
   },
   "/4d-brain/": {
    "looked": "2027-01-01T03:26Z"
@@ -50,6 +50,9 @@
   "/app/": {
    "looked": "2027-01-01T21:09Z"
   },
+  "/arbiter/": {
+   "looked": "2027-01-02T03:01Z"
+  },
   "/beyblade-tops/": {
    "looked": "2027-01-01T03:26Z"
   },
@@ -79,7 +82,7 @@
    "looked": "2027-01-01T21:09Z"
   },
   "/boards/position-examination/": {
-   "looked": "2026-12-25T23:38Z"
+   "looked": "2027-01-02T03:01Z"
   },
   "/braided/": {
    "looked": "2027-01-01T03:26Z",
@@ -119,7 +122,7 @@
    "looked": "2027-01-01T21:09Z"
   },
   "/chioni/": {
-   "looked": "2026-12-28T21:20Z"
+   "looked": "2027-01-02T03:01Z"
   },
   "/christmas/": {
    "looked": "2027-01-01T03:26Z"
@@ -140,7 +143,7 @@
    "looked": "2027-01-01T21:09Z"
   },
   "/data/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2027-01-02T03:01Z"
   },
   "/data/anchor/": {
    "looked": "2027-01-01T03:26Z"
@@ -164,7 +167,7 @@
    "looked": "2027-01-01T21:09Z"
   },
   "/data/verify/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2027-01-02T03:01Z"
   },
   "/decoder/": {
    "looked": "2027-01-01T03:26Z"
@@ -229,7 +232,7 @@
    "looked": "2027-01-01T21:09Z"
   },
   "/everything/": {
-   "looked": "2026-12-27T11:34Z"
+   "looked": "2027-01-02T03:01Z"
   },
   "/everything/antikythera-blueprint/": {
    "looked": "2027-01-01T03:26Z",
@@ -299,15 +302,7 @@
    "looked": "2027-01-01T21:09Z"
   },
   "/everything/eight-key-piano/": {
-   "looked": "2026-12-27T11:34Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2027-01-02T03:01Z"
   },
   "/everything/fluidium/": {
    "looked": "2027-01-01T03:26Z"
@@ -355,15 +350,7 @@
    "looked": "2027-01-01T21:09Z"
   },
   "/everything/rainbow-piano/": {
-   "looked": "2026-12-27T11:34Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2027-01-02T03:01Z"
   },
   "/everything/shatterstone/": {
    "looked": "2027-01-01T03:26Z"
@@ -388,7 +375,7 @@
    "looked": "2027-01-01T21:09Z"
   },
   "/forge-studio/": {
-   "looked": "2026-12-27T11:34Z"
+   "looked": "2027-01-02T03:01Z"
   },
   "/forge/": {
    "looked": "2027-01-01T03:26Z"
@@ -428,15 +415,7 @@
    "looked": "2027-01-01T21:09Z"
   },
   "/games/sound-garden/": {
-   "looked": "2026-12-27T11:34Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2027-01-02T03:01Z"
   },
   "/games/spades/": {
    "looked": "2027-01-01T03:26Z",
@@ -468,7 +447,7 @@
    "looked": "2027-01-01T21:09Z"
   },
   "/halloween/": {
-   "looked": "2026-12-29T21:02Z"
+   "looked": "2027-01-02T03:01Z"
   },
   "/heimdall-live/": {
    "looked": "2027-01-01T03:26Z"
@@ -502,7 +481,7 @@
    "looked": "2027-01-01T21:09Z"
   },
   "/jungle-groove/": {
-   "looked": "2026-12-29T21:02Z",
+   "looked": "2027-01-02T03:01Z",
    "wrong": {
     "Ink": {
      "9px words: live website": [
@@ -545,6 +524,9 @@
   "/license/": {
    "looked": "2027-01-01T21:09Z"
   },
+  "/living-cycle/": {
+   "looked": "2027-01-02T03:01Z"
+  },
   "/living-forest/": {
    "looked": "2027-01-01T03:26Z"
   },
@@ -564,7 +546,7 @@
    "looked": "2027-01-01T21:09Z"
   },
   "/matrixx/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2027-01-02T03:01Z"
   },
   "/measured-house/": {
    "looked": "2027-01-01T03:26Z"
@@ -600,7 +582,7 @@
    "looked": "2027-01-01T21:09Z"
   },
   "/prime/": {
-   "looked": "2026-12-24T13:19Z"
+   "looked": "2027-01-02T03:01Z"
   },
   "/progress/": {
    "looked": "2027-01-01T03:26Z"
@@ -622,7 +604,7 @@
    "looked": "2027-01-01T21:09Z"
   },
   "/sbir/": {
-   "looked": "2026-12-25T23:38Z",
+   "looked": "2027-01-02T03:01Z",
    "wrong": {
     "Ink": {
      "9.75px words: H": [
@@ -727,15 +709,7 @@
    "looked": "2027-01-01T21:09Z"
   },
   "/software/live-cycle/": {
-   "looked": "2026-12-26T16:50Z",
-   "wrong": {
-    "Door": {
-     "no way out": [
-      "phone",
-      "computer"
-     ]
-    }
-   }
+   "looked": "2027-01-02T03:01Z"
   },
   "/sound-garden/": {
    "looked": "2027-01-01T03:26Z"
@@ -750,7 +724,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/swarm-ai/": {
-   "looked": "2027-01-01T21:09Z"
+   "looked": "2027-01-02T03:01Z"
   },
   "/swarm/": {
    "looked": "2026-12-29T04:32Z"
@@ -774,7 +748,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/unified-engine/": {
-   "looked": "2027-01-01T21:09Z"
+   "looked": "2027-01-02T03:01Z"
   },
   "/value/": {
    "looked": "2026-12-28T21:20Z"
@@ -804,7 +778,7 @@
    "heavy": "page.screenshot: Timeout 30000ms exceeded."
   },
   "/work/bloom/": {
-   "looked": "2027-01-01T21:09Z"
+   "looked": "2027-01-02T03:01Z"
   },
   "/work/coil/": {
    "looked": "2026-12-29T21:02Z"
@@ -828,7 +802,7 @@
    "looked": "2026-12-31T20:48Z"
   },
   "/work/specimen/": {
-   "looked": "2027-01-01T21:09Z"
+   "looked": "2027-01-02T03:01Z"
   },
   "/work/the-king/": {
    "looked": "2026-12-29T21:02Z"
